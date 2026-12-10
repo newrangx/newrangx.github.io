@@ -53,7 +53,7 @@
 
   <section class="intro" id="intro">
     <span class="intro-dot" aria-hidden="true"></span>
-    <p>카드를 누르면 <b>이 창에서</b> 열립니다. PC는 <b>뒤로 가기</b>, 폰은 <b>오른쪽으로 밀기</b> 한 번이면 이 화면으로 돌아옵니다.</p>
+    <p>카드를 누르면 <b>이 창에서</b> 열립니다. <b>뒤로 가기</b>(폰은 오른쪽으로 밀기) 한 번이면 이 화면으로 돌아옵니다.</p>
     <button class="intro-close" id="introClose" type="button" aria-label="안내 닫기">
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -174,12 +174,21 @@
     <div class="manage-list" id="manageList"></div>
 
     <p class="field-hint manage-note">순서는 위아래 화살표로 바꿉니다. 숨긴 사이트는 메인 화면에 나오지 않습니다. 변경 내용은 이 브라우저에만 저장됩니다.</p>
+
+    <div class="backup-row">
+      <div class="backup-text">
+        <div class="field-label">설정 백업</div>
+        <div class="field-hint">폰과 PC처럼 다른 기기로 목록을 옮길 때 사용합니다.</div>
+      </div>
+      <div class="backup-actions">
+        <button class="btn sm" type="button" id="exportBtn">내보내기</button>
+        <button class="btn sm" type="button" id="importBtn">불러오기</button>
+      </div>
+    </div>
   </div>
   <div class="dlg-foot">
     <button class="btn ghost danger" type="button" id="resetBtn">기본 목록으로</button>
     <div class="spacer"></div>
-    <button class="btn ghost" type="button" id="exportBtn" title="이 브라우저의 설정을 파일로 저장">내보내기</button>
-    <button class="btn ghost" type="button" id="importBtn" title="저장한 설정 파일 불러오기">불러오기</button>
     <button class="btn" type="button" data-close>닫기</button>
   </div>
   <input type="file" id="importFile" accept="application/json,.json" hidden>
