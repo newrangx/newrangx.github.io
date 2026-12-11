@@ -18,6 +18,28 @@
       locked: true
     },
     {
+      id: 'pickle',
+      name: '피클 요청·진행 보드',
+      url: 'https://newrangx.github.io/pickle-work-board/',
+      desc: '맡긴 작업 23건의 상태·다음 할 일·바로 열기',
+      badge: '개인 대시보드',
+      cat: '업무',
+      tone: 't-amber',
+      mono: '피',
+      locked: false
+    },
+    {
+      id: 'jobagent',
+      name: '취업 에이전트',
+      url: 'https://newrangx.github.io/job-agent-dashboard/',
+      desc: '지원·서류·면접 파이프라인과 판정까지의 부족분',
+      badge: '개인 대시보드',
+      cat: '업무',
+      tone: 't-violet',
+      mono: '취',
+      locked: false
+    },
+    {
       id: 'insight',
       name: '오늘의 인사이트 허브',
       url: 'https://newrangx.github.io/insight-hub/',
