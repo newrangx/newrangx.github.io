@@ -93,6 +93,17 @@
       tone: 't-slate',
       mono: '뉴',
       locked: false
+    },
+    {
+      id: 'quotecurator',
+      name: '글반장 문장 큐레이터',
+      url: 'https://newrangx.github.io/quote-curation-board/',
+      desc: 'SNS·책·명언 새 문장 탐색·스킵·데이터 추출',
+      badge: '내부 도구',
+      cat: '콘텐츠',
+      tone: 't-amber',
+      mono: '큐',
+      locked: false
     }
   ];
 
