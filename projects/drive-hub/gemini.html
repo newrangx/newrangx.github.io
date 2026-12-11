@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Drive 폴더·백업 대시보드</title>
+  <style>
+    :root {
+      --bg-canvas: #F7F7F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFEFEC;
+      --bg-hover: #F2F2EE;
+      --border: #E2E2DC;
+      --border-strong: #C9C9C0;
+      --text-primary: #18181B;
+      --text-secondary: #52525B;
+      --text-muted: #6E6E77;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EFF4FF;
+
+      --ok-text: #166534;
+      --ok-bg: #ECFDF3;
+      --ok-border: #BBF7D0;
+
+      --warn-text: #9A3412;
+      --warn-bg: #FFF7ED;
+      --warn-border: #FED7AA;
+
+      --danger-text: #991B1B;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+
+      --grade-a-bg: #18181B;
+      --grade-a-text: #FFFFFF;
+      --grade-b-bg: #E4E4E7;
+      --grade-b-text: #18181B;
+      --grade-c-bg: #F4F4F5;
+      --grade-c-text: #52525B;
+
+      --backdrop: rgba(18, 19, 21, 0.42);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --font-sans: "Pretendard", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #121315;
+      --bg-surface: #1B1D21;
+      --bg-subtle: #24272D;
+      --bg-hover: #282C33;
+      --border: #2E323A;
+      --border-strong: #434955;
+      --text-primary: #ECEEF0;
+      --text-secondary: #A9AFB9;
+      --text-muted: #848B96;
+      --accent: #60A5FA;
+      --accent-hover: #93C5FD;
+      --accent-soft: #1E293B;
+
+      --ok-text: #86EFAC;
+      --ok-bg: #14291E;
+      --ok-border: #1F4430;
+
+      --warn-text: #FDBA74;
+      --warn-bg: #2B1F14;
+      --warn-border: #4B331D;
+
+      --danger-text: #FCA5A5;
+      --danger-bg: #2D1719;
+      --danger-border: #52262A;
+
+      --grade-a-bg: #ECEEF0;
+      --grade-a-text: #121315;
+      --grade-b-bg: #2E323A;
+      --grade-b-text: #ECEEF0;
+      --grade-c-bg: #22252B;
+      --grade-c-text: #A9AFB9;
+
+      --backdrop: rgba(0, 0, 0, 0.62);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .brand-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 360px;
+      justify-content: flex-end;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 48px 0 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      min-width: 44px;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      border-color: var(--text-primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      background: var(--text-primary);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-note {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .kpi-value.status-danger {
+      color: var(--danger-text);
+    }
+
+    /* Storage Distribution Strip */
+    .storage-strip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .storage-bar {
+      height: 10px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .storage-seg {
+      height: 100%;
+    }
+
+    .storage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      border-color: var(--text-primary);
+    }
+
+    .sort-select {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* Folder Card Grid */
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .folder-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .folder-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .card-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .card-target {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .grade-mark {
+      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .grade-A { background: var(--grade-a-bg); color: var(--grade-a-text); }
+    .grade-B { background: var(--grade-b-bg); color: var(--grade-b-text); }
+    .grade-C { background: var(--grade-c-bg); color: var(--grade-c-text); }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .metric-k {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .metric-v {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-subfolders {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .card-action-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .card-action-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .card-detail-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .card-detail-btn:hover {
+      background: var(--border);
+    }
+
+    /* Two-column Split Sections */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .split-grid.reverse {
+      grid-template-columns: 5fr 7fr;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .update-row {
+      cursor: pointer;
+    }
+
+    .update-row:hover td {
+      background: var(--bg-hover);
+    }
+
+    .cell-date {
+      white-space: nowrap;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .cell-folder {
+      white-space: nowrap;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .cell-file {
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    /* Backup Status List */
+    .status-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .status-O {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .status-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .status-X {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .status-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .status-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      cursor: pointer;
+    }
+
+    .check-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      accent-color: var(--text-primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .check-cycle {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .check-label {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .check-row.done .check-label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .checklist-footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Rule Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      border-color: var(--text-primary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .rule-box {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .rule-box strong {
+      color: var(--text-primary);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+    }
+
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 16px;
+    }
+
+    /* Swipe Drawer (No X Button) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(560px, 100vw);
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-strong);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+      touch-action: pan-y;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer.dragging {
+      transition: none;
+    }
+
+    .drawer-grip-zone {
+      padding: 14px 24px 10px;
+      border-bottom: 1px solid var(--border);
+      cursor: grab;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-grip-zone:active {
+      cursor: grabbing;
+    }
+
+    .grip-bar {
+      width: 44px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--border-strong);
+      margin: 0 auto;
+    }
+
+    .grip-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .drawer-header-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .drawer-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .drawer-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .drawer-metric-box {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+    }
+
+    .drawer-section-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .drawer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .drawer-list li {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 16px;
+      background: var(--bg-canvas);
+    }
+
+    .drawer-list li:last-child {
+      border-bottom: none;
+    }
+
+    .drawer-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      display: flex;
+      gap: 10px;
+    }
+
+    .drawer-footer .btn {
+      flex: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 1199px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .folder-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-grid,
+      .split-grid.reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+      .container {
+        padding: 16px 16px 48px;
+        gap: 22px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .folder-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar-controls {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+      .search-wrap {
+        max-width: none;
+      }
+      .drawer {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        height: 86vh;
+        border-left: none;
+        border-top: 1px solid var(--border-strong);
+        border-radius: 16px 16px 0 0;
+        transform: translateY(100%);
+      }
+      .drawer.open {
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 class="brand-title">Google Drive 폴더·백업 대시보드</h1>
+        <div class="brand-meta">기준일시 2026-12-12 00:50 · 루트 비공개 파일 13건 화면 미노출</div>
+      </div>
+      <div class="topbar-controls">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="폴더명, 하위 폴더, 최근 작업 검색"
+            aria-label="폴더 및 최근 파일 검색"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear" aria-label="검색어 지우기">지움</button>
+        </div>
+        <button type="button" id="themeToggle" class="btn" aria-label="라이트/다크 테마 전환">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 상단 요약 -->
+    <section aria-label="상단 요약 지표">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">관리 대상 폴더</div>
+          <div class="kpi-value">11개</div>
+          <div class="kpi-note">내 드라이브 루트 기준 · 비공개 루트 파일 제외</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">확인 용량</div>
+          <div class="kpi-value">246GB</div>
+          <div class="kpi-note">만화·아트북 약 16GB 및 외장하드 모음 별도</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">최근 7일 변경 파일 (12-05~12-12)</div>
+          <div class="kpi-value">1,271건</div>
+          <div class="kpi-note">드라이브 전체 수정 파일 수 · 동기화 갱신 포함</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">백업 등급 A 3중 커버리지</div>
+          <div class="kpi-value status-danger">0%</div>
+          <div class="kpi-note">GitHub·드라이브 보유 중 / 외장하드 2차 사본 없음</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 용량 점유 요약 바 -->
+    <section class="storage-strip" aria-label="확인 용량 비중">
+      <div class="storage-bar" role="img" aria-label="확인 용량 246GB 중 글반장 75%, 뉴랑 디자인 15.6%, 기타 7.9%, 나머지 1.5%">
+        <div class="storage-seg" style="width:75.0%; background:#3F3F46;" title="99 글반장 184.7GB"></div>
+        <div class="storage-seg" style="width:15.6%; background:#1D4ED8;" title="01 뉴랑 디자인 38.3GB"></div>
+        <div class="storage-seg" style="width:7.9%; background:#71717A;" title="기타 19.4GB"></div>
+        <div class="storage-seg" style="width:1.5%; background:#A1A1AA;" title="뉴랑마켓·리포트·옵시디언 등 4.0GB"></div>
+      </div>
+      <div class="storage-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#3F3F46;"></span>99 글반장 184.7GB (75.0%)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#1D4ED8;"></span>01 뉴랑 디자인 38.3GB (15.6%)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#71717A;"></span>기타 19.4GB (7.9%)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#A1A1AA;"></span>뉴랑마켓·리포트·옵시디언·임시·공유 4.0GB (1.5%)</span>
+      </div>
+    </section>
+
+    <!-- 2. 폴더 카드 그리드 -->
+    <section aria-label="폴더 목록">
+      <div class="section-head">
+        <h2 class="section-title">폴더 인벤토리 (<span id="folderCount">11</span>)</h2>
+        <span class="section-sub">카드 클릭 시 상세 드로어 열림 · 스와이프·바깥 클릭·ESC로 닫힘</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="백업 등급 필터">
+          <button type="button" class="filter-btn active" data-filter="all">전체 11</button>
+          <button type="button" class="filter-btn" data-filter="A">등급 A (핵심)</button>
+          <button type="button" class="filter-btn" data-filter="B">등급 B (작업·공유)</button>
+          <button type="button" class="filter-btn" data-filter="C">등급 C (아카이브)</button>
+          <button type="button" class="filter-btn" data-filter="migrate">개편·정리 대상</button>
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="폴더 정렬">
+          <option value="default">정렬: 기본 순서</option>
+          <option value="size">정렬: 용량 큰 순</option>
+          <option value="recent">정렬: 최근 수정 순</option>
+          <option value="files">정렬: 파일 많은 순</option>
+        </select>
+      </div>
+
+      <div id="folderGrid" class="folder-grid"></div>
+    </section>
+
+    <!-- 3. 최근 업데이트 & 4. 백업 상태 뷰 -->
+    <section class="split-grid" aria-label="최근 업데이트 및 백업 상태">
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">최근 업데이트 (<span id="updateCount">10</span>건)</h2>
+          <span class="section-sub">행 클릭 시 소속 폴더 상세 열림</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>날짜</th>
+                <th>폴더</th>
+                <th>작업 / 파일명</th>
+              </tr>
+            </thead>
+            <tbody id="updatesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">백업 상태 점검</h2>
+          <span class="section-sub">O 2 · 주의 2 · X 2</span>
+        </div>
+        <ul class="status-list" id="backupStatusList"></ul>
+      </div>
+    </section>
+
+    <!-- 5. 백업 가이드 & 폴더 규칙 -->
+    <section class="split-grid reverse" aria-label="백업 실행 가이드 및 폴더 규칙">
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">백업 정기 체크리스트</h2>
+          <span class="section-sub">브라우저에 체크 상태 저장</span>
+        </div>
+        <ul class="checklist" id="checklistEl"></ul>
+        <div class="checklist-footer">
+          <span id="checklistProgress">완료 0 / 5</span>
+          <button type="button" id="resetChecklistBtn" class="btn">체크 초기화</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">폴더 개편·네이밍·등급 규칙</h2>
+          <span class="section-sub">단일 기준표</span>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="naming">네이밍·구조</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="domains">도메인 00~99</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="grades">백업 등급 A/B/C</button>
+        </div>
+
+        <div id="tab-naming" class="tab-panel active">
+          <div class="rule-box">
+            <strong>폴더명:</strong> <span class="mono">NN 도메인</span> (앞 2자리 숫자로 업무 영역 고정)<br />
+            <strong>문서명:</strong> <span class="mono">YYYY-MM-DD_주제_버전</span> (예: <span class="mono">2026-12-12_제안서_v2</span>)<br />
+            <strong>납품본:</strong> 프로젝트 폴더 내 <span class="mono">_납품</span> 하위로 분리하여 최종본만 고정<br />
+            <strong>비공개 분리:</strong> 민감 서류는 전용 비공개 하위로 격리, 공개 목록·대시보드 제외<br />
+            <strong>삭제 유예:</strong> 정리 대상은 <span class="mono">99 아카이브/삭제유예</span>로 이동 후 90일 미열람 시 삭제
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>즉시 정비 항목</th>
+                  <th>현재 문제</th>
+                  <th>조치 방향</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>PC 백업 누락</strong></td>
+                  <td>Eagle 라이브러리만 동기화</td>
+                  <td>작업 폴더·옵시디언 백업 대상 추가</td>
+                </tr>
+                <tr>
+                  <td><strong>2차 사본 부재</strong></td>
+                  <td>드라이브 단일 의존</td>
+                  <td>주 1회 외장하드 등급 A 미러링</td>
+                </tr>
+                <tr>
+                  <td><strong>임시저장 체류</strong></td>
+                  <td>진행 파일이 루트 임시에 혼재</td>
+                  <td>00 인박스 전환 후 주간 분류</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-domains" class="tab-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>코드</th>
+                  <th>개편 도메인</th>
+                  <th>현재 매핑</th>
+                  <th>기본 등급</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">00</td><td>인박스</td><td>임시저장 이관</td><td>B</td></tr>
+                <tr><td class="mono">01</td><td>뉴랑 디자인</td><td>01 뉴랑 디자인_PPT 외주</td><td>A</td></tr>
+                <tr><td class="mono">02</td><td>뉴랑마켓</td><td>02 뉴랑마켓</td><td>A/B</td></tr>
+                <tr><td class="mono">03</td><td>글반장</td><td>99 글반장 (번호 상향)</td><td>A</td></tr>
+                <tr><td class="mono">04</td><td>구직·이력서</td><td>신설 (옵시디언·외부 산재 통합)</td><td>A</td></tr>
+                <tr><td class="mono">20</td><td>피클 리포트</td><td>20 피클 리포트 유지</td><td>B</td></tr>
+                <tr><td class="mono">30</td><td>원본·자산</td><td>폰트·Eagle 라이브러리 등 통합</td><td>A/B</td></tr>
+                <tr><td class="mono">40</td><td>학습</td><td>옵시디언 AI 스터디 연계</td><td>B</td></tr>
+                <tr><td class="mono">90</td><td>공유</td><td>90 공유폴더 유지</td><td>B</td></tr>
+                <tr><td class="mono">99</td><td>아카이브</td><td>기타·외장하드 모음·만화·아트북</td><td>C</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-grades" class="tab-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>등급</th>
+                  <th>대상 자산</th>
+                  <th>보관·백업 기준</th>
+                  <th>주기</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="grade-mark grade-A">등급 A</span></td>
+                  <td>코드·옵시디언 볼트·이력서·납품본</td>
+                  <td>GitHub + 드라이브 + 외장하드 (3중)</td>
+                  <td>주 1회</td>
+                </tr>
+                <tr>
+                  <td><span class="grade-mark grade-B">등급 B</span></td>
+                  <td>리포트·시안·진행 중 작업·공유</td>
+                  <td>드라이브 날짜 폴더 유지 → 90일 후 아카이브</td>
+                  <td>월 1회</td>
+                </tr>
+                <tr>
+                  <td><span class="grade-mark grade-C">등급 C</span></td>
+                  <td>만화·아트북·장기 미사용 개인 파일</td>
+                  <td>드라이브 단일 보관 (외장하드 제외)</td>
+                  <td>분기 점검</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. 상세 드로어 (X 버튼 없음: 스와이프 / 바깥 클릭 / ESC) -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="detailDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div id="drawerGrip" class="drawer-grip-zone">
+      <div class="grip-bar"></div>
+      <div id="gripHint" class="grip-hint">오른쪽으로 스와이프 · 바깥 클릭 · ESC로 닫기</div>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div id="drawerFooter" class="drawer-footer"></div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEYS = {
+        theme: "gd_dash_theme_v1",
+        search: "gd_dash_search_v1",
+        checks: "gd_dash_checks_v1"
+      };
+
+      const FOLDERS = [
+        {
+          id: "1TxpiFKzaAoyIGm_Vj8QH7533Fg7LwMEB",
+          name: "01 뉴랑 디자인_PPT 외주",
+          targetDomain: "01 뉴랑 디자인 (유지)",
+          needsMigration: false,
+          files: 4700,
+          filesLabel: "4,700",
+          subCount: "287폴더",
+          sizeGB: 38.3,
+          sizeLabel: "38.3GB",
+          modified: "2026-12-10",
+          modifiedSort: "2026-12-10",
+          grade: "A",
+          gradeReason: "외주 납품본·견적·포트폴리오 포함 — GitHub/드라이브/외장하드 3중 대상",
+          subfolders: [
+            "견적서 모음 (38)",
+            "폰트 (34)",
+            "2026 디자인·PPT 외주 (22폴더)",
+            "포트폴리오 편집 이미지 (9)",
+            "크몽 상세페이지",
+            "문의 PPT 참고자료"
+          ],
+          recentFiles: [
+            "최근 수정 확인: 2026-12-10 (개별 파일 목록 미집계)"
+          ]
+        },
+        {
+          id: "1VzpNDQXOIW6oTgb8gDZW3XKbvy5NIyGa",
+          name: "02 뉴랑마켓",
+          targetDomain: "02 뉴랑마켓 (유지)",
+          needsMigration: false,
+          files: 441,
+          filesLabel: "441",
+          subCount: "15폴더",
+          sizeGB: 3.3,
+          sizeLabel: "3.3GB",
+          modified: "2026-10-12",
+          modifiedSort: "2026-10-12",
+          grade: "B",
+          gradeReason: "상품 원본·제작 파일은 등급 A 편입 검토, 일반 촬영·운영본은 등급 B",
+          subfolders: [
+            "2025 미니 자석상장 (71)",
+            "상품 촬영 사진",
+            "핀뱃지 제작",
+            "비공개 하위 폴더 (대시보드 미노출)"
+          ],
+          recentFiles: [
+            "최근 수정 확인: 2026-10-12 (개별 파일 목록 미집계)"
+          ]
+        },
+        {
+          id: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC",
+          name: "20 피클 리포트",
+          targetDomain: "20 피클 리포트 (유지 · 90일 아카이브 적용)",
+          needsMigration: false,
+          files: 514,
+          filesLabel: "514",
+          subCount: "30폴더",
+          sizeGB: 0.57,
+          sizeLabel: "570MB",
+          modified: "2026-12-11",
+          modifiedSort: "2026-12-11",
+          grade: "B",
+          gradeReason: "날짜별 작업 폴더 17개 수동 적재 — 90일 경과분 아카이브 이관 규칙 필요",
+          subfolders: [
+            "날짜별 작업 폴더 17개",
+            "2026-12-12_야간_리서치 (2종)",
+            "2026-12-11_문장큐레이션_3안비교",
+            "2026-12-11_취업에이전트_3안비교",
+            "2026-12-11_피클요청진행_3안비교",
+            "2026-12-11_뉴랑_메인_허브",
+            "2026-12-10_인사이트허브",
+            "2026-12-09_경원_카드뉴스2_5차",
+            "2026-12-05_NYPI_발표PPT"
+          ],
+          recentFiles: [
+            "2026-12-12_야간_리서치 (2종)",
+            "2026-12-11_문장큐레이션_3안비교",
+            "2026-12-11_취업에이전트_3안비교",
+            "2026-12-11_피클요청진행_3안비교",
+            "2026-12-11_뉴랑_메인_허브",
+            "2026-12-10_인사이트허브",
+            "2026-12-09_경원_카드뉴스2_5차",
+            "2026-12-05_NYPI_발표PPT"
+          ]
+        },
+        {
+          id: "19Mx317Q6UhHmE3YKRv9zxQq1gqF7qekl",
+          name: "99 글반장",
+          targetDomain: "개편안 → 03 글반장 (핵심 도메인 승격)",
+          needsMigration: true,
+          files: 11953,
+          filesLabel: "11,953",
+          subCount: "156폴더",
+          sizeGB: 184.7,
+          sizeLabel: "184.7GB",
+          modified: "2026-12-04",
+          modifiedSort: "2026-12-04",
+          grade: "A",
+          gradeReason: "전체 확인 용량의 75% 점유 — PSD 원본·디자인 소스 외장하드 분리 백업 시급",
+          subfolders: [
+            "1. 글반장 jpg (30)",
+            "2. 글반장 PSD (30폴더)",
+            "3. 인스타그램 jpg (30)",
+            "4. 인스타그램 PSD (30)",
+            "5. 글반장 디자인 소스 (161MB)",
+            "글반장 토스 업데이트",
+            "9. 글반장 베타"
+          ],
+          recentFiles: [
+            "최근 수정 확인: 2026-12-04 (개별 파일 목록 미집계)"
+          ]
+        },
+        {
+          id: "1JTzbSm0yMTZ8pdzP4GqyTaFbKboss-F_",
+          name: "99 옵시디언",
+          targetDomain: "볼트 유지 · 구직 노트는 04 구직·이력서 연계",
+          needsMigration: true,
+          files: 1169,
+          filesLabel: "1,169",
+          subCount: "59폴더",
+          sizeGB: 0.096,
+          sizeLabel: "96MB",
+          modified: "2026-12-06",
+          modifiedSort: "2026-12-06",
+          grade: "A",
+          gradeReason: "DriveSync 양방향 동기화 중 — 동기화 오삭제 대비 주 1회 외장하드 스냅샷 필요",
+          subfolders: [
+            "10 일상의 기록 (2007~2026 일기·노트)",
+            "20 업무",
+            "30 백과사전",
+            "40 AI 스터디",
+            "98 첨부파일 (48)",
+            "취업 정보",
+            "Clippings",
+            "99 템플릿",
+            ".obsidian"
+          ],
+          recentFiles: [
+            "최근 수정 확인: 2026-12-06 (DriveSync 양방향)"
+          ]
+        },
+        {
+          id: "18Wm9fkQk8AMkgGrIk3HJYvf3mg5EBlrE",
+          name: "기타",
+          targetDomain: "개편안 → 99 아카이브 통합 및 정리",
+          needsMigration: true,
+          files: 60,
+          filesLabel: "60",
+          subCount: "12폴더",
+          sizeGB: 19.4,
+          sizeLabel: "19.4GB",
+          modified: "2026-11-24",
+          modifiedSort: "2026-11-24",
+          grade: "C",
+          gradeReason: "개인 작업(2027년 삭제 예정)·포맷 설정 포함 — 비공개 하위 분리 유지",
+          subfolders: [
+            "개인 디자인 작업 (2027년까지 미열람 시 삭제 예정)",
+            "2026-08-27 컴퓨터 포맷 설정",
+            "비공개 하위 폴더 (대시보드 미노출)"
+          ],
+          recentFiles: [
+            "최근 수정 확인: 2026-11-24 (개별 파일 목록 미집계)"
+          ]
+        },
+        {
+          id: "18ysI5jTseujn6A4Uy_Hf9H3ROHg6rh7E",
+          name: "임시저장",
+          targetDomain: "개편안 → 00 인박스 전환",
+          needsMigration: true,
+          files: 17,
+          filesLabel: "17",
+          subCount: "2폴더",
+          sizeGB: 0.041,
+          sizeLabel: "41MB",
+          modified: "2026-12-10",
+          modifiedSort: "2026-12-10",
+          grade: "B",
+          gradeReason: "단기 작업 대기 공간 — 주 1회 01/20 등 정규 도메인으로 비우기",
+          subfolders: [
+            "경원사회복지회 카드뉴스",
+            "GD 파트너 세션 PPTX/PDF"
+          ],
+          recentFiles: [
+            "경원사회복지회 카드뉴스 (2026-12-10)",
+            "GD 파트너 세션 PPTX/PDF (2026-12-10)"
+          ]
+        },
+        {
+          id: "10DKsyYJPpmDqSBl7ny8Fyhcf9ZwZ17ff",
+          name: "90 공유폴더",
+          targetDomain: "90 공유 (유지)",
+          needsMigration: false,
+          files: 1,
+          filesLabel: "1",
+          subCount: "1폴더",
+          sizeGB: 0.002,
+          sizeLabel: "2MB",
+          modified: "2026-10-08",
+          modifiedSort: "2026-10-08",
+          grade: "B",
+          gradeReason: "외부 공유 전용 — 권한 만료 점검 대상",
+          subfolders: [
+            "캘린더"
+          ],
+          recentFiles: [
+            "캘린더 (2026-10-08)"
+          ]
+        },
+        {
+          id: "1wnfZUrW9S_Mjof9fR8PefVDFUJs7gwdX",
+          name: "외장하드_파일 모음",
+          targetDomain: "개편안 → 99 아카이브 통합",
+          needsMigration: true,
+          files: 18,
+          filesLabel: "18",
+          subCount: "13",
+          sizeGB: 0.0002,
+          sizeLabel: "183KB",
+          modified: "2026-08-30",
+          modifiedSort: "2026-08-30",
+          grade: "C",
+          gradeReason: "개인 아카이브 — 분기 인벤토리 대조 시 중복·용량 확인 필요",
+          subfolders: [
+            "개인 아카이브 (하위 상세 미집계)"
+          ],
+          recentFiles: [
+            "2026-08~10 이후 변경 없음"
+          ]
+        },
+        {
+          id: "1TECguyVA3s_x7rlXTmSaEO0MHdsImf_W",
+          name: "만화",
+          targetDomain: "개편안 → 99 아카이브 통합",
+          needsMigration: true,
+          files: 367,
+          filesLabel: "367",
+          subCount: "11",
+          sizeGB: 14,
+          sizeLabel: "약 14GB",
+          modified: "2026-08~10 이후 무변경",
+          modifiedSort: "2026-09-01",
+          grade: "C",
+          gradeReason: "드라이브 단일 보관 대상 (외장하드 백업 제외)",
+          subfolders: [
+            "개인 아카이브 (하위 상세 미집계)"
+          ],
+          recentFiles: [
+            "2026-08~10 이후 변경 없음"
+          ]
+        },
+        {
+          id: "1gvTOvHKLQ7aH26zcCj-5wHRA5aMYCq5w",
+          name: "아트북 자료",
+          targetDomain: "개편안 → 99 아카이브 통합",
+          needsMigration: true,
+          files: 256,
+          filesLabel: "256",
+          subCount: "4",
+          sizeGB: 2,
+          sizeLabel: "약 2GB",
+          modified: "2026-08~10 이후 무변경",
+          modifiedSort: "2026-09-01",
+          grade: "C",
+          gradeReason: "드라이브 단일 보관 대상 (외장하드 백업 제외)",
+          subfolders: [
+            "개인 아카이브 (하위 상세 미집계)"
+          ],
+          recentFiles: [
+            "2026-08~10 이후 변경 없음"
+          ]
+        }
+      ];
+
+      const RECENT_UPDATES = [
+        { date: "2026-12-12", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-12_야간_리서치 (2종)" },
+        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-11_문장큐레이션_3안비교" },
+        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-11_취업에이전트_3안비교" },
+        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-11_피클요청진행_3안비교" },
+        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-11_뉴랑_메인_허브" },
+        { date: "2026-12-10", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-10_인사이트허브" },
+        { date: "2026-12-10", folderId: "18ysI5jTseujn6A4Uy_Hf9H3ROHg6rh7E", folderName: "임시저장", file: "경원사회복지회 카드뉴스" },
+        { date: "2026-12-10", folderId: "18ysI5jTseujn6A4Uy_Hf9H3ROHg6rh7E", folderName: "임시저장", file: "GD 파트너 세션 PPTX/PDF" },
+        { date: "2026-12-09", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-09_경원_카드뉴스2_5차" },
+        { date: "2026-12-05", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-05_NYPI_발표PPT" }
+      ];
+
+      const BACKUP_STATUS = [
+        {
+          state: "O",
+          label: "O",
+          title: "GitHub 공개 리포 8개",
+          desc: "Pages 사이트 코드 및 커밋 이력 버전 관리 정상 동작."
+        },
+        {
+          state: "O",
+          label: "O",
+          title: "옵시디언 DriveSync",
+          desc: "PC·모바일 ↔ /99 옵시디언 양방향 오토싱크 동작 중."
+        },
+        {
+          state: "warn",
+          label: "주의",
+          title: "20 피클 리포트 적재",
+          desc: "날짜별 폴더 17개 수동 적재 중. 90일 경과 아카이브 규칙 미적용."
+        },
+        {
+          state: "warn",
+          label: "주의",
+          title: "PC 백업 (내 컴퓨터)",
+          desc: "Eagle 라이브러리(이미지 폴더 약 6,950개)만 동기화. 옵시디언·작업 폴더 누락."
+        },
+        {
+          state: "X",
+          label: "X",
+          title: "외장하드 2차 사본",
+          desc: "구글 드라이브 밖 물리 사본 없음. 계정·동기화 오류 시 단일 장애점."
+        },
+        {
+          state: "X",
+          label: "X",
+          title: "복원 테스트·인벤토리 대조",
+          desc: "월간 복원 검증, 분기 인벤토리 대조, 삭제 유예 규칙 모두 미실시."
+        }
+      ];
+
+      const CHECKLIST_ITEMS = [
+        { id: "wk_a", cycle: "주간 (매주 일요일)", text: "등급 A(코드·옵시디언·이력서·납품본) 외장하드 증분 복사" },
+        { id: "wk_inbox", cycle: "주간 (매주 일요일)", text: "임시저장(00 인박스) 체류 파일을 정규 도메인 폴더로 분류" },
+        { id: "mo_restore", cycle: "월간 (매월 1일)", text: "외장하드·드라이브 무작위 파일 3건 실제 열기 복원 테스트" },
+        { id: "mo_archive", cycle: "월간 (매월 1일)", text: "20 피클 리포트 90일 경과 폴더를 99 아카이브로 이관" },
+        { id: "qt_inventory", cycle: "분기 (3·6·9·12월)", text: "폴더 인벤토리·용량 대조 및 삭제 유예(90일 미열람) 항목 정리" }
+      ];
+
+      const state = {
+        search: "",
+        filter: "all",
+        sort: "default",
+        checks: {},
+        activeFolderId: null
+      };
+
+      const el = {
+        html: document.documentElement,
+        searchInput: document.getElementById("searchInput"),
+        clearSearchBtn: document.getElementById("clearSearchBtn"),
+        themeToggle: document.getElementById("themeToggle"),
+        folderCount: document.getElementById("folderCount"),
+        folderGrid: document.getElementById("folderGrid"),
+        sortSelect: document.getElementById("sortSelect"),
+        updateCount: document.getElementById("updateCount"),
+        updatesBody: document.getElementById("updatesBody"),
+        backupStatusList: document.getElementById("backupStatusList"),
+        checklistEl: document.getElementById("checklistEl"),
+        checklistProgress: document.getElementById("checklistProgress"),
+        resetChecklistBtn: document.getElementById("resetChecklistBtn"),
+        drawerBackdrop: document.getElementById("drawerBackdrop"),
+        detailDrawer: document.getElementById("detailDrawer"),
+        drawerGrip: document.getElementById("drawerGrip"),
+        gripHint: document.getElementById("gripHint"),
+        drawerBody: document.getElementById("drawerBody"),
+        drawerFooter: document.getElementById("drawerFooter")
+      };
+
+      function safeRead(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeWrite(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {
+          /* ignore storage quota or private mode errors */
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">")
+          .replace(/"/g, """)
+          .replace(/'/g, "'");
+      }
+
+      function driveUrl(id) {
+        return "https://drive.google.com/drive/folders/" + encodeURIComponent(id);
+      }
+
+      /* Theme */
+      function applyTheme(theme) {
+        const next = theme === "dark" ? "dark" : "light";
+        el.html.setAttribute("data-theme", next);
+        el.themeToggle.textContent = next === "dark" ? "라이트 모드" : "다크 모드";
+        safeWrite(STORAGE_KEYS.theme, next);
+      }
+
+      /* Render Folders */
+      function getFilteredFolders() {
+        const q = state.search.trim().toLowerCase();
+        let list = FOLDERS.filter(function (f) {
+          if (state.filter === "migrate" && !f.needsMigration) return false;
+          if ((state.filter === "A" || state.filter === "B" || state.filter === "C") && f.grade !== state.filter) return false;
+          if (!q) return true;
+          const hay = [
+            f.name,
+            f.targetDomain,
+            f.modified,
+            f.grade,
+            f.subfolders.join(" "),
+            f.recentFiles.join(" ")
+          ].join(" ").toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        if (state.sort === "size") {
+          list = list.slice().sort(function (a, b) { return b.sizeGB - a.sizeGB; });
+        } else if (state.sort === "recent") {
+          list = list.slice().sort(function (a, b) { return b.modifiedSort.localeCompare(a.modifiedSort); });
+        } else if (state.sort === "files") {
+          list = list.slice().sort(function (a, b) { return b.files - a.files; });
+        }
+        return list;
+      }
+
+      function renderFolders() {
+        const list = getFilteredFolders();
+        el.folderCount.textContent = String(list.length);
+
+        if (list.length === 0) {
+          el.folderGrid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">조건에 맞는 폴더가 없습니다. 검색어나 필터를 조정하세요.</div>';
+          return;
+        }
+
+        el.folderGrid.innerHTML = list.map(function (f) {
+          const subPreview = f.subfolders.slice(0, 3).join(" · ");
+          return (
+            '<article class="folder-card" data-folder-id="' + escapeHtml(f.id) + '" tabindex="0" role="button" aria-label="' + escapeHtml(f.name) + ' 상세 열기">' +
+              '<div class="card-top">' +
+                '<div class="card-title-wrap">' +
+                  '<h3 class="card-name">' + escapeHtml(f.name) + '</h3>' +
+                  '<div class="card-target">' + escapeHtml(f.targetDomain) + '</div>' +
+                '</div>' +
+                '<span class="grade-mark grade-' + escapeHtml(f.grade) + '">등급 ' + escapeHtml(f.grade) + '</span>' +
+              '</div>' +
+              '<div class="card-metrics">' +
+                '<div class="metric-cell"><span class="metric-k">파일</span><span class="metric-v">' + escapeHtml(f.filesLabel) + '</span></div>' +
+                '<div class="metric-cell"><span class="metric-k">용량</span><span class="metric-v">' + escapeHtml(f.sizeLabel) + '</span></div>' +
+                '<div class="metric-cell"><span class="metric-k">최근 수정</span><span class="metric-v">' + escapeHtml(f.modified.replace("2026-", "").replace(" 이후 무변경", "")) + '</span></div>' +
+              '</div>' +
+              '<p class="card-subfolders">' + escapeHtml(subPreview) + '</p>' +
+              '<div class="card-actions">' +
+                '<a class="card-action-link" href="' + driveUrl(f.id) + '" target="_blank" rel="noopener noreferrer" data-stop-card="true">드라이브 열기</a>' +
+                '<button type="button" class="card-detail-btn" data-open-detail="' + escapeHtml(f.id) + '">상세</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      /* Render Updates */
+      function renderUpdates() {
+        const q = state.search.trim().toLowerCase();
+        const rows = RECENT_UPDATES.filter(function (u) {
+          if (!q) return true;
+          return (u.date + " " + u.folderName + " " + u.file).toLowerCase().indexOf(q) !== -1;
+        });
+
+        el.updateCount.textContent = String(rows.length);
+
+        if (rows.length === 0) {
+          el.updatesBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:24px;">검색 조건에 맞는 최근 업데이트가 없습니다.</td></tr>';
+          return;
+        }
+
+        el.updatesBody.innerHTML = rows.map(function (u) {
+          return (
+            '<tr class="update-row" data-folder-id="' + escapeHtml(u.folderId) + '" tabindex="0">' +
+              '<td class="cell-date">' + escapeHtml(u.date) + '</td>' +
+              '<td class="cell-folder">' + escapeHtml(u.folderName) + '</td>' +
+              '<td class="cell-file">' + escapeHtml(u.file) + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      /* Render Backup Status */
+      function renderBackupStatus() {
+        el.backupStatusList.innerHTML = BACKUP_STATUS.map(function (item) {
+          return (
+            '<li class="status-item">' +
+              '<span class="status-badge status-' + escapeHtml(item.state) + '">' + escapeHtml(item.label) + '</span>' +
+              '<div>' +
+                '<div class="status-title">' + escapeHtml(item.title) + '</div>' +
+                '<div class="status-desc">' + escapeHtml(item.desc) + '</div>' +
+              '</div>' +
+            '</li>'
+          );
+        }).join("");
+      }
+
+      /* Render Checklist */
+      function renderChecklist() {
+        let doneCount = 0;
+        el.checklistEl.innerHTML = CHECKLIST_ITEMS.map(function (item) {
+          const checked = Boolean(state.checks[item.id]);
+          if (checked) doneCount += 1;
+          return (
+            '<li>' +
+              '<label class="check-row' + (checked ? ' done' : '') + '">' +
+                '<input type="checkbox" data-check-id="' + escapeHtml(item.id) + '"' + (checked ? ' checked' : '') + ' />' +
+                '<span class="check-text">' +
+                  '<span class="check-cycle">' + escapeHtml(item.cycle) + '</span>' +
+                  '<span class="check-label">' + escapeHtml(item.text) + '</span>' +
+                '</span>' +
+              '</label>' +
+            '</li>'
+          );
+        }).join("");
+        el.checklistProgress.textContent = "완료 " + doneCount + " / " + CHECKLIST_ITEMS.length;
+      }
+
+      /* Drawer Open / Close */
+      function isMobileViewport() {
+        return window.matchMedia("(max-width: 767px)").matches;
+      }
+
+      function updateGripHint() {
+        el.gripHint.textContent = isMobileViewport()
+          ? "아래로 스와이프 · 바깥 클릭으로 닫기"
+          : "오른쪽으로 스와이프 · 바깥 클릭 · ESC로 닫기";
+      }
+
+      function openDrawer(folderId) {
+        const f = FOLDERS.find(function (item) { return item.id === folderId; });
+        if (!f) return;
+
+        state.activeFolderId = folderId;
+        updateGripHint();
+
+        el.drawerBody.innerHTML =
+          '<div class="drawer-header-block">' +
+            '<div><span class="grade-mark grade-' + escapeHtml(f.grade) + '">백업 등급 ' + escapeHtml(f.grade) + '</span></div>' +
+            '<h2 id="drawerTitle" class="drawer-title">' + escapeHtml(f.name) + '</h2>' +
+            '<div class="drawer-subtitle">' + escapeHtml(f.targetDomain) + '</div>' +
+          '</div>' +
+          '<div class="drawer-metrics">' +
+            '<div class="drawer-metric-box"><div class="metric-k">파일 수</div><div class="metric-v">' + escapeHtml(f.filesLabel) + '</div></div>' +
+            '<div class="drawer-metric-box"><div class="metric-k">하위 폴더</div><div class="metric-v">' + escapeHtml(f.subCount) + '</div></div>' +
+            '<div class="drawer-metric-box"><div class="metric-k">용량</div><div class="metric-v">' + escapeHtml(f.sizeLabel) + '</div></div>' +
+            '<div class="drawer-metric-box"><div class="metric-k">최근 수정</div><div class="metric-v">' + escapeHtml(f.modified) + '</div></div>' +
+          '</div>' +
+          '<div>' +
+            '<h3 class="drawer-section-title">백업 기준</h3>' +
+            '<div class="rule-box" style="margin:0;">' + escapeHtml(f.gradeReason) + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<h3 class="drawer-section-title">하위 폴더 구성</h3>' +
+            '<ul class="drawer-list">' +
+              f.subfolders.map(function (sf) { return '<li>' + escapeHtml(sf) + '</li>'; }).join("") +
+            '</ul>' +
+          '</div>' +
+          '<div>' +
+            '<h3 class="drawer-section-title">최근 확인 파일·항목</h3>' +
+            '<ul class="drawer-list">' +
+              f.recentFiles.map(function (rf) { return '<li>' + escapeHtml(rf) + '</li>'; }).join("") +
+            '</ul>' +
+          '</div>';
+
+        el.drawerFooter.innerHTML =
+          '<a class="btn btn-primary" href="' + driveUrl(f.id) + '" target="_blank" rel="noopener noreferrer">구글 드라이브에서 열기</a>';
+
+        el.drawerBody.scrollTop = 0;
+        el.detailDrawer.style.transform = "";
+        el.drawerBackdrop.classList.add("open");
+        el.drawerBackdrop.setAttribute("aria-hidden", "false");
+        el.detailDrawer.classList.add("open");
+        el.detailDrawer.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrawer() {
+        if (!state.activeFolderId) return;
+        state.activeFolderId = null;
+        el.detailDrawer.classList.remove("dragging");
+        el.detailDrawer.style.transform = "";
+        el.drawerBackdrop.classList.remove("open");
+        el.drawerBackdrop.setAttribute("aria-hidden", "true");
+        el.detailDrawer.classList.remove("open");
+        el.detailDrawer.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      /* Swipe to Close (Desktop: right drag, Mobile: down drag) */
+      (function bindSwipe() {
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let delta = 0;
+        let mobileMode = false;
+
+        function onStart(clientX, clientY, target) {
+          if (!state.activeFolderId) return;
+          mobileMode = isMobileViewport();
+          const inGrip = el.drawerGrip.contains(target);
+          if (mobileMode && !inGrip && el.drawerBody.scrollTop > 0) return;
+          dragging = true;
+          startX = clientX;
+          startY = clientY;
+          delta = 0;
+        }
+
+        function onMove(clientX, clientY, ev) {
+          if (!dragging) return;
+          const dx = clientX - startX;
+          const dy = clientY - startY;
+
+          if (mobileMode) {
+            if (dy > 8 && Math.abs(dy) > Math.abs(dx)) {
+              delta = dy;
+              el.detailDrawer.classList.add("dragging");
+              el.detailDrawer.style.transform = "translateY(" + delta + "px)";
+              if (ev && ev.cancelable) ev.preventDefault();
+            }
+          } else {
+            if (dx > 8 && Math.abs(dx) > Math.abs(dy)) {
+              delta = dx;
+              el.detailDrawer.classList.add("dragging");
+              el.detailDrawer.style.transform = "translateX(" + delta + "px)";
+              if (ev && ev.cancelable) ev.preventDefault();
+            }
+          }
+        }
+
+        function onEnd() {
+          if (!dragging) return;
+          dragging = false;
+          el.detailDrawer.classList.remove("dragging");
+          if (delta > 84) {
+            closeDrawer();
+          } else {
+            el.detailDrawer.style.transform = "";
+          }
+          delta = 0;
+        }
+
+        el.detailDrawer.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          if (e.target.closest("a, button")) return;
+          onStart(e.clientX, e.clientY, e.target);
+        });
+
+        window.addEventListener("pointermove", function (e) {
+          onMove(e.clientX, e.clientY, e);
+        });
+
+        window.addEventListener("pointerup", onEnd);
+        window.addEventListener("pointercancel", onEnd);
+      })();
+
+      /* Event Bindings */
+      el.themeToggle.addEventListener("click", function () {
+        const curr = el.html.getAttribute("data-theme");
+        applyTheme(curr === "dark" ? "light" : "dark");
+      });
+
+      function syncSearchUI() {
+        el.clearSearchBtn.classList.toggle("visible", state.search.length > 0);
+        renderFolders();
+        renderUpdates();
+      }
+
+      el.searchInput.addEventListener("input", function (e) {
+        state.search = e.target.value;
+        safeWrite(STORAGE_KEYS.search, state.search);
+        syncSearchUI();
+      });
+
+      el.clearSearchBtn.addEventListener("click", function () {
+        state.search = "";
+        el.searchInput.value = "";
+        safeWrite(STORAGE_KEYS.search, "");
+        syncSearchUI();
+        el.searchInput.focus();
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.filter = btn.getAttribute("data-filter");
+          renderFolders();
+        });
+      });
+
+      el.sortSelect.addEventListener("change", function (e) {
+        state.sort = e.target.value;
+        renderFolders();
+      });
+
+      el.folderGrid.addEventListener("click", function (e) {
+        if (e.target.closest('[data-stop-card="true"]')) return;
+        const card = e.target.closest(".folder-card");
+        if (card) openDrawer(card.getAttribute("data-folder-id"));
+      });
+
+      el.folderGrid.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          const card = e.target.closest(".folder-card");
+          if (card && !e.target.closest("a, button")) {
+            e.preventDefault();
+            openDrawer(card.getAttribute("data-folder-id"));
+          }
+        }
+      });
+
+      el.updatesBody.addEventListener("click", function (e) {
+        const row = e.target.closest(".update-row");
+        if (row) openDrawer(row.getAttribute("data-folder-id"));
+      });
+
+      el.updatesBody.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          const row = e.target.closest(".update-row");
+          if (row) {
+            e.preventDefault();
+            openDrawer(row.getAttribute("data-folder-id"));
+          }
+        }
+      });
+
+      el.checklistEl.addEventListener("change", function (e) {
+        const id = e.target.getAttribute("data-check-id");
+        if (!id) return;
+        state.checks[id] = e.target.checked;
+        safeWrite(STORAGE_KEYS.checks, JSON.stringify(state.checks));
+        renderChecklist();
+      });
+
+      el.resetChecklistBtn.addEventListener("click", function () {
+        state.checks = {};
+        safeWrite(STORAGE_KEYS.checks, "{}");
+        renderChecklist();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          document.querySelectorAll(".tab-panel").forEach(function (panel) {
+            panel.classList.toggle("active", panel.id === "tab-" + target);
+          });
+        });
+      });
+
+      el.drawerBackdrop.addEventListener("click", closeDrawer);
+
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeDrawer();
+      });
+
+      window.addEventListener("resize", updateGripHint);
+
+      /* Init */
+      const savedTheme = safeRead(STORAGE_KEYS.theme, "light");
+      applyTheme(savedTheme);
+
+      state.search = safeRead(STORAGE_KEYS.search, "");
+      el.searchInput.value = state.search;
+
+      try {
+        state.checks = JSON.parse(safeRead(STORAGE_KEYS.checks, "{}")) || {};
+      } catch (e) {
+        state.checks = {};
+      }
+
+      renderBackupStatus();
+      renderChecklist();
+      syncSearchUI();
+    })();
+  </script>
+</body>
+</html>

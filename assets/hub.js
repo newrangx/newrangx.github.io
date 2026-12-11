@@ -95,6 +95,17 @@
       locked: false
     },
     {
+      id: 'drivehub',
+      name: '드라이브 폴더·백업',
+      url: 'https://newrangx.github.io/projects/drive-hub/',
+      desc: '드라이브 폴더 11개와 백업 상태를 3안으로 비교',
+      badge: '내부 도구',
+      cat: '업무',
+      tone: 't-blue',
+      mono: '드',
+      locked: false
+    },
+    {
       id: 'quotecurator',
       name: '글반장 문장 큐레이터',
       url: 'https://newrangx.github.io/quote-curation-board/',

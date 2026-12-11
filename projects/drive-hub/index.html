@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구글 드라이브 폴더·백업 대시보드 · 3안 비교</title>
+<style>
+  :root{
+    --bg:#0F1214; --panel:#171B1E; --line:#2A3136; --text:#E9EDEF; --muted:#98A2A9; --accent:#F0B429;
+    --sans:Pretendard,system-ui,-apple-system,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55}
+  .wrap{max-width:1200px;margin:0 auto;padding:56px 28px 80px}
+  h1{font-size:34px;line-height:1.25;margin:0 0 10px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:17px;margin:0 0 8px}
+  .meta{color:#6E7880;font-size:15px;margin:0 0 40px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  a.card{display:flex;flex-direction:column;gap:14px;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:inherit;text-decoration:none}
+  a.card:hover{border-color:var(--accent)}
+  .who{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .who b{font-size:22px;letter-spacing:-.01em}
+  .badge{font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .concept{font-size:18px;font-weight:700;line-height:1.4;margin:0}
+  .desc{font-size:15.5px;color:var(--muted);margin:0}
+  ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+  li{font-size:15px;color:#C3CBD1;padding-left:14px;position:relative}
+  li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .open{margin-top:auto;font-weight:750;color:var(--accent);font-size:16px}
+  .note{margin-top:44px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .note h2{font-size:19px;margin:0 0 10px}
+  .note p{margin:0 0 8px;color:var(--muted);font-size:15.5px}
+  .note b{color:var(--text)}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}.wrap{padding:32px 18px 56px}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>구글 드라이브 폴더·백업 대시보드 · 3안 비교</h1>
+  <p class="sub">같은 드라이브 조회 데이터(2026-12-12 00:50)와 같은 UX 전제(스와이프 닫기, 큰 글씨·큰 버튼, 라이트/다크, PC 1440px 우선)로 세 AI가 각자 설계했습니다.</p>
+  <p class="meta">폴더 11개 · 확인 용량 246GB · A등급 6개 중 2차 사본 2개</p>
+
+  <div class="grid">
+    <a class="card" href="gemini.html">
+      <div class="who"><b>Gemini 안</b><span class="badge">개념 A</span></div>
+      <p class="concept">무장식 인벤토리 콘솔</p>
+      <p class="desc">용량 점유 바와 등급 필터로 구조를 먼저 읽게 만든 보드. 라이트 기본.</p>
+      <ul>
+        <li>KPI 4칸 + 용량 비중 스트립</li>
+        <li>폴더 카드 3열 · 등급 필터 · 정렬</li>
+        <li>개편 도메인(00~99) 표를 화면에 내장</li>
+        <li>드로어는 오른쪽 스와이프·바깥 클릭·ESC</li>
+      </ul>
+      <span class="open">gemini.html 열기 →</span>
+    </a>
+
+    <a class="card" href="muse.html">
+      <div class="who"><b>Muse 안</b><span class="badge">개념 B</span></div>
+      <p class="concept">위험 먼저 보이는 운영판</p>
+      <p class="desc">목록보다 위험을 위에 두고, 폴더마다 다음 조치 한 줄을 붙인 구조. 라이트 기본.</p>
+      <ul>
+        <li>요약 4칸 + 상단 위험 배너</li>
+        <li>폴더 카드 3열 · 최근순/용량순/이름순</li>
+        <li>백업 상태를 동기화와 백업으로 구분</li>
+        <li>주간·월간·분기 가이드 분리</li>
+      </ul>
+      <span class="open">muse.html 열기 →</span>
+    </a>
+
+    <a class="card" href="pickle.html">
+      <div class="who"><b>Pickle 안</b><span class="badge">개념 C</span></div>
+      <p class="concept">검색·점검이 붙은 작업 콘솔</p>
+      <p class="desc">폴더·최근 파일을 한 입력으로 걸러내고, 주간 체크를 화면에서 지우는 콘솔. 다크 기본.</p>
+      <ul>
+        <li>요약 4칸 + 검색 즉시 필터</li>
+        <li>폴더 카드 2열 · 용량 비중 바</li>
+        <li>우측에 백업 상태 · 이번 주 체크</li>
+        <li>구조 위험 5개를 마지막에 명시</li>
+      </ul>
+      <span class="open">pickle.html 열기 →</span>
+    </a>
+  </div>
+
+  <div class="note">
+    <h2>읽는 법</h2>
+    <p><b>공통</b> — 미사여구·감정어 없음, 외부 CDN·웹폰트·이미지 요청 없음(각 단일 파일), 좌측 세로 띠 없음, 상세는 스와이프·바깥 클릭·ESC로 닫힘.</p>
+    <p><b>데이터</b> — 폴더 11개, 파일 수·용량·최근 수정일은 드라이브 읽기 조회 결과다. 민감 서류(증빙·계약·생활 서류)는 이름만 표기하고 링크·상세를 넣지 않았다.</p>
+    <p><b>차이</b> — Gemini는 구조 개편안(00~99 표)을 화면 안에 넣었고, Muse는 위험과 다음 조치를 앞세웠고, Pickle은 검색과 체크리스트를 조작 중심에 두었다. 세 안 모두 폴더를 누르면 상세가 열린다.</p>
+  </div>
+</div>
+</body>
+</html>

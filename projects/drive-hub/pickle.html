@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>드라이브 콘솔 · 피클 안</title>
+<style>
+  :root{
+    --bg:#0D1113; --panel:#151B1E; --panel2:#1B2226; --line:#283136; --line2:#3A454C;
+    --text:#E9EEF0; --muted:#9BA6AD; --dim:#6F7B83;
+    --acc:#F0B429; --acc-ink:#161006;
+    --ok:#3ECF8E; --warn:#F0B429; --none:#FF6B5E; --info:#7FB0FF;
+    --sans:Pretendard,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --r:10px;
+  }
+  html[data-theme="light"]{
+    --bg:#F1F3F4; --panel:#FFFFFF; --panel2:#F6F7F8; --line:#DDE2E5; --line2:#C6CED4;
+    --text:#101619; --muted:#5A656C; --dim:#7A858C;
+    --acc:#A86500; --acc-ink:#FFFFFF;
+    --ok:#0E7C57; --warn:#9A6400; --none:#B7291C; --info:#2557B5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,ul,ol{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .num{font-variant-numeric:tabular-nums;font-family:var(--mono)}
+
+  /* 상단 바 */
+  .topbar{
+    position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;
+    padding:14px 28px;background:color-mix(in srgb,var(--bg) 90%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:baseline;gap:10px;font-size:19px;font-weight:750;letter-spacing:-.01em;white-space:nowrap}
+  .brand b{color:var(--acc)}
+  .brand span{font-size:14px;font-weight:500;color:var(--dim)}
+  .searchwrap{position:relative;flex:1;max-width:520px;margin-left:auto}
+  .searchwrap input{
+    width:100%;height:46px;padding:0 16px 0 44px;border-radius:var(--r);
+    border:1px solid var(--line2);background:var(--panel);color:var(--text);font-size:16px;
+  }
+  .searchwrap input:focus{outline:2px solid var(--acc);outline-offset:1px}
+  .searchwrap svg{position:absolute;left:14px;top:13px;width:20px;height:20px;stroke:var(--dim);fill:none;stroke-width:2}
+  .btn{
+    height:46px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line2);
+    background:var(--panel);display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:650;white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--muted)}
+  .btn-acc{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+
+  main{max-width:1440px;margin:0 auto;padding:22px 28px 72px}
+
+  /* 요약 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+  .stat .k{font-size:14px;color:var(--muted);font-weight:600}
+  .stat .v{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:6px;line-height:1.1}
+  .stat .v small{font-size:16px;font-weight:650;color:var(--muted);margin-left:4px}
+  .stat .s{font-size:14px;color:var(--dim);margin-top:6px}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+
+  .sectionhead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px}
+  .sectionhead h2{font-size:20px;font-weight:750;letter-spacing:-.01em}
+  .sectionhead .meta{font-size:14px;color:var(--dim)}
+  .seg{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+  .seg button{height:40px;padding:0 14px;font-size:15px;font-weight:650;color:var(--muted);background:var(--panel)}
+  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--text)}
+
+  /* 폴더 카드 */
+  .folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .fcard{
+    text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+    padding:16px 18px;display:flex;flex-direction:column;gap:10px;transition:border-color .12s;
+  }
+  .fcard:hover{border-color:var(--line2)}
+  .fcard:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .frow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .fname{font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.3}
+  .frole{font-size:14px;color:var(--muted);margin-top:3px}
+  .grade{
+    flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+    font-size:14px;font-weight:800;font-family:var(--mono);
+    border:1px solid var(--line2);color:var(--muted);
+  }
+  .grade[data-g="A"]{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+  .grade[data-g="B"]{color:var(--info);border-color:color-mix(in srgb,var(--info) 40%,transparent)}
+  .fmeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--muted)}
+  .fmeta b{color:var(--text);font-weight:700}
+  .bar{height:5px;border-radius:3px;background:var(--panel2);overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+
+  /* 사이드 */
+  .side{display:flex;flex-direction:column;gap:18px;position:sticky;top:88px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px}
+  .panel h3{font-size:17px;font-weight:750;margin-bottom:12px;letter-spacing:-.01em}
+  .brow{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+  .brow:first-of-type{border-top:0}
+  .dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:7px;background:var(--dim)}
+  .dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.none{background:var(--none)}
+  .brow .txt b{display:block;font-weight:700;font-size:15px}
+  .brow .txt span{color:var(--muted);font-size:14px}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+  .check:first-of-type{border-top:0}
+  .check input{appearance:none;flex:none;width:22px;height:22px;border:1.5px solid var(--line2);border-radius:6px;margin:0;cursor:pointer;position:relative;background:var(--panel2)}
+  .check input:checked{background:var(--ok);border-color:var(--ok)}
+  .check input:checked::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .check input:checked+span{color:var(--dim);text-decoration:line-through}
+
+  /* 최근 */
+  .table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .table th,.table td{text-align:left;padding:12px 16px;border-top:1px solid var(--line);font-size:15.5px;vertical-align:top}
+  .table thead th{border-top:0;background:var(--panel2);font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .table td.d{color:var(--muted);white-space:nowrap;font-family:var(--mono);font-size:14.5px}
+  .table td.f{color:var(--muted);white-space:nowrap}
+  .table tr.clickable:hover td{background:var(--panel2);cursor:pointer}
+  .empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:16px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  .kv{display:grid;grid-template-columns:76px 1fr;gap:8px 14px;font-size:15px}
+  .kv dt{color:var(--muted);font-weight:650}
+  .kv dd{margin:0}
+  .gtable{width:100%;border-collapse:collapse;font-size:15px}
+  .gtable th,.gtable td{text-align:left;padding:10px 12px;border-top:1px solid var(--line)}
+  .gtable thead th{border-top:0;color:var(--muted);font-size:13.5px}
+  .gl{font-family:var(--mono);font-weight:800}
+  .gl[data-g="A"]{color:var(--acc)} .gl[data-g="B"]{color:var(--info)} .gl[data-g="C"]{color:var(--dim)}
+  .risk{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:12px}
+  .rcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+  .rcard b{display:block;font-size:15.5px;margin-bottom:6px}
+  .rcard span{font-size:14px;color:var(--muted);line-height:1.45}
+  footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;display:flex;justify-content:space-between;gap:16px}
+
+  /* 드로어 */
+  .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .16s;z-index:40}
+  .backdrop.on{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(560px,92vw);background:var(--bg);
+    border-left:1px solid var(--line2);z-index:41;transform:translateX(102%);
+    transition:transform .22s cubic-bezier(.22,.8,.3,1);display:flex;flex-direction:column;
+  }
+  .drawer.on{transform:none}
+  .drawer.drag{transition:none}
+  .dhead{padding:20px 24px 14px;border-bottom:1px solid var(--line);touch-action:none;cursor:grab}
+  .dhead .k{font-size:13.5px;color:var(--muted);font-weight:650}
+  .dhead h2{font-size:23px;font-weight:800;letter-spacing:-.02em;margin-top:4px;line-height:1.25}
+  .dhead .row{display:flex;gap:10px;margin-top:14px}
+  .dbody{overflow:auto;padding:18px 24px 40px}
+  .dmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .dmeta div{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px}
+  .dmeta .k{font-size:13px;color:var(--dim)}
+  .dmeta .v{font-size:19px;font-weight:750;margin-top:3px;font-family:var(--mono)}
+  .dnote{font-size:15.5px;color:var(--muted);line-height:1.55;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:18px}
+  .dbody h4{font-size:15px;font-weight:750;margin:0 0 8px}
+  .subrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+  .subrow:first-of-type{border-top:0}
+  .subrow .n{color:var(--text)}
+  .subrow .m{color:var(--muted);font-size:14px;white-space:nowrap;font-family:var(--mono)}
+  .hint{margin-top:16px;font-size:13.5px;color:var(--dim)}
+
+  @media (max-width:1180px){
+    .layout{grid-template-columns:1fr}
+    .side{position:static;display:grid;grid-template-columns:1fr 1fr}
+    .risk{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:820px){
+    body{font-size:16px}
+    .topbar{flex-wrap:wrap;padding:12px 16px;gap:10px}
+    .searchwrap{order:3;max-width:none;width:100%;margin-left:0}
+    main{padding:16px}
+    .stats{grid-template-columns:1fr 1fr}
+    .folders{grid-template-columns:1fr}
+    .two{grid-template-columns:1fr}
+    .side{grid-template-columns:1fr}
+    .risk{grid-template-columns:1fr}
+    .stat .v{font-size:27px}
+    footer{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><b>드라이브</b> 콘솔 <span>newrangx@gmail.com</span></div>
+  <div class="searchwrap">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <input id="q" type="search" placeholder="폴더·최근 파일 검색 (이름, 역할, 하위 폴더)" aria-label="검색">
+  </div>
+  <button class="btn" id="theme" aria-label="테마 전환">라이트</button>
+  <a class="btn btn-acc" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">드라이브 열기</a>
+</div>
+
+<main>
+  <section class="stats" id="stats"></section>
+
+  <div class="layout">
+    <div>
+      <div class="sectionhead">
+        <div>
+          <h2>폴더 현황</h2>
+          <div class="meta" id="fmeta">폴더 11 · 확인 용량 246GB · 최근 수정순</div>
+        </div>
+        <div class="seg" role="group" aria-label="정렬">
+          <button data-sort="recent" aria-pressed="true">최근</button>
+          <button data-sort="size" aria-pressed="false">용량</button>
+          <button data-sort="files" aria-pressed="false">파일 수</button>
+        </div>
+      </div>
+      <div class="folders" id="folders"></div>
+    </div>
+
+    <aside class="side">
+      <div class="panel">
+        <h3>백업 상태</h3>
+        <div id="backup"></div>
+      </div>
+      <div class="panel">
+        <h3>이번 주 체크</h3>
+        <div id="weekly"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="sectionhead" style="margin-top:26px">
+    <div>
+      <h2>최근 업데이트</h2>
+      <div class="meta">최근 14일 · 보고용 산출물 위주</div>
+    </div>
+  </div>
+  <table class="table" id="recent">
+    <thead><tr><th style="width:120px">날짜</th><th style="width:190px">폴더</th><th>파일·작업</th><th style="width:110px">형식</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="two">
+    <div class="panel">
+      <h3>백업 등급</h3>
+      <table class="gtable">
+        <thead><tr><th>등급</th><th>대상</th><th>규칙</th></tr></thead>
+        <tbody id="gtable"></tbody>
+      </table>
+      <p class="hint">A등급 6개 중 실제로 다른 매체에 사본이 있는 것은 코드(GitHub)와 볼트(DriveSync) 두 가지다.</p>
+    </div>
+    <div class="panel">
+      <h3>폴더 규칙</h3>
+      <dl class="kv" id="naming"></dl>
+    </div>
+  </div>
+
+  <div class="sectionhead" style="margin-top:26px">
+    <div><h2>지금 구조의 위험</h2><div class="meta">백업 설계에서 먼저 처리할 것</div></div>
+  </div>
+  <div class="risk" id="risks"></div>
+
+  <footer>
+    <span>기준 2026-12-12 01:20 · 드라이브 읽기 조회 결과</span>
+    <span>민감 서류(증빙·계약·생활 서류)는 이름만 표기하고 링크를 만들지 않았다.</span>
+  </footer>
+</main>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="dhead" id="dhead">
+    <div class="k" id="dkicker">폴더</div>
+    <h2 id="dtitle">—</h2>
+    <div class="row">
+      <a class="btn btn-acc" id="dlink" href="#" target="_blank" rel="noopener">드라이브에서 열기</a>
+      <button class="btn" id="dclose">닫기</button>
+    </div>
+  </div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<script id="data" type="application/json">{
+  "updated": "2026-12-12 01:20",
+  "account": "newrangx@gmail.com",
+  "summary": {
+    "folders": 11,
+    "rootFiles": 13,
+    "size": "246GB",
+    "sizeGB": 246.5,
+    "files": 19400,
+    "week": 1271,
+    "month": 1890,
+    "gradeA": 6,
+    "gradeAcopies": 2
+  },
+  "folders": [
+    {
+      "id": "1TxpiFKzaAoyIGm_Vj8QH7533Fg7LwMEB",
+      "name": "01 뉴랑 디자인_PPT 외주",
+      "files": 4700,
+      "dirs": 287,
+      "size": "38.3GB",
+      "sizeGB": 38.3,
+      "latest": "2026-12-10",
+      "grade": "A",
+      "role": "외주 납품 원본·포트폴리오·견적",
+      "note": "납품 원본과 포트폴리오가 한 폴더에 섞여 있고, 견적서와 업체 증빙이 같은 층에 있다.",
+      "sub": [
+        { "name": "2026 디자인·PPT 외주", "files": 0, "dirs": 22, "size": "", "latest": "2026-12-03" },
+        { "name": "견적서 모음", "files": 38, "dirs": 0, "size": "3MB", "latest": "2026-10-08" },
+        { "name": "폰트", "files": 34, "dirs": 2, "size": "123MB", "latest": "2026-12-10" },
+        { "name": "포트폴리오 편집 이미지", "files": 9, "dirs": 2, "size": "128MB", "latest": "2026-10-16" },
+        { "name": "크몽 상세페이지", "files": 0, "dirs": 2, "size": "", "latest": "2026-10-13" },
+        { "name": "문의 PPT 참고자료", "files": 3, "dirs": 0, "size": "126MB", "latest": "2025-11-12" },
+        { "name": "업체 증빙 (비공개)", "files": 6, "dirs": 0, "size": "2MB", "latest": "2026-03-23" }
+      ]
+    },
+    {
+      "id": "1VzpNDQXOIW6oTgb8gDZW3XKbvy5NIyGa",
+      "name": "02 뉴랑마켓",
+      "files": 441,
+      "dirs": 15,
+      "size": "3.3GB",
+      "sizeGB": 3.3,
+      "latest": "2026-10-12",
+      "grade": "B",
+      "role": "상품 촬영·상세페이지·제작 발주",
+      "note": "2025년 미니 자석상장(71개 파일)이 이 폴더 용량의 대부분이다. 10월 이후 새 작업이 없다.",
+      "sub": [
+        { "name": "2025 미니 자석상장", "files": 71, "dirs": 1, "size": "1GB", "latest": "2026-09-30" },
+        { "name": "상품 촬영 사진", "files": 0, "dirs": 6, "size": "", "latest": "2026-08-26" },
+        { "name": "핀뱃지 제작", "files": 0, "dirs": 1, "size": "", "latest": "2026-09-30" },
+        { "name": "운영 서류 (비공개)", "files": 1, "dirs": 1, "size": "174KB", "latest": "2026-10-08" }
+      ]
+    },
+    {
+      "id": "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC",
+      "name": "20 피클 리포트",
+      "files": 514,
+      "dirs": 30,
+      "size": "570MB",
+      "sizeGB": 0.57,
+      "latest": "2026-12-11",
+      "grade": "B",
+      "role": "리포트·시안·배포 스크린샷 적재",
+      "note": "작업일 단위 날짜 폴더 17개. 90일 지난 폴더를 아카이브로 넘기는 규칙이 아직 없다.",
+      "sub": [
+        { "name": "2026-12-12 야간 리서치", "files": 9, "dirs": 2, "size": "", "latest": "2026-12-11" },
+        { "name": "2026-12-11 문장큐레이션 3안", "files": 6, "dirs": 0, "size": "720KB", "latest": "2026-12-11" },
+        { "name": "2026-12-11 취업에이전트 3안", "files": 4, "dirs": 0, "size": "370KB", "latest": "2026-12-11" },
+        { "name": "2026-12-11 피클요청 3안", "files": 4, "dirs": 0, "size": "370KB", "latest": "2026-12-11" },
+        { "name": "2026-12-11 뉴랑 메인 허브", "files": 8, "dirs": 0, "size": "2MB", "latest": "2026-12-10" },
+        { "name": "2026-12-10 인사이트허브", "files": 23, "dirs": 0, "size": "3MB", "latest": "2026-12-10" },
+        { "name": "2026-12-09 경원 카드뉴스 5차", "files": 34, "dirs": 0, "size": "4MB", "latest": "2026-12-08" },
+        { "name": "2026-12-05 NYPI 발표PPT", "files": 55, "dirs": 5, "size": "241MB", "latest": "2026-12-08" }
+      ]
+    },
+    {
+      "id": "10DKsyYJPpmDqSBl7ny8Fyhcf9ZwZ17ff",
+      "name": "90 공유폴더",
+      "files": 1,
+      "dirs": 1,
+      "size": "2MB",
+      "sizeGB": 0.002,
+      "latest": "2026-10-08",
+      "grade": "C",
+      "role": "공유 캘린더 원본",
+      "note": "8월 이후 변경 없음. 공유 대상을 다시 확인할 항목.",
+      "sub": [{ "name": "캘린더", "files": 1, "dirs": 0, "size": "2MB", "latest": "2026-10-08" }]
+    },
+    {
+      "id": "19Mx317Q6UhHmE3YKRv9zxQq1gqF7qekl",
+      "name": "99 글반장",
+      "files": 11953,
+      "dirs": 156,
+      "size": "184.7GB",
+      "sizeGB": 184.7,
+      "latest": "2026-12-04",
+      "grade": "A",
+      "role": "콘텐츠 원본 PSD·JPG·디자인 소스",
+      "note": "드라이브 용량의 4분의 3. PSD 30폴더·JPG 30폴더가 원본 사본으로 두 벌 있다.",
+      "sub": [
+        { "name": "2. 글반장 PSD", "files": 0, "dirs": 30, "size": "", "latest": "2026-10-13" },
+        { "name": "1. 글반장 jpg", "files": 0, "dirs": 30, "size": "", "latest": "2026-10-13" },
+        { "name": "3. 인스타그램 jpg", "files": 0, "dirs": 30, "size": "", "latest": "2026-10-13" },
+        { "name": "4. 인스타그램 PSD", "files": 0, "dirs": 30, "size": "", "latest": "2026-10-13" },
+        { "name": "5. 글반장 디자인 소스", "files": 10, "dirs": 1, "size": "161MB", "latest": "2026-08-24" },
+        { "name": "글반장 토스 업데이트", "files": 2, "dirs": 0, "size": "1MB", "latest": "2026-11-28" },
+        { "name": "9. 글반장 베타", "files": 0, "dirs": 2, "size": "", "latest": "2026-08-24" }
+      ]
+    },
+    {
+      "id": "1JTzbSm0yMTZ8pdzP4GqyTaFbKboss-F_",
+      "name": "99 옵시디언",
+      "files": 1169,
+      "dirs": 59,
+      "size": "96MB",
+      "sizeGB": 0.096,
+      "latest": "2026-12-06",
+      "grade": "A",
+      "role": "생활기록·업무 노트 볼트",
+      "note": "2007년부터 쌓인 일기와 노트. DriveSync 양방향으로 PC·모바일과 물려 있어 폴더 구조를 건드리면 안 된다.",
+      "sub": [
+        { "name": "10 일상의 기록", "files": 0, "dirs": 5, "size": "", "latest": "2026-11-17" },
+        { "name": "20 업무", "files": 0, "dirs": 1, "size": "", "latest": "2026-11-17" },
+        { "name": "30 백과사전", "files": 0, "dirs": 6, "size": "", "latest": "2026-11-17" },
+        { "name": "40 AI 스터디", "files": 2, "dirs": 1, "size": "3KB", "latest": "2026-11-17" },
+        { "name": "98 첨부파일", "files": 48, "dirs": 0, "size": "72MB", "latest": "2026-11-23" },
+        { "name": "취업 정보", "files": 3, "dirs": 0, "size": "58KB", "latest": "2026-10-27" },
+        { "name": "Clippings", "files": 1, "dirs": 0, "size": "22KB", "latest": "2026-11-03" }
+      ]
+    },
+    {
+      "id": "18Wm9fkQk8AMkgGrIk3HJYvf3mg5EBlrE",
+      "name": "기타",
+      "files": 60,
+      "dirs": 12,
+      "size": "19.4GB",
+      "sizeGB": 19.4,
+      "latest": "2026-11-24",
+      "grade": "C",
+      "role": "개인 작업·생활 서류·PC 설정",
+      "note": "19GB 중 대부분이 2022년 zip 한 개. 개인 작업 폴더는 2027년까지 안 열면 삭제 예정이라고 스스로 적어 둔 상태다.",
+      "sub": [
+        { "name": "개인 디자인 작업", "files": 16, "dirs": 0, "size": "10MB", "latest": "2026-04-05" },
+        { "name": "생활 서류 (비공개)", "files": 17, "dirs": 0, "size": "22MB", "latest": "2026-11-24" },
+        { "name": "2026-08-27 컴퓨터 포맷 설정", "files": 4, "dirs": 4, "size": "692KB", "latest": "2026-08-27" }
+      ]
+    },
+    {
+      "id": "18ysI5jTseujn6A4Uy_Hf9H3ROHg6rh7E",
+      "name": "임시저장",
+      "files": 17,
+      "dirs": 2,
+      "size": "41MB",
+      "sizeGB": 0.041,
+      "latest": "2026-12-10",
+      "grade": "B",
+      "role": "작업 중 파일 임시 보관",
+      "note": "12-10 카드뉴스 원본이 남아 있다. 인박스 규칙(주 1회 비우기)이 없어 계속 쌓이는 자리.",
+      "sub": [
+        { "name": "경원사회복지회 카드뉴스", "files": 4, "dirs": 1, "size": "13MB", "latest": "2026-12-10" },
+        { "name": "GD 파트너 세션 PPTX/PDF", "files": 2, "dirs": 0, "size": "12MB", "latest": "2026-11-27" }
+      ]
+    },
+    {
+      "id": "1wnfZUrW9S_Mjof9fR8PefVDFUJs7gwdX",
+      "name": "외장하드_파일 모음",
+      "files": 18,
+      "dirs": 13,
+      "size": "183KB",
+      "sizeGB": 0.0002,
+      "latest": "2026-08-30",
+      "grade": "C",
+      "role": "외장하드에서 옮긴 개인 파일",
+      "note": "파일은 적지만 폴더만 13개. 실제 외장하드 사본이 있는지는 확인되지 않았다.",
+      "sub": [{ "name": "한성 기타 파일 모음", "files": 4, "dirs": 12, "size": "183KB", "latest": "2026-08-30" }]
+    },
+    {
+      "id": "1TECguyVA3s_x7rlXTmSaEO0MHdsImf_W",
+      "name": "만화",
+      "files": 367,
+      "dirs": 11,
+      "size": "14GB",
+      "sizeGB": 14,
+      "latest": "2026-08-23",
+      "grade": "C",
+      "role": "개인 소장 아카이브",
+      "note": "11개 작품, 최근 변경 2013~2021년 파일. 백업 우선순위는 낮지만 용량은 크다.",
+      "sub": [
+        { "name": "죠죠의 기묘한 모험 1~8부", "files": 8, "dirs": 0, "size": "4GB", "latest": "2013-08-11" },
+        { "name": "나루토 1~72완", "files": 75, "dirs": 0, "size": "3GB", "latest": "2020-07-09" },
+        { "name": "화봉요원", "files": 125, "dirs": 0, "size": "2GB", "latest": "2013-09-02" },
+        { "name": "창천항로", "files": 36, "dirs": 0, "size": "2GB", "latest": "2017-07-13" },
+        { "name": "헌터X헌터", "files": 6, "dirs": 0, "size": "2GB", "latest": "2021-07-31" }
+      ]
+    },
+    {
+      "id": "1gvTOvHKLQ7aH26zcCj-5wHRA5aMYCq5w",
+      "name": "아트북 자료",
+      "files": 256,
+      "dirs": 4,
+      "size": "2GB",
+      "sizeGB": 2,
+      "latest": "2026-08-22",
+      "grade": "C",
+      "role": "디자인 참고 자료",
+      "note": "민속·고궁 박물관 도록과 촬영 사진. 작업 참고용으로 다시 꺼낼 가능성이 있다.",
+      "sub": [
+        { "name": "국립민속박물관 촬영 사진", "files": 170, "dirs": 0, "size": "498MB", "latest": "2026-08-22" },
+        { "name": "꼭두", "files": 67, "dirs": 0, "size": "461MB", "latest": "2026-08-22" },
+        { "name": "국립고궁박물관 도록", "files": 9, "dirs": 0, "size": "1GB", "latest": "2024-06-10" },
+        { "name": "민속자료 모음", "files": 10, "dirs": 0, "size": "30MB", "latest": "2025-02-17" }
+      ]
+    }
+  ],
+  "recent": [
+    { "date": "2026-12-11", "folder": "20 피클 리포트", "name": "야간 리서치 4건 (한화시스템 PT·글반장 문장·뉴랑마켓 B2B·이력서)", "kind": "md" },
+    { "date": "2026-12-11", "folder": "20 피클 리포트", "name": "문장큐레이션 대시보드 3안 + v2 검토", "kind": "png/md" },
+    { "date": "2026-12-11", "folder": "20 피클 리포트", "name": "취업에이전트 대시보드 3안", "kind": "png/md" },
+    { "date": "2026-12-11", "folder": "20 피클 리포트", "name": "피클 요청·진행 보드 3안", "kind": "png/md" },
+    { "date": "2026-12-10", "folder": "20 피클 리포트", "name": "뉴랑 메인 허브 제작·배포 리포트", "kind": "md/png" },
+    { "date": "2026-12-10", "folder": "20 피클 리포트", "name": "주방 웰스토리 안내문 3종", "kind": "png" },
+    { "date": "2026-12-10", "folder": "01 뉴랑 디자인", "name": "폰트 폴더 갱신 (태나다 등)", "kind": "ttf" },
+    { "date": "2026-12-09", "folder": "20 피클 리포트", "name": "경원 카드뉴스2 5차 업그레이드", "kind": "pptx/png" },
+    { "date": "2026-12-06", "folder": "99 옵시디언", "name": "볼트 동기화 갱신 (.obsidian)", "kind": "동기화" },
+    { "date": "2026-12-05", "folder": "20 피클 리포트", "name": "NYPI 기획예산처 발표 PPT (55파일)", "kind": "pptx" },
+    { "date": "2026-12-04", "folder": "20 피클 리포트", "name": "카드뉴스2 3차 원본 이미지 10장", "kind": "png" },
+    { "date": "2026-12-03", "folder": "20 피클 리포트", "name": "비밀유지계약서 초안 (개인정보 포함, 미공개)", "kind": "docx" }
+  ],
+  "backup": [
+    { "name": "GitHub 사이트 코드 8개", "state": "ok", "detail": "공개 리포 · 커밋 이력 있음 · Pages 배포" },
+    { "name": "옵시디언 볼트 (1,169파일)", "state": "ok", "detail": "DriveSync 양방향 · 원격 /99 옵시디언" },
+    { "name": "리포트·시안 (20 피클 리포트)", "state": "ok", "detail": "514파일 · 최신 2026-12-11" },
+    { "name": "PC 백업 (내 컴퓨터)", "state": "warn", "detail": "Eagle 라이브러리만 · 옵시디언·작업 폴더 제외" },
+    { "name": "드라이브 밖 2차 사본 (외장하드)", "state": "none", "detail": "사본 없음 · 드라이브 계정 하나에만 의존" },
+    { "name": "복원 테스트", "state": "none", "detail": "기록 없음 · 백업이 있어도 열리는지 확인한 적 없음" },
+    { "name": "인벤토리 대조", "state": "none", "detail": "분기 대조 기록 없음" },
+    { "name": "민감 서류 분리", "state": "warn", "detail": "루트·기타·01에 증빙·계약·생활 서류가 흩어져 있음" }
+  ],
+  "gradeTable": [
+    { "grade": "A", "what": "코드 · 볼트 · 이력서 · 납품 원본 · 계약", "rule": "드라이브 + GitHub(코드) + 외장하드 주 1회", "count": 6 },
+    { "grade": "B", "what": "리포트 · 시안 · 상세페이지 · 카드뉴스", "rule": "드라이브 날짜 폴더, 90일 뒤 아카이브", "count": 4 },
+    { "grade": "C", "what": "만화 · 아트북 · 개인 작업 · 외장하드 모음", "rule": "드라이브만, 백업 대상 제외", "count": 4 }
+  ],
+  "naming": [
+    { "k": "폴더", "v": "두 자리 번호 + 도메인 (01 뉴랑 디자인, 20 피클 리포트)" },
+    { "k": "문서", "v": "YYYY-MM-DD_주제_버전 (2026-12-12_드라이브_백업구조_v1)" },
+    { "k": "납품", "v": "_납품 하위에 v1·v2로 쌓고 원본은 _원본에 둔다" },
+    { "k": "민감", "v": "비공개 하위 폴더로 모으고 공유 링크를 만들지 않는다" },
+    { "k": "인박스", "v": "임시저장은 7일 안에 목적지로 옮긴다. 7일 넘긴 파일은 다시 판단하지 않는다" }
+  ],
+  "weekly": [
+    "임시저장 비우기 — 남은 파일을 도메인 폴더로 옮기거나 지운다",
+    "20 피클 리포트 새 날짜 폴더에 이번 주 산출물이 다 들어갔는지 확인",
+    "A등급 폴더(코드·볼트·납품) 외장하드에 복사",
+    "공유 링크가 걸린 파일 1개 이상 점검 — 대상이 맞는지"
+  ],
+  "monthly": [
+    "복원 테스트 — A등급 파일 3개를 실제로 열어 본다",
+    "용량 점검 — 99 글반장 PSD 원본 정리 여부 판단 (184GB)",
+    "휴지통 30일 지난 항목 확인 후 비우기",
+    "GitHub 커밋이 드라이브 사본보다 최신인 사이트가 있는지 대조"
+  ],
+  "risks": [
+    { "t": "한 계정 의존", "d": "246GB가 구글 계정 하나에만 있다. 계정 정지·실수 삭제 시 복구 경로가 없다." },
+    { "t": "용량 편중", "d": "99 글반장이 전체의 75%. PSD와 JPG가 두 벌이라 원본만 남겨도 절반이 줄어든다." },
+    { "t": "동기화 충돌", "d": "옵시디언은 DriveSync 양방향이다. 다른 경로로 같은 볼트를 건드리면 11-17 사고가 반복된다." },
+    { "t": "민감 서류 노출", "d": "증빙·계약·생활 서류가 루트와 일반 폴더에 섞여 있다. 공유 링크 실수 시 그대로 나간다." },
+    { "t": "검증 부재", "d": "백업은 쌓이지만 열리는지 확인한 기록이 없다. 복원 테스트가 없다." }
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = (s) => document.querySelector(s);
+  const el = (t, c, html) => { const n = document.createElement(t); if (c) n.className = c; if (html != null) n.innerHTML = html; return n; };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const totalGB = D.folders.reduce((a, f) => a + (f.sizeGB || 0), 0);
+
+  /* ---- 테마 ---- */
+  const themeBtn = $('#theme');
+  const setTheme = (t) => {
+    document.documentElement.dataset.theme = t;
+    themeBtn.textContent = t === 'dark' ? '라이트' : '다크';
+    try { localStorage.setItem('drive-console-theme', t); } catch (e) {}
+  };
+  let saved = 'dark';
+  try { saved = localStorage.getItem('drive-console-theme') || 'dark'; } catch (e) {}
+  setTheme(saved);
+  themeBtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  /* ---- 요약 ---- */
+  const S = D.summary;
+  const stats = [
+    { k: '폴더', v: S.folders, u: '개', s: '루트 파일 13개 별도' },
+    { k: '확인 용량', v: '246', u: 'GB', s: '글반장 184.7GB · 75%' },
+    { k: '최근 7일 변경', v: S.week.toLocaleString(), u: '건', s: '동기화·백업 갱신 포함' },
+    { k: 'A등급 2차 사본', v: S.gradeAcopies, u: '/ ' + S.gradeA, s: 'GitHub · DriveSync 2개만' }
+  ];
+  $('#stats').append(...stats.map((x) => {
+    const d = el('div', 'stat');
+    d.append(el('div', 'k', esc(x.k)));
+    d.append(el('div', 'v', esc(x.v) + '<small>' + esc(x.u) + '</small>'));
+    d.append(el('div', 's', esc(x.s)));
+    return d;
+  }));
+
+  /* ---- 폴더 카드 ---- */
+  let sort = 'recent';
+  const cards = () => [...document.querySelectorAll('.fcard')];
+  function renderFolders() {
+    const box = $('#folders');
+    box.innerHTML = '';
+    const list = [...D.folders];
+    if (sort === 'recent') list.sort((a, b) => (b.latest || '').localeCompare(a.latest || ''));
+    if (sort === 'size') list.sort((a, b) => b.sizeGB - a.sizeGB);
+    if (sort === 'files') list.sort((a, b) => b.files - a.files);
+    const q = $('#q').value.trim().toLowerCase();
+    let shown = 0;
+    list.forEach((f) => {
+      const hay = [f.name, f.role, f.note, ...(f.sub || []).map((s) => s.name)].join(' ').toLowerCase();
+      const hit = !q || hay.includes(q);
+      if (!hit) return;
+      shown++;
+      const b = el('button', 'fcard');
+      b.dataset.id = f.id;
+      const pct = Math.max(2, Math.round((f.sizeGB / totalGB) * 100));
+      b.innerHTML =
+        '<div class="frow"><div><div class="fname">' + esc(f.name) + '</div>' +
+        '<div class="frole">' + esc(f.role) + '</div></div>' +
+        '<span class="grade" data-g="' + esc(f.grade) + '">' + esc(f.grade) + '</span></div>' +
+        '<div class="fmeta"><span><b>' + f.files.toLocaleString() + '</b> 파일</span>' +
+        '<span><b>' + f.dirs + '</b> 하위 폴더</span>' +
+        '<span><b>' + esc(f.size) + '</b></span>' +
+        '<span>최근 <b>' + esc(f.latest) + '</b></span></div>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+      b.addEventListener('click', () => openDrawer(f));
+      box.append(b);
+    });
+    if (!shown) box.append(el('div', 'empty', '검색 결과가 없습니다.'));
+    $('#fmeta').textContent = '폴더 ' + shown + '개 표시 · 확인 용량 246GB · ' +
+      ({ recent: '최근 수정순', size: '용량순', files: '파일 수순' }[sort]);
+  }
+  document.querySelectorAll('.seg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      sort = b.dataset.sort;
+      document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      renderFolders();
+    });
+  });
+
+  /* ---- 백업 상태 ---- */
+  $('#backup').append(...D.backup.map((b) => {
+    const r = el('div', 'brow');
+    r.innerHTML = '<span class="dot ' + b.state + '"></span><div class="txt"><b>' + esc(b.name) + '</b><span>' + esc(b.detail) + '</span></div>';
+    return r;
+  }));
+
+  /* ---- 주간 체크 ---- */
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem('drive-console-week') || '[]'); } catch (e) {}
+  D.weekly.forEach((w, i) => {
+    const lab = el('label', 'check');
+    const cb = el('input');
+    cb.type = 'checkbox';
+    cb.checked = done.includes(i);
+    cb.addEventListener('change', () => {
+      done = cb.checked ? [...new Set([...done, i])] : done.filter((x) => x !== i);
+      try { localStorage.setItem('drive-console-week', JSON.stringify(done)); } catch (e) {}
+    });
+    lab.append(cb, el('span', null, esc(w)));
+    $('#weekly').append(lab);
+  });
+
+  /* ---- 최근 ---- */
+  const rbody = $('#recent tbody');
+  function renderRecent() {
+    const q = $('#q').value.trim().toLowerCase();
+    rbody.innerHTML = '';
+    const rows = D.recent.filter((r) => !q || (r.folder + ' ' + r.name).toLowerCase().includes(q));
+    if (!rows.length) { const tr = el('tr'); const td = el('td', 'empty', '검색 결과가 없습니다.'); td.colSpan = 4; tr.append(td); rbody.append(tr); return; }
+    rows.forEach((r) => {
+      const tr = el('tr', 'clickable');
+      tr.innerHTML = '<td class="d">' + esc(r.date) + '</td><td class="f">' + esc(r.folder) + '</td>' +
+        '<td>' + esc(r.name) + '</td><td class="f">' + esc(r.kind) + '</td>';
+      tr.addEventListener('click', () => {
+        const f = D.folders.find((x) => r.folder.startsWith(x.name));
+        if (f) openDrawer(f);
+      });
+      rbody.append(tr);
+    });
+  }
+
+  /* ---- 등급·규칙·위험 ---- */
+  $('#gtable').append(...D.gradeTable.map((g) => {
+    const tr = el('tr');
+    tr.innerHTML = '<td><span class="gl" data-g="' + esc(g.grade) + '">' + esc(g.grade) + '</span></td>' +
+      '<td>' + esc(g.what) + '</td><td style="color:var(--muted)">' + esc(g.rule) + '</td>';
+    return tr;
+  }));
+  const nm = $('#naming');
+  D.naming.forEach((n) => { nm.append(el('dt', null, esc(n.k)), el('dd', null, esc(n.v))); });
+  $('#risks').append(...D.risks.map((r) => {
+    const d = el('div', 'rcard');
+    d.innerHTML = '<b>' + esc(r.t) + '</b><span>' + esc(r.d) + '</span>';
+    return d;
+  }));
+
+  /* ---- 드로어 ---- */
+  const drawer = $('#drawer'), backdrop = $('#backdrop'), dhead = $('#dhead');
+  let openFor = null;
+  function openDrawer(f) {
+    openFor = f;
+    $('#dkicker').textContent = '폴더 · 백업 등급 ' + f.grade;
+    $('#dtitle').textContent = f.name;
+    $('#dlink').href = 'https://drive.google.com/drive/folders/' + f.id;
+    $('#dbody').innerHTML =
+      '<div class="dmeta">' +
+        '<div><div class="k">파일</div><div class="v">' + f.files.toLocaleString() + '</div></div>' +
+        '<div><div class="k">용량</div><div class="v">' + esc(f.size) + '</div></div>' +
+        '<div><div class="k">최근 수정</div><div class="v" style="font-size:16px">' + esc(f.latest) + '</div></div>' +
+      '</div>' +
+      '<div class="dnote">' + esc(f.note) + '</div>' +
+      '<h4>하위 폴더 ' + (f.sub || []).length + '개</h4>' +
+      ((f.sub || []).map((s) =>
+        '<div class="subrow"><span class="n">' + esc(s.name) + '</span><span class="m">' +
+        (s.files ? s.files + 'f ' : '') + (s.dirs ? s.dirs + 'd' : '') + (s.size ? ' · ' + esc(s.size) : '') +
+        (s.latest ? ' · ' + esc(s.latest) : '') + '</span></div>').join('')) +
+      '<p class="hint">오른쪽으로 밀거나 바깥을 누르면 닫힙니다. ESC도 됩니다.</p>';
+    drawer.classList.add('on');
+    backdrop.classList.add('on');
+    drawer.setAttribute('aria-hidden', 'false');
+    $('#dclose').focus({ preventScroll: true });
+  }
+  function closeDrawer() {
+    drawer.classList.remove('on');
+    backdrop.classList.remove('on');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawer.style.transform = '';
+    openFor = null;
+  }
+  $('#dclose').addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openFor) closeDrawer(); });
+
+  /* 스와이프 닫기 */
+  let sx = 0, sy = 0, dx = 0, dy = 0, dragging = false;
+  const startDrag = (e) => {
+    const p = e.touches ? e.touches[0] : e;
+    sx = p.clientX; sy = p.clientY; dx = dy = 0; dragging = true;
+    drawer.classList.add('drag');
+  };
+  const moveDrag = (e) => {
+    if (!dragging) return;
+    const p = e.touches ? e.touches[0] : e;
+    dx = Math.max(0, p.clientX - sx);
+    dy = Math.max(0, p.clientY - sy);
+    if (dy > dx) drawer.style.transform = 'translateY(' + dy + 'px)';
+    else drawer.style.transform = 'translateX(' + dx + 'px)';
+  };
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    drawer.classList.remove('drag');
+    if (dx > 90 || dy > 90) closeDrawer();
+    else drawer.style.transform = '';
+  };
+  dhead.addEventListener('mousedown', startDrag);
+  dhead.addEventListener('touchstart', startDrag, { passive: true });
+  window.addEventListener('mousemove', moveDrag);
+  window.addEventListener('touchmove', moveDrag, { passive: true });
+  window.addEventListener('mouseup', endDrag);
+  window.addEventListener('touchend', endDrag);
+
+  /* ---- 검색 ---- */
+  let t;
+  $('#q').addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(() => { renderFolders(); renderRecent(); }, 80);
+  });
+  $('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#q').value = ''; renderFolders(); renderRecent(); } });
+
+  renderFolders();
+  renderRecent();
+})();
+</script>
+</body>
+</html>
