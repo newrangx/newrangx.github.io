@@ -9,6 +9,9 @@
     --bg:#0F1214; --panel:#171B1E; --line:#2A3136; --text:#E9EDEF; --muted:#98A2A9; --accent:#F0B429;
     --sans:Pretendard,system-ui,-apple-system,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
   }
+  html[data-theme="light"]{
+    --bg:#F2F4F5; --panel:#FFFFFF; --line:#DDE2E5; --text:#101619; --muted:#5A656C; --accent:#A86500;
+  }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55}
   .wrap{max-width:1200px;margin:0 auto;padding:56px 28px 80px}
@@ -24,7 +27,8 @@
   .concept{font-size:18px;font-weight:700;line-height:1.4;margin:0}
   .desc{font-size:15.5px;color:var(--muted);margin:0}
   ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
-  li{font-size:15px;color:#C3CBD1;padding-left:14px;position:relative}
+  .toggle{position:fixed;top:20px;right:24px;height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:16px;font-weight:650;cursor:pointer}
+  li{font-size:15px;color:var(--muted);padding-left:14px;position:relative}
   li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
   .open{margin-top:auto;font-weight:750;color:var(--accent);font-size:16px}
   .note{margin-top:44px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
@@ -35,6 +39,7 @@
 </style>
 </head>
 <body>
+<button class="toggle" id="theme" type="button">라이트</button>
 <div class="wrap">
   <h1>구글 드라이브 폴더·백업 대시보드 · 3안 비교</h1>
   <p class="sub">같은 드라이브 조회 데이터(2026-12-12 00:50)와 같은 UX 전제(스와이프 닫기, 큰 글씨·큰 버튼, 라이트/다크, PC 1440px 우선)로 세 AI가 각자 설계했습니다.</p>
@@ -88,5 +93,19 @@
     <p><b>차이</b> — Gemini는 구조 개편안(00~99 표)을 화면 안에 넣었고, Muse는 위험과 다음 조치를 앞세웠고, Pickle은 검색과 체크리스트를 조작 중심에 두었다. 세 안 모두 폴더를 누르면 상세가 열린다.</p>
   </div>
 </div>
+<script>
+(() => {
+  const b = document.getElementById('theme');
+  const apply = (t) => {
+    document.documentElement.setAttribute('data-theme', t);
+    b.textContent = t === 'dark' ? '라이트' : '다크';
+    try { localStorage.setItem('drive-hub-index-theme', t); } catch (e) {}
+  };
+  let t = 'dark';
+  try { t = localStorage.getItem('drive-hub-index-theme') || 'dark'; } catch (e) {}
+  apply(t);
+  b.addEventListener('click', () => apply(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+})();
+</script>
 </body>
 </html>
