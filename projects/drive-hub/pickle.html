@@ -203,7 +203,7 @@
       <div class="sectionhead">
         <div>
           <h2>폴더 현황</h2>
-          <div class="meta" id="fmeta">폴더 11 · 확인 용량 246GB · 최근 수정순</div>
+          <div class="meta" id="fmeta">폴더 11 · 확인 용량 265GB · 최근 수정순</div>
         </div>
         <div class="seg" role="group" aria-label="정렬">
           <button data-sort="recent" aria-pressed="true">최근</button>
@@ -282,8 +282,8 @@
   "summary": {
     "folders": 11,
     "rootFiles": 13,
-    "size": "246GB",
-    "sizeGB": 246.5,
+    "size": "265GB",
+    "sizeGB": 264.7,
     "files": 19400,
     "week": 1271,
     "month": 1890,
@@ -456,10 +456,10 @@
     {
       "id": "1TECguyVA3s_x7rlXTmSaEO0MHdsImf_W",
       "name": "만화",
-      "files": 367,
+      "files": 355,
       "dirs": 11,
-      "size": "14GB",
-      "sizeGB": 14,
+      "size": "15.7GB",
+      "sizeGB": 15.7,
       "latest": "2026-08-23",
       "grade": "C",
       "role": "개인 소장 아카이브",
@@ -477,8 +477,8 @@
       "name": "아트북 자료",
       "files": 256,
       "dirs": 4,
-      "size": "2GB",
-      "sizeGB": 2,
+      "size": "2.5GB",
+      "sizeGB": 2.5,
       "latest": "2026-08-22",
       "grade": "C",
       "role": "디자인 참고 자료",
@@ -540,7 +540,7 @@
     "GitHub 커밋이 드라이브 사본보다 최신인 사이트가 있는지 대조"
   ],
   "risks": [
-    { "t": "한 계정 의존", "d": "246GB가 구글 계정 하나에만 있다. 계정 정지·실수 삭제 시 복구 경로가 없다." },
+    { "t": "한 계정 의존", "d": "265GB가 구글 계정 하나에만 있다. 계정 정지·실수 삭제 시 복구 경로가 없다." },
     { "t": "용량 편중", "d": "99 글반장이 전체의 75%. PSD와 JPG가 두 벌이라 원본만 남겨도 절반이 줄어든다." },
     { "t": "동기화 충돌", "d": "옵시디언은 DriveSync 양방향이다. 다른 경로로 같은 볼트를 건드리면 11-17 사고가 반복된다." },
     { "t": "민감 서류 노출", "d": "증빙·계약·생활 서류가 루트와 일반 폴더에 섞여 있다. 공유 링크 실수 시 그대로 나간다." },
@@ -573,7 +573,7 @@
   const S = D.summary;
   const stats = [
     { k: '폴더', v: S.folders, u: '개', s: '루트 파일 13개 별도' },
-    { k: '확인 용량', v: '246', u: 'GB', s: '글반장 184.7GB · 75%' },
+    { k: '확인 용량', v: '265', u: 'GB', s: '글반장 184.7GB · 70%' },
     { k: '최근 7일 변경', v: S.week.toLocaleString(), u: '건', s: '동기화·백업 갱신 포함' },
     { k: 'A등급 2차 사본', v: S.gradeAcopies, u: '/ ' + S.gradeA, s: 'GitHub · DriveSync 2개만' }
   ];
@@ -618,7 +618,7 @@
       box.append(b);
     });
     if (!shown) box.append(el('div', 'empty', '검색 결과가 없습니다.'));
-    $('#fmeta').textContent = '폴더 ' + shown + '개 표시 · 확인 용량 246GB · ' +
+    $('#fmeta').textContent = '폴더 ' + shown + '개 표시 · 확인 용량 265GB · ' +
       ({ recent: '최근 수정순', size: '용량순', files: '파일 수순' }[sort]);
   }
   document.querySelectorAll('.seg button').forEach((b) => {
