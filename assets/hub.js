@@ -126,6 +126,17 @@
       tone: 't-green',
       mono: 'A',
       locked: false
+    },
+    {
+      id: 'newrredesign',
+      name: '뉴랑 디자인 홈페이지 3안',
+      url: 'https://newrangx.github.io/newr-redesign/',
+      desc: '탈-AI 리디자인 — Editorial · Swiss · Quiet Luxury 비교',
+      badge: '브랜드',
+      cat: '브랜드',
+      tone: 't-slate',
+      mono: '뉴',
+      locked: false
     }
   ];
 
