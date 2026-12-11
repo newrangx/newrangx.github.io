@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴랑 디자인 홈페이지 리디자인 — 3안 비교</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root{--bg:#f7f6f3;--ink:#16150f;--muted:#6b675f;--line:#dcd8cf;--accent:#1f3a52}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard",-apple-system,"Malgun Gothic",sans-serif;font-size:17px;line-height:1.65;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  header{border-bottom:1px solid var(--line)}
+  .bar{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:24px;flex-wrap:wrap}
+  .bar b{font-size:17px;letter-spacing:-.01em}
+  .bar span{font-size:13.5px;color:var(--muted)}
+  h1{font-size:clamp(26px,3.4vw,40px);line-height:1.3;letter-spacing:-.03em;margin:56px 0 16px;max-width:22ch}
+  .lead{color:var(--muted);max-width:62ch;margin:0 0 44px}
+  .lead b{color:var(--ink);font-weight:600}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-bottom:64px}
+  .card{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+  .card img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:top center;border-bottom:1px solid var(--line);background:#eceae4}
+  .card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card .kicker{font-size:12px;letter-spacing:.14em;color:var(--muted)}
+  .card h2{font-size:21px;margin:0;letter-spacing:-.02em}
+  .card p{margin:0;font-size:15.5px;color:var(--muted);flex:1}
+  .card .go{display:inline-flex;align-items:center;gap:8px;min-height:48px;border-top:1px solid var(--line);padding-top:14px;font-weight:600;font-size:15px}
+  .card .go:hover{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:0 0 72px;font-size:15.5px}
+  th,td{text-align:left;padding:14px 14px 14px 0;border-top:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;width:150px}
+  tr:last-child td,tr:last-child th{border-bottom:1px solid var(--line)}
+  td span{color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:28px 0 56px;font-size:13.5px;color:var(--muted)}
+  @media (max-width:900px){.cards{grid-template-columns:1fr;gap:20px}h1{margin-top:32px}th{width:110px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><b>뉴랑 디자인 · 홈페이지 리디자인</b><span>2026-12-12 · 3안 비교</span></div></header>
+<main class="wrap">
+  <h1>같은 사이트를 세 방향으로 만들었습니다.</h1>
+  <p class="lead">AI가 만든 것처럼 보이는 요소를 걷어내는 규칙(<b>Anti AI Slop</b>)을 공통 적용하고, 방향만 다르게 잡았습니다. 세 안 모두 실제 검증 수치와 이력만 씁니다. 아래에서 열어 비교해 주세요.</p>
+
+  <div class="cards">
+    <a class="card" href="gemini.html">
+      <img src="preview/gemini-hero-1440.png" alt="A안 첫 화면">
+      <div class="body">
+        <span class="kicker">A안 · EDITORIAL</span>
+        <h2>종이와 활자</h2>
+        <p>오프화이트 종이 톤, 세리프 헤드라인, 1px 헤어라인 표. 문서를 다루는 스튜디오의 인상을 가장 직접적으로 냅니다.</p>
+        <span class="go">A안 열기 →</span>
+      </div>
+    </a>
+    <a class="card" href="muse.html">
+      <img src="preview/muse-hero-1440.png" alt="B안 첫 화면">
+      <div class="body">
+        <span class="kicker">B안 · SWISS</span>
+        <h2>괘선과 숫자</h2>
+        <p>흰 바탕과 니어블랙, 신호색 한 점. 표와 목록으로 정보를 먼저 보여주는 스위스 그리드입니다.</p>
+        <span class="go">B안 열기 →</span>
+      </div>
+    </a>
+    <a class="card" href="pickle.html">
+      <img src="preview/pickle-hero-1440.png" alt="C안 첫 화면">
+      <div class="body">
+        <span class="kicker">C안 · QUIET LUXURY</span>
+        <h2>조용한 톤</h2>
+        <p>본 톤 배경에 브론즈 한 점, 사진 한 장과 짧은 문장. 말을 줄이고 사진과 여백으로 신뢰를 만듭니다.</p>
+        <span class="go">C안 열기 →</span>
+      </div>
+    </a>
+  </div>
+
+  <table>
+    <tbody>
+      <tr><th>공통</th><td>검증 수치만 사용 (크몽 4.9 · 리뷰 189건 · 거래 210건 · 평균 답장 10분) <span>· 실제 이력 5곳 · 허구 후기·로고월 없음</span></td></tr>
+      <tr><th>공통</th><td>연차·1인 표현 없음, 스튜디오 단위 문체 <span>· 그라데이션·글로우·이모지 아이콘·대칭 3열 카드 제거</span></td></tr>
+      <tr><th>공통</th><td>1440px / 390px 대응 <span>· 본문 17px 이상, 터치 영역 48px 이상, 한국어 어절 단위 줄바꿈</span></td></tr>
+      <tr><th>이미지</th><td>포트폴리오 제외 영역은 실제 사진(Unsplash) <span>· 포트폴리오는 교체 가능한 프레임으로</span></td></tr>
+      <tr><th>전환 기준</th><td>Avada 이식성 · 모바일 가독성 · 신뢰감 <span>· 세 안 중 기준안을 고르면 그 방향으로 확정합니다</span></td></tr>
+    </tbody>
+  </table>
+</main>
+<footer><div class="wrap">뉴랑 디자인 · 리디자인 시안 3안 · 이미지 출처 Unsplash (교체 예정) · 폰트 Pretendard / Noto Serif KR</div></footer>
+</body>
+</html>

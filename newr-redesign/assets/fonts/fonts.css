@@ -1,0 +1,26 @@
+/* 로컬 폰트 — 오프라인에서도 동일하게 렌더링되도록 자체 호스팅 */
+@font-face{
+  font-family:'Pretendard';
+  src:url('PretendardVariable.woff2') format('woff2-variations');
+  font-weight:45 920; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Pretendard Variable';
+  src:url('PretendardVariable.woff2') format('woff2-variations');
+  font-weight:45 920; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Noto Serif KR';
+  src:url('NotoSerifKR-400.woff2') format('woff2');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Noto Serif KR';
+  src:url('NotoSerifKR-600.woff2') format('woff2');
+  font-weight:600; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Noto Serif KR';
+  src:url('NotoSerifKR-700.woff2') format('woff2');
+  font-weight:700; font-style:normal; font-display:swap;
+}

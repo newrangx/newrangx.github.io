@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴랑 디자인 | 제안서·사업계획서·IR 자료</title>
+<meta name="description" content="입찰·공모 제안서, 사업계획서, 회사소개서, IR 자료를 기획부터 디자인·시각화까지 한 흐름으로 만듭니다.">
+<style>
+  :root{
+    --bone:#F2EFE9;
+    --bone-2:#E8E3D9;
+    --ink:#22211E;
+    --ink-60:#5D5A53;
+    --ink-40:#8C887F;
+    --line:#D5CEC1;
+    --bronze:#8A6A46;
+    --paper:#FBF9F5;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bone);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:break-word;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 56px}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(242,239,233,.92);backdrop-filter:saturate(120%) blur(6px)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .mark{display:flex;align-items:baseline;gap:12px}
+  .mark b{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.14em}
+  .mark span{font-size:12px;letter-spacing:.18em;color:var(--ink-40)}
+  nav{display:flex;gap:30px;align-items:center}
+  nav a{font-size:13.5px;letter-spacing:.02em;color:var(--ink-60);padding:6px 0;border-bottom:1px solid transparent}
+  nav a:hover{border-bottom-color:var(--ink)}
+  nav a.cta{color:var(--ink);border-bottom-color:var(--bronze)}
+  .mnav{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{padding:66px 0 0}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:64px;align-items:end}
+  .eyebrow{font-size:12px;letter-spacing:.2em;color:var(--bronze);margin:0 0 26px}
+  h1{
+    font-family:var(--serif);font-weight:500;letter-spacing:-.02em;
+    font-size:clamp(38px,4.6vw,68px);line-height:1.24;margin:0 0 28px;text-wrap:balance;
+  }
+  h1 em{font-style:normal;color:var(--bronze)}
+  .lede{font-size:18px;line-height:1.72;color:var(--ink-60);max-width:46ch;margin:0 0 34px}
+  .lede strong{font-weight:600;color:var(--ink)}
+  .acts{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;
+    background:var(--ink);color:var(--bone);font-size:15px;font-weight:600;letter-spacing:.01em;
+    border:1px solid var(--ink);
+  }
+  .btn:hover{background:#000}
+  .link{
+    font-size:15px;color:var(--ink);border-bottom:1px solid var(--bronze);padding-bottom:3px;min-height:44px;display:inline-flex;align-items:center
+  }
+  .hero figure{margin:0}
+  .hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--bone-2)}
+  .hero figcaption{margin-top:12px;font-size:12.5px;color:var(--ink-40);letter-spacing:.02em}
+
+  /* ---------- facts strip ---------- */
+  .facts{margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+  .facts li{padding:22px 0 22px 24px;border-left:1px solid var(--line)}
+  .facts li:first-child{border-left:0;padding-left:0}
+  .facts .k{display:block;font-size:12px;letter-spacing:.06em;color:var(--ink-40);margin-bottom:6px}
+  .facts b{font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:-.01em}
+  .facts b small{font-family:var(--sans);font-size:13px;color:var(--ink-60);font-weight:400;margin-left:4px}
+
+  /* ---------- section shell ---------- */
+  section{padding:104px 0}
+  .sec-head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;margin-bottom:44px}
+  .sec-no{font-family:var(--serif);font-size:15px;color:var(--ink-40);letter-spacing:.08em;padding-top:8px}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.6vw,38px);line-height:1.34;margin:0;letter-spacing:-.015em;max-width:24ch}
+
+  /* ---------- services : definition list ---------- */
+  .svc{margin-top:8px}
+  .svc-row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;padding:26px 0;border-top:1px solid var(--line)}
+  .svc-row:last-child{border-bottom:1px solid var(--line)}
+  @media (min-width:1081px){.body-col{margin-left:248px}}
+  .svc-row h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .svc-row p{margin:0;color:var(--ink-60);font-size:16.5px;line-height:1.7}
+
+  /* ---------- works ---------- */
+  .works{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .work-feature .frame{aspect-ratio:16/9}
+  .work-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+  .work-row .frame{aspect-ratio:4/3}
+  .work-row .frame .ph{font-size:17px}
+  .work-row .frame .note{font-size:12px}
+  .frame{border:1px solid var(--line);background:var(--bone);aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+  .frame .tag{font-size:12px;letter-spacing:.14em;color:var(--ink-40)}
+  .frame .ph{font-family:var(--serif);font-size:20px;color:var(--ink-40);line-height:1.5}
+  .frame .note{font-size:12.5px;color:var(--ink-40)}
+  .work-cap{margin-top:14px;display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--ink-60)}
+  .work-cap b{color:var(--ink);font-weight:600}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+  .step{padding:26px 24px 0 0}
+  .step .n{font-family:var(--serif);font-size:13px;color:var(--bronze);letter-spacing:.1em}
+  .step h3{margin:14px 0 10px;font-size:17px;font-weight:600}
+  .step p{margin:0;font-size:15.5px;line-height:1.66;color:var(--ink-60)}
+
+  /* ---------- evidence ---------- */
+  .ev{background:var(--ink);color:#EDE9E1;border:0}
+  .ev .sec-no{color:#9A958B}
+  .ev h2{color:#F4F1EA}
+  .ev-cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:start}
+  .ev p{margin:0 0 24px;font-size:17px;line-height:1.75;color:#C9C3B8;max-width:44ch}
+  .clients{list-style:none;margin:0;padding:0;border-top:1px solid #3A3833}
+  .clients li{padding:14px 0;border-bottom:1px solid #3A3833;font-size:15.5px;color:#DDD8CE;display:flex;justify-content:space-between;gap:16px}
+  .clients span{color:#8E897F;font-size:13px}
+  .quote{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);line-height:1.55;color:#F4F1EA;margin:0;letter-spacing:-.01em}
+
+  /* ---------- contact ---------- */
+  .contact{padding:96px 0 104px}
+  .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:64px;align-items:end}
+  .mail{font-family:var(--serif);font-size:clamp(26px,3vw,44px);letter-spacing:-.02em;display:inline-block;border-bottom:1px solid var(--bronze);padding-bottom:6px;min-height:56px}
+  .c-list{list-style:none;margin:0;padding:0}
+  .c-list li{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-top:1px solid var(--line);font-size:15.5px}
+  .c-list li:last-child{border-bottom:1px solid var(--line)}
+  .c-list span{color:var(--ink-40);font-size:13.5px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--ink-40);font-size:13px;line-height:1.8}
+  footer .f-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:14px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .wrap{padding:0 32px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero figure img{aspect-ratio:16/10}
+    .sec-head{grid-template-columns:1fr;gap:18px}
+    .svc-row{grid-template-columns:180px minmax(0,1fr);gap:24px}
+    .steps{grid-template-columns:repeat(2,1fr);gap:8px 0}
+    .ev-cols,.c-grid{grid-template-columns:1fr;gap:40px}
+  }
+  @media (max-width:720px){
+    body{font-size:17px;line-height:1.62}
+    .wrap{padding:0 20px}
+    .bar{height:64px}
+    nav{display:none}
+    .mnav{display:block;font-size:13px;letter-spacing:.02em}
+    .hero{padding-top:36px}
+    h1{font-size:32px;line-height:1.32;margin-bottom:20px}
+    .lede{font-size:16.5px;line-height:1.7;margin-bottom:28px}
+    .acts{gap:16px;width:100%}
+    .btn{flex:1 1 100%;justify-content:center;min-height:52px}
+    .link{min-height:48px}
+    .hero figure img{aspect-ratio:4/3}
+    .facts{margin-top:44px}
+    .facts ul{grid-template-columns:repeat(2,1fr)}
+    .facts li{padding:16px 0 16px 0;border-left:0;border-top:1px solid var(--line)}
+    .facts li:nth-child(odd){}
+    .facts b{font-size:22px}
+    section{padding:64px 0}
+    .sec-head{margin-bottom:28px}
+    h2{font-size:23px;line-height:1.4}
+    .svc-row{grid-template-columns:1fr;gap:8px;padding:20px 0}
+    .svc-row h3{font-size:17px}
+    .svc-row p{font-size:16px;line-height:1.68}
+    .work-row{grid-template-columns:1fr;gap:28px;margin-top:28px}
+    .frame{padding:18px}
+    .frame .ph{font-size:17px}
+    .steps{grid-template-columns:1fr}
+    .step{padding:20px 0;border-bottom:1px solid var(--line)}
+    .ev-cols{gap:32px}
+    .quote{font-size:21px}
+    .contact{padding:64px 0 72px}
+    .mail{font-size:24px;min-height:52px}
+    .c-list li{padding:18px 0;min-height:52px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  :focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+</style>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top" aria-label="뉴랑 디자인 홈">
+      <b>NEWRANG</b><span>뉴랑 디자인</span>
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a href="#work">무엇을 만드는지</a>
+      <a href="#cases">작업 사례</a>
+      <a href="#order">발주 안내</a>
+      <a href="https://newrangx.github.io/">뉴랑마켓</a>
+      <a class="cta" href="#contact">제작 문의</a>
+    </nav>
+    <a class="mnav" href="#contact">제작 문의</a>
+  </div>
+  <hr class="rule">
+</header>
+
+<main id="top">
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">PROPOSAL · BUSINESS PLAN · IR</p>
+        <h1>제안서와 사업계획서를<br>읽히는 문서로 만듭니다.</h1>
+        <p class="lede">입찰·공모 제안서, 사업계획서, 회사소개서, IR 자료를 맡습니다. 평가 기준과 읽는 순서를 먼저 정하고, 목차·근거·도표를 다시 짠 뒤 디자인합니다. <strong>기획과 디자인을 따로 발주하지 않아도 됩니다.</strong></p>
+        <div class="acts">
+          <a class="btn" href="#contact">제작 문의하기</a>
+          <a class="link" href="#cases">작업 사례 보기</a>
+        </div>
+      </div>
+      <figure>
+        <img data-slot="hero" src="assets/q-hero2.jpg" alt="인쇄된 문서 묶음을 두 손으로 받쳐 든 모습" loading="eager" width="1600" height="2400">
+        <figcaption>제안서 · 사업계획서 · 회사소개서 · IR 자료</figcaption>
+      </figure>
+    </div>
+
+    <div class="facts">
+      <ul>
+        <li><span class="k">크몽 평점</span><b>4.9 <small>/ 5.0</small></b></li>
+        <li><span class="k">리뷰</span><b>189<small>건</small></b></li>
+        <li><span class="k">누적 거래</span><b>210<small>건</small></b></li>
+        <li><span class="k">평균 답장</span><b>10<small>분 이내 · 평일 9–23시</small></b></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no">01 — 업무 범위</div>
+        <h2>문서 종류마다 읽는 사람이 다릅니다. 그래서 목차부터 다르게 짭니다.</h2>
+      </div>
+      <div class="svc body-col">
+        <div class="svc-row">
+          <h3>입찰·공모 제안서</h3>
+          <p>공고문의 평가 항목과 배점을 그대로 목차로 옮깁니다. 평가위원이 확인해야 할 근거가 빠지지 않게 정리합니다.</p>
+        </div>
+        <div class="svc-row">
+          <h3>사업계획서</h3>
+          <p>사업 구조, 시장, 실행 계획을 숫자와 도표로 정리합니다. 서술이 길어지지 않게 표와 흐름도로 바꿉니다.</p>
+        </div>
+        <div class="svc-row">
+          <h3>회사소개서</h3>
+          <p>조직과 실적, 수행 역량을 한 장씩 읽히는 순서로 만듭니다. 영업 현장에서 바로 쓰는 버전으로 정리합니다.</p>
+        </div>
+        <div class="svc-row">
+          <h3>IR·투자 자료</h3>
+          <p>지표와 비교 구조를 앞세웁니다. 투자자가 처음 보는 화면에서 판단에 필요한 것부터 배치합니다.</p>
+        </div>
+        <div class="svc-row">
+          <h3>정부지원사업</h3>
+          <p>공고문의 요구 항목을 하나씩 대응시키는 목차를 만들고, 심사 기준에 맞춰 분량을 배분합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no">02 — 작업 사례</div>
+        <h2>공개할 수 있는 범위의 작업물을 걸어 둡니다.</h2>
+      </div>
+      <div class="body-col">
+        <article class="work-feature">
+          <div class="frame"><span class="tag">입찰 제안서</span><span class="ph">평가항목 → 목차 → 근거 배치</span><span class="note">지면 이미지 교체 예정</span></div>
+          <div class="work-cap"><b>공공기관 입찰 제안서</b><span>24장 · A4</span></div>
+        </article>
+        <div class="work-row">
+          <article>
+            <div class="frame"><span class="tag">사업계획서</span><span class="ph">사업 구조 · 실행 계획</span><span class="note">지면 이미지 교체 예정</span></div>
+            <div class="work-cap"><b>지원사업 사업계획서</b><span>18장</span></div>
+          </article>
+          <article>
+            <div class="frame"><span class="tag">회사소개서</span><span class="ph">조직 · 실적 · 수행 역량</span><span class="note">지면 이미지 교체 예정</span></div>
+            <div class="work-cap"><b>기업 회사소개서</b><span>16장</span></div>
+          </article>
+          <article>
+            <div class="frame"><span class="tag">IR 자료</span><span class="ph">지표 · 비교 · 투자 포인트</span><span class="note">지면 이미지 교체 예정</span></div>
+            <div class="work-cap"><b>투자 유치 발표자료</b><span>14장</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  <section id="order">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no">03 — 발주 절차</div>
+        <h2>문의부터 납품까지 네 단계입니다.</h2>
+      </div>
+      <div class="steps body-col">
+        <div class="step"><div class="n">01</div><h3>문의</h3><p>문서 종류, 장수, 마감일을 알려주시면 가능 여부와 일정을 회신합니다.</p></div>
+        <div class="step"><div class="n">02</div><h3>견적·일정</h3><p>장수와 난이도 기준으로 견적과 초안 전달일을 확정합니다.</p></div>
+        <div class="step"><div class="n">03</div><h3>기획·초안</h3><p>목차와 스토리라인을 먼저 확인받고 초안을 디자인합니다.</p></div>
+        <div class="step"><div class="n">04</div><h3>수정·납품</h3><p>수정 범위는 견적서에 적어 보냅니다. PPT·PDF·인쇄용 파일로 넘깁니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ev">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no">04 — 근거</div>
+        <h2 style="color:#F4F1EA">확인 가능한 숫자만 적습니다.</h2>
+      </div>
+      <div class="ev-cols body-col">
+        <div>
+          <p class="quote">“제안서는 결국 서류 심사입니다. 읽는 사람이 무엇을 확인하는지부터 정리합니다.”</p>
+        </div>
+        <ul class="clients">
+          <li>한국은행 <span>발표자료</span></li>
+          <li>한국경제TV <span>사업 자료</span></li>
+          <li>KBO <span>제안서</span></li>
+          <li>KTV <span>기관 자료</span></li>
+          <li>한국청소년정책연구원 <span>정책 발표자료</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-no">05 — 문의</div>
+        <h2>마감일과 장수만 알려주시면 진행 가능 여부부터 회신합니다.</h2>
+      </div>
+      <div class="c-grid body-col">
+        <div>
+          <a class="mail" href="mailto:hi@newr.kr">hi@newr.kr</a>
+        </div>
+        <ul class="c-list">
+          <li>크몽에서 견적 보기 <span>kmong.com/gig/648299</span></li>
+          <li>전자세금계산서 <span>일반과세 사업자</span></li>
+          <li>뉴랑마켓 <span>단체 굿즈 제작</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <span>뉴랑 디자인 · NEWRANG</span>
+      <span>대표 권미희 · 사업자등록번호 550-37-01359</span>
+    </div>
+    <div>경기도 성남시 중원구 금광로 71, 401동 601호 · hi@newr.kr</div>
+    <div>© 2026 NEWRANG. 제안서·사업계획서·회사소개서·IR 자료 제작.</div>
+  </div>
+</footer>
+</body>
+</html>
