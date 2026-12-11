@@ -104,6 +104,17 @@
       tone: 't-amber',
       mono: '큐',
       locked: false
+    },
+    {
+      id: 'aiplaybook',
+      name: 'AI 활용법 & GitHub 추천',
+      url: 'https://newrangx.github.io/ai-playbook-hub/',
+      desc: 'SNS 사례 14건·GitHub 레포 19건, 3안 비교',
+      badge: '내부 도구',
+      cat: '업무',
+      tone: 't-green',
+      mono: 'A',
+      locked: false
     }
   ];
 
