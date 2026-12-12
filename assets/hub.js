@@ -128,6 +128,17 @@
       locked: false
     },
     {
+      id: 'snsbench',
+      name: 'SNS AI 벤치마킹 20선',
+      url: 'https://newrangx.github.io/projects/sns-ai-benchmark-board/',
+      desc: 'AI 대시보드·자동화툴 20선, 제미나이·뮤즈·피클 3안 비교',
+      badge: '내부 도구',
+      cat: '업무',
+      tone: 't-blue',
+      mono: '벤',
+      locked: false
+    },
+    {
       id: 'newrredesign',
       name: '뉴랑 디자인 홈페이지 3안',
       url: 'https://newrangx.github.io/newr-redesign/',

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNS AI 벤치마킹 20선 · 3안 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{--bg:#F5F4F1;--surface:#FFF;--line:#DEDAD2;--text:#16181A;--muted:#6C7175;--accent:#B4461B}
+  html[data-theme="dark"]{--bg:#101214;--surface:#171A1D;--line:#2A2F34;--text:#E8E9E7;--muted:#8D9397;--accent:#F0894F}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,"Malgun Gothic",sans-serif;font-size:17px;line-height:1.6}
+  .wrap{max-width:1200px;margin:0 auto;padding:48px 24px 80px}
+  h1{font-size:32px;line-height:1.25;margin:0 0 10px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:17px;margin:0 0 8px}
+  .meta{color:var(--muted);font-size:15px;margin:0 0 32px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  a.card{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;text-decoration:none;min-height:100%}
+  a.card:hover{border-color:var(--accent)}
+  .who{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .who b{font-size:21px;letter-spacing:-.01em}
+  .badge{font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 8px}
+  .concept{font-size:18px;font-weight:750;line-height:1.4;margin:0}
+  .desc{font-size:15.5px;color:var(--muted);margin:0}
+  ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+  li{font-size:15px;color:var(--muted);padding-left:13px;position:relative;line-height:1.5}
+  li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .open{margin-top:auto;padding-top:8px;font-weight:750;color:var(--accent);font-size:16px}
+  .note{margin-top:32px;padding:20px 22px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  .note h2{font-size:18px;margin:0 0 8px}
+  .note p{margin:0 0 8px;color:var(--muted);font-size:15.5px}
+  .note b{color:var(--text)}
+  .top{display:flex;align-items:flex-start;gap:16px}
+  .themebtn{margin-left:auto;min-width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center;flex:none}
+  .themebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}.wrap{padding:32px 16px 56px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>SNS AI 벤치마킹 20선 · 3안 비교</h1>
+      <p class="sub">같은 데이터·같은 UX 조건(PC 1440 우선, 라이트/다크, 44px 버튼, 스와이프·바깥 클릭·ESC 닫기, 좌측 세로 띠 없음)으로 제미나이·뮤즈·피클이 각자의 정보구조로 만든 세 안입니다.</p>
+      <p class="meta">데이터: 2026-12-12 조사 · AI 대시보드 10선 + 업무 자동화·AI 툴 10선 · X 원문 수치·GitHub 스타·HN 점수·검증 등급 A/B/C</p>
+    </div>
+    <button class="themebtn" id="themeBtn" aria-label="라이트 다크 전환">
+      <svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="gemini.html">
+      <div class="who"><b>Gemini 안</b><span class="badge">개념 A</span></div>
+      <p class="concept">전폭 비교 테이블 — 의사결정 작업대</p>
+      <p class="desc">카드 갤러리 대신 한 화면에 9행이 들어가는 고밀도 표. 라이트 기본.</p>
+      <ul>
+        <li>헤더 56px + KPI 3칸(노출 건수·바로 적용 5선·북마크/메모)</li>
+        <li>프로젝트 탭 → 파트·등급·적용 5선·북마크만 필터</li>
+        <li>행 64px: ID·등급·제목/제작자·적용처·스택·반응 수치·핵심 문법·★</li>
+        <li>하단 상태 바에 등급 분포와 로컬 저장 시각</li>
+        <li>우측 520px 드로어: 2×2 스크린샷 슬롯·한계·적용 메모(자동 저장)</li>
+      </ul>
+      <span class="open">gemini.html 열기 →</span>
+    </a>
+
+    <a class="card" href="muse.html">
+      <div class="who"><b>Muse 안</b><span class="badge">개념 B</span></div>
+      <p class="concept">리스트 + 적용 큐 — 결정 보드</p>
+      <p class="desc">행 68px 리스트로 훑고, 오른쪽 고정 큐에서 후보·확정·보류를 관리. 라이트 기본.</p>
+      <ul>
+        <li>요약 스트립: 등급 분포·후보/확정/보류·프로젝트별 확정 수</li>
+        <li>정렬 기본값이 좋아요가 아니라 <b>북마크 비율</b>(저장 의도 신호)</li>
+        <li>행마다 후보/확정/보류 44px 3버튼 + 북마크율 막대</li>
+        <li>우측 448px 적용 큐: 확정·후보·보류 그룹, 메모·내보내기</li>
+        <li>2~3개 담아 나란히 비교하는 비교 시트</li>
+      </ul>
+      <span class="open">muse.html 열기 →</span>
+    </a>
+
+    <a class="card" href="pickle.html">
+      <div class="who"><b>Pickle 안</b><span class="badge">개념 C</span></div>
+      <p class="concept">적용 매핑 카드 그리드 — 보관함 중심</p>
+      <p class="desc">프로젝트 매핑을 첫 줄에 두고 4열 카드로 훑으며 별을 모아 내보내는 구조. 라이트 기본.</p>
+      <ul>
+        <li>적용 매핑 스트립(프로젝트별 후보 건수)이 1차 탐색</li>
+        <li>4열 카드: 등급·썸네일·반응 막대·적용 태그·핵심 포인트 3줄</li>
+        <li>카드 우상단 별 → 하단 보관함 바, 메모는 항목별 자동 저장</li>
+        <li>보관함 시트에서 Markdown·JSON 즉시 내보내기</li>
+        <li>키보드: / 검색, B 보관함, T 테마, ESC 닫기</li>
+      </ul>
+      <span class="open">pickle.html 열기 →</span>
+    </a>
+  </div>
+
+  <div class="note">
+    <h2>읽는 법</h2>
+    <p><b>공통 데이터</b> — 세 안은 같은 20선 데이터(제목·제작자·스택·반응 수치·검증 등급·벤치마킹 포인트·한계·출처 링크·적용 대상)를 씁니다. 수치는 2026-12-12에 X 원문·GitHub API·HN Algolia에서 직접 읽은 값만 넣었습니다.</p>
+    <p><b>등급</b> — A는 원문 수치 확인 + 라이브 화면이나 저장소가 실제로 열림, B는 반응 수치만 확인되고 결과물이 영상 데모, C는 저장소 스타만 확인하고 "AI로 제작" 명시를 못 찾은 항목. Part 2(자동화·툴)는 원문 리포트에 등급 표기가 없어 <b>미기재</b>로 둡니다.</p>
+    <p><b>수집 한계</b> — Reddit·Threads·Product Hunt는 접근이 막혀 반응 수치를 읽지 못했습니다. X 조회수 일부는 반올림 표시값이고, "$30K 절감·전환율 40% 상승" 같은 효과 주장은 제작자 주장이며 독립 검증이 없습니다.</p>
+    <p><b>차이</b> — Gemini는 전폭 표로 20건을 한 화면에서 비교하고, Muse는 리스트에 결정 상태와 우측 적용 큐를 붙여 "확정"까지 끌고 가며, Pickle은 프로젝트 매핑과 카드 그리드·보관함 내보내기에 집중합니다. 세 안 모두 상세는 X 버튼 없이 스와이프·바깥 클릭·ESC로 닫힙니다.</p>
+  </div>
+</div>
+<script>
+(function(){
+  const K='snsbench.launcher.theme';
+  function set(t){ document.documentElement.dataset.theme=t; localStorage.setItem(K,t); }
+  set(localStorage.getItem(K) || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  document.getElementById('themeBtn').onclick=()=>set(document.documentElement.dataset.theme==='dark'?'light':'dark');
+})();
+</script>
+</body>
+</html>

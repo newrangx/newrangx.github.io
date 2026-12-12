@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muse 안 · SNS AI 벤치마킹 20선</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#FFFFFF; --surface:#F7F7F4; --line:#E3E3DE; --line2:#D2D2CB;
+    --text:#111111; --text2:#3A3A36; --muted:#5C5C58;
+    --accent:#1D4ED8; --accent-soft:rgba(29,78,216,.08);
+    --a:#15803D; --a-bg:rgba(21,128,61,.10);
+    --b:#B45309; --b-bg:rgba(180,83,9,.10);
+    --c:#6B7280; --c-bg:rgba(107,114,128,.10);
+    --n:#5C5C58; --n-bg:rgba(92,92,88,.08);
+  }
+  html[data-theme="dark"]{
+    --bg:#101214; --surface:#17191C; --line:#2A2E33; --line2:#3A3F45;
+    --text:#EDEFF1; --text2:#C8CCCF; --muted:#9AA0A6;
+    --accent:#6EA8FE; --accent-soft:rgba(110,168,254,.12);
+    --a:#4ADE80; --a-bg:rgba(74,222,128,.12);
+    --b:#FBBF24; --b-bg:rgba(251,191,36,.12);
+    --c:#9AA0A6; --c-bg:rgba(154,160,166,.12);
+    --n:#9AA0A6; --n-bg:rgba(154,160,166,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,"Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;font-size:15px;color:inherit;background:none;border:0;cursor:pointer}
+  h1,h2,h3,h4{margin:0;letter-spacing:-.01em}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* 상단바 64px */
+  .topbar{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:var(--bg)}
+  .topbar-in{max-width:1440px;margin:0 auto;height:64px;padding:0 24px;display:flex;align-items:center;gap:20px}
+  .title{font-size:20px;font-weight:700;white-space:nowrap}
+  .title span{font-size:13px;font-weight:600;color:var(--accent);margin-left:8px;letter-spacing:.04em}
+  .seg{display:flex;gap:0;border:1px solid var(--line);border-radius:0;overflow:hidden}
+  .seg button{height:44px;padding:0 14px;border-right:1px solid var(--line);font-size:15px;color:var(--muted)}
+  .seg button:last-child{border-right:0}
+  .seg button[aria-pressed="true"]{background:var(--text);color:var(--bg);font-weight:700}
+  .grow{flex:1}
+  .ibtn{min-width:44px;height:44px;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;background:var(--bg)}
+  .ibtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .btn{min-height:44px;padding:0 14px;border:1px solid var(--line);font-weight:600;display:inline-flex;align-items:center;gap:6px;background:var(--bg)}
+  .btn:hover{border-color:var(--line2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.sm{min-height:40px;padding:0 12px;font-size:14px}
+
+  /* 요약 스트립 56px */
+  .summary{border-bottom:1px solid var(--line);background:var(--surface)}
+  .summary-in{max-width:1440px;margin:0 auto;height:56px;padding:0 24px;display:flex;align-items:center;gap:22px;font-size:14px;color:var(--muted);overflow-x:auto}
+  .summary-in b{color:var(--text);font-weight:700;font-size:15px}
+  .summary-in .sep{width:1px;height:16px;background:var(--line2)}
+
+  /* 필터 행 52px */
+  .filter{border-bottom:1px solid var(--line)}
+  .filter-in{max-width:1440px;margin:0 auto;min-height:52px;padding:4px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .filter .seg button{height:40px;font-size:14px}
+  select{height:40px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;padding:0 8px}
+  .search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);height:40px;padding:0 10px;background:var(--bg);flex:1;max-width:340px;min-width:180px}
+  .search svg{width:17px;height:17px;fill:none;stroke:var(--muted);stroke-width:1.8}
+  .search input{border:0;outline:none;background:none;color:var(--text);font-family:inherit;font-size:15px;width:100%}
+
+  /* 본문: 리스트 880 + 큐 448 */
+  .body{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 448px;gap:24px;padding:16px 24px 96px;align-items:start}
+  @media (max-width:1180px){ .body{grid-template-columns:1fr;padding-bottom:120px} }
+  @media (max-width:900px){
+    .topbar-in{height:auto;padding:10px 16px;flex-wrap:wrap;gap:8px}
+    .title{width:100%}
+    .seg{max-width:100%;overflow-x:auto}
+    .seg button{padding:0 10px}
+    .body{padding:12px 16px 120px}
+    .summary-in{padding:0 16px}
+    .filter-in{padding:6px 16px}
+    .cmpbar-in{padding:10px 16px}
+  }
+
+  .list{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:46px minmax(0,1fr) 152px 138px;gap:12px;align-items:center;
+    min-height:68px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .row:hover{background:var(--surface)}
+  @media (max-width:619px){ .row{grid-template-columns:36px minmax(0,1fr);min-height:72px;row-gap:4px} }
+  .grade{width:36px;height:24px;display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:.02em}
+  .grade.tiny{font-size:10.5px;width:42px}
+  .g-A{color:var(--a);background:var(--a-bg)}
+  .g-B{color:var(--b);background:var(--b-bg)}
+  .g-C{color:var(--c);background:var(--c-bg)}
+  .g-N{color:var(--n);background:var(--n-bg)}
+  .r-main{min-width:0}
+  .r-title{font-size:16px;font-weight:700;line-height:1.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .r-meta{font-size:13px;color:var(--muted);margin-top:1px;display:flex;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .r-meta .stk{overflow:hidden;text-overflow:ellipsis}
+  .r-tags{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden;margin-top:2px}
+  .r-tags span{font-size:11.5px;color:var(--text2);border:1px solid var(--line);padding:0 4px;line-height:1.6}
+  .ratio{width:100%}
+  .ratio .bar{height:6px;background:var(--surface);border:1px solid var(--line);position:relative}
+  .ratio .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+  .ratio .lbl{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .decide{display:flex;gap:4px}
+  .decide button{height:44px;flex:1;font-size:13px;font-weight:650;border:1px solid var(--line);color:var(--muted);padding:0 6px}
+  .decide button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:800}
+  @media (max-width:619px){ .ratio,.decide{grid-column:2/-1;width:100%} }
+
+  /* 적용 큐 448 */
+  .queue{border:1px solid var(--line);background:var(--surface);position:sticky;top:76px}
+  .queue-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .queue-head h2{font-size:16px;font-weight:700}
+  .queue-head .cnt{margin-left:auto;font-size:13px;color:var(--muted)}
+  .queue-body{padding:6px 16px 16px;max-height:calc(100vh - 260px);overflow:auto}
+  .qgroup{margin-top:12px}
+  .qgroup h3{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+  .qitem{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .qitem:last-child{border-bottom:0}
+  .qitem .q-t{font-size:14px;font-weight:600;line-height:1.35;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .qitem .q-b{font-size:12px;color:var(--muted);flex:none}
+  .qempty{font-size:13.5px;color:var(--muted);padding:14px 0}
+  .queue-foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+  @media (max-width:1180px){ .queue{position:static} .queue-body{max-height:none} }
+
+  /* 비교 바 */
+  .cmpbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:40}
+  .cmpbar-in{max-width:1440px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .cmpbar .who{font-size:14px;color:var(--muted)}
+  .cmpbar .who b{color:var(--text)}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);height:36px;padding:0 10px;font-size:13.5px}
+  .chip button{font-size:15px;color:var(--muted)}
+
+  /* 드로어 560 */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);z-index:70;background:var(--bg);
+    border-left:1px solid var(--line);transform:translateX(100%);transition:transform .22s ease;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+  .drawer.on{transform:none}
+  .drawer-in{padding:18px 22px 40px;display:flex;flex-direction:column;gap:12px}
+  .drawer-in > *{min-width:0;max-width:100%}
+  .handle{width:44px;height:5px;background:var(--line2);margin:0 auto 6px}
+  .dhead{display:flex;gap:10px;align-items:flex-start}
+  .dhead h2{font-size:20px;font-weight:750;line-height:1.35}
+  .dmeta{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+  .kv{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px 12px;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+  .kv dt{font-size:13px;color:var(--muted);padding-top:2px}
+  .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+  .block{border:1px solid var(--line);padding:12px 14px}
+  .block h4{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+  .block p{margin:0;font-size:15px;line-height:1.6;color:var(--text2)}
+  .shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px;min-width:0}
+  .shots figure{margin:0;border:1px solid var(--line);min-width:0}
+  .shots img{width:100%;max-width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+  .shots figcaption{font-size:12px;color:var(--muted);padding:5px 7px}
+  textarea{width:100%;min-height:84px;border:1px solid var(--line);background:var(--bg);color:var(--text);
+    font-family:inherit;font-size:15px;line-height:1.55;padding:10px 12px;outline:none;resize:vertical}
+  textarea:focus{border-color:var(--accent)}
+  a.link{color:var(--accent);text-decoration:none;font-weight:600;word-break:break-all}
+  a.link:hover{text-decoration:underline}
+  @media (max-width:619px){
+    .drawer{top:auto;left:0;right:0;width:100%;max-height:88vh;border-left:0;border-top:1px solid var(--line);transform:translateY(100%)}
+    .drawer.on{transform:none}
+    .shots{grid-template-columns:1fr}
+  }
+
+  /* 비교 시트 */
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--bg);border-top:1px solid var(--line);
+    transform:translateY(100%);transition:transform .22s ease;max-height:84vh;overflow:auto}
+  .sheet.on{transform:none}
+  .sheet-in{max-width:1200px;margin:0 auto;padding:16px 24px 40px}
+  .cmpgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:12px}
+  .cmpcard{border:1px solid var(--line);padding:12px}
+  .cmpcard h3{font-size:16px;font-weight:700;margin-bottom:6px}
+  .cmpcard dl{display:grid;grid-template-columns:72px 1fr;gap:5px 8px;font-size:13.5px;margin:0;color:var(--text2)}
+  .cmpcard dt{color:var(--muted);font-size:12.5px}
+  .cmpcard dd{margin:0}
+  .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(10px);background:var(--text);color:var(--bg);
+    padding:10px 16px;font-size:14px;font-weight:650;opacity:0;pointer-events:none;transition:all .2s;z-index:90}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="title">SNS AI 벤치마킹 20선<span>MUSE 안</span></div>
+    <div class="seg" id="projSeg" role="group" aria-label="적용 프로젝트"></div>
+    <div class="grow"></div>
+    <button class="ibtn" id="themeBtn" aria-label="라이트 다크 전환" title="라이트/다크 (T)">
+      <svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="btn" id="expBtn">내보내기</button>
+  </div>
+</header>
+
+<div class="summary">
+  <div class="summary-in" id="summary"></div>
+</div>
+
+<div class="filter">
+  <div class="filter-in">
+    <div class="seg" id="partSeg" role="group" aria-label="파트">
+      <button data-part="ALL" aria-pressed="true">전체</button>
+      <button data-part="1" aria-pressed="false">대시보드</button>
+      <button data-part="2" aria-pressed="false">자동화·툴</button>
+    </div>
+    <div class="seg" id="gradeSeg" role="group" aria-label="검증 등급">
+      <button data-grade="ALL" aria-pressed="true">등급 전체</button>
+      <button data-grade="A" aria-pressed="false">A 라이브</button>
+      <button data-grade="B" aria-pressed="false">B 영상</button>
+      <button data-grade="C" aria-pressed="false">C 스타</button>
+    </div>
+    <select id="sort" aria-label="정렬">
+      <option value="ratio">북마크 비율순</option>
+      <option value="save">북마크·스타 수</option>
+      <option value="like">좋아요 순</option>
+      <option value="grade">검증 등급순</option>
+      <option value="no">원문 번호순</option>
+    </select>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="제목·제작자·스택 검색 ( / )" aria-label="검색">
+    </div>
+  </div>
+</div>
+
+<div class="body">
+  <section class="list" id="list" aria-live="polite"></section>
+  <aside class="queue" aria-label="적용 큐">
+    <div class="queue-head">
+      <h2>적용 큐</h2>
+      <span class="cnt num" id="qCount">0</span>
+    </div>
+    <div class="queue-body" id="queueBody"></div>
+    <div class="queue-foot">
+      <button class="btn sm primary" id="openCmp">비교 담기 · 나란히 보기</button>
+      <button class="btn sm" id="exportMd">확정만 MD</button>
+      <button class="btn sm" id="exportJson">전체 JSON</button>
+    </div>
+  </aside>
+</div>
+
+<div class="cmpbar" id="cmpbar" hidden>
+  <div class="cmpbar-in">
+    <div class="who">비교 선택 <b id="cmpN">0</b>/3</div>
+    <div id="cmpChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    <div class="grow"></div>
+    <button class="btn sm primary" id="cmpGo">나란히 비교</button>
+    <button class="btn sm" id="cmpClear">비우기</button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-in" id="drawerIn"></div>
+</aside>
+
+<section class="sheet" id="sheet" aria-hidden="true" aria-label="비교">
+  <div class="sheet-in">
+    <div class="handle"></div>
+    <h2 style="font-size:18px;font-weight:750">나란히 비교</h2>
+    <div class="cmpgrid" id="cmpGrid"></div>
+    <div style="margin-top:16px"><button class="btn" id="sheetClose">닫기</button></div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/data.js"></script>
+<script>
+(function(){
+  const D = window.BENCH;
+  const K_DEC='bench20.decisions.v1', K_MEMO='bench20.memos.v1', K_THEME='bench20.theme.v1';
+  const PROJ = ['뉴랑마켓','구직','글반장','인사이트허브','매출','피클'];
+  const PL = {'인사이트허브':'인사이트 허브'};
+  const DEC = {confirmed:'확정', candidate:'후보', hold:'보류'};
+  const $ = s => document.querySelector(s);
+  const nf = n => n>=10000 ? (n/10000).toFixed(n>=100000?0:1).replace(/\.0$/,'')+'만' : n.toLocaleString('ko-KR');
+  const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  let decisions = read(K_DEC, {}), memos = read(K_MEMO, {});
+  let state = { project:'ALL', part:'ALL', grade:'ALL', q:'', sort:'ratio', open:null, cmp:[] };
+  function read(k, fb){ try{ return JSON.parse(localStorage.getItem(k))||fb; }catch(e){ return fb; } }
+  function saveAll(){ localStorage.setItem(K_DEC, JSON.stringify(decisions)); localStorage.setItem(K_MEMO, JSON.stringify(memos)); }
+
+  const ratio = it => (it.m.like && it.m.save) ? it.m.save/it.m.like : 0;
+
+  function match(it){
+    if(state.project!=='ALL' && it.fit.indexOf(state.project)<0) return false;
+    if(state.part!=='ALL' && String(it.part)!==state.part) return false;
+    if(state.grade!=='ALL' && it.grade!==state.grade) return false;
+    if(state.q){
+      const q=state.q.toLowerCase();
+      if((it.title+' '+it.who+' '+it.stack+' '+it.point+' '+it.fit.join(' ')).toLowerCase().indexOf(q)<0) return false;
+    }
+    return true;
+  }
+  function sortFn(a,b){
+    switch(state.sort){
+      case 'no': return (a.part-b.part)||(a.no-b.no);
+      case 'like': return (b.m.like||0)-(a.m.like||0);
+      case 'save': return (b.m.save||b.m.star||0)-(a.m.save||a.m.star||0);
+      case 'grade': return 'ABC'.indexOf(a.grade||'Z')-'ABC'.indexOf(b.grade||'Z');
+      default: return ratio(b)-ratio(a) || (b.m.save||0)-(a.m.save||0);
+    }
+  }
+
+  function renderProj(){
+    const html = ['ALL'].concat(PROJ).map(p=>{
+      const label = p==='ALL'?'전체':(PL[p]||p);
+      return `<button data-p="${p}" aria-pressed="${state.project===p}">${label}</button>`;
+    }).join('');
+    $('#projSeg').innerHTML = html;
+    $('#projSeg').querySelectorAll('button').forEach(b=> b.onclick=()=>{ state.project=b.dataset.p; renderProj(); render(); });
+  }
+
+  function renderSummary(){
+    const vis = D.items.filter(match);
+    const gc = g => D.items.filter(i=>i.grade===g).length;
+    const dec = k => Object.values(decisions).filter(v=>v===k).length;
+    const byProj = PROJ.map(p=>{
+      const n = Object.keys(decisions).filter(id=>{
+        const it = D.items.find(x=>x.id===id);
+        return decisions[id]==='confirmed' && it && it.fit.indexOf(p)>=0;
+      }).length;
+      return n? `${PL[p]||p} <b class="num">${n}</b>` : '';
+    }).filter(Boolean).join(' · ');
+    $('#summary').innerHTML =
+      `노출 <b class="num">${vis.length}</b> / ${D.items.length}건 <span class="sep"></span>
+       등급 A <b class="num">${gc('A')}</b> · B <b class="num">${gc('B')}</b> · C <b class="num">${gc('C')}</b> <span class="sep"></span>
+       후보 <b class="num">${dec('candidate')}</b> · 확정 <b class="num">${dec('confirmed')}</b> · 보류 <b class="num">${dec('hold')}</b>
+       ${byProj? '<span class="sep"></span> 확정 '+byProj : ''}`;
+  }
+
+  function renderList(){
+    const items = D.items.filter(match).sort(sortFn);
+    if(!items.length){ $('#list').innerHTML = '<div style="padding:28px 0;color:var(--muted)">조건에 맞는 항목이 없습니다.</div>'; return; }
+    $('#list').innerHTML = items.map(it=>{
+      const g = it.grade||'N';
+      const r = ratio(it);
+      const rpct = Math.round(r*100);
+      const barw = Math.min(100, Math.round(rpct/2.5));
+      const m = it.m;
+      const metric = m.like ? `${rpct}% · 북마크 ${nf(m.save||0)}`
+        : (m.star ? `스타 ${nf(m.star)}` : (m.hn? `HN ${m.hn}점 · 스타 ${nf(m.star||0)}` : '—'));
+      const d = decisions[it.id]||'';
+      return `<div class="row" data-id="${it.id}">
+        <span class="grade ${g==='N'?'tiny':''} g-${g}" title="${g==='N'?'등급 미기재 — 이 리포트에 등급 표기가 없는 항목':D.meta.grades[g]}">${g==='N'?'미기재':g}</span>
+        <div class="r-main">
+          <div class="r-title">${esc(it.title)}</div>
+          <div class="r-meta" title="${esc(it.stack)}"><span>${esc(it.who)}</span><span>· ${esc(it.platform)}</span><span>· P${it.part}-${it.no}</span>${it.live?'<span>· 라이브</span>':''}${memos[it.id]?'<span style="color:var(--accent)">· 메모</span>':''}<span class="stk">· ${esc(it.fit.map(f=>PL[f]||f).join(' / '))}</span></div>
+        </div>
+        <div class="ratio">
+          <div class="bar"><i style="width:${barw}%"></i></div>
+          <div class="lbl num" title="북마크÷좋아요 = ${m.like? rpct+'%' : 'X 반응 없음'}">${metric}</div>
+        </div>
+        <div class="decide" data-dec="${it.id}">
+          <button data-v="candidate" aria-pressed="${d==='candidate'}">후보</button>
+          <button data-v="confirmed" aria-pressed="${d==='confirmed'}">확정</button>
+          <button data-v="hold" aria-pressed="${d==='hold'}">보류</button>
+        </div>
+      </div>`;
+    }).join('');
+    $('#list').querySelectorAll('.row').forEach(row=>{
+      row.onclick = e=>{
+        if(e.target.closest('[data-dec]')) return;
+        openDrawer(row.dataset.id);
+      };
+    });
+    $('#list').querySelectorAll('[data-dec] button').forEach(b=>{
+      b.onclick = e=>{
+        e.stopPropagation();
+        const id = b.parentElement.dataset.dec;
+        decisions[id] = decisions[id]===b.dataset.v ? '' : b.dataset.v;
+        if(!decisions[id]) delete decisions[id];
+        saveAll(); render();
+      };
+    });
+  }
+
+  function renderQueue(){
+    const groups = ['confirmed','candidate','hold'];
+    let total = 0;
+    const body = groups.map(k=>{
+      const ids = Object.keys(decisions).filter(id=>decisions[id]===k && D.items.some(i=>i.id===id));
+      total += ids.length;
+      if(!ids.length) return '';
+      const rows = ids.map(id=>{
+        const it = D.items.find(i=>i.id===id);
+        return `<div class="qitem" data-id="${id}">
+          <span class="grade g-${it.grade||'N'}" style="width:22px;height:20px;font-size:11px">${it.grade||'—'}</span>
+          <span class="q-t">${esc(it.title)}</span>
+          <span class="q-b">${esc((it.fit[0]&&(PL[it.fit[0]]||it.fit[0]))||'')}</span>
+        </div>`;
+      }).join('');
+      return `<div class="qgroup"><h3>${DEC[k]} ${ids.length}</h3>${rows}</div>`;
+    }).join('');
+    $('#qCount').textContent = total + '건';
+    $('#queueBody').innerHTML = body || '<div class="qempty">아직 결정한 항목이 없습니다. 행 오른쪽 후보·확정·보류로 상태를 남기면 여기 쌓입니다.</div>';
+    $('#queueBody').querySelectorAll('.qitem').forEach(el=> el.onclick = ()=> openDrawer(el.dataset.id));
+  }
+
+  function render(){ renderSummary(); renderList(); renderQueue(); renderCmp(); }
+
+  /* 비교 */
+  function renderCmp(){
+    const bar = $('#cmpbar');
+    if(!state.cmp.length){ bar.hidden = true; return; }
+    bar.hidden = false;
+    $('#cmpN').textContent = state.cmp.length;
+    $('#cmpChips').innerHTML = state.cmp.map(id=>{
+      const it = D.items.find(i=>i.id===id);
+      return `<span class="chip">${esc(it.title)}<button data-rm="${id}" aria-label="비교에서 빼기">×</button></span>`;
+    }).join('');
+    $('#cmpChips').querySelectorAll('[data-rm]').forEach(b=> b.onclick=()=>{
+      state.cmp = state.cmp.filter(x=>x!==b.dataset.rm); renderCmp();
+    });
+  }
+  function addCmp(id){
+    if(state.cmp.indexOf(id)>=0){ state.cmp = state.cmp.filter(x=>x!==id); }
+    else {
+      if(state.cmp.length>=3){ toast('비교는 3개까지입니다'); return; }
+      state.cmp.push(id);
+    }
+    renderCmp();
+  }
+
+  /* 드로어 */
+  function openDrawer(id){
+    const it = D.items.find(i=>i.id===id); if(!it) return;
+    state.open = id;
+    const m = it.m;
+    const met = [
+      ['플랫폼', it.platform + (it.date? ' · '+it.date : '')],
+      ['제작', it.who+' '+it.handle],
+      ['스택', it.stack],
+      ['검증 등급', (it.grade||'미기재') + (it.grade? ' — '+D.meta.grades[it.grade] : ' — 이 리포트에 등급 표기가 없다')],
+      ['반응', metricLine(m)],
+      ['적용', it.fit.map(f=>PL[f]||f).join(' · ')],
+      ['라이브', it.live? `<a class="link" href="${it.live}" target="_blank" rel="noopener">${it.live.replace(/^https?:\/\//,'')}</a>`:'없음'],
+      ['출처', `<a class="link" href="${it.src}" target="_blank" rel="noopener">${it.src.replace(/^https?:\/\//,'')}</a>`]
+    ];
+    const d = decisions[id]||'';
+    $('#drawerIn').innerHTML = `
+      <div class="handle"></div>
+      <div class="dhead">
+        <div>
+          <div class="dmeta"><span class="grade g-${it.grade||'N'}">${it.grade||'미기재'}</span><span>P${it.part}-${it.no}</span><span>${esc(it.platform)}</span></div>
+          <h2 style="margin-top:6px">${esc(it.title)}</h2>
+        </div>
+      </div>
+      <div class="dmeta"><b>${esc(it.who)}</b><span>${esc(it.handle)}</span></div>
+      <dl class="kv">${met.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      ${it.shot? `<div class="block"><h4>원본 화면</h4><div class="shots"><figure><img src="${it.shot}" alt="${esc(it.title)} 화면"><figcaption>${esc(it.title)} — 조사 시 저장한 캡처</figcaption></figure></div></div>`:''}
+      <div class="block"><h4>벤치마킹 포인트</h4><p>${esc(it.point)}</p></div>
+      <div class="block"><h4>한계·주의</h4><p>${esc(it.limit||'리포트에 별도 한계 표기 없음')}</p></div>
+      <div class="block"><h4>내 적용안</h4><p>${esc(it.action)}</p></div>
+      <div class="block">
+        <h4>적용 메모</h4>
+        <textarea id="dMemo" placeholder="어디에 어떻게 쓸지">${esc(memos[id]||'')}</textarea>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="dDec">
+        <button class="btn sm" data-v="candidate" ${d==='candidate'?'style="border-color:var(--accent);color:var(--accent)"':''}>후보</button>
+        <button class="btn sm" data-v="confirmed" ${d==='confirmed'?'style="border-color:var(--accent);color:var(--accent)"':''}>확정</button>
+        <button class="btn sm" data-v="hold" ${d==='hold'?'style="border-color:var(--accent);color:var(--accent)"':''}>보류</button>
+        <button class="btn sm" id="dCmp">비교에 담기</button>
+        <button class="btn sm" id="dClose">닫기</button>
+      </div>`;
+    $('#drawer').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false');
+    $('#scrim').classList.add('on'); document.body.style.overflow='hidden';
+    $('#dMemo').oninput = e=>{ memos[id]=e.target.value; localStorage.setItem(K_MEMO, JSON.stringify(memos)); renderSummary(); };
+    $('#dDec').querySelectorAll('[data-v]').forEach(b=> b.onclick=()=>{
+      decisions[id] = decisions[id]===b.dataset.v ? '' : b.dataset.v;
+      if(!decisions[id]) delete decisions[id];
+      saveAll(); render(); openDrawer(id);
+    });
+    $('#dCmp').onclick = ()=> addCmp(id);
+    $('#dClose').onclick = closeDrawer;
+    let sx=0, sy=0;
+    const dr = $('#drawer');
+    dr.ontouchstart = e=>{ sx=e.touches[0].clientX; sy=e.touches[0].clientY; };
+    dr.ontouchend = e=>{
+      const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+      if(window.innerWidth<620 ? dy>80 : dx>80) closeDrawer();
+    };
+    let px=0, down=false;
+    dr.onpointerdown = e=>{ if(e.target.closest('textarea,input,button,a')) return; px=e.clientX; down=true; };
+    dr.onpointerup = e=>{ if(!down) return; down=false; if(window.innerWidth>=620 && e.clientX-px>80) closeDrawer(); };
+  }
+  function closeDrawer(){
+    $('#drawer').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true');
+    $('#scrim').classList.remove('on'); document.body.style.overflow='';
+    state.open=null;
+  }
+  function metricLine(m){
+    const p=[];
+    if(m.like) p.push('좋아요 '+m.like.toLocaleString('ko-KR'));
+    if(m.save) p.push('북마크 '+m.save.toLocaleString('ko-KR'));
+    if(m.rt) p.push('RT '+m.rt.toLocaleString('ko-KR'));
+    if(m.view) p.push('조회 '+m.view.toLocaleString('ko-KR'));
+    if(m.star) p.push('스타 '+m.star.toLocaleString('ko-KR'));
+    if(m.star2) p.push('템플릿 스타 '+m.star2.toLocaleString('ko-KR'));
+    if(m.hn) p.push('HN '+m.hn+'점');
+    return p.join(' · ')||'미기재';
+  }
+
+  /* 비교 시트 */
+  function openCmp(){
+    if(state.cmp.length<2){ toast('2개 이상 담아 주세요'); return; }
+    $('#cmpGrid').innerHTML = state.cmp.map(id=>{
+      const it = D.items.find(i=>i.id===id);
+      return `<div class="cmpcard">
+        <div class="dmeta"><span class="grade g-${it.grade||'N'}">${it.grade||'미기재'}</span><span>P${it.part}-${it.no}</span></div>
+        <h3 style="margin-top:6px">${esc(it.title)}</h3>
+        <dl>
+          <dt>제작</dt><dd>${esc(it.who)}</dd>
+          <dt>스택</dt><dd>${esc(it.stack)}</dd>
+          <dt>반응</dt><dd class="num">${esc(metricLine(it.m))}</dd>
+          <dt>등급</dt><dd>${it.grade||'미기재'}</dd>
+          <dt>적용</dt><dd>${esc(it.fit.map(f=>PL[f]||f).join(' · '))}</dd>
+          <dt>한계</dt><dd>${esc(it.limit||'없음')}</dd>
+          <dt>내 메모</dt><dd>${esc(memos[id]||'—')}</dd>
+        </dl>
+      </div>`;
+    }).join('');
+    $('#sheet').classList.add('on'); $('#sheet').setAttribute('aria-hidden','false');
+    $('#scrim').classList.add('on'); document.body.style.overflow='hidden';
+  }
+  function closeSheet(){
+    $('#sheet').classList.remove('on'); $('#sheet').setAttribute('aria-hidden','true');
+    $('#scrim').classList.remove('on'); document.body.style.overflow='';
+  }
+
+  /* 내보내기 */
+  function dl(name, text, type){
+    const b = new Blob([text], {type: type+';charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1500); toast(name+' 저장');
+  }
+  function stamp(){ return new Date().toISOString().slice(0,10); }
+  function exportMd(){
+    const ids = Object.keys(decisions).filter(id=>decisions[id]==='confirmed');
+    if(!ids.length){ toast('확정 항목이 없습니다'); return; }
+    let md = `# 확정 적용 목록 (${stamp()})\n\nSNS AI 벤치마킹 20선 · 2026-12-12 조사\n\n| # | 제목 | 등급 | 적용 | 반응 | 메모 |\n|---|---|---|---|---|---|\n`;
+    ids.forEach(id=>{
+      const it = D.items.find(i=>i.id===id); if(!it) return;
+      md += `| P${it.part}-${it.no} | ${it.title} | ${it.grade||'미기재'} | ${it.fit.join('·')} | ${metricLine(it.m)} | ${(memos[id]||'').replace(/\n/g,' ').replace(/\|/g,'/')} |\n`;
+    });
+    md += '\n## 원문\n';
+    ids.forEach(id=>{
+      const it = D.items.find(i=>i.id===id); if(!it) return;
+      md += `\n- P${it.part}-${it.no} ${it.title} — ${it.src}${it.live?' (라이브 '+it.live+')':''}\n  - 포인트: ${it.point}\n  - 내 적용안: ${it.action}\n`;
+    });
+    dl(`bench20-confirmed-${stamp()}.md`, md, 'text/markdown');
+  }
+  function exportJson(){
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      source: '2026-12-12 SNS AI 벤치마킹 20선',
+      items: D.items.map(it=>Object.assign({}, it, {decision: decisions[it.id]||'', memo: memos[it.id]||''}))
+    };
+    dl(`bench20-all-${stamp()}.json`, JSON.stringify(payload, null, 2), 'application/json');
+  }
+  function toast(msg){
+    const t=$('#toast'); t.textContent=msg; t.classList.add('on');
+    clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('on'), 1700);
+  }
+
+  /* 테마 */
+  function setTheme(t){
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem(K_THEME, t);
+  }
+  setTheme(localStorage.getItem(K_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  $('#themeBtn').onclick = ()=> setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+  /* 이벤트 */
+  $('#partSeg').querySelectorAll('button').forEach(b=> b.onclick=()=>{
+    state.part=b.dataset.part;
+    $('#partSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    render();
+  });
+  $('#gradeSeg').querySelectorAll('button').forEach(b=> b.onclick=()=>{
+    state.grade=b.dataset.grade;
+    $('#gradeSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    render();
+  });
+  $('#q').oninput = e=>{ state.q=e.target.value.trim(); render(); };
+  $('#sort').onchange = e=>{ state.sort=e.target.value; render(); };
+  $('#expBtn').onclick = ()=>{ if(confirm('전체 JSON으로 내보낼까요? 취소를 누르면 확정만 Markdown으로 내보냅니다.')) exportJson(); else exportMd(); };
+  $('#exportMd').onclick = exportMd;
+  $('#exportJson').onclick = exportJson;
+  $('#openCmp').onclick = openCmp;
+  $('#cmpGo').onclick = openCmp;
+  $('#cmpClear').onclick = ()=>{ state.cmp=[]; renderCmp(); };
+  $('#sheetClose').onclick = closeSheet;
+  $('#scrim').onclick = ()=>{ if($('#drawer').classList.contains('on')) closeDrawer(); else closeSheet(); };
+
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape'){
+      if($('#drawer').classList.contains('on')) closeDrawer();
+      else if($('#sheet').classList.contains('on')) closeSheet();
+      return;
+    }
+    const tag=(document.activeElement.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='textarea'||tag==='select') return;
+    if(e.key==='/'){ e.preventDefault(); $('#q').focus(); }
+    if(e.key.toLowerCase()==='t') setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+  });
+
+  let ssy=0;
+  $('#sheet').ontouchstart = e=>{ if(e.target.closest('textarea')) return; ssy=e.touches[0].clientY; };
+  $('#sheet').ontouchend = e=>{ if(e.changedTouches[0].clientY-ssy>80) closeSheet(); };
+
+  renderProj(); render();
+})();
+</script>
+</body>
+</html>
