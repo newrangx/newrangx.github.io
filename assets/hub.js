@@ -73,6 +73,17 @@
       locked: false
     },
     {
+      id: 'gbhome',
+      name: '글반장 소개 홈페이지',
+      url: 'https://newrangx.github.io/geulbanjang-home/',
+      desc: '첫 방문자용 소개 3안(제미나이·뮤즈·피클) 비교',
+      badge: '공개 서비스',
+      cat: '콘텐츠',
+      tone: 't-amber',
+      mono: '홈',
+      locked: false
+    },
+    {
       id: 'routine',
       name: '100일 실행 루틴',
       url: 'https://newrangx.github.io/banjang/routine/',
