@@ -70,12 +70,16 @@
   @media (max-width:900px){
     .topbar-in{height:auto;padding:10px 16px;flex-wrap:wrap;gap:8px}
     .title{width:100%}
-    .seg{max-width:100%;overflow-x:auto}
-    .seg button{padding:0 10px}
+    .seg{max-width:100%;overflow-x:auto;flex:none}
+    .seg button{padding:0 10px;white-space:nowrap;flex:none}
     .body{padding:12px 16px 120px}
-    .summary-in{padding:0 16px}
-    .filter-in{padding:6px 16px}
+    .summary-in{padding:0 16px;white-space:nowrap;overflow-x:auto}
+    .summary-in *{flex:none;white-space:nowrap}
+    .filter-in{padding:6px 16px;flex-wrap:nowrap;overflow-x:auto}
+    .filter-in .seg,.filter-in select,.filter-in .search{flex:none}
+    .search{min-width:200px}
     .cmpbar-in{padding:10px 16px}
+    .queue-foot .btn{flex:1}
   }
 
   .list{border-top:1px solid var(--line)}
