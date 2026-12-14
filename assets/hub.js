@@ -494,7 +494,7 @@
       <div class="m-row" data-id="${esc(s.id)}" data-hidden="${!!s.hidden}">
         <div class="m-main">
           <div class="m-name">${esc(s.name)}${s.hidden ? '<span class="m-hidden">숨김</span>' : ''}</div>
-          <div class="m-url">${esc(prettyUrl(s.url))}</div>
+          ${isGitHubHost(s.url) ? '' : `<div class="m-url">${esc(prettyUrl(s.url))}</div>`}
         </div>
         <div class="m-actions">
           <button class="m-btn" type="button" data-act="up" aria-label="위로" ${i === 0 ? 'disabled' : ''}>
