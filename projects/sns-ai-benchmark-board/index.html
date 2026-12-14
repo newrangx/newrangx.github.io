@@ -7,20 +7,20 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
-    --bg:#F5F4F1; --surface:#FFFFFF; --surface2:#EFEDE8; --line:#DEDAD2; --line2:#C9C4B9;
-    --text:#16181A; --text2:#4A4F53; --muted:#71767A; --accent:#B4461B; --accent-soft:rgba(180,70,27,.10);
-    --a:#2E6B3F; --a-bg:rgba(46,107,63,.12);
-    --b:#8A5A12; --b-bg:rgba(196,130,26,.16);
-    --c:#565C62; --c-bg:rgba(86,92,98,.14);
+    --bg:#F4F6F8; --surface:#FFFFFF; --surface2:#EEF1F4; --line:#E3E7EB; --line2:#CFD7DE;
+    --text:#191F28; --text2:#454F5B; --muted:#6B7684; --accent:#2563EB; --accent-soft:rgba(37,99,235,.09);
+    --a:#1D4ED8; --a-bg:rgba(37,99,235,.10);
+    --b:#454F5B; --b-bg:rgba(69,79,91,.10);
+    --c:#6B7684; --c-bg:rgba(107,118,132,.10);
     --shadow:none;
     --radius:10px;
   }
   html[data-theme="dark"]{
     --bg:#101214; --surface:#171A1D; --surface2:#1E2226; --line:#2A2F34; --line2:#3A4046;
-    --text:#E8E9E7; --text2:#B9BDBF; --muted:#8D9397; --accent:#F0894F; --accent-soft:rgba(240,137,79,.14);
-    --a:#8FD3A6; --a-bg:rgba(143,211,166,.14);
-    --b:#E8BB72; --b-bg:rgba(232,187,114,.16);
-    --c:#ADB3B8; --c-bg:rgba(173,179,184,.14);
+    --text:#E8E9E7; --text2:#B9BDBF; --muted:#8D9397; --accent:#6BA6FF; --accent-soft:rgba(107,166,255,.14);
+    --a:#9CC4FF; --a-bg:rgba(156,196,255,.14);
+    --b:#C2CAD2; --b-bg:rgba(194,202,210,.12);
+    --c:#8E98A3; --c-bg:rgba(142,152,163,.12);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -118,7 +118,8 @@
   .card-foot{display:flex; align-items:center; gap:8px; padding:12px 14px}
   .btn{min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:8px; font-size:15px; font-weight:650; display:inline-flex; align-items:center; gap:6px; background:var(--surface)}
   .btn:hover{border-color:var(--line2)}
-  .btn.primary{background:var(--text); color:var(--bg); border-color:var(--text)}
+  .btn.primary{background:var(--accent); color:#fff; border-color:var(--accent)}
+  .btn.primary:hover{background:var(--accent); border-color:var(--accent); filter:brightness(1.06)}
   .btn.sm{min-height:40px; padding:0 12px; font-size:14px}
 
   /* ───── 보관함 바 ───── */

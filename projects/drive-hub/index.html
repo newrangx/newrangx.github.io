@@ -7,36 +7,36 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
     :root {
-      --bg-canvas: #F7F7F5;
+      --bg-canvas: #F4F6F8;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #EFEFEC;
-      --bg-hover: #F2F2EE;
-      --border: #E2E2DC;
-      --border-strong: #C9C9C0;
-      --text-primary: #18181B;
-      --text-secondary: #52525B;
-      --text-muted: #6E6E77;
-      --accent: #1D4ED8;
-      --accent-hover: #1E40AF;
+      --bg-subtle: #EEF1F4;
+      --bg-hover: #F7F9FA;
+      --border: #E3E7EB;
+      --border-strong: #CFD7DE;
+      --text-primary: #191F28;
+      --text-secondary: #454F5B;
+      --text-muted: #6B7684;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
       --accent-soft: #EFF4FF;
 
       --ok-text: #166534;
       --ok-bg: #ECFDF3;
       --ok-border: #BBF7D0;
 
-      --warn-text: #9A3412;
-      --warn-bg: #FFF7ED;
-      --warn-border: #FED7AA;
+      --warn-text: #B42318;
+      --warn-bg: #FEF3F2;
+      --warn-border: #FECDCA;
 
       --danger-text: #991B1B;
       --danger-bg: #FEF2F2;
       --danger-border: #FECACA;
 
-      --grade-a-bg: #18181B;
+      --grade-a-bg: #2563EB;
       --grade-a-text: #FFFFFF;
-      --grade-b-bg: #E4E4E7;
+      --grade-b-bg: #EEF1F4;
       --grade-b-text: #18181B;
-      --grade-c-bg: #F4F4F5;
+      --grade-c-bg: #F7F9FA;
       --grade-c-text: #52525B;
 
       --backdrop: rgba(18, 19, 21, 0.42);
@@ -63,16 +63,16 @@
       --ok-bg: #14291E;
       --ok-border: #1F4430;
 
-      --warn-text: #FDBA74;
-      --warn-bg: #2B1F14;
-      --warn-border: #4B331D;
+      --warn-text: #FF9B9B;
+      --warn-bg: #2D1719;
+      --warn-border: #52262A;
 
       --danger-text: #FCA5A5;
       --danger-bg: #2D1719;
       --danger-border: #52262A;
 
-      --grade-a-bg: #ECEEF0;
-      --grade-a-text: #121315;
+      --grade-a-bg: #DCE9FB;
+      --grade-a-text: #1D4ED8;
       --grade-b-bg: #2E323A;
       --grade-b-text: #ECEEF0;
       --grade-c-bg: #22252B;
@@ -229,14 +229,15 @@
     }
 
     .btn-primary {
-      background: var(--text-primary);
-      color: var(--bg-surface);
-      border-color: var(--text-primary);
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
     }
 
     .btn-primary:hover {
-      opacity: 0.9;
-      background: var(--text-primary);
+      opacity: 1;
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
     /* Main Layout */
@@ -531,9 +532,9 @@
       min-height: 44px;
       padding: 0 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-canvas);
-      color: var(--text-primary);
+      border: 1px solid transparent;
+      background: var(--accent-soft);
+      color: var(--accent);
       font-size: 15px;
       font-weight: 600;
       flex: 1;
@@ -541,7 +542,8 @@
 
     .card-action-link:hover {
       border-color: var(--accent);
-      color: var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
     }
 
     .card-detail-btn {
@@ -1355,7 +1357,7 @@
                 <tr><td class="mono">02</td><td>뉴랑마켓</td><td>02 뉴랑마켓</td><td>A/B</td></tr>
                 <tr><td class="mono">03</td><td>글반장</td><td>99 글반장 (번호 상향)</td><td>A</td></tr>
                 <tr><td class="mono">04</td><td>구직·이력서</td><td>신설 (옵시디언·외부 산재 통합)</td><td>A</td></tr>
-                <tr><td class="mono">20</td><td>피클 리포트</td><td>20 피클 리포트 유지</td><td>B</td></tr>
+                <tr><td class="mono">20</td><td>AI 에이전트</td><td>20 AI 에이전트 유지</td><td>B</td></tr>
                 <tr><td class="mono">30</td><td>원본·자산</td><td>폰트·Eagle 라이브러리 등 통합</td><td>A/B</td></tr>
                 <tr><td class="mono">40</td><td>학습</td><td>옵시디언 AI 스터디 연계</td><td>B</td></tr>
                 <tr><td class="mono">90</td><td>공유</td><td>90 공유폴더 유지</td><td>B</td></tr>
@@ -1477,8 +1479,8 @@
         },
         {
           id: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC",
-          name: "20 피클 리포트",
-          targetDomain: "20 피클 리포트 (유지 · 90일 아카이브 적용)",
+          name: "20 AI 에이전트",
+          targetDomain: "20 AI 에이전트 (유지 · 90일 아카이브 적용)",
           needsMigration: false,
           files: 514,
           filesLabel: "514",
@@ -1700,16 +1702,16 @@
       ];
 
       const RECENT_UPDATES = [
-        { date: "2026-12-12", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-12_야간_리서치 (2종)" },
-        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-11_문장큐레이션_3안비교" },
-        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-11_취업에이전트_3안비교" },
-        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-11_피클요청진행_3안비교" },
-        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-11_뉴랑_메인_허브" },
-        { date: "2026-12-10", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-10_인사이트허브" },
+        { date: "2026-12-12", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 AI 에이전트", file: "2026-12-12_야간_리서치 (2종)" },
+        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 AI 에이전트", file: "2026-12-11_문장큐레이션_3안비교" },
+        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 AI 에이전트", file: "2026-12-11_취업에이전트_3안비교" },
+        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 AI 에이전트", file: "2026-12-11_피클요청진행_3안비교" },
+        { date: "2026-12-11", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 AI 에이전트", file: "2026-12-11_뉴랑_메인_허브" },
+        { date: "2026-12-10", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 AI 에이전트", file: "2026-12-10_인사이트허브" },
         { date: "2026-12-10", folderId: "18ysI5jTseujn6A4Uy_Hf9H3ROHg6rh7E", folderName: "임시저장", file: "경원사회복지회 카드뉴스" },
         { date: "2026-12-10", folderId: "18ysI5jTseujn6A4Uy_Hf9H3ROHg6rh7E", folderName: "임시저장", file: "GD 파트너 세션 PPTX/PDF" },
-        { date: "2026-12-09", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-09_경원_카드뉴스2_5차" },
-        { date: "2026-12-05", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 피클 리포트", file: "2026-12-05_NYPI_발표PPT" }
+        { date: "2026-12-09", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 AI 에이전트", file: "2026-12-09_경원_카드뉴스2_5차" },
+        { date: "2026-12-05", folderId: "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", folderName: "20 AI 에이전트", file: "2026-12-05_NYPI_발표PPT" }
       ];
 
       const BACKUP_STATUS = [
@@ -1728,7 +1730,7 @@
         {
           state: "warn",
           label: "주의",
-          title: "20 피클 리포트 적재",
+          title: "20 AI 에이전트 적재",
           desc: "날짜별 폴더 17개 수동 적재 중. 90일 경과 아카이브 규칙 미적용."
         },
         {
@@ -1755,7 +1757,7 @@
         { id: "wk_a", cycle: "주간 (매주 일요일)", text: "등급 A(코드·옵시디언·이력서·납품본) 외장하드 증분 복사" },
         { id: "wk_inbox", cycle: "주간 (매주 일요일)", text: "임시저장(00 인박스) 체류 파일을 정규 도메인 폴더로 분류" },
         { id: "mo_restore", cycle: "월간 (매월 1일)", text: "외장하드·드라이브 무작위 파일 3건 실제 열기 복원 테스트" },
-        { id: "mo_archive", cycle: "월간 (매월 1일)", text: "20 피클 리포트 90일 경과 폴더를 99 아카이브로 이관" },
+        { id: "mo_archive", cycle: "월간 (매월 1일)", text: "20 AI 에이전트 90일 경과 폴더를 99 아카이브로 이관" },
         { id: "qt_inventory", cycle: "분기 (3·6·9·12월)", text: "폴더 인벤토리·용량 대조 및 삭제 유예(90일 미열람) 항목 정리" }
       ];
 

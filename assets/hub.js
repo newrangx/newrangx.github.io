@@ -21,10 +21,6 @@
       name: '매출 현황',
       url: 'https://newrangx.github.io/ops-dashboard/',
       desc: '5채널 매출 장부 · 구글 시트 동기화 · 100일 실행',
-      badge: '개인 대시보드',
-      cat: '업무',
-      tone: 't-blue',
-      mono: '매',
       locked: true
     },
     {
@@ -32,10 +28,6 @@
       name: '취업 에이전트',
       url: 'https://newrangx.github.io/job-agent-dashboard/',
       desc: '지원·서류·면접 파이프라인과 판정까지의 부족분',
-      badge: '개인 대시보드',
-      cat: '업무',
-      tone: 't-violet',
-      mono: '취',
       locked: false
     },
     {
@@ -43,10 +35,6 @@
       name: '오늘의 인사이트 허브',
       url: 'https://newrangx.github.io/insight-hub/',
       desc: 'AI·디자인·마케팅·국내 소식을 주제별로 모아 읽기',
-      badge: '내부 도구',
-      cat: '콘텐츠',
-      tone: 't-violet',
-      mono: '인',
       locked: false
     },
     {
@@ -54,10 +42,6 @@
       name: '북마크 보드',
       url: 'https://newrangx.github.io/bookmark-dashboard/',
       desc: '인스타·스레드·X 저장 글을 위젯 카드로 정리',
-      badge: '개인 대시보드',
-      cat: '업무',
-      tone: 't-pink',
-      mono: '북',
       locked: false
     },
     {
@@ -65,10 +49,6 @@
       name: '글반장 소개 홈페이지',
       url: 'https://newrangx.github.io/geulbanjang-home/',
       desc: '첫 방문자용 소개 3안(제미나이·뮤즈·피클) 비교',
-      badge: '공개 서비스',
-      cat: '콘텐츠',
-      tone: 't-amber',
-      mono: '홈',
       locked: false
     },
     {
@@ -76,10 +56,6 @@
       name: '100일 실행 루틴',
       url: 'https://newrangx.github.io/banjang/routine/',
       desc: '매일 3블록 체크·3줄 기록·실행률 회고',
-      badge: '개인 대시보드',
-      cat: '업무',
-      tone: 't-amber',
-      mono: '실',
       locked: false
     },
     {
@@ -87,10 +63,6 @@
       name: '뉴랑 디자인',
       url: 'https://newr.kr/',
       desc: '디자인 에이전시 공식 홈페이지',
-      badge: '브랜드',
-      cat: '브랜드',
-      tone: 't-slate',
-      mono: '뉴',
       locked: false
     },
     {
@@ -98,10 +70,6 @@
       name: '구글 드라이브 대시보드',
       url: 'https://newrangx.github.io/projects/drive-hub/',
       desc: '드라이브 폴더 11곳의 용량과 백업 상태',
-      badge: '내부 도구',
-      cat: '업무',
-      tone: 't-blue',
-      mono: '드',
       locked: false
     },
     {
@@ -109,10 +77,6 @@
       name: '글반장 문장 큐레이터',
       url: 'https://newrangx.github.io/quote-curation-board/',
       desc: 'SNS·책·명언 새 문장 탐색·스킵·데이터 추출',
-      badge: '내부 도구',
-      cat: '콘텐츠',
-      tone: 't-amber',
-      mono: '큐',
       locked: false
     },
     {
@@ -120,10 +84,6 @@
       name: 'AI 활용법 & GitHub 추천',
       url: 'https://newrangx.github.io/ai-playbook-hub/',
       desc: 'SNS 사례 14건·GitHub 레포 19건 큐레이션',
-      badge: '내부 도구',
-      cat: '업무',
-      tone: 't-green',
-      mono: 'A',
       locked: false
     },
     {
@@ -131,10 +91,6 @@
       name: 'SNS AI 벤치마킹 20선',
       url: 'https://newrangx.github.io/projects/sns-ai-benchmark-board/',
       desc: 'AI 대시보드·자동화툴 20선 벤치마킹',
-      badge: '내부 도구',
-      cat: '업무',
-      tone: 't-blue',
-      mono: '벤',
       locked: false
     },
     {
@@ -142,22 +98,9 @@
       name: '뉴랑 디자인 홈페이지 3안',
       url: 'https://newrangx.github.io/newr-redesign/',
       desc: '탈-AI 리디자인 — Editorial · Swiss · Quiet Luxury 비교',
-      badge: '브랜드',
-      cat: '브랜드',
-      tone: 't-slate',
-      mono: '뉴',
       locked: false
     }
   ];
-
-  const TONES = ['t-blue', 't-violet', 't-pink', 't-green', 't-amber', 't-slate'];
-  const BADGE_CLASS = {
-    '공개 서비스': 'badge-public',
-    '개인 대시보드': 'badge-personal',
-    '내부 도구': 'badge-internal',
-    '브랜드': 'badge-brand'
-  };
-  const CATS = ['업무', '콘텐츠', '브랜드', '기타'];
 
   /* ---------- state ---------- */
   const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -183,10 +126,6 @@
       name: String(x.name),
       url: String(x.url),
       desc: String(x.desc || ''),
-      badge: BADGE_CLASS[x.badge] ? x.badge : '기타',
-      cat: CATS.includes(x.cat) ? x.cat : '기타',
-      tone: TONES.includes(x.tone) ? x.tone : 't-slate',
-      mono: String(x.mono || x.name.trim().charAt(0) || '·'),
       locked: !!x.locked,
       hidden: !!x.hidden,
       custom: !!x.custom
@@ -223,6 +162,95 @@
   /* ---------- helpers ---------- */
   const $ = (sel) => document.querySelector(sel);
 
+  /* ---------- 클릭 통계 (Supabase 합산 · 로컬 폴백) ---------- */
+  const SB_URL = 'https://ecwrolumnuajrkqmzeds.supabase.co';
+  const SB_KEY = 'sb_publishable_GWhczqZ14Jir3UytthydNg_9BBUNhCD';
+  const STATS_KEY = 'newrang-hub-clicks-v1';
+  const SORT_KEY = 'newrang-hub-sort';
+  const IS_MOBILE = window.matchMedia('(pointer: coarse)').matches;
+
+  let stats = {};
+  try { stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}') || {}; } catch (e) { stats = {}; }
+  let serverStats = null;
+  let sortMode = 'custom';
+  try { sortMode = localStorage.getItem(SORT_KEY) === 'freq' ? 'freq' : 'custom'; } catch (e) {}
+
+  function saveStats() {
+    try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) {}
+  }
+
+  function statFor(site) {
+    const local = stats[site.url] || null;
+    const remote = serverStats ? serverStats[site.url] : null;
+    if (remote) {
+      const n = Math.max(remote.clicks || 0, local ? local.n : 0);
+      return { n, pc: Math.max(remote.pc || 0, local ? local.pc : 0), mo: Math.max(remote.mobile || 0, local ? local.mo : 0) };
+    }
+    return local ? { n: local.n, pc: local.pc, mo: local.mo } : null;
+  }
+
+  function loadStats() {
+    fetch(SB_URL + '/rest/v1/hub_clicks?select=site_key,clicks,pc_clicks,mobile_clicks,last_clicked', {
+      headers: { apikey: SB_KEY, Accept: 'application/json' }, cache: 'no-store'
+    }).then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+      .then((rows) => {
+        const map = {};
+        (Array.isArray(rows) ? rows : []).forEach((r) => {
+          if (r && r.site_key) map[r.site_key] = {
+            clicks: Number(r.clicks) || 0,
+            pc: Number(r.pc_clicks) || 0,
+            mobile: Number(r.mobile_clicks) || 0,
+            last: r.last_clicked || null
+          };
+        });
+        serverStats = map;
+        render();
+      })
+      .catch(() => { /* 연동 전이거나 오프라인 — 이 기기 기록만 보여 준다 */ });
+  }
+
+  function pushClick(site) {
+    const body = JSON.stringify({ p_key: site.url, p_name: site.name, p_device: IS_MOBILE ? 'mobile' : 'pc' });
+    try {
+      if (navigator.sendBeacon) {
+        const ok = navigator.sendBeacon(
+          SB_URL + '/rest/v1/rpc/hub_click?apikey=' + encodeURIComponent(SB_KEY),
+          new Blob([body], { type: 'application/json' })
+        );
+        if (ok) return;
+      }
+    } catch (e) {}
+    try {
+      fetch(SB_URL + '/rest/v1/rpc/hub_click?apikey=' + encodeURIComponent(SB_KEY), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function recordClick(site) {
+    if (!site) return;
+    const st = stats[site.url] || (stats[site.url] = { n: 0, pc: 0, mo: 0, last: 0 });
+    st.n += 1;
+    if (IS_MOBILE) st.mo += 1; else st.pc += 1;
+    st.last = Date.now();
+    saveStats();
+    pushClick(site);
+    document.querySelectorAll('#sites .card').forEach((c) => {
+      if (c.dataset.id !== site.id) return;
+      const host = c.querySelector('.card-foot-row');
+      if (!host) return;
+      const old = host.querySelector('.hits');
+      if (old) old.remove();
+      host.insertAdjacentHTML('afterbegin', hitsHTML(statFor(site)));
+    });
+  }
+
+  function hitsHTML(st) {
+    if (!st || !st.n) return '';
+    const title = `이 기기 ${st.n}회 · PC ${st.pc} · 모바일 ${st.mo}`;
+    return `<span class="hits" title="${esc(title)}">${st.n}회</span>`;
+  }
+
   function esc(str) {
     return String(str).replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -249,13 +277,10 @@
     }
   }
 
-  function badgeClass(b) {
-    return BADGE_CLASS[b] || 'badge-other';
-  }
-
   const LOCK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
   const NEWTAB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18.5 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V7A1.5 1.5 0 0 1 5 5.5h4.5"/></svg>';
   const ARROW_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg>';
+  const GRIP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>';
 
   /* ---------- render ---------- */
   let filter = { q: '' };
@@ -263,11 +288,21 @@
 
   function visibleSites() {
     const q = filter.q.trim().toLowerCase();
-    return state.sites.filter((s) => {
+    const list = state.sites.filter((s) => {
       if (s.hidden) return false;
       if (!q) return true;
       return (s.name + ' ' + s.desc + ' ' + s.url).toLowerCase().includes(q);
     });
+    if (sortMode === 'freq') {
+      const order = new Map(list.map((s, i) => [s.id, i]));
+      list.sort((a, b) => {
+        const na = (statFor(a) || {}).n || 0;
+        const nb = (statFor(b) || {}).n || 0;
+        if (nb !== na) return nb - na;
+        return order.get(a.id) - order.get(b.id);
+      });
+    }
+    return list;
   }
 
   const LEFT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6"/><path d="m11.5 6-6 6 6 6"/></svg>';
@@ -278,32 +313,30 @@
   }
 
   function cardHTML(s, i, total) {
-    const locked = s.locked
-      ? `<span class="badge badge-lock">${LOCK_ICON}PIN</span>`
-      : '';
+    const pin = s.locked ? `<span class="pin">${LOCK_ICON}PIN</span>` : '';
     const urlLine = isGitHubHost(s.url) ? '' : `<span class="card-url">${esc(prettyUrl(s.url))}</span>`;
     const editBar = editing ? `
         <div class="card-edit">
           <button class="ed-btn" type="button" data-move="-1" aria-label="앞으로 이동" ${i === 0 ? 'disabled' : ''}>${LEFT_ICON}<span>앞</span></button>
           <button class="ed-btn" type="button" data-move="1" aria-label="뒤로 이동" ${i === total - 1 ? 'disabled' : ''}><span>뒤</span>${RIGHT_ICON}</button>
         </div>` : '';
+    const corner = editing
+      ? `<span class="grip" aria-hidden="true">${GRIP_ICON}</span>`
+      : `<a class="newtab" href="${esc(s.url)}" target="_blank" rel="noopener"
+             aria-label="${esc(s.name)} 새 탭으로 열기" title="새 탭으로 열기">${NEWTAB_ICON}</a>`;
     return `
-      <article class="card ${esc(s.tone)}${editing ? ' is-editing' : ''}" data-id="${esc(s.id)}"${editing ? ' draggable="true"' : ''}>
-        <a class="card-hit" href="${esc(s.url)}" aria-label="${esc(s.name)} 열기"></a>
-        <div class="card-head">
-          <span class="tile" aria-hidden="true">${esc(s.mono)}</span>
-          <div class="card-badges">
-            <span class="badge ${badgeClass(s.badge)}">${esc(s.badge)}</span>
-            ${locked}
-          </div>
-          <a class="newtab" href="${esc(s.url)}" target="_blank" rel="noopener"
-             aria-label="${esc(s.name)} 새 탭으로 열기" title="새 탭으로 열기">${NEWTAB_ICON}</a>
+      <article class="card${editing ? ' is-editing' : ''}" data-id="${esc(s.id)}">
+        ${editing ? '' : `<a class="card-hit" href="${esc(s.url)}" aria-label="${esc(s.name)} 열기"></a>`}
+        <div class="card-top">
+          <h3 class="card-title">${esc(s.name)}</h3>
+          ${pin}
+          ${corner}
         </div>
-        <h3 class="card-title">${esc(s.name)}</h3>
         <p class="card-desc">${esc(s.desc)}</p>
         ${urlLine}
+        <div class="card-foot-row">${hitsHTML(statFor(s))}</div>
         ${editBar}
-        <span class="card-cta">바로 열기 ${ARROW_ICON}</span>
+        ${editing ? '' : `<span class="card-cta">바로 열기 ${ARROW_ICON}</span>`}
       </article>`;
   }
 
@@ -320,6 +353,14 @@
     $('#editBar').hidden = !editing;
     $('#editToggle').setAttribute('aria-pressed', editing ? 'true' : 'false');
     $('#editToggle').querySelector('.et-label').textContent = editing ? '완료' : '순서 편집';
+    const ft = $('#freqToggle');
+    if (ft) {
+      ft.setAttribute('aria-pressed', sortMode === 'freq' ? 'true' : 'false');
+      ft.querySelector('.et-label').textContent = sortMode === 'freq' ? '자주 연 순' : '자주 연 순';
+    }
+    const note = $('#statsNote');
+    if (note) note.textContent = serverStats ? 'PC·모바일 합산' : '이 기기 기록';
+    if (note) note.title = serverStats ? 'Supabase에 쌓인 PC·모바일 클릭 합산' : 'Supabase 연동 전에는 이 브라우저에서 연 횟수만 셉니다';
   }
 
   /* 순서가 바뀔 때 카드가 제자리에서 미끄러지듯 이동한다(FLIP). */
@@ -346,7 +387,6 @@
   function moveSite(id, dir) {
     const i = state.sites.findIndex((x) => x.id === id);
     if (i < 0) return false;
-    // 화면에 보이는 순서를 따라 이동한다(숨김은 건너뛰지 않고 한 칸씩).
     const j = i + dir;
     if (j < 0 || j >= state.sites.length) return false;
     [state.sites[i], state.sites[j]] = [state.sites[j], state.sites[i]];
@@ -376,7 +416,7 @@
     document.documentElement.dataset.theme = t;
     $('#themeBtn').setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#101214' : '#F2F4F6');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#101214' : '#F4F6F8');
   }
 
   (function initTheme() {
@@ -403,8 +443,6 @@
     $('#fName').value = '';
     $('#fUrl').value = '';
     $('#fDesc').value = '';
-    $('#fCat').value = '업무';
-    $('#fBadge').value = '개인 대시보드';
     $('#fLocked').checked = false;
     $('#deleteBtn').hidden = true;
     $('#editError').hidden = true;
@@ -422,8 +460,6 @@
     $('#fName').value = s.name;
     $('#fUrl').value = s.url;
     $('#fDesc').value = s.desc;
-    $('#fCat').value = s.cat;
-    $('#fBadge').value = s.badge;
     $('#fLocked').checked = !!s.locked;
     $('#deleteBtn').hidden = false;
     $('#editError').hidden = true;
@@ -445,8 +481,6 @@
       name,
       url,
       desc: $('#fDesc').value.trim(),
-      cat: $('#fCat').value,
-      badge: $('#fBadge').value,
       locked: $('#fLocked').checked
     };
 
@@ -458,8 +492,6 @@
       state.sites.push({
         id: uid(),
         ...data,
-        tone: TONES[state.sites.length % TONES.length],
-        mono: name.charAt(0),
         hidden: false,
         custom: true
       });
@@ -584,11 +616,28 @@
     if (!on) filter.q = $('#search').value = '';
     document.body.classList.toggle('is-editing', on);
     render();
-    if (on) toast('앞·뒤 버튼으로 순서를 바꿉니다');
+    if (on) toast('카드를 길게 눌러 끌면 바로 옮겨집니다');
   }
 
-  $('#editToggle').addEventListener('click', () => setEditing(!editing));
+  $('#editToggle').addEventListener('click', () => {
+    if (!editing && sortMode === 'freq') {
+      sortMode = 'custom';
+      try { localStorage.setItem(SORT_KEY, sortMode); } catch (e) {}
+    }
+    setEditing(!editing);
+  });
   $('#editDone').addEventListener('click', () => { setEditing(false); toast('순서를 저장했습니다'); });
+
+  const freqBtn = $('#freqToggle');
+  if (freqBtn) {
+    freqBtn.addEventListener('click', () => {
+      sortMode = sortMode === 'freq' ? 'custom' : 'freq';
+      try { localStorage.setItem(SORT_KEY, sortMode); } catch (e) {}
+      if (sortMode === 'freq' && editing) setEditing(false);
+      render();
+      toast(sortMode === 'freq' ? '많이 연 순서로 봅니다' : '직접 정한 순서로 봅니다');
+    });
+  }
 
   $('#sites').addEventListener('click', (ev) => {
     const btn = ev.target.closest('button[data-move]');
@@ -598,41 +647,195 @@
     if (card) moveSiteAnimated(card.dataset.id, Number(btn.dataset.move));
   });
 
-  /* PC에서는 끌어서도 옮긴다. 모바일은 위 버튼으로만 둔다(스크롤 충돌 방지). */
-  let dragId = null;
-  $('#sites').addEventListener('dragstart', (ev) => {
-    const card = ev.target.closest('.card');
-    if (!editing || !card) return;
-    dragId = card.dataset.id;
-    card.classList.add('is-drag');
-    try { ev.dataTransfer.setData('text/plain', dragId); ev.dataTransfer.effectAllowed = 'move'; } catch (e) {}
-  });
-  $('#sites').addEventListener('dragover', (ev) => {
-    if (!editing || !dragId) return;
-    ev.preventDefault();
-    const over = ev.target.closest('.card');
-    document.querySelectorAll('.card.is-over').forEach((c) => c.classList.remove('is-over'));
-    if (over && over.dataset.id !== dragId) over.classList.add('is-over');
-  });
-  $('#sites').addEventListener('drop', (ev) => {
-    if (!editing || !dragId) return;
-    ev.preventDefault();
-    const over = ev.target.closest('.card');
-    if (over && over.dataset.id !== dragId) {
-      const from = state.sites.findIndex((x) => x.id === dragId);
-      const to = state.sites.findIndex((x) => x.id === over.dataset.id);
-      if (from >= 0 && to >= 0) {
-        const [moved] = state.sites.splice(from, 1);
-        state.sites.splice(to, 0, moved);
-        save();
-      }
+  /* ---------- 끌어서 순서 바꾸기 (터치·마우스 공통 · Pointer Events) ---------- */
+  const HOLD_MS = 190;
+  let drag = null;
+
+  function cardAt(x, y) {
+    const el = document.elementFromPoint(x, y);
+    return el ? el.closest('#sites .card') : null;
+  }
+
+  function beginDrag(ev) {
+    const el = drag.el;
+    const r = el.getBoundingClientRect();
+    drag.active = true;
+    drag.offX = ev.clientX - r.left;
+    drag.offY = ev.clientY - r.top;
+    drag.lastX = ev.clientX;
+    drag.lastY = ev.clientY;
+
+    const ph = document.createElement('div');
+    ph.className = 'card-ph';
+    ph.style.height = Math.round(r.height) + 'px';
+    el.parentNode.insertBefore(ph, el);
+    drag.ph = ph;
+
+    document.body.appendChild(el);
+    el.classList.add('is-dragging');
+    el.style.position = 'fixed';
+    el.style.left = Math.round(r.left) + 'px';
+    el.style.top = Math.round(r.top) + 'px';
+    el.style.width = Math.round(r.width) + 'px';
+    el.style.margin = '0';
+    document.body.classList.add('is-dragging');
+
+    try { el.setPointerCapture(drag.pointerId); } catch (e) {}
+    if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+    autoScroll();
+  }
+
+  function placePh(x, y) {
+    const ph = drag.ph;
+    if (!ph) return;
+    const over = cardAt(x, y);
+    if (!over || over === drag.el) return;
+    const r = over.getBoundingClientRect();
+    if (x > r.left + r.width / 2) over.parentNode.insertBefore(ph, over.nextSibling);
+    else over.parentNode.insertBefore(ph, over);
+  }
+
+  function autoScroll() {
+    if (!drag || !drag.active) return;
+    const y = drag.lastY;
+    let d = 0;
+    if (y > window.innerHeight - 96) d = 14;
+    else if (y < 104) d = -14;
+    if (d) {
+      window.scrollBy(0, d);
+      placePh(drag.lastX, drag.lastY);
     }
-    dragId = null;
+    requestAnimationFrame(autoScroll);
+  }
+
+  function stopTouchScroll(ev) {
+    if (drag && drag.active && ev.cancelable) ev.preventDefault();
+  }
+
+  function cleanupDrag() {
+    if (!drag) return;
+    clearTimeout(drag.hold);
+    document.removeEventListener('pointermove', onMove);
+    document.removeEventListener('pointerup', onUp);
+    document.removeEventListener('pointercancel', onUp);
+    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('touchmove', stopTouchScroll, { passive: false });
+    drag = null;
+  }
+
+  function cancelDrag() {
+    if (!drag) return;
+    const el = drag.el, ph = drag.ph;
+    el.classList.remove('is-dragging');
+    el.removeAttribute('style');
+    if (ph) { ph.parentNode.insertBefore(el, ph); ph.remove(); }
+    document.body.classList.remove('is-dragging');
+    cleanupDrag();
     render();
-  });
-  $('#sites').addEventListener('dragend', () => {
-    dragId = null;
-    document.querySelectorAll('.card.is-drag, .card.is-over').forEach((c) => c.classList.remove('is-drag', 'is-over'));
+  }
+
+  function commitOrder() {
+    const domIds = [...document.querySelectorAll('#sites .card')].map((c) => c.dataset.id);
+    const visiblePos = [];
+    state.sites.forEach((s, i) => { if (!s.hidden) visiblePos.push(i); });
+    if (domIds.length !== visiblePos.length) return false;
+    const byId = new Map(state.sites.map((s) => [s.id, s]));
+    const next = state.sites.slice();
+    let changed = false;
+    visiblePos.forEach((pos, k) => {
+      const s = byId.get(domIds[k]);
+      if (!s) return;
+      if (next[pos] !== s) changed = true;
+      next[pos] = s;
+    });
+    if (!changed) return false;
+    state.sites = next;
+    save();
+    return true;
+  }
+
+  function onMove(ev) {
+    if (!drag || ev.pointerId !== drag.pointerId) return;
+    const dx = ev.clientX - drag.sx;
+    const dy = ev.clientY - drag.sy;
+
+    if (!drag.active) {
+      if (drag.touch) {
+        if (Math.abs(dx) > 10 || Math.abs(dy) > 10) { cleanupDrag(); return; }
+        return;
+      }
+      if (Math.abs(dx) + Math.abs(dy) > 4) beginDrag(ev);
+      return;
+    }
+
+    if (ev.cancelable) ev.preventDefault();
+    const el = drag.el;
+    el.style.left = Math.round(ev.clientX - drag.offX) + 'px';
+    el.style.top = Math.round(ev.clientY - drag.offY) + 'px';
+    drag.lastX = ev.clientX;
+    drag.lastY = ev.clientY;
+    placePh(ev.clientX, ev.clientY);
+  }
+
+  function onUp(ev) {
+    if (!drag || (ev.pointerId != null && ev.pointerId !== drag.pointerId)) return;
+    if (!drag.active) { cleanupDrag(); return; }
+
+    const el = drag.el, ph = drag.ph;
+    const before = el.getBoundingClientRect();
+    el.classList.remove('is-dragging');
+    el.removeAttribute('style');
+    if (ph) { ph.parentNode.insertBefore(el, ph); ph.remove(); }
+    document.body.classList.remove('is-dragging');
+
+    const after = el.getBoundingClientRect();
+    const dx = before.left - after.left, dy = before.top - after.top;
+    if (dx || dy) {
+      el.style.transition = 'none';
+      el.style.transform = `translate(${dx}px, ${dy}px)`;
+      requestAnimationFrame(() => {
+        el.style.transition = 'transform 170ms cubic-bezier(.2,0,0,1)';
+        el.style.transform = 'translate(0,0)';
+      });
+    }
+
+    cleanupDrag();
+    const moved = commitOrder();
+    setTimeout(() => { render(); if (moved) toast('순서를 저장했습니다'); }, dx || dy ? 190 : 0);
+  }
+
+  function onKey(ev) {
+    if (ev.key === 'Escape' && drag && drag.active) { ev.preventDefault(); cancelDrag(); }
+  }
+
+  $('#sites').addEventListener('pointerdown', (ev) => {
+    if (!editing || ev.button > 0) return;
+    const card = ev.target.closest('.card');
+    if (!card || ev.target.closest('button')) return;
+    if (drag) return;
+    drag = {
+      el: card,
+      id: card.dataset.id,
+      sx: ev.clientX,
+      sy: ev.clientY,
+      pointerId: ev.pointerId,
+      touch: ev.pointerType !== 'mouse',
+      active: false,
+      ph: null,
+      hold: null
+    };
+    if (drag.touch) {
+      drag.hold = setTimeout(() => {
+        if (!drag || drag.active) return;
+        beginDrag({ clientX: drag.sx, clientY: drag.sy, pointerId: drag.pointerId });
+        placePh(drag.lastX, drag.lastY);
+      }, HOLD_MS);
+    }
+    document.addEventListener('pointermove', onMove, { passive: false });
+    document.addEventListener('pointerup', onUp);
+    document.addEventListener('pointercancel', onUp);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('touchmove', stopTouchScroll, { passive: false });
   });
 
   /* ---------- misc ---------- */
@@ -703,9 +906,17 @@
   const SCROLL_KEY = 'newrang-hub-scroll';
 
   $('#sites').addEventListener('click', (ev) => {
+    const nt = ev.target.closest('a.newtab');
+    if (nt) {
+      const card = nt.closest('.card');
+      recordClick(card ? state.sites.find((s) => s.id === card.dataset.id) : null);
+      return;
+    }
     const a = ev.target.closest('a.card-hit');
     if (!a) return;
     const card = a.closest('.card');
+    const site = card ? state.sites.find((s) => s.id === card.dataset.id) : null;
+    recordClick(site);
     try {
       sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ y: window.scrollY, id: card ? card.dataset.id : '' }));
     } catch (e) {}
@@ -734,4 +945,5 @@
   applyTitle();
   applyTheme(document.documentElement.dataset.theme);
   render();
+  loadStats();
 })();
