@@ -8,13 +8,13 @@
   const DEFAULT_SITES = [
     {
       id: 'ops',
-      name: '업무 대시보드',
+      name: '매출 현황',
       url: 'https://newrangx.github.io/ops-dashboard/',
-      desc: '매출·100일 실행·구직·글반장 운영을 한 화면에서',
+      desc: '5채널 매출 장부 · 구글 시트 동기화 · 100일 실행',
       badge: '개인 대시보드',
       cat: '업무',
       tone: 't-blue',
-      mono: '업',
+      mono: '매',
       locked: true
     },
     {
