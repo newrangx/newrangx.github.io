@@ -5,6 +5,16 @@
   const KEY = 'newrang-hub-v1';
   const DEFAULT_TITLE = '뉴랑 메인 허브';
 
+  /* 허브에서 내린 사이트 — 저장본이 남아 있어도 다시 붙이지 않고, 보이지도 않는다. */
+  const RETIRED = [
+    'https://newrangx.github.io/pickle-work-board/',
+    'https://newrangx.github.io/banjang/'
+  ];
+  /* 이름이 바뀐 사이트 — 저장본의 옛 이름만 새 이름으로 바꾼다(사용자가 직접 고친 이름은 둔다). */
+  const RENAMED = [
+    { url: 'https://newrangx.github.io/ops-dashboard/', from: '업무 대시보드', to: '매출 현황' }
+  ];
+
   const DEFAULT_SITES = [
     {
       id: 'ops',
@@ -16,17 +26,6 @@
       tone: 't-blue',
       mono: '매',
       locked: true
-    },
-    {
-      id: 'pickle',
-      name: '피클 요청·진행 보드',
-      url: 'https://newrangx.github.io/pickle-work-board/',
-      desc: '맡긴 작업 23건의 상태·다음 할 일·바로 열기',
-      badge: '개인 대시보드',
-      cat: '업무',
-      tone: 't-amber',
-      mono: '피',
-      locked: false
     },
     {
       id: 'jobagent',
@@ -59,17 +58,6 @@
       cat: '업무',
       tone: 't-pink',
       mono: '북',
-      locked: false
-    },
-    {
-      id: 'banjang',
-      name: '글반장 문장 아카이브',
-      url: 'https://newrangx.github.io/banjang/',
-      desc: '명언·좋은 글 문장을 모은 공개 아카이브',
-      badge: '공개 서비스',
-      cat: '콘텐츠',
-      tone: 't-green',
-      mono: '글',
       locked: false
     },
     {
@@ -107,9 +95,9 @@
     },
     {
       id: 'drivehub',
-      name: '드라이브 폴더·백업',
+      name: '구글 드라이브 대시보드',
       url: 'https://newrangx.github.io/projects/drive-hub/',
-      desc: '드라이브 폴더 11개와 백업 상태를 3안으로 비교',
+      desc: '드라이브 폴더 11곳의 용량과 백업 상태',
       badge: '내부 도구',
       cat: '업무',
       tone: 't-blue',
@@ -131,7 +119,7 @@
       id: 'aiplaybook',
       name: 'AI 활용법 & GitHub 추천',
       url: 'https://newrangx.github.io/ai-playbook-hub/',
-      desc: 'SNS 사례 14건·GitHub 레포 19건, 3안 비교',
+      desc: 'SNS 사례 14건·GitHub 레포 19건 큐레이션',
       badge: '내부 도구',
       cat: '업무',
       tone: 't-green',
@@ -142,7 +130,7 @@
       id: 'snsbench',
       name: 'SNS AI 벤치마킹 20선',
       url: 'https://newrangx.github.io/projects/sns-ai-benchmark-board/',
-      desc: 'AI 대시보드·자동화툴 20선, 제미나이·뮤즈·피클 3안 비교',
+      desc: 'AI 대시보드·자동화툴 20선 벤치마킹',
       badge: '내부 도구',
       cat: '업무',
       tone: 't-blue',
@@ -204,6 +192,12 @@
       custom: !!x.custom
     }));
 
+    // 허브에서 내린 사이트는 저장본에서도 걸러낸다.
+    s.sites = s.sites.filter((x) => !RETIRED.includes(x.url));
+    RENAMED.forEach((r) => {
+      s.sites.forEach((x) => { if (x.url === r.url && x.name === r.from) x.name = r.to; });
+    });
+
     // 새 기본 사이트가 생기면 기존 저장본에도 이어 붙인다. 사용자가 지운 것은 되살리지 않는다.
     const known = new Set(s.sites.map((x) => x.url));
     DEFAULT_SITES.forEach((d) => {
@@ -264,24 +258,37 @@
   const ARROW_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg>';
 
   /* ---------- render ---------- */
-  let filter = { cat: '전체', q: '' };
+  let filter = { q: '' };
+  let editing = false;
 
   function visibleSites() {
     const q = filter.q.trim().toLowerCase();
     return state.sites.filter((s) => {
       if (s.hidden) return false;
-      if (filter.cat !== '전체' && s.cat !== filter.cat) return false;
       if (!q) return true;
       return (s.name + ' ' + s.desc + ' ' + s.url).toLowerCase().includes(q);
     });
   }
 
-  function cardHTML(s) {
+  const LEFT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6"/><path d="m11.5 6-6 6 6 6"/></svg>';
+  const RIGHT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg>';
+
+  function isGitHubHost(url) {
+    try { return /(^|\.)github\.io$/.test(new URL(url).hostname); } catch (e) { return false; }
+  }
+
+  function cardHTML(s, i, total) {
     const locked = s.locked
       ? `<span class="badge badge-lock">${LOCK_ICON}PIN</span>`
       : '';
+    const urlLine = isGitHubHost(s.url) ? '' : `<span class="card-url">${esc(prettyUrl(s.url))}</span>`;
+    const editBar = editing ? `
+        <div class="card-edit">
+          <button class="ed-btn" type="button" data-move="-1" aria-label="앞으로 이동" ${i === 0 ? 'disabled' : ''}>${LEFT_ICON}<span>앞</span></button>
+          <button class="ed-btn" type="button" data-move="1" aria-label="뒤로 이동" ${i === total - 1 ? 'disabled' : ''}><span>뒤</span>${RIGHT_ICON}</button>
+        </div>` : '';
     return `
-      <article class="card ${esc(s.tone)}" data-id="${esc(s.id)}">
+      <article class="card ${esc(s.tone)}${editing ? ' is-editing' : ''}" data-id="${esc(s.id)}"${editing ? ' draggable="true"' : ''}>
         <a class="card-hit" href="${esc(s.url)}" aria-label="${esc(s.name)} 열기"></a>
         <div class="card-head">
           <span class="tile" aria-hidden="true">${esc(s.mono)}</span>
@@ -294,34 +301,58 @@
         </div>
         <h3 class="card-title">${esc(s.name)}</h3>
         <p class="card-desc">${esc(s.desc)}</p>
-        <span class="card-url">${esc(prettyUrl(s.url))}</span>
+        ${urlLine}
+        ${editBar}
         <span class="card-cta">바로 열기 ${ARROW_ICON}</span>
       </article>`;
   }
 
-  function renderChips() {
-    const shown = state.sites.filter((s) => !s.hidden);
-    const counts = { '전체': shown.length };
-    shown.forEach((s) => { counts[s.cat] = (counts[s.cat] || 0) + 1; });
-    const cats = ['전체', ...CATS.filter((c) => counts[c])];
-    if (!cats.includes(filter.cat)) filter.cat = '전체';
-
-    $('#catChips').innerHTML = cats.map((c) => `
-      <button class="chip" type="button" data-cat="${esc(c)}"
-              aria-pressed="${filter.cat === c}">${esc(c)}<span class="n">${counts[c] || 0}</span></button>
-    `).join('');
-  }
-
   function render() {
-    renderChips();
     const list = visibleSites();
-    $('#sites').innerHTML = list.map(cardHTML).join('');
+    $('#sites').innerHTML = list.map((s, i) => cardHTML(s, i, list.length)).join('');
     $('#empty').hidden = list.length > 0;
+    $('#sites').classList.toggle('is-editing', editing);
 
     const total = state.sites.filter((s) => !s.hidden).length;
     $('#hubSub').textContent = `사이트 ${total}곳`;
     $('#footCount').textContent = `사이트 ${total}곳`;
     document.body.dataset.count = String(total);
+    $('#editBar').hidden = !editing;
+    $('#editToggle').setAttribute('aria-pressed', editing ? 'true' : 'false');
+    $('#editToggle').querySelector('.et-label').textContent = editing ? '완료' : '순서 편집';
+  }
+
+  /* 순서가 바뀔 때 카드가 제자리에서 미끄러지듯 이동한다(FLIP). */
+  function moveSiteAnimated(id, dir) {
+    const first = new Map();
+    document.querySelectorAll('#sites .card').forEach((c) => first.set(c.dataset.id, c.getBoundingClientRect()));
+    const ok = moveSite(id, dir);
+    if (!ok) return;
+    document.querySelectorAll('#sites .card').forEach((c) => {
+      const f = first.get(c.dataset.id);
+      if (!f) return;
+      const l = c.getBoundingClientRect();
+      const dx = f.left - l.left, dy = f.top - l.top;
+      if (!dx && !dy) return;
+      c.style.transition = 'none';
+      c.style.transform = `translate(${dx}px, ${dy}px)`;
+      requestAnimationFrame(() => {
+        c.style.transition = 'transform 200ms cubic-bezier(.2,0,0,1)';
+        c.style.transform = 'translate(0,0)';
+      });
+    });
+  }
+
+  function moveSite(id, dir) {
+    const i = state.sites.findIndex((x) => x.id === id);
+    if (i < 0) return false;
+    // 화면에 보이는 순서를 따라 이동한다(숨김은 건너뛰지 않고 한 칸씩).
+    const j = i + dir;
+    if (j < 0 || j >= state.sites.length) return false;
+    [state.sites[i], state.sites[j]] = [state.sites[j], state.sites[i]];
+    save();
+    render();
+    return true;
   }
 
   function applyTitle() {
@@ -485,7 +516,6 @@
   }
 
   $('#manageBtn').addEventListener('click', openManage);
-  $('#addBtn').addEventListener('click', openAdd);
   $('#addBtn2').addEventListener('click', openAdd);
 
   $('#manageList').addEventListener('click', (ev) => {
@@ -537,22 +567,72 @@
   });
 
   /* ---------- filters ---------- */
-  $('#catChips').addEventListener('click', (ev) => {
-    const b = ev.target.closest('button[data-cat]');
-    if (!b) return;
-    filter.cat = b.dataset.cat;
-    render();
-  });
-
   $('#search').addEventListener('input', (ev) => {
     filter.q = ev.target.value;
     render();
   });
 
   $('#emptyReset').addEventListener('click', () => {
-    filter = { cat: '전체', q: '' };
+    filter = { q: '' };
     $('#search').value = '';
     render();
+  });
+
+  /* ---------- 순서 편집 ---------- */
+  function setEditing(on) {
+    editing = on;
+    if (!on) filter.q = $('#search').value = '';
+    document.body.classList.toggle('is-editing', on);
+    render();
+    if (on) toast('앞·뒤 버튼으로 순서를 바꿉니다');
+  }
+
+  $('#editToggle').addEventListener('click', () => setEditing(!editing));
+  $('#editDone').addEventListener('click', () => { setEditing(false); toast('순서를 저장했습니다'); });
+
+  $('#sites').addEventListener('click', (ev) => {
+    const btn = ev.target.closest('button[data-move]');
+    if (!btn) return;
+    ev.preventDefault();
+    const card = btn.closest('.card');
+    if (card) moveSiteAnimated(card.dataset.id, Number(btn.dataset.move));
+  });
+
+  /* PC에서는 끌어서도 옮긴다. 모바일은 위 버튼으로만 둔다(스크롤 충돌 방지). */
+  let dragId = null;
+  $('#sites').addEventListener('dragstart', (ev) => {
+    const card = ev.target.closest('.card');
+    if (!editing || !card) return;
+    dragId = card.dataset.id;
+    card.classList.add('is-drag');
+    try { ev.dataTransfer.setData('text/plain', dragId); ev.dataTransfer.effectAllowed = 'move'; } catch (e) {}
+  });
+  $('#sites').addEventListener('dragover', (ev) => {
+    if (!editing || !dragId) return;
+    ev.preventDefault();
+    const over = ev.target.closest('.card');
+    document.querySelectorAll('.card.is-over').forEach((c) => c.classList.remove('is-over'));
+    if (over && over.dataset.id !== dragId) over.classList.add('is-over');
+  });
+  $('#sites').addEventListener('drop', (ev) => {
+    if (!editing || !dragId) return;
+    ev.preventDefault();
+    const over = ev.target.closest('.card');
+    if (over && over.dataset.id !== dragId) {
+      const from = state.sites.findIndex((x) => x.id === dragId);
+      const to = state.sites.findIndex((x) => x.id === over.dataset.id);
+      if (from >= 0 && to >= 0) {
+        const [moved] = state.sites.splice(from, 1);
+        state.sites.splice(to, 0, moved);
+        save();
+      }
+    }
+    dragId = null;
+    render();
+  });
+  $('#sites').addEventListener('dragend', () => {
+    dragId = null;
+    document.querySelectorAll('.card.is-drag, .card.is-over').forEach((c) => c.classList.remove('is-drag', 'is-over'));
   });
 
   /* ---------- misc ---------- */
