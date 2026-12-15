@@ -16,6 +16,12 @@
   const RENAMED = [
     { url: 'https://newrangx.github.io/ops-dashboard/', from: '업무 대시보드', to: '매출 현황' }
   ];
+  /* 설명이 바뀐 사이트 — 저장본의 옛 기본 설명만 새 설명으로 바꾼다(사용자가 직접 쓴 설명은 둔다). */
+  const DESC_UPDATES = [
+    { url: 'https://newrangx.github.io/insight-hub/',
+      from: 'AI·디자인·마케팅·국내 소식을 주제별로 모아 읽기',
+      to: 'AI·디자인·마케팅·국내 소식 + 벤치마킹 인사이트 20건' }
+  ];
 
   const DEFAULT_SITES = [
     {
@@ -130,6 +136,9 @@
     s.sites = s.sites.filter((x) => !RETIRED.includes(x.url));
     RENAMED.forEach((r) => {
       s.sites.forEach((x) => { if (x.url === r.url && x.name === r.from) x.name = r.to; });
+    });
+    DESC_UPDATES.forEach((d) => {
+      s.sites.forEach((x) => { if (x.url === d.url && x.desc === d.from) x.desc = d.to; });
     });
 
     // 새 기본 사이트가 생기면 기존 저장본에도 이어 붙인다. 사용자가 지운 것은 되살리지 않는다.
