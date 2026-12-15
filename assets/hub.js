@@ -169,6 +169,12 @@
   const SORT_KEY = 'newrang-hub-sort';
   const IS_MOBILE = window.matchMedia('(pointer: coarse)').matches;
 
+  /* 카드가 아닌 작은 바로가기 — 카드와 똑같이 클릭 수를 센다. */
+  const EXTRA_LINKS = [
+    { url: 'https://newrangx.github.io/banjang/', name: '글반장 문장 아카이브', tag: '바로가기' },
+    { url: 'https://newrangx.github.io/banjang/admin.html', name: '글반장 관리자', tag: '바로가기' }
+  ];
+
   let stats = {};
   try { stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}') || {}; } catch (e) { stats = {}; }
   let serverStats = null;
@@ -184,9 +190,15 @@
     const remote = serverStats ? serverStats[site.url] : null;
     if (remote) {
       const n = Math.max(remote.clicks || 0, local ? local.n : 0);
-      return { n, pc: Math.max(remote.pc || 0, local ? local.pc : 0), mo: Math.max(remote.mobile || 0, local ? local.mo : 0) };
+      return {
+        n,
+        pc: Math.max(remote.pc || 0, local ? local.pc : 0),
+        mo: Math.max(remote.mobile || 0, local ? local.mo : 0),
+        last: remote.last || (local ? local.last : 0),
+        server: true
+      };
     }
-    return local ? { n: local.n, pc: local.pc, mo: local.mo } : null;
+    return local ? { n: local.n, pc: local.pc, mo: local.mo, last: local.last, server: false } : null;
   }
 
   function loadStats() {
@@ -205,30 +217,28 @@
         });
         serverStats = map;
         render();
+        if (statsDlg && statsDlg.open) renderStats();
       })
       .catch(() => { /* 연동 전이거나 오프라인 — 이 기기 기록만 보여 준다 */ });
   }
 
   function pushClick(site) {
-    const body = JSON.stringify({ p_key: site.url, p_name: site.name, p_device: IS_MOBILE ? 'mobile' : 'pc' });
+    if (!site || !site.url) return;
+    const body = JSON.stringify({ p_key: site.url, p_name: site.name || null, p_device: IS_MOBILE ? 'mobile' : 'pc' });
+    // sendBeacon 은 credentials 모드가 include 라 Supabase CORS(와일드카드)에서 막힌다. keepalive fetch 로 보낸다.
     try {
-      if (navigator.sendBeacon) {
-        const ok = navigator.sendBeacon(
-          SB_URL + '/rest/v1/rpc/hub_click?apikey=' + encodeURIComponent(SB_KEY),
-          new Blob([body], { type: 'application/json' })
-        );
-        if (ok) return;
-      }
-    } catch (e) {}
-    try {
-      fetch(SB_URL + '/rest/v1/rpc/hub_click?apikey=' + encodeURIComponent(SB_KEY), {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true
+      fetch(SB_URL + '/rest/v1/rpc/hub_click', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: SB_KEY },
+        body,
+        credentials: 'omit',
+        keepalive: true
       }).catch(() => {});
     } catch (e) {}
   }
 
   function recordClick(site) {
-    if (!site) return;
+    if (!site || !site.url) return;
     const st = stats[site.url] || (stats[site.url] = { n: 0, pc: 0, mo: 0, last: 0 });
     st.n += 1;
     if (IS_MOBILE) st.mo += 1; else st.pc += 1;
@@ -236,18 +246,21 @@
     saveStats();
     pushClick(site);
     document.querySelectorAll('#sites .card').forEach((c) => {
-      if (c.dataset.id !== site.id) return;
+      if (!site.id || c.dataset.id !== site.id) return;
       const host = c.querySelector('.card-foot-row');
       if (!host) return;
       const old = host.querySelector('.hits');
       if (old) old.remove();
       host.insertAdjacentHTML('afterbegin', hitsHTML(statFor(site)));
     });
+    if (statsDlg && statsDlg.open) renderStats();
   }
 
   function hitsHTML(st) {
     if (!st || !st.n) return '';
-    const title = `이 기기 ${st.n}회 · PC ${st.pc} · 모바일 ${st.mo}`;
+    const title = st.server
+      ? `전체 ${st.n}회 · PC ${st.pc} · 모바일 ${st.mo}`
+      : `이 기기 ${st.n}회 · PC ${st.pc} · 모바일 ${st.mo}`;
     return `<span class="hits" title="${esc(title)}">${st.n}회</span>`;
   }
 
@@ -322,11 +335,11 @@
         </div>` : '';
     const corner = editing
       ? `<span class="grip" aria-hidden="true">${GRIP_ICON}</span>`
-      : `<a class="newtab" href="${esc(s.url)}" target="_blank" rel="noopener"
+      : `<a class="newtab" href="${esc(s.url)}" target="_blank" rel="noopener" data-track data-track-name="${esc(s.name)}"
              aria-label="${esc(s.name)} 새 탭으로 열기" title="새 탭으로 열기">${NEWTAB_ICON}</a>`;
     return `
       <article class="card${editing ? ' is-editing' : ''}" data-id="${esc(s.id)}">
-        ${editing ? '' : `<a class="card-hit" href="${esc(s.url)}" aria-label="${esc(s.name)} 열기"></a>`}
+        ${editing ? '' : `<a class="card-hit" href="${esc(s.url)}" data-track data-track-name="${esc(s.name)}" aria-label="${esc(s.name)} 열기"></a>`}
         <div class="card-top">
           <h3 class="card-title">${esc(s.name)}</h3>
           ${pin}
@@ -902,25 +915,114 @@
     }
   });
 
+  /* ---------- 클릭 통계 화면 ---------- */
+  const statsDlg = $('#statsDlg');
+
+  function nameByUrl(url) {
+    const s = state.sites.find((x) => x.url === url);
+    if (s) return s.name;
+    const x = EXTRA_LINKS.find((y) => y.url === url);
+    return x ? x.name : prettyUrl(url);
+  }
+
+  function statRows() {
+    const seen = new Set();
+    const rows = [];
+    state.sites.forEach((s) => {
+      seen.add(s.url);
+      rows.push({ url: s.url, name: s.name, tag: s.hidden ? '숨김' : '', st: statFor(s), order: rows.length });
+    });
+    EXTRA_LINKS.forEach((x) => {
+      if (seen.has(x.url)) return;
+      seen.add(x.url);
+      rows.push({ url: x.url, name: x.name, tag: x.tag, st: statFor(x), order: rows.length });
+    });
+    Object.keys(Object.assign({}, serverStats || {}, stats)).forEach((url) => {
+      if (seen.has(url)) return;
+      seen.add(url);
+      const st = statFor({ url });
+      if (!st || !st.n) return;
+      rows.push({ url, name: nameByUrl(url), tag: '목록 밖', st, order: rows.length });
+    });
+    return rows;
+  }
+
+  function fmtDay(v) {
+    if (!v) return '';
+    const d = new Date(v);
+    if (isNaN(d.getTime())) return '';
+    return `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function statRowHTML(r, rank, max) {
+    const st = r.st || { n: 0, pc: 0, mo: 0, last: 0 };
+    const pct = st.n && max ? Math.max(5, Math.round((st.n / max) * 100)) : 0;
+    const day = fmtDay(st.last);
+    const meta = st.n
+      ? `PC ${st.pc} · 모바일 ${st.mo}${day ? ' · 최근 ' + day : ''}`
+      : '기록 없음';
+    return `
+      <div class="s-row${st.n ? '' : ' is-zero'}">
+        <span class="s-rank">${st.n ? rank : ''}</span>
+        <div class="s-main">
+          <div class="s-name"><span>${esc(r.name)}</span>${r.tag ? `<em class="s-tag">${esc(r.tag)}</em>` : ''}</div>
+          <div class="s-bar"><i style="width:${pct}%"></i></div>
+          <div class="s-meta">${esc(meta)}</div>
+        </div>
+        <span class="s-count">${st.n}회</span>
+      </div>`;
+  }
+
+  function renderStats() {
+    if (!statsDlg) return;
+    const rows = statRows();
+    const hit = rows.filter((r) => r.st && r.st.n > 0).sort((a, b) => (b.st.n - a.st.n) || (a.order - b.order));
+    const zero = rows.filter((r) => !r.st || !r.st.n);
+    const total = hit.reduce((a, r) => a + r.st.n, 0);
+    const pc = hit.reduce((a, r) => a + (r.st.pc || 0), 0);
+    const mo = hit.reduce((a, r) => a + (r.st.mo || 0), 0);
+    const max = hit.length ? hit[0].st.n : 0;
+    $('#statTotal').textContent = total.toLocaleString('ko-KR');
+    $('#statSplit').textContent = `PC ${pc.toLocaleString('ko-KR')} · 모바일 ${mo.toLocaleString('ko-KR')}`;
+    $('#statNote').textContent = serverStats
+      ? 'Supabase에 쌓인 PC·모바일 클릭을 합산한 값입니다. 위에서부터 많이 연 순서입니다.'
+      : 'Supabase 연동 전이라 이 브라우저에서 연 횟수만 셉니다. 연동하면 PC·모바일이 합산됩니다.';
+    const note = $('#statsNote');
+    if (note) note.textContent = serverStats ? 'PC·모바일 합산' : '이 기기 기록';
+    const sep = hit.length && zero.length ? '<p class="stat-sep">아직 열지 않은 곳</p>' : '';
+    $('#statList').innerHTML = hit.map((r, i) => statRowHTML(r, i + 1, max)).join('') +
+      sep + zero.map((r) => statRowHTML(r, 0, max)).join('');
+  }
+
+  if (statsDlg) {
+    $('#statsBtn').addEventListener('click', () => { renderStats(); statsDlg.showModal(); });
+    $('#statClear').addEventListener('click', () => {
+      if (!window.confirm('이 브라우저에 쌓인 클릭 기록을 지울까요?\nSupabase에 저장된 기록은 그대로 남습니다.')) return;
+      stats = {};
+      saveStats();
+      render();
+      renderStats();
+      toast('이 기기 클릭 기록을 지웠습니다');
+    });
+  }
+
   /* ---------- 뒤로 가기 복귀: 스크롤 위치 · 직전 카드 표시 ---------- */
   const SCROLL_KEY = 'newrang-hub-scroll';
 
-  $('#sites').addEventListener('click', (ev) => {
-    const nt = ev.target.closest('a.newtab');
-    if (nt) {
-      const card = nt.closest('.card');
-      recordClick(card ? state.sites.find((s) => s.id === card.dataset.id) : null);
-      return;
-    }
-    const a = ev.target.closest('a.card-hit');
+  /* 카드 · 새 탭 · 작은 바로가기까지 모든 이동 링크를 한곳에서 기록한다. */
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[data-track]');
     if (!a) return;
     const card = a.closest('.card');
-    const site = card ? state.sites.find((s) => s.id === card.dataset.id) : null;
-    recordClick(site);
+    recordClick({
+      url: a.getAttribute('href') || '',
+      name: a.getAttribute('data-track-name') || '',
+      id: card ? card.dataset.id : ''
+    });
     try {
       sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ y: window.scrollY, id: card ? card.dataset.id : '' }));
     } catch (e) {}
-  });
+  }, true);
 
   window.addEventListener('pageshow', (ev) => {
     let saved = null;

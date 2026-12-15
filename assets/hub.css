@@ -326,6 +326,65 @@ body:has(.edit-bar:not([hidden])) .wrap{padding-bottom:96px}
 .foot a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
 .foot-dot{opacity:.5}
 .foot-note{font-size:13px}
+.foot-stat{
+  display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  font-size:13px;font-weight:750;letter-spacing:-.01em;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.foot-stat:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong)}
+.foot-stat:active{transform:scale(.98)}
+.foot-stat svg{width:14px;height:14px;stroke-width:2.2}
+.foot-stat-note{color:var(--ink-3);font-weight:600;font-size:12px}
+
+/* ---------- 작은 바로가기 (글반장) ---------- */
+.quick{
+  display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;
+  margin:28px 0 -14px;
+}
+.q-label{font-size:12.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em;margin-right:2px}
+.q-chip{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  font-size:13px;font-weight:700;letter-spacing:-.01em;
+  transition:background .15s ease,border-color .15s ease,color .15s ease,transform .12s ease;
+}
+.q-chip:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong)}
+.q-chip:active{transform:scale(.97)}
+.q-chip svg{width:14px;height:14px;stroke-width:2.1;flex:0 0 auto;opacity:.8}
+
+/* ---------- 클릭 통계 ---------- */
+.stat-sum{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+  padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);
+}
+.ss-main{display:flex;align-items:baseline;gap:4px}
+.ss-num{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ss-unit{font-size:15px;font-weight:750;color:var(--ink-3)}
+.ss-sub{font-size:13.5px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.stat-note{margin:10px 2px 16px;font-size:13px;line-height:1.5;font-weight:600;color:var(--ink-3)}
+.stat-list{display:flex;flex-direction:column;gap:6px}
+.s-row{
+  display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
+}
+.s-row.is-zero{border-color:transparent;background:transparent;opacity:.55;padding-top:3px;padding-bottom:3px}
+.s-row.is-zero .s-bar{display:none}
+.s-row.is-zero .s-meta{margin-top:1px}
+.stat-sep{margin:14px 2px 4px;font-size:12px;font-weight:750;letter-spacing:-.01em;color:var(--ink-3)}
+.s-rank{font-size:12.5px;font-weight:800;color:var(--ink-3);text-align:center;font-variant-numeric:tabular-nums}
+.s-row:not(.is-zero) .s-rank{color:var(--accent-strong)}
+.s-main{min-width:0}
+.s-name{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:750;letter-spacing:-.02em;line-height:1.35}
+.s-name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-tag{
+  flex:0 0 auto;font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink-3);
+  border:1px solid var(--line-strong);border-radius:999px;padding:1px 6px;
+}
+.s-bar{height:4px;border-radius:999px;background:var(--surface-3);overflow:hidden;margin-top:5px}
+.s-bar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.s-meta{margin-top:5px;font-size:12px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.s-count{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* ---------- dialogs ---------- */
 dialog{
@@ -461,6 +520,15 @@ dialog[open]{display:flex;flex-direction:column}
   .is-editing .toasts{bottom:88px}
   .foot{margin-top:26px}
   .foot-note{display:none}
+  .foot-stat{height:28px;padding:0 10px;font-size:12.5px}
+  .foot-stat-note{display:none}
+  .quick{margin:22px 0 -8px;gap:6px}
+  .q-label{font-size:12px}
+  .q-chip{height:30px;padding:0 11px;font-size:12.5px;gap:5px}
+  .q-chip svg{width:13px;height:13px}
+  .ss-num{font-size:30px}
+  .s-row{padding:8px 10px;gap:8px;grid-template-columns:20px minmax(0,1fr) auto}
+  .s-name{font-size:14.5px}
   dialog{width:calc(100vw - 20px);max-height:calc(100vh - 40px)}
   .dlg-body{padding:18px}
   .brand-sub{display:none}
