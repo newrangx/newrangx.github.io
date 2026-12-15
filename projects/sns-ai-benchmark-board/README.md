@@ -1,12 +1,8 @@
-# SNS AI 벤치마킹 대시보드 3안
+# SNS AI 벤치마킹 20선 (옛 사이트 → 이동)
 
-2026-12-12 SNS AI 대시보드·자동화툴 벤치마킹 20선 리포트를 세 AI(제미나이·뮤즈·피클)가 각자의 정보구조로 만든 비교 보드.
+이 주소는 **오늘의 인사이트 허브의 ‘벤치마킹 인사이트’** 섹션으로 합쳐졌습니다.
 
-- `index.html` 런처
-- `gemini.html` 전폭 비교 테이블 (의사결정 작업대)
-- `muse.html` 리스트 + 적용 큐 (결정 보드)
-- `pickle.html` 적용 매핑 카드 그리드 + 보관함
-- `assets/data.js` 20선 데이터 (2026-12-12 조사 원문 수치)
-- `assets/img/` 조사 시 저장한 원본 화면 4장
-
-배포: https://newrangx.github.io/sns-ai-benchmark-board/
+- 현재 위치: <https://newrangx.github.io/insight-hub/#benchmark>
+- `index.html` — 이동 안내 + 자동 리다이렉트(meta refresh · `location.replace`)
+- 통합 이유: 외국 사례·개발자용 툴 중심이던 목록을 한성 님이 실제로 쓰는 툴(제미나이·뮤즈·피클·노션·구글 시트·캔바·캡컷·스마트스토어·카카오톡 채널) 기준으로 다시 골라, 실무 적용 포인트와 실행 팁으로 정리했습니다.
+- 원본 조사 자료: `assets/data.js`, `assets/img/` (2026-12-12 조사 원문 수치·화면 4장). 지금은 화면에서 쓰지 않고 기록으로만 남겨 둡니다.

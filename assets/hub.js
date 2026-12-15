@@ -8,7 +8,9 @@
   /* 허브에서 내린 사이트 — 저장본이 남아 있어도 다시 붙이지 않고, 보이지도 않는다. */
   const RETIRED = [
     'https://newrangx.github.io/pickle-work-board/',
-    'https://newrangx.github.io/banjang/'
+    'https://newrangx.github.io/banjang/',
+    'https://newrangx.github.io/projects/sns-ai-benchmark-board/',
+    'https://newrangx.github.io/sns-ai-benchmark-board/'
   ];
   /* 이름이 바뀐 사이트 — 저장본의 옛 이름만 새 이름으로 바꾼다(사용자가 직접 고친 이름은 둔다). */
   const RENAMED = [
@@ -34,7 +36,7 @@
       id: 'insight',
       name: '오늘의 인사이트 허브',
       url: 'https://newrangx.github.io/insight-hub/',
-      desc: 'AI·디자인·마케팅·국내 소식을 주제별로 모아 읽기',
+      desc: 'AI·디자인·마케팅·국내 소식 + 벤치마킹 인사이트 20건',
       locked: false
     },
     {
@@ -84,13 +86,6 @@
       name: 'AI 활용법 & GitHub 추천',
       url: 'https://newrangx.github.io/ai-playbook-hub/',
       desc: 'SNS 사례 14건·GitHub 레포 19건 큐레이션',
-      locked: false
-    },
-    {
-      id: 'snsbench',
-      name: 'SNS AI 벤치마킹 20선',
-      url: 'https://newrangx.github.io/projects/sns-ai-benchmark-board/',
-      desc: 'AI 대시보드·자동화툴 20선 벤치마킹',
       locked: false
     },
     {
@@ -245,23 +240,8 @@
     st.last = Date.now();
     saveStats();
     pushClick(site);
-    document.querySelectorAll('#sites .card').forEach((c) => {
-      if (!site.id || c.dataset.id !== site.id) return;
-      const host = c.querySelector('.card-foot-row');
-      if (!host) return;
-      const old = host.querySelector('.hits');
-      if (old) old.remove();
-      host.insertAdjacentHTML('afterbegin', hitsHTML(statFor(site)));
-    });
+    /* 카드에는 횟수를 표시하지 않는다. 집계는 클릭 통계 창에서만 본다. */
     if (statsDlg && statsDlg.open) renderStats();
-  }
-
-  function hitsHTML(st) {
-    if (!st || !st.n) return '';
-    const title = st.server
-      ? `전체 ${st.n}회 · PC ${st.pc} · 모바일 ${st.mo}`
-      : `이 기기 ${st.n}회 · PC ${st.pc} · 모바일 ${st.mo}`;
-    return `<span class="hits" title="${esc(title)}">${st.n}회</span>`;
   }
 
   function esc(str) {
@@ -325,6 +305,26 @@
     try { return /(^|\.)github\.io$/.test(new URL(url).hostname); } catch (e) { return false; }
   }
 
+  /* 카드 아이콘 — 대시보드 성격을 한 줄로 구분하는 단색 라인 SVG */
+  const ICONS = {
+    ops: '<path d="M4 19V11"/><path d="M10 19V6"/><path d="M16 19v-5"/><path d="M21 19H3"/>',
+    jobagent: '<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3.5 13h17"/>',
+    insight: '<path d="M12 3.5a5.5 5.5 0 0 0-3.2 10v1.9h6.4v-1.9A5.5 5.5 0 0 0 12 3.5Z"/><path d="M10 18.8h4"/>',
+    bookmark: '<path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/>',
+    gbhome: '<path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/>',
+    routine: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3.5V6M16 3.5V6M3.5 9.5h17"/><path d="m9 14 2 2 4-4"/>',
+    newr: '<path d="M12 3.5 4.5 8v8l7.5 4.5 7.5-4.5V8z"/><path d="M12 12v8.5"/><path d="m4.5 8 7.5 4 7.5-4"/>',
+    drivehub: '<path d="M6.5 18.5h11a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.7-1.2A3.5 3.5 0 0 0 6.5 18.5Z"/>',
+    quotecurator: '<path d="M4.5 6.5h15"/><path d="M4.5 11h9"/><path d="M4.5 15.5h6"/><path d="m16.5 18 4-4"/>',
+    aiplaybook: '<rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M11 3.5v3M13 3.5v3M11 17.5v3M13 17.5v3M3.5 11h3M3.5 13h3M17.5 11h3M17.5 13h3"/>',
+    newrredesign: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M9.5 9.5v10"/>'
+  };
+  const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
+  function cardIcon(s) {
+    const body = ICONS[s.id] || DEFAULT_ICON;
+    return `<span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${body}</svg></span>`;
+  }
+
   function cardHTML(s, i, total) {
     const pin = s.locked ? `<span class="pin">${LOCK_ICON}PIN</span>` : '';
     const urlLine = isGitHubHost(s.url) ? '' : `<span class="card-url">${esc(prettyUrl(s.url))}</span>`;
@@ -341,15 +341,15 @@
       <article class="card${editing ? ' is-editing' : ''}" data-id="${esc(s.id)}">
         ${editing ? '' : `<a class="card-hit" href="${esc(s.url)}" data-track data-track-name="${esc(s.name)}" aria-label="${esc(s.name)} 열기"></a>`}
         <div class="card-top">
+          ${cardIcon(s)}
           <h3 class="card-title">${esc(s.name)}</h3>
           ${pin}
           ${corner}
         </div>
         <p class="card-desc">${esc(s.desc)}</p>
         ${urlLine}
-        <div class="card-foot-row">${hitsHTML(statFor(s))}</div>
         ${editBar}
-        ${editing ? '' : `<span class="card-cta">바로 열기 ${ARROW_ICON}</span>`}
+        ${editing ? '' : `<span class="card-cta">열기 ${ARROW_ICON}</span>`}
       </article>`;
   }
 
