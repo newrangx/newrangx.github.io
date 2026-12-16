@@ -223,7 +223,9 @@
         pushLayout();
       }
     });
-    hubSync.start();
+    hubSync.start().then((ok) => {
+      if (ok && hubSync.value('layout') === undefined) pushLayout();
+    });
   }
 
   function uid() {

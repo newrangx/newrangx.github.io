@@ -1868,7 +1868,9 @@
         if (!DS) return;
         sync = DS.open(SYNC_APP);
         sync.on(function (key, value) { if (key === "checks") applyRemoteChecks(value); });
-        sync.start();
+        sync.start().then(function (ok) {
+          if (ok && sync.value("checks") === undefined) sync.put("checks", checksToFlags(0));
+        });
       }
 
       function escapeHtml(str) {
