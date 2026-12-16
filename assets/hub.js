@@ -167,6 +167,7 @@
   }
 
   let state = load();
+  let hubSync = null;
 
   function save() {
     try {
@@ -174,6 +175,55 @@
     } catch (e) {
       toast('저장 공간이 부족합니다. 관리에서 사이트를 정리해 주세요.');
     }
+    pushLayout();
+  }
+
+  /* ---------- 폰·PC 동기화 (카드 순서·숨김·이름·제목) ---------- */
+  const SYNC_APP = 'hub';
+  const SYNC_TS = 'newrang-hub-v1-synced-at';
+
+  function syncedAt() {
+    try { return localStorage.getItem(SYNC_TS) || ''; } catch (e) { return ''; }
+  }
+  function setSyncedAt(v) {
+    if (!v) return;
+    try { localStorage.setItem(SYNC_TS, v); } catch (e) {}
+  }
+  function layoutDoc(s) {
+    return { title: s.title, sites: s.sites, removed: s.removed };
+  }
+
+  function pushLayout() {
+    if (!hubSync || hubSync.status() !== 'on') return;
+    hubSync.put('layout', layoutDoc(state)).then((row) => {
+      if (row && row.updated_at) setSyncedAt(row.updated_at);
+    });
+  }
+
+  function applyLayout(doc) {
+    if (!doc || !Array.isArray(doc.sites)) return false;
+    try { localStorage.setItem(KEY, JSON.stringify(doc)); } catch (e) { return false; }
+    state = load();
+    applyTitle();
+    render();
+    if (manageDlg && manageDlg.open) renderManager();
+    return true;
+  }
+
+  function initSync() {
+    if (!window.DSync) return;
+    hubSync = DSync.open(SYNC_APP);
+    hubSync.on((key, value) => {
+      if (key !== 'layout') return;
+      const at = hubSync.at('layout') || '';
+      if (DSync.sameJSON(value, layoutDoc(state))) { setSyncedAt(at); return; }
+      if (at && at > syncedAt()) {
+        if (applyLayout(value)) { setSyncedAt(at); toast('다른 기기의 카드 순서로 맞췄습니다'); }
+      } else {
+        pushLayout();
+      }
+    });
+    hubSync.start();
   }
 
   function uid() {
@@ -1023,7 +1073,7 @@
   }
 
   if (statsDlg) {
-    $('#statsBtn').addEventListener('click', () => { renderStats(); statsDlg.showModal(); });
+    $('#statsBtn').addEventListener('click', () => { loadStats(); renderStats(); statsDlg.showModal(); });
     $('#statClear').addEventListener('click', () => {
       if (!window.confirm('이 브라우저에 쌓인 클릭 기록을 지울까요?\nSupabase에 저장된 기록은 그대로 남습니다.')) return;
       stats = {};
@@ -1076,4 +1126,5 @@
   applyTheme(document.documentElement.dataset.theme);
   render();
   loadStats();
+  initSync();
 })();

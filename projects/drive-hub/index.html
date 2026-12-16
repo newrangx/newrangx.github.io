@@ -1416,6 +1416,7 @@
     <div id="drawerFooter" class="drawer-footer"></div>
   </aside>
 
+  <script src="/dsync.js?v=1"></script>
   <script>
     (function () {
       "use strict";
@@ -1808,6 +1809,68 @@
         }
       }
 
+      /* ── 폰·PC 동기화 (탭별 백업 체크리스트) ──────────────────────
+         항목마다 마지막 조작 시각을 남겨(drive-hub.checks.v1) 두 기기 기록을 합친다. */
+      const SYNC_APP = "drive";
+      const FLAGS_KEY = "drive-hub.checks.v1";
+      const DS = window.DSync || null;
+      let sync = null;
+
+      function loadCheckFlags() {
+        try {
+          const v = JSON.parse(localStorage.getItem(FLAGS_KEY) || "{}");
+          return v && typeof v === "object" ? v : {};
+        } catch (e) { return {}; }
+      }
+      function saveCheckFlags(f) {
+        try { localStorage.setItem(FLAGS_KEY, JSON.stringify(f)); } catch (e) {}
+      }
+
+      /* state.checks → 항목별 기록. 꺼진 항목도 v:0으로 남겨 다른 기기에 전달한다. */
+      function checksToFlags(now) {
+        const cur = loadCheckFlags().items || {};
+        const next = {};
+        Object.keys(cur).forEach(function (id) { next[id] = cur[id]; });
+        Object.keys(state.checks).forEach(function (id) {
+          const on = !!state.checks[id];
+          const prev = cur[id];
+          if (on) next[id] = (prev && prev.v) ? { v: 1, t: prev.t || 0 } : { v: 1, t: now || 0 };
+          else if (prev) next[id] = prev.v ? { v: 0, t: now || Date.now() } : prev;
+        });
+        saveCheckFlags({ items: next });
+        return { items: next };
+      }
+
+      function pushChecks() {
+        if (!sync) return;
+        sync.put("checks", checksToFlags(Date.now()));
+      }
+
+      function applyRemoteChecks(remote) {
+        if (!remote || !remote.items || typeof remote.items !== "object") return;
+        const local = loadCheckFlags().items || {};
+        const merged = DS ? DS.mergeFlags(local, remote.items) : remote.items;
+        saveCheckFlags({ items: merged });
+        const next = {};
+        Object.keys(merged).forEach(function (id) { if (merged[id] && merged[id].v) next[id] = true; });
+        const a = Object.keys(next).sort().join(",");
+        const b = Object.keys(state.checks).filter(function (id) { return !!state.checks[id]; }).sort().join(",");
+        if (a !== b) {
+          state.checks = next;
+          safeWrite(STORAGE_KEYS.checks, JSON.stringify(next));
+          renderChecklist();
+        }
+        if (sync && !(DS && DS.sameJSON({ items: merged }, remote))) sync.put("checks", { items: merged });
+      }
+
+      function initSync() {
+        checksToFlags(0);   /* 기존 체크 기록은 시각 0으로 올려 서버 기록과 합친다 */
+        if (!DS) return;
+        sync = DS.open(SYNC_APP);
+        sync.on(function (key, value) { if (key === "checks") applyRemoteChecks(value); });
+        sync.start();
+      }
+
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, "&amp;")
@@ -2190,12 +2253,14 @@
         if (!id) return;
         state.checks[id] = e.target.checked;
         safeWrite(STORAGE_KEYS.checks, JSON.stringify(state.checks));
+        pushChecks();
         renderChecklist();
       });
 
       el.resetChecklistBtn.addEventListener("click", function () {
         state.checks = {};
         safeWrite(STORAGE_KEYS.checks, "{}");
+        pushChecks();
         renderChecklist();
       });
 
@@ -2237,6 +2302,7 @@
       renderBackupStatus();
       renderChecklist();
       syncSearchUI();
+      initSync();
     })();
   </script>
 </body>
