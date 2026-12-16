@@ -175,7 +175,7 @@
 
   /* 카드가 아닌 작은 바로가기 — 카드와 똑같이 클릭 수를 센다. */
   const EXTRA_LINKS = [
-    { url: 'https://newrangx.github.io/banjang/', name: '글반장 문장 아카이브', tag: '바로가기' },
+    { url: 'https://newrangx.github.io/banjang/', name: '글반장 문장 수집', tag: '바로가기' },
     { url: 'https://newrangx.github.io/banjang/admin.html', name: '글반장 관리자', tag: '바로가기' }
   ];
 
