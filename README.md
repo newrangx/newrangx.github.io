@@ -16,6 +16,7 @@
 | 업무 대시보드 (PIN) | https://newrangx.github.io/ops-dashboard/ |
 | 오늘의 인사이트 허브 | https://newrangx.github.io/insight-hub/ |
 | 북마크 보드 | https://newrangx.github.io/bookmark-dashboard/ |
+| AI 협업 현황 (3안 비교) | https://newrangx.github.io/ai-collab-dashboard/ |
 | 글반장 문장 아카이브 | https://newrangx.github.io/banjang/ |
 | 100일 실행 루틴 | https://newrangx.github.io/banjang/routine/ |
 | 뉴랑 디자인 | https://newr.kr/ |

@@ -46,6 +46,13 @@
       locked: false
     },
     {
+      id: 'aicollab',
+      name: 'AI 협업 현황',
+      url: 'https://newrangx.github.io/ai-collab-dashboard/',
+      desc: '피클·제미나이·뮤즈 3안 비교 · 협업 진행·PM·전파',
+      locked: false
+    },
+    {
       id: 'insight',
       name: '오늘의 인사이트 허브',
       url: 'https://newrangx.github.io/insight-hub/',
@@ -335,6 +342,7 @@
     quotecurator: '<path d="M4.5 6.5h15"/><path d="M4.5 11h9"/><path d="M4.5 15.5h6"/><path d="m16.5 18 4-4"/>',
     aiplaybook: '<rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M11 3.5v3M13 3.5v3M11 17.5v3M13 17.5v3M3.5 11h3M3.5 13h3M17.5 11h3M17.5 13h3"/>',
     newrredesign: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M9.5 9.5v10"/>'
+    ,aicollab: '<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   function cardIcon(s) {
