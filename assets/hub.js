@@ -32,6 +32,13 @@
       locked: true
     },
     {
+      id: 'marketinsight',
+      name: '뉴랑마켓 인사이트',
+      url: 'https://newrangx.github.io/newrang-market-insight/',
+      desc: '제미나이·뮤즈 시장 인사이트 · 이번 주 실행 정리',
+      locked: false
+    },
+    {
       id: 'jobagent',
       name: '취업 에이전트',
       url: 'https://newrangx.github.io/job-agent-dashboard/',
@@ -317,6 +324,7 @@
   /* 카드 아이콘 — 대시보드 성격을 한 줄로 구분하는 단색 라인 SVG */
   const ICONS = {
     ops: '<path d="M4 19V11"/><path d="M10 19V6"/><path d="M16 19v-5"/><path d="M21 19H3"/>',
+    marketinsight: '<path d="M4 17.5 9.5 12l3.5 3.5L20 8"/><path d="M15.5 8H20v4.5"/>',
     jobagent: '<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3.5 13h17"/>',
     insight: '<path d="M12 3.5a5.5 5.5 0 0 0-3.2 10v1.9h6.4v-1.9A5.5 5.5 0 0 0 12 3.5Z"/><path d="M10 18.8h4"/>',
     bookmark: '<path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/>',
