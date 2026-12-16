@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js */
+/* 뉴랑 메인 허브 · hub.js · v20 (AI 협업 현황 카드 설명을 확정본에 맞게 갱신) */
 (() => {
   'use strict';
 
@@ -20,7 +20,10 @@
   const DESC_UPDATES = [
     { url: 'https://newrangx.github.io/insight-hub/',
       from: 'AI·디자인·마케팅·국내 소식을 주제별로 모아 읽기',
-      to: 'AI·디자인·마케팅·국내 소식 + 벤치마킹 인사이트 20건' }
+      to: 'AI·디자인·마케팅·국내 소식 + 벤치마킹 인사이트 20건' },
+    { url: 'https://newrangx.github.io/ai-collab-dashboard/',
+      from: '피클·제미나이·뮤즈 3안 비교 · 협업 진행·PM·전파',
+      to: '협업 진행·PM·전파·이어하기 · 가로 진행바' }
   ];
 
   const DEFAULT_SITES = [
@@ -49,7 +52,7 @@
       id: 'aicollab',
       name: 'AI 협업 현황',
       url: 'https://newrangx.github.io/ai-collab-dashboard/',
-      desc: '피클·제미나이·뮤즈 3안 비교 · 협업 진행·PM·전파',
+      desc: '협업 진행·PM·전파·이어하기 · 가로 진행바',
       locked: false
     },
     {
