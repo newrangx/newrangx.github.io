@@ -209,19 +209,36 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .card-hit:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 .card-top{
-  display:flex;align-items:flex-start;gap:9px;
+  display:flex;align-items:center;gap:11px;
   position:relative;z-index:2;pointer-events:none;
   padding-right:34px;
 }
-.card-ico{flex:0 0 auto;width:22px;height:22px;margin-top:2px;color:var(--ink-2)}
-.card-ico svg{width:22px;height:22px;stroke-width:2.25}
+/* 카드 아이콘 — 저채도 파스텔 원형 배지 + 단색 라인 아이콘 */
+.card-ico{
+  flex:0 0 auto;display:grid;place-items:center;
+  width:40px;height:40px;border-radius:50%;
+  background:var(--ico-bg,#EAEEF1);color:var(--ico-fg,#4A5666);
+}
+.card-ico svg{width:20px;height:20px;stroke-width:2}
+.tone-sage{--ico-bg:#E3EDE5;--ico-fg:#486A53}
+.tone-sand{--ico-bg:#F1E9DC;--ico-fg:#77603F}
+.tone-mist{--ico-bg:#E1EAF2;--ico-fg:#3F5C78}
+.tone-lilac{--ico-bg:#E9E5F1;--ico-fg:#575074}
+.tone-rose{--ico-bg:#F4E6E3;--ico-fg:#814F45}
+.tone-sky{--ico-bg:#DFECED;--ico-fg:#356466}
+html[data-theme="dark"] .tone-sage{--ico-bg:#23312A;--ico-fg:#A9CDB5}
+html[data-theme="dark"] .tone-sand{--ico-bg:#322C24;--ico-fg:#D8C09E}
+html[data-theme="dark"] .tone-mist{--ico-bg:#22303C;--ico-fg:#AFCAE0}
+html[data-theme="dark"] .tone-lilac{--ico-bg:#2C2938;--ico-fg:#C4BADD}
+html[data-theme="dark"] .tone-rose{--ico-bg:#342926;--ico-fg:#E2B6A9}
+html[data-theme="dark"] .tone-sky{--ico-bg:#213133;--ico-fg:#A6D2D4}
 .card-title{
   font-size:19px;line-height:1.36;font-weight:800;letter-spacing:-.028em;
   flex:1;min-width:0;
 }
 .pin{
   display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
-  height:24px;padding:0 8px;border-radius:999px;margin-top:3px;
+  height:24px;padding:0 8px;border-radius:999px;
   background:var(--surface-3);color:var(--ink-3);
   font-size:11.5px;font-weight:800;letter-spacing:0;
 }
@@ -248,18 +265,14 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
   font-family:"Pretendard Variable",ui-monospace,SFMono-Regular,monospace;
 }
 
-.card-cta{
-  margin-top:12px;position:relative;z-index:2;pointer-events:none;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  height:38px;padding:0 13px;border-radius:10px;
-  background:var(--surface-2);border:1px solid var(--line);
-  color:var(--ink-2);
-  font-size:13.5px;font-weight:750;letter-spacing:-.015em;
-  transition:background .16s ease,color .16s ease,border-color .16s ease;
+.card-foot{
+  margin-top:auto;padding-top:12px;
+  display:flex;align-items:center;gap:6px;
+  position:relative;z-index:2;pointer-events:none;
+  font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink-3);
 }
-.card-cta svg{width:17px;height:17px;stroke-width:2.1;transition:transform .16s ease;opacity:.8}
-.card:hover .card-cta{background:var(--surface-3);border-color:var(--line-strong);color:var(--ink)}
-.card:hover .card-cta svg{transform:translateX(2px);opacity:1}
+.card-foot svg{width:14px;height:14px;stroke-width:1.9;flex:0 0 auto;opacity:.9}
+.card-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /*순서 편집*/
 .edit-toggle{height:52px;flex:0 0 auto;border-radius:14px}
@@ -268,7 +281,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .is-editing .card{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .card.is-editing{border-style:dashed;border-color:var(--line-strong);min-height:104px}
 .card.is-editing .card-top{padding-right:0}
-.card.is-editing .card-desc,.card.is-editing .card-url,.card.is-editing .card-cta{display:none}
+.card.is-editing .card-desc,.card.is-editing .card-url,.card.is-editing .card-foot{display:none}
 .card.is-editing:hover{border-color:var(--accent);box-shadow:var(--shadow-card)}
 .card.is-dragging{
   z-index:70;cursor:grabbing;pointer-events:none;
@@ -495,16 +508,18 @@ dialog[open]{display:flex;flex-direction:column}
   .freq-toggle::after{content:"자주 연 순";font-size:14px;font-weight:700}
   .freq-toggle[aria-pressed="true"]::after{content:"많이 연 순"}
   .card{padding:15px 14px 13px;border-radius:15px;min-height:0;gap:0}
-  .card-top{padding-right:0;gap:7px}
-  .card-ico{width:19px;height:19px;margin-top:1px}
-  .card-ico svg{width:19px;height:19px;stroke-width:2.3}
-  .card-title{font-size:15.5px;line-height:1.38;letter-spacing:-.02em;
+  .card-top{padding-right:0;gap:8px;flex-wrap:wrap;row-gap:9px}
+  .card-ico{width:34px;height:34px}
+  .card-ico svg{width:17px;height:17px;stroke-width:2}
+  .card-title{font-size:15.5px;line-height:1.38;letter-spacing:-.02em;flex:1 1 100%;order:3;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .pin{height:18px;padding:0 5px;margin-top:2px;font-size:10px}
+  .pin{height:18px;padding:0 5px;font-size:10px}
   .pin svg{width:10px;height:10px}
   .card-desc{margin-top:7px;font-size:13px;line-height:1.45;color:var(--ink-3);flex:0 0 auto;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:2.9em}
-  .card-url,.card-cta,.newtab{display:none}
+  .card-url,.newtab{display:none}
+  .card-foot{font-size:11.5px;padding-top:9px;gap:5px}
+  .card-foot svg{width:12.5px;height:12.5px}
   .card.is-editing .card-edit{padding-top:10px}
   .card.is-editing{min-height:0}
   .card-edit{padding-top:8px;gap:4px}

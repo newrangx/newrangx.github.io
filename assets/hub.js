@@ -350,7 +350,6 @@
 
   const LOCK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
   const NEWTAB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18.5 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V7A1.5 1.5 0 0 1 5 5.5h4.5"/></svg>';
-  const ARROW_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg>';
   const GRIP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>';
 
   /* ---------- render ---------- */
@@ -400,9 +399,169 @@
     ,aicollab: '<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
+  /* 파스텔 원형 배지 색 — 저채도 6가지(라이트·다크 각각 hub.css에 정의) */
+  const ICON_TONE = {
+    ops: 'sand', marketinsight: 'sage', jobagent: 'mist', aicollab: 'lilac',
+    insight: 'sky', bookmark: 'rose', gbhome: 'sage', routine: 'mist',
+    newr: 'sand', drivehub: 'sky', quotecurator: 'lilac', aiplaybook: 'rose',
+    newrredesign: 'sand'
+  };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
-    return `<span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${body}</svg></span>`;
+    const tone = ICON_TONE[s.id] || 'mist';
+    return `<span class="card-ico tone-${tone}" aria-hidden="true"><svg viewBox="0 0 24 24">${body}</svg></span>`;
+  }
+
+  /* ---------- 카드 하단 · 마지막 갱신 시각 ---------- */
+  /* 각 사이트 저장소의 마지막 커밋 시각을 GitHub 공개 API에서 받아 카드 하단에 보여 준다.
+     3시간 동안은 이 기기에 저장한 값을 그대로 쓰고, 받지 못하면 캐시를 유지한다. */
+  const REPO_OF = {
+    'https://newrangx.github.io/ops-dashboard/': ['newrangx/ops-dashboard', ''],
+    'https://newrangx.github.io/newrang-market-insight/': ['newrangx/newrang-market-insight', ''],
+    'https://newrangx.github.io/job-agent-dashboard/': ['newrangx/job-agent-dashboard', ''],
+    'https://newrangx.github.io/ai-collab-dashboard/': ['newrangx/ai-collab-dashboard', ''],
+    'https://newrangx.github.io/insight-hub/': ['newrangx/insight-hub', ''],
+    'https://newrangx.github.io/bookmark-dashboard/': ['newrangx/bookmark-dashboard', ''],
+    'https://newrangx.github.io/geulbanjang-home/': ['newrangx/geulbanjang-home', ''],
+    'https://newrangx.github.io/banjang/routine/': ['newrangx/banjang', ''],
+    'https://newrangx.github.io/projects/drive-hub/': ['newrangx/newrangx.github.io', 'projects/drive-hub'],
+    'https://newrangx.github.io/quote-curation-board/': ['newrangx/quote-curation-board', ''],
+    'https://newrangx.github.io/ai-playbook-hub/': ['newrangx/ai-playbook-hub', ''],
+    'https://newrangx.github.io/newr-redesign/': ['newrangx/newrangx.github.io', 'newr-redesign']
+  };
+  const STATUS_KEY = 'newrang-hub-updated-v1';
+  const STATUS_TTL = 6 * 60 * 60 * 1000;
+  /* 카드에 처음부터 보여 줄 갱신 시각 — 허브를 고칠 때마다 저장소 마지막 커밋 시각으로 맞춰 둔다.
+     (GitHub API가 막혀도 빈 칸 대신 이 값이 남고, 받아 오면 더 새 값으로 바뀐다) */
+  const UPDATED_BAKED = {
+    'https://newrangx.github.io/ops-dashboard/': '2026-12-15T00:46:07+09:00',
+    'https://newrangx.github.io/newrang-market-insight/': '2026-12-16T16:13:40+09:00',
+    'https://newrangx.github.io/job-agent-dashboard/': '2026-12-17T09:35:38+09:00',
+    'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-16T23:27:56+09:00',
+    'https://newrangx.github.io/insight-hub/': '2026-12-16T23:27:51+09:00',
+    'https://newrangx.github.io/bookmark-dashboard/': '2026-12-16T23:27:53+09:00',
+    'https://newrangx.github.io/geulbanjang-home/': '2026-12-12T22:50:44+09:00',
+    'https://newrangx.github.io/banjang/routine/': '2026-12-17T22:32:34+09:00',
+    'https://newrangx.github.io/projects/drive-hub/': '2026-12-16T23:27:50+09:00',
+    'https://newrangx.github.io/quote-curation-board/': '2026-12-18T03:27:18+09:00',
+    'https://newrangx.github.io/ai-playbook-hub/': '2026-12-16T23:27:54+09:00',
+    'https://newrangx.github.io/newr-redesign/': '2026-12-12T07:56:15+09:00'
+  };
+  let statusMap = readStatus();
+
+  function readStatus() {
+    const map = Object.assign({}, UPDATED_BAKED);
+    let at = 0;
+    try {
+      const raw = JSON.parse(localStorage.getItem(STATUS_KEY) || 'null');
+      if (raw && typeof raw.at === 'number' && raw.map && typeof raw.map === 'object') {
+        at = raw.at;
+        Object.keys(raw.map).forEach((url) => {
+          const iso = raw.map[url];
+          if (!iso) return;
+          const keep = map[url];
+          if (!keep || new Date(iso).getTime() > new Date(keep).getTime()) map[url] = iso;
+        });
+      }
+    } catch (e) {}
+    return { at, map };
+  }
+  function writeStatus() {
+    try { localStorage.setItem(STATUS_KEY, JSON.stringify(statusMap)); } catch (e) {}
+  }
+
+  const KST_FMT = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+  function kstParts(value) {
+    const out = {};
+    KST_FMT.formatToParts(value instanceof Date ? value : new Date(value)).forEach((p) => { out[p.type] = p.value; });
+    return out;
+  }
+  const kstDay = (a) => Date.UTC(+a.year, +a.month - 1, +a.day) / 86400000;
+
+  /* 오늘 09:12 / 어제 18:40 / 12.14 18:40 / 2025.12.14 */
+  function fmtUpdated(iso) {
+    const t = new Date(iso);
+    if (isNaN(t.getTime())) return '';
+    const p = kstParts(t), n = kstParts(new Date());
+    const hhmm = p.hour + ':' + p.minute;
+    const diff = kstDay(n) - kstDay(p);
+    if (diff <= 0) return '오늘 ' + hhmm;
+    if (diff === 1) return '어제 ' + hhmm;
+    if (p.year === n.year) return (+p.month) + '.' + (+p.day) + ' ' + hhmm;
+    return p.year + '.' + (+p.month) + '.' + (+p.day);
+  }
+  function fmtLastOpen(ms) {
+    if (!ms) return '';
+    const p = kstParts(new Date(ms)), n = kstParts(new Date());
+    const diff = kstDay(n) - kstDay(p);
+    if (diff <= 0) return '오늘 열어봄';
+    if (diff === 1) return '어제 열어봄';
+    if (diff < 7) return diff + '일 전 열어봄';
+    return (+p.month) + '.' + (+p.day) + ' 열어봄';
+  }
+  /* 저장소가 있는 사이트는 마지막 커밋 시각, 없거나 모르면 이 기기에서 마지막으로 연 때 */
+  function statusTextOf(url) {
+    const iso = statusMap.map[url];
+    if (iso) {
+      const t = fmtUpdated(iso);
+      if (t) return t + ' 갱신';
+    }
+    if (REPO_OF[url] && !statusMap.at && !statusMap.map[url]) return '갱신 확인 중';
+    return fmtLastOpen(stats[url] && stats[url].last) || '갱신 정보 없음';
+  }
+  function statusLineHTML(s) {
+    return `<p class="card-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.1 1.9"/></svg><span data-status-url="${esc(s.url)}">${esc(statusTextOf(s.url))}</span></p>`;
+  }
+  function paintStatus() {
+    document.querySelectorAll('[data-status-url]').forEach((el) => {
+      el.textContent = statusTextOf(el.getAttribute('data-status-url'));
+    });
+  }
+
+  let statusBusy = false;
+  async function refreshStatus(force) {
+    if (statusBusy || !navigator.onLine) return;
+    if (!force && Date.now() - statusMap.at < STATUS_TTL) return;
+    statusBusy = true;
+    const map = Object.assign({}, statusMap.map);
+    let changed = false, blocked = false;
+
+    /* 한 번에 4개씩만 물어본다 — 공개 API 한도를 아끼고 폰에서도 부담이 없다 */
+    const ask = async (url) => {
+      const [repo, path] = REPO_OF[url];
+      try {
+        const res = await fetch('https://api.github.com/repos/' + repo + '/commits?per_page=1' +
+          (path ? '&path=' + encodeURIComponent(path) : ''),
+          { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+        if (res.status === 403 || res.status === 429) return { blocked: true };
+        if (!res.ok) return {};
+        const list = await res.json();
+        const c = Array.isArray(list) && list[0] && list[0].commit && list[0].commit.committer;
+        return { url, iso: c && c.date };
+      } catch (e) {
+        return {};               // 받지 못한 사이트는 저장된 값을 그대로 둔다
+      }
+    };
+
+    const urls = Object.keys(REPO_OF);
+    for (let i = 0; i < urls.length && !blocked; i += 4) {
+      const out = await Promise.all(urls.slice(i, i + 4).map(ask));
+      out.forEach((r) => {
+        if (r.blocked) blocked = true;
+        if (r.url && r.iso && map[r.url] !== r.iso) { map[r.url] = r.iso; changed = true; }
+      });
+    }
+    statusBusy = false;
+    if (!blocked) {               // 한도에 걸리면 저장된 값을 지키고 30분 뒤에 다시 시도한다
+      statusMap = { at: Date.now(), map };
+      writeStatus();
+    } else {
+      statusMap.at = Date.now() - STATUS_TTL + 30 * 60 * 1000;
+    }
+    if (changed) paintStatus();
   }
 
   function cardHTML(s, i, total) {
@@ -429,7 +588,7 @@
         <p class="card-desc">${esc(s.desc)}</p>
         ${urlLine}
         ${editBar}
-        ${editing ? '' : `<span class="card-cta">열기 ${ARROW_ICON}</span>`}
+        ${editing ? '' : statusLineHTML(s)}
       </article>`;
   }
 
@@ -1129,4 +1288,5 @@
   render();
   loadStats();
   initSync();
+  refreshStatus();
 })();
