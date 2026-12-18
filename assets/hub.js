@@ -438,12 +438,12 @@
     'https://newrangx.github.io/newrang-market-insight/': '2026-12-16T16:13:40+09:00',
     'https://newrangx.github.io/job-agent-dashboard/': '2026-12-17T09:35:38+09:00',
     'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-16T23:27:56+09:00',
-    'https://newrangx.github.io/insight-hub/': '2026-12-16T23:27:51+09:00',
+    'https://newrangx.github.io/insight-hub/': '2026-12-18T22:34:50+09:00',
     'https://newrangx.github.io/bookmark-dashboard/': '2026-12-16T23:27:53+09:00',
     'https://newrangx.github.io/geulbanjang-home/': '2026-12-12T22:50:44+09:00',
     'https://newrangx.github.io/banjang/routine/': '2026-12-17T22:32:34+09:00',
     'https://newrangx.github.io/projects/drive-hub/': '2026-12-16T23:27:50+09:00',
-    'https://newrangx.github.io/quote-curation-board/': '2026-12-18T03:27:18+09:00',
+    'https://newrangx.github.io/quote-curation-board/': '2026-12-18T22:34:53+09:00',
     'https://newrangx.github.io/ai-playbook-hub/': '2026-12-16T23:27:54+09:00',
     'https://newrangx.github.io/newr-redesign/': '2026-12-12T07:56:15+09:00'
   };
@@ -562,6 +562,97 @@
       statusMap.at = Date.now() - STATUS_TTL + 30 * 60 * 1000;
     }
     if (changed) paintStatus();
+  }
+
+  /* ---------- 우선 처리 · 컨펌·검토 필요 (data/priority.json) ---------- */
+  /* 정적 JSON 한 장만 읽어서 표시한다. 지과장·뮤대리가 내용을 모아 PR로 올리면
+     허브 코드는 손대지 않고 파일만 바꿔 합치면 된다. 접기 상태는 이 기기에 저장한다. */
+  const PRIORITY_FILE = 'data/priority.json';
+  const PRIORITY_KEY = 'newrang-hub-priority-open';
+  const PRIORITY_KINDS = { deadline: '마감', confirm: '컨펌', review: '검토' };
+  let priority = null;
+  let priorityOpen = true;
+  try { priorityOpen = localStorage.getItem(PRIORITY_KEY) !== '0'; } catch (e) {}
+
+  /* 오늘(KST)과 기한 날짜의 차이 — 오늘 0, 내일 1, 지남 -1 */
+  function priorityDayDiff(due) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(due || ''));
+    if (!m) return null;
+    const dueDay = Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000;
+    const n = kstParts(new Date());
+    const today = Date.UTC(+n.year, +n.month - 1, +n.day) / 86400000;
+    return Math.round(dueDay - today);
+  }
+  function priorityDueText(due) {
+    const diff = priorityDayDiff(due);
+    if (diff === null) return '';
+    const p = String(due).split('-');
+    const md = (+p[1]) + '.' + (+p[2]);
+    if (diff < 0) return md + ' · 기한 지남';
+    if (diff === 0) return md + ' · 오늘 마감';
+    if (diff === 1) return md + ' · 내일 마감';
+    return md + ' · D-' + diff;
+  }
+
+  function renderPriority() {
+    const sec = $('#priority');
+    if (!sec) return;
+    const items = priority && Array.isArray(priority.items) ? priority.items : [];
+    if (!items.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+
+    const kindRank = { deadline: 0, confirm: 1, review: 2 };
+    const sorted = items.slice().sort((a, b) => {
+      const da = priorityDayDiff(a.due), db = priorityDayDiff(b.due);
+      const ua = da === null ? 9999 : da, ub = db === null ? 9999 : db;
+      if (ua !== ub) return ua - ub;
+      return (kindRank[a.kind] == null ? 9 : kindRank[a.kind]) - (kindRank[b.kind] == null ? 9 : kindRank[b.kind]);
+    });
+
+    $('#priorityCount').textContent = String(sorted.length);
+    const updated = priority && priority.updated ? fmtUpdated(priority.updated) : '';
+    $('#prioritySub').textContent = updated ? updated + ' 기준' : '';
+
+    $('#priorityList').innerHTML = sorted.map((it) => {
+      const kind = PRIORITY_KINDS[it.kind] ? it.kind : 'review';
+      const diff = priorityDayDiff(it.due);
+      const due = priorityDueText(it.due);
+      const link = it.link
+        ? `<a class="p-link" href="${esc(it.link)}">${esc(it.linkLabel || '열기')} →</a>` : '';
+      return `
+        <li class="p-item" data-kind="${kind}">
+          <span class="p-kind">${esc(PRIORITY_KINDS[kind])}</span>
+          <div class="p-main">
+            <p class="p-title">${esc(it.title || '')}</p>
+            ${it.note ? `<p class="p-note">${esc(it.note)}</p>` : ''}
+          </div>
+          <div class="p-side">
+            ${due ? `<span class="p-due${diff !== null && diff <= 1 ? ' is-urgent' : ''}">${esc(due)}</span>` : ''}
+            ${link}
+          </div>
+        </li>`;
+    }).join('');
+
+    sec.classList.toggle('collapsed', !priorityOpen);
+    const btn = $('#priorityToggle');
+    if (btn) btn.setAttribute('aria-expanded', String(priorityOpen));
+  }
+
+  function loadPriority() {
+    if (location.protocol === 'file:') return;
+    fetch(PRIORITY_FILE, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+      .then((data) => { priority = data; renderPriority(); })
+      .catch(() => { /* 파일이 없거나 오프라인이면 섹션을 숨긴다 */ });
+  }
+
+  const priorityToggle = $('#priorityToggle');
+  if (priorityToggle) {
+    priorityToggle.addEventListener('click', () => {
+      priorityOpen = !priorityOpen;
+      try { localStorage.setItem(PRIORITY_KEY, priorityOpen ? '1' : '0'); } catch (e) {}
+      renderPriority();
+    });
   }
 
   function cardHTML(s, i, total) {
@@ -1286,6 +1377,7 @@
   applyTitle();
   applyTheme(document.documentElement.dataset.theme);
   render();
+  loadPriority();
   loadStats();
   initSync();
   refreshStatus();

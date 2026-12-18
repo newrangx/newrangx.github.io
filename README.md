@@ -27,3 +27,30 @@
 - 카드 맨 아래 `오늘 09:12 갱신`은 그 사이트 저장소의 **마지막 커밋 시각**입니다. GitHub 공개 API로 받아 이 기기에 6시간 캐시합니다.
 - API 한도에 걸리거나 오프라인이면 `assets/hub.js`의 `UPDATED_BAKED`에 적힌 값이 그대로 보입니다. 사이트를 고쳤을 때는 그 표와 `index.html`의 `최종 업데이트` 시각을 함께 맞춰 주세요.
 - 저장소가 없는 사이트(`newr.kr`)는 이 기기에서 마지막으로 연 때를 대신 보여 줍니다.
+
+## 우선 처리 · 컨펌·검토 필요 (`data/priority.json`)
+- 상단 요약 섹션은 `data/priority.json` 한 장만 읽어 그립니다(허브 코드 수정 없이 파일만 바꾸면 반영).
+- 접기/펼치기 상태는 이 브라우저 `localStorage`(`newrang-hub-priority-open`)에 저장합니다. 항목이 0건이거나 파일을 못 읽으면 섹션은 숨습니다.
+- 수집은 지과장(메일·캘린더)과 뮤대리(PR·컨펌 대기)가 맡고, 별도 브랜치에서 이 파일만 고쳐 PR로 올리면 허브는 병합만 합니다.
+- 형식:
+
+```json
+{
+  "updated": "2026-12-18T22:36:00+09:00",
+  "items": [
+    {
+      "id": "hanwha-pt-5",
+      "kind": "deadline",
+      "title": "한화시스템(방산) 면접 PT 5장 제출",
+      "note": "PT 5장 PDF · 보안유지서약서 · 영업비밀 체크리스트",
+      "due": "2026-12-19",
+      "link": "https://newrangx.github.io/job-agent-dashboard/",
+      "linkLabel": "취업 에이전트"
+    }
+  ]
+}
+```
+
+- `kind`: `deadline`(마감) · `confirm`(컨펌) · `review`(검토). `due`는 `YYYY-MM-DD`(없어도 됨), `link`·`linkLabel`·`note`는 선택.
+- 정렬은 기한이 가까운 순(기한 없음은 뒤), 같은 날짜면 `deadline → confirm → review`. 기한이 오늘이거나 지났으면 빨간 날짜로 표시합니다.
+

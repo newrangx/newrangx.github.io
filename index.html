@@ -17,7 +17,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/hub.css?v=15">
+<link rel="stylesheet" href="assets/hub.css?v=16">
 </head>
 <body>
 
@@ -50,8 +50,24 @@
   <p class="updated">
     <span class="u-dot" aria-hidden="true"></span>
     <span>최종 업데이트</span>
-    <time id="updatedAt" datetime="2026-12-18T03:33+09:00">2026.12.18 03:33</time>
+    <time id="updatedAt" datetime="2026-12-18T22:36+09:00">2026.12.18 22:36</time>
   </p>
+
+  <!-- 우선 처리 · 컨펌·검토 필요 (data/priority.json) -->
+  <section class="priority" id="priority" aria-label="우선 처리 및 컨펌·검토 필요" hidden>
+    <div class="priority-head">
+      <button class="priority-toggle" id="priorityToggle" type="button" aria-expanded="true" aria-controls="priorityBody">
+        <svg class="p-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.5 7v4.5c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V7z"/><path d="m9 12 2.2 2.2 4.1-4.2"/></svg>
+        <span class="priority-title">우선 처리 · 컨펌·검토 필요</span>
+        <span class="priority-count num" id="priorityCount">0</span>
+        <span class="priority-sub" id="prioritySub"></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="priority-body" id="priorityBody">
+      <ul class="priority-list" id="priorityList"></ul>
+    </div>
+  </section>
 
   <section class="intro" id="intro">
     <span class="intro-dot" aria-hidden="true"></span>
@@ -224,6 +240,6 @@
 </dialog>
 
 <script src="dsync.js?v=1"></script>
-<script src="assets/hub.js?v=22"></script>
+<script src="assets/hub.js?v=23"></script>
 </body>
 </html>

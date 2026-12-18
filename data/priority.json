@@ -1,0 +1,30 @@
+{
+  "updated": "2026-12-18T22:36:00+09:00",
+  "items": [
+    {
+      "id": "hanwha-pt-5",
+      "kind": "deadline",
+      "title": "한화시스템(방산) 면접 PT 5장 제출",
+      "note": "PT 5장 PDF · 보안유지서약서 · 영업비밀 체크리스트 — 12/21 13:00 면접, 기본 뼈대 재설계 방향 보류",
+      "due": "2026-12-19",
+      "link": "https://newrangx.github.io/job-agent-dashboard/",
+      "linkLabel": "취업 에이전트"
+    },
+    {
+      "id": "gb-v3-promote",
+      "kind": "confirm",
+      "title": "글반장 v3 샘플 정식 승격 여부",
+      "note": "sample-main-v3.html 메인 반영 선택 대기",
+      "link": "https://newrangx.github.io/banjang/sample-main-v3.html",
+      "linkLabel": "v3 미리보기"
+    },
+    {
+      "id": "newr-redesign-pick",
+      "kind": "review",
+      "title": "뉴랑 디자인 홈페이지 3안 기준안 선택",
+      "note": "Editorial(제미나이) · Swiss Grid(뮤즈) · Quiet Luxury(피클) 비교",
+      "link": "https://newrangx.github.io/newr-redesign/",
+      "linkLabel": "3안 보기"
+    }
+  ]
+}
