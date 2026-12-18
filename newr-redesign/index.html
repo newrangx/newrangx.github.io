@@ -1,87 +1,955 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>뉴랑 디자인 홈페이지 리디자인 — 3안 비교</title>
+<title>뉴랑 디자인 | 입찰·사업 제안서 · 사업계획서 · IR 자료 제작 스튜디오</title>
+<meta name="description" content="입찰·사업 제안서, 사업계획서, 회사소개서, IR 자료, 정부지원사업 제안서를 기획·구조·디자인·시각화까지 한 흐름으로 제작하는 뉴랑 디자인. 크몽 평점 4.9 · 리뷰 189건 · 누적 거래 210건.">
+<meta name="theme-color" content="#f4f5f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2324404f'/%3E%3Crect x='18' y='12' width='26' height='36' rx='3' fill='none' stroke='%23eef3f5' stroke-width='4'/%3E%3Cpath d='M25 22h12M25 30h12M25 38h7' stroke='%23eef3f5' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
-  :root{--bg:#f7f6f3;--ink:#16150f;--muted:#6b675f;--line:#dcd8cf;--accent:#1f3a52}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard",-apple-system,"Malgun Gothic",sans-serif;font-size:17px;line-height:1.65;word-break:keep-all}
+  :root{
+    --bg:#f4f5f3;
+    --surface:#ffffff;
+    --surface-2:#eceeed;
+    --ink:#14181b;
+    --muted:#4f5b65;
+    --subtle:#5f6b74;
+    --line:#dce0e2;
+    --line-strong:#14181b;
+    --accent:#24404f;
+    --accent-soft:#e3eaee;
+    --btn-bg:#24404f;
+    --btn-ink:#f7fafb;
+    --btn-bg-hover:#1a303c;
+    --inv-bg:#15242e;
+    --inv-ink:#f1f5f7;
+    --inv-muted:#bac8d0;
+    --inv-line:rgba(241,245,247,.22);
+    --serif:"Noto Serif KR","Batang",Georgia,serif;
+    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --wrap:1240px;
+    --gutter:32px;
+    --radius:8px;
+  }
+  [data-theme="dark"]{
+    --bg:#0f1215;
+    --surface:#161b1f;
+    --surface-2:#1b2227;
+    --ink:#e9edef;
+    --muted:#a2adb5;
+    --subtle:#8a959d;
+    --line:#2a3238;
+    --line-strong:#e9edef;
+    --accent:#a9c2d0;
+    --accent-soft:#1c2831;
+    --btn-bg:#dce6eb;
+    --btn-ink:#0f1418;
+    --btn-bg-hover:#f1f5f7;
+    --inv-bg:#111c24;
+    --inv-ink:#f1f5f7;
+    --inv-muted:#b6c4cc;
+    --inv-line:rgba(241,245,247,.2);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-  header{border-bottom:1px solid var(--line)}
-  .bar{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:24px;flex-wrap:wrap}
-  .bar b{font-size:17px;letter-spacing:-.01em}
-  .bar span{font-size:13.5px;color:var(--muted)}
-  h1{font-size:clamp(26px,3.4vw,40px);line-height:1.3;letter-spacing:-.03em;margin:56px 0 16px;max-width:22ch}
-  .lead{color:var(--muted);max-width:62ch;margin:0 0 44px}
-  .lead b{color:var(--ink);font-weight:600}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-bottom:64px}
-  .card{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
-  .card img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:top center;border-bottom:1px solid var(--line);background:#eceae4}
-  .card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .card .kicker{font-size:12px;letter-spacing:.14em;color:var(--muted)}
-  .card h2{font-size:21px;margin:0;letter-spacing:-.02em}
-  .card p{margin:0;font-size:15.5px;color:var(--muted);flex:1}
-  .card .go{display:inline-flex;align-items:center;gap:8px;min-height:48px;border-top:1px solid var(--line);padding-top:14px;font-weight:600;font-size:15px}
-  .card .go:hover{color:var(--accent)}
-  table{width:100%;border-collapse:collapse;margin:0 0 72px;font-size:15.5px}
-  th,td{text-align:left;padding:14px 14px 14px 0;border-top:1px solid var(--line);vertical-align:top}
-  th{font-weight:600;width:150px}
-  tr:last-child td,tr:last-child th{border-bottom:1px solid var(--line)}
-  td span{color:var(--muted)}
-  footer{border-top:1px solid var(--line);padding:28px 0 56px;font-size:13.5px;color:var(--muted)}
-  @media (max-width:900px){.cards{grid-template-columns:1fr;gap:20px}h1{margin-top:32px}th{width:110px}}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+  ul,ol{padding:0;list-style:none}
+  img{display:block;max-width:100%;height:auto}
+  button{font:inherit;color:inherit}
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+  .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--btn-bg);color:var(--btn-ink);padding:10px 16px;border-radius:6px}
+  .skip:focus{top:12px}
+  .eyebrow{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:14px}
+  .lead{font-size:18.5px;line-height:1.7;color:var(--muted);max-width:42em;margin-top:18px}
+  .ico{width:24px;height:24px;flex:none}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:6px;font-size:16.5px;font-weight:600;letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+  .btn-primary{background:var(--btn-bg);color:var(--btn-ink)}
+  .btn-primary:hover{background:var(--btn-bg-hover)}
+  .btn-sm{min-height:44px;padding:0 18px;font-size:15px}
+  .btn-light{background:#edf2f4;color:#132029}
+  .btn-light:hover{background:#ffffff}
+  .btn-outline-light{border-color:var(--inv-line);color:var(--inv-ink)}
+  .btn-outline-light:hover{border-color:var(--inv-ink);background:rgba(241,245,247,.06)}
+  .link-arrow{display:inline-flex;align-items:center;gap:8px;min-height:52px;font-weight:600;font-size:16.5px;color:var(--ink);border-bottom:1px solid transparent}
+  .link-arrow:hover{border-bottom-color:var(--ink)}
+  .link-arrow span{transition:transform .18s ease}
+  .link-arrow:hover span{transform:translateX(4px)}
+  .inline-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:70px}
+  .brand{display:inline-flex;align-items:center;gap:10px;min-height:48px}
+  .brand-mark{width:26px;height:26px;flex:none}
+  .brand-name{font-size:18px;font-weight:750;letter-spacing:-.02em}
+  .brand-dom{font-size:12.5px;color:var(--subtle);letter-spacing:.02em;margin-left:2px}
+  .nav{display:flex;align-items:center;gap:28px;margin-left:auto;margin-right:8px}
+  .nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;color:var(--muted);transition:color .18s ease}
+  .nav a:hover{color:var(--ink)}
+  .header-actions{display:flex;align-items:center;gap:10px}
+  .theme-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:transparent;cursor:pointer;color:var(--muted);transition:color .18s ease,border-color .18s ease}
+  .theme-btn:hover{color:var(--ink);border-color:var(--muted)}
+  .theme-btn .ico{width:20px;height:20px}
+  .theme-btn .ico-moon{display:none}
+  [data-theme="dark"] .theme-btn .ico-sun{display:none}
+  [data-theme="dark"] .theme-btn .ico-moon{display:block}
+  .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;padding:0 11px;flex-direction:column;justify-content:center;gap:5px}
+  .menu-btn span{display:block;height:1.6px;background:var(--ink);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+  .nav-open .menu-btn span:first-child{transform:translateY(3.3px) rotate(45deg)}
+  .nav-open .menu-btn span:last-child{transform:translateY(-3.3px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{padding:92px 0 0}
+  .hero .wrap + .wrap{margin-top:56px}
+  .hero-kicker{font-size:14.5px;font-weight:600;color:var(--muted);margin-bottom:22px}
+  .hero h1{font-size:clamp(42px,6.3vw,86px);font-weight:780;line-height:1.09;letter-spacing:-.045em;text-wrap:balance}
+  .hero-sub{font-size:clamp(17px,1.55vw,20px);line-height:1.7;color:var(--muted);max-width:44em;margin:28px auto 0}
+  .hero .wrap:first-child{text-align:center}
+  .hero-actions{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:36px}
+  .hero-note{margin-top:20px;font-size:14px;color:var(--subtle)}
+  .hero-figure{overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--surface-2)}
+  .hero-figure img{width:100%;aspect-ratio:2.12/1;object-fit:cover;object-position:center 58%}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:26px 22px 24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat .lbl{font-size:14px;color:var(--muted);font-weight:500}
+  .stat .num{font-size:clamp(30px,3.3vw,42px);font-weight:760;letter-spacing:-.035em;line-height:1.2}
+  .stat .sub{font-size:13.5px;color:var(--subtle)}
+
+  /* Statement */
+  .statement{padding:112px 0;border-top:1px solid var(--line);text-align:center}
+  .statement blockquote{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.3vw,42px);line-height:1.52;letter-spacing:-.025em;max-width:24em;margin:0 auto}
+  .statement cite{display:inline-block;font-style:normal;font-size:14px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line);min-width:180px}
+
+  /* Sections */
+  .section{padding:104px 0;border-top:1px solid var(--line)}
+  .sec-head{max-width:820px;margin-bottom:56px}
+  .sec-head h2,.why-top h2{font-size:clamp(30px,3.6vw,48px);font-weight:760;line-height:1.22;letter-spacing:-.035em}
+  .sec-head .lead{font-size:18px}
+  .sec-head .eyebrow{margin-bottom:12px}
+
+  /* Why */
+  .why-top{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .why-media{margin:0}
+  .why-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line)}
+  .why-media figcaption,.feature-media figcaption,.process-media figcaption,.band-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--subtle)}
+  .strengths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;margin-top:64px}
+  .strength{padding:28px 0 30px;border-top:1px solid var(--line)}
+  .s-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .s-ico{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+  .s-ico .ico{width:20px;height:20px}
+  .s-num{font-size:13.5px;color:var(--subtle);font-variant-numeric:tabular-nums}
+  .strength h3{font-size:21px;font-weight:720;letter-spacing:-.025em;line-height:1.4}
+  .strength p{font-size:16.5px;color:var(--muted);margin-top:10px;line-height:1.68}
+
+  /* Features */
+  .features{display:flex;flex-direction:column}
+  .feature{display:grid;grid-template-columns:1.04fr .96fr;gap:72px;align-items:center;padding:64px 0;border-top:1px solid var(--line)}
+  .feature:first-child{border-top:0;padding-top:0}
+  .feature:last-child{padding-bottom:0}
+  .feature.rev .feature-media{order:2}
+  .feature-media{margin:0}
+  .feature-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line)}
+  .f-step{font-size:14px;font-weight:600;color:var(--accent)}
+  .feature-body h3{font-size:clamp(25px,2.7vw,36px);font-weight:750;letter-spacing:-.03em;line-height:1.3;margin-top:10px}
+  .feature-body > p{font-size:17.5px;color:var(--muted);margin-top:16px;line-height:1.72}
+  .f-list{margin-top:24px;border-top:1px solid var(--line)}
+  .f-list li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}
+  .f-list li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--accent)}
+
+  /* Documents */
+  .doc-list{border-bottom:1px solid var(--line)}
+  .doc{display:grid;grid-template-columns:56px 1.02fr 1.5fr 210px;column-gap:28px;align-items:start;padding:28px 0 26px;border-top:1px solid var(--line)}
+  .doc-num{font-size:14px;color:var(--subtle);font-variant-numeric:tabular-nums;padding-top:6px}
+  .doc h3{font-size:22px;font-weight:720;letter-spacing:-.025em;line-height:1.4}
+  .doc-desc{font-size:16.5px;color:var(--muted);line-height:1.68}
+  .doc-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+  .doc-tags span{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 9px;line-height:1.5;white-space:nowrap}
+  .doc-more{margin-top:26px;font-size:15.5px;color:var(--muted)}
+
+  /* Moments */
+  .moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+  .moment{background:var(--bg);padding:28px 24px 30px;min-height:188px;display:flex;flex-direction:column}
+  .moment .ico{color:var(--muted);width:26px;height:26px}
+  .moment h3{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-top:auto;padding-top:26px}
+  .moment p{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .moment:hover{background:var(--surface)}
+
+  /* Band */
+  .band{padding:0 0 8px;border-top:1px solid var(--line)}
+  .band .wrap{padding-top:56px}
+  .band-fig{margin:0}
+  .band-fig img{width:100%;aspect-ratio:3.1/1;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line)}
+
+  /* Process */
+  .process-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:68px;align-items:start}
+  .step{display:grid;grid-template-columns:64px minmax(0,1fr);padding:26px 0 28px;border-top:1px solid var(--line)}
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .step-num{font-size:14px;color:var(--subtle);font-variant-numeric:tabular-nums;padding-top:5px}
+  .step h3{font-size:21px;font-weight:720;letter-spacing:-.025em}
+  .step p{font-size:16.5px;color:var(--muted);margin-top:8px;line-height:1.68}
+  .step .step-note{font-size:14.5px;color:var(--ink);margin-top:10px;padding-left:14px;border-left:2px solid var(--line)}
+  .step .step-note b{font-weight:600;color:var(--muted);margin-right:8px}
+  .process-aside{position:sticky;top:96px;display:flex;flex-direction:column;gap:24px}
+  .process-media{margin:0}
+  .process-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line)}
+  .checklist{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 22px}
+  .checklist h3{font-size:16.5px;font-weight:700;letter-spacing:-.02em}
+  .checklist ul{margin-top:14px}
+  .checklist li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:15.5px;color:var(--muted);border-top:1px solid var(--line)}
+  .checklist li:first-child{border-top:0}
+  .checklist li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--accent)}
+
+  /* Work */
+  .works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 36px}
+  .work h3{font-size:21px;font-weight:720;letter-spacing:-.025em;margin-top:6px}
+  .work > p{font-size:16px;color:var(--muted);margin-top:8px;line-height:1.65}
+  .work-tag{font-size:13.5px;color:var(--subtle);margin-top:16px}
+  .work-meta{font-size:13.5px;color:var(--subtle);margin-top:10px}
+  .work > p.work-meta{margin-top:12px}
+  .mock{position:relative;aspect-ratio:16/9;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px 24px;overflow:hidden;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+  .mock span{display:block;background:currentColor;border-radius:2px;opacity:.14}
+  .mock .m-k{width:16%;height:5px;opacity:.32}
+  .mock .m-t{width:56%;height:13px;opacity:.62}
+  .mock .m-t.short{width:34%}
+  .mock .m-l{width:70%;height:5px;opacity:.16}
+  .mock-a .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto;height:46%}
+  .mock-a .cols i{display:block;position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:3px}
+  .mock-a .cols i::before{content:"";position:absolute;left:9px;right:9px;top:9px;height:6px;border-radius:2px;background:currentColor;opacity:.28}
+  .mock-a .cols i::after{content:"";position:absolute;left:9px;right:30%;top:22px;height:4px;border-radius:2px;background:currentColor;opacity:.12;box-shadow:0 9px 0 color-mix(in srgb,currentColor 12%,transparent)}
+  .mock-a .cols i:first-child::before{background:var(--accent);opacity:.7}
+  .mock-b .bars{display:flex;flex-direction:column;justify-content:center;gap:12px;flex:1;padding-top:10px}
+  .mock-b .bars i{display:block;height:11px;width:var(--w);background:currentColor;opacity:.14;border-radius:2px}
+  .mock-b .bars i:first-child{background:var(--accent);opacity:.62}
+  .mock-c .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
+  .mock-c .kpis i{display:flex;flex-direction:column;gap:7px;padding:10px 10px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:3px}
+  .mock-c .kpis b{display:block;width:58%;height:13px;background:currentColor;opacity:.5;border-radius:2px}
+  .mock-c .kpis i:first-child b{background:var(--accent);opacity:.72}
+  .mock-c .kpis em{display:block;width:82%;height:4px;background:currentColor;opacity:.14;border-radius:2px;box-shadow:0 8px 0 currentColor}
+  .mock-d{flex-direction:row;gap:18px;align-items:stretch}
+  .mock-d .cover-l{flex:1.1;display:flex;flex-direction:column;justify-content:center;gap:9px}
+  .mock-d .cover-r{flex:.9;display:flex;flex-direction:column;justify-content:center;gap:10px;border-left:1px solid var(--line);padding-left:18px}
+  .mock-d .cover-r i{display:block;height:5px;background:currentColor;opacity:.14;border-radius:2px}
+  .mock-d .cover-r i:nth-child(1){width:70%;opacity:.34}
+  .mock-d .cover-r i:nth-child(2){width:92%}
+  .mock-d .cover-r i:nth-child(3){width:82%}
+  .mock-d .cover-r i:nth-child(4){width:60%}
+  .clients{display:flex;align-items:center;flex-wrap:wrap;gap:14px 36px;margin-top:72px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .clients-label{font-size:14px;color:var(--muted);font-weight:600;margin-right:6px}
+  .clients ul{display:flex;flex-wrap:wrap;gap:12px 34px}
+  .clients li{font-size:19px;font-weight:650;letter-spacing:-.02em;color:var(--muted)}
+  .work-note{margin-top:18px;font-size:14px;color:var(--subtle)}
+
+  /* Guide */
+  .guide-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:72px;align-items:start}
+  .guide-dl > div{padding:20px 0 22px;border-top:1px solid var(--line)}
+  .guide-dl > div:last-child{border-bottom:1px solid var(--line)}
+  .guide-dl dt{font-size:14px;font-weight:600;color:var(--muted)}
+  .guide-dl dd{font-size:17px;line-height:1.6;margin-top:6px}
+  .faq-title{font-size:21px;font-weight:720;letter-spacing:-.025em;margin-bottom:8px}
+  .faq details{border-top:1px solid var(--line)}
+  .faq details:last-child{border-bottom:1px solid var(--line)}
+  .faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;cursor:pointer;padding:20px 0;font-size:17.5px;font-weight:600;letter-spacing:-.015em;min-height:48px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"";flex:none;width:13px;height:13px;background:linear-gradient(currentColor,currentColor) center/13px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 13px no-repeat;opacity:.6;transition:transform .2s ease}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq summary:hover{color:var(--accent)}
+  .faq-a{padding:0 36px 22px 0;font-size:16px;color:var(--muted);line-height:1.7}
+
+  /* Contact */
+  .contact{background:var(--inv-bg);color:var(--inv-ink);padding:104px 0 108px}
+  .contact-eyebrow{font-size:14px;font-weight:600;color:var(--inv-muted);margin-bottom:14px}
+  .contact h2{font-size:clamp(34px,4.4vw,58px);font-weight:760;letter-spacing:-.04em;line-height:1.16}
+  .contact-lead{font-size:18px;line-height:1.7;color:var(--inv-muted);max-width:40em;margin-top:20px}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  .contact-note{margin-top:22px;font-size:14px;color:var(--inv-muted)}
+
+  /* Footer */
+  .footer{padding:56px 0 0;border-top:1px solid var(--line)}
+  .footer-grid{display:grid;grid-template-columns:1.25fr .75fr 1.1fr;gap:44px;padding-bottom:44px}
+  .footer-brand{font-size:19px;font-weight:750;letter-spacing:-.02em}
+  .footer-desc{font-size:14.5px;color:var(--muted);margin-top:10px;max-width:26em;line-height:1.65}
+  .footer-h{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:12px}
+  .footer nav a,.footer-grid p{font-size:14.5px;color:var(--muted);line-height:1.7}
+  .footer nav li a{display:inline-flex;min-height:34px;align-items:center}
+  .footer nav a:hover,.footer-grid a:hover{color:var(--ink)}
+  .footer-grid a{color:var(--muted)}
+  .footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:30px;border-top:1px solid var(--line);font-size:13.5px;color:var(--subtle)}
+  .footer-bottom a:hover{color:var(--ink)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width:1080px){
+    .doc{grid-template-columns:44px 1fr 1.35fr;column-gap:20px}
+    .doc-tags{grid-column:2 / -1;justify-content:flex-start;margin-top:12px}
+  }
+  @media (max-width:960px){
+    :root{--gutter:22px}
+    br.dn{display:none}
+    .nav{position:absolute;top:70px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px 22px 18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -24px rgba(0,0,0,.35)}
+    .nav a{padding:0 2px;min-height:52px;border-bottom:1px solid var(--line);font-size:16.5px;color:var(--ink)}
+    .nav a:last-child{border-bottom:0}
+    .nav-open .nav{display:flex}
+    .menu-btn{display:inline-flex}
+    .header-cta{display:none}
+    .hero{padding-top:64px}
+    .hero .wrap + .wrap{margin-top:40px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stat{border-left:0;padding:20px 16px 20px 0;border-top:1px solid var(--line)}
+    .stat:nth-child(1),.stat:nth-child(2){border-top:0}
+    .stat:nth-child(even){border-left:1px solid var(--line);padding-left:18px}
+    .statement{padding:76px 0}
+    .section{padding:76px 0}
+    .why-top{grid-template-columns:1fr;gap:34px}
+    .why-media img{aspect-ratio:16/9}
+    .strengths{column-gap:0;grid-template-columns:1fr;margin-top:44px}
+    .strength{padding:24px 0 26px}
+    .feature{grid-template-columns:1fr;gap:26px;padding:44px 0}
+    .feature.rev .feature-media{order:0}
+    .feature-media img{aspect-ratio:16/9}
+    .features{padding-bottom:0}
+    .doc{grid-template-columns:40px 1fr;row-gap:8px}
+    .doc-desc{grid-column:2}
+    .doc-tags{grid-column:2}
+    .moments{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .moment{min-height:172px;padding:22px 18px 24px}
+    .band .wrap{padding-top:40px}
+    .band-fig img{aspect-ratio:16/9}
+    .process-grid{grid-template-columns:1fr;gap:36px}
+    .process-aside{position:static}
+    .process-media img{aspect-ratio:16/9}
+    .works{grid-template-columns:1fr;gap:36px}
+    .clients{margin-top:48px;gap:12px 24px}
+    .clients li{font-size:17px}
+    .guide-grid{grid-template-columns:1fr;gap:42px}
+    .contact{padding:76px 0 80px}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:32px 28px}
+    .footer-grid > div:first-child{grid-column:1 / -1}
+  }
+  @media (max-width:520px){
+    .hero h1{font-size:clamp(36px,10.5vw,48px)}
+    .hero-sub{font-size:16.5px;margin-top:20px}
+    .hero-actions{gap:8px;flex-direction:column;align-items:stretch}
+    .hero-actions .btn{width:100%}
+    .hero-actions .link-arrow{justify-content:center}
+    .stat .num{font-size:30px}
+    .moments{grid-template-columns:1fr}
+    .moment{min-height:0;flex-direction:row;align-items:flex-start;gap:14px}
+    .moment h3{margin-top:0;padding-top:2px}
+    .moment p{margin-top:4px}
+    .moment .ico{margin-top:2px}
+    .footer-grid{grid-template-columns:1fr}
+    .contact-actions .btn{width:100%}
+    .mock{padding:16px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  }
 </style>
 </head>
 <body>
-<header><div class="wrap bar"><b>뉴랑 디자인 · 홈페이지 리디자인</b><span>2026-12-12 · 3안 비교</span></div></header>
-<main class="wrap">
-  <h1>같은 사이트를 세 방향으로 만들었습니다.</h1>
-  <p class="lead">AI가 만든 것처럼 보이는 요소를 걷어내는 규칙(<b>Anti AI Slop</b>)을 공통 적용하고, 방향만 다르게 잡았습니다. 세 안 모두 실제 검증 수치와 이력만 씁니다. 아래에서 열어 비교해 주세요.</p>
+<span id="top" aria-hidden="true"></span>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-  <div class="cards">
-    <a class="card" href="gemini.html">
-      <img src="preview/gemini-hero-1440.png" alt="A안 첫 화면">
-      <div class="body">
-        <span class="kicker">A안 · EDITORIAL</span>
-        <h2>종이와 활자</h2>
-        <p>오프화이트 종이 톤, 세리프 헤드라인, 1px 헤어라인 표. 문서를 다루는 스튜디오의 인상을 가장 직접적으로 냅니다.</p>
-        <span class="go">A안 열기 →</span>
-      </div>
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="뉴랑 디자인 맨 위로">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true" fill="none">
+        <rect x="4" y="3" width="14" height="19" rx="1.6" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M8.5 8.5h5M8.5 12.5h5M8.5 16.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="12" y="8" width="12" height="17" rx="1.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M15.5 13.5h5M15.5 17.5h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">뉴랑 디자인</span>
+      <span class="brand-dom">newr.kr</span>
     </a>
-    <a class="card" href="muse.html">
-      <img src="preview/muse-hero-1440.png" alt="B안 첫 화면">
-      <div class="body">
-        <span class="kicker">B안 · SWISS</span>
-        <h2>괘선과 숫자</h2>
-        <p>흰 바탕과 니어블랙, 신호색 한 점. 표와 목록으로 정보를 먼저 보여주는 스위스 그리드입니다.</p>
-        <span class="go">B안 열기 →</span>
-      </div>
-    </a>
-    <a class="card" href="pickle.html">
-      <img src="preview/pickle-hero-1440.png" alt="C안 첫 화면">
-      <div class="body">
-        <span class="kicker">C안 · QUIET LUXURY</span>
-        <h2>조용한 톤</h2>
-        <p>본 톤 배경에 브론즈 한 점, 사진 한 장과 짧은 문장. 말을 줄이고 사진과 여백으로 신뢰를 만듭니다.</p>
-        <span class="go">C안 열기 →</span>
-      </div>
-    </a>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="#why">왜 뉴랑 디자인</a>
+      <a href="#services">다루는 문서</a>
+      <a href="#process">작업 방식</a>
+      <a href="#work">작업 사례</a>
+      <a href="#guide">발주 안내</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm header-cta" href="#contact">제작 문의</a>
+      <button class="menu-btn" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span>
+      </button>
+    </div>
   </div>
+</header>
 
-  <table>
-    <tbody>
-      <tr><th>공통</th><td>검증 수치만 사용 (크몽 4.9 · 리뷰 189건 · 거래 210건 · 평균 답장 10분) <span>· 실제 이력 5곳 · 허구 후기·로고월 없음</span></td></tr>
-      <tr><th>공통</th><td>연차·1인 표현 없음, 스튜디오 단위 문체 <span>· 그라데이션·글로우·이모지 아이콘·대칭 3열 카드 제거</span></td></tr>
-      <tr><th>공통</th><td>1440px / 390px 대응 <span>· 본문 17px 이상, 터치 영역 48px 이상, 한국어 어절 단위 줄바꿈</span></td></tr>
-      <tr><th>이미지</th><td>포트폴리오 제외 영역은 실제 사진(Unsplash) <span>· 포트폴리오는 교체 가능한 프레임으로</span></td></tr>
-      <tr><th>전환 기준</th><td>Avada 이식성 · 모바일 가독성 · 신뢰감 <span>· 세 안 중 기준안을 고르면 그 방향으로 확정합니다</span></td></tr>
-    </tbody>
-  </table>
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="hero-kicker">문서 제작 스튜디오 · PPT · 제안서 · 사업계획서</p>
+      <h1 id="hero-title">제안서는 읽히는 순간,<br class="dn"> 결정됩니다.</h1>
+      <p class="hero-sub">입찰·사업 제안서, 사업계획서, 회사소개서, IR 자료를 기획·구조·디자인·시각화까지 한 흐름으로 제작합니다. 평가 기준과 의사결정권자의 독서 흐름에 맞춰 문서를 정리합니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">제작 문의</a>
+        <a class="link-arrow" href="#work">작업 사례 보기 <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="hero-note">평일 09:00~23:00 · 평균 답장 10분 이내 · 전자세금계산서 발행 가능</p>
+    </div>
+    <div class="wrap">
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2200&q=80" alt="채광이 드는 사무실 스튜디오 공간" width="2200" height="1038" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
+    <div class="wrap">
+      <dl class="stats" aria-label="크몽 실측 지표">
+        <div class="stat"><dt class="lbl">크몽 평점</dt><dd class="num">4.9</dd><dd class="sub">5.0 만점 기준</dd></div>
+        <div class="stat"><dt class="lbl">누적 리뷰</dt><dd class="num">189건</dd><dd class="sub">크몽 실거래 후기</dd></div>
+        <div class="stat"><dt class="lbl">누적 거래</dt><dd class="num">210건</dd><dd class="sub">크몽 완료 기준</dd></div>
+        <div class="stat"><dt class="lbl">평균 답장</dt><dd class="num">10분 이내</dd><dd class="sub">평일 09:00~23:00</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Statement -->
+  <section class="statement" aria-label="문서 원칙">
+    <div class="wrap">
+      <blockquote>“장식보다 문장의 위계를 먼저 봅니다.<br class="dn"> 표와 도식은 근거를 설명할 때만 씁니다.”</blockquote>
+      <cite>뉴랑 디자인 문서 원칙</cite>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="section" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="why-top">
+        <div data-reveal>
+          <p class="eyebrow">왜 뉴랑 디자인인가</p>
+          <h2 id="why-title">화면을 꾸미기 전에,<br class="dn"> 읽는 순서를 정합니다.</h2>
+          <p class="lead">문서의 완성도는 슬라이드 장식을 시작하기 전에 결정됩니다. 무엇을 먼저 말하고, 어떤 근거를 어디에 놓을지 정리한 다음에 화면을 만듭니다. 기획과 디자인을 나누지 않고 한 흐름으로 마감합니다.</p>
+        </div>
+        <figure class="why-media" data-reveal>
+          <img src="https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=1200&q=80" alt="테이블에 앉아 인쇄된 문서를 함께 검토하는 모습" width="1200" height="900" loading="lazy" decoding="async">
+          <figcaption>자료 검토 · 지면 확인</figcaption>
+        </figure>
+      </div>
+
+      <ul class="strengths">
+        <li class="strength" data-reveal>
+          <div class="s-head">
+            <span class="s-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></span>
+            <span class="s-num">01</span>
+          </div>
+          <h3>기획과 디자인을 나누지 않습니다</h3>
+          <p>목차·핵심 메시지·근거 순서를 먼저 잡고, 그 구조 위에 시각화를 올립니다. 기획과 디자인이 따로 놀지 않습니다.</p>
+        </li>
+        <li class="strength" data-reveal>
+          <div class="s-head">
+            <span class="s-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22"/></svg></span>
+            <span class="s-num">02</span>
+          </div>
+          <h3>평가 기준을 먼저 읽습니다</h3>
+          <p>입찰 공고·심사 기준·배점 구조에 맞춰 분량과 도식을 배분합니다. 발표 시간과 심사표가 기준입니다.</p>
+        </li>
+        <li class="strength" data-reveal>
+          <div class="s-head">
+            <span class="s-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><rect x="5" y="11" width="3.6" height="6" rx=".6"/><rect x="10.2" y="6" width="3.6" height="11" rx=".6"/><rect x="15.4" y="9" width="3.6" height="8" rx=".6"/></svg></span>
+            <span class="s-num">03</span>
+          </div>
+          <h3>숫자는 표로, 구조는 도식으로</h3>
+          <p>시장 지표, 재무 근거, 사업 모델, 추진 일정을 한눈에 비교하고 이해하기 쉬운 표와 구조도로 압축합니다.</p>
+        </li>
+        <li class="strength" data-reveal>
+          <div class="s-head">
+            <span class="s-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h4.5"/></svg></span>
+            <span class="s-num">04</span>
+          </div>
+          <h3>편집 가능한 원본으로 납품합니다</h3>
+          <p>최종 결과물은 편집 가능한 PPTX 원본과 인쇄·공유용 PDF를 함께 전달합니다. 이후 수정은 내부에서 바로 할 수 있습니다.</p>
+        </li>
+        <li class="strength" data-reveal>
+          <div class="s-head">
+            <span class="s-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3 4 8h16l-8-5ZM6 10v8M10 10v8M14 10v8M18 10v8"/></svg></span>
+            <span class="s-num">05</span>
+          </div>
+          <h3>공공·방송·협회·연구기관 제작 이력</h3>
+          <p>한국은행, 한국경제TV, KBO, KTV, 한국청소년정책연구원의 공식 문서를 제작했습니다.</p>
+        </li>
+        <li class="strength" data-reveal>
+          <div class="s-head">
+            <span class="s-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.4"/></svg></span>
+            <span class="s-num">06</span>
+          </div>
+          <h3>대외비 문서는 공개하지 않습니다</h3>
+          <p>비밀유지가 필요한 자료는 협의해 진행하고, 작업 사례에는 대외비 조항이 없는 공개 가능한 슬라이드만 사용합니다.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Standards -->
+  <section class="section" id="standard" aria-labelledby="standard-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">제작 기준</p>
+        <h2 id="standard-title">화면을 만들기 전에 정리하는 세 가지</h2>
+        <p class="lead">기획, 시각화, 마감. 세 단계 모두 같은 기준으로 점검합니다.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature" data-reveal>
+          <figure class="feature-media">
+            <img src="https://images.unsplash.com/photo-1542626991-cbc4e32524cc?auto=format&fit=crop&w=1400&q=80" alt="벽면에 붙인 메모를 정리하며 구조를 잡는 모습" width="1400" height="1050" loading="lazy" decoding="async">
+            <figcaption>01 · 구조 정리</figcaption>
+          </figure>
+          <div class="feature-body">
+            <p class="f-step">01 · 기획</p>
+            <h3>읽는 순서를 먼저 정합니다</h3>
+            <p>입찰 공고와 심사표, 내부 자료를 읽고 발표에서 가장 먼저 남아야 할 메시지를 한 문장으로 정리합니다. 그 문장을 기준으로 목차와 페이지별 역할을 배분합니다.</p>
+            <ul class="f-list">
+              <li>공고·심사 기준에서 요구하는 항목을 페이지 단위로 정리</li>
+              <li>표지·목차·요약·본문·마무리의 역할 분담</li>
+              <li>발표 시간에 맞춘 슬라이드 수와 메시지 밀도 조정</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature rev" data-reveal>
+          <figure class="feature-media">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80" alt="노트북과 인쇄한 그래프 자료를 함께 검토하는 모습" width="1400" height="1050" loading="lazy" decoding="async">
+            <figcaption>02 · 지표 정리</figcaption>
+          </figure>
+          <div class="feature-body">
+            <p class="f-step">02 · 시각화</p>
+            <h3>숫자는 표로, 구조는 도식으로</h3>
+            <p>텍스트를 그대로 옮기지 않습니다. 비교는 표로, 흐름은 도식으로, 성과는 차트로 바꿔 근거가 한눈에 읽히도록 만듭니다.</p>
+            <ul class="f-list">
+              <li>자료 성격에 맞춘 표·차트·구조도 선택</li>
+              <li>색은 의미 전달에만 쓰고, 화면은 저채도로 유지</li>
+              <li>발표용 화면과 인쇄용 지면의 가독성 기준을 함께 점검</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature" data-reveal>
+          <figure class="feature-media">
+            <img src="https://images.unsplash.com/photo-1503694978374-8a2fa686963a?auto=format&fit=crop&w=1400&q=80" alt="인쇄기가 종이를 넘기며 인쇄하는 모습" width="1400" height="1050" loading="lazy" decoding="async">
+            <figcaption>03 · 인쇄·마감</figcaption>
+          </figure>
+          <div class="feature-body">
+            <p class="f-step">03 · 마감</p>
+            <h3>인쇄와 화면, 두 기준으로 확인합니다</h3>
+            <p>인쇄 교정과 지면 확인을 거쳐 최종 파일을 마감합니다. 발표장 스크린과 종이 위에서 모두 읽히도록 대비와 여백을 확인합니다.</p>
+            <ul class="f-list">
+              <li>편집 가능한 PPTX 원본과 인쇄·공유용 PDF 동시 납품</li>
+              <li>인쇄 교정과 지면 확인</li>
+              <li>최종 수정 반영 후 파일 정리</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">다루는 문서</p>
+        <h2 id="services-title">다루는 문서</h2>
+        <p class="lead">기획과 시각화 단계를 나누지 않고 한 흐름으로 진행합니다. 초안 정리부터 최종 납품 파일까지 실무 기준으로 마감합니다.</p>
+      </div>
+
+      <ol class="doc-list">
+        <li class="doc" data-reveal>
+          <span class="doc-num">01</span>
+          <h3>입찰·사업 제안서</h3>
+          <p class="doc-desc">평가 항목별 배점 구조에 맞춰 목차 흐름과 핵심 도식을 정리합니다. 최종 PPTX 원본과 발표용 PDF를 함께 전달합니다.</p>
+          <div class="doc-tags"><span>입찰·평가 대응</span><span>PPTX + PDF</span></div>
+        </li>
+        <li class="doc" data-reveal>
+          <span class="doc-num">02</span>
+          <h3>정부지원사업 제안서</h3>
+          <p class="doc-desc">공고 요건과 심사 기준에 맞춘 분량 배분과 근거 도식화 작업을 진행합니다.</p>
+          <div class="doc-tags"><span>공고·심사 기준</span><span>PPTX + PDF</span></div>
+        </li>
+        <li class="doc" data-reveal>
+          <span class="doc-num">03</span>
+          <h3>사업계획서</h3>
+          <p class="doc-desc">사업 모델, 추진 일정, 기대 효과를 표와 구조도로 압축합니다.</p>
+          <div class="doc-tags"><span>사업 모델</span><span>표·구조도</span></div>
+        </li>
+        <li class="doc" data-reveal>
+          <span class="doc-num">04</span>
+          <h3>IR 자료</h3>
+          <p class="doc-desc">시장 지표와 재무 근거 중심의 투자 검토용 슬라이드를 설계합니다.</p>
+          <div class="doc-tags"><span>시장·재무</span><span>차트·지표</span></div>
+        </li>
+        <li class="doc" data-reveal>
+          <span class="doc-num">05</span>
+          <h3>회사소개서</h3>
+          <p class="doc-desc">기업 연혁과 주요 사업 영역을 일관된 그리드와 서체 체계로 배치합니다. 국문·영문 겸용 구성이 가능합니다.</p>
+          <div class="doc-tags"><span>국·영문</span><span>템플릿 구축</span></div>
+        </li>
+      </ol>
+      <p class="doc-more" data-reveal>그 밖에 — 정책·발표 보고서, 카드뉴스, 제품 상세페이지, 인쇄물. 필요한 범위를 먼저 확인한 뒤 진행합니다.</p>
+    </div>
+  </section>
+
+  <!-- Moments -->
+  <section class="section" id="moments" aria-labelledby="moments-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">활용 분야</p>
+        <h2 id="moments-title">문서가 필요한 순간</h2>
+        <p class="lead">공공기관 입찰부터 제품 출시까지, 의사결정이 필요한 자리마다 문서가 먼저 나갑니다.</p>
+      </div>
+
+      <ul class="moments">
+        <li class="moment" data-reveal>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3 4 8h16l-8-5ZM6 10v8M10 10v8M14 10v8M18 10v8"/></svg>
+          <div><h3>공공기관·민간 입찰</h3><p>심사표와 배점에 맞춘 제안서가 필요할 때</p></div>
+        </li>
+        <li class="moment" data-reveal>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11.5l2 2 3.5-4"/></svg>
+          <div><h3>정부지원사업 심사</h3><p>공고 요건에 맞춘 사업계획서가 필요할 때</p></div>
+        </li>
+        <li class="moment" data-reveal>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+          <div><h3>투자 유치·IR</h3><p>시장과 재무 근거를 한 장에 보여 줘야 할 때</p></div>
+        </li>
+        <li class="moment" data-reveal>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M5 4v11h14V4M12 15v5M8 20h8M8.5 11l2.5-3 2 2 2.5-3"/></svg>
+          <div><h3>기관장·임원 보고</h3><p>정책 성과와 추진 계획을 발표할 때</p></div>
+        </li>
+        <li class="moment" data-reveal>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 20a6 6 0 0 0-2.5-4.9"/></svg>
+          <div><h3>협력사·고객사 제안</h3><p>서비스와 회사를 짧은 시간에 설명할 때</p></div>
+        </li>
+        <li class="moment" data-reveal>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3"/></svg>
+          <div><h3>회사소개서 제작</h3><p>국·영문 소개서와 표준 템플릿이 필요할 때</p></div>
+        </li>
+        <li class="moment" data-reveal>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l7 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>
+          <div><h3>행사·캠페인 카드뉴스</h3><p>기관·단체 소식을 카드뉴스로 정리할 때</p></div>
+        </li>
+        <li class="moment" data-reveal>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.5 12 22l-9-9V3h10l7.5 7.5a2 2 0 0 1 0 3Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
+          <div><h3>제품 출시·판매 상세</h3><p>제품 특징을 상세페이지와 인쇄물로 정리할 때</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Band -->
+  <section class="band" aria-label="작업 환경">
+    <div class="wrap">
+      <figure class="band-fig" data-reveal>
+        <img src="https://images.unsplash.com/photo-1613909207039-6b173b755cc1?auto=format&fit=crop&w=1800&q=80" alt="모니터에서 색상 팔레트와 레이아웃을 확인하는 작업 화면" width="1800" height="580" loading="lazy" decoding="async">
+        <figcaption>색과 레이아웃은 화면과 인쇄물에서 함께 확인합니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">작업 방식</p>
+        <h2 id="process-title">작업 방식</h2>
+        <p class="lead">원고 분량과 마감 일정을 공유해 주시면 견적과 작업 일정을 회신합니다. 자료 확인부터 최종 납품까지 네 단계로 진행합니다.</p>
+      </div>
+
+      <div class="process-grid">
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step-num">01</span>
+            <div>
+              <h3>자료 접수</h3>
+              <p>초안 파일(PPT·한글·워드), 예상 페이지 수, 마감일을 이메일 또는 크몽으로 보내 주세요. 공고문이나 참고 자료가 있으면 함께 보내 주시면 좋습니다.</p>
+              <p class="step-note"><b>보내 주실 것</b>초안 파일, 예상 페이지 수, 마감일, 공고문·참고 자료</p>
+            </div>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-num">02</span>
+            <div>
+              <h3>견적·일정 확정</h3>
+              <p>자료 분량과 도식화 난이도를 확인한 뒤 견적과 단계별 일정을 안내합니다.</p>
+              <p class="step-note"><b>안내</b>견적과 단계별 일정</p>
+            </div>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-num">03</span>
+            <div>
+              <h3>시안·본 작업</h3>
+              <p>표지와 핵심 본문 시안으로 톤을 확정한 뒤 전체 슬라이드를 제작합니다.</p>
+              <p class="step-note"><b>확인</b>표지와 핵심 본문 시안으로 톤 확정</p>
+            </div>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-num">04</span>
+            <div>
+              <h3>수정·최종 납품</h3>
+              <p>피드백을 반영해 최종 원본 파일(PPTX)과 PDF를 전달합니다.</p>
+              <p class="step-note"><b>받으실 것</b>최종 PPTX 원본과 PDF</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="process-aside">
+          <figure class="process-media" data-reveal>
+            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80" alt="클립보드 체크리스트와 노트북이 놓인 책상" width="1200" height="900" loading="lazy" decoding="async">
+            <figcaption>자료 접수 · 체크리스트</figcaption>
+          </figure>
+          <div class="checklist" data-reveal>
+            <h3>첫 문의에 함께 알려 주시면 좋은 것</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>문서 종류 — 입찰 제안서, 사업계획서, 회사소개서, IR 등</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>분량 — 예상 페이지 수나 원고 분량</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>마감일 — 발표일이나 제출 마감</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>참고 자료 — 공고문, 심사 기준, 기존 자료</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>사용 매체 — 발표 화면, 인쇄, 이메일 공유</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">작업 사례</p>
+        <h2 id="work-title">작업 사례</h2>
+        <p class="lead">대외비 조항이 없는 공개 가능한 슬라이드 기준으로 정리합니다.</p>
+      </div>
+
+      <div class="works">
+        <article class="work" data-reveal>
+          <div class="mock mock-a" aria-hidden="true">
+            <span class="m-k"></span><span class="m-t"></span><span class="m-t short"></span>
+            <div class="cols"><i></i><i></i><i></i></div>
+          </div>
+          <p class="work-tag">대표 문서 구성 · 기획·구조·디자인·시각화</p>
+          <h3>입찰·사업 제안서</h3>
+          <p>평가 항목별 배점 구조에 맞춘 목차 흐름과 핵심 도식을 정리한 제안서 구성.</p>
+          <p class="work-meta">16:9 · 공공·민간 입찰</p>
+        </article>
+
+        <article class="work" data-reveal>
+          <div class="mock mock-b" aria-hidden="true">
+            <span class="m-k"></span><span class="m-t" style="width:46%"></span>
+            <div class="bars"><i style="--w:88%"></i><i style="--w:66%"></i><i style="--w:74%"></i><i style="--w:44%"></i></div>
+          </div>
+          <p class="work-tag">공공·연구기관 발표자료</p>
+          <h3>정책 보고·기관 발표</h3>
+          <p>정책 보고와 기관장 회의용 슬라이드 구조를 정리하고 표·차트를 중심으로 지표를 시각화.</p>
+          <p class="work-meta">16:9 · 정책 보고 · 지표 시각화</p>
+        </article>
+
+        <article class="work" data-reveal>
+          <div class="mock mock-c" aria-hidden="true">
+            <span class="m-k"></span><span class="m-t short"></span>
+            <div class="kpis"><i><b></b><em></em></i><i><b></b><em></em></i><i><b></b><em></em></i></div>
+          </div>
+          <p class="work-tag">사업계획서 · IR 자료</p>
+          <h3>사업계획서·IR 자료</h3>
+          <p>투자 유치와 정부지원사업 발표용 핵심 지표 레이아웃.</p>
+          <p class="work-meta">16:9 · 시장·재무</p>
+        </article>
+
+        <article class="work" data-reveal>
+          <div class="mock mock-d" aria-hidden="true">
+            <div class="cover-l"><span class="m-k"></span><span class="m-t" style="width:82%"></span><span class="m-t short" style="width:52%"></span></div>
+            <div class="cover-r"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <p class="work-tag">회사소개서</p>
+          <h3>회사소개서 템플릿</h3>
+          <p>기업 연혁과 주요 사업 영역을 일관된 그리드로 정리한 인쇄·PDF 배포용 편집.</p>
+          <p class="work-meta">16:9 · A4 · 국·영문</p>
+        </article>
+      </div>
+
+      <div class="clients" data-reveal>
+        <span class="clients-label">주요 제작 이력</span>
+        <ul>
+          <li>한국은행</li>
+          <li>한국경제TV</li>
+          <li>KBO</li>
+          <li>KTV</li>
+          <li>한국청소년정책연구원</li>
+        </ul>
+      </div>
+      <p class="work-note">개별 작업물은 대외비 조항이 없는 공개 가능한 범위에서만 소개합니다.</p>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section class="section" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">발주 안내</p>
+        <h2 id="guide-title">발주 안내</h2>
+        <p class="lead">문서 종류와 분량, 희망 마감일을 알려 주시면 작업 가능 여부와 견적 기준을 안내합니다.</p>
+      </div>
+
+      <div class="guide-grid">
+        <dl class="guide-dl" data-reveal>
+          <div><dt>응대 시간</dt><dd>평일 09:00~23:00 · 평균 답장 10분 이내</dd></div>
+          <div><dt>증빙 발행</dt><dd>전자세금계산서 발행 가능</dd></div>
+          <div><dt>납품 파일</dt><dd>편집 가능한 PPTX 원본 + 인쇄·공유용 PDF</dd></div>
+          <div><dt>견적 기준</dt><dd>문서 종류, 분량·페이지 수, 도식화 난이도, 마감 일정</dd></div>
+          <div><dt>기밀 처리</dt><dd>대외비·비밀유지가 필요한 문서는 협의 후 진행하며, 공개 가능한 자료만 사례로 소개합니다.</dd></div>
+          <div><dt>별도 운영 스토어</dt><dd><a class="inline-link" href="https://smartstore.naver.com/badgeters" target="_blank" rel="noopener">뉴랑마켓</a> — 행사·단체용 소량 커스텀 굿즈. 핀버튼 배지, 아크릴 자석, 미니 자석상장</dd></div>
+        </dl>
+
+        <div class="faq" data-reveal>
+          <h3 class="faq-title">자주 묻는 질문</h3>
+          <details>
+            <summary>원고가 PPT가 아니어도 되나요?</summary>
+            <div class="faq-a"><p>됩니다. 한글·워드·텍스트 자료로 접수해 주셔도 목차와 구조를 정리하는 단계부터 진행합니다. 초안 파일과 참고 자료를 함께 보내 주시면 확인이 빠릅니다.</p></div>
+          </details>
+          <details>
+            <summary>어떤 파일로 받을 수 있나요?</summary>
+            <div class="faq-a"><p>편집 가능한 PPTX 원본과 인쇄·공유용 PDF를 함께 전달합니다.</p></div>
+          </details>
+          <details>
+            <summary>견적은 어떻게 확인하나요?</summary>
+            <div class="faq-a"><p>문서 종류, 대략적인 분량(페이지 수), 희망 마감일, 참고 자료나 공고문을 이메일 또는 크몽으로 보내 주시면 확인 후 견적과 단계별 일정을 회신합니다.</p></div>
+          </details>
+          <details>
+            <summary>세금계산서 발행이 되나요?</summary>
+            <div class="faq-a"><p>전자세금계산서 발행이 가능합니다.</p></div>
+          </details>
+          <details>
+            <summary>작업 기간은 얼마나 걸리나요?</summary>
+            <div class="faq-a"><p>분량과 도식화 난이도에 따라 다릅니다. 자료를 확인한 뒤 단계별 일정을 안내합니다.</p></div>
+          </details>
+          <details>
+            <summary>대외비 자료도 맡길 수 있나요?</summary>
+            <div class="faq-a"><p>비밀유지가 필요한 문서는 협의 후 진행합니다. 작업 사례에는 대외비 조항이 없는 공개 가능한 자료만 사용합니다.</p></div>
+          </details>
+          <details>
+            <summary>뉴랑마켓은 무엇인가요?</summary>
+            <div class="faq-a"><p>행사·단체용 소량 커스텀 굿즈를 제작하는 별도 스토어입니다. 핀버튼 배지, 아크릴 자석, 미니 자석상장 등을 취급합니다.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="contact-eyebrow">제작 문의</p>
+      <h2 id="contact-title">문서 제작을 문의하세요.</h2>
+      <p class="contact-lead">문서 종류, 대략적인 분량, 희망 마감일을 먼저 보내 주시면 작업 가능 여부와 견적 기준을 빠르게 회신합니다.</p>
+      <div class="contact-actions">
+        <a class="btn btn-light" href="mailto:hi@newr.kr">이메일 문의 · hi@newr.kr</a>
+        <a class="btn btn-outline-light" href="https://kmong.com/gig/648299" target="_blank" rel="noopener">크몽에서 발주하기</a>
+      </div>
+      <p class="contact-note">평일 09:00~23:00 기준 평균 10분 이내 답변 · 전자세금계산서 발행 가능</p>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap">뉴랑 디자인 · 리디자인 시안 3안 · 이미지 출처 Unsplash (교체 예정) · 폰트 Pretendard / Noto Serif KR</div></footer>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">뉴랑 디자인</p>
+      <p class="footer-desc">입찰·사업 제안서, 사업계획서, 회사소개서, IR 자료를 기획부터 최종 납품까지 제작하는 문서 스튜디오.</p>
+    </div>
+    <nav aria-label="바닥글 메뉴">
+      <p class="footer-h">메뉴</p>
+      <ul>
+        <li><a href="#why">왜 뉴랑 디자인</a></li>
+        <li><a href="#services">다루는 문서</a></li>
+        <li><a href="#process">작업 방식</a></li>
+        <li><a href="#work">작업 사례</a></li>
+        <li><a href="#guide">발주 안내</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-h">사업자 정보</p>
+      <p>뉴랑 디자인 · 대표 권미희 · 사업자등록번호 550-37-01359</p>
+      <p>경기도 성남시 중원구 금광로 71, 401동 601호</p>
+      <p><a href="mailto:hi@newr.kr">hi@newr.kr</a> · <a href="https://smartstore.naver.com/badgeters" target="_blank" rel="noopener">뉴랑마켓</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 뉴랑 디자인</span>
+    <span><a href="compare.html">이전 3안 비교</a> · 사진: Unsplash</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var KEY = 'newr-design-theme';
+  var btn = document.getElementById('themeToggle');
+  function applyTheme(t){
+    root.setAttribute('data-theme', t);
+    if(btn){
+      btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      btn.setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', t === 'dark' ? '#0f1215' : '#f4f5f3');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch(e){}
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+  if(btn){
+    btn.addEventListener('click', function(){
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(KEY, next); } catch(e){}
+    });
+  }
+
+  var header = document.getElementById('siteHeader');
+  var menuBtn = document.getElementById('menuToggle');
+  function closeMenu(){
+    header.classList.remove('nav-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', '메뉴 열기');
+  }
+  if(menuBtn){
+    menuBtn.addEventListener('click', function(){
+      var open = header.classList.toggle('nav-open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    });
+    document.querySelectorAll('#site-nav a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+  }
+
+  var items = document.querySelectorAll('[data-reveal]');
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(function(el){ el.classList.add('reveal'); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.04, rootMargin: '0px 0px -2% 0px' });
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
 </body>
 </html>
