@@ -2532,6 +2532,7 @@ function handleCorrect() {
   updateComboPill(true);
   const card = document.getElementById('qcard');
   if (card) { const r = card.getBoundingClientRect(); confettiBurst(r.left + r.width / 2, r.top + 80, firstTry ? 14 : 8); }
+  revealFeedback();
   if (combo >= 2) {
     const msgs = { 2: '2연속! 좋아요 ✨', 3: '3연속! 불꽃 콤보 🔥', 5: '5연속! 멋져요 🌟', 8: '8연속! 대단해요 ⚡', 10: '10연속! 전설이야 👑' };
     const msg = msgs[combo] || (combo > 10 && combo % 5 === 0 ? `${combo}연속! 멈출 수 없어요 🚀` : null);
@@ -2557,7 +2558,16 @@ function handleWrong() {
   if (cur.wrongHere >= 2) { cur.hintStep = 2; showHintBox(1); }
   const card = document.getElementById('qcard');
   if (card) { card.classList.remove('shake-soft'); void card.offsetWidth; card.classList.add('shake-soft'); }
+  revealFeedback();
   updateHud();
+}
+function revealFeedback() {
+  setTimeout(() => {
+    const el = document.getElementById('fb');
+    if (!el || !el.classList.contains('on')) return;
+    const r = el.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - 88 || r.top < 60) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 80);
 }
 function markAnswerUI(ok) {
   const q = cur.q;
@@ -2686,6 +2696,7 @@ Object.assign(activeActions, {
       if (cur.wrongHere === 1 && q.hints && q.hints[0]) { cur.hintStep = 1; showHintBox(0); }
       if (cur.wrongHere >= 2 && q.hints && q.hints[1]) { cur.hintStep = 2; showHintBox(1); }
       if (cur.wrongHere >= 2) { fb.innerHTML += stepsHTML(q); }
+      revealFeedback();
       updateHud();
     }
   },
@@ -2715,6 +2726,7 @@ Object.assign(activeActions, {
       fb.className = 'fb on no';
       fb.innerHTML = `<div class="fb-head">💭 짝이 아니에요. 다시 골라 봐요!</div>`;
       if (cur.wrongHere === 1 && cur.q.hints && cur.q.hints[0]) { cur.hintStep = 1; showHintBox(0); }
+      revealFeedback();
       updateHud();
     }
   },
