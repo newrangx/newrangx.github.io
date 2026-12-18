@@ -117,6 +117,13 @@
       url: 'https://newrangx.github.io/newr-redesign/',
       desc: '탈-AI 리디자인 — Editorial · Swiss · Quiet Luxury 비교',
       locked: false
+    },
+    {
+      id: 'math4',
+      name: '초4 수학 놀이터',
+      url: 'https://newrangx.github.io/math4/',
+      desc: '3·4·5학년 수학 놀이 · 각도기·도형·분수 개념 체험',
+      locked: false
     }
   ];
 
@@ -396,6 +403,7 @@
     quotecurator: '<path d="M4.5 6.5h15"/><path d="M4.5 11h9"/><path d="M4.5 15.5h6"/><path d="m16.5 18 4-4"/>',
     aiplaybook: '<rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M11 3.5v3M13 3.5v3M11 17.5v3M13 17.5v3M3.5 11h3M3.5 13h3M17.5 11h3M17.5 13h3"/>',
     newrredesign: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M9.5 9.5v10"/>'
+    ,math4: '<path d="M12 3.6 14.5 9l5.9.8-4.3 4.1 1 5.9L12 17l-5.1 2.8 1-5.9L3.6 9.8 9.5 9z"/>'
     ,aicollab: '<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
@@ -404,7 +412,7 @@
     ops: 'sand', marketinsight: 'sage', jobagent: 'mist', aicollab: 'lilac',
     insight: 'sky', bookmark: 'rose', gbhome: 'sage', routine: 'mist',
     newr: 'sand', drivehub: 'sky', quotecurator: 'lilac', aiplaybook: 'rose',
-    newrredesign: 'sand'
+    newrredesign: 'sand', math4: 'rose'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -427,7 +435,8 @@
     'https://newrangx.github.io/projects/drive-hub/': ['newrangx/newrangx.github.io', 'projects/drive-hub'],
     'https://newrangx.github.io/quote-curation-board/': ['newrangx/quote-curation-board', ''],
     'https://newrangx.github.io/ai-playbook-hub/': ['newrangx/ai-playbook-hub', ''],
-    'https://newrangx.github.io/newr-redesign/': ['newrangx/newrangx.github.io', 'newr-redesign']
+    'https://newrangx.github.io/newr-redesign/': ['newrangx/newrangx.github.io', 'newr-redesign'],
+    'https://newrangx.github.io/math4/': ['newrangx/newrangx.github.io', 'math4']
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -445,7 +454,8 @@
     'https://newrangx.github.io/projects/drive-hub/': '2026-12-16T23:27:50+09:00',
     'https://newrangx.github.io/quote-curation-board/': '2026-12-18T22:34:53+09:00',
     'https://newrangx.github.io/ai-playbook-hub/': '2026-12-16T23:27:54+09:00',
-    'https://newrangx.github.io/newr-redesign/': '2026-12-12T07:56:15+09:00'
+    'https://newrangx.github.io/newr-redesign/': '2026-12-12T07:56:15+09:00',
+    'https://newrangx.github.io/math4/': '2026-12-19T01:05:00+09:00'
   };
   let statusMap = readStatus();
 
