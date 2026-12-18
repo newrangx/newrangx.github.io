@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>초4 수학 놀이터 — 토도 스타일 학습 웹앱</title>
+<style>
+  :root {
+    --bg: #F8F9FA;
+    --surface: #FFFFFF;
+    --surface-sub: #F1F5F9;
+    --border: #E2E8F0;
+    --text: #1E293B;
+    --text-muted: #64748B;
+    --accent-bg: #E0F2FE;
+    --accent-border: #7DD3FC;
+    --accent-text: #0369A1;
+    --success-bg: #DCFCE7;
+    --success-text: #15803D;
+    --warn-bg: #FEF3C7;
+    --warn-text: #B45309;
+    --target-fill: rgba(14, 165, 233, 0.16);
+    --target-stroke: #0284C7;
+    --shape-fill: #7DD3FC;
+    --shape-stroke: #0369A1;
+    --radius: 14px;
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0F172A;
+    --surface: #1E293B;
+    --surface-sub: #334155;
+    --border: #334155;
+    --text: #F1F5F9;
+    --text-muted: #94A3B8;
+    --accent-bg: #1E3A5F;
+    --accent-border: #38BDF8;
+    --accent-text: #7DD3FC;
+    --success-bg: #14532D;
+    --success-text: #86EFAC;
+    --warn-bg: #78350F;
+    --warn-text: #FDE68A;
+    --target-fill: rgba(56, 189, 248, 0.22);
+    --target-stroke: #38BDF8;
+    --shape-fill: #0284C7;
+    --shape-stroke: #BAE6FD;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .header-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-star {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .theme-btn {
+    background: var(--surface-sub);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Nav Tabs */
+  nav {
+    max-width: 720px;
+    width: 100%;
+    margin: 12px auto 0;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .nav-btn {
+    padding: 12px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .nav-btn.active {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+    flex: 1;
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Unit Cards */
+  .unit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .unit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .unit-title { font-size: 17px; font-weight: 700; }
+  .unit-stamp {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-sub);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .unit-stamp.done {
+    background: var(--success-bg);
+    color: var(--success-text);
+  }
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .level-btn {
+    height: 52px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .level-btn.cleared {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+  }
+  .level-btn span.lv-star { font-size: 11px; }
+
+  /* Player View */
+  .player-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .back-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .progress-info { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    touch-action: pan-y;
+  }
+  .q-prompt {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 14px 0;
+    text-align: center;
+  }
+  .hint-box {
+    background: var(--accent-bg);
+    color: var(--accent-text);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .feedback-box {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 12px;
+    display: none;
+  }
+  .feedback-box.ok { background: var(--success-bg); color: var(--success-text); display: block; }
+  .feedback-box.no { background: var(--warn-bg); color: var(--warn-text); display: block; }
+
+  /* Grid Canvas for Unit 1 */
+  .grid-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0 14px;
+  }
+  #moveCanvas {
+    width: 260px;
+    height: 260px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-sub);
+    touch-action: none;
+    cursor: grab;
+  }
+  .ctrl-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ctrl-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ctrl-btn {
+    height: 52px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ctrl-btn:active { transform: scale(0.97); }
+
+  /* Choice Buttons (Units 2, 3, 4) */
+  .visual-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+    margin-bottom: 16px;
+    background: var(--surface-sub);
+    border-radius: 12px;
+    padding: 16px;
+    gap: 10px;
+  }
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .choice-btn {
+    min-height: 58px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 10px;
+  }
+  .choice-btn.selected {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+  }
+
+  /* Action Bar */
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .btn-sub {
+    height: 54px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary {
+    height: 54px;
+    border-radius: 12px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-bg);
+    color: var(--accent-text);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .swipe-tip {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* Fraction & Sequence visuals */
+  .frac-bar {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    max-width: 300px;
+    height: 36px;
+  }
+  .frac-cell {
+    flex: 1;
+    border: 1px solid var(--accent-border);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  .frac-cell.filled { background: var(--accent-bg); border-color: var(--accent-text); }
+  .seq-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .seq-box {
+    min-width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .seq-box.blank {
+    border: 2px dashed var(--accent-text);
+    color: var(--accent-text);
+    background: var(--accent-bg);
+  }
+
+  /* Wrong List */
+  .wrong-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .wrong-item:last-child { border-bottom: none; }
+
+  /* Parent Report */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .stat-val { font-size: 22px; font-weight: 700; color: var(--accent-text); }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .report-table th, .report-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .report-table th { background: var(--surface-sub); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span>초4 수학 놀이터</span>
+      <span class="badge-star" id="totalStarsBadge">★ 0</span>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">다크 모드</button>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" data-tab="home">학습하기</button>
+  <button class="nav-btn" data-tab="wrong">오답 재도전 <span id="wrongCount">(0)</span></button>
+  <button class="nav-btn" data-tab="parent">학부모 요약</button>
+</nav>
+
+<main>
+  <!-- 1. Home: Unit & 1~5 Level Map -->
+  <section id="view-home" class="view active"></section>
+
+  <!-- 2. Interactive Player -->
+  <section id="view-player" class="view">
+    <div class="player-top">
+      <button class="back-btn" id="btnBackHome">← 단원 목록</button>
+      <span class="progress-info" id="playerTitle">단원 · Lv.1</span>
+    </div>
+    <div class="question-card" id="questionCard">
+      <p class="q-prompt" id="qPrompt"></p>
+      <div class="hint-box" id="hintBox"></div>
+      <div id="interactiveArea"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+    </div>
+    <div class="action-row">
+      <button class="btn-sub" id="btnHint">힌트 보기</button>
+      <button class="btn-primary" id="btnCheck">정답 확인</button>
+    </div>
+    <div class="swipe-tip">화면을 좌우로 스와이프하여 이전/다음 레벨로 이동할 수 있습니다.</div>
+  </section>
+
+  <!-- 3. Wrong Retry Queue -->
+  <section id="view-wrong" class="view">
+    <div class="unit-card">
+      <div class="unit-header">
+        <span class="unit-title">오답 재도전 목록</span>
+      </div>
+      <div id="wrongList"></div>
+    </div>
+  </section>
+
+  <!-- 4. Parent Dashboard -->
+  <section id="view-parent" class="view">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-val" id="pStars">0</div>
+        <div class="stat-label">획득한 별</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="pAcc">0%</div>
+        <div class="stat-label">전체 정답률</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="pCleared">0/20</div>
+        <div class="stat-label">완료 레벨</div>
+      </div>
+    </div>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>단원</th>
+          <th>완료 레벨</th>
+          <th>정답/시도</th>
+          <th>상태</th>
+        </tr>
+      </thead>
+      <tbody id="parentTableBody"></tbody>
+    </table>
+    <div style="margin-top: 14px; text-align: right;">
+      <button class="btn-sub" id="btnResetData" style="height:42px; padding:0 14px; font-size:13px;">학습 기록 초기화</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// === 1. 학습 데이터 및 상태 관리 ===
+const UNITS = [
+  { id: 'move', title: '1. 평면도형의 이동', desc: '밀기 · 뒤집기 · 돌리기' },
+  { id: 'geo',  title: '2. 각도와 도형 분류', desc: '예각·직각·둔각, 삼각형·사각형' },
+  { id: 'frac', title: '3. 분수와 소수 연산', desc: '분수·소수 덧셈과 뺄셈' },
+  { id: 'rule', title: '4. 규칙 찾기', desc: '수 배열의 규칙 추론' }
+];
+
+const PROBLEMS = {
+  move: [
+    { lv: 1, prompt: '도형을 오른쪽으로 2칸 밀어 점선 자리에 맞추세요.', start: [[0,1],[1,1],[1,2]], target: [[2,1],[3,1],[3,2]], hints: ['모양은 그대로 두고 위치만 옮겨요.', '도형을 끌거나 [오른쪽] 버튼을 2번 눌러 보세요.'] },
+    { lv: 2, prompt: '도형을 좌우로 뒤집고 점선 자리에 맞추세요.', start: [[1,1],[1,2],[2,2]], target: [[2,1],[2,2],[1,2]], hints: ['거울에 비춘 것처럼 왼쪽과 오른쪽이 바뀌어요.', '[좌우 뒤집기]를 누른 뒤 위치를 맞춰 보세요.'] },
+    { lv: 3, prompt: '도형을 시계 방향으로 90° 돌려 점선에 맞추세요.', start: [[1,1],[2,1],[1,2]], target: [[2,1],[2,2],[1,1]], hints: ['시계 바늘이 도는 방향으로 한 번 돌려요.', '[90° 돌리기] 버튼을 누르고 칸을 맞춰 보세요.'] },
+    { lv: 4, prompt: '도형을 상하로 뒤집고 아래로 1칸 밀어 맞추세요.', start: [[1,0],[2,0],[1,1]], target: [[1,2],[2,2],[1,1]], hints: ['위아래가 바뀐 모양을 먼저 만들어 보세요.', '[상하 뒤집기] 후 [아래]로 이동해 보세요.'] },
+    { lv: 5, prompt: '돌리기와 밀기를 함께 사용해 점선 자리에 맞추세요.', start: [[0,0],[1,0],[0,1]], target: [[3,2],[3,3],[2,3]], hints: ['먼저 방향을 같게 돌린 다음 이동하면 쉬워요.', '[90° 돌리기]를 2번 누른 뒤 오른쪽 아래로 밀어 보세요.'] }
+  ],
+  geo: [
+    { lv: 1, prompt: '그림의 각은 어떤 각인가요?', svg: 'acute', choices: ['예각', '직각', '둔각', '평각'], answer: '예각', hints: ['직각(90°)보다 작은지 큰지 비교해 보세요.', '직각보다 좁은 각을 예각이라고 해요.'] },
+    { lv: 2, prompt: '그림의 각은 어떤 각인가요?', svg: 'obtuse', choices: ['예각', '직각', '둔각', '평각'], answer: '둔각', hints: ['직각(90°)보다 넓게 벌어져 있어요.', '90°보다 크고 180°보다 작은 각은 둔각이에요.'] },
+    { lv: 3, prompt: '두 변의 길이가 같은 이 삼각형의 이름은?', svg: 'iso', choices: ['이등변삼각형', '직각삼각형', '둔각삼각형', '정사각형'], answer: '이등변삼각형', hints: ['같은 길이의 변이 몇 개인지 세어 보세요.', '두 변의 길이가 같은 삼각형은 이등변삼각형이에요.'] },
+    { lv: 4, prompt: '마주 보는 두 쌍의 변이 서로 평행한 사각형은?', svg: 'para', choices: ['사다리꼴', '평행사변형', '삼각형', '원'], answer: '평행사변형', hints: ['위아래, 양옆이 모두 평행한지 확인해 보세요.', '두 쌍의 변이 평행한 사각형은 평행사변형이에요.'] },
+    { lv: 5, prompt: '네 변의 길이가 모두 같고 네 각이 모두 직각인 도형은?', svg: 'square', choices: ['마름모', '직사각형', '정사각형', '사다리꼴'], answer: '정사각형', hints: ['변의 길이와 각의 크기를 모두 만족해야 해요.', '네 변이 같고 네 각이 직각이면 정사각형이에요.'] }
+  ],
+  frac: [
+    { lv: 1, prompt: '분수 덧셈의 알맞은 답을 고르세요: 1/4 + 2/4 = ?', frac: [4, 3], choices: ['2/4', '3/4', '3/8', '4/4'], answer: '3/4', hints: ['분모가 같을 때는 분자끼리만 더해요.', '분모 4는 그대로 두고 1 + 2를 계산해 보세요.'] },
+    { lv: 2, prompt: '분수 뺄셈의 알맞은 답을 고르세요: 5/6 - 2/6 = ?', frac: [6, 3], choices: ['3/6', '2/6', '4/6', '3/0'], answer: '3/6', hints: ['분모 6은 그대로 두고 분자끼리 빼요.', '5에서 2를 빼면 3이 돼요.'] },
+    { lv: 3, prompt: '1과 1/3 + 2/3 의 값은 얼마인가요?', frac: [3, 3], choices: ['1과 2/3', '2', '2와 1/3', '1'], answer: '2', hints: ['분수 부분인 1/3과 2/3을 먼저 더해 보세요.', '1/3 + 2/3 = 3/3 = 1이므로 1 + 1 = 2예요.'] },
+    { lv: 4, prompt: '소수 덧셈을 계산해 보세요: 0.4 + 0.5 = ?', textVisual: '0.4 + 0.5 = ?', choices: ['0.8', '0.9', '1.0', '0.1'], answer: '0.9', hints: ['소수 첫째 자리 수끼리 더해 보세요.', '0.1이 4개와 5개 모이면 9개(0.9)예요.'] },
+    { lv: 5, prompt: '소수 뺄셈을 계산해 보세요: 1.5 - 0.8 = ?', textVisual: '1.5 - 0.8 = ?', choices: ['0.6', '0.7', '0.8', '1.3'], answer: '0.7', hints: ['1.5는 0.1이 15개, 0.8은 0.1이 8개예요.', '15 - 8 = 7이므로 0.7이 돼요.'] }
+  ],
+  rule: [
+    { lv: 1, prompt: '규칙을 찾아 빈칸에 들어갈 수를 고르세요.', seq: [3, 6, 9, 12, '?'], choices: ['14', '15', '16', '18'], answer: '15', hints: ['앞의 수에서 얼마씩 커지는지 확인해 보세요.', '3씩 커지고 있어요. 12 + 3은 얼마일까요?'] },
+    { lv: 2, prompt: '규칙을 찾아 빈칸에 들어갈 수를 고르세요.', seq: [50, 45, 40, '?', 30], choices: ['35', '36', '34', '32'], answer: '35', hints: ['수가 점점 작아지고 있어요.', '5씩 작아지므로 40 - 5를 계산해 보세요.'] },
+    { lv: 3, prompt: '규칙을 찾아 빈칸에 들어갈 수를 고르세요.', seq: [2, 4, 8, 16, '?'], choices: ['24', '30', '32', '36'], answer: '32', hints: ['덧셈이 아니라 곱셈 규칙이에요.', '앞의 수에 2씩 곱해지고 있어요. 16 × 2는?'] },
+    { lv: 4, prompt: '커지는 폭의 규칙을 찾아 빈칸을 채우세요.', seq: [1, 2, 4, 7, 11, '?'], choices: ['15', '16', '17', '18'], answer: '16', hints: ['이웃한 두 수의 차이를 차례로 적어 보세요.', '+1, +2, +3, +4 다음에는 +5를 더해요.'] },
+    { lv: 5, prompt: '규칙을 찾아 빈칸에 들어갈 수를 고르세요.', seq: [100, 90, 81, 73, '?'], choices: ['64', '65', '66', '67'], answer: '66', hints: ['줄어드는 크기가 어떻게 변하는지 보세요.', '-10, -9, -8 다음에는 -7을 빼야 해요.'] }
+  ]
+};
+
+const STORAGE_KEY = 'math4_todo_state_v1';
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+  cleared: {},
+  attempts: { move: { ok: 0, total: 0 }, geo: { ok: 0, total: 0 }, frac: { ok: 0, total: 0 }, rule: { ok: 0, total: 0 } },
+  wrongQueue: []
+};
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateHeaderStats();
+}
+
+// === 2. 현재 플레이어 상태 ===
+let curUnit = null;
+let curLv = 1;
+let hintStep = 0;
+let selectedChoice = null;
+let moveBlocks = [];
+
+// === 3. 화면 전환 및 렌더링 ===
+function switchTab(tab) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + tab).classList.add('active');
+  if (tab === 'home') renderHome();
+  if (tab === 'wrong') renderWrongList();
+  if (tab === 'parent') renderParentReport();
+}
+
+function updateHeaderStats() {
+  const stars = Object.keys(state.cleared).length;
+  document.getElementById('totalStarsBadge').textContent = `★ ${stars}`;
+  document.getElementById('wrongCount').textContent = `(${state.wrongQueue.length})`;
+}
+
+function renderHome() {
+  const container = document.getElementById('view-home');
+  container.innerHTML = '';
+  UNITS.forEach(u => {
+    let clearedCount = 0;
+    for (let i = 1; i <= 5; i++) if (state.cleared[`${u.id}_${i}`]) clearedCount++;
+    const card = document.createElement('div');
+    card.className = 'unit-card';
+    card.innerHTML = `
+      <div class="unit-header">
+        <div>
+          <div class="unit-title">${u.title}</div>
+          <div style="font-size:13px; color:var(--text-muted);">${u.desc}</div>
+        </div>
+        <span class="unit-stamp ${clearedCount === 5 ? 'done' : ''}">
+          ${clearedCount === 5 ? '스탬프 완료' : `${clearedCount}/5 레벨`}
+        </span>
+      </div>
+      <div class="level-grid">
+        ${[1,2,3,4,5].map(lv => {
+          const isCleared = !!state.cleared[`${u.id}_${lv}`];
+          return `<button class="level-btn ${isCleared ? 'cleared' : ''}" onclick="startProblem('${u.id}', ${lv})">
+            <span>Lv.${lv}</span>
+            <span class="lv-star">${isCleared ? '★' : '☆'}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// === 4. 문제 플레이어 ===
+function startProblem(unitId, lv) {
+  curUnit = unitId;
+  curLv = lv;
+  hintStep = 0;
+  selectedChoice = null;
+
+  const prob = PROBLEMS[unitId][lv - 1];
+  const unitInfo = UNITS.find(u => u.id === unitId);
+
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-player').classList.add('active');
+  document.getElementById('playerTitle').textContent = `${unitInfo.title} · Lv.${lv}`;
+  document.getElementById('qPrompt').textContent = prob.prompt;
+
+  const hintBox = document.getElementById('hintBox');
+  hintBox.style.display = 'none';
+  hintBox.textContent = '';
+
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback-box';
+  fb.textContent = '';
+
+  const area = document.getElementById('interactiveArea');
+  area.innerHTML = '';
+
+  if (unitId === 'move') {
+    moveBlocks = prob.start.map(p => [...p]);
+    renderMoveUnit(area, prob);
+  } else {
+    renderChoiceUnit(area, unitId, prob);
+  }
+}
+
+// === 5. 단원 1: 평면도형의 이동 (5x5 격자 + 드래그/버튼 조작) ===
+function renderMoveUnit(area, prob) {
+  area.innerHTML = `
+    <div class="grid-wrap">
+      <canvas id="moveCanvas" width="260" height="260"></canvas>
+    </div>
+    <div class="ctrl-grid">
+      <button class="ctrl-btn" onclick="shiftShape(-1,0)">← 왼쪽</button>
+      <button class="ctrl-btn" onclick="shiftShape(1,0)">오른쪽 →</button>
+      <button class="ctrl-btn" onclick="shiftShape(0,-1)">↑ 위</button>
+      <button class="ctrl-btn" onclick="shiftShape(0,1)">↓ 아래</button>
+    </div>
+    <div class="ctrl-grid-3">
+      <button class="ctrl-btn" onclick="flipShape('h')">좌우 뒤집기</button>
+      <button class="ctrl-btn" onclick="flipShape('v')">상하 뒤집기</button>
+      <button class="ctrl-btn" onclick="rotateShape()">90° 돌리기</button>
+    </div>
+  `;
+  drawGrid(prob.target);
+  setupCanvasDrag(prob.target);
+}
+
+function drawGrid(targetBlocks) {
+  const canvas = document.getElementById('moveCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const size = 260;
+  const cell = size / 5;
+  const style = getComputedStyle(document.documentElement);
+
+  ctx.clearRect(0, 0, size, size);
+
+  // 5x5 격자선
+  ctx.strokeStyle = style.getPropertyValue('--border').trim();
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, size); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(size, i * cell); ctx.stroke();
+  }
+
+  // 목표 점선 영역
+  ctx.fillStyle = style.getPropertyValue('--target-fill').trim();
+  ctx.strokeStyle = style.getPropertyValue('--target-stroke').trim();
+  ctx.lineWidth = 2;
+  ctx.setLineDash([5, 4]);
+  targetBlocks.forEach(([x, y]) => {
+    ctx.fillRect(x * cell + 3, y * cell + 3, cell - 6, cell - 6);
+    ctx.strokeRect(x * cell + 3, y * cell + 3, cell - 6, cell - 6);
+  });
+  ctx.setLineDash([]);
+
+  // 현재 조작 도형
+  ctx.fillStyle = style.getPropertyValue('--shape-fill').trim();
+  ctx.strokeStyle = style.getPropertyValue('--shape-stroke').trim();
+  ctx.lineWidth = 2;
+  moveBlocks.forEach(([x, y]) => {
+    ctx.fillRect(x * cell + 6, y * cell + 6, cell - 12, cell - 12);
+    ctx.strokeRect(x * cell + 6, y * cell + 6, cell - 12, cell - 12);
+  });
+}
+
+function canPlace(blocks) {
+  return blocks.every(([x, y]) => x >= 0 && x < 5 && y >= 0 && y < 5);
+}
+
+function shiftShape(dx, dy) {
+  const next = moveBlocks.map(([x, y]) => [x + dx, y + dy]);
+  if (canPlace(next)) {
+    moveBlocks = next;
+    drawGrid(PROBLEMS.move[curLv - 1].target);
+  }
+}
+
+function flipShape(axis) {
+  const xs = moveBlocks.map(b => b[0]);
+  const ys = moveBlocks.map(b => b[1]);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const next = moveBlocks.map(([x, y]) => axis === 'h' ? [minX + maxX - x, y] : [x, minY + maxY - y]);
+  if (canPlace(next)) {
+    moveBlocks = next;
+    drawGrid(PROBLEMS.move[curLv - 1].target);
+  }
+}
+
+function rotateShape() {
+  const xs = moveBlocks.map(b => b[0]);
+  const ys = moveBlocks.map(b => b[1]);
+  const cx = Math.round((Math.min(...xs) + Math.max(...xs)) / 2);
+  const cy = Math.round((Math.min(...ys) + Math.max(...ys)) / 2);
+  let next = moveBlocks.map(([x, y]) => [cx - (y - cy), cy + (x - cx)]);
+  // 격자 밖으로 나가면 자동 보정
+  const minX = Math.min(...next.map(b => b[0])), maxX = Math.max(...next.map(b => b[0]));
+  const minY = Math.min(...next.map(b => b[1])), maxY = Math.max(...next.map(b => b[1]));
+  let ox = 0, oy = 0;
+  if (minX < 0) ox = -minX; else if (maxX > 4) ox = 4 - maxX;
+  if (minY < 0) oy = -minY; else if (maxY > 4) oy = 4 - maxY;
+  next = next.map(([x, y]) => [x + ox, y + oy]);
+  if (canPlace(next)) {
+    moveBlocks = next;
+    drawGrid(PROBLEMS.move[curLv - 1].target);
+  }
+}
+
+function setupCanvasDrag(targetBlocks) {
+  const canvas = document.getElementById('moveCanvas');
+  let startCell = null;
+  const getCell = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return [Math.floor(((clientX - rect.left) / rect.width) * 5), Math.floor(((clientY - rect.top) / rect.height) * 5)];
+  };
+  const onStart = (e) => { startCell = getCell(e); };
+  const onMove = (e) => {
+    if (!startCell) return;
+    e.preventDefault();
+    const cur = getCell(e);
+    const dx = cur[0] - startCell[0];
+    const dy = cur[1] - startCell[1];
+    if (dx !== 0 || dy !== 0) {
+      shiftShape(dx, dy);
+      startCell = cur;
+    }
+  };
+  const onEnd = () => { startCell = null; };
+  canvas.addEventListener('mousedown', onStart);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onEnd);
+  canvas.addEventListener('touchstart', onStart, { passive: false });
+  canvas.addEventListener('touchmove', onMove, { passive: false });
+  canvas.addEventListener('touchend', onEnd);
+}
+
+// === 6. 단원 2, 3, 4: 시각 모델 + 객관식 큰 버튼 ===
+function renderChoiceUnit(area, unitId, prob) {
+  let visualHtml = '';
+  if (unitId === 'geo') {
+    visualHtml = getGeoSVG(prob.svg);
+  } else if (unitId === 'frac') {
+    if (prob.frac) {
+      const [den, num] = prob.frac;
+      visualHtml = `<div class="frac-bar">${Array.from({ length: den }, (_, i) =>
+        `<div class="frac-cell ${i < num ? 'filled' : ''}"></div>`).join('')}</div>
+        <div style="font-size:13px; color:var(--text-muted);">전체 ${den}칸 중 색칠된 칸을 참고해 보세요.</div>`;
+    } else {
+      visualHtml = `<div style="font-size:28px; font-weight:700; color:var(--accent-text);">${prob.textVisual}</div>`;
+    }
+  } else if (unitId === 'rule') {
+    visualHtml = `<div class="seq-row">${prob.seq.map(v =>
+      `<div class="seq-box ${v === '?' ? 'blank' : ''}">${v}</div>`).join('')}</div>`;
+  }
+
+  area.innerHTML = `
+    <div class="visual-stage">${visualHtml}</div>
+    <div class="choice-grid">
+      ${prob.choices.map(c => `<button class="choice-btn" onclick="selectChoice(this, '${c}')">${c}</button>`).join('')}
+    </div>
+  `;
+}
+
+function getGeoSVG(type) {
+  const stroke = 'var(--accent-text)';
+  const fill = 'var(--accent-bg)';
+  if (type === 'acute') return `<svg width="160" height="110" viewBox="0 0 160 110"><path d="M30 90 L130 90 M30 90 L95 25" stroke="${stroke}" stroke-width="4" stroke-linecap="round"/><path d="M60 90 A30 30 0 0 0 51 69" fill="none" stroke="${stroke}" stroke-width="2"/></svg>`;
+  if (type === 'obtuse') return `<svg width="160" height="110" viewBox="0 0 160 110"><path d="M75 90 L140 90 M75 90 L25 35" stroke="${stroke}" stroke-width="4" stroke-linecap="round"/><path d="M100 90 A25 25 0 0 0 58 72" fill="none" stroke="${stroke}" stroke-width="2"/></svg>`;
+  if (type === 'iso') return `<svg width="160" height="110" viewBox="0 0 160 110"><polygon points="80,15 35,95 125,95" fill="${fill}" stroke="${stroke}" stroke-width="3"/></svg>`;
+  if (type === 'para') return `<svg width="160" height="110" viewBox="0 0 160 110"><polygon points="45,25 135,25 115,85 25,85" fill="${fill}" stroke="${stroke}" stroke-width="3"/></svg>`;
+  return `<svg width="160" height="110" viewBox="0 0 160 110"><rect x="45" y="20" width="70" height="70" fill="${fill}" stroke="${stroke}" stroke-width="3"/></svg>`;
+}
+
+function selectChoice(btn, val) {
+  selectedChoice = val;
+  document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+// === 7. 정답 확인, 힌트, 오답 재도전 ===
+document.getElementById('btnHint').addEventListener('click', () => {
+  const prob = PROBLEMS[curUnit][curLv - 1];
+  const hintBox = document.getElementById('hintBox');
+  const idx = Math.min(hintStep, prob.hints.length - 1);
+  hintBox.textContent = `힌트 ${idx + 1}: ${prob.hints[idx]}`;
+  hintBox.style.display = 'block';
+  hintStep++;
+});
+
+document.getElementById('btnCheck').addEventListener('click', () => {
+  const prob = PROBLEMS[curUnit][curLv - 1];
+  const fb = document.getElementById('feedbackBox');
+  let isCorrect = false;
+
+  if (curUnit === 'move') {
+    const norm = arr => arr.map(p => `${p[0]},${p[1]}`).sort().join('|');
+    isCorrect = norm(moveBlocks) === norm(prob.target);
+  } else {
+    if (!selectedChoice) {
+      fb.className = 'feedback-box no';
+      fb.textContent = '먼저 답을 하나 선택해 주세요.';
+      return;
+    }
+    isCorrect = selectedChoice === prob.answer;
+  }
+
+  state.attempts[curUnit].total++;
+  if (isCorrect) {
+    state.attempts[curUnit].ok++;
+    state.cleared[`${curUnit}_${curLv}`] = true;
+    state.wrongQueue = state.wrongQueue.filter(w => !(w.unitId === curUnit && w.lv === curLv));
+    fb.className = 'feedback-box ok';
+    fb.textContent = '정확해요! 별 1개를 얻었습니다. 다음 레벨로 넘어가 볼까요?';
+  } else {
+    if (!state.wrongQueue.some(w => w.unitId === curUnit && w.lv === curLv)) {
+      state.wrongQueue.push({ unitId: curUnit, lv: curLv });
+    }
+    fb.className = 'feedback-box no';
+    fb.textContent = '조금 달라요. 힌트를 보거나 다시 한 번 생각해 볼까요?';
+  }
+  saveState();
+});
+
+function renderWrongList() {
+  const box = document.getElementById('wrongList');
+  if (state.wrongQueue.length === 0) {
+    box.innerHTML = '<p style="color:var(--text-muted); font-size:14px;">현재 다시 풀 오답 문제가 없습니다.</p>';
+    return;
+  }
+  box.innerHTML = state.wrongQueue.map(item => {
+    const u = UNITS.find(x => x.id === item.unitId);
+    return `<div class="wrong-item">
+      <div><strong>${u.title}</strong> · Lv.${item.lv}</div>
+      <button class="back-btn" onclick="startProblem('${item.unitId}', ${item.lv})">다시 풀기</button>
+    </div>`;
+  }).join('');
+}
+
+function renderParentReport() {
+  const clearedTotal = Object.keys(state.cleared).length;
+  let totalOk = 0, totalTry = 0;
+  Object.values(state.attempts).forEach(a => { totalOk += a.ok; totalTry += a.total; });
+  const acc = totalTry ? Math.round((totalOk / totalTry) * 100) : 0;
+
+  document.getElementById('pStars').textContent = clearedTotal;
+  document.getElementById('pAcc').textContent = `${acc}%`;
+  document.getElementById('pCleared').textContent = `${clearedTotal}/20`;
+
+  const tbody = document.getElementById('parentTableBody');
+  tbody.innerHTML = UNITS.map(u => {
+    let lvDone = 0;
+    for (let i = 1; i <= 5; i++) if (state.cleared[`${u.id}_${i}`]) lvDone++;
+    const att = state.attempts[u.id];
+    const status = lvDone === 5 ? '완료' : (lvDone > 0 ? '진행 중' : '미시작');
+    return `<tr>
+      <td>${u.title}</td>
+      <td>${lvDone} / 5</td>
+      <td>${att.ok} / ${att.total}</td>
+      <td>${status}</td>
+    </tr>`;
+  }).join('');
+}
+
+// === 8. 테마, 내비게이션, 스와이프 이벤트 ===
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+document.getElementById('btnBackHome').addEventListener('click', () => switchTab('home'));
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeToggle').textContent = isDark ? '다크 모드' : '라이트 모드';
+  if (curUnit === 'move') drawGrid(PROBLEMS.move[curLv - 1].target);
+});
+
+document.getElementById('btnResetData').addEventListener('click', () => {
+  if (confirm('모든 학습 기록을 초기화할까요?')) {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+});
+
+// 스와이프로 이전/다음 레벨 이동
+let touchStartX = 0;
+const qCard = document.getElementById('questionCard');
+qCard.addEventListener('touchstart', e => {
+  if (e.target.id === 'moveCanvas') return;
+  touchStartX = e.touches[0].clientX;
+});
+qCard.addEventListener('touchend', e => {
+  if (e.target.id === 'moveCanvas' || !curUnit) return;
+  const diff = e.changedTouches[0].clientX - touchStartX;
+  if (diff < -60 && curLv < 5) startProblem(curUnit, curLv + 1);
+  if (diff > 60 && curLv > 1) startProblem(curUnit, curLv - 1);
+});
+
+// 초기 실행
+updateHeaderStats();
+renderHome();
+</script>
+</body>
+</html>

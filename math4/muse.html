@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뭉이의 수학 섬 — 초4 수학 놀이</title>
+<style>
+:root{
+  --bg:#f6f7f4; --card:#ffffff; --ink:#26302b; --sub:#6b7770;
+  --line:#e2e7e1; --accent:#5b9a7d; --accent-soft:#e3f0e8;
+  --sun:#e8b64c; --sun-soft:#fbf0d3; --sky:#7aa7c7; --sky-soft:#e6eff6;
+  --berry:#c97b84; --berry-soft:#f7e8ea; --grape:#9a8ac2; --grape-soft:#edeaf6;
+  --good:#4c9468; --bad:#c96a5e; --shadow:0 6px 20px rgba(38,48,43,.08);
+  --radius:20px; --tap:60px;
+}
+body.dark{
+  --bg:#1c2220; --card:#262e2a; --ink:#edf2ee; --sub:#a7b3ab;
+  --line:#39423d; --accent:#7fbc9c; --accent-soft:#2c3d34;
+  --sun-soft:#3d3520; --sky-soft:#2a3742; --berry-soft:#3d2c2f; --grape-soft:#332f42;
+  --shadow:0 6px 20px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:Pretendard,"Pretendard Variable",-apple-system,"Segoe UI",
+    "Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.5;
+  transition:background .25s,color .25s;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 48px}
+
+/* ---------- 상단 바 ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-right:auto}
+.logo small{display:block;font-size:12px;font-weight:600;color:var(--sub)}
+.pill{display:flex;align-items:center;gap:6px;background:var(--card);
+  border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;
+  font-weight:800;font-size:15px;min-height:44px}
+.pill .ic{font-size:16px}
+.icon-btn{width:44px;height:44px;border-radius:50%;background:var(--card);
+  border:1.5px solid var(--line);font-size:18px;display:grid;place-items:center}
+
+/* ---------- 캐릭터 ---------- */
+.hero{display:flex;gap:16px;align-items:center;background:var(--card);
+  border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow)}
+.hero .char{flex:0 0 104px}
+.bubble{position:relative;background:var(--accent-soft);border-radius:16px;
+  padding:14px 16px;font-size:17px;font-weight:700;flex:1}
+.bubble::before{content:"";position:absolute;left:-8px;top:34px;
+  border:8px solid transparent;border-right-color:var(--accent-soft);border-left:0}
+.bubble small{display:block;font-weight:600;color:var(--sub);font-size:13px;margin-top:4px}
+.char .body{transition:transform .3s}
+.char.happy .body{animation:hop .55s ease}
+.char.sad .body{animation:tilt .5s ease}
+@keyframes hop{30%{transform:translateY(-10px)}60%{transform:translateY(2px)}}
+@keyframes tilt{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+
+/* ---------- 미션 맵 ---------- */
+.section-title{font-size:16px;font-weight:800;margin:26px 2px 12px}
+.section-title span{color:var(--sub);font-weight:600;font-size:13px;margin-left:6px}
+.map{position:relative;display:grid;gap:14px}
+.map::before{content:"";position:absolute;left:37px;top:30px;bottom:30px;
+  border-left:3px dashed var(--line)}
+.mission{position:relative;display:flex;gap:14px;align-items:center;text-align:left;
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);width:100%;min-height:96px;
+  transition:transform .15s}
+.mission:active{transform:scale(.985)}
+.mission .node{flex:0 0 46px;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;font-size:22px;font-weight:800;z-index:1;
+  border:3px solid var(--card)}
+.mission h3{margin:0 0 2px;font-size:18px;letter-spacing:-.01em}
+.mission p{margin:0;color:var(--sub);font-size:14px;font-weight:600}
+.mission .meta{margin-left:auto;text-align:right;flex:0 0 auto}
+.stars{font-size:16px;letter-spacing:2px;color:var(--sun)}
+.stars .off{color:var(--line)}
+.mission .go{font-size:13px;font-weight:800;color:var(--accent);margin-top:4px}
+.c1 .node{background:var(--accent-soft)} .c2 .node{background:var(--sky-soft)}
+.c3 .node{background:var(--sun-soft)}   .c4 .node{background:var(--grape-soft)}
+
+/* ---------- 스탬프 북 ---------- */
+.stampbook{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stamp{background:var(--card);border:1.5px dashed var(--line);
+  border-radius:16px;padding:14px 6px;text-align:center;color:var(--sub)}
+.stamp .mark{font-size:30px;line-height:1.2;filter:grayscale(1);opacity:.3}
+.stamp .name{font-size:12px;font-weight:700;margin-top:4px}
+.stamp.got{border-style:solid;color:var(--ink)}
+.stamp.got .mark{filter:none;opacity:1;animation:stampIn .45s ease}
+@keyframes stampIn{0%{transform:scale(2.2) rotate(-14deg);opacity:0}
+  60%{transform:scale(.92) rotate(3deg)}100%{transform:scale(1)}}
+
+/* ---------- 플레이 화면 ---------- */
+.play-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back-btn{min-height:48px;padding:0 16px;border-radius:999px;background:var(--card);
+  border:1.5px solid var(--line);font-weight:800;font-size:15px}
+.play-title{font-size:18px;font-weight:800;margin-right:auto}
+.combo{font-weight:800;color:var(--berry);font-size:15px;min-width:76px;text-align:right}
+.combo.pop{animation:pop .4s ease}
+@keyframes pop{40%{transform:scale(1.25)}}
+.progress{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:999px;
+  transition:width .45s ease}
+.qcard{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px 18px}
+.qstep{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.04em}
+.qtext{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:6px 0 4px}
+.qsub{color:var(--sub);font-weight:600;font-size:14px;margin:0 0 8px}
+.stage{display:grid;place-items:center;padding:14px 0 6px;min-height:190px}
+.stage svg{max-width:100%;height:auto}
+
+/* ---------- 선택지·버튼 ---------- */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.choice{min-height:var(--tap);border-radius:16px;border:2px solid var(--line);
+  background:var(--bg);font-size:19px;font-weight:800;padding:10px;
+  transition:transform .12s,border-color .12s,background .12s}
+.choice:active{transform:scale(.97)}
+.choice.correct{border-color:var(--good);background:var(--accent-soft);color:var(--good)}
+.choice.wrong{border-color:var(--bad);background:var(--berry-soft);color:var(--bad);
+  animation:shake .4s ease}
+.choice:disabled{opacity:.55}
+.choice.correct:disabled,.choice.wrong:disabled{opacity:1}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.controls{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.ctl{flex:1;min-width:130px;min-height:var(--tap);border-radius:16px;
+  border:2px solid var(--line);background:var(--bg);
+  font-size:17px;font-weight:800;padding:10px}
+.ctl:active{transform:scale(.97)}
+.ctl.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.ctl:disabled{opacity:.45}
+.feedback{min-height:52px;display:flex;align-items:center;gap:10px;
+  margin-top:14px;font-weight:800;font-size:16px}
+.feedback .face{font-size:26px}
+.feedback.good{color:var(--good)} .feedback.bad{color:var(--bad)}
+.hint-box{display:none;background:var(--sun-soft);border-radius:14px;
+  padding:12px 16px;font-weight:700;margin-top:12px;font-size:15px}
+.hint-box.show{display:block}
+.swipe-note{text-align:center;color:var(--sub);font-size:13px;font-weight:600;margin-top:14px}
+
+/* 격자 도형 */
+.grid-svg{touch-action:none;user-select:none}
+.grid-svg .cell{fill:none;stroke:var(--line);stroke-width:1.5}
+.grid-svg .target{fill:var(--sky-soft);stroke:var(--sky);
+  stroke-width:2.5;stroke-dasharray:6 4}
+.grid-svg .piece{fill:var(--accent);stroke:var(--card);stroke-width:2;cursor:grab}
+.grid-svg .piece:active{cursor:grabbing}
+.grid-svg.solved .piece{fill:var(--sun)}
+
+/* ---------- 결과 모달 ---------- */
+.overlay{position:fixed;inset:0;background:rgba(20,26,23,.5);
+  display:none;place-items:center;padding:20px;z-index:50}
+.overlay.show{display:grid}
+.modal{background:var(--card);border-radius:24px;padding:28px 24px;
+  max-width:400px;width:100%;text-align:center;box-shadow:var(--shadow);
+  animation:rise .35s ease}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+.modal h2{margin:8px 0 4px;font-size:24px}
+.modal p{color:var(--sub);font-weight:600;margin:4px 0}
+.modal .big-stars{font-size:44px;letter-spacing:8px;color:var(--sun)}
+.modal .big-stars .off{color:var(--line)}
+.modal .big-stamp{font-size:64px;line-height:1.25;animation:stampIn .5s ease}
+.modal .row{display:flex;gap:12px;margin-top:20px}
+.confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:60;
+  border-radius:3px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.7}}
+
+@media (max-width:560px){
+  .hero .char{flex-basis:84px}
+  .bubble{font-size:16px}
+  .qtext{font-size:19px}
+  .choice{font-size:17px}
+  .logo{font-size:18px}
+}
+@media (min-width:700px){
+  .map{grid-template-columns:1fr 1fr}
+  .map::before{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<script>
+"use strict";
+const store={
+  load(){try{return JSON.parse(localStorage.getItem("moong-math"))||{}}catch(e){return{}}},
+  save(v){try{localStorage.setItem("moong-math",JSON.stringify(v))}catch(e){}}
+};
+let saved=Object.assign({stars:{},stamps:{},points:0},store.load());
+
+/* 캐릭터 '뭉이' — 표정은 mood로 교체 */
+function charSVG(mood,size){
+  const mouth = mood==="happy"
+    ? '<path d="M42 66 Q50 74 58 66" fill="none" stroke="#26302b" stroke-width="3" stroke-linecap="round"/>'
+    : mood==="sad"
+    ? '<path d="M43 70 Q50 64 57 70" fill="none" stroke="#26302b" stroke-width="3" stroke-linecap="round"/>'
+    : '<path d="M44 67 Q50 71 56 67" fill="none" stroke="#26302b" stroke-width="3" stroke-linecap="round"/>';
+  const eyes = mood==="happy"
+    ? '<path d="M33 52 Q38 46 43 52M57 52 Q62 46 67 52" fill="none" stroke="#26302b" stroke-width="3" stroke-linecap="round"/>'
+    : '<circle cx="38" cy="52" r="3.4" fill="#26302b"/><circle cx="62" cy="52" r="3.4" fill="#26302b"/>';
+  return `<svg class="char" width="${size||104}" height="${size||104}" viewBox="0 0 100 100" aria-hidden="true">
+    <g class="body">
+      <circle cx="26" cy="24" r="11" fill="#a8cbb5"/><circle cx="74" cy="24" r="11" fill="#a8cbb5"/>
+      <circle cx="26" cy="24" r="5" fill="#f7e8ea"/><circle cx="74" cy="24" r="5" fill="#f7e8ea"/>
+      <circle cx="50" cy="56" r="36" fill="#cfe4d6"/>
+      <ellipse cx="50" cy="76" rx="17" ry="12" fill="#ffffff" opacity=".75"/>
+      <circle cx="29" cy="63" r="6" fill="#f2c4c9" opacity=".8"/>
+      <circle cx="71" cy="63" r="6" fill="#f2c4c9" opacity=".8"/>
+      ${eyes}${mouth}
+      <path d="M50 20 q3-9 12-9" fill="none" stroke="#5b9a7d" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="64" cy="11" r="4.5" fill="#e8b64c"/>
+    </g></svg>`;
+}
+
+const UNITS=[
+ {id:"move", cls:"c1", icon:"🧩", stamp:"🧩", name:"도형 옮기기 섬",
+  desc:"밀기 · 뒤집기 · 돌리기로 도형 맞추기"},
+ {id:"shape", cls:"c2", icon:"📐", stamp:"📐", name:"각도와 도형 섬",
+  desc:"예각·직각·둔각, 삼각형·사각형 나누기"},
+ {id:"frac", cls:"c3", icon:"🍕", stamp:"🍕", name:"분수와 소수 섬",
+  desc:"그림으로 보고 더하고 빼기"},
+ {id:"rule", cls:"c4", icon:"🔢", stamp:"🔢", name:"규칙 찾기 섬",
+  desc:"수 배열에서 숨은 규칙 찾기"}
+];
+
+/* 그림 도우미 (인라인 SVG) */
+const S=(inner,w)=>`<svg width="${w||280}" height="180" viewBox="0 0 280 180" role="img">${inner}</svg>`;
+const angleSVG=deg=>{
+  const r=105,a=deg*Math.PI/180,x=60+r*Math.cos(-a),y=150+r*Math.sin(-a);
+  const arcR=42,ax=60+arcR*Math.cos(-a),ay=150+arcR*Math.sin(-a);
+  const sq=deg===90?`<path d="M88 150 V122 H60" fill="none" stroke="var(--berry)" stroke-width="3"/>`
+    :`<path d="M${60+arcR} 150 A${arcR} ${arcR} 0 0 0 ${ax} ${ay}" fill="none" stroke="var(--berry)" stroke-width="3"/>`;
+  return S(`<line x1="60" y1="150" x2="240" y2="150" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+    <line x1="60" y1="150" x2="${x}" y2="${y}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+    ${sq}<circle cx="60" cy="150" r="6" fill="var(--berry)"/>`);
+};
+const polySVG=(pts,fill)=>S(`<polygon points="${pts}" fill="${fill||"var(--sky-soft)"}"
+  stroke="var(--sky)" stroke-width="4" stroke-linejoin="round"/>`);
+const barSVG=(parts,filled,label)=>{
+  const w=240/parts;let cells="";
+  for(let i=0;i<parts;i++)cells+=`<rect x="${20+i*w}" y="60" width="${w}" height="56"
+    fill="${i<filled?"var(--sun)":"var(--card)"}" stroke="var(--ink)" stroke-width="2.5"/>`;
+  return S(cells+(label?`<text x="140" y="150" text-anchor="middle" font-size="20"
+    font-weight="800" fill="var(--ink)">${label}</text>`:""));
+};
+const seqSVG=items=>{const w=Math.min(50,264/items.length),gap=(280-w*items.length)/(items.length+1);
+  return S(items.map((t,i)=>{const x=gap+i*(w+gap);
+  return `<rect x="${x}" y="58" width="${w}" height="58" rx="12"
+    fill="${t==="?"?"var(--sun-soft)":"var(--grape-soft)"}"
+    stroke="${t==="?"?"var(--sun)":"var(--grape)"}" stroke-width="3"/>
+    <text x="${x+w/2}" y="97" text-anchor="middle" font-size="${w<46?20:24}" font-weight="800"
+    fill="var(--ink)">${t}</text>`;}).join(""),280);};
+
+/* 선택형 문제: 각도·도형 / 분수·소수 / 규칙 */
+const QUESTIONS={
+shape:[
+ {q:"이 각은 어떤 각일까요?",sub:"직각(90°)보다 작은지, 큰지 봐요.",
+  visual:()=>angleSVG(50),choices:["예각","직각","둔각","평각"],answer:0,
+  hints:["직각은 책 모서리처럼 반듯한 각이에요.","이 각은 직각보다 좁게 벌어졌어요."],
+  explain:"90°보다 작은 각은 예각이에요."},
+ {q:"이 각은 어떤 각일까요?",sub:"모서리 표시를 봐요.",
+  visual:()=>angleSVG(90),choices:["예각","직각","둔각","평각"],answer:1,
+  hints:["작은 네모 표시가 있어요.","네모 표시는 90°라는 뜻이에요."],
+  explain:"90°인 각은 직각이에요."},
+ {q:"이 각은 어떤 각일까요?",sub:"직각과 비교해 봐요.",
+  visual:()=>angleSVG(130),choices:["예각","직각","둔각","평각"],answer:2,
+  hints:["직각보다 더 넓게 벌어졌어요.","90°보다 크고 180°보다 작아요."],
+  explain:"90°보다 크고 180°보다 작은 각은 둔각이에요."},
+ {q:"이 삼각형의 이름은 무엇일까요?",sub:"두 변의 길이가 같아요.",
+  visual:()=>polySVG("140,25 55,150 225,150"),
+  choices:["정삼각형","이등변삼각형","직각삼각형","둔각삼각형"],answer:1,
+  hints:["양쪽 변 길이가 똑같아요.","길이가 같은 변이 두 개예요."],
+  explain:"두 변의 길이가 같은 삼각형은 이등변삼각형이에요."},
+ {q:"이 사각형의 이름은 무엇일까요?",sub:"마주 보는 변이 서로 평행해요.",
+  visual:()=>polySVG("80,40 235,40 200,145 45,145","var(--accent-soft)"),
+  choices:["정사각형","사다리꼴","평행사변형","마름모"],answer:2,
+  hints:["위아래 변이 평행해요.","양옆 변도 평행해요."],
+  explain:"마주 보는 두 쌍의 변이 평행한 사각형은 평행사변형이에요."}
+],
+frac:[
+ {q:"색칠한 부분은 전체의 얼마일까요?",sub:"똑같이 나눈 칸을 세어 봐요.",
+  visual:()=>barSVG(4,3),choices:["1/4","2/4","3/4","4/4"],answer:2,
+  hints:["전체를 4칸으로 나눴어요.","색칠한 칸은 3칸이에요."],
+  explain:"4칸 중 3칸이라서 3/4이에요."},
+ {q:"1/4 + 2/4 = ?",sub:"분모가 같으면 분자끼리 더해요.",
+  visual:()=>barSVG(4,1,"1/4")+barSVG(4,2,"2/4"),
+  choices:["2/4","3/4","3/8","1"],answer:1,
+  hints:["칸 크기가 같아요. 색칠한 칸을 모두 세어 봐요.","1칸 + 2칸 = 3칸이에요."],
+  explain:"1/4 + 2/4 = 3/4이에요."},
+ {q:"색칠한 부분은 소수로 얼마일까요?",sub:"10칸 중 몇 칸인지 봐요.",
+  visual:()=>barSVG(10,7),choices:["0.3","0.7","7.0","0.07"],answer:1,
+  hints:["전체를 10칸으로 나눴어요.","7칸이면 0.7이에요."],
+  explain:"10칸 중 7칸은 0.7이에요."},
+ {q:"0.3 + 0.5 = ?",sub:"소수점 자리를 맞춰 더해요.",
+  visual:()=>barSVG(10,3,"0.3")+barSVG(10,5,"0.5"),
+  choices:["0.35","0.8","1.8","0.2"],answer:1,
+  hints:["3칸 + 5칸을 생각해 봐요.","모두 8칸, 즉 0.8이에요."],
+  explain:"0.3 + 0.5 = 0.8이에요."},
+ {q:"1/2을 소수로 나타내면 얼마일까요?",sub:"절반은 소수로 어떻게 쓸까요?",
+  visual:()=>barSVG(2,1,"1/2"),choices:["0.2","0.5","1.2","0.12"],answer:1,
+  hints:["10칸 중 절반은 5칸이에요.","5칸은 0.5예요."],
+  explain:"1/2 = 0.5예요."}
+],
+rule:[
+ {q:"다음에 올 수는 무엇일까요?",sub:"수가 어떻게 변하는지 봐요.",
+  visual:()=>seqSVG([3,6,9,12,"?"]),choices:["13","14","15","16"],answer:2,
+  hints:["3에서 6으로, 얼마 늘었나요?","3씩 커지고 있어요."],
+  explain:"3씩 커지는 규칙이라 다음은 15예요."},
+ {q:"다음에 올 수는 무엇일까요?",sub:"수가 어떻게 변하는지 봐요.",
+  visual:()=>seqSVG([20,18,16,14,"?"]),choices:["10","11","12","13"],answer:2,
+  hints:["20에서 18로, 얼마 줄었나요?","2씩 작아지고 있어요."],
+  explain:"2씩 작아지는 규칙이라 다음은 12예요."},
+ {q:"다음에 올 수는 무엇일까요?",sub:"더하기가 아닐 수도 있어요.",
+  visual:()=>seqSVG([2,4,8,16,"?"]),choices:["20","24","32","18"],answer:2,
+  hints:["2가 4가 됐어요. 몇 배가 됐나요?","2배씩 커지고 있어요."],
+  explain:"2배씩 커지는 규칙이라 다음은 32예요."},
+ {q:"다음에 올 모양은 무엇일까요?",sub:"모양이 번갈아 나와요.",
+  visual:()=>seqSVG(["●","▲","●","▲","?"]),choices:["●","▲","■","★"],answer:0,
+  hints:["동그라미, 세모 순서가 반복돼요.","세모 다음은 동그라미예요."],
+  explain:"●와 ▲가 번갈아 나오는 규칙이라 다음은 ●예요."},
+ {q:"다음에 올 수는 무엇일까요?",sub:"늘어나는 크기가 변해요.",
+  visual:()=>seqSVG([1,2,4,7,11,"?"]),choices:["14","15","16","17"],answer:2,
+  hints:["+1, +2, +3, +4 순서로 늘었어요.","다음에는 +5를 해요."],
+  explain:"늘어나는 수가 1씩 커져서 11+5=16이에요."}
+]};
+
+/* 도형 이동: L자 도형 4칸, 격자 6×6 */
+const BASE=[[0,0],[1,0],[0,1],[0,2]];
+const MOVE_STAGES=[
+ {title:"밀어서 맞추기",q:"도형을 끌어서 점선 자리에 맞춰 봐요.",
+  sub:"모양은 그대로, 자리만 옮기면 돼요. (밀기)",
+  start:{x:0,y:0,rot:0,flip:false},target:{x:3,y:2,rot:0,flip:false},
+  hints:["도형을 손가락으로 끌 수 있어요.","오른쪽으로 3칸, 아래로 2칸 밀어 봐요."]},
+ {title:"뒤집어서 맞추기",q:"뒤집기 버튼을 눌러 모양을 바꿔 봐요.",
+  sub:"거울에 비친 것처럼 좌우가 바뀌어요. (뒤집기)",
+  start:{x:0,y:1,rot:0,flip:false},target:{x:4,y:1,rot:0,flip:true},
+  hints:["지금 모양으로는 점선에 안 맞아요.","뒤집기를 한 번 누르고 끌어 봐요."]},
+ {title:"돌려서 맞추기",q:"돌리기 버튼으로 도형을 돌려 봐요.",
+  sub:"한 번 누르면 90°씩 돌아가요. (돌리기)",
+  start:{x:0,y:2,rot:0,flip:false},target:{x:3,y:1,rot:1,flip:false},
+  hints:["도형이 누워 있는 모양이에요.","돌리기를 한 번 누르고 끌어 봐요."]},
+ {title:"뒤집고 돌리기",q:"뒤집기와 돌리기를 함께 써 봐요.",
+  sub:"두 가지를 모두 써야 맞는 자리예요.",
+  start:{x:0,y:0,rot:0,flip:false},target:{x:4,y:4,rot:2,flip:true},
+  hints:["먼저 뒤집어 보세요.","뒤집은 뒤 돌리기를 두 번 눌러 봐요."]}
+];
+function transformCells(t){
+  return BASE.map(([x,y])=>{
+    if(t.flip)x=-x;
+    for(let i=0;i<t.rot;i++){const nx=-y,ny=x;x=nx;y=ny;}
+    return [x+t.x,y+t.y];
+  });
+}
+const cellKey=cells=>cells.map(c=>c.join(",")).sort().join("|");
+
+/* ---------- 공통 상태 ---------- */
+const app=document.getElementById("app");
+let view="home",unit=null,qIndex=0,combo=0,mistakes=0,hintStep=0,solved=false;
+let piece=null; /* 도형 이동 현재 상태 */
+const totalStars=()=>Object.values(saved.stars).reduce((a,b)=>a+b,0);
+const starStr=n=>[1,2,3].map(i=>
+  `<span class="${i<=n?"":"off"}">★</span>`).join("");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function topbar(){
+  return `<div class="topbar">
+    <div class="logo">뭉이의 수학 섬<small>초등학교 4학년 수학 놀이</small></div>
+    <div class="pill" aria-label="모은 별"><span class="ic">⭐</span>${totalStars()}</div>
+    <div class="pill" aria-label="점수"><span class="ic">🪙</span>${saved.points}</div>
+    <button class="icon-btn" id="darkBtn" aria-label="어두운 화면 켜기 끄기">🌙</button>
+  </div>`;
+}
+function bindTopbar(){
+  document.getElementById("darkBtn").onclick=()=>{
+    document.body.classList.toggle("dark");
+    document.getElementById("darkBtn").textContent=
+      document.body.classList.contains("dark")?"☀️":"🌙";
+  };
+}
+
+/* ---------- 홈: 미션 맵 + 스탬프 북 ---------- */
+function renderHome(){
+  view="home";
+  const cleared=UNITS.filter(u=>saved.stamps[u.id]).length;
+  const msg=cleared===0?"안녕! 나는 뭉이야. 섬을 골라서 같이 놀자."
+    :cleared<4?`벌써 섬 ${cleared}개를 끝냈네. 다음 섬으로 가 볼까?`
+    :"네 섬을 모두 끝냈어. 별을 더 모아 볼까?";
+  app.innerHTML=topbar()+`
+  <section class="hero">
+    <div id="heroChar">${charSVG("idle",104)}</div>
+    <div class="bubble">${msg}
+      <small>문제를 맞히면 별과 스탬프를 받아요. 연속으로 맞히면 콤보 점수가 붙어요.</small>
+    </div>
+  </section>
+  <h2 class="section-title">미션 맵<span>섬을 눌러서 시작해요</span></h2>
+  <div class="map">${UNITS.map(u=>`
+    <button class="mission ${u.cls}" data-unit="${u.id}">
+      <span class="node">${u.icon}</span>
+      <span><h3>${u.name}</h3><p>${u.desc}</p></span>
+      <span class="meta"><span class="stars">${starStr(saved.stars[u.id]||0)}</span>
+      <div class="go">${saved.stamps[u.id]?"다시 놀기 →":"시작하기 →"}</div></span>
+    </button>`).join("")}
+  </div>
+  <h2 class="section-title">스탬프 북<span>섬을 끝내면 스탬프를 받아요</span></h2>
+  <div class="stampbook">${UNITS.map(u=>`
+    <div class="stamp ${saved.stamps[u.id]?"got":""}">
+      <div class="mark">${u.stamp}</div>
+      <div class="name">${u.name.replace(" 섬","")}</div>
+    </div>`).join("")}
+  </div>`;
+  bindTopbar();
+  app.querySelectorAll("[data-unit]").forEach(b=>
+    b.onclick=()=>startUnit(b.dataset.unit));
+}
+
+function startUnit(id){
+  unit=UNITS.find(u=>u.id===id);
+  qIndex=0;combo=0;mistakes=0;
+  renderQuestion();
+}
+const qTotal=()=>unit.id==="move"?MOVE_STAGES.length:QUESTIONS[unit.id].length;
+
+function playHead(){
+  return topbar()+`
+  <div class="play-head">
+    <button class="back-btn" id="backBtn">← 지도로</button>
+    <div class="play-title">${unit.icon} ${unit.name}</div>
+    <div class="combo" id="combo">${combo>=2?`🔥 ${combo} 콤보`:""}</div>
+  </div>
+  <div class="progress" aria-hidden="true">
+    <i style="width:${(qIndex)/qTotal()*100}%"></i></div>`;
+}
+function bindPlayHead(){
+  bindTopbar();
+  document.getElementById("backBtn").onclick=renderHome;
+}
+
+function renderQuestion(){
+  view="play";hintStep=0;solved=false;
+  if(unit.id==="move")renderMove();else renderChoice();
+  bindSwipe();
+}
+function feedbackHTML(){
+  return `<div class="hint-box" id="hintBox"></div>
+  <div class="feedback" id="feedback">
+    <span class="face" id="fbFace">${charSVG("idle",44)}</span>
+    <span id="fbText">천천히 봐도 괜찮아요.</span></div>
+  <div class="controls">
+    <button class="ctl" id="hintBtn">💡 힌트 보기</button>
+    <button class="ctl primary" id="nextBtn" disabled>
+      ${qIndex+1>=qTotal()?"섬 끝내기 🏁":"다음 문제 →"}</button>
+  </div>
+  <p class="swipe-note">맞힌 뒤에는 왼쪽으로 밀어서 다음 문제로 갈 수 있어요.</p>`;
+}
+function setFeedback(mood,text,cls){
+  const fb=document.getElementById("feedback");
+  fb.className="feedback "+(cls||"");
+  document.getElementById("fbFace").innerHTML=charSVG(mood,44);
+  document.getElementById("fbText").textContent=text;
+  const svg=fb.querySelector(".char");
+  if(svg)svg.classList.add(mood==="happy"?"happy":mood==="sad"?"sad":"");
+}
+function bindHint(hints){
+  document.getElementById("hintBtn").onclick=()=>{
+    const box=document.getElementById("hintBox");
+    if(hintStep<hints.length){
+      box.textContent="💡 "+hints[hintStep];hintStep++;
+      box.classList.add("show");
+      if(hintStep>=hints.length)
+        document.getElementById("hintBtn").textContent="힌트 끝";
+    }
+  };
+}
+function onCorrect(explain){
+  solved=true;combo++;
+  const gained=10+(combo>=2?(combo-1)*2:0);
+  saved.points+=gained;store.save(saved);
+  const comboEl=document.getElementById("combo");
+  if(comboEl){comboEl.textContent=combo>=2?`🔥 ${combo} 콤보`:"";
+    comboEl.classList.remove("pop");void comboEl.offsetWidth;
+    comboEl.classList.add("pop");}
+  setFeedback("happy",
+    `맞았어요! +${gained}점${combo>=2?` · ${combo}번 연속 정답`:""} ${explain||""}`,
+    "good");
+  document.getElementById("nextBtn").disabled=false;
+  burst();
+}
+function onWrong(){
+  combo=0;mistakes++;
+  const comboEl=document.getElementById("combo");
+  if(comboEl)comboEl.textContent="";
+  setFeedback("sad","아쉬워요. 한 번 더 살펴볼까요? 힌트를 봐도 돼요.","bad");
+}
+function bindNext(){
+  document.getElementById("nextBtn").onclick=goNext;
+}
+function goNext(){
+  if(!solved)return;
+  if(qIndex+1>=qTotal())finishUnit();
+  else{qIndex++;renderQuestion();}
+}
+function bindSwipe(){
+  let sx=null,sy=null;
+  const card=app.querySelector(".qcard");
+  if(!card)return;
+  card.addEventListener("touchstart",e=>{
+    if(e.target.closest(".grid-svg"))return;
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+  },{passive:true});
+  card.addEventListener("touchend",e=>{
+    if(sx===null)return;
+    const dx=e.changedTouches[0].clientX-sx;
+    const dy=e.changedTouches[0].clientY-sy;
+    sx=null;
+    if(dx<-70&&Math.abs(dy)<60&&solved)goNext();
+  },{passive:true});
+}
+
+/* ---------- 선택형 문제 화면 ---------- */
+function renderChoice(){
+  const item=QUESTIONS[unit.id][qIndex];
+  app.innerHTML=playHead()+`
+  <section class="qcard">
+    <div class="qstep">문제 ${qIndex+1} / ${qTotal()}</div>
+    <div class="qtext">${esc(item.q)}</div>
+    <p class="qsub">${esc(item.sub)}</p>
+    <div class="stage">${item.visual()}</div>
+    <div class="choices">${item.choices.map((c,i)=>
+      `<button class="choice" data-i="${i}">${esc(c)}</button>`).join("")}
+    </div>
+    ${feedbackHTML()}
+  </section>`;
+  bindPlayHead();bindHint(item.hints);bindNext();
+  app.querySelectorAll(".choice").forEach(btn=>{
+    btn.onclick=()=>{
+      if(solved)return;
+      const i=+btn.dataset.i;
+      if(i===item.answer){
+        btn.classList.add("correct");
+        app.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+        onCorrect(item.explain);
+      }else{
+        btn.classList.add("wrong");btn.disabled=true;
+        onWrong();
+      }
+    };
+  });
+}
+
+/* ---------- 도형 이동 화면 (드래그·뒤집기·돌리기) ---------- */
+const CELL=52,GRID=6;
+function gridSVG(stage){
+  let cells="";
+  for(let y=0;y<GRID;y++)for(let x=0;x<GRID;x++)
+    cells+=`<rect class="cell" x="${x*CELL}" y="${y*CELL}"
+      width="${CELL}" height="${CELL}"/>`;
+  const target=transformCells(stage.target).map(([x,y])=>
+    `<rect class="target" x="${x*CELL+3}" y="${y*CELL+3}"
+      width="${CELL-6}" height="${CELL-6}" rx="9"/>`).join("");
+  return `<svg class="grid-svg" id="gridSvg" width="${GRID*CELL}"
+    height="${GRID*CELL}" viewBox="0 0 ${GRID*CELL} ${GRID*CELL}"
+    role="img" aria-label="도형을 끌어 옮기는 격자판">
+    ${cells}${target}<g id="pieceG"></g></svg>`;
+}
+function drawPiece(){
+  const g=document.getElementById("pieceG");
+  if(!g)return;
+  g.innerHTML=transformCells(piece).map(([x,y])=>
+    `<rect class="piece" x="${x*CELL+3}" y="${y*CELL+3}"
+      width="${CELL-6}" height="${CELL-6}" rx="9"/>`).join("");
+}
+function clampPiece(){
+  const cells=transformCells(piece);
+  const xs=cells.map(c=>c[0]),ys=cells.map(c=>c[1]);
+  if(Math.min(...xs)<0)piece.x-=Math.min(...xs);
+  if(Math.min(...ys)<0)piece.y-=Math.min(...ys);
+  const c2=transformCells(piece);
+  const mx=Math.max(...c2.map(c=>c[0])),my=Math.max(...c2.map(c=>c[1]));
+  if(mx>=GRID)piece.x-=mx-(GRID-1);
+  if(my>=GRID)piece.y-=my-(GRID-1);
+}
+function checkMove(stage){
+  if(solved)return;
+  if(cellKey(transformCells(piece))===cellKey(transformCells(stage.target))){
+    document.getElementById("gridSvg").classList.add("solved");
+    document.getElementById("flipBtn").disabled=true;
+    document.getElementById("rotBtn").disabled=true;
+    onCorrect("점선 자리와 딱 맞았어요.");
+  }
+}
+
+function renderMove(){
+  const stage=MOVE_STAGES[qIndex];
+  piece=Object.assign({},stage.start);
+  app.innerHTML=playHead()+`
+  <section class="qcard">
+    <div class="qstep">미션 ${qIndex+1} / ${qTotal()} · ${esc(stage.title)}</div>
+    <div class="qtext">${esc(stage.q)}</div>
+    <p class="qsub">${esc(stage.sub)}</p>
+    <div class="stage">${gridSVG(stage)}</div>
+    <div class="controls">
+      <button class="ctl" id="flipBtn">🪞 뒤집기</button>
+      <button class="ctl" id="rotBtn">🔄 돌리기 90°</button>
+      <button class="ctl" id="resetBtn">↩ 처음 자리</button>
+    </div>
+    ${feedbackHTML()}
+  </section>`;
+  bindPlayHead();bindHint(stage.hints);bindNext();
+  drawPiece();
+
+  document.getElementById("flipBtn").onclick=()=>{
+    if(solved)return;piece.flip=!piece.flip;clampPiece();drawPiece();checkMove(stage);
+  };
+  document.getElementById("rotBtn").onclick=()=>{
+    if(solved)return;piece.rot=(piece.rot+1)%4;clampPiece();drawPiece();checkMove(stage);
+  };
+  document.getElementById("resetBtn").onclick=()=>{
+    if(solved)return;piece=Object.assign({},stage.start);drawPiece();
+  };
+
+  /* 포인터 드래그: 격자 칸 단위로 스냅 */
+  const svg=document.getElementById("gridSvg");
+  let drag=null;
+  const toGrid=e=>{
+    const r=svg.getBoundingClientRect();
+    return {x:(e.clientX-r.left)/r.width*GRID,
+            y:(e.clientY-r.top)/r.height*GRID};
+  };
+  svg.addEventListener("pointerdown",e=>{
+    if(solved)return;
+    const p=toGrid(e);
+    const onPiece=transformCells(piece).some(([cx,cy])=>
+      Math.floor(p.x)===cx&&Math.floor(p.y)===cy);
+    if(!onPiece)return;
+    drag={startX:p.x,startY:p.y,pieceX:piece.x,pieceY:piece.y};
+    svg.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  svg.addEventListener("pointermove",e=>{
+    if(!drag||solved)return;
+    const p=toGrid(e);
+    piece.x=drag.pieceX+Math.round(p.x-drag.startX);
+    piece.y=drag.pieceY+Math.round(p.y-drag.startY);
+    clampPiece();drawPiece();
+  });
+  const endDrag=()=>{if(drag){drag=null;checkMove(stage);}};
+  svg.addEventListener("pointerup",endDrag);
+  svg.addEventListener("pointercancel",endDrag);
+}
+
+/* ---------- 섬 완료: 별·스탬프 지급 ---------- */
+function finishUnit(){
+  const stars=mistakes<=1?3:mistakes<=3?2:1;
+  const firstStamp=!saved.stamps[unit.id];
+  saved.stars[unit.id]=Math.max(saved.stars[unit.id]||0,stars);
+  saved.stamps[unit.id]=true;
+  store.save(saved);
+  const modal=document.getElementById("modal");
+  modal.innerHTML=`
+    ${charSVG("happy",92)}
+    <h2>${unit.name} 완료</h2>
+    <div class="big-stars">${starStr(stars)}</div>
+    <p>틀린 횟수 ${mistakes}번 · 지금까지 별 ${totalStars()}개</p>
+    ${firstStamp?`<div class="big-stamp">${unit.stamp}</div>
+      <p>새 스탬프를 받았어요. 스탬프 북에서 확인해 봐요.</p>`
+      :`<p>이미 받은 스탬프예요. 별을 더 모아 볼까요?</p>`}
+    <div class="row">
+      <button class="ctl" id="againBtn">다시 놀기</button>
+      <button class="ctl primary" id="homeBtn">지도로 가기</button>
+    </div>`;
+  document.getElementById("overlay").classList.add("show");
+  burst(46);
+  const close=()=>document.getElementById("overlay").classList.remove("show");
+  document.getElementById("homeBtn").onclick=()=>{close();renderHome();};
+  document.getElementById("againBtn").onclick=()=>{close();startUnit(unit.id);};
+}
+function burst(n){
+  const colors=["#5b9a7d","#e8b64c","#7aa7c7","#c97b84","#9a8ac2"];
+  for(let i=0;i<(n||18);i++){
+    const el=document.createElement("div");
+    el.className="confetti";
+    el.style.left=Math.random()*100+"vw";
+    el.style.background=colors[i%colors.length];
+    el.style.animationDuration=(1.1+Math.random()*0.9)+"s";
+    el.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),2200);
+  }
+}
+renderHome();
+</script>
+</body>
+</html>
