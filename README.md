@@ -52,6 +52,11 @@
 }
 ```
 
-- `kind`: `deadline`(마감) · `confirm`(컨펌) · `review`(검토). `due`는 `YYYY-MM-DD`(없어도 됨), `link`·`linkLabel`·`note`는 선택.
-- 정렬은 기한이 가까운 순(기한 없음은 뒤), 같은 날짜면 `deadline → confirm → review`. 기한이 오늘이거나 지났으면 빨간 날짜로 표시합니다.
+- `kind`: `deadline`(마감) · `interview`(면접) · `confirm`(컨펌) · `check`(확인) · `review`(검토). `due`는 `YYYY-MM-DD`(없어도 됨), `link`·`linkLabel`·`note`는 선택.
+- 정렬은 기한이 가까운 순(기한 없음은 뒤), 같은 날짜면 `deadline → interview → confirm → check → review`. 기한이 오늘이거나 지났으면 빨간 날짜로 표시합니다.
+- 각 항목 오른쪽의 **완료** 버튼을 누르면 목록에서 즉시 숨겨집니다. 숨김 상태는 `localStorage`(`newrang-hub-priority-hidden`)에 저장되고 `dsync.js`의 `hub` 앱 `priorityHidden` 키로 폰·PC가 합쳐집니다. 모두 숨기면 빈 상태와 **숨긴 항목 복원** 링크가 나옵니다.
+
+## AI 협업 현황 (하단 노출)
+- 카드 그리드 아래에서 `ai-collab-dashboard/data/collabs.json`을 읽어 진행 중·대기·예정 항목과 단계 진행 바를 바로 보여 줍니다.
+- 완료 건은 `완료 N건` 접기 요약으로 두고, 상단 오른쪽 **전체 현황 열기 ↗**로 전체 대시보드에 갑니다. 불러오지 못하면 폴백 안내를 보여 줍니다.
 

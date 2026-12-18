@@ -17,7 +17,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/hub.css?v=16">
+<link rel="stylesheet" href="assets/hub.css?v=17">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
       </span>
       <div class="brand-text">
         <h1 id="hubTitle">뉴랑 메인 허브</h1>
-        <div class="brand-sub" id="hubSub">사이트 13곳</div>
+        <div class="brand-sub" id="hubSub">사이트 14곳</div>
       </div>
     </div>
     <div class="spacer"></div>
@@ -50,7 +50,7 @@
   <p class="updated">
     <span class="u-dot" aria-hidden="true"></span>
     <span>최종 업데이트</span>
-    <time id="updatedAt" datetime="2026-12-19T01:05+09:00">2026.12.19 01:05</time>
+    <time id="updatedAt" datetime="2026-12-19T01:50+09:00">2026.12.19 01:50</time>
   </p>
 
   <!-- 우선 처리 · 컨펌·검토 필요 (data/priority.json) -->
@@ -66,6 +66,9 @@
     </div>
     <div class="priority-body" id="priorityBody">
       <ul class="priority-list" id="priorityList"></ul>
+      <div class="priority-foot" id="priorityFoot" hidden>
+        <button class="p-restore" id="priorityRestore" type="button">숨긴 항목 복원</button>
+      </div>
     </div>
   </section>
 
@@ -115,8 +118,30 @@
     </a>
   </section>
 
+  <!-- AI 협업 현황 (메인 허브 하단 노출 · ai-collab-dashboard/data/collabs.json) -->
+  <section class="collab" id="collab" aria-label="AI 협업 현황">
+    <div class="collab-head">
+      <div class="collab-heading">
+        <svg class="collab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/></svg>
+        <h2 class="collab-title">AI 협업 현황</h2>
+        <span class="collab-count num" id="collabCount">0</span>
+        <span class="collab-sub" id="collabSub"></span>
+      </div>
+      <a class="collab-open" href="https://newrangx.github.io/ai-collab-dashboard/" data-track data-track-name="AI 협업 현황">전체 현황 열기 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="collab-body" id="collabBody">
+      <p class="collab-note">불러오는 중…</p>
+    </div>
+    <div class="collab-done" id="collabDone" hidden>
+      <button class="collab-done-toggle" id="collabDoneToggle" type="button" aria-expanded="false">
+        <span id="collabDoneLabel">완료 항목</span><span class="cd-chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="collab-done-list" id="collabDoneList" hidden></div>
+    </div>
+  </section>
+
   <footer class="foot">
-    <span id="footCount">사이트 13곳</span>
+    <span id="footCount">사이트 14곳</span>
     <span class="foot-dot">·</span>
     <button class="foot-stat" id="statsBtn" type="button" title="사이트별 클릭 통계 보기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
@@ -240,6 +265,6 @@
 </dialog>
 
 <script src="dsync.js?v=1"></script>
-<script src="assets/hub.js?v=23"></script>
+<script src="assets/hub.js?v=24"></script>
 </body>
 </html>

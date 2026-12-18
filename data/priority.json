@@ -1,30 +1,38 @@
 {
-  "updated": "2026-12-18T22:36:00+09:00",
+  "updated": "2026-12-19T01:45:00+09:00",
   "items": [
     {
-      "id": "hanwha-pt-5",
-      "kind": "deadline",
-      "title": "한화시스템(방산) 면접 PT 5장 제출",
-      "note": "PT 5장 PDF · 보안유지서약서 · 영업비밀 체크리스트 — 12/21 13:00 면접, 기본 뼈대 재설계 방향 보류",
-      "due": "2026-12-19",
-      "link": "https://newrangx.github.io/job-agent-dashboard/",
-      "linkLabel": "취업 에이전트"
+      "id": "hanwha-interview-master",
+      "kind": "interview",
+      "title": "한화시스템(방산) 12/21 면접 대비 통합본 확인",
+      "note": "12.21(월) 13:00 · 배경 지식·강약점·Q&A 20선",
+      "due": "2026-12-21",
+      "link": "https://newrangx.github.io/hanwha-interview.html",
+      "linkLabel": "통합본 보기"
     },
     {
-      "id": "gb-v3-promote",
+      "id": "banjang-v3-result",
       "kind": "confirm",
-      "title": "글반장 v3 샘플 정식 승격 여부",
-      "note": "sample-main-v3.html 메인 반영 선택 대기",
-      "link": "https://newrangx.github.io/banjang/sample-main-v3.html",
-      "linkLabel": "v3 미리보기"
+      "title": "글반장 9:16 결과 이미지·소개 사이트 확인",
+      "note": "v3 정식 메인 승격 완료 · 9:16 저장 이미지 & 에버노트형 소개 3안",
+      "link": "https://newrangx.github.io/banjang/",
+      "linkLabel": "글반장 열기"
     },
     {
-      "id": "newr-redesign-pick",
+      "id": "math4-url",
+      "kind": "check",
+      "title": "별이와 수학 놀이터(3·4·5학년) URL 확인",
+      "note": "따님 전달용 URL · 개념 실험실 5곳·게이미피케이션",
+      "link": "https://newrangx.github.io/math4/",
+      "linkLabel": "수학 놀이터 열기"
+    },
+    {
+      "id": "newr-redesign-review",
       "kind": "review",
-      "title": "뉴랑 디자인 홈페이지 3안 기준안 선택",
-      "note": "Editorial(제미나이) · Swiss Grid(뮤즈) · Quiet Luxury(피클) 비교",
+      "title": "뉴랑 디자인 홈페이지 에버노트형 개편 검토",
+      "note": "Unsplash 배경·크몽 실측 189건·전문 에이전시 톤",
       "link": "https://newrangx.github.io/newr-redesign/",
-      "linkLabel": "3안 보기"
+      "linkLabel": "개편안 보기"
     }
   ]
 }

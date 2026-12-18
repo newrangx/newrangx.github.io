@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v20 (AI 협업 현황 카드 설명을 확정본에 맞게 갱신) */
+/* 뉴랑 메인 허브 · hub.js · v24 (우선 처리 완료(숨김)·복원 + AI 협업 현황 하단 노출 + 한화 면접 카드) */
 (() => {
   'use strict';
 
@@ -10,20 +10,33 @@
     'https://newrangx.github.io/pickle-work-board/',
     'https://newrangx.github.io/banjang/',
     'https://newrangx.github.io/projects/sns-ai-benchmark-board/',
-    'https://newrangx.github.io/sns-ai-benchmark-board/'
+    'https://newrangx.github.io/sns-ai-benchmark-board/',
+    /* 오늘의 인사이트 허브 하단으로 통합 — 단독 카드 제거 */
+    'https://newrangx.github.io/ai-playbook-hub/'
   ];
   /* 이름이 바뀐 사이트 — 저장본의 옛 이름만 새 이름으로 바꾼다(사용자가 직접 고친 이름은 둔다). */
   const RENAMED = [
-    { url: 'https://newrangx.github.io/ops-dashboard/', from: '업무 대시보드', to: '매출 현황' }
+    { url: 'https://newrangx.github.io/ops-dashboard/', from: '업무 대시보드', to: '매출 현황' },
+    { url: 'https://newrangx.github.io/math4/', from: '초4 수학 놀이터', to: '별이와 수학 놀이터' },
+    { url: 'https://newrangx.github.io/newr-redesign/', from: '뉴랑 디자인 홈페이지 3안', to: '뉴랑 디자인 홈페이지' }
   ];
   /* 설명이 바뀐 사이트 — 저장본의 옛 기본 설명만 새 설명으로 바꾼다(사용자가 직접 쓴 설명은 둔다). */
   const DESC_UPDATES = [
     { url: 'https://newrangx.github.io/insight-hub/',
       from: 'AI·디자인·마케팅·국내 소식을 주제별로 모아 읽기',
       to: 'AI·디자인·마케팅·국내 소식 + 벤치마킹 인사이트 20건' },
+    { url: 'https://newrangx.github.io/insight-hub/',
+      from: 'AI·디자인·마케팅·국내 소식 + 벤치마킹 인사이트 20건',
+      to: 'AI·디자인·마케팅·국내 소식 · 벤치마킹 인사이트 20건 · AI 활용법·GitHub 추천 통합' },
     { url: 'https://newrangx.github.io/ai-collab-dashboard/',
       from: '피클·제미나이·뮤즈 3안 비교 · 협업 진행·PM·전파',
-      to: '협업 진행·PM·전파·이어하기 · 가로 진행바' }
+      to: '협업 진행·PM·전파·이어하기 · 가로 진행바' },
+    { url: 'https://newrangx.github.io/math4/',
+      from: '3·4·5학년 수학 놀이 · 각도기·도형·분수 개념 체험',
+      to: '3·4·5학년 수학 놀이 · 개념 실험실 5곳·게이미피케이션' },
+    { url: 'https://newrangx.github.io/newr-redesign/',
+      from: '탈-AI 리디자인 — Editorial · Swiss · Quiet Luxury 비교',
+      to: '에버노트형 개편 — Unsplash 배경·크몽 리뷰 189건·전문 에이전시 톤' }
   ];
 
   const DEFAULT_SITES = [
@@ -49,6 +62,13 @@
       locked: false
     },
     {
+      id: 'hanwha',
+      name: '한화시스템 면접 대비',
+      url: 'https://newrangx.github.io/hanwha-interview.html',
+      desc: '배경 지식 · 강점·약점 전략 · 예상 Q&A 20 · 모의 연습',
+      locked: false
+    },
+    {
       id: 'aicollab',
       name: 'AI 협업 현황',
       url: 'https://newrangx.github.io/ai-collab-dashboard/',
@@ -59,7 +79,7 @@
       id: 'insight',
       name: '오늘의 인사이트 허브',
       url: 'https://newrangx.github.io/insight-hub/',
-      desc: 'AI·디자인·마케팅·국내 소식 + 벤치마킹 인사이트 20건',
+      desc: 'AI·디자인·마케팅·국내 소식 · 벤치마킹 인사이트 20건 · AI 활용법·GitHub 추천 통합',
       locked: false
     },
     {
@@ -105,24 +125,17 @@
       locked: false
     },
     {
-      id: 'aiplaybook',
-      name: 'AI 활용법 & GitHub 추천',
-      url: 'https://newrangx.github.io/ai-playbook-hub/',
-      desc: 'SNS 사례 14건·GitHub 레포 19건 큐레이션',
-      locked: false
-    },
-    {
       id: 'newrredesign',
-      name: '뉴랑 디자인 홈페이지 3안',
+      name: '뉴랑 디자인 홈페이지',
       url: 'https://newrangx.github.io/newr-redesign/',
-      desc: '탈-AI 리디자인 — Editorial · Swiss · Quiet Luxury 비교',
+      desc: '에버노트형 개편 — Unsplash 배경·크몽 리뷰 189건·전문 에이전시 톤',
       locked: false
     },
     {
       id: 'math4',
-      name: '초4 수학 놀이터',
+      name: '별이와 수학 놀이터',
       url: 'https://newrangx.github.io/math4/',
-      desc: '3·4·5학년 수학 놀이 · 각도기·도형·분수 개념 체험',
+      desc: '3·4·5학년 수학 놀이 · 개념 실험실 5곳·게이미피케이션',
       locked: false
     }
   ];
@@ -221,17 +234,33 @@
     if (!window.DSync) return;
     hubSync = DSync.open(SYNC_APP);
     hubSync.on((key, value) => {
-      if (key !== 'layout') return;
-      const at = hubSync.at('layout') || '';
-      if (DSync.sameJSON(value, layoutDoc(state))) { setSyncedAt(at); return; }
-      if (at && at > syncedAt()) {
-        if (applyLayout(value)) { setSyncedAt(at); toast('다른 기기의 카드 순서로 맞췄습니다'); }
-      } else {
-        pushLayout();
+      if (key === 'layout') {
+        const at = hubSync.at('layout') || '';
+        if (DSync.sameJSON(value, layoutDoc(state))) { setSyncedAt(at); return; }
+        if (at && at > syncedAt()) {
+          if (applyLayout(value)) { setSyncedAt(at); toast('다른 기기의 카드 순서로 맞췄습니다'); }
+        } else {
+          pushLayout();
+        }
+        return;
+      }
+      if (key === 'priorityHidden') {
+        const remote = value && typeof value === 'object' ? value : {};
+        const merged = DSync.mergeFlags(priorityHidden, remote);
+        if (!DSync.sameJSON(merged, priorityHidden)) {
+          priorityHidden = merged;
+          savePriorityHidden();
+          renderPriority();
+        }
+        if (!DSync.sameJSON(merged, remote)) hubSync.put('priorityHidden', merged);
       }
     });
     hubSync.start().then((ok) => {
-      if (ok && hubSync.value('layout') === undefined) pushLayout();
+      if (!ok) return;
+      if (hubSync.value('layout') === undefined) pushLayout();
+      if (hubSync.value('priorityHidden') === undefined && Object.keys(priorityHidden).length) {
+        hubSync.put('priorityHidden', priorityHidden);
+      }
     });
   }
 
@@ -401,7 +430,7 @@
     newr: '<path d="M12 3.5 4.5 8v8l7.5 4.5 7.5-4.5V8z"/><path d="M12 12v8.5"/><path d="m4.5 8 7.5 4 7.5-4"/>',
     drivehub: '<path d="M6.5 18.5h11a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.7-1.2A3.5 3.5 0 0 0 6.5 18.5Z"/>',
     quotecurator: '<path d="M4.5 6.5h15"/><path d="M4.5 11h9"/><path d="M4.5 15.5h6"/><path d="m16.5 18 4-4"/>',
-    aiplaybook: '<rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M11 3.5v3M13 3.5v3M11 17.5v3M13 17.5v3M3.5 11h3M3.5 13h3M17.5 11h3M17.5 13h3"/>',
+    hanwha: '<path d="M12 3.5 4.5 7v4.5c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V7z"/><path d="m9 11.8 2.2 2.2 4.1-4.2"/>',
     newrredesign: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M9.5 9.5v10"/>'
     ,math4: '<path d="M12 3.6 14.5 9l5.9.8-4.3 4.1 1 5.9L12 17l-5.1 2.8 1-5.9L3.6 9.8 9.5 9z"/>'
     ,aicollab: '<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/>'
@@ -409,9 +438,9 @@
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 6가지(라이트·다크 각각 hub.css에 정의) */
   const ICON_TONE = {
-    ops: 'sand', marketinsight: 'sage', jobagent: 'mist', aicollab: 'lilac',
+    ops: 'sand', marketinsight: 'sage', jobagent: 'mist', hanwha: 'sage', aicollab: 'lilac',
     insight: 'sky', bookmark: 'rose', gbhome: 'sage', routine: 'mist',
-    newr: 'sand', drivehub: 'sky', quotecurator: 'lilac', aiplaybook: 'rose',
+    newr: 'sand', drivehub: 'sky', quotecurator: 'lilac',
     newrredesign: 'sand', math4: 'rose'
   };
   function cardIcon(s) {
@@ -427,6 +456,7 @@
     'https://newrangx.github.io/ops-dashboard/': ['newrangx/ops-dashboard', ''],
     'https://newrangx.github.io/newrang-market-insight/': ['newrangx/newrang-market-insight', ''],
     'https://newrangx.github.io/job-agent-dashboard/': ['newrangx/job-agent-dashboard', ''],
+    'https://newrangx.github.io/hanwha-interview.html': ['newrangx/newrangx.github.io', 'hanwha-interview.html'],
     'https://newrangx.github.io/ai-collab-dashboard/': ['newrangx/ai-collab-dashboard', ''],
     'https://newrangx.github.io/insight-hub/': ['newrangx/insight-hub', ''],
     'https://newrangx.github.io/bookmark-dashboard/': ['newrangx/bookmark-dashboard', ''],
@@ -434,7 +464,6 @@
     'https://newrangx.github.io/banjang/routine/': ['newrangx/banjang', ''],
     'https://newrangx.github.io/projects/drive-hub/': ['newrangx/newrangx.github.io', 'projects/drive-hub'],
     'https://newrangx.github.io/quote-curation-board/': ['newrangx/quote-curation-board', ''],
-    'https://newrangx.github.io/ai-playbook-hub/': ['newrangx/ai-playbook-hub', ''],
     'https://newrangx.github.io/newr-redesign/': ['newrangx/newrangx.github.io', 'newr-redesign'],
     'https://newrangx.github.io/math4/': ['newrangx/newrangx.github.io', 'math4']
   };
@@ -446,16 +475,16 @@
     'https://newrangx.github.io/ops-dashboard/': '2026-12-15T00:46:07+09:00',
     'https://newrangx.github.io/newrang-market-insight/': '2026-12-16T16:13:40+09:00',
     'https://newrangx.github.io/job-agent-dashboard/': '2026-12-17T09:35:38+09:00',
-    'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-16T23:27:56+09:00',
-    'https://newrangx.github.io/insight-hub/': '2026-12-18T22:34:50+09:00',
+    'https://newrangx.github.io/hanwha-interview.html': '2026-12-19T00:55:03+09:00',
+    'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-18T22:39:24+09:00',
+    'https://newrangx.github.io/insight-hub/': '2026-12-19T01:03:37+09:00',
     'https://newrangx.github.io/bookmark-dashboard/': '2026-12-16T23:27:53+09:00',
     'https://newrangx.github.io/geulbanjang-home/': '2026-12-12T22:50:44+09:00',
-    'https://newrangx.github.io/banjang/routine/': '2026-12-17T22:32:34+09:00',
+    'https://newrangx.github.io/banjang/routine/': '2026-12-19T01:19:18+09:00',
     'https://newrangx.github.io/projects/drive-hub/': '2026-12-16T23:27:50+09:00',
-    'https://newrangx.github.io/quote-curation-board/': '2026-12-18T22:34:53+09:00',
-    'https://newrangx.github.io/ai-playbook-hub/': '2026-12-16T23:27:54+09:00',
-    'https://newrangx.github.io/newr-redesign/': '2026-12-12T07:56:15+09:00',
-    'https://newrangx.github.io/math4/': '2026-12-19T01:05:00+09:00'
+    'https://newrangx.github.io/quote-curation-board/': '2026-12-19T00:41:36+09:00',
+    'https://newrangx.github.io/newr-redesign/': '2026-12-19T01:20:03+09:00',
+    'https://newrangx.github.io/math4/': '2026-12-19T01:02:39+09:00'
   };
   let statusMap = readStatus();
 
@@ -579,10 +608,39 @@
      허브 코드는 손대지 않고 파일만 바꿔 합치면 된다. 접기 상태는 이 기기에 저장한다. */
   const PRIORITY_FILE = 'data/priority.json';
   const PRIORITY_KEY = 'newrang-hub-priority-open';
-  const PRIORITY_KINDS = { deadline: '마감', confirm: '컨펌', review: '검토' };
+  const PRIORITY_HIDE_KEY = 'newrang-hub-priority-hidden';
+  const PRIORITY_KINDS = { deadline: '마감', interview: '면접', confirm: '컨펌', check: '확인', review: '검토' };
   let priority = null;
   let priorityOpen = true;
+  let priorityHidden = {};
   try { priorityOpen = localStorage.getItem(PRIORITY_KEY) !== '0'; } catch (e) {}
+  try {
+    const raw = JSON.parse(localStorage.getItem(PRIORITY_HIDE_KEY) || '{}');
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) priorityHidden = raw;
+  } catch (e) { priorityHidden = {}; }
+
+  /* 완료(숨김) 상태 — { id: { v: 0|1, t: 시각 } }. dsync 'hub' 앱의 priorityHidden 키로 폰·PC가 합쳐진다. */
+  function savePriorityHidden() {
+    try { localStorage.setItem(PRIORITY_HIDE_KEY, JSON.stringify(priorityHidden)); } catch (e) {}
+  }
+  function pushPriorityHidden() {
+    if (!hubSync || hubSync.status() !== 'on') return;
+    hubSync.put('priorityHidden', priorityHidden);
+  }
+  function isPriorityHidden(id) {
+    const e = priorityHidden && priorityHidden[String(id)];
+    return !!(e && e.v);
+  }
+  function setPriorityHidden(id, on) {
+    const t = Date.now();
+    if (window.DSync) {
+      priorityHidden = DSync.setFlag(priorityHidden, id, on, t);
+    } else {
+      priorityHidden = Object.assign({}, priorityHidden, { [String(id)]: { v: on ? 1 : 0, t: t } });
+    }
+    savePriorityHidden();
+    pushPriorityHidden();
+  }
 
   /* 오늘(KST)과 기한 날짜의 차이 — 오늘 0, 내일 1, 지남 -1 */
   function priorityDayDiff(due) {
@@ -611,26 +669,28 @@
     if (!items.length) { sec.hidden = true; return; }
     sec.hidden = false;
 
-    const kindRank = { deadline: 0, confirm: 1, review: 2 };
+    const kindRank = { deadline: 0, interview: 1, confirm: 2, check: 3, review: 4 };
     const sorted = items.slice().sort((a, b) => {
       const da = priorityDayDiff(a.due), db = priorityDayDiff(b.due);
       const ua = da === null ? 9999 : da, ub = db === null ? 9999 : db;
       if (ua !== ub) return ua - ub;
       return (kindRank[a.kind] == null ? 9 : kindRank[a.kind]) - (kindRank[b.kind] == null ? 9 : kindRank[b.kind]);
     });
+    const visible = sorted.filter((it) => !isPriorityHidden(it.id));
+    const hiddenCount = sorted.length - visible.length;
 
-    $('#priorityCount').textContent = String(sorted.length);
+    $('#priorityCount').textContent = String(visible.length);
     const updated = priority && priority.updated ? fmtUpdated(priority.updated) : '';
     $('#prioritySub').textContent = updated ? updated + ' 기준' : '';
 
-    $('#priorityList').innerHTML = sorted.map((it) => {
+    $('#priorityList').innerHTML = visible.length ? visible.map((it) => {
       const kind = PRIORITY_KINDS[it.kind] ? it.kind : 'review';
       const diff = priorityDayDiff(it.due);
       const due = priorityDueText(it.due);
       const link = it.link
         ? `<a class="p-link" href="${esc(it.link)}">${esc(it.linkLabel || '열기')} →</a>` : '';
       return `
-        <li class="p-item" data-kind="${kind}">
+        <li class="p-item" data-kind="${kind}" data-id="${esc(it.id || '')}">
           <span class="p-kind">${esc(PRIORITY_KINDS[kind])}</span>
           <div class="p-main">
             <p class="p-title">${esc(it.title || '')}</p>
@@ -640,12 +700,36 @@
             ${due ? `<span class="p-due${diff !== null && diff <= 1 ? ' is-urgent' : ''}">${esc(due)}</span>` : ''}
             ${link}
           </div>
+          <button class="p-done" type="button" data-priority-done="${esc(it.id || '')}" aria-label="${esc((it.title || '항목') + ' 완료(숨김)')}" title="완료 처리하고 목록에서 숨기기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>완료</span>
+          </button>
         </li>`;
-    }).join('');
+    }).join('') : '<li class="p-empty">표시할 우선 처리 항목이 없습니다. 모두 완료했습니다.</li>';
+
+    const foot = $('#priorityFoot');
+    if (foot) {
+      foot.hidden = hiddenCount === 0;
+      const rb = $('#priorityRestore');
+      if (rb) rb.textContent = `숨긴 항목 ${hiddenCount}개 복원`;
+    }
 
     sec.classList.toggle('collapsed', !priorityOpen);
     const btn = $('#priorityToggle');
     if (btn) btn.setAttribute('aria-expanded', String(priorityOpen));
+  }
+
+  function restorePriorityHidden() {
+    const t = Date.now();
+    Object.keys(priorityHidden).forEach((id) => {
+      if (priorityHidden[id] && priorityHidden[id].v) {
+        if (window.DSync) priorityHidden = DSync.setFlag(priorityHidden, id, false, t);
+        else priorityHidden[id] = { v: 0, t: t };
+      }
+    });
+    savePriorityHidden();
+    pushPriorityHidden();
+    renderPriority();
+    toast('숨긴 항목을 되살렸습니다');
   }
 
   function loadPriority() {
@@ -664,6 +748,21 @@
       renderPriority();
     });
   }
+
+  const priorityList = $('#priorityList');
+  if (priorityList) {
+    priorityList.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-priority-done]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-priority-done');
+      if (!id) return;
+      setPriorityHidden(id, true);
+      renderPriority();
+      toast('완료 처리했습니다');
+    });
+  }
+  const priorityRestore = $('#priorityRestore');
+  if (priorityRestore) priorityRestore.addEventListener('click', restorePriorityHidden);
 
   function cardHTML(s, i, total) {
     const pin = s.locked ? `<span class="pin">${LOCK_ICON}PIN</span>` : '';
@@ -1384,10 +1483,143 @@
   // 뒤로 가기로 돌아왔을 때 보던 위치를 그대로 되살린다.
   if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
 
+  /* ---------- AI 협업 현황 (메인 허브 하단 노출) ---------- */
+  /* ai-collab-dashboard 의 data/collabs.json 을 그대로 읽어 진행 중·대기·예정 항목과
+     단계 진행 바를 바로 보여 준다. 완료 건은 접기 요약으로 둔다. 실패하면 폴백 안내. */
+  const COLLAB_FILE = 'https://newrangx.github.io/ai-collab-dashboard/data/collabs.json';
+  const COLLAB_URL = 'https://newrangx.github.io/ai-collab-dashboard/';
+  const COLLAB_STATUS = { '진행 중': 'active', '대기·예정': 'wait', '완료': 'done' };
+  let collabDoneOpen = false;
+
+  function collabStamp(s) {
+    const str = String(s || '').trim();
+    if (!str) return '';
+    const iso = /^\d{4}-\d{2}-\d{2}$/.test(str) ? str + 'T00:00:00+09:00'
+      : /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(str) ? str.replace(' ', 'T') + ':00+09:00'
+      : str;
+    const d = new Date(iso);
+    return isNaN(d.getTime()) ? '' : d.toISOString();
+  }
+  function collabUpdatedText(s) {
+    const iso = collabStamp(s);
+    return iso ? fmtUpdated(iso) : String(s || '');
+  }
+
+  function collabRelayHTML(steps) {
+    if (!Array.isArray(steps) || !steps.length) return '';
+    return '<ol class="c-relay" aria-label="진행 단계">' + steps.map((s) => {
+      const st = s.state === 'done' ? 'done' : (s.state === 'current' ? 'current' : 'todo');
+      const aria = st === 'done' ? '완료' : (st === 'current' ? '진행 중' : '예정');
+      return `<li class="${st}" title="${esc((s.who || '') + ' — ' + (s.what || '') + ' (' + aria + ')')}">` +
+        `<span class="dot" aria-hidden="true">${st === 'done' ? '✓' : ''}</span>` +
+        `<span class="who">${esc(s.who || '')}</span>` +
+        `<span class="what">${esc(s.what || '')}</span></li>`;
+    }).join('') + '</ol>';
+  }
+
+  function collabResultHTML(it) {
+    if (!it || !it.resultUrl) return '';
+    return `<a class="c-result" href="${esc(it.resultUrl)}" title="${esc(it.resultUrl)}">${esc(it.resultLabel || '결과물 바로가기')} <span aria-hidden="true">↗</span></a>`;
+  }
+
+  function collabItemHTML(it) {
+    const st = COLLAB_STATUS[it.status] || 'active';
+    const meta = [it.pm ? `<span class="c-pm">${esc(it.pm)}</span>` : '', it.date ? `<span class="c-date">${esc(it.date)}</span>` : ''].join('');
+    return `
+      <article class="c-item" data-status="${st}">
+        <div class="c-item-head">
+          <span class="c-badge is-${st}">${esc(it.status || '')}</span>
+          ${it.tag ? `<span class="c-tag">#${esc(it.tag)}</span>` : ''}
+          ${meta}
+        </div>
+        <h3 class="c-title">${esc(it.title || '')}</h3>
+        ${it.stage ? `<p class="c-stage">${esc(it.stage)}</p>` : ''}
+        ${collabRelayHTML(it.steps)}
+        ${collabResultHTML(it)}
+      </article>`;
+  }
+
+  function collabDoneRowHTML(it) {
+    const meta = [it.tag ? '#' + it.tag : '', it.date || ''].filter(Boolean).join(' · ');
+    return `
+      <div class="c-done-row">
+        <span class="c-badge is-done">완료</span>
+        <div class="c-done-main">
+          <span class="c-done-title">${esc(it.title || '')}</span>
+          ${meta ? `<span class="c-done-meta">${esc(meta)}</span>` : ''}
+        </div>
+        ${collabResultHTML(it)}
+      </div>`;
+  }
+
+  function renderCollab(data) {
+    const body = $('#collabBody');
+    if (!body) return;
+    const list = data && Array.isArray(data.collabs) ? data.collabs : [];
+    const order = { '진행 중': 0, '대기·예정': 1 };
+    const active = list.filter((c) => c && c.status !== '완료').sort((a, b) =>
+      ((order[a.status] == null ? 9 : order[a.status]) - (order[b.status] == null ? 9 : order[b.status])) ||
+      String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+    const done = list.filter((c) => c && c.status === '완료').sort((a, b) =>
+      String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+
+    const count = $('#collabCount');
+    if (count) count.textContent = String(active.length);
+    const sub = $('#collabSub');
+    if (sub) {
+      const nActive = active.filter((c) => c.status === '진행 중').length;
+      const nWait = active.filter((c) => c.status === '대기·예정').length;
+      const parts = [];
+      if (active.length) parts.push('진행 ' + nActive, '대기 ' + nWait);
+      if (data && data.updatedAt) parts.push(collabUpdatedText(data.updatedAt) + ' 기준');
+      sub.textContent = parts.join(' · ');
+    }
+
+    body.innerHTML = active.length
+      ? active.map(collabItemHTML).join('')
+      : '<p class="collab-note">지금 진행 중이거나 대기 중인 AI 협업이 없습니다.</p>';
+
+    const wrap = $('#collabDone');
+    const doneList = $('#collabDoneList');
+    const toggle = $('#collabDoneToggle');
+    if (wrap && doneList && toggle) {
+      wrap.hidden = done.length === 0;
+      if (done.length) {
+        const label = $('#collabDoneLabel');
+        if (label) label.textContent = '완료 ' + done.length + '건';
+        doneList.innerHTML = done.map(collabDoneRowHTML).join('');
+        doneList.hidden = !collabDoneOpen;
+        toggle.setAttribute('aria-expanded', String(collabDoneOpen));
+      }
+    }
+  }
+
+  function loadCollab() {
+    const body = $('#collabBody');
+    if (!body) return;
+    fetch(COLLAB_FILE, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+      .then((data) => renderCollab(data))
+      .catch(() => {
+        body.innerHTML = '<p class="collab-note collab-fail">AI 협업 현황을 불러오지 못했습니다. 잠시 뒤 새로고침하거나 <a href="' + esc(COLLAB_URL) + '">전체 현황</a>에서 확인해 주세요.</p>';
+      });
+  }
+
+  const collabDoneToggle = $('#collabDoneToggle');
+  if (collabDoneToggle) {
+    collabDoneToggle.addEventListener('click', () => {
+      collabDoneOpen = !collabDoneOpen;
+      const list = $('#collabDoneList');
+      if (list) list.hidden = !collabDoneOpen;
+      collabDoneToggle.setAttribute('aria-expanded', String(collabDoneOpen));
+    });
+  }
+
   applyTitle();
   applyTheme(document.documentElement.dataset.theme);
   render();
   loadPriority();
+  loadCollab();
   loadStats();
   initSync();
   refreshStatus();
