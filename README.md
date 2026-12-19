@@ -20,8 +20,12 @@
 | 글반장 문장 아카이브 | https://newrangx.github.io/banjang/ |
 | 100일 실행 루틴 | https://newrangx.github.io/banjang/routine/ |
 | 뉴랑 디자인 | https://newr.kr/ |
-| 초4 수학 놀이터 | https://newrangx.github.io/math4/ |
+| 초4 수학 놀이터 → 한사랑 수학 놀이터 | https://newrangx.github.io/math4/ |
 | 프롬프트 리버스 스튜디오 | https://newrangx.github.io/prompt-reverse-studio/ |
+| 아침 브리핑 대시보드 | https://newrangx.github.io/morning-briefing-dashboard/ |
+| 미니 상장 시안 생성기 | https://newrangx.github.io/mini-cert-studio/ |
+| 도장 만들기 | https://newrangx.github.io/stamp-studio/ |
+| 배지·상장 레퍼런스 갤러리 | https://newrangx.github.io/badge-insight-web/ |
 
 사이트를 새로 만들면 상단 **사이트 추가**로 등록하면 됩니다.
 
@@ -60,4 +64,13 @@
 ## AI 협업 현황 (하단 노출)
 - 카드 그리드 아래에서 `ai-collab-dashboard/data/collabs.json`을 읽어 진행 중·대기·예정 항목과 단계 진행 바를 바로 보여 줍니다.
 - 완료 건은 `완료 N건` 접기 요약으로 두고, 상단 오른쪽 **전체 현황 열기 ↗**로 전체 대시보드에 갑니다. 불러오지 못하면 폴백 안내를 보여 줍니다.
+
+## 진행·검토 중인 사이트 URL 모음 (하단)
+- AI 협업 현황 아래에 오늘 작업한 사이트·서브 페이지 주소를 한곳에 모아 둡니다(`hub.js`의 `SITE_URLS`).
+- 그룹마다 사이트 이름 + 주소 칩(라벨 + 경로)을 나열하고, 칩을 누르면 바로 열립니다. 모든 칩은 `a[data-track]`으로 클릭 통계에 잡힙니다.
+- 주소를 추가·수정할 때는 `hub.js`의 `SITE_URLS` 배열만 고치면 됩니다.
+
+## 카드 안 바로가기 칩 (3안 비교)
+- 여러 AI에게 함께 시킨 사이트 카드에는 `최종 · 지과장 안 · 뮤대리 안 · 피클 안 · 3안 비교` 같은 `quick` 칩을 카드 안에 붙입니다(`hub.js`의 `CARD_QUICK`, 사이트 URL 기준).
+- 카드 본체를 누르면 대표 사이트가 열리고, 칩을 누르면 해당 버전 페이지로 바로 갑니다. 편집(순서 편집) 중에는 칩이 숨겨집니다.
 

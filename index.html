@@ -17,7 +17,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/hub.css?v=17">
+<link rel="stylesheet" href="assets/hub.css?v=18">
 </head>
 <body>
 
@@ -50,7 +50,7 @@
   <p class="updated">
     <span class="u-dot" aria-hidden="true"></span>
     <span>최종 업데이트</span>
-    <time id="updatedAt" datetime="2026-12-19T22:47+09:00">2026.12.19 22:47</time>
+    <time id="updatedAt" datetime="2026-12-19T23:03+09:00">2026.12.19 23:03</time>
   </p>
 
   <!-- 우선 처리 · 컨펌·검토 필요 (data/priority.json) -->
@@ -146,6 +146,16 @@
       </button>
       <div class="collab-done-list" id="collabDoneList" hidden></div>
     </div>
+  </section>
+
+  <!-- 진행·검토 중인 사이트 URL 모음 (hub.js SITE_URLS) -->
+  <section class="urls" id="urlIndex" aria-label="진행·검토 중인 사이트 URL 모음">
+    <div class="urls-head">
+      <svg class="urls-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg>
+      <h2 class="urls-title">진행·검토 중인 사이트 URL 모음</h2>
+      <span class="urls-sub" id="urlsSub">누르면 바로 이동</span>
+    </div>
+    <div class="urls-body" id="urlsBody"></div>
   </section>
 
   <footer class="foot">
@@ -273,6 +283,6 @@
 </dialog>
 
 <script src="dsync.js?v=1"></script>
-<script src="assets/hub.js?v=27"></script>
+<script src="assets/hub.js?v=28"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v26 (프롬프트 리버스 스튜디오 카드 + 글반장 소개·운세 안내 바로가기 칩) */
+/* 뉴랑 메인 허브 · hub.js · v28 (하단 진행·검토 중인 사이트 URL 모음 + 카드별 3안 비교 quick 칩 + 아침 브리핑 카드) */
 (() => {
   'use strict';
 
@@ -81,6 +81,13 @@
       name: '오늘의 인사이트 허브',
       url: 'https://newrangx.github.io/insight-hub/',
       desc: 'AI·디자인·마케팅·국내 소식 · 벤치마킹 인사이트 20건 · AI 활용법·GitHub 추천 통합',
+      locked: false
+    },
+    {
+      id: 'morningbrief',
+      name: '아침 브리핑 대시보드',
+      url: 'https://newrangx.github.io/morning-briefing-dashboard/',
+      desc: '매일 아침 브리핑 · 날씨·3개 캘린더·할 일·중요 메일 · 피클·지과장 3안 비교',
       locked: false
     },
     {
@@ -469,6 +476,7 @@
     ,minicert: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 11.5h6M9 15h3"/><circle cx="15.4" cy="16.2" r="1.6"/>'
     ,stampstudio: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8.6 8.6h6.8M8.6 12h4.6M8.6 15.4h3"/>'
     ,badgeinsight: '<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.6v2.4M12 18v2.4M3.6 12H6M18 12h2.4"/>'
+    ,morningbrief: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 6가지(라이트·다크 각각 hub.css에 정의) */
@@ -477,7 +485,8 @@
     insight: 'sky', bookmark: 'rose', gbhome: 'sage', routine: 'mist',
     newr: 'sand', drivehub: 'sky', quotecurator: 'lilac',
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
-    minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky'
+    minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky',
+    morningbrief: 'sand'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -495,6 +504,7 @@
     'https://newrangx.github.io/hanwha-interview.html': ['newrangx/newrangx.github.io', 'hanwha-interview.html'],
     'https://newrangx.github.io/ai-collab-dashboard/': ['newrangx/ai-collab-dashboard', ''],
     'https://newrangx.github.io/insight-hub/': ['newrangx/insight-hub', ''],
+    'https://newrangx.github.io/morning-briefing-dashboard/': ['newrangx/morning-briefing-dashboard', ''],
     'https://newrangx.github.io/bookmark-dashboard/': ['newrangx/bookmark-dashboard', ''],
     'https://newrangx.github.io/geulbanjang-home/': ['newrangx/geulbanjang-home', ''],
     'https://newrangx.github.io/banjang/routine/': ['newrangx/banjang', ''],
@@ -513,19 +523,23 @@
      (GitHub API가 막혀도 빈 칸 대신 이 값이 남고, 받아 오면 더 새 값으로 바뀐다) */
   const UPDATED_BAKED = {
     'https://newrangx.github.io/ops-dashboard/': '2026-12-15T00:46:07+09:00',
-    'https://newrangx.github.io/newrang-market-insight/': '2026-12-16T16:13:40+09:00',
-    'https://newrangx.github.io/job-agent-dashboard/': '2026-12-17T09:35:38+09:00',
+    'https://newrangx.github.io/newrang-market-insight/': '2026-12-18T22:39:23+09:00',
+    'https://newrangx.github.io/job-agent-dashboard/': '2026-12-19T22:20:54+09:00',
     'https://newrangx.github.io/hanwha-interview.html': '2026-12-19T00:55:03+09:00',
-    'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-18T22:39:24+09:00',
-    'https://newrangx.github.io/insight-hub/': '2026-12-19T01:03:37+09:00',
+    'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-19T01:25:35+09:00',
+    'https://newrangx.github.io/insight-hub/': '2026-12-19T22:52:28+09:00',
+    'https://newrangx.github.io/morning-briefing-dashboard/': '2026-12-18T22:34:14+09:00',
     'https://newrangx.github.io/bookmark-dashboard/': '2026-12-16T23:27:53+09:00',
     'https://newrangx.github.io/geulbanjang-home/': '2026-12-12T22:50:44+09:00',
-    'https://newrangx.github.io/banjang/routine/': '2026-12-19T01:19:18+09:00',
+    'https://newrangx.github.io/banjang/routine/': '2026-12-19T22:49:10+09:00',
     'https://newrangx.github.io/projects/drive-hub/': '2026-12-16T23:27:50+09:00',
     'https://newrangx.github.io/quote-curation-board/': '2026-12-19T00:41:36+09:00',
     'https://newrangx.github.io/newr-redesign/': '2026-12-19T01:20:03+09:00',
-    'https://newrangx.github.io/math4/': '2026-12-19T01:02:39+09:00',
-    'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-19T22:47:35+09:00'
+    'https://newrangx.github.io/math4/': '2026-12-19T22:43:32+09:00',
+    'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-19T22:47:35+09:00',
+    'https://newrangx.github.io/mini-cert-studio/': '2026-12-19T22:49:57+09:00',
+    'https://newrangx.github.io/stamp-studio/': '2026-12-19T22:49:57+09:00',
+    'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00'
   };
   let statusMap = readStatus();
 
@@ -805,6 +819,49 @@
   const priorityRestore = $('#priorityRestore');
   if (priorityRestore) priorityRestore.addEventListener('click', restorePriorityHidden);
 
+  /* 카드 안 바로가기 칩 — 여러 AI에게 함께 시킨 사이트는 3안(최종·지과장·뮤대리·피클)을,
+     나머지는 서브 페이지로 한 번에 갈 수 있게 한다. 카드 본체를 누르면 메인으로 열린다. */
+  const CARD_QUICK = {
+    'https://newrangx.github.io/math4/': [
+      { label: '최종', url: 'https://newrangx.github.io/math4/', name: '한사랑 수학 놀이터 최종' },
+      { label: '지과장 안', url: 'https://newrangx.github.io/math4/gemini.html', name: '한사랑 수학 놀이터 — 지과장 안' },
+      { label: '뮤대리 안', url: 'https://newrangx.github.io/math4/muse.html', name: '한사랑 수학 놀이터 — 뮤대리 안' }
+    ],
+    'https://newrangx.github.io/morning-briefing-dashboard/': [
+      { label: '피클 안', url: 'https://newrangx.github.io/morning-briefing-dashboard/', name: '아침 브리핑 대시보드 — 피클 안' },
+      { label: '지과장 안', url: 'https://drive.google.com/file/d/1-3MUgGGNzHOep95TtmnUWT9jeplQAoY2/view', name: '아침 브리핑 대시보드 — 지과장 안 (드라이브)' },
+      { label: '비교 폴더', url: 'https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ', name: '05 AI 협업·대화기록 폴더' }
+    ],
+    'https://newrangx.github.io/newr-redesign/': [
+      { label: '3안 비교', url: 'https://newrangx.github.io/newr-redesign/compare.html', name: '뉴랑 디자인 — 이전 3안 비교' },
+      { label: '지과장 안', url: 'https://newrangx.github.io/newr-redesign/gemini.html', name: '뉴랑 디자인 — 지과장 안 (Editorial)' },
+      { label: '뮤대리 안', url: 'https://newrangx.github.io/newr-redesign/muse.html', name: '뉴랑 디자인 — 뮤대리 안 (Swiss Grid)' },
+      { label: '피클 안', url: 'https://newrangx.github.io/newr-redesign/pickle.html', name: '뉴랑 디자인 — 피클 안 (Quiet Luxury)' }
+    ],
+    'https://newrangx.github.io/geulbanjang-home/': [
+      { label: '통합 소개', url: 'https://newrangx.github.io/banjang/about.html', name: '글반장 통합 소개 (about.html)' },
+      { label: '지과장 안', url: 'https://newrangx.github.io/geulbanjang-home/gemini.html', name: '글반장 소개 — 지과장 안' },
+      { label: '뮤대리 안', url: 'https://newrangx.github.io/geulbanjang-home/muse.html', name: '글반장 소개 — 뮤대리 안' },
+      { label: '피클 안', url: 'https://newrangx.github.io/geulbanjang-home/pickle.html', name: '글반장 소개 — 피클 안' }
+    ],
+    'https://newrangx.github.io/job-agent-dashboard/': [
+      { label: '진행 상황', url: 'https://newrangx.github.io/job-agent-dashboard/status.html', name: '취업 에이전트 — 지원 진행상황' },
+      { label: '지과장 안', url: 'https://newrangx.github.io/job-agent-dashboard/gemini.html', name: '취업 에이전트 — 지과장 안' }
+    ],
+    'https://newrangx.github.io/insight-hub/': [
+      { label: 'AI 활용법', url: 'https://newrangx.github.io/insight-hub/#aiplaybook', name: '오늘의 인사이트 허브 — AI 활용법·GitHub 추천' }
+    ]
+  };
+
+  function cardQuickHTML(s) {
+    const list = CARD_QUICK[s.url];
+    if (!list || !list.length) return '';
+    return `
+        <div class="card-quick" role="group" aria-label="${esc(s.name)} 바로가기">
+          ${list.map((q) => `<a class="q-chip" href="${esc(q.url)}" data-track data-track-name="${esc(q.name)}" title="${esc(q.name)}">${esc(q.label)}</a>`).join('')}
+        </div>`;
+  }
+
   function cardHTML(s, i, total) {
     const pin = s.locked ? `<span class="pin">${LOCK_ICON}PIN</span>` : '';
     const urlLine = isGitHubHost(s.url) ? '' : `<span class="card-url">${esc(prettyUrl(s.url))}</span>`;
@@ -828,6 +885,7 @@
         </div>
         <p class="card-desc">${esc(s.desc)}</p>
         ${urlLine}
+        ${editing ? '' : cardQuickHTML(s)}
         ${editBar}
         ${editing ? '' : statusLineHTML(s)}
       </article>`;
@@ -1524,6 +1582,75 @@
   // 뒤로 가기로 돌아왔을 때 보던 위치를 그대로 되살린다.
   if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
 
+  /* ---------- 진행·검토 중인 사이트 URL 모음 (메인 허브 하단) ---------- */
+  /* 대화창에서 주소를 다시 묻지 않아도 되게, 진행·검토 중인 사이트와 서브 페이지 주소를 한곳에 모은다. */
+  const SITE_URLS = [
+    { name: '글반장 문장 수집', links: [
+      { label: '문장 수집', url: 'https://newrangx.github.io/banjang/', path: '/banjang/' },
+      { label: '소개', url: 'https://newrangx.github.io/banjang/about.html', path: '/banjang/about.html' },
+      { label: '운세 안내', url: 'https://newrangx.github.io/banjang/fortune-guide.html', path: '/banjang/fortune-guide.html' }
+    ] },
+    { name: '한사랑 수학 놀이터', links: [
+      { label: '최종', url: 'https://newrangx.github.io/math4/', path: '/math4/' },
+      { label: '지과장 안', url: 'https://newrangx.github.io/math4/gemini.html', path: '/math4/gemini.html' },
+      { label: '뮤대리 안', url: 'https://newrangx.github.io/math4/muse.html', path: '/math4/muse.html' }
+    ] },
+    { name: '미니 상장 시안 생성기', links: [
+      { url: 'https://newrangx.github.io/mini-cert-studio/', path: '/mini-cert-studio/' }
+    ] },
+    { name: '도장 만들기 (직인 스튜디오)', links: [
+      { url: 'https://newrangx.github.io/stamp-studio/', path: '/stamp-studio/' }
+    ] },
+    { name: '배지·상장·도장 이미지 갤러리', links: [
+      { url: 'https://newrangx.github.io/badge-insight-web/', path: '/badge-insight-web/' }
+    ] },
+    { name: '프롬프트 리버스 스튜디오', links: [
+      { url: 'https://newrangx.github.io/prompt-reverse-studio/', path: '/prompt-reverse-studio/' }
+    ] },
+    { name: '오늘의 인사이트 허브', links: [
+      { url: 'https://newrangx.github.io/insight-hub/', path: '/insight-hub/' }
+    ] },
+    { name: '아침 브리핑 대시보드', links: [
+      { label: '피클 안', url: 'https://newrangx.github.io/morning-briefing-dashboard/', path: '/morning-briefing-dashboard/' },
+      { label: '지과장 안', url: 'https://drive.google.com/file/d/1-3MUgGGNzHOep95TtmnUWT9jeplQAoY2/view', path: 'drive.google.com/아침브리핑_대시보드.html' }
+    ] },
+    { name: '뉴랑 디자인 홈페이지', links: [
+      { label: '최종', url: 'https://newrangx.github.io/newr-redesign/', path: '/newr-redesign/' },
+      { label: '3안 비교', url: 'https://newrangx.github.io/newr-redesign/compare.html', path: '/newr-redesign/compare.html' }
+    ] },
+    { name: '한화시스템 면접 대비', links: [
+      { url: 'https://newrangx.github.io/hanwha-interview.html', path: '/hanwha-interview.html' }
+    ] },
+    { name: '취업 에이전트 대시보드', links: [
+      { url: 'https://newrangx.github.io/job-agent-dashboard/', path: '/job-agent-dashboard/' }
+    ] },
+    { name: '뉴랑마켓 인사이트', links: [
+      { url: 'https://newrangx.github.io/newrang-market-insight/', path: '/newrang-market-insight/' }
+    ] },
+    { name: '문장 큐레이터', links: [
+      { url: 'https://newrangx.github.io/quote-curation-board/', path: '/quote-curation-board/' }
+    ] }
+  ];
+
+  function renderUrls() {
+    const body = $('#urlsBody');
+    if (!body) return;
+    body.innerHTML = SITE_URLS.map((g) => {
+      const chips = g.links.map((l) => {
+        const name = g.name + ' — ' + (l.label || l.path);
+        return `<a class="u-chip" href="${esc(l.url)}" data-track data-track-name="${esc(name)}" title="${esc(l.url)}">` +
+          (l.label ? `<span class="u-l">${esc(l.label)}</span>` : '') +
+          `<span class="u-p">${esc(l.path)}</span></a>`;
+      }).join('');
+      return `<div class="u-row">
+        <h3 class="u-name">${esc(g.name)}</h3>
+        <div class="u-links">${chips}</div>
+      </div>`;
+    }).join('');
+    const sub = $('#urlsSub');
+    if (sub) sub.textContent = SITE_URLS.length + '곳 · 눌러서 바로 이동';
+  }
+
   /* ---------- AI 협업 현황 (메인 허브 하단 노출) ---------- */
   /* ai-collab-dashboard 의 data/collabs.json 을 그대로 읽어 진행 중·대기·예정 항목과
      단계 진행 바를 바로 보여 준다. 완료 건은 접기 요약으로 둔다. 실패하면 폴백 안내. */
@@ -1659,6 +1786,7 @@
   applyTitle();
   applyTheme(document.documentElement.dataset.theme);
   render();
+  renderUrls();
   loadPriority();
   loadCollab();
   loadStats();

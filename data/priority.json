@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T01:45:00+09:00",
+  "updated": "2026-12-19T23:03:00+09:00",
   "items": [
     {
       "id": "hanwha-interview-master",
@@ -13,24 +13,48 @@
     {
       "id": "banjang-v3-result",
       "kind": "confirm",
-      "title": "글반장 9:16 결과 이미지·소개 사이트 확인",
-      "note": "v3 정식 메인 승격 완료 · 9:16 저장 이미지 & 에버노트형 소개 3안",
-      "link": "https://newrangx.github.io/banjang/",
-      "linkLabel": "글반장 열기"
+      "title": "글반장 통합 소개·운세 안내 확인",
+      "note": "에버노트형 통합 소개 about.html · 운세 안내 fortune-guide.html · 9:16 결과 이미지",
+      "link": "https://newrangx.github.io/banjang/about.html",
+      "linkLabel": "통합 소개 보기"
+    },
+    {
+      "id": "morning-briefing-3way",
+      "kind": "check",
+      "title": "아침 브리핑 대시보드 3안 비교 — 뮤대리 시안 대기",
+      "note": "피클 라이브 · 지과장 드라이브 HTML 도착 · 뮤대리 결과 미확인",
+      "link": "https://newrangx.github.io/morning-briefing-dashboard/",
+      "linkLabel": "피클 안 보기"
     },
     {
       "id": "math4-url",
       "kind": "check",
       "title": "한사랑 수학 놀이터(3·4·5학년) URL 확인",
-      "note": "따님 전달용 URL · 개념 실험실 5곳·게이미피케이션",
+      "note": "따님 전달용 URL · 태블릿 UI·세로 분수·메모장 개편 완료",
       "link": "https://newrangx.github.io/math4/",
       "linkLabel": "수학 놀이터 열기"
+    },
+    {
+      "id": "mini-cert-stamp-review",
+      "kind": "review",
+      "title": "미니 상장·도장·배지 갤러리 3종 사이트 검토",
+      "note": "미니 상장 시안 생성기 · 도장 만들기(직인) · 배지·상장 레퍼런스 27장",
+      "link": "https://newrangx.github.io/mini-cert-studio/",
+      "linkLabel": "미니 상장 보기"
+    },
+    {
+      "id": "prompt-reverse-review",
+      "kind": "review",
+      "title": "프롬프트 리버스 스튜디오 검토",
+      "note": "레퍼런스 이미지 → 스타일 DNA · 새 주제 스타일 전이 프롬프트",
+      "link": "https://newrangx.github.io/prompt-reverse-studio/",
+      "linkLabel": "열어 보기"
     },
     {
       "id": "newr-redesign-review",
       "kind": "review",
       "title": "뉴랑 디자인 홈페이지 에버노트형 개편 검토",
-      "note": "Unsplash 배경·크몽 실측 189건·전문 에이전시 톤",
+      "note": "Unsplash 배경·크몽 실측 189건·전문 에이전시 톤 · 이전 3안은 compare.html",
       "link": "https://newrangx.github.io/newr-redesign/",
       "linkLabel": "개편안 보기"
     }
