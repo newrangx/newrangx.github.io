@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v24 (우선 처리 완료(숨김)·복원 + AI 협업 현황 하단 노출 + 한화 면접 카드) */
+/* 뉴랑 메인 허브 · hub.js · v25 (프롬프트 리버스 스튜디오 카드 추가) */
 (() => {
   'use strict';
 
@@ -137,6 +137,13 @@
       name: '한사랑 수학 놀이터',
       url: 'https://newrangx.github.io/math4/',
       desc: '3·4·5학년 수학 놀이 · 개념 실험실 5곳·게이미피케이션',
+      locked: false
+    },
+    {
+      id: 'promptreverse',
+      name: '프롬프트 리버스 스튜디오',
+      url: 'https://newrangx.github.io/prompt-reverse-studio/',
+      desc: '레퍼런스 이미지 → 스타일 DNA · 스타일 전이 프롬프트',
       locked: false
     }
   ];
@@ -434,6 +441,7 @@
     hanwha: '<path d="M12 3.5 4.5 7v4.5c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V7z"/><path d="m9 11.8 2.2 2.2 4.1-4.2"/>',
     newrredesign: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M9.5 9.5v10"/>'
     ,math4: '<path d="M12 3.6 14.5 9l5.9.8-4.3 4.1 1 5.9L12 17l-5.1 2.8 1-5.9L3.6 9.8 9.5 9z"/>'
+    ,promptreverse: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 2-.7 2-1.7 0-.7-.4-1.2-.4-1.9 0-.8.7-1.4 1.6-1.4h1.7a3.8 3.8 0 0 0 3.8-3.8c0-4.3-3.9-8.2-8.7-8.2Z"/><circle cx="8.3" cy="12.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10.8" cy="8.8" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="9.3" r=".9" fill="currentColor" stroke="none"/>'
     ,aicollab: '<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
@@ -442,7 +450,7 @@
     ops: 'sand', marketinsight: 'sage', jobagent: 'mist', hanwha: 'sage', aicollab: 'lilac',
     insight: 'sky', bookmark: 'rose', gbhome: 'sage', routine: 'mist',
     newr: 'sand', drivehub: 'sky', quotecurator: 'lilac',
-    newrredesign: 'sand', math4: 'rose'
+    newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -466,7 +474,8 @@
     'https://newrangx.github.io/projects/drive-hub/': ['newrangx/newrangx.github.io', 'projects/drive-hub'],
     'https://newrangx.github.io/quote-curation-board/': ['newrangx/quote-curation-board', ''],
     'https://newrangx.github.io/newr-redesign/': ['newrangx/newrangx.github.io', 'newr-redesign'],
-    'https://newrangx.github.io/math4/': ['newrangx/newrangx.github.io', 'math4']
+    'https://newrangx.github.io/math4/': ['newrangx/newrangx.github.io', 'math4'],
+    'https://newrangx.github.io/prompt-reverse-studio/': ['newrangx/newrangx.github.io', 'prompt-reverse-studio']
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -485,7 +494,8 @@
     'https://newrangx.github.io/projects/drive-hub/': '2026-12-16T23:27:50+09:00',
     'https://newrangx.github.io/quote-curation-board/': '2026-12-19T00:41:36+09:00',
     'https://newrangx.github.io/newr-redesign/': '2026-12-19T01:20:03+09:00',
-    'https://newrangx.github.io/math4/': '2026-12-19T01:02:39+09:00'
+    'https://newrangx.github.io/math4/': '2026-12-19T01:02:39+09:00',
+    'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-19T23:05:00+09:00'
   };
   let statusMap = readStatus();
 

@@ -1,0 +1,1901 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프롬프트 리버스 스튜디오 — 레퍼런스 이미지 스타일 DNA · 스타일 전이 프롬프트</title>
+<meta name="description" content="레퍼런스 이미지를 올리면 실제 색상·명도·대비·톤을 분석하고, 피사체를 제외한 순수 스타일 DNA와 새 주제 스타일 전이 프롬프트를 만들어 줍니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23334155'/%3E%3Ccircle cx='11' cy='13' r='4' fill='%23f3f4f6'/%3E%3Ccircle cx='21' cy='11' r='3' fill='%23cbd5e1'/%3E%3Ccircle cx='19' cy='21' r='4.5' fill='%2394a3b8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --surface2:#f8f9fb; --line:#e2e5ea; --line2:#d3d8df;
+  --text:#16191e; --muted:#697180; --faint:#8f97a3;
+  --accent:#334155; --accent-fg:#ffffff; --soft:#eceff3; --soft-hover:#e2e7ee;
+  --ok:#2f7a5b; --ok-bg:#e9f4ee; --warn:#9a6208; --warn-bg:#fbf3e1; --err:#b42318; --err-bg:#fdecea;
+  --code-bg:#f6f7f9; --radius:14px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+html[data-theme="dark"]{
+  --bg:#0f1114; --surface:#171a1f; --surface2:#1c2026; --line:#2a2f38; --line2:#3a414d;
+  --text:#e7e9ed; --muted:#9aa2af; --faint:#737c8a;
+  --accent:#d9dee6; --accent-fg:#12151a; --soft:#222730; --soft-hover:#2b313c;
+  --ok:#7cc7a1; --ok-bg:#17291f; --warn:#e0b25e; --warn-bg:#2c2416; --err:#f08d82; --err-bg:#2e1a19;
+  --code-bg:#12151a;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+button,input,select,textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+[hidden]{display:none !important}
+img{max-width:100%}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* top */
+.top{position:sticky; top:0; z-index:30; background:var(--bg); border-bottom:1px solid var(--line)}
+.top-inner{max-width:1240px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.brand-badge{width:36px; height:36px; border-radius:10px; background:var(--soft); color:var(--text); display:flex; align-items:center; justify-content:center; flex:none}
+.brand-badge svg{width:20px; height:20px}
+.brand h1{margin:0; font-size:17px; font-weight:700; letter-spacing:-.015em; line-height:1.25; white-space:nowrap}
+.brand p{margin:1px 0 0; font-size:12px; color:var(--muted); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.top-actions{display:flex; align-items:center; gap:8px; flex:none}
+@media (max-width:600px){
+  .top-inner{padding:10px 14px}
+  .brand p{display:none}
+  .brand h1{font-size:15.5px}
+  .top-actions .btn{padding:0 11px}
+}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--faint); flex:none}
+.dot.on{background:var(--ok)}
+
+/* buttons / controls — every button, tab, chip is flex centered both axes */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:38px; padding:0 14px; border-radius:10px;
+  border:1px solid var(--line2); background:var(--surface); color:var(--text);
+  font-size:13.5px; font-weight:600; line-height:1.2; text-align:center; white-space:nowrap;
+  transition:background .15s, border-color .15s, opacity .15s;
+}
+.btn:hover{background:var(--soft)}
+.btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.btn.primary{background:var(--accent); color:var(--accent-fg); border-color:var(--accent)}
+.btn.primary:hover{opacity:.88; background:var(--accent)}
+.btn.soft{background:var(--soft); border-color:transparent}
+.btn.soft:hover{background:var(--soft-hover)}
+.btn.ghost{border-color:transparent; background:transparent}
+.btn.ghost:hover{background:var(--soft)}
+.btn.sm{min-height:32px; padding:0 11px; font-size:12.5px; border-radius:9px}
+.btn[disabled]{opacity:.42; cursor:not-allowed}
+.btn .ic{width:16px; height:16px; flex:none}
+.btn.sm .ic{width:14px; height:14px}
+
+.tabs{display:flex; gap:2px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  display:inline-flex; align-items:center; justify-content:center; flex:1 1 auto; min-height:40px;
+  padding:0 14px; border:0; border-bottom:2px solid transparent; background:transparent;
+  color:var(--muted); font-size:13.5px; font-weight:600; line-height:1.2; text-align:center; white-space:nowrap;
+  transition:color .15s, border-color .15s;
+}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--text); border-bottom-color:var(--accent)}
+
+.seg{display:inline-flex; gap:3px; padding:3px; border-radius:11px; background:var(--soft); border:1px solid var(--line); max-width:100%}
+.seg button{
+  display:inline-flex; align-items:center; justify-content:center; min-height:32px; padding:0 11px;
+  border:1px solid transparent; border-radius:8px; background:transparent;
+  color:var(--muted); font-size:12.5px; font-weight:600; line-height:1.2; text-align:center; white-space:nowrap;
+}
+.seg button[aria-selected="true"]{background:var(--surface); color:var(--text); border-color:var(--line2)}
+.lang-toggle{display:inline-flex; border:1px solid var(--line2); border-radius:9px; overflow:hidden; background:var(--surface)}
+.lang-toggle button{
+  display:inline-flex; align-items:center; justify-content:center; min-height:32px; padding:0 11px;
+  border:0; background:transparent; color:var(--muted); font-size:12.5px; font-weight:600; line-height:1.2; text-align:center; white-space:nowrap;
+}
+.lang-toggle button[aria-pressed="true"]{background:var(--soft); color:var(--text)}
+
+.chip{
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  min-height:28px; padding:0 10px; border-radius:999px; border:1px solid transparent;
+  background:var(--soft); color:var(--muted); font-size:12px; font-weight:600; line-height:1.2;
+  text-align:center; white-space:nowrap;
+}
+button.chip{cursor:pointer}
+button.chip:hover{background:var(--soft-hover); color:var(--text)}
+
+/* layout */
+.wrap{max-width:1240px; margin:0 auto; padding:18px 20px 36px}
+.layout{display:grid; grid-template-columns:minmax(0,430px) minmax(0,1fr); gap:16px; align-items:start}
+.col{display:flex; flex-direction:column; gap:16px; min-width:0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; min-width:0}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap}
+.card-title{display:flex; align-items:center; gap:8px; margin:0; font-size:15px; font-weight:700; letter-spacing:-.01em; line-height:1.25}
+.card-title .ic{width:18px; height:18px; color:var(--muted); flex:none}
+.card-sub{font-size:12.5px; color:var(--muted)}
+.divider{height:1px; background:var(--line); margin:14px 0}
+@media (max-width:1000px){ .layout{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:600px){ .wrap{padding:12px 12px 28px} .card{padding:14px} .layout{gap:12px} .col{gap:12px} }
+@media (max-width:560px){
+  .tab{white-space:normal; flex:1 1 0; min-width:0; padding:2px 8px; font-size:12.5px; line-height:1.3; min-height:46px; word-break:keep-all}
+}
+
+/* dropzone */
+.drop{
+  position:relative; display:flex; align-items:center; justify-content:center; text-align:center;
+  border:1.5px dashed var(--line2); border-radius:12px; background:var(--surface2);
+  min-height:214px; overflow:hidden; cursor:pointer; transition:border-color .15s, background .15s;
+  outline:none;
+}
+.drop:hover,.drop.drag{border-color:var(--accent); background:var(--soft)}
+.drop:focus-visible{box-shadow:0 0 0 3px var(--soft)}
+.drop.has-img{border-style:solid; border-color:var(--line); background:#0c0d0f; cursor:default; min-height:0}
+.drop.has-img img{display:block; width:100%; max-height:330px; object-fit:contain}
+.drop-inner{padding:22px 18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:var(--muted); font-size:12.5px; line-height:1.5}
+.drop-inner .ic{width:26px; height:26px; color:var(--faint)}
+.drop-inner strong{color:var(--text); font-size:14.5px; font-weight:700; margin-top:2px}
+.drop-inner .kbd{font-family:var(--mono); font-size:11px; padding:1px 5px; border-radius:5px; background:var(--soft); border:1px solid var(--line)}
+.file-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; min-height:32px}
+.file-meta{font-size:12px; color:var(--muted); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.file-actions{display:flex; gap:6px; flex:none}
+
+.section-label{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:14px 0 8px}
+.section-label b{font-size:12.5px; font-weight:700; color:var(--muted)}
+.section-label span{font-size:12px; color:var(--faint)}
+
+.preset-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+.preset{
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px;
+  padding:5px 5px 8px; border-radius:10px; border:1px solid var(--line); background:var(--surface);
+  text-align:center; min-width:0; transition:border-color .15s, background .15s;
+}
+.preset img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:7px; display:block; background:var(--soft)}
+.preset span{font-size:11.5px; font-weight:600; line-height:1.25; color:var(--text); word-break:keep-all; text-align:center}
+.preset:hover{background:var(--soft); border-color:var(--line2)}
+.preset[aria-pressed="true"]{border-color:var(--accent); background:var(--soft)}
+@media (max-width:460px){ .preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* palette */
+.palette{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px}
+.sw{display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--surface); min-width:0; cursor:pointer}
+.sw:hover{border-color:var(--line2)}
+.sw i{display:block; width:100%; height:56px; flex:none}
+.sw span{display:flex; align-items:center; justify-content:center; width:100%; padding:5px 2px; font-family:var(--mono); font-size:10.5px; letter-spacing:-.03em; color:var(--muted); line-height:1.2; white-space:nowrap}
+.sw-placeholder{border:1px dashed var(--line2); border-radius:10px; height:84px; background:var(--surface2)}
+
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px}
+.stat{border:1px solid var(--line); border-radius:10px; padding:9px 6px; background:var(--surface2); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; text-align:center; min-width:0}
+.stat b{font-size:17px; font-weight:700; line-height:1.2; letter-spacing:-.02em}
+.stat small{font-size:11px; color:var(--muted); line-height:1.25}
+.stat em{font-style:normal; font-size:11px; font-weight:600; color:var(--muted); line-height:1.25}
+@media (max-width:460px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+.tone-line{margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.tone-line .k{font-size:12px; font-weight:700; color:var(--muted); margin-right:2px}
+.histo{display:flex; align-items:flex-end; gap:2px; height:30px; margin-top:10px}
+.histo i{flex:1 1 0; min-width:0; display:block; background:var(--line2); border-radius:2px 2px 0 0; min-height:2px}
+html[data-theme="dark"] .histo i{background:#3b4250}
+.histo-cap{margin-top:4px; font-size:11px; color:var(--faint); text-align:center}
+
+/* fields */
+.field{display:flex; flex-direction:column; gap:6px; min-width:0}
+.field > label{font-size:12px; font-weight:700; color:var(--muted); line-height:1.3}
+.input,.select{
+  width:100%; min-height:42px; padding:8px 12px; border-radius:10px; border:1px solid var(--line2);
+  background:var(--surface); color:var(--text); font-size:14px; line-height:1.4; outline:none;
+}
+.select{
+  appearance:none; -webkit-appearance:none; padding-right:34px; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23697180' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 11px center; background-size:16px;
+}
+html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa2af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.input:focus,.select:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--soft)}
+.input::placeholder{color:var(--faint)}
+
+/* AI panel */
+.ai-row{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.ai-info{min-width:0; flex:1 1 200px; display:flex; flex-direction:column; gap:2px}
+.ai-info b{font-size:13.5px; font-weight:700; line-height:1.3; display:flex; align-items:center; gap:6px}
+.ai-info span{font-size:12px; color:var(--muted); line-height:1.45; word-break:break-word}
+.ai-note{margin-top:8px; font-size:12px; color:var(--muted); line-height:1.45}
+
+/* DNA */
+.badge{display:inline-flex; align-items:center; justify-content:center; min-height:24px; padding:0 9px; border-radius:999px; background:var(--soft); color:var(--muted); font-size:11.5px; font-weight:700; line-height:1.2; white-space:nowrap}
+.badge.ai{background:var(--ok-bg); color:var(--ok)}
+.badge.preset{background:var(--soft); color:var(--text)}
+
+.dna{display:flex; flex-direction:column}
+.dna-row{display:grid; grid-template-columns:88px minmax(0,1fr); gap:10px; align-items:start; padding:9px 0; border-top:1px solid var(--line)}
+.dna-row:first-child{border-top:0; padding-top:0}
+.dna-row:last-child{padding-bottom:0}
+.dna-k{font-size:12.5px; font-weight:700; color:var(--muted); line-height:1.55}
+.dna-v{min-width:0}
+.dna-v .pri{font-size:13.5px; line-height:1.55; word-break:break-word}
+.dna-v .sec{font-size:12px; color:var(--muted); line-height:1.5; margin-top:1px; word-break:break-word}
+@media (max-width:620px){ .dna-row{grid-template-columns:72px minmax(0,1fr); gap:8px} }
+
+.excluded{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:11px; padding-top:11px; border-top:1px solid var(--line)}
+.excluded .k{font-size:12px; font-weight:700; color:var(--muted); width:100%; line-height:1.3}
+.excluded-note{font-size:12px; color:var(--muted); line-height:1.45}
+
+/* code boxes */
+.pure-box{margin-top:12px; border:1px solid var(--line); border-radius:12px; background:var(--code-bg); padding:11px 12px 10px}
+.box-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap}
+.box-head b{font-size:12.5px; font-weight:700; color:var(--muted); display:flex; align-items:center; gap:6px; line-height:1.3}
+.box-head .ic{width:14px; height:14px}
+.code{margin:0; font-family:var(--mono); font-size:12.5px; line-height:1.62; white-space:pre-wrap; word-break:break-word; color:var(--text)}
+.code.placeholder{font-family:'Pretendard Variable',Pretendard,sans-serif; font-size:13px; color:var(--muted); line-height:1.6}
+
+.prompt-box{border:1px solid var(--line); border-radius:12px; background:var(--code-bg); padding:13px 13px 11px; display:flex; flex-direction:column; gap:9px}
+.prompt-box .code{min-height:104px; font-size:13px}
+.prompt-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.prompt-actions .note{flex:1 1 180px; min-width:0; font-size:12px; color:var(--muted); line-height:1.45}
+
+.sub-box{border:1px solid var(--line); border-radius:12px; padding:11px 12px 10px; margin-top:10px; background:var(--surface)}
+.sub-box .code{font-size:12.5px}
+.tips{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px}
+.tips li{position:relative; padding-left:14px; font-size:13px; line-height:1.55; color:var(--text)}
+.tips li::before{content:""; position:absolute; left:2px; top:8px; width:5px; height:5px; border-radius:50%; background:var(--faint)}
+.tips li .en{display:block; font-size:12px; color:var(--muted); margin-top:1px; line-height:1.45}
+
+.topic-row{display:flex; gap:8px}
+.topic-row .input{flex:1 1 auto; min-width:0}
+.topic-row .btn{flex:none}
+.topic-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+
+/* modal */
+.modal-back{position:fixed; inset:0; z-index:60; background:rgba(9,11,14,.5); display:flex; align-items:center; justify-content:center; padding:16px}
+.modal-back[hidden]{display:none}
+.modal{width:100%; max-width:480px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:12px; max-height:92vh; overflow:auto}
+.modal-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.modal-head h2{margin:0; font-size:16px; font-weight:700; letter-spacing:-.01em; display:flex; align-items:center; gap:8px}
+.modal p{margin:0; font-size:13px; color:var(--muted); line-height:1.6}
+.modal p b{color:var(--text)}
+.modal .links{display:flex; flex-wrap:wrap; gap:8px}
+.link-btn{
+  display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:0 12px;
+  border-radius:9px; border:1px solid var(--line2); background:var(--surface); color:var(--text);
+  font-size:12.5px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap;
+}
+.link-btn:hover{background:var(--soft)}
+.modal-actions{display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap}
+.modal-status{font-size:12px; color:var(--muted); min-height:18px}
+.modal-status.on{color:var(--ok)}
+
+/* toast */
+.toast{position:fixed; left:50%; bottom:22px; z-index:80; transform:translateX(-50%) translateY(10px); opacity:0; pointer-events:none;
+  background:var(--text); color:var(--bg); padding:9px 16px; border-radius:999px; font-size:13px; font-weight:600; line-height:1.2; white-space:nowrap; max-width:calc(100vw - 32px); overflow:hidden; text-overflow:ellipsis;
+  transition:opacity .18s, transform .18s;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+.foot{max-width:1240px; margin:0 auto; padding:0 20px 30px; font-size:12px; color:var(--faint); line-height:1.6; text-align:center}
+@media (max-width:600px){ .foot{padding:0 14px 24px} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2.1-.8 2.1-1.8 0-.8-.4-1.3-.4-2 0-.9.7-1.5 1.7-1.5H17a4 4 0 0 0 4-4c0-4.5-4-8.7-9-8.7Z"/><circle cx="7.8" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.6" cy="7.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.9" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <div>
+        <h1>프롬프트 리버스 스튜디오</h1>
+        <p>레퍼런스 이미지 → 스타일 DNA 추출 · 스타일 전이 프롬프트</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="keyBtn" class="btn ghost sm" type="button" title="Gemini API 키 연결">
+        <span class="dot" id="keyDot"></span><span id="keyBtnLabel">AI 키 연결</span>
+      </button>
+      <button id="themeBtn" class="btn ghost sm" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
+        <svg class="ic" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.3 8.3 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        <span id="themeLabel">다크</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+
+    <!-- ================= LEFT COLUMN ================= -->
+    <div class="col">
+
+      <!-- 1. 업로드 -->
+      <section class="card" aria-labelledby="hRef">
+        <div class="card-head">
+          <h2 class="card-title" id="hRef">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>
+            1. 레퍼런스 이미지
+          </h2>
+          <span class="card-sub" id="imgMeta">아직 없음</span>
+        </div>
+
+        <div id="dropzone" class="drop" role="button" tabindex="0" aria-label="레퍼런스 이미지 업로드. 클릭하거나 이미지를 여기로 끌어다 놓으세요.">
+          <div class="drop-inner" id="dropEmpty">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M4 16.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></svg>
+            <strong>이미지를 끌어다 놓거나 클릭해서 선택</strong>
+            <span>JPG · PNG · WebP · GIF · SVG · <span class="kbd">Ctrl</span>+<span class="kbd">V</span> 붙여넣기</span>
+          </div>
+          <img id="previewImg" alt="업로드한 레퍼런스 이미지 미리보기" hidden>
+        </div>
+        <input id="fileInput" type="file" accept="image/*" hidden>
+        <div class="file-row">
+          <span class="file-meta" id="fileMeta">핀터레스트 등에서 모은 레퍼런스 이미지를 올려 보세요.</span>
+          <span class="file-actions">
+            <button id="pickBtn" class="btn sm soft" type="button">이미지 선택</button>
+            <button id="clearBtn" class="btn sm ghost" type="button" hidden>빼기</button>
+          </span>
+        </div>
+
+        <div class="section-label">
+          <b>예시 레퍼런스 4종</b><span>키 없이 바로 테스트</span>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </section>
+
+      <!-- 2. 색상·톤 분석 -->
+      <section class="card" aria-labelledby="hTone">
+        <div class="card-head">
+          <h2 class="card-title" id="hTone">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity=".0"/><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><circle cx="8" cy="16" r="3.2"/><circle cx="16" cy="16" r="3.2"/></svg>
+            2. 색상 · 톤 분석
+          </h2>
+          <span class="card-sub">캔버스 실측</span>
+        </div>
+        <div class="palette" id="paletteRow"></div>
+        <div class="stats" id="statsRow"></div>
+        <div class="tone-line" id="toneLine"></div>
+        <div class="histo" id="histoRow" aria-hidden="true"></div>
+        <div class="histo-cap">명도 분포 (어두움 → 밝음)</div>
+      </section>
+
+      <!-- 3. 분석 모드 -->
+      <section class="card" aria-labelledby="hAI">
+        <div class="card-head">
+          <h2 class="card-title" id="hAI">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.4 9l5.9.9-4.3 4.2 1 5.9L12 17.2 7 20l1-5.9L3.7 9.9 9.6 9z"/></svg>
+            3. 분석 모드
+          </h2>
+          <span class="badge" id="dnaBadge">대기</span>
+        </div>
+        <div class="ai-row">
+          <div class="ai-info">
+            <b>Gemini Vision 정밀 분석</b>
+            <span id="aiStatusText">Gemini API 키를 연결하면 화풍·브러시·질감·구도까지 정밀 분석합니다.</span>
+          </div>
+          <button id="aiRunBtn" class="btn primary sm" type="button" disabled>AI 키 연결</button>
+        </div>
+        <div class="ai-note" id="aiNote" hidden></div>
+        <div class="divider"></div>
+        <div class="field">
+          <label for="hintSelect">화풍 힌트 (기본 분석 보정)</label>
+          <select id="hintSelect" class="select">
+            <option value="auto">자동 추정</option>
+            <option value="photo">사진 · 필름</option>
+            <option value="gouache">디지털 과슈 · 회화 일러스트</option>
+            <option value="watercolor">수채화</option>
+            <option value="ink">잉크 · 수채 드로잉</option>
+            <option value="oil">유화</option>
+            <option value="render3d">3D 렌더</option>
+            <option value="vector">벡터 · 플랫 일러스트</option>
+            <option value="anime">애니메이션풍</option>
+            <option value="collage">콜라주 · 그런지</option>
+            <option value="pixel">픽셀 아트</option>
+          </select>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= RIGHT COLUMN ================= -->
+    <div class="col">
+
+      <!-- 4. 스타일 DNA -->
+      <section class="card" aria-labelledby="hDNA">
+        <div class="card-head">
+          <h2 class="card-title" id="hDNA">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4c0 4 10 4 10 8s-10 4-10 8"/><path d="M17 4c0 4-10 4-10 8s10 4 10 8"/></svg>
+            스타일 DNA <span class="card-sub">· 피사체 제외</span>
+          </h2>
+          <span class="badge" id="dnaSourceBadge">대기</span>
+        </div>
+        <div class="dna" id="dnaBlock"></div>
+        <div class="excluded" id="excludedRow"></div>
+
+        <div class="pure-box">
+          <div class="box-head">
+            <b>
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h13"/></svg>
+              순수 스타일 프롬프트 (재사용용 · 피사체 배제)
+            </b>
+            <button id="copyPureBtn" class="btn sm soft" type="button" data-copy-target="pureCode">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg>
+              복사
+            </button>
+          </div>
+          <pre class="code placeholder" id="pureCode">레퍼런스 이미지를 올리면 피사체를 뺀 순수 스타일 프롬프트가 여기에 나옵니다.</pre>
+        </div>
+      </section>
+
+      <!-- 5. 프롬프트 -->
+      <section class="card" aria-labelledby="hPrompt">
+        <div class="card-head">
+          <h2 class="card-title" id="hPrompt">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 8-4 4 4 4"/><path d="m15.5 8 4 4-4 4"/><path d="m13.5 6-3 12"/></svg>
+            프롬프트 생성
+          </h2>
+          <div class="lang-toggle" role="group" aria-label="출력 언어">
+            <button type="button" id="langEn" data-lang="en" aria-pressed="true">영문</button>
+            <button type="button" id="langKo" data-lang="ko" aria-pressed="false">한글</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="topicInput">새 주제 (스타일 전이 대상)</label>
+          <div class="topic-row">
+            <input id="topicInput" class="input" type="text" placeholder="예: 서울 한옥마을, 해질녘" autocomplete="off" maxlength="200">
+            <button id="topicApplyBtn" class="btn soft" type="button">적용</button>
+          </div>
+          <div class="topic-chips" id="topicChips"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="tabs" role="tablist" aria-label="프롬프트 모드" id="modeTabs">
+          <button class="tab" role="tab" type="button" data-mode="repro" aria-selected="false">① 레퍼런스 재현 프롬프트</button>
+          <button class="tab" role="tab" type="button" data-mode="transfer" aria-selected="true">② 새 주제 스타일 전이 프롬프트</button>
+        </div>
+
+        <div class="section-label" style="margin-top:12px">
+          <b>모델별 버전</b>
+          <span id="modelHint">Midjourney는 영문 키워드형이 안정적입니다.</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div class="seg" role="tablist" aria-label="생성 모델" id="modelTabs">
+            <button type="button" role="tab" data-model="mj" aria-selected="true">Midjourney</button>
+            <button type="button" role="tab" data-model="gemini" aria-selected="false">Gemini · Imagen · Flow</button>
+            <button type="button" role="tab" data-model="flux" aria-selected="false">Flux</button>
+          </div>
+          <div id="arWrap" style="display:flex;align-items:center;gap:6px">
+            <label for="arSelect" style="font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap">화면비</label>
+            <select id="arSelect" class="select" style="width:auto;min-height:34px;padding:4px 30px 4px 10px;font-size:12.5px">
+              <option value="16:9">16:9</option>
+              <option value="3:2">3:2</option>
+              <option value="1:1">1:1</option>
+              <option value="4:5">4:5</option>
+              <option value="9:16">9:16</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="prompt-box" style="margin-top:12px">
+          <pre class="code placeholder" id="promptCode">레퍼런스 이미지를 올리거나 예시 프리셋을 선택하면 프롬프트가 생성됩니다.</pre>
+          <div class="prompt-actions">
+            <button id="copyPromptBtn" class="btn primary" type="button" data-copy-target="promptCode">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg>
+              프롬프트 복사
+            </button>
+            <span class="note" id="promptNote"></span>
+          </div>
+        </div>
+
+        <div class="sub-box" id="negativeWrap" hidden>
+          <div class="box-head" style="margin-bottom:4px">
+            <b>네거티브 프롬프트</b>
+            <button id="copyNegBtn" class="btn sm soft" type="button" data-copy-target="negCode">복사</button>
+          </div>
+          <pre class="code" id="negCode"></pre>
+        </div>
+
+        <div class="sub-box" id="tipsWrap" hidden>
+          <div class="box-head" style="margin-bottom:4px"><b>사용 팁</b></div>
+          <ul class="tips" id="tipsList"></ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  스타일 DNA만 추출하며 원본 피사체는 프롬프트에서 제외합니다. · API 키는 이 브라우저 localStorage에만 저장되고 Google Gemini API 호출 외에는 어디에도 전송되지 않습니다.
+</footer>
+
+<!-- API key modal -->
+<div class="modal-back" id="keyModal" hidden role="dialog" aria-modal="true" aria-labelledby="keyModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="keyModalTitle">
+        <svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-2 2 2 2-3 3-2-2-3 3"/></svg>
+        Gemini API 키 연결
+      </h2>
+      <button id="keyCloseBtn" class="btn ghost sm" type="button" aria-label="닫기">닫기</button>
+    </div>
+    <p>Google AI Studio에서 무료로 발급받은 <b>Gemini API 키</b>를 붙여넣으면, Gemini Vision으로 이미지의 화풍·매체·브러시 질감·조명·구도를 정밀 분석합니다.</p>
+    <p>키는 <b>이 브라우저의 localStorage</b>에만 저장됩니다. 키를 입력하지 않아도 색상·톤 분석과 규칙 기반 프롬프트는 그대로 동작합니다.</p>
+    <div class="field">
+      <label for="apiKeyInput">API 키</label>
+      <input id="apiKeyInput" class="input" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false">
+    </div>
+    <div class="links">
+      <a class="link-btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">API 키 발급 (aistudio.google.com/apikey)</a>
+    </div>
+    <div class="modal-status" id="keyModalStatus"></div>
+    <div class="modal-actions">
+      <button id="keyClearBtn" class="btn ghost" type="button">키 삭제</button>
+      <button id="keySaveBtn" class="btn primary" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   프롬프트 리버스 스튜디오 — 단일 파일 앱
+   ============================================================ */
+
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const KEY_API = 'prs-gemini-key';
+const KEY_THEME = 'prs-theme';
+
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cap = (s) => { s = String(s || ''); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmtBytes = (n) => n < 1024 ? n + ' B' : n < 1024 * 1024 ? (n / 1024).toFixed(0) + ' KB' : (n / 1024 / 1024).toFixed(1) + ' MB';
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+/* ---------------- theme ---------------- */
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  const dark = t === 'dark';
+  $('#themeLabel').textContent = dark ? '라이트' : '다크';
+  $('#themeIcon').innerHTML = dark
+    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>'
+    : '<path d="M20.5 14.2A8.3 8.3 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>';
+  $('#themeBtn').setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+}
+function initTheme() {
+  let t = 'light';
+  try { t = localStorage.getItem(KEY_THEME) || 'light'; } catch (e) {}
+  if (t !== 'dark') t = 'light';
+  applyTheme(t);
+}
+
+/* ---------------- toast ---------------- */
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+}
+
+/* ---------------- copy ---------------- */
+async function copyText(text, btn) {
+  if (!text) { toast('복사할 내용이 없습니다.'); return false; }
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (e) { ok = false; }
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok = true;
+    } catch (e) { ok = false; }
+  }
+  if (ok) {
+    toast('복사됨');
+    if (btn) {
+      const label = btn.dataset.origLabel || btn.textContent.trim();
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = label;
+      const txtSpan = btn.querySelector('span') || btn;
+      // keep icon, replace only last text node
+      const last = Array.from(btn.childNodes).reverse().find((n) => n.nodeType === 3 && n.textContent.trim());
+      if (last) { last.textContent = ' 복사됨'; setTimeout(() => { last.textContent = ' ' + label; }, 1400); }
+      else { txtSpan.textContent = '복사됨'; setTimeout(() => { txtSpan.textContent = label; }, 1400); }
+    }
+  } else {
+    toast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+  }
+  return ok;
+}
+
+/* ============================================================
+   화풍 힌트 라이브러리 (규칙 기반 · 오프라인)
+   ============================================================ */
+const HINTS = {
+  photo: {
+    label: '사진 · 필름',
+    medium: { en: 'analog 35mm film photography', ko: '아날로그 35mm 필름 사진' },
+    texture: { en: 'fine film grain, subtle halation, natural lens softness', ko: '고운 필름 그레인, 은은한 할레이션, 자연스러운 렌즈 부드러움' },
+    finish: { en: 'authentic analog print finish with gentle highlight roll-off', ko: '하이라이트가 부드럽게 넘어가는 아날로그 인화 마감' },
+    negEn: ', illustration, cartoon, anime, painting, flat vector, 3d render, CGI',
+    negKo: ', 일러스트, 만화, 애니메이션, 회화, 플랫 벡터, 3D 렌더, CGI'
+  },
+  gouache: {
+    label: '디지털 과슈 · 회화 일러스트',
+    medium: { en: 'matte digital gouache illustration, storybook editorial style', ko: '매트한 디지털 과슈 일러스트레이션, 그림책 에디토리얼 스타일' },
+    texture: { en: 'visible dry-brush strokes, rough cold-press paper grain, slightly uneven paint edges', ko: '눈에 보이는 마른 붓 터치, 거친 콜드프레스 종이 결, 살짝 거친 물감 경계' },
+    finish: { en: 'matte editorial print finish with hand-painted imperfections', ko: '손으로 그린 불규칙함이 남은 매트한 인쇄 마감' },
+    negEn: ', photorealistic, photograph, 3d render, CGI, glossy plastic, harsh digital sharpness',
+    negKo: ', 실사 사진, 3D 렌더, CGI, 광택 나는 플라스틱, 과도한 디지털 선예도'
+  },
+  watercolor: {
+    label: '수채화',
+    medium: { en: 'loose watercolor painting on textured paper', ko: '질감 있는 종이 위의 자유로운 수채화' },
+    texture: { en: 'translucent pigment washes, soft pigment blooms and wet edges', ko: '반투명 물감 번짐, 부드러운 색소 번짐과 젖은 가장자리' },
+    finish: { en: 'airy wash finish with visible unpainted paper margins', ko: '여백이 살아 있는 산뜻한 담채 마감' },
+    negEn: ', photorealistic, photograph, 3d render, hard vector edges, heavy black outlines',
+    negKo: ', 실사 사진, 3D 렌더, 딱딱한 벡터 경계, 굵은 검정 외곽선'
+  },
+  ink: {
+    label: '잉크 · 수채 드로잉',
+    medium: { en: 'minimalist ink line drawing with a light watercolor wash, editorial illustration', ko: '가벼운 수채 담채가 곁들여진 미니멀 잉크 선 드로잉, 에디토리얼 일러스트' },
+    texture: { en: 'expressive fountain-pen contours, delicate translucent pigment bleeds, visible off-white paper tooth', ko: '표현력 있는 만년필 윤곽선, 섬세한 반투명 번짐, 살아 있는 미색 종이 결' },
+    finish: { en: 'airy matte paper finish with crisp ink edges and soft wash gradients', ko: '선명한 잉크 경계와 부드러운 담채 그라데이션이 남는 산뜻한 매트 종이 마감' },
+    negEn: ', photorealistic, photograph, 3d render, heavy textures, oversaturated colors, dense clutter',
+    negKo: ', 실사 사진, 3D 렌더, 무거운 질감, 과한 채도, 빽빽한 요소'
+  },
+  oil: {
+    label: '유화',
+    medium: { en: 'textured oil painting', ko: '질감이 살아 있는 유화' },
+    texture: { en: 'thick impasto brushwork, visible canvas weave, layered color strokes', ko: '두꺼운 임파스토 붓질, 보이는 캔버스 결, 겹겹의 색 획' },
+    finish: { en: 'rich varnished finish with deep tonal depth', ko: '깊은 톤과 광택이 살아 있는 유화 마감' },
+    negEn: ', photograph, flat vector, clean digital gradient, 3d render',
+    negKo: ', 사진, 플랫 벡터, 매끈한 디지털 그라데이션, 3D 렌더'
+  },
+  render3d: {
+    label: '3D 렌더',
+    medium: { en: 'stylized 3D render', ko: '스타일화된 3D 렌더' },
+    texture: { en: 'smooth matte surfaces with subtle micro-texture and soft ambient occlusion', ko: '은은한 미세 질감과 부드러운 앰비언트 오클루전이 있는 매트 표면' },
+    finish: { en: 'clean octane-style render finish with soft global illumination', ko: '부드러운 전역 조명이 살아 있는 깔끔한 3D 렌더 마감' },
+    negEn: ', 2d drawing, flat sketch, photograph grain, watercolor',
+    negKo: ', 2D 드로잉, 플랫 스케치, 사진 그레인, 수채화'
+  },
+  vector: {
+    label: '벡터 · 플랫 일러스트',
+    medium: { en: 'flat vector illustration', ko: '플랫 벡터 일러스트레이션' },
+    texture: { en: 'clean geometric shapes, crisp edges, even fills', ko: '깔끔한 기하 도형, 선명한 경계, 균일한 채움' },
+    finish: { en: 'polished flat design finish with subtle grain texture', ko: '은은한 그레인 질감이 더해진 깔끔한 플랫 디자인 마감' },
+    negEn: ', photograph, 3d render, painterly brush texture, complex realistic detail',
+    negKo: ', 사진, 3D 렌더, 회화 붓 터치, 복잡한 사실적 디테일'
+  },
+  anime: {
+    label: '애니메이션풍',
+    medium: { en: 'hand-drawn anime-style illustration', ko: '손그림 애니메이션풍 일러스트' },
+    texture: { en: 'clean cel-shaded color blocks with fine lineart and soft glow accents', ko: '깔끔한 셀 채색 블록, 가는 선화, 은은한 발광 강조' },
+    finish: { en: 'polished anime key-visual finish with soft bloom', ko: '부드러운 빛 번짐이 있는 애니메이션 키비주얼 마감' },
+    negEn: ', photorealistic, photograph, 3d render, western comic style, rough oil paint',
+    negKo: ', 실사 사진, 3D 렌더, 서양 코믹스풍, 거친 유화'
+  },
+  collage: {
+    label: '콜라주 · 그런지',
+    medium: { en: 'mixed-media collage with torn paper and print textures', ko: '찢은 종이와 인쇄 질감을 섞은 혼합 매체 콜라주' },
+    texture: { en: 'layered torn edges, halftone dots, photocopy grain, masking tape marks', ko: '겹쳐진 찢긴 가장자리, 하프톤 도트, 복사기 그레인, 테이프 자국' },
+    finish: { en: 'raw zine-style print finish with uneven ink coverage', ko: '잉크가 고르지 않은 날것의 진(Zine) 인쇄 마감' },
+    negEn: ', clean vector, glossy 3d render, polished photograph, smooth gradients',
+    negKo: ', 깔끔한 벡터, 광택 3D 렌더, 매끈한 사진, 부드러운 그라데이션'
+  },
+  pixel: {
+    label: '픽셀 아트',
+    medium: { en: 'pixel art', ko: '픽셀 아트' },
+    texture: { en: 'crisp pixel grid, limited palette, dithering gradients', ko: '선명한 픽셀 격자, 제한된 팔레트, 디더링 그라데이션' },
+    finish: { en: 'retro 16-bit game sprite finish', ko: '레트로 16비트 게임 스프라이트 마감' },
+    negEn: ', anti-aliased vector, photograph, 3d render, smooth gradient',
+    negKo: ', 안티앨리어싱 벡터, 사진, 3D 렌더, 매끈한 그라데이션'
+  }
+};
+const NEG_BASE_EN = 'low quality, blurry, watermark, text, logo, signature, deformed geometry, oversaturated colors, cluttered composition';
+const NEG_BASE_KO = '저품질, 흐릿함, 워터마크, 글자, 로고, 서명, 뒤틀린 형태, 과한 채도, 복잡한 구도';
+
+const LOCAL_TIP = {
+  en: 'Basic (rule-based) analysis is estimated from color and tone statistics. Connect a Gemini API key to extract medium, brushwork, texture and lighting precisely.',
+  ko: '기본(규칙) 분석은 색상·톤 통계로 만든 추정입니다. Gemini API 키를 연결하면 화풍·붓질·질감·조명을 정밀 분석합니다.'
+};
+const GENERAL_TIP = {
+  en: 'If the reference subject bleeds into the result, lower the style weight (Midjourney --sw 100–150) or remove subject nouns from the prompt.',
+  ko: '원본 피사체가 결과에 따라오면 Midjourney --sw 를 100~150으로 낮추거나, 프롬프트에서 피사체 명사를 지우세요.'
+};
+const MODEL_TIPS = {
+  mj: {
+    en: 'Put the reference image URL in --sref. Upload the image to Midjourney first to get a link; --sw controls style strength (higher = closer to the reference).',
+    ko: '--sref 에는 레퍼런스 이미지 URL을 넣습니다. Midjourney에 이미지를 먼저 올려 링크를 받으세요. --sw 는 스타일 강도(높을수록 원본에 가까움)입니다.'
+  },
+  gemini: {
+    en: 'In Gemini, Imagen or Flow, attach the reference image as well and keep the "style only / do not copy the subject" sentence for stronger stylistic match.',
+    ko: 'Gemini·Imagen·Flow에서는 레퍼런스 이미지를 함께 첨부하고 "화풍만 적용 · 피사체는 따라 하지 말 것" 문장을 그대로 두면 일치도가 올라갑니다.'
+  },
+  flux: {
+    en: 'Flux often ignores negative prompts. Treat the negative list as things to keep out of the positive prompt instead.',
+    ko: 'Flux는 네거티브 프롬프트를 무시하는 경우가 있어, 아래 네거티브 목록을 참고해 긍정문에서 피하고 싶은 요소를 뺍니다.'
+  }
+};
+const MODEL_NOTES = {
+  mj: {
+    en: 'Replace <REFERENCE_IMAGE_URL> with the uploaded image link on Midjourney. --ar sets the aspect ratio. English topics (e.g. "a rainy-day cafe window in Jongno") work best.',
+    ko: 'Midjourney는 영문 프롬프트를 권장합니다. <REFERENCE_IMAGE_URL> 자리에 Midjourney에 올린 이미지 링크를 넣고, --ar 로 화면비를 정합니다. 주제도 영문이 더 안정적입니다(예: a rainy-day cafe window in Jongno).'
+  },
+  gemini: {
+    en: 'Natural-language prompt. Attach the reference image with it for a closer style match.',
+    ko: '자연어 서술형 프롬프트입니다. 레퍼런스 이미지를 함께 첨부하면 화풍 일치도가 높아집니다.'
+  },
+  flux: {
+    en: 'Descriptive sentences work best. Flux does not rely on negative prompts.',
+    ko: '구체적 서술형일수록 잘 동작합니다. Flux는 네거티브 프롬프트를 잘 쓰지 않습니다.'
+  }
+};
+
+/* ============================================================
+   내장 프리셋 샘플 4종 (SVG 레퍼런스 이미지 + 스타일 DNA)
+   ============================================================ */
+function svgFilm() {
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+  '<defs>' +
+    '<linearGradient id="f-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8cdb9"/><stop offset=".5" stop-color="#b2a68e"/><stop offset="1" stop-color="#585a4c"/></linearGradient>' +
+    '<radialGradient id="f-glow" cx=".68" cy=".34" r=".55"><stop offset="0" stop-color="#f8ecd8" stop-opacity=".9"/><stop offset="1" stop-color="#f8ecd8" stop-opacity="0"/></radialGradient>' +
+    '<filter id="f-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .18"/></feComponentTransfer></filter>' +
+  '</defs>' +
+  '<rect width="800" height="600" fill="url(#f-bg)"/>' +
+  '<rect width="800" height="600" fill="url(#f-glow)"/>' +
+  '<rect x="64" y="58" width="392" height="442" fill="#c9cfcb" opacity=".62"/>' +
+  '<rect x="64" y="58" width="392" height="442" fill="none" stroke="#3a362f" stroke-width="16"/>' +
+  '<rect x="252" y="58" width="12" height="442" fill="#3a362f"/>' +
+  '<rect x="64" y="272" width="392" height="12" fill="#3a362f"/>' +
+  '<g stroke="#edf0ee" stroke-width="3" stroke-linecap="round" opacity=".5"><line x1="118" y1="84" x2="96" y2="250"/><line x1="190" y1="110" x2="170" y2="286"/><line x1="318" y1="86" x2="298" y2="240"/><line x1="392" y1="140" x2="372" y2="312"/><line x1="142" y1="310" x2="124" y2="462"/><line x1="336" y1="330" x2="316" y2="478"/></g>' +
+  '<circle cx="590" cy="176" r="52" fill="#f4d6a2" opacity=".5"/><circle cx="676" cy="288" r="30" fill="#f0c98e" opacity=".45"/><circle cx="704" cy="150" r="17" fill="#f7e3bb" opacity=".5"/><circle cx="540" cy="330" r="22" fill="#e9c494" opacity=".4"/>' +
+  '<rect x="0" y="486" width="800" height="114" fill="#453c32"/>' +
+  '<ellipse cx="612" cy="476" rx="122" ry="18" fill="#2c2620" opacity=".5"/>' +
+  '<rect x="566" y="398" width="92" height="74" rx="14" fill="#e6dccb"/>' +
+  '<path d="M658 418c34 0 34 46 0 46" fill="none" stroke="#e6dccb" stroke-width="10"/>' +
+  '<ellipse cx="612" cy="398" rx="46" ry="11" fill="#b99a76"/>' +
+  '<path d="M598 350c8-12 18-12 26 0" fill="none" stroke="#efe6d6" stroke-width="4" stroke-linecap="round" opacity=".6"/>' +
+  '<rect width="800" height="600" filter="url(#f-grain)" opacity=".75"/>' +
+  '<rect width="800" height="600" fill="#3a2f22" opacity=".08"/>' +
+  '</svg>';
+}
+function svgGouache() {
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+  '<defs>' +
+    '<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e2bd"/><stop offset=".55" stop-color="#e3a86a"/><stop offset=".8" stop-color="#a9764f"/></linearGradient>' +
+    '<filter id="g-grain"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer></filter>' +
+  '</defs>' +
+  '<rect width="800" height="600" fill="url(#g-sky)"/>' +
+  '<circle cx="588" cy="218" r="58" fill="#f6cf8d" opacity=".9"/>' +
+  '<path d="M0 330c90-56 150-70 230-38 70 28 120 4 190-24 80-32 170-18 380 42v90H0z" fill="#5b6d55" opacity=".85"/>' +
+  '<path d="M0 372c120-30 220-26 330 4 120 32 250 18 470-22v72H0z" fill="#405244" opacity=".9"/>' +
+  '<g fill="#2b3a33">' +
+    '<path d="M84 430c40-34 120-34 168 0l-16 8H100z"/><rect x="118" y="436" width="104" height="46" fill="#3c4b41"/>' +
+    '<path d="M300 452c56-48 168-48 226 0l-22 10H322z"/><rect x="340" y="460" width="146" height="70" fill="#33423a"/>' +
+    '<path d="M540 470c44-38 128-38 170 0l-16 8H558z"/><rect x="574" y="476" width="102" height="62" fill="#2f3d36"/>' +
+  '</g>' +
+  '<rect x="0" y="512" width="800" height="88" fill="#3d4a3c"/>' +
+  '<path d="M0 512c120 12 220-6 360 4 160 12 300-8 440 4v10H0z" fill="#50604b" opacity=".8"/>' +
+  '<g opacity=".35" fill="#d39a63"><ellipse cx="150" cy="560" rx="90" ry="10"/><ellipse cx="520" cy="546" rx="120" ry="9"/><ellipse cx="700" cy="574" rx="70" ry="8"/></g>' +
+  '<rect width="800" height="600" filter="url(#g-grain)" opacity=".7"/>' +
+  '</svg>';
+}
+function svgInk() {
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+  '<defs><filter id="i-grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .1"/></feComponentTransfer></filter></defs>' +
+  '<rect width="800" height="600" fill="#f3eee3"/>' +
+  '<ellipse cx="520" cy="230" rx="210" ry="150" fill="#9fb0b9" opacity=".38"/>' +
+  '<ellipse cx="250" cy="300" rx="150" ry="70" fill="#b7c3c6" opacity=".3"/>' +
+  '<path d="M0 420h800v180H0z" fill="#dfe3df" opacity=".55"/>' +
+  '<g stroke="#2a2b2c" stroke-width="2.2" fill="none" stroke-linecap="round">' +
+    '<path d="M40 420c120-6 240 4 360-2 130-6 250 4 360 0" opacity=".8"/>' +
+    '<path d="M90 448c90-5 180 3 270-1" opacity=".5"/>' +
+    '<path d="M430 462c100-4 200 4 300-2" opacity=".5"/>' +
+    '<path d="M60 500c140-6 280 4 420-2 90-4 180 2 270 0" opacity=".45"/>' +
+  '</g>' +
+  '<path d="M250 420c26-30 80-34 116-10l22 14z" fill="#3a3f42" opacity=".85"/>' +
+  '<g stroke="#232527" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M352 416l14-104h26l14 104"/><path d="M360 368h38M363 340h32" opacity=".7"/>' +
+    '<rect x="360" y="288" width="40" height="24" rx="3" fill="#f3eee3"/>' +
+    '<path d="M356 288l24-22 24 22"/><path d="M354 288h52"/>' +
+    '<circle cx="380" cy="300" r="5" fill="#e8b866" stroke="none"/>' +
+  '</g>' +
+  '<g stroke="#c9a25e" stroke-width="2" opacity=".7" stroke-linecap="round"><path d="M404 292l74-16"/><path d="M404 300l80 0"/><path d="M404 308l72 18"/></g>' +
+  '<g stroke="#4a4f52" stroke-width="2" fill="none" opacity=".65" stroke-linecap="round"><path d="M470 170c20-14 44-10 54 2 16-8 36-2 40 12H462"/><path d="M180 150c14-10 30-8 38 2 12-6 26-2 30 8h-74"/></g>' +
+  '<rect width="800" height="600" filter="url(#i-grain)" opacity=".6"/>' +
+  '</svg>';
+}
+function svgLowkey() {
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+  '<defs>' +
+    '<radialGradient id="l-bg" cx=".52" cy=".46" r=".72"><stop offset="0" stop-color="#2c251d"/><stop offset=".55" stop-color="#15161a"/><stop offset="1" stop-color="#0b0c0f"/></radialGradient>' +
+    '<radialGradient id="l-rim" cx=".62" cy=".42" r=".34"><stop offset="0" stop-color="#d79a5c" stop-opacity=".85"/><stop offset=".55" stop-color="#a56636" stop-opacity=".35"/><stop offset="1" stop-color="#a56636" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="l-cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3129"/><stop offset=".55" stop-color="#6b5644"/><stop offset=".86" stop-color="#e3b782"/><stop offset="1" stop-color="#f6ddb4"/></linearGradient>' +
+    '<filter id="l-grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .1"/></feComponentTransfer></filter>' +
+  '</defs>' +
+  '<rect width="800" height="600" fill="url(#l-bg)"/>' +
+  '<rect width="800" height="600" fill="url(#l-rim)"/>' +
+  '<ellipse cx="450" cy="470" rx="250" ry="36" fill="#0a0a0c" opacity=".8"/>' +
+  '<rect x="0" y="486" width="800" height="114" fill="#1b1713"/>' +
+  '<path d="M0 486h800v10H0z" fill="#3a2f26" opacity=".7"/>' +
+  '<path d="M318 330c0-30 30-52 104-52 70 0 106 20 106 52l-18 108c-6 36-44 52-90 52s-80-16-86-52z" fill="url(#l-cup)"/>' +
+  '<ellipse cx="424" cy="328" rx="106" ry="26" fill="#241d17"/>' +
+  '<ellipse cx="424" cy="328" rx="94" ry="20" fill="#5c4530"/>' +
+  '<path d="M510 368c52-2 74 22 66 50-8 28-38 38-72 30" fill="none" stroke="#c08c5a" stroke-width="14" opacity=".9"/>' +
+  '<path d="M392 250c-12-22 12-30 4-52" fill="none" stroke="#d7b48a" stroke-width="4" stroke-linecap="round" opacity=".45"/>' +
+  '<path d="M446 244c-10-20 10-28 4-46" fill="none" stroke="#d7b48a" stroke-width="4" stroke-linecap="round" opacity=".4"/>' +
+  '<path d="M230 492h380" stroke="#6d5038" stroke-width="4" stroke-linecap="round" opacity=".7"/>' +
+  '<rect width="800" height="600" filter="url(#l-grain)" opacity=".7"/>' +
+  '<rect width="800" height="600" fill="#000" opacity=".12"/>' +
+  '</svg>';
+}
+
+const PRESETS = {
+  film: {
+    id: 'film', name: '아날로그 35mm 필름', svg: svgFilm,
+    topic: { ko: '비 오는 날 종로 카페 창가', en: 'a rainy-day cafe window in Jongno, Seoul' },
+    dna: {
+      medium: { en: 'analog 35mm film photography, candid editorial style', ko: '아날로그 35mm 필름 사진, 캔디드 에디토리얼 스타일' },
+      texture: { en: 'fine film grain, subtle halation, natural lens softness, gentle blur at the edges', ko: '고운 필름 그레인, 은은한 할레이션, 자연스러운 렌즈 소프트함, 가장자리의 옅은 흐림' },
+      palette: { en: 'muted warm earthy palette with soft contrast and gentle golden highlights against cool olive shadows', ko: '뮤트한 따뜻한 어스 톤, 부드러운 대비, 올리브 그림자 위로 은은한 골든 하이라이트' },
+      lighting: { en: 'soft diffused overcast daylight with a warm interior glow and delicate shadows', ko: '흐린 날의 부드러운 확산 일광, 따뜻한 실내 잔광, 섬세한 그림자' },
+      composition: { en: 'intimate candid framing, off-center placement, shallow depth of field with soft bokeh', ko: '근접한 캔디드 프레이밍, 비대칭 배치, 얕은 심도와 부드러운 보케' },
+      finish: { en: 'authentic analog print finish with gentle highlight roll-off and slightly faded blacks', ko: '하이라이트가 부드럽게 넘어가고 검정이 살짝 바랜 아날로그 인화 마감' },
+      subject: { en: 'a quiet corner cafe table beside a rain-streaked window, a cup resting on a wooden tabletop, soft bokeh lights beyond the glass', ko: '비가 내리는 창가 옆 카페 테이블, 나무 테이블 위에 놓인 컵, 유리 너머의 부드러운 보케 불빛' },
+      negative: { en: 'low quality, blurry, watermark, text, logo, signature, deformed geometry, oversaturated colors, cluttered composition, digital sharpness, HDR halo, illustration, cartoon, anime, 3d render', ko: '저품질, 흐릿함, 워터마크, 글자, 로고, 서명, 뒤틀린 형태, 과한 채도, 복잡한 구도, 과도한 디지털 선예도, HDR 번짐, 일러스트, 만화, 애니메이션, 3D 렌더' },
+      excluded: ['커피잔', '비 오는 창가', '나무 테이블'],
+      tips: [
+        { en: 'Adjust Midjourney --sw around 150 so the reference subject does not bleed in.', ko: 'Midjourney --sw 를 150 전후로 조절하면 원본 피사체의 실루엣이 따라오지 않습니다.' },
+        { en: 'Attach the reference image as well for a closer film-texture match.', ko: '레퍼런스 이미지를 함께 첨부하면 필름 질감 일치도가 올라갑니다.' }
+      ]
+    }
+  },
+  gouache: {
+    id: 'gouache', name: '매트 디지털 과슈', svg: svgGouache,
+    topic: { ko: '해질녘 서울 한옥마을 골목', en: 'a Seoul hanok village alley at dusk' },
+    dna: {
+      medium: { en: 'matte digital gouache illustration, storybook editorial style', ko: '매트한 디지털 과슈 일러스트레이션, 그림책 에디토리얼 스타일' },
+      texture: { en: 'visible dry-brush strokes, rough cold-press watercolor paper grain, slightly uneven paint edges', ko: '눈에 보이는 마른 붓 터치, 거친 콜드프레스 종이 결, 살짝 거친 물감 경계' },
+      palette: { en: 'muted earthy palette of terracotta, olive green, cream and deep ink green with soft contrast', ko: '테라코타·올리브 그린·크림·짙은 먹색 그린의 뮤트한 어스 팔레트, 부드러운 대비' },
+      lighting: { en: 'soft diffused dusk light with a warm sunset glow on the horizon and long gentle shadows', ko: '해질녘의 부드러운 확산광, 지평선의 따뜻한 노을, 길고 은은한 그림자' },
+      composition: { en: 'layered atmospheric landscape with a low horizon, plenty of calm sky and minimalist negative space', ko: '낮은 지평선과 넓은 하늘, 여백이 살아 있는 겹겹의 풍경 구도' },
+      finish: { en: 'matte editorial print finish with hand-painted imperfections', ko: '손으로 그린 듯한 불규칙함이 남은 매트한 인쇄 마감' },
+      subject: { en: 'a quiet hanok village alley at dusk, curved tiled roofs and distant hills under a warm sunset sky', ko: '해질녘 조용한 한옥마을 골목, 굽은 기와지붕과 저녁 하늘 아래 멀리 보이는 언덕' },
+      negative: { en: 'low quality, blurry, watermark, text, logo, signature, deformed geometry, oversaturated colors, cluttered composition, photorealistic, photograph, 3d render, CGI, glossy plastic, harsh digital sharpness', ko: '저품질, 흐릿함, 워터마크, 글자, 로고, 서명, 뒤틀린 형태, 과한 채도, 복잡한 구도, 실사 사진, 3D 렌더, CGI, 광택 나는 플라스틱, 과도한 디지털 선예도' },
+      excluded: ['한옥 기와지붕', '골목', '언덕'],
+      tips: [
+        { en: 'Keep the paint-stroke and paper-grain words even when changing the topic — they carry the style.', ko: '주제를 바꿔도 붓 터치·종이 결 단어는 그대로 두면 과슈 화풍이 유지됩니다.' },
+        { en: 'For a calmer image, keep the low-horizon and negative-space phrasing.', ko: '차분한 결과를 원하면 낮은 지평선·여백 문장을 그대로 유지하세요.' }
+      ]
+    }
+  },
+  ink: {
+    id: 'ink', name: '미니멀 잉크·수채', svg: svgInk,
+    topic: { ko: '바다를 바라보는 작은 등대', en: 'a small lighthouse overlooking the sea' },
+    dna: {
+      medium: { en: 'minimalist ink line drawing with a light watercolor wash, editorial illustration', ko: '가벼운 수채 담채가 곁들여진 미니멀 잉크 선 드로잉, 에디토리얼 일러스트' },
+      texture: { en: 'expressive fountain-pen contours, delicate translucent pigment bleeds, visible off-white paper tooth', ko: '표현력 있는 만년필 윤곽선, 섬세한 반투명 번짐, 살아 있는 미색 종이 결' },
+      palette: { en: 'almost monochrome ink black and warm off-white with a restrained dusty blue-grey wash', ko: '먹색과 따뜻한 미색 종이의 거의 모노톤, 절제된 더스티 블루그레이 담채' },
+      lighting: { en: 'even airy daylight with almost no shadow, flat soft illumination', ko: '그림자가 거의 없는 고른 자연광, 평평하고 부드러운 조명' },
+      composition: { en: 'generous blank paper space, tiny off-center focal point, quiet horizontal horizon line', ko: '넉넉한 종이 여백, 작게 비켜 놓인 초점, 잔잔한 수평 지평선' },
+      finish: { en: 'airy matte paper finish with crisp ink edges and soft wash gradients', ko: '선명한 잉크 경계와 부드러운 담채 그라데이션이 남는 산뜻한 매트 종이 마감' },
+      subject: { en: 'a small lighthouse standing on a low rocky shore overlooking a calm sea, sparse clouds, vast empty sky', ko: '잔잔한 바다를 내려다보는 낮은 바위 해안 위의 작은 등대, 드문 구름, 넓고 빈 하늘' },
+      negative: { en: 'low quality, blurry, watermark, text, logo, signature, deformed geometry, oversaturated colors, cluttered composition, photorealistic, photograph, 3d render, heavy textures, dense clutter', ko: '저품질, 흐릿함, 워터마크, 글자, 로고, 서명, 뒤틀린 형태, 과한 채도, 복잡한 구도, 실사 사진, 3D 렌더, 무거운 질감, 빽빽한 요소' },
+      excluded: ['등대', '바다', '구름'],
+      tips: [
+        { en: 'Keeping "generous blank space" in the prompt is what makes the style read as this reference.', ko: '"넉넉한 여백" 문장을 유지해야 이 레퍼런스 특유의 인상이 살아납니다.' },
+        { en: 'Avoid adding extra colors; the restrained dusty blue-grey wash is the accent.', ko: '색을 더하지 말고 절제된 더스티 블루그레이 담채를 포인트로 두세요.' }
+      ]
+    }
+  },
+  lowkey: {
+    id: 'lowkey', name: '로우키 시네마틱', svg: svgLowkey,
+    topic: { ko: '나무 테이블 위의 도자기 찻잔', en: 'a ceramic teacup on a wooden table' },
+    dna: {
+      medium: { en: 'low-key cinematic studio photography, editorial still life', ko: '로우키 시네마틱 스튜디오 사진, 에디토리얼 정물' },
+      texture: { en: 'rich matte shadows, subtle fine grain, smooth ceramic surface sheen, soft falloff into darkness', ko: '깊은 매트 그림자, 은은한 고운 그레인, 매끄러운 도자기 표면 광택, 어둠으로 부드럽게 사라지는 빛' },
+      palette: { en: 'deep charcoal and black with a warm amber rim light and soft cream highlights', ko: '짙은 차콜·블랙에 따뜻한 앰버 림라이트, 부드러운 크림빛 하이라이트' },
+      lighting: { en: 'dramatic chiaroscuro with a single warm rim light from the side, deep soft shadows', ko: '측면의 단일 따뜻한 림라이트, 깊고 부드러운 그림자의 드라마틱한 키아로스쿠로' },
+      composition: { en: 'tight centered still-life framing, dark negative space around the focal object, shallow depth of field', ko: '중앙 집중형 정물 프레이밍, 어두운 여백, 얕은 심도' },
+      finish: { en: 'cinematic color grade with soft highlight bloom and velvety blacks', ko: '부드러운 하이라이트 번짐과 벨벳 같은 블랙의 시네마틱 컬러 그레이딩' },
+      subject: { en: 'a ceramic teacup resting on a dark wooden table, lit by a warm side rim light against a deep dark backdrop', ko: '어두운 나무 테이블 위에 놓인 도자기 찻잔, 깊은 어둠을 배경으로 측면의 따뜻한 빛' },
+      negative: { en: 'low quality, blurry, watermark, text, logo, signature, deformed geometry, oversaturated colors, cluttered composition, bright flat lighting, high-key, cluttered background, illustration, cartoon, anime', ko: '저품질, 흐릿함, 워터마크, 글자, 로고, 서명, 뒤틀린 형태, 과한 채도, 복잡한 구도, 밝고 평평한 조명, 하이키, 복잡한 배경, 일러스트, 만화, 애니메이션' },
+      excluded: ['도자기 찻잔', '나무 테이블', '컵'],
+      tips: [
+        { en: 'If the result gets too bright, add "low-key, deep shadows" again at the front of the prompt.', ko: '결과가 너무 밝게 나오면 프롬프트 앞쪽에 "low-key, deep shadows"를 다시 넣어 보세요.' },
+        { en: 'One light source is the key: keep a single warm rim light and do not add extra lighting.', ko: '광원은 하나가 핵심입니다. 따뜻한 림라이트 하나만 유지하고 조명을 더하지 마세요.' }
+      ]
+    }
+  }
+};
+const PRESET_ORDER = ['film', 'gouache', 'ink', 'lowkey'];
+const PRESET_IMG = {};
+(function initPresetImages() {
+  PRESET_ORDER.forEach((id) => {
+    PRESET_IMG[id] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(PRESETS[id].svg());
+  });
+})();
+
+/* ============================================================
+   상태
+   ============================================================ */
+const S = {
+  image: null,
+  stats: null,
+  dna: null,
+  dnaSource: 'none',
+  aiModel: '',
+  aiNote: '',
+  hint: 'auto',
+  topic: '',
+  mode: 'transfer',
+  model: 'mj',
+  lang: 'en',
+  ar: '16:9',
+  busy: false,
+  apiKey: ''
+};
+try { S.apiKey = localStorage.getItem(KEY_API) || ''; } catch (e) { S.apiKey = ''; }
+
+/* ============================================================
+   이미지 로딩 · 캔버스 분석
+   ============================================================ */
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = () => reject(new Error('이미지를 불러오지 못했습니다.'));
+    im.src = src;
+  });
+}
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function toHex(rgb) {
+  return '#' + rgb.map((v) => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function rgbDist(a, b) {
+  return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2]));
+}
+
+function representativeColors(pix, k) {
+  if (!pix.length) return [];
+  const rnd = mulberry32(20261219);
+  const cents = [pix[Math.floor(rnd() * pix.length)].slice(0, 3)];
+  const stride = Math.max(1, Math.floor(pix.length / 1200));
+  while (cents.length < k) {
+    let best = null, bd = -1;
+    for (let i = 0; i < pix.length; i += stride) {
+      const p = pix[i]; let d = Infinity;
+      for (let c = 0; c < cents.length; c++) { const cc = cents[c]; const dd = (p[0] - cc[0]) * (p[0] - cc[0]) + (p[1] - cc[1]) * (p[1] - cc[1]) + (p[2] - cc[2]) * (p[2] - cc[2]); if (dd < d) d = dd; }
+      if (d > bd) { bd = d; best = p; }
+    }
+    if (!best || bd <= 0) break;
+    cents.push(best.slice(0, 3));
+  }
+  const K = cents.length;
+  const assign = new Uint8Array(pix.length);
+  for (let it = 0; it < 12; it++) {
+    let changed = false;
+    for (let i = 0; i < pix.length; i++) {
+      const p = pix[i]; let bi = 0, bd = Infinity;
+      for (let c = 0; c < K; c++) { const cc = cents[c]; const d = (p[0] - cc[0]) * (p[0] - cc[0]) + (p[1] - cc[1]) * (p[1] - cc[1]) + (p[2] - cc[2]) * (p[2] - cc[2]); if (d < bd) { bd = d; bi = c; } }
+      if (assign[i] !== bi) { assign[i] = bi; changed = true; }
+    }
+    const sums = cents.map(() => [0, 0, 0, 0]);
+    for (let i = 0; i < pix.length; i++) { const s = sums[assign[i]]; const p = pix[i]; s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; s[3]++; }
+    for (let c = 0; c < K; c++) if (sums[c][3]) cents[c] = [sums[c][0] / sums[c][3], sums[c][1] / sums[c][3], sums[c][2] / sums[c][3]];
+    if (!changed && it > 0) break;
+  }
+  const counts = new Array(K).fill(0);
+  for (let i = 0; i < pix.length; i++) counts[assign[i]]++;
+  let total = 0; counts.forEach((n) => total += n); total = total || 1;
+  const sorted = cents.map((c, i) => ({ rgb: c, n: counts[i] })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
+  const res = [];
+  for (let i = 0; i < sorted.length && res.length < 5; i++) {
+    const x = sorted[i];
+    if (res.every((r) => rgbDist(r.rgb, x.rgb) > 24)) res.push(x);
+  }
+  if (res.length < 5) { // pad with remaining centers if the image is very flat
+    for (let i = 0; i < sorted.length && res.length < 5; i++) {
+      const x = sorted[i];
+      if (!res.includes(x)) res.push(x);
+    }
+  }
+  return res.map((x) => ({ hex: toHex(x.rgb), rgb: x.rgb.map((v) => Math.round(v)), share: Math.round((x.n / total) * 100) }));
+}
+
+function computeStats(img) {
+  const natW = img.naturalWidth || img.width || 1;
+  const natH = img.naturalHeight || img.height || 1;
+  const MAX = 420;
+  const scale = Math.min(1, MAX / Math.max(natW, natH));
+  const w = Math.max(8, Math.round(natW * scale));
+  const h = Math.max(8, Math.round(natH * scale));
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, w, h);
+  let data;
+  try { data = ctx.getImageData(0, 0, w, h).data; } catch (e) { data = null; }
+  if (!data) throw new Error('이미지 픽셀을 읽지 못했습니다.');
+
+  const gray = new Float32Array(w * h);
+  const pix = [];
+  let n = 0, sumL = 0, sumL2 = 0, sumS = 0, sumR = 0, sumB = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const a = data[i + 3];
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      gray[y * w + x] = L;
+      if (a < 24) continue;
+      n++; sumL += L; sumL2 += L * L;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      sumS += mx === 0 ? 0 : (mx - mn) / mx;
+      sumR += r; sumB += b;
+      if (((x + y * 3) % 2) === 0) pix.push([r, g, b]);
+    }
+  }
+  if (!n) { n = 1; }
+  const lum = sumL / n;
+  const variance = Math.max(0, sumL2 / n - lum * lum);
+  const std = Math.sqrt(variance);
+  const brightness = clamp(Math.round(lum / 2.55), 0, 100);
+  const contrast = clamp(Math.round((std / 80) * 100), 0, 100);
+  const saturation = clamp(Math.round((sumS / n) * 100), 0, 100);
+  const warmth = clamp((sumR - sumB) / n / 255, -1, 1);
+
+  // Sobel edge density
+  let edgeSum = 0, edgeN = 0;
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const p = y * w + x;
+      const gx = (gray[p - w + 1] + 2 * gray[p + 1] + gray[p + w + 1]) - (gray[p - w - 1] + 2 * gray[p - 1] + gray[p + w - 1]);
+      const gy = (gray[p + w - 1] + 2 * gray[p + w] + gray[p + w + 1]) - (gray[p - w - 1] + 2 * gray[p - w] + gray[p - w + 1]);
+      edgeSum += Math.sqrt(gx * gx + gy * gy); edgeN++;
+    }
+  }
+  const meanGrad = edgeN ? edgeSum / edgeN : 0;
+  const edge = clamp(Math.round(meanGrad * 3.2), 0, 100);
+
+  // luminance histogram (24 bins)
+  const bins = new Array(24).fill(0);
+  for (let i = 0; i < gray.length; i++) bins[clamp(Math.floor((gray[i] / 256) * 24), 0, 23)]++;
+  const maxBin = Math.max.apply(null, bins) || 1;
+  const histo = bins.map((v) => v / maxBin);
+
+  const palette = representativeColors(pix, 6);
+  return {
+    palette, brightness, contrast, saturation, warmth, edge, histo,
+    width: natW, height: natH, aspect: natW / natH, lum, std, meanGrad
+  };
+}
+
+/* ---------------- rule-based Style DNA ---------------- */
+function guessHint(s) {
+  if (s.saturation < 12 && s.brightness > 68) return 'ink';
+  if (s.brightness < 32) return 'photo';
+  if (s.brightness > 62 && s.contrast < 34) return 'watercolor';
+  if (s.saturation > 60) return s.edge > 45 ? 'anime' : 'vector';
+  if (s.saturation < 20 && s.brightness < 75) return 'photo';
+  if (s.contrast > 55) return 'gouache';
+  if (s.saturation < 32) return 'gouache';
+  return 'gouache';
+}
+function paletteMood(s) {
+  const sat = s.saturation < 20 ? ['muted', '뮤트한'] : s.saturation < 46 ? ['soft natural', '자연스러운'] : s.saturation < 70 ? ['rich', '풍부한'] : ['vivid', '선명한'];
+  const temp = s.warmth > 0.035 ? ['warm', '난색'] : s.warmth < -0.035 ? ['cool', '한색'] : ['neutral', '중성'];
+  const con = s.contrast < 35 ? ['soft contrast', '부드러운 대비'] : s.contrast > 65 ? ['high contrast', '강한 대비'] : ['balanced contrast', '균형 잡힌 대비'];
+  const key = s.brightness < 36 ? ['low-key', '로우키'] : s.brightness > 66 ? ['high-key', '하이키'] : ['mid-key', '미드키'];
+  return {
+    en: (temp[0] === 'neutral' ? sat[0] + ' neutral' : sat[0] + ' ' + temp[0]) + ' palette with ' + con[0] + ' and a ' + key[0] + ' value range',
+    ko: sat[1] + ' ' + temp[1] + ' 계열, ' + con[1] + ', ' + key[1] + ' 명도'
+  };
+}
+function lightingOf(s) {
+  const keyEn = s.brightness < 36 ? 'low-key lighting with deep shadows and a focused key light' : s.brightness > 66 ? 'bright high-key lighting, soft and even' : 'soft diffused natural lighting with gentle shadow falloff';
+  const keyKo = s.brightness < 36 ? '깊은 그림자와 집중된 키 라이트의 로우키 조명' : s.brightness > 66 ? '밝고 고른 하이키 조명' : '부드럽게 퍼지는 자연광, 은은한 그림자';
+  const conEn = s.contrast < 35 ? 'low-contrast shadow transitions' : s.contrast > 65 ? 'dramatic chiaroscuro with crisp highlight separation' : 'balanced contrast';
+  const conKo = s.contrast < 35 ? '대비가 낮고 부드러운 그림자 전환' : s.contrast > 65 ? '선명한 하이라이트 분리와 드라마틱한 키아로스쿠로' : '균형 잡힌 대비';
+  const tEn = s.warmth > 0.035 ? 'warm golden highlights' : s.warmth < -0.035 ? 'cool slate-blue shadow tones' : 'neutral white balance';
+  const tKo = s.warmth > 0.035 ? '따뜻한 골든 하이라이트' : s.warmth < -0.035 ? '차가운 슬레이트 블루 그림자 톤' : '중성적인 화이트 밸런스';
+  return { en: keyEn + ', ' + conEn + ', ' + tEn, ko: keyKo + ', ' + conKo + ', ' + tKo };
+}
+function compositionOf(s) {
+  let en, ko;
+  if (s.aspect >= 1.2) { en = 'wide horizontal framing with generous breathing room'; ko = '여백이 넉넉한 가로 와이드 구도'; }
+  else if (s.aspect <= 0.82) { en = 'vertical framing with a strong central axis'; ko = '중심축이 뚜렷한 세로 구도'; }
+  else { en = 'balanced centered framing with calm negative space'; ko = '균형 잡힌 중앙 프레이밍, 차분한 여백'; }
+  if (s.edge < 20) { en += ', minimalist negative space'; ko += ', 미니멀한 여백'; }
+  else if (s.edge > 44) { en += ', densely layered foreground and background detail'; ko += ', 앞뒤로 층이 있는 밀도 높은 디테일'; }
+  return { en, ko };
+}
+function buildLocalDNA(stats, hintKey, image) {
+  const autoKey = guessHint(stats);
+  const key = hintKey === 'auto' ? autoKey : hintKey;
+  const h = HINTS[key] || HINTS.gouache;
+  const mood = paletteMood(stats);
+  const light = lightingOf(stats);
+  const comp = compositionOf(stats);
+  return {
+    hintKey: key,
+    autoKey,
+    medium: clone(h.medium),
+    texture: clone(h.texture),
+    palette: mood,
+    lighting: light,
+    composition: comp,
+    finish: clone(h.finish),
+    subject: {
+      en: 'the same subject and scene as the reference image',
+      ko: '레퍼런스 이미지와 같은 피사체·장면'
+    },
+    negative: { en: NEG_BASE_EN + h.negEn, ko: NEG_BASE_KO + h.negKo },
+    excluded: [],
+    tips: [clone(LOCAL_TIP)],
+    suggested: { en: '', ko: '' }
+  };
+}
+
+/* ============================================================
+   AI (Gemini Vision) 정밀 분석
+   ============================================================ */
+const AI_PROMPT = [
+  'You are a senior visual style analyst for an image-prompt tool.',
+  'Analyze the attached image and extract ONLY subject-agnostic STYLE DNA that can be reused to generate a completely different new topic in the same style.',
+  'CRITICAL RULES:',
+  '1. Never name any specific subject (person, animal, object, place, brand, character) inside the style fields: medium_*, texture_*, palette_*, lighting_*, composition_*, finish_*.',
+  '2. Put any recognizable subjects ONLY in excluded_subjects and subject_summary_*.',
+  '3. Descriptions must be concrete, prompt-ready, and free of praise words (no "beautiful", "stunning", "amazing").',
+  '4. Output STRICT JSON only, no markdown, no commentary, using exactly these keys:',
+  '{"medium_en":"","medium_ko":"","texture_en":"","texture_ko":"","palette_en":"","palette_ko":"","lighting_en":"","lighting_ko":"","composition_en":"","composition_ko":"","finish_en":"","finish_ko":"","subject_summary_en":"","subject_summary_ko":"","negative_en":"","negative_ko":"","tips_en":"","tips_ko":"","excluded_subjects":[""],"suggested_topic_en":"","suggested_topic_ko":"","aspect_ratio":"16:9"}',
+  'Field guide:',
+  '- medium: medium + art style / genre of rendering (e.g. analog film photography, matte gouache illustration, ink line drawing, 3D render, vector).',
+  '- texture: brush / line / paper / film grain / surface qualities.',
+  '- palette: color mood, temperature and contrast level. Do NOT list hex codes; the app adds measured hex codes.',
+  '- lighting: light quality, direction, shadow behavior and atmosphere.',
+  '- composition: framing, viewpoint, depth of field, negative space, crop feel — without naming any subject.',
+  '- finish: rendering finish, era / print aesthetic, post-processing.',
+  '- subject_summary: used ONLY for the original-reproduction prompt; concise description of what the reference image depicts (this is the only place subjects are allowed).',
+  '- negative: generic things to avoid to keep this style clean (no subject names).',
+  '- tips: one short practical tip for transferring this style to a new topic.',
+  '- excluded_subjects: up to 5 concrete subjects found in the image that must NOT be copied into a new image.',
+  '- suggested_topic: one fresh topic idea that would suit this style.',
+  '- Keep every style field under 20 words.'
+].join('\n');
+
+function imagePayload(src) {
+  return loadImage(src).then((im) => {
+    const natW = im.naturalWidth || im.width || 1;
+    const natH = im.naturalHeight || im.height || 1;
+    const MAX = 1024;
+    const scale = Math.min(1, MAX / Math.max(natW, natH));
+    const w = Math.max(16, Math.round(natW * scale));
+    const h = Math.max(16, Math.round(natH * scale));
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(im, 0, 0, w, h);
+    const url = cv.toDataURL('image/jpeg', 0.86);
+    return { mime: 'image/jpeg', b64: url.split(',')[1] || '' };
+  });
+}
+
+function apiErrorText(status, data) {
+  const msg = (data && data.error && data.error.message) || '';
+  if (status === 400) {
+    if (/api key/i.test(msg) || /API_KEY_INVALID/i.test(msg)) return 'API 키가 올바르지 않습니다. Google AI Studio에서 발급한 키인지 확인해 주세요.';
+    return '요청이 올바르지 않습니다. (400) ' + msg.slice(0, 80);
+  }
+  if (status === 401) return 'API 키가 올바르지 않습니다. 키를 다시 확인해 주세요.';
+  if (status === 403) return '이 API 키로는 Gemini API를 사용할 수 없습니다. AI Studio에서 API 사용 설정을 확인해 주세요.';
+  if (status === 429) return '요청 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.';
+  if (status >= 500) return 'Gemini 서버 오류입니다. 잠시 후 다시 시도해 주세요.';
+  return 'AI 분석에 실패했습니다. (' + status + ') ' + msg.slice(0, 80);
+}
+
+function parseJsonLoose(text) {
+  if (!text) return null;
+  let t = String(text).trim();
+  t = t.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { return null; }
+}
+
+async function geminiVision(key, mime, b64) {
+  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  let lastErr = '';
+  for (let i = 0; i < models.length; i++) {
+    const model = models[i];
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(key);
+    let res;
+    try {
+      res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ inline_data: { mime_type: mime, data: b64 } }, { text: AI_PROMPT }] }],
+          generationConfig: { temperature: 0.35, responseMimeType: 'application/json' }
+        })
+      });
+    } catch (e) {
+      throw new Error('네트워크에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.');
+    }
+    let data = null;
+    try { data = await res.json(); } catch (e) {}
+    if (res.status === 404) { lastErr = '사용할 수 있는 Gemini 모델을 찾지 못했습니다.'; continue; }
+    if (!res.ok) throw new Error(apiErrorText(res.status, data));
+    const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+    const text = Array.isArray(parts) ? parts.map((p) => p.text || '').join('') : '';
+    const obj = parseJsonLoose(text);
+    if (!obj) throw new Error('응답을 해석하지 못했습니다. 다시 시도해 주세요.');
+    obj.__model = model;
+    return obj;
+  }
+  throw new Error(lastErr || 'AI 분석에 실패했습니다.');
+}
+
+function s(v, fallback) { return (typeof v === 'string' && v.trim()) ? v.trim() : (fallback || ''); }
+function normalizeAiDna(o, stats, fallback) {
+  const f = fallback || buildLocalDNA(stats, S.hint, S.image);
+  const ex = Array.isArray(o.excluded_subjects) ? o.excluded_subjects.filter((x) => typeof x === 'string' && x.trim()).slice(0, 6) : [];
+  const tips = [];
+  if (s(o.tips_ko) || s(o.tips_en)) tips.push({ ko: s(o.tips_ko, s(o.tips_en)), en: s(o.tips_en, s(o.tips_ko)) });
+  return {
+    medium: { en: s(o.medium_en, f.medium.en), ko: s(o.medium_ko, f.medium.ko) },
+    texture: { en: s(o.texture_en, f.texture.en), ko: s(o.texture_ko, f.texture.ko) },
+    palette: { en: s(o.palette_en, f.palette.en), ko: s(o.palette_ko, f.palette.ko) },
+    lighting: { en: s(o.lighting_en, f.lighting.en), ko: s(o.lighting_ko, f.lighting.ko) },
+    composition: { en: s(o.composition_en, f.composition.en), ko: s(o.composition_ko, f.composition.ko) },
+    finish: { en: s(o.finish_en, f.finish.en), ko: s(o.finish_ko, f.finish.ko) },
+    subject: { en: s(o.subject_summary_en, f.subject.en), ko: s(o.subject_summary_ko, f.subject.ko) },
+    negative: { en: s(o.negative_en, f.negative.en), ko: s(o.negative_ko, f.negative.ko) },
+    excluded: ex,
+    tips: tips.length ? tips : f.tips,
+    suggested: { en: s(o.suggested_topic_en), ko: s(o.suggested_topic_ko) }
+  };
+}
+
+async function runAiAnalysis() {
+  if (!S.apiKey) { openKeyModal(); return; }
+  if (!S.image) { toast('먼저 레퍼런스 이미지를 올려 주세요.'); return; }
+  if (S.busy) return;
+  S.busy = true; S.aiNote = ''; renderAI(); renderModeBadges();
+  try {
+    const payload = await imagePayload(S.image.src);
+    const out = await geminiVision(S.apiKey, payload.mime, payload.b64);
+    const base = buildLocalDNA(S.stats, S.hint, S.image);
+    S.dna = normalizeAiDna(out, S.stats, base);
+    S.dnaSource = 'ai';
+    S.aiModel = out.__model || 'gemini';
+    S.aiNote = '';
+    toast('AI 정밀 분석을 반영했습니다.');
+  } catch (e) {
+    S.aiNote = (e && e.message) ? e.message : 'AI 분석에 실패했습니다.';
+    toast(S.aiNote);
+  } finally {
+    S.busy = false;
+    render();
+  }
+}
+
+/* ============================================================
+   프롬프트 조합
+   ============================================================ */
+function hexes() {
+  return S.stats && S.stats.palette ? S.stats.palette.map((p) => p.hex).join(', ') : '';
+}
+function palettePhrase(lang) {
+  const d = S.dna;
+  const hx = hexes();
+  if (lang === 'en') return hx ? 'color palette of ' + hx + ' — ' + d.palette.en : d.palette.en;
+  return hx ? '색상 팔레트 ' + hx + ' — ' + d.palette.ko : d.palette.ko;
+}
+function pureStyle(lang) {
+  const d = S.dna;
+  if (!d) return '';
+  if (lang === 'en') {
+    return [d.medium.en, d.texture.en, palettePhrase('en'), d.lighting.en, d.composition.en, d.finish.en, 'consistent artistic style, no specific subject'].join(', ');
+  }
+  return d.medium.ko + ' 스타일. ' + d.texture.ko + '. ' + palettePhrase('ko') + '. ' + d.lighting.ko + '. ' + d.composition.ko + '. ' + d.finish.ko + '. 일관된 화풍, 특정 피사체 없음.';
+}
+function reproPrompt(model, lang) {
+  const d = S.dna; if (!d) return '';
+  if (model === 'mj') {
+    const core = lang === 'en'
+      ? [d.subject.en, d.medium.en, d.texture.en, palettePhrase('en'), d.lighting.en, d.composition.en, d.finish.en].join(', ')
+      : [d.subject.ko, d.medium.ko, d.texture.ko, palettePhrase('ko'), d.lighting.ko, d.composition.ko, d.finish.ko].join(', ');
+    return core + ' --sref <REFERENCE_IMAGE_URL> --sw 200 --stylize 250 --ar ' + S.ar + ' --no ' + d.negative.en;
+  }
+  if (model === 'gemini') {
+    if (lang === 'en') {
+      return 'Create an image that recreates the scene and composition of the reference image: ' + d.subject.en + '.\n' +
+        'Visual style: ' + d.medium.en + ', ' + d.texture.en + '.\n' +
+        cap(palettePhrase('en')) + '.\n' +
+        'Lighting: ' + d.lighting.en + '.\n' +
+        'Composition: ' + d.composition.en + '.\n' +
+        'Finish: ' + d.finish.en + '.';
+    }
+    return '레퍼런스 이미지의 장면과 구도를 재현해 주세요: ' + d.subject.ko + '.\n' +
+      '화풍·매체: ' + d.medium.ko + ', ' + d.texture.ko + '.\n' +
+      palettePhrase('ko') + '.\n' +
+      '조명: ' + d.lighting.ko + '.\n' +
+      '구도: ' + d.composition.ko + '.\n' +
+      '마감: ' + d.finish.ko + '.';
+  }
+  // flux
+  if (lang === 'en') {
+    return d.subject.en + '. ' + cap(d.medium.en) + '. ' + cap(d.texture.en) + '. ' + cap(palettePhrase('en')) + '. ' + cap(d.lighting.en) + '. ' + cap(d.composition.en) + '. ' + cap(d.finish.en) + '.';
+  }
+  return d.subject.ko + '. ' + d.medium.ko + '. ' + d.texture.ko + '. ' + palettePhrase('ko') + '. ' + d.lighting.ko + '. ' + d.composition.ko + '. ' + d.finish.ko + '.';
+}
+function transferPrompt(model, lang) {
+  const t = (S.topic || '').trim(); if (!t || !S.dna) return '';
+  const d = S.dna;
+  const excl = d.excluded && d.excluded.length ? d.excluded : null;
+  if (model === 'mj') {
+    const body = lang === 'en'
+      ? [t, d.medium.en, d.texture.en, palettePhrase('en'), d.lighting.en, d.composition.en, d.finish.en].join(', ')
+      : [t, d.medium.ko, d.texture.ko, palettePhrase('ko'), d.lighting.ko, d.composition.ko, d.finish.ko].join(', ');
+    return body + ' --sref <REFERENCE_IMAGE_URL> --sw 150 --stylize 250 --ar ' + S.ar + ' --no ' + d.negative.en;
+  }
+  if (model === 'gemini') {
+    if (lang === 'en') {
+      const ex = excl ? ' Do not include the reference image\'s subjects: ' + excl.join(', ') + '.' : '';
+      return 'Create an image of ' + t + '.\n' +
+        'Apply ONLY the visual style below; do not copy the subject, objects or setting of the reference image.\n' +
+        'Style: ' + d.medium.en + ', ' + d.texture.en + '.\n' +
+        cap(palettePhrase('en')) + '.\n' +
+        'Lighting: ' + d.lighting.en + '.\n' +
+        'Composition: ' + d.composition.en + '.\n' +
+        'Finish: ' + d.finish.en + '.' + ex;
+    }
+    const ex = excl ? ' 레퍼런스 이미지의 피사체(' + excl.join(', ') + ')는 넣지 마세요.' : '';
+    return t + ' 이미지를 만들어 주세요.\n' +
+      '아래 화풍만 적용하고 레퍼런스 이미지의 피사체·사물·배경은 따라 하지 마세요.\n' +
+      '화풍·매체: ' + d.medium.ko + ', ' + d.texture.ko + '.\n' +
+      palettePhrase('ko') + '.\n' +
+      '조명: ' + d.lighting.ko + '.\n' +
+      '구도: ' + d.composition.ko + '.\n' +
+      '마감: ' + d.finish.ko + '.' + ex;
+  }
+  // flux
+  if (lang === 'en') {
+    const ex = excl ? ' Keep the new subject only and leave out the reference subjects (' + excl.join(', ') + ').' : '';
+    return t + '. ' + cap(d.medium.en) + '. ' + cap(d.texture.en) + '. ' + cap(palettePhrase('en')) + '. ' + cap(d.lighting.en) + '. ' + cap(d.composition.en) + '. ' + cap(d.finish.en) + '. Style transfer only — keep the new subject, do not copy the reference image\'s objects.' + ex;
+  }
+  const ex = excl ? ' 새 주제만 그리고 레퍼런스의 피사체(' + excl.join(', ') + ')는 넣지 않습니다.' : '';
+  return t + '. ' + d.medium.ko + '. ' + d.texture.ko + '. ' + palettePhrase('ko') + '. ' + d.lighting.ko + '. ' + d.composition.ko + '. ' + d.finish.ko + '. 화풍만 전이하고 레퍼런스의 사물은 따라 하지 않습니다.' + ex;
+}
+function negativeText(lang) {
+  if (!S.dna) return '';
+  return lang === 'en' ? S.dna.negative.en : S.dna.negative.ko;
+}
+function tipsList() {
+  const out = [];
+  out.push(MODEL_TIPS[S.model][S.lang]);
+  if (S.dna && Array.isArray(S.dna.tips)) S.dna.tips.forEach((t) => { if (t && t[S.lang]) out.push(t[S.lang]); else if (t && t.ko) out.push(t.ko); });
+  out.push(GENERAL_TIP[S.lang]);
+  return out;
+}
+
+/* ============================================================
+   렌더링
+   ============================================================ */
+let renderQueued = false;
+function render() {
+  if (renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(() => {
+    renderQueued = false;
+    renderAll();
+  });
+}
+
+function renderAll() {
+  renderHeader();
+  renderImageArea();
+  renderPresets();
+  renderPalette();
+  renderStats();
+  renderHintSelect();
+  renderAI();
+  renderModeBadges();
+  renderDNA();
+  renderPure();
+  renderTopicChips();
+  renderPrompts();
+}
+
+function renderHeader() {
+  const hasKey = !!S.apiKey;
+  $('#keyDot').classList.toggle('on', hasKey);
+  const tail = hasKey && S.apiKey.length >= 4 ? ' ···' + S.apiKey.slice(-4) : '';
+  $('#keyBtnLabel').textContent = hasKey ? 'AI 키 연결됨' + tail : 'AI 키 연결';
+}
+
+function renderImageArea() {
+  const has = !!S.image;
+  const drop = $('#dropzone');
+  const img = $('#previewImg');
+  const empty = $('#dropEmpty');
+  drop.classList.toggle('has-img', has);
+  img.hidden = !has;
+  empty.hidden = has;
+  if (has) {
+    if (img.getAttribute('src') !== S.image.src) img.src = S.image.src;
+    img.alt = S.image.name + ' 미리보기';
+    const w = S.image.w || 0, h = S.image.h || 0;
+    $('#imgMeta').textContent = w + '×' + h + (S.image.presetId ? ' · 예시 프리셋' : '');
+    $('#fileMeta').textContent = S.image.name + ' · ' + w + '×' + h + (S.image.bytes ? ' · ' + fmtBytes(S.image.bytes) : '');
+    $('#clearBtn').hidden = false;
+    $('#pickBtn').textContent = '다른 이미지';
+  } else {
+    img.removeAttribute('src');
+    $('#imgMeta').textContent = '아직 없음';
+    $('#fileMeta').textContent = '핀터레스트 등에서 모은 레퍼런스 이미지를 올려 보세요.';
+    $('#clearBtn').hidden = true;
+    $('#pickBtn').textContent = '이미지 선택';
+  }
+}
+
+function renderPresets() {
+  const grid = $('#presetGrid');
+  const activeId = S.image && S.image.presetId && S.dnaSource === 'preset' ? S.image.presetId : '';
+  if (!grid.children.length) {
+    grid.innerHTML = PRESET_ORDER.map((id) =>
+      '<button type="button" class="preset" data-preset="' + id + '" aria-pressed="false">' +
+      '<img src="' + PRESET_IMG[id] + '" alt="' + esc(PRESETS[id].name) + ' 예시 이미지">' +
+      '<span>' + esc(PRESETS[id].name) + '</span></button>'
+    ).join('');
+  }
+  $$('.preset', grid).forEach((b) => b.setAttribute('aria-pressed', b.dataset.preset === activeId ? 'true' : 'false'));
+}
+
+function renderPalette() {
+  const row = $('#paletteRow');
+  const st = S.stats;
+  if (!st || !st.palette || !st.palette.length) {
+    row.innerHTML = '<div class="sw-placeholder"></div>'.repeat(5);
+    return;
+  }
+  const pal = st.palette.slice(0, 5);
+  while (pal.length < 5) pal.push(null);
+  row.innerHTML = pal.map((p) => {
+    if (!p) return '<div class="sw-placeholder"></div>';
+    return '<button type="button" class="sw" data-hex="' + esc(p.hex) + '" title="' + esc(p.hex) + ' 복사">' +
+      '<i style="background:' + esc(p.hex) + '"></i><span>' + esc(p.hex) + '</span></button>';
+  }).join('');
+  $$('.sw', row).forEach((b) => b.addEventListener('click', () => copyText(b.dataset.hex, null)));
+}
+
+function brightLabel(v) { return v < 36 ? '어두움' : v > 66 ? '밝음' : '중간'; }
+function contrastLabel(v) { return v < 35 ? '부드러움' : v > 65 ? '강함' : '중간'; }
+function satLabel(v) { return v < 20 ? '뮤트' : v < 46 ? '자연스러움' : v < 70 ? '선명함' : '매우 선명'; }
+function tempInfo(w) { return w > 0.035 ? { label: '난색', arrow: '따뜻함' } : w < -0.035 ? { label: '한색', arrow: '차가움' } : { label: '중성', arrow: '중립' }; }
+
+function renderStats() {
+  const st = S.stats;
+  const statsRow = $('#statsRow');
+  if (!st) {
+    statsRow.innerHTML = ['명도', '대비', '채도', '색온도'].map((k) => '<div class="stat"><b>—</b><small>' + k + '</small><em>&nbsp;</em></div>').join('');
+    $('#toneLine').innerHTML = '';
+    $('#histoRow').innerHTML = '';
+    return;
+  }
+  const t = tempInfo(st.warmth);
+  statsRow.innerHTML =
+    '<div class="stat"><b>' + st.brightness + '</b><small>명도 · 0–100</small><em>' + brightLabel(st.brightness) + '</em></div>' +
+    '<div class="stat"><b>' + st.contrast + '</b><small>대비 · 0–100</small><em>' + contrastLabel(st.contrast) + '</em></div>' +
+    '<div class="stat"><b>' + st.saturation + '</b><small>채도 · 0–100</small><em>' + satLabel(st.saturation) + '</em></div>' +
+    '<div class="stat"><b>' + Math.round(Math.abs(st.warmth) * 100) + '</b><small>색온도 · ' + t.label + '</small><em>' + t.arrow + '</em></div>';
+
+  const mood = paletteMood(st);
+  const keyLabel = st.brightness < 36 ? '로우키' : st.brightness > 66 ? '하이키' : '미드키';
+  const tempLabel = t.label;
+  const satWord = st.saturation < 20 ? '뮤트' : st.saturation < 46 ? '자연스러움' : st.saturation < 70 ? '선명함' : '매우 선명';
+  const conWord = contrastLabel(st.contrast) + ' 대비';
+  $('#toneLine').innerHTML = '<span class="k">톤 요약</span>' +
+    '<span class="chip">' + satWord + '</span><span class="chip">' + tempLabel + '</span><span class="chip">' + keyLabel + '</span><span class="chip">' + conWord + '</span>';
+
+  $('#histoRow').innerHTML = st.histo.map((v) => '<i style="height:' + Math.max(5, Math.round(v * 100)) + '%"></i>').join('');
+}
+
+function renderHintSelect() {
+  const sel = $('#hintSelect');
+  if (sel.value !== S.hint) sel.value = S.hint;
+}
+
+function renderModeBadges() {
+  const src = S.dnaSource;
+  const badge = $('#dnaSourceBadge');
+  const topBadge = $('#dnaBadge');
+  let txt = '대기', cls = 'badge';
+  if (src === 'ai') { txt = 'AI 정밀 분석' + (S.aiModel ? ' · ' + S.aiModel : ''); cls = 'badge ai'; }
+  else if (src === 'preset') { txt = '프리셋 예시'; cls = 'badge preset'; }
+  else if (src === 'local') { txt = '규칙 기반 분석'; cls = 'badge'; }
+  [badge, topBadge].forEach((b) => { b.textContent = txt; b.className = cls; });
+}
+
+function renderAI() {
+  const hasKey = !!S.apiKey;
+  const btn = $('#aiRunBtn');
+  const status = $('#aiStatusText');
+  if (S.busy) {
+    status.textContent = 'Gemini Vision으로 분석 중…';
+    btn.textContent = '분석 중…';
+    btn.disabled = true;
+  } else if (!hasKey) {
+    status.textContent = 'Gemini API 키를 연결하면 화풍·브러시·질감·구도까지 정밀 분석합니다.';
+    btn.textContent = 'AI 키 연결';
+    btn.disabled = !S.image;
+  } else if (!S.image) {
+    status.textContent = '키 연결됨 (' + S.apiKey.slice(-4) + ') · 이미지를 올린 뒤 분석을 실행하세요.';
+    btn.textContent = 'AI 정밀 분석';
+    btn.disabled = true;
+  } else if (S.dnaSource === 'ai') {
+    status.textContent = 'AI 정밀 분석 반영됨' + (S.aiModel ? ' · ' + S.aiModel : '') + ' · 피사체는 제외하고 스타일만 추출했습니다.';
+    btn.textContent = '다시 분석';
+    btn.disabled = false;
+  } else {
+    status.textContent = '키 연결됨 (' + S.apiKey.slice(-4) + ') · 이미지를 올렸습니다. AI 정밀 분석을 실행해 보세요.';
+    btn.textContent = 'AI 정밀 분석';
+    btn.disabled = false;
+  }
+  const note = $('#aiNote');
+  if (S.aiNote) { note.hidden = false; note.textContent = S.aiNote; } else { note.hidden = true; note.textContent = ''; }
+}
+
+function renderDNA() {
+  const block = $('#dnaBlock');
+  const d = S.dna;
+  const exRow = $('#excludedRow');
+  if (!d) {
+    block.innerHTML = '<div class="excluded-note">레퍼런스 이미지를 올리거나 예시 프리셋을 선택하면 스타일 DNA가 추출됩니다.</div>';
+    exRow.innerHTML = '';
+    return;
+  }
+  const pri = S.lang, sec = S.lang === 'en' ? 'ko' : 'en';
+  const rows = [
+    ['매체 · 화풍', 'medium'],
+    ['선 · 질감', 'texture'],
+    ['색감', 'palette'],
+    ['조명', 'lighting'],
+    ['구도', 'composition'],
+    ['마감', 'finish']
+  ];
+  block.innerHTML = rows.map(([label, key]) =>
+    '<div class="dna-row"><div class="dna-k">' + label + '</div><div class="dna-v">' +
+    '<div class="pri">' + esc(d[key][pri]) + '</div>' +
+    '<div class="sec">' + esc(d[key][sec]) + '</div></div></div>'
+  ).join('');
+
+  let exHtml = '<span class="k">원본 피사체 제외</span>';
+  if (d.excluded && d.excluded.length) {
+    exHtml += d.excluded.map((x) => '<span class="chip">' + esc(x) + '</span>').join('');
+  } else if (S.dnaSource === 'local') {
+    exHtml += '<span class="excluded-note">기본(규칙) 분석은 피사체를 자동 인식하지 않으며, 스타일 항목에 피사체가 섞이지 않습니다. AI 정밀 분석을 실행하면 원본 피사체를 자동으로 빼냅니다.</span>';
+  } else {
+    exHtml += '<span class="excluded-note">검출된 피사체가 없습니다.</span>';
+  }
+  exRow.innerHTML = exHtml;
+}
+
+function renderPure() {
+  const el = $('#pureCode');
+  const d = S.dna;
+  if (!d) {
+    el.textContent = '레퍼런스 이미지를 올리면 피사체를 뺀 순수 스타일 프롬프트가 여기에 나옵니다.';
+    el.classList.add('placeholder');
+    $('#copyPureBtn').disabled = true;
+    return;
+  }
+  el.textContent = pureStyle(S.lang);
+  el.classList.remove('placeholder');
+  $('#copyPureBtn').disabled = false;
+}
+
+function renderTopicChips() {
+  const wrap = $('#topicChips');
+  const suggestions = [];
+  if (S.dna && S.dna.suggested && S.dna.suggested.ko) suggestions.push(S.dna.suggested.ko);
+  PRESET_ORDER.forEach((id) => { const t = PRESETS[id].topic.ko; if (!suggestions.includes(t)) suggestions.push(t); });
+  ['서울 한옥마을, 해질녘', '비 오는 날 카페 창가', '작은 등대가 있는 바다', '도자기 찻잔이 놓인 나무 테이블'].forEach((t) => { if (!suggestions.includes(t)) suggestions.push(t); });
+  const list = suggestions.slice(0, 5);
+  wrap.innerHTML = '<button type="button" class="chip" data-topic="">+ 새 주제 직접 입력</button>' +
+    list.map((t) => '<button type="button" class="chip" data-topic="' + esc(t) + '">' + esc(t) + '</button>').join('');
+  $$('button.chip', wrap).forEach((b) => b.addEventListener('click', () => {
+    S.topic = b.dataset.topic;
+    $('#topicInput').value = S.topic;
+    renderPrompts();
+    renderTopicChips();
+    if (S.topic) $('#topicInput').focus();
+  }));
+}
+
+function renderPrompts() {
+  // mode tabs
+  $$('#modeTabs .tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.mode === S.mode ? 'true' : 'false'));
+  $$('#modelTabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.model === S.model ? 'true' : 'false'));
+  $('#langEn').setAttribute('aria-pressed', S.lang === 'en' ? 'true' : 'false');
+  $('#langKo').setAttribute('aria-pressed', S.lang === 'ko' ? 'true' : 'false');
+  $('#arWrap').style.display = S.model === 'mj' ? 'flex' : 'none';
+  $('#modelHint').textContent = MODEL_NOTES[S.model][S.lang];
+
+  const codeEl = $('#promptCode');
+  const copyBtn = $('#copyPromptBtn');
+  const noteEl = $('#promptNote');
+  const negWrap = $('#negativeWrap');
+  const tipsWrap = $('#tipsWrap');
+  let text = '';
+
+  if (!S.dna) {
+    codeEl.textContent = '레퍼런스 이미지를 올리거나 예시 프리셋을 선택하면 프롬프트가 생성됩니다.';
+    codeEl.classList.add('placeholder');
+    copyBtn.disabled = true;
+    noteEl.textContent = '';
+    negWrap.hidden = true; tipsWrap.hidden = true;
+    return;
+  }
+  if (S.mode === 'repro') {
+    text = reproPrompt(S.model, S.lang);
+  } else {
+    text = transferPrompt(S.model, S.lang);
+  }
+
+  if (!text) {
+    codeEl.textContent = '새 주제를 입력하면 스타일 전이 프롬프트가 완성됩니다.\n\n예: 서울 한옥마을, 해질녘 · 비 오는 날 카페 창가 · 작은 등대가 있는 바다';
+    codeEl.classList.add('placeholder');
+    copyBtn.disabled = true;
+    noteEl.textContent = '위 “새 주제” 칸에 원하는 주제를 적거나 추천 칩을 누르세요.';
+  } else {
+    codeEl.textContent = text;
+    codeEl.classList.remove('placeholder');
+    copyBtn.disabled = false;
+    noteEl.textContent = MODEL_NOTES[S.model][S.lang];
+  }
+
+  if (S.mode === 'transfer') {
+    negWrap.hidden = false;
+    tipsWrap.hidden = false;
+    $('#negCode').textContent = negativeText(S.lang);
+    $('#tipsList').innerHTML = tipsList().map((t) => {
+      if (S.lang === 'en') return '<li>' + esc(t) + '</li>';
+      return '<li>' + esc(t) + '</li>';
+    }).join('');
+  } else {
+    negWrap.hidden = true;
+    tipsWrap.hidden = true;
+  }
+}
+
+/* ============================================================
+   이미지 적용 · 프리셋 로드
+   ============================================================ */
+async function applyImage(src, name, presetId, bytes) {
+  let im;
+  try { im = await loadImage(src); }
+  catch (e) { toast('이미지를 불러오지 못했습니다.'); return; }
+  const w = im.naturalWidth || im.width || 0;
+  const h = im.naturalHeight || im.height || 0;
+  if (!w || !h) { toast('이미지를 읽지 못했습니다.'); return; }
+  let stats;
+  try { stats = computeStats(im); }
+  catch (e) { toast(e.message || '이미지 분석에 실패했습니다.'); return; }
+
+  S.image = { src, name, w, h, bytes: bytes || 0, presetId: presetId || '' };
+  S.stats = stats;
+  S.aiNote = '';
+  S.aiModel = '';
+  if (presetId && PRESETS[presetId]) {
+    S.dna = clone(PRESETS[presetId].dna);
+    S.dnaSource = 'preset';
+    S.hint = 'auto';
+    S.topic = PRESETS[presetId].topic.ko;
+    $('#topicInput').value = S.topic;
+  } else {
+    S.hint = 'auto';
+    S.dnaSource = 'local';
+    S.dna = buildLocalDNA(stats, S.hint, S.image);
+    if (PRESET_ORDER.some((id) => PRESETS[id].topic.ko === S.topic)) { S.topic = ''; $('#topicInput').value = ''; }
+  }
+  render();
+}
+
+function loadPreset(id) {
+  const p = PRESETS[id];
+  if (!p) return;
+  applyImage(PRESET_IMG[id], p.name + ' (예시)', id, 0);
+}
+
+async function handleFile(file) {
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')) { toast('이미지 파일만 올릴 수 있습니다.'); return; }
+  if (file.size > 25 * 1024 * 1024) { toast('이미지가 너무 큽니다. 25MB 이하로 올려 주세요.'); return; }
+  const reader = new FileReader();
+  reader.onload = () => applyImage(String(reader.result), file.name || '이미지', '', file.size);
+  reader.onerror = () => toast('파일을 읽지 못했습니다.');
+  reader.readAsDataURL(file);
+}
+
+/* ============================================================
+   API 키 모달
+   ============================================================ */
+function openKeyModal() {
+  $('#keyModal').hidden = false;
+  $('#apiKeyInput').value = '';
+  updateKeyModalStatus();
+  setTimeout(() => { try { $('#apiKeyInput').focus(); } catch (e) {} }, 30);
+}
+function closeKeyModal() { $('#keyModal').hidden = true; }
+function updateKeyModalStatus() {
+  const el = $('#keyModalStatus');
+  if (S.apiKey) { el.textContent = '현재 연결됨 · 끝자리 ' + S.apiKey.slice(-4); el.classList.add('on'); }
+  else { el.textContent = '현재 연결 안 됨 · 입력하지 않아도 기본 분석은 동작합니다.'; el.classList.remove('on'); }
+}
+function saveKey() {
+  const v = ($('#apiKeyInput').value || '').trim();
+  if (!v) { toast('API 키를 입력해 주세요.'); return; }
+  S.apiKey = v;
+  try { localStorage.setItem(KEY_API, v); } catch (e) {}
+  S.aiNote = '';
+  updateKeyModalStatus();
+  closeKeyModal();
+  toast('API 키를 저장했습니다.');
+  render();
+}
+function clearKey() {
+  S.apiKey = '';
+  try { localStorage.removeItem(KEY_API); } catch (e) {}
+  S.aiNote = '';
+  updateKeyModalStatus();
+  toast('저장된 API 키를 삭제했습니다.');
+  render();
+}
+
+/* ============================================================
+   이벤트 바인딩
+   ============================================================ */
+function bindEvents() {
+  // theme
+  $('#themeBtn').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(KEY_THEME, next); } catch (e) {}
+    applyTheme(next);
+  });
+
+  // key modal
+  $('#keyBtn').addEventListener('click', openKeyModal);
+  $('#keyCloseBtn').addEventListener('click', closeKeyModal);
+  $('#keySaveBtn').addEventListener('click', saveKey);
+  $('#keyClearBtn').addEventListener('click', clearKey);
+  $('#keyModal').addEventListener('click', (e) => { if (e.target === $('#keyModal')) closeKeyModal(); });
+  $('#apiKeyInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveKey(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#keyModal').hidden) closeKeyModal(); });
+
+  // upload
+  const fileInput = $('#fileInput');
+  const drop = $('#dropzone');
+  const pick = () => fileInput.click();
+  drop.addEventListener('click', (e) => { if (!S.image || e.target === drop) pick(); });
+  $('#pickBtn').addEventListener('click', pick);
+  fileInput.addEventListener('change', () => { const f = fileInput.files && fileInput.files[0]; if (f) handleFile(f); fileInput.value = ''; });
+  $('#clearBtn').addEventListener('click', () => {
+    S.image = null; S.stats = null; S.dna = null; S.dnaSource = 'none'; S.aiNote = ''; S.aiModel = '';
+    S.topic = ''; $('#topicInput').value = '';
+    render();
+  });
+  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.add('drag'); }));
+  ['dragleave', 'dragend'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('drag'); }));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault(); e.stopPropagation(); drop.classList.remove('drag');
+    const dt = e.dataTransfer;
+    if (dt && dt.files && dt.files[0]) handleFile(dt.files[0]);
+  });
+  ['dragover', 'drop'].forEach((ev) => window.addEventListener(ev, (e) => { e.preventDefault(); }));
+  document.addEventListener('paste', (e) => {
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if (it.kind === 'file' && /^image\//.test(it.type)) {
+        const f = it.getAsFile();
+        if (f) { handleFile(f); e.preventDefault(); break; }
+      }
+    }
+  });
+  drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+
+  // presets
+  $('#presetGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('.preset');
+    if (b) loadPreset(b.dataset.preset);
+  });
+
+  // hint select
+  $('#hintSelect').addEventListener('change', (e) => {
+    S.hint = e.target.value;
+    if (S.image && S.stats) {
+      S.dna = buildLocalDNA(S.stats, S.hint, S.image);
+      S.dnaSource = 'local';
+      S.aiModel = '';
+      S.aiNote = '';
+      render();
+    }
+  });
+
+  // AI run
+  $('#aiRunBtn').addEventListener('click', () => {
+    if (!S.apiKey) { openKeyModal(); return; }
+    runAiAnalysis();
+  });
+
+  // topic
+  const topicInput = $('#topicInput');
+  topicInput.addEventListener('input', () => { S.topic = topicInput.value; renderPrompts(); });
+  topicInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { S.topic = topicInput.value; renderPrompts(); topicInput.blur(); } });
+  $('#topicApplyBtn').addEventListener('click', () => { S.topic = topicInput.value; renderPrompts(); renderTopicChips(); });
+
+  // mode tabs
+  $('#modeTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    S.mode = b.dataset.mode; renderPrompts();
+  });
+  // model tabs
+  $('#modelTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    S.model = b.dataset.model; renderPrompts();
+  });
+  // lang
+  $('#langEn').addEventListener('click', () => { if (S.lang !== 'en') { S.lang = 'en'; renderAll(); } });
+  $('#langKo').addEventListener('click', () => { if (S.lang !== 'ko') { S.lang = 'ko'; renderAll(); } });
+  // ar
+  $('#arSelect').addEventListener('change', (e) => { S.ar = e.target.value; renderPrompts(); });
+
+  // copy buttons (data-copy-target)
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-copy-target]');
+    if (!b) return;
+    const target = document.getElementById(b.dataset.copyTarget);
+    if (target) copyText(target.textContent || '', b);
+  });
+}
+
+/* ============================================================
+   초기화
+   ============================================================ */
+function init() {
+  initTheme();
+  bindEvents();
+  // preload first preset so the tool is testable immediately
+  loadPreset('film');
+  renderAll();
+}
+init();
+
+// expose for automated checks
+window.__prs = { S, computeStats, buildLocalDNA, pureStyle, reproPrompt, transferPrompt, PRESETS, loadPreset, applyImage };
+</script>
+</body>
+</html>
