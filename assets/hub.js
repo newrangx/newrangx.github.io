@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v25 (프롬프트 리버스 스튜디오 카드 추가) */
+/* 뉴랑 메인 허브 · hub.js · v26 (프롬프트 리버스 스튜디오 카드 + 글반장 소개·운세 안내 바로가기 칩) */
 (() => {
   'use strict';
 
@@ -289,7 +289,9 @@
   /* 카드가 아닌 작은 바로가기 — 카드와 똑같이 클릭 수를 센다. */
   const EXTRA_LINKS = [
     { url: 'https://newrangx.github.io/banjang/', name: '글반장 문장 수집', tag: '바로가기' },
-    { url: 'https://newrangx.github.io/banjang/admin.html', name: '글반장 관리자', tag: '바로가기' }
+    { url: 'https://newrangx.github.io/banjang/admin.html', name: '글반장 관리자', tag: '바로가기' },
+    { url: 'https://newrangx.github.io/banjang/about.html', name: '글반장 소개', tag: '바로가기' },
+    { url: 'https://newrangx.github.io/banjang/fortune-guide.html', name: '운세 이용 안내', tag: '바로가기' }
   ];
 
   let stats = {};
