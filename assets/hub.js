@@ -495,7 +495,7 @@
     'https://newrangx.github.io/quote-curation-board/': '2026-12-19T00:41:36+09:00',
     'https://newrangx.github.io/newr-redesign/': '2026-12-19T01:20:03+09:00',
     'https://newrangx.github.io/math4/': '2026-12-19T01:02:39+09:00',
-    'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-19T23:05:00+09:00'
+    'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-19T22:47:35+09:00'
   };
   let statusMap = readStatus();
 
