@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>별이와 수학 놀이터 — 3·4·5학년 수학</title>
+<title>한사랑 수학 놀이터 — 3·4·5학년 수학</title>
 <meta name="description" content="초등 3·4·5학년 수학을 각도기·분수 피자·도형 퍼즐·자릿값 블록을 직접 만지며 익히는 놀이형 학습 사이트">
 <meta name="theme-color" content="#FFF8F6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="별이와 수학 놀이터">
+<meta name="apple-mobile-web-app-title" content="한사랑 수학 놀이터">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpolygon points='60,10 74,44 110,47 82,70 91,106 60,86 29,106 38,70 10,47 46,44' fill='%23FFD866' stroke='%23FFC13B' stroke-width='8' stroke-linejoin='round'/%3E%3Ccircle cx='49' cy='62' r='4.6' fill='%235A3B2E'/%3E%3Ccircle cx='71' cy='62' r='4.6' fill='%235A3B2E'/%3E%3Cpath d='M53 75 q7 7 14 0' fill='none' stroke='%235A3B2E' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ============================================================
-   별이와 수학 놀이터 — style.css
+   한사랑 수학 놀이터 — style.css
    라이트 기본 · 다크 토글 · 파스텔 팔레트
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -125,7 +125,7 @@ body { background-image: var(--bg-grad); background-attachment: fixed; }
 .brand em { font-style: normal; color: var(--a-d); }
 
 .desktabs { display: flex; gap: 4px; margin-left: 10px; background: var(--surface); padding: 4px; border-radius: 999px; border: 1.5px solid var(--line); }
-.desktabs button { height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--sub); display: flex; align-items: center; gap: 6px; }
+.desktabs button { height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--sub); display: flex; align-items: center; justify-content: center; gap: 6px; line-height: 1; white-space: nowrap; }
 .desktabs button.on { background: var(--a-s); color: var(--a-d); }
 .desktabs .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); display: none; }
 .desktabs button.has-new .dot { display: inline-block; }
@@ -136,7 +136,7 @@ body { background-image: var(--bg-grad); background-attachment: fixed; }
   background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
   font-weight: 800; font-size: 14px; white-space: nowrap;
 }
-.hud-pill .lv { background: var(--a); color: #fff; border-radius: 999px; padding: 3px 9px; font-size: 12.5px; font-weight: 800; }
+.hud-pill .lv { background: var(--a); color: #fff; border-radius: 999px; padding: 3px 9px; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; line-height: 1.1; }
 [data-theme="dark"] .hud-pill .lv { color: #1A1628; }
 .hud-pill .t { color: var(--sub); font-weight: 700; font-size: 13px; }
 .hud-pill .coin-ico { width: 22px; height: 22px; }
@@ -181,7 +181,7 @@ main { flex: 1; padding-bottom: 48px; }
 .btn-ghost { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line2); }
 .btn-sm { height: 42px; padding: 0 16px; font-size: 14.5px; border-radius: 14px; }
 
-.chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: var(--surface3); color: var(--sub); white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; justify-content: center; gap: 4px; line-height: 1.25; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: var(--surface3); color: var(--sub); white-space: nowrap; }
 .chip.lav { background: var(--lav-s); color: var(--lav-d); }
 .chip.coral { background: var(--coral-s); color: var(--coral-d); }
 .chip.mint { background: var(--mint-s); color: var(--mint-d); }
@@ -210,13 +210,13 @@ main { flex: 1; padding-bottom: 48px; }
 .missions-head span { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--sub); }
 .mission { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
 .mission:first-of-type { border-top: none; }
-.mission .mi { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 14px; background: var(--surface3); display: grid; place-items: center; font-size: 19px; }
+.mission .mi { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 14px; background: var(--surface3); display: grid; place-items: center; font-size: 19px; line-height: 1; }
 .mission .mt { flex: 1; min-width: 0; }
 .mission .mn { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; line-height: 1.3; }
 .mission .msub { font-size: 11.5px; font-weight: 700; color: var(--sub); margin-top: 4px; line-height: 1.2; }
 .mission .mbar { height: 8px; border-radius: 999px; background: var(--surface3); margin-top: 5px; overflow: hidden; }
 .mission .mbar i { display: block; height: 100%; background: var(--a); border-radius: 999px; transition: width .5s; }
-.mission .mbtn { flex: 0 0 auto; height: 40px; padding: 0 12px; border-radius: 12px; font-size: 13px; font-weight: 800; background: var(--surface3); color: var(--sub); white-space: nowrap; }
+.mission .mbtn { flex: 0 0 auto; height: 40px; padding: 0 12px; border-radius: 12px; font-size: 13px; font-weight: 800; background: var(--surface3); color: var(--sub); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
 .mission .mbtn.ready { background: var(--a); color: #fff; animation: wiggle 1.4s ease-in-out infinite; }
 [data-theme="dark"] .mission .mbtn.ready { color: #1A1628; }
 .mission .mbtn.done { background: var(--good-s); color: var(--good); }
@@ -225,10 +225,10 @@ main { flex: 1; padding-bottom: 48px; }
 /* 학년 선택 */
 .grade-row { display: flex; align-items: center; gap: 10px; margin: 24px 2px 12px; }
 .grade-tabs { display: inline-flex; background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px; gap: 2px; }
-.grade-tabs button { height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 800; font-size: 15.5px; color: var(--sub); display: flex; align-items: baseline; gap: 5px; transition: background .2s, color .2s; }
-.grade-tabs button small { font-size: 11.5px; font-weight: 700; opacity: .8; }
+.grade-tabs button { height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 800; font-size: 15.5px; color: var(--sub); display: flex; align-items: center; justify-content: center; gap: 5px; line-height: 1; transition: background .2s, color .2s; }
+.grade-tabs button small { font-size: 11.5px; font-weight: 700; opacity: .8; line-height: 1; display: inline-flex; align-items: center; }
 .grade-tabs button.on { background: var(--a-s); color: var(--a-d); }
-.grade-note { font-size: 13px; color: var(--sub); font-weight: 600; margin-left: auto; }
+.grade-note { font-size: 13px; color: var(--sub); font-weight: 600; margin-left: auto; display: inline-flex; align-items: center; gap: 4px; line-height: 1.2; }
 
 .unit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .unit-card { padding: 16px; display: flex; flex-direction: column; gap: 10px; position: relative; transition: transform .15s; }
@@ -239,7 +239,7 @@ main { flex: 1; padding-bottom: 48px; }
 .unit-ico.mint { background: var(--mint-s); } .unit-ico.butter { background: var(--butter-s); } .unit-ico.sky { background: var(--sky-s); }
 .unit-name { font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
 .unit-sub { font-size: 12.5px; color: var(--sub); font-weight: 600; line-height: 1.4; margin-top: 2px; }
-.unit-stamp { margin-left: auto; align-self: flex-start; }
+.unit-stamp { margin-left: auto; align-self: center; }
 .unit-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; }
 .lv-btn { min-height: 58px; border-radius: 16px; background: var(--surface3); border: 1.5px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; transition: transform .12s, background .15s; position: relative; }
 .lv-btn:active { transform: scale(.96); }
@@ -259,13 +259,13 @@ main { flex: 1; padding-bottom: 48px; }
 .lab-card .ln { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 6px; }
 .lab-card .lsb { font-size: 13.5px; color: var(--sub); font-weight: 600; line-height: 1.5; }
 .lab-card .lgo { margin-top: 6px; font-size: 13px; font-weight: 800; color: var(--a-d); display: flex; align-items: center; gap: 4px; }
-.lab-card .done-mark { font-size: 12px; }
+.lab-card .done-mark { font-size: 12px; line-height: 1.2; }
 
 .lab-stage { padding: 20px; margin: 16px auto 0; max-width: 840px; }
 #angleSvgWrap { width: 100%; display: flex; justify-content: center; }
 #angleSvgWrap svg { width: 100%; max-width: 380px; height: auto; touch-action: none; user-select: none; }
 .lab-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-.lab-top .back { height: 42px; padding: 0 14px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--line2); font-weight: 800; font-size: 14.5px; display: inline-flex; align-items: center; gap: 4px; }
+.lab-top .back { height: 42px; padding: 0 14px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--line2); font-weight: 800; font-size: 14.5px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; line-height: 1; }
 .lab-top h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
 .lab-tip { background: var(--a-s); color: var(--a-d); border-radius: 16px; padding: 12px 14px; font-size: 14.5px; font-weight: 700; margin-bottom: 14px; }
 .lab-canvas { display: flex; flex-direction: column; align-items: center; gap: 14px; }
@@ -273,17 +273,17 @@ main { flex: 1; padding-bottom: 48px; }
 .lab-readout small { display: block; font-size: 13.5px; color: var(--sub); font-weight: 700; margin-top: 2px; }
 .lab-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
 .preset-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.preset { height: 44px; padding: 0 14px; border-radius: 14px; background: var(--surface3); font-weight: 800; font-size: 14.5px; }
+.preset { height: 44px; padding: 0 14px; border-radius: 14px; background: var(--surface3); font-weight: 800; font-size: 14.5px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
 .preset.on { background: var(--a); color: #fff; }
 
 /* ---------- 플레이 ---------- */
 .play-wrap { max-width: 780px; margin: 0 auto; padding: 14px 20px 0; }
 .play-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.play-top .back { height: 46px; padding: 0 14px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--line2); font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; gap: 4px; }
+.play-top .back { height: 46px; padding: 0 14px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--line2); font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; line-height: 1; }
 .play-title { min-width: 0; flex: 1; }
 .play-title b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .play-title small { font-size: 12.5px; color: var(--sub); font-weight: 700; }
-.combo-pill { height: 42px; padding: 0 12px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line); font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; transition: transform .2s; }
+.combo-pill { height: 42px; padding: 0 12px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line); font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; line-height: 1; white-space: nowrap; transition: transform .2s; }
 .combo-pill.hot { background: var(--coral-s); color: var(--coral-d); border-color: transparent; }
 .combo-pill.bump { animation: comboBump .5s cubic-bezier(.2,1.6,.4,1); }
 @keyframes comboBump { 0% { transform: scale(1); } 40% { transform: scale(1.22) rotate(-3deg); } 100% { transform: scale(1); } }
@@ -295,7 +295,7 @@ main { flex: 1; padding-bottom: 48px; }
 .progress-dots span { font-size: 12.5px; font-weight: 800; color: var(--sub); margin-left: 4px; white-space: nowrap; }
 
 .qcard { padding: 20px; position: relative; overflow: hidden; }
-.q-type { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: var(--a-d); background: var(--a-s); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+.q-type { display: inline-flex; align-items: center; justify-content: center; gap: 5px; line-height: 1.2; font-size: 12.5px; font-weight: 800; color: var(--a-d); background: var(--a-s); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
 .q-prompt { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; }
 .q-sub { font-size: 14.5px; color: var(--sub); font-weight: 600; margin-top: 4px; }
 .q-visual { margin: 16px 0 4px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -360,7 +360,7 @@ main { flex: 1; padding-bottom: 48px; }
 .grid-stage svg { width: 100%; max-width: 340px; height: auto; touch-action: none; user-select: none; cursor: grab; border-radius: 18px; }
 .grid-stage svg:active { cursor: grabbing; }
 .shape-ctrl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 420px; margin: 12px auto 0; width: 100%; }
-.shape-ctrl button { height: 54px; border-radius: 16px; background: var(--surface2); border: 1.5px solid var(--line); font-weight: 800; font-size: 15px; box-shadow: 0 2px 0 var(--line); }
+.shape-ctrl button { height: 54px; border-radius: 16px; background: var(--surface2); border: 1.5px solid var(--line); font-weight: 800; font-size: 15px; box-shadow: 0 2px 0 var(--line); display: inline-flex; align-items: center; justify-content: center; gap: 4px; line-height: 1; }
 .shape-ctrl button:active { transform: translateY(2px); box-shadow: none; background: var(--a-s); }
 .shape-ctrl .wide { grid-column: span 2; }
 .shape-ctrl button:disabled { opacity: .35; }
@@ -371,7 +371,7 @@ main { flex: 1; padding-bottom: 48px; }
 .angle-readout { font-size: 30px; font-weight: 800; color: var(--a-d); display: flex; align-items: baseline; gap: 3px; }
 .angle-readout small { font-size: 15px; color: var(--sub); font-weight: 700; margin-left: 6px; }
 .angle-nudge { display: flex; gap: 8px; justify-content: center; }
-.angle-nudge button { height: 48px; padding: 0 16px; border-radius: 14px; background: var(--surface2); border: 1.5px solid var(--line); font-weight: 800; font-size: 15px; }
+.angle-nudge button { height: 48px; padding: 0 16px; border-radius: 14px; background: var(--surface2); border: 1.5px solid var(--line); font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; line-height: 1; }
 
 /* 색칠하기 */
 .shade-bar { display: flex; gap: 6px; width: 100%; max-width: 380px; }
@@ -408,7 +408,7 @@ main { flex: 1; padding-bottom: 48px; }
 .hint-box { display: none; margin-top: 12px; background: var(--butter-s); border-radius: 16px; padding: 12px 14px; font-size: 15px; font-weight: 700; color: #7a5a00; }
 [data-theme="dark"] .hint-box { color: var(--butter-d); }
 .hint-box.on { display: block; animation: viewIn .2s ease; }
-.hint-box .hstep { display: inline-block; font-size: 12px; font-weight: 800; background: rgba(255, 201, 77, .5); border-radius: 999px; padding: 1px 8px; margin-right: 6px; }
+.hint-box .hstep { display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: rgba(255, 201, 77, .5); border-radius: 999px; padding: 1px 8px; margin-right: 6px; line-height: 1.3; vertical-align: middle; }
 .fb { display: none; margin-top: 14px; border-radius: 18px; padding: 14px 16px; font-weight: 700; font-size: 15.5px; line-height: 1.55; }
 .fb.on { display: block; animation: viewIn .2s ease; }
 .fb.ok { background: var(--good-s); color: var(--good); }
@@ -416,7 +416,7 @@ main { flex: 1; padding-bottom: 48px; }
 .fb .fb-head { font-size: 17.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
 .fb .steps { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
 .fb .steps li { display: flex; gap: 8px; font-size: 14.5px; font-weight: 600; color: var(--ink); background: color-mix(in srgb, var(--surface) 70%, transparent); border-radius: 12px; padding: 7px 10px; }
-.fb .steps li b { flex: 0 0 20px; height: 20px; border-radius: 50%; background: var(--good); color: #fff; font-size: 11.5px; display: grid; place-items: center; margin-top: 1px; }
+.fb .steps li b { flex: 0 0 20px; height: 20px; border-radius: 50%; background: var(--good); color: #fff; font-size: 11.5px; display: grid; place-items: center; margin-top: 1px; line-height: 1; }
 .fb.no .steps li b { background: var(--a); }
 
 .action-row { display: grid; grid-template-columns: 1fr 1.9fr; gap: 10px; margin-top: 14px; }
@@ -442,8 +442,8 @@ main { flex: 1; padding-bottom: 48px; }
 .stamp .g { font-size: 11px; font-weight: 800; color: var(--mint-d); }
 
 .badge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.badge { padding: 10px 4px; border-radius: 18px; background: var(--surface2); border: 1.5px solid var(--line); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; justify-content: flex-start; min-height: 118px; }
-.badge .bi { font-size: 26px; filter: grayscale(1); opacity: .4; }
+.badge { padding: 10px 4px; border-radius: 18px; background: var(--surface2); border: 1.5px solid var(--line); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; justify-content: center; min-height: 118px; }
+.badge .bi { font-size: 26px; line-height: 1; filter: grayscale(1); opacity: .4; }
 .badge .bn { font-size: 12px; font-weight: 800; color: var(--sub); line-height: 1.25; }
 .badge.got { background: var(--a-s); border-color: color-mix(in srgb, var(--a) 60%, transparent); }
 .badge.got .bi { filter: none; opacity: 1; }
@@ -455,7 +455,7 @@ main { flex: 1; padding-bottom: 48px; }
 .title-card .tt { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
 .title-card .ts { font-size: 12.5px; color: var(--sub); font-weight: 700; }
 .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.stat { background: var(--surface2); border-radius: 18px; padding: 14px 8px; text-align: center; border: 1.5px solid var(--line); }
+.stat { background: var(--surface2); border-radius: 18px; padding: 14px 8px; text-align: center; border: 1.5px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .stat b { display: block; font-size: 23px; font-weight: 800; color: var(--a-d); letter-spacing: -0.02em; }
 .stat small { font-size: 12px; color: var(--sub); font-weight: 700; }
 .unit-progress { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -545,6 +545,56 @@ main { flex: 1; padding-bottom: 48px; }
 @keyframes mascotHop { 30% { transform: translateY(-10px) rotate(-4deg); } 60% { transform: translateY(2px) rotate(2deg); } }
 @keyframes mascotTilt { 30% { transform: rotate(-6deg); } 70% { transform: rotate(6deg); } }
 
+/* ---------- 세로 분수 (분자 — 가로선 — 분모) ---------- */
+.frac {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  vertical-align: middle; position: relative; line-height: 1.05; font-size: .92em;
+  font-weight: inherit; letter-spacing: 0; text-align: center; white-space: nowrap;
+  margin: 0 .16em; padding: 0 .08em;
+}
+.frac::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: .09em; min-height: 2px;
+  background: currentColor; border-radius: 2px; transform: translateY(-50%); pointer-events: none;
+}
+.frac .fn, .frac .fd { display: block; padding: 0 .14em; }
+.frac .fn { padding-bottom: .16em; }
+.frac .fd { padding-top: .16em; }
+.frac-lg { font-size: 1em; margin: 0 .12em; }
+.frac-blank .blankbox { min-width: 2em; height: 1.7em; padding: 0 .24em; font-size: .92em; border-radius: .32em; }
+.frac .tok { padding: 0; }
+.q-prompt .frac, .choice-btn .frac, .match-card .frac, .tok .frac, .viz-text .frac, .viz-table .frac, .fbar .fl .frac { font-size: .9em; }
+.steps .frac, .hint-box .frac, .fb .frac { margin: 0 .1em; }
+
+/* ---------- 접이식 필기 메모장 ---------- */
+.memo-toggle-row { display: flex; justify-content: flex-end; margin: -2px 0 10px; }
+.btn-memo {
+  height: 50px; padding: 0 18px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--line2);
+  font-size: 15.5px; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  line-height: 1; transition: background .15s, border-color .15s, color .15s, transform .12s;
+}
+.btn-memo:active { transform: scale(.97); }
+.btn-memo.on { background: var(--a-s); color: var(--a-d); border-color: color-mix(in srgb, var(--a) 55%, transparent); }
+.play-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.play-col { min-width: 0; }
+.memo-aside { display: none; min-width: 0; }
+.play-main.memo-open .memo-aside { display: block; }
+.memo-panel { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.memo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.memo-head b { font-size: 17px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; line-height: 1; }
+.memo-badge { display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--a-d); background: var(--a-s); border-radius: 999px; padding: 4px 10px; line-height: 1.1; }
+.memo-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.memo-group { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface3); }
+.memo-btn { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid transparent; line-height: 1; font-size: 17px; }
+.memo-btn.on { background: var(--surface); border-color: var(--a); box-shadow: var(--shadow-s); }
+.memo-dot { display: block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1.5px var(--line2); }
+.memo-btn.on .memo-dot { box-shadow: 0 0 0 2px var(--a); }
+.memo-size-dot { display: block; border-radius: 50%; background: currentColor; }
+.memo-clear { height: 40px; padding: 0 12px; border-radius: 12px; background: var(--surface3); color: var(--sub); font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 4px; line-height: 1; }
+.memo-clear:active { transform: scale(.96); }
+.memo-canvas-wrap { position: relative; border-radius: 18px; border: 1.5px dashed var(--line2); background: var(--surface2); overflow: hidden; }
+.memo-canvas-wrap canvas { display: block; width: 100%; height: 420px; touch-action: none; cursor: crosshair; background: var(--surface2); -webkit-user-select: none; user-select: none; }
+.memo-hint { font-size: 12px; color: var(--sub); font-weight: 700; text-align: center; line-height: 1.3; }
+
 /* ---------- 반응형 ---------- */
 @media (max-width: 980px) {
   .home-head { grid-template-columns: 1fr; }
@@ -575,17 +625,18 @@ main { flex: 1; padding-bottom: 48px; }
   .lab-grid { grid-template-columns: 1fr; gap: 12px; }
   .grade-row { flex-wrap: wrap; gap: 8px; }
   .grade-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
-  .grade-tabs button { padding: 0 6px; justify-content: center; font-size: 15px; }
+  .grade-tabs button { padding: 0 6px; justify-content: center; font-size: 15.5px; }
   .grade-note { margin-left: 2px; }
   .sec-title { font-size: 18px; }
   .qcard { padding: 16px; border-radius: 22px; }
-  .q-prompt { font-size: 19.5px; }
-  .choice-btn { font-size: 17.5px; min-height: 58px; }
+  .q-prompt { font-size: 22px; }
+  .q-sub { font-size: 15.5px; }
+  .choice-btn { font-size: 20px; min-height: 64px; }
   .play-wrap { padding: 10px 14px 0; }
   .play-title b { font-size: 15.5px; }
-  .tokens { font-size: 24px; gap: 6px; }
-  .blankbox { min-width: 62px; height: 54px; font-size: 22px; }
-  .key { height: 54px; font-size: 22px; }
+  .tokens { font-size: 27px; gap: 7px; }
+  .blankbox { min-width: 68px; height: 58px; font-size: 25px; }
+  .key { height: 58px; font-size: 26px; }
   .shape-ctrl button { height: 50px; font-size: 14px; }
   .stamp-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .stamp .sc { font-size: 22px; }
@@ -595,15 +646,241 @@ main { flex: 1; padding-bottom: 48px; }
   .action-row { grid-template-columns: 1fr 1.7fr; }
   .modal h2 { font-size: 21px; }
   .viz-text { font-size: 23px; }
-  .fbox { width: 92px; height: 56px; font-size: 24px; }
-  .fline { width: 92px; }
-  .match-card { font-size: 15.5px; min-height: 56px; }
-  .viz-table th, .viz-table td { padding: 8px 10px; font-size: 15.5px; }
+  .fbox { width: 104px; height: 64px; font-size: 28px; }
+  .fline { width: 104px; }
+  .match-card { font-size: 18px; min-height: 62px; }
+  .viz-table th, .viz-table td { padding: 9px 12px; font-size: 17px; }
+  .play-top .back { height: 48px; min-width: 48px; font-size: 18px; }
+  .btn-memo { height: 48px; padding: 0 16px; font-size: 15px; }
+  .memo-canvas-wrap canvas { height: 300px; }
+  .memo-panel { padding: 12px; }
+  .hint-box { font-size: 15.5px; }
+  .fb { font-size: 16px; }
+  .fb .steps li { font-size: 15px; }
 }
 @media (max-width: 380px) {
   .brand { font-size: 15px; }
   .hud-pill { padding: 0 7px 0 5px; }
   .combo-pill { padding: 0 8px; font-size: 13px; }
+}
+@media (min-width: 768px) {
+  :root { --topbar-h: 78px; }
+  body { font-size: 18px; }
+  .wrap { max-width: 1120px; padding: 0 28px; }
+  .topbar-in { padding: 12px 28px; gap: 16px; max-width: 1120px; }
+  .brand { font-size: 25px; min-height: 48px; gap: 11px; }
+  .brand .bstar { width: 46px; height: 46px; flex: 0 0 46px; }
+  .desktabs button { height: 46px; padding: 0 14px; font-size: 16px; gap: 6px; }
+  .desktabs { margin-left: 4px; }
+  .hud-pill { height: 50px; padding: 0 16px 0 10px; font-size: 17px; gap: 8px; }
+  .hud-pill .lv { font-size: 15px; padding: 4px 12px; }
+  .hud-pill .t { font-size: 15px; }
+  .icon-btn { width: 50px; height: 50px; font-size: 22px; }
+  .tabbar button { height: 70px; font-size: 15px; gap: 3px; }
+  .tabbar button .ti { font-size: 28px; }
+
+  .hero { padding: 24px; gap: 20px; }
+  .hero-avatar { flex: 0 0 132px; width: 132px; height: 132px; border-radius: 38px; }
+  .hero-avatar svg { width: 106px; height: 106px; }
+  .hero-hello { font-size: 17px; }
+  .hero-title { font-size: 27px; }
+  .hero-sub { font-size: 16px; }
+  .xp-row { margin-top: 14px; gap: 12px; }
+  .xp-bar { height: 14px; }
+  .xp-num { font-size: 15px; }
+  .hero-quick { gap: 10px; margin-top: 16px; }
+  .hero-quick .btn-sm { height: 54px; font-size: 18px; padding: 0 20px; }
+
+  .sec-title { font-size: 24px; gap: 10px; margin: 30px 2px 14px; }
+  .sec-title .more { font-size: 16px; }
+  .missions { padding: 22px 22px 16px; }
+  .missions-head b { font-size: 21px; }
+  .missions-head span { font-size: 15px; }
+  .mission { padding: 11px 0; gap: 12px; }
+  .mission .mi { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 16px; font-size: 25px; }
+  .mission .mn { font-size: 18.5px; }
+  .mission .msub { font-size: 14px; margin-top: 5px; }
+  .mission .mbar { height: 10px; margin-top: 7px; }
+  .mission .mbtn { height: 48px; padding: 0 16px; font-size: 16px; border-radius: 14px; }
+
+  .grade-row { margin: 28px 2px 14px; gap: 14px; flex-wrap: wrap; }
+  .grade-tabs { padding: 5px; gap: 4px; }
+  .grade-tabs button { height: 60px; padding: 0 24px; font-size: 21px; gap: 8px; }
+  .grade-tabs button small { font-size: 15px; }
+  .grade-note { font-size: 16px; }
+
+  .unit-grid { gap: 18px; }
+  .unit-card { padding: 20px; gap: 14px; border-radius: 26px; }
+  .unit-top { gap: 14px; }
+  .unit-ico { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 20px; font-size: 32px; }
+  .unit-name { font-size: 22px; }
+  .unit-sub { font-size: 15.5px; }
+  .chip { font-size: 15px; padding: 6px 13px; }
+  .unit-levels { gap: 10px; }
+  .lv-btn { min-height: 76px; border-radius: 18px; gap: 2px; }
+  .lv-btn .ll { font-size: 17.5px; }
+  .lv-btn .ls { font-size: 14px; letter-spacing: 1.5px; }
+  .lv-btn .num { font-size: 13px; padding: 1px 7px; top: -8px; }
+
+  .lab-grid { gap: 18px; }
+  .lab-card { padding: 22px; gap: 10px; border-radius: 26px; }
+  .lab-card .li { width: 68px; height: 68px; border-radius: 22px; font-size: 35px; }
+  .lab-card .ln { font-size: 22px; }
+  .lab-card .lsb { font-size: 16px; }
+  .lab-card .lgo { font-size: 16px; }
+  .lab-stage { padding: 26px; max-width: 980px; }
+  .lab-top { gap: 12px; margin-bottom: 16px; }
+  .lab-top .back { height: 54px; padding: 0 20px; font-size: 17.5px; border-radius: 16px; }
+  .lab-top h2 { font-size: 27px; }
+  .lab-tip { font-size: 18px; padding: 14px 18px; border-radius: 18px; margin-bottom: 16px; }
+  .lab-canvas { gap: 16px; }
+  .lab-readout { font-size: 36px; }
+  .lab-readout small { font-size: 16.5px; margin-top: 4px; }
+  .preset { height: 54px; padding: 0 18px; font-size: 18px; border-radius: 16px; }
+  .lab-actions { gap: 10px; margin-top: 16px; }
+  #angleSvgWrap svg { max-width: 470px; }
+  .grid-stage svg { max-width: 440px; }
+  .lab-stage .shade-pizza svg { width: 340px; height: 340px; }
+
+  .play-wrap { max-width: 900px; padding: 18px 24px 0; }
+  .play-wrap.memo-on { max-width: 1080px; }
+  .play-main.memo-open { grid-template-columns: minmax(0, 1.12fr) minmax(260px, .88fr); gap: 18px; }
+  .memo-toggle-row { margin: 0 0 12px; }
+  .btn-memo { height: 56px; padding: 0 22px; font-size: 19px; border-radius: 18px; }
+  .play-top { gap: 12px; margin-bottom: 12px; }
+  .play-top .back { height: 58px; min-width: 58px; padding: 0; font-size: 23px; border-radius: 18px; }
+  .play-title b { font-size: 24px; }
+  .play-title small { font-size: 15px; }
+  .combo-pill { height: 52px; padding: 0 18px; font-size: 18px; }
+  .progress-dots { gap: 8px; margin-bottom: 14px; }
+  .progress-dots i { height: 12px; }
+  .progress-dots span { font-size: 15px; }
+  .qcard { padding: 28px; border-radius: 28px; }
+  .q-type { font-size: 15px; padding: 6px 14px; margin-bottom: 12px; }
+  .q-prompt { font-size: 32px; line-height: 1.42; }
+  .q-sub { font-size: 19px; margin-top: 6px; }
+  .q-visual { margin: 20px 0 6px; gap: 12px; }
+  .q-body { margin-top: 20px; }
+  .choice-grid { gap: 14px; }
+  .choice-btn { min-height: 86px; border-radius: 22px; font-size: 25px; padding: 14px 16px; gap: 10px; }
+  .answer-box { min-height: 98px; border-radius: 24px; font-size: 46px; padding: 10px 18px; }
+  .answer-box .ph { font-size: 24px; }
+  .answer-box .suffix { font-size: 24px; }
+  .answer-box .caret { height: 46px; width: 4px; }
+  .keypad { gap: 12px; max-width: 540px; margin-top: 14px; }
+  .key { height: 78px; border-radius: 20px; font-size: 32px; }
+  .key.fn { font-size: 22px; }
+  .tokens { font-size: 36px; gap: 10px; }
+  .blankbox { min-width: 96px; height: 78px; font-size: 32px; border-radius: 20px; }
+  .frac-inputs { gap: 18px; }
+  .fbox { width: 142px; height: 84px; border-radius: 20px; font-size: 36px; }
+  .fline { width: 142px; height: 5px; }
+  .fbox-wrap small { font-size: 15px; }
+  .frac-eq { font-size: 38px; }
+  .match-grid { gap: 14px 22px; }
+  .match-col { gap: 10px; }
+  .match-card { min-height: 82px; font-size: 23px; padding: 10px 14px; border-radius: 20px; }
+  .shape-ctrl { max-width: 540px; gap: 12px; margin-top: 16px; }
+  .shape-ctrl button { height: 70px; font-size: 19px; border-radius: 18px; }
+  .angle-stage { gap: 12px; }
+  .angle-stage svg { max-width: 440px; }
+  .angle-readout { font-size: 38px; }
+  .angle-readout small { font-size: 19px; }
+  .angle-nudge { gap: 10px; }
+  .angle-nudge button { height: 62px; padding: 0 22px; font-size: 19px; border-radius: 16px; }
+  .shade-bar { max-width: 500px; gap: 8px; }
+  .shade-bar button { height: 84px; border-radius: 14px; }
+  .shade-pizza svg { width: 330px; height: 330px; }
+  .viz-fracbars { max-width: 460px; gap: 14px; }
+  .fbar { gap: 12px; }
+  .fbar .fl { font-size: 22px; min-width: 56px; }
+  .fbar .fc { height: 46px; gap: 4px; }
+  .viz-bargraph { max-width: 560px; }
+  .viz-text { font-size: 34px; padding: 16px 20px; border-radius: 20px; }
+  .viz-table th, .viz-table td { padding: 12px 18px; font-size: 21px; }
+  .viz-place .pcell { min-width: 82px; padding: 10px 14px; border-radius: 16px; }
+  .viz-place .pcell b { font-size: 28px; }
+  .viz-place .pcell small { font-size: 15px; }
+  .hint-box { font-size: 19px; padding: 16px 18px; border-radius: 18px; margin-top: 14px; }
+  .hint-box .hstep { font-size: 14px; padding: 2px 10px; }
+  .fb { font-size: 19px; padding: 18px 20px; border-radius: 20px; margin-top: 16px; }
+  .fb .fb-head { font-size: 22px; }
+  .fb .steps { gap: 6px; margin-top: 10px; }
+  .fb .steps li { font-size: 18px; padding: 10px 14px; gap: 10px; border-radius: 14px; }
+  .fb .steps li b { flex: 0 0 26px; height: 26px; font-size: 14px; }
+  .action-row { gap: 14px; margin-top: 16px; }
+  .action-row .btn { min-height: 74px; font-size: 22px; border-radius: 20px; }
+  .btn { height: 64px; font-size: 20px; padding: 0 26px; border-radius: 20px; }
+  .btn-sm { height: 52px; font-size: 18px; padding: 0 18px; border-radius: 16px; }
+
+  .memo-panel { padding: 16px; gap: 12px; border-radius: 24px; }
+  .memo-panel.card { position: sticky; top: 96px; }
+  .memo-head b { font-size: 20px; }
+  .memo-badge { font-size: 14px; padding: 6px 12px; }
+  .memo-btn { width: 46px; height: 46px; font-size: 20px; }
+  .memo-dot { width: 26px; height: 26px; }
+  .memo-clear { height: 46px; font-size: 16px; padding: 0 14px; }
+  .memo-canvas-wrap canvas { height: 480px; }
+  .memo-hint { font-size: 14px; }
+
+  .panel { padding: 22px; }
+  .panel h3 { font-size: 21px; margin-bottom: 14px; }
+  .panel h3 small { font-size: 15px; }
+  .title-card { padding: 18px; gap: 14px; }
+  .title-card .tt { font-size: 23px; }
+  .title-card .ts { font-size: 15px; }
+  .stamp-grid { gap: 12px; }
+  .stamp .sc { font-size: 30px; }
+  .stamp .sn { font-size: 14px; }
+  .stamp .g { font-size: 13px; }
+  .badge-grid { gap: 12px; }
+  .badge { min-height: 146px; padding: 14px 6px; border-radius: 20px; }
+  .badge .bi { font-size: 33px; }
+  .badge .bn { font-size: 15px; }
+  .badge .bd { font-size: 12.5px; }
+  .stat { padding: 18px 8px; border-radius: 20px; }
+  .stat b { font-size: 30px; }
+  .stat small { font-size: 14px; }
+  .up-row { font-size: 17px; gap: 12px; }
+  .up-row .ub { flex: 0 0 150px; height: 11px; }
+  .up-row small { flex: 0 0 46px; font-size: 15px; }
+  .avatar-stage .av { width: 190px; height: 190px; border-radius: 54px; }
+  .avatar-stage .av svg { width: 156px; height: 156px; }
+  .avatar-name { font-size: 20px; }
+  .item-grid { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; }
+  .item { min-height: 112px; padding: 12px 8px; border-radius: 20px; }
+  .item .ii { font-size: 30px; }
+  .item .inm { font-size: 15px; }
+  .item .ip { font-size: 13.5px; }
+  .item .sw { width: 36px; height: 36px; }
+  .palette-grid { grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); gap: 10px; }
+  .card-draw { padding: 20px; gap: 16px; border-radius: 24px; }
+  .card-draw .dc { flex: 0 0 74px; width: 74px; height: 96px; font-size: 36px; }
+  .card-draw .dt b { font-size: 20px; }
+  .card-draw .dt small { font-size: 15px; }
+  .collection { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
+  .pcard { min-height: 128px; padding: 12px; }
+  .pcard .pi { font-size: 30px; }
+  .pcard .pt { font-size: 15px; }
+  .pcard .px { font-size: 13px; }
+
+  .modal { max-width: 560px; padding: 30px 26px 24px; border-radius: 34px; }
+  .modal h2 { font-size: 30px; }
+  .modal .m-sub { font-size: 18px; }
+  .modal .m-av { width: 136px; height: 136px; border-radius: 42px; }
+  .modal .m-av svg { width: 112px; height: 112px; }
+  .stars-row .st { font-size: 50px; }
+  .m-reward { font-size: 17px; padding: 9px 16px; }
+  .m-note { font-size: 16.5px; padding: 12px 16px; }
+  .m-btns .btn { min-height: 62px; }
+  .toast { font-size: 17px; padding: 13px 22px; }
+  .card-reveal { width: 250px; padding: 22px 16px; }
+  .card-reveal .ci { font-size: 56px; }
+  .card-reveal .ct { font-size: 21px; }
+  .card-reveal .cx { font-size: 16px; }
+}
+@media (min-width: 1200px) {
+  .desktabs button { height: 48px; padding: 0 20px; font-size: 18px; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -615,11 +892,11 @@ main { flex: 1; padding-bottom: 48px; }
 <div class="app">
   <header class="topbar">
     <div class="topbar-in">
-      <button class="brand" data-nav="home" aria-label="별이와 수학 놀이터 홈">
+      <button class="brand" data-nav="home" aria-label="한사랑 수학 놀이터 홈">
         <span class="bstar" aria-hidden="true">
           <svg viewBox="0 0 120 120"><polygon points="60,10 74,44 110,47 82,70 91,106 60,86 29,106 38,70 10,47 46,44" fill="#FFD866" stroke="#FFC13B" stroke-width="8" stroke-linejoin="round"/><circle cx="49" cy="62" r="5" fill="#5A3B2E"/><circle cx="71" cy="62" r="5" fill="#5A3B2E"/><circle cx="50.8" cy="60.4" r="1.7" fill="#fff"/><circle cx="72.8" cy="60.4" r="1.7" fill="#fff"/><circle cx="41" cy="73" r="6" fill="#FFA9C0" opacity=".8"/><circle cx="79" cy="73" r="6" fill="#FFA9C0" opacity=".8"/><path d="M53 75 q7 7 14 0" fill="none" stroke="#5A3B2E" stroke-width="3.4" stroke-linecap="round"/></svg>
         </span>
-        <span>별이와 <em>수학 놀이터</em></span>
+        <span>한사랑 <em>수학 놀이터</em></span>
       </button>
       <nav class="desktabs" aria-label="주 메뉴">
         <button data-nav="home">🏠 홈 <span class="dot"></span></button>
@@ -655,7 +932,7 @@ main { flex: 1; padding-bottom: 48px; }
 <div id="modalRoot"></div>
 <script>
 /* ============================================================
-   별이와 수학 놀이터 — 단원·배지·상점·칭찬 카드 데이터
+   한사랑 수학 놀이터 — 단원·배지·상점·칭찬 카드 데이터
    ============================================================ */
 const GRADES = [
   { id: 3, label: '3학년', sub: '기초·복습', color: 'mint' },
@@ -775,7 +1052,7 @@ const UNIT_BY_ID = {};
 UNIT_DEFS.forEach(u => { UNIT_BY_ID[u.id] = u; });
 
 /* ============================================================
-   별이와 수학 놀이터 — 문제 생성기 (3·4·5학년, 단원×3단계×5문제)
+   한사랑 수학 놀이터 — 문제 생성기 (3·4·5학년, 단원×3단계×5문제)
    ============================================================ */
 const ri = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
 const pick = (a) => a[ri(0, a.length - 1)];
@@ -1663,7 +1940,7 @@ const GENS = {
 };
 
 /* ============================================================
-   별이와 수학 놀이터 — 상태·공통 UI·효과
+   한사랑 수학 놀이터 — 상태·공통 UI·효과
    ============================================================ */
 const STORE_KEY = 'byeol_math_state_v1';
 
@@ -1843,6 +2120,15 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+/* ---------- 세로 분수 표기 (a/b → 분자 — 가로선 — 분모) ---------- */
+function fracStack(n, d, cls = '') {
+  return `<span class="frac ${cls}"><span class="fn">${esc(n)}</span><span class="fd">${esc(d)}</span></span>`;
+}
+function mathHtml(s) {
+  const body = esc(s == null ? '' : s);
+  return body.replace(/(\d+)\s*\/\s*(\d+)/g, '<span class="frac"><span class="fn">$1</span><span class="fd">$2</span></span>');
+}
+
 /* ---------- 별이(마스코트) SVG ---------- */
 function starPoints(cx, cy, R, r) {
   const pts = [];
@@ -1901,6 +2187,7 @@ function applyLook() {
 function toggleTheme() {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   saveState(); applyLook();
+  if (typeof redrawMemo === 'function') redrawMemo();
 }
 
 /* ---------- HUD ---------- */
@@ -2004,12 +2291,139 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 /* ============================================================
-   별이와 수학 놀이터 — 문제 풀이 플레이어
+   한사랑 수학 놀이터 — 문제 풀이 플레이어
    ============================================================ */
 let play = null;        // 현재 단계 세션
 let cur = null;         // 현재 문제 상태
 let combo = 0;          // 연속 정답 (앱 실행 중 유지)
 let shapeDrag = null;   // 도형 드래그 상태
+
+/* ---------- 접이식 필기 메모장 상태 ---------- */
+const MEMO_COLORS = [
+  { id: 'ink',   css: 'var(--ink)' },
+  { id: 'coral', css: 'var(--coral-d)' },
+  { id: 'sky',   css: 'var(--sky-d)' },
+  { id: 'mint',  css: 'var(--mint-d)' }
+];
+const MEMO_SIZES = [
+  { id: 's', w: 2.4, dot: 6,  label: '얇게' },
+  { id: 'm', w: 4.4, dot: 11, label: '보통' },
+  { id: 'l', w: 7.5, dot: 16, label: '굵게' }
+];
+const memo = { open: false, color: 'ink', size: 'm', tool: 'pen', strokes: [] };
+let memoDraw = null;
+function memoColorValue(id) {
+  const c = MEMO_COLORS.find(x => x.id === id) || MEMO_COLORS[0];
+  const m = c.css.match(/var\((--[^)]+)\)/);
+  const cssVar = m ? m[1] : '--ink';
+  const v = getComputedStyle(document.documentElement).getPropertyValue(cssVar).trim();
+  return v || '#3A3154';
+}
+function memoPanelHTML() {
+  const sizes = MEMO_SIZES.map(sz => `<button class="memo-btn ${memo.tool === 'pen' && memo.size === sz.id ? 'on' : ''}" data-act="memo-size" data-size="${sz.id}" aria-label="펜 굵기 ${sz.label}" aria-pressed="${memo.size === sz.id}" title="${sz.label}"><span class="memo-size-dot" style="width:${sz.dot}px;height:${sz.dot}px"></span></button>`).join('');
+  const colors = MEMO_COLORS.map((c, i) => `<button class="memo-btn ${memo.tool === 'pen' && memo.color === c.id ? 'on' : ''}" data-act="memo-color" data-color="${c.id}" aria-label="펜 색 ${i + 1}" aria-pressed="${memo.color === c.id}" title="펜 색"><span class="memo-dot" style="background:${c.css}"></span></button>`).join('');
+  return `<section class="memo-panel card">
+      <div class="memo-head"><b>📝 메모장</b><span class="memo-badge">자유 필기</span></div>
+      <div class="memo-tools" role="group" aria-label="펜 색">${colors}</div>
+      <div class="memo-tools">
+        <div class="memo-group" role="group" aria-label="펜 굵기">${sizes}</div>
+        <div class="memo-group" role="group" aria-label="지우개">
+          <button class="memo-btn ${memo.tool === 'eraser' ? 'on' : ''}" data-act="memo-tool" data-tool="eraser" aria-label="지우개" aria-pressed="${memo.tool === 'eraser'}" title="지우개">🧽</button>
+        </div>
+        <button class="memo-clear" data-act="memo-clear" aria-label="전체 지우기">🗑️ 전체 지우기</button>
+      </div>
+      <div class="memo-canvas-wrap"><canvas id="memoCanvas" aria-label="손가락이나 펜으로 자유롭게 써 보세요"></canvas></div>
+      <div class="memo-hint">손가락 · 애플펜슬 · S펜 · 마우스로 자유롭게 써 보세요</div>
+    </section>`;
+}
+function memoAsideHTML() {
+  return `<aside class="memo-aside" id="memoAside" aria-label="필기 메모장">${memoPanelHTML()}</aside>`;
+}
+function drawMemoStroke(ctx, st, w, h) {
+  if (!st.pts.length) return;
+  const scale = w / 380;
+  const sz = MEMO_SIZES.find(x => x.id === st.size) || MEMO_SIZES[1];
+  const lw = (st.tool === 'eraser' ? sz.w * 4.6 : sz.w) * Math.max(.75, scale);
+  ctx.save();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.lineWidth = lw;
+  if (st.tool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.strokeStyle = 'rgba(0,0,0,1)'; }
+  else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = memoColorValue(st.color); }
+  ctx.beginPath();
+  st.pts.forEach(([nx, ny], i) => {
+    const x = nx * w, y = ny * h;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  if (st.pts.length === 1) ctx.lineTo(st.pts[0][0] * w + 0.01, st.pts[0][1] * h);
+  ctx.stroke();
+  ctx.restore();
+}
+function drawMemoStrokes() {
+  const canvas = document.getElementById('memoCanvas');
+  if (!canvas || canvas.offsetParent === null) return;
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(1, Math.round(rect.width)), h = Math.max(1, Math.round(rect.height));
+  const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+  canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  memo.strokes.forEach(st => drawMemoStroke(ctx, st, w, h));
+  memoDraw = { canvas, ctx, w, h };
+}
+function redrawMemo() { if (memo.open) drawMemoStrokes(); }
+function setupMemoCanvas() {
+  const canvas = document.getElementById('memoCanvas');
+  if (!canvas || canvas.offsetParent === null) return;
+  drawMemoStrokes();
+  if (canvas.dataset.bound === '1') return;
+  canvas.dataset.bound = '1';
+  let active = null;
+  const pos = (e) => {
+    const r = canvas.getBoundingClientRect();
+    return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))];
+  };
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!memoDraw || memoDraw.canvas !== canvas) drawMemoStrokes();
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    const st = { color: memo.color, size: memo.size, tool: memo.tool, pts: [pos(e)] };
+    memo.strokes.push(st);
+    active = { id: e.pointerId, st };
+    drawMemoStroke(memoDraw.ctx, st, memoDraw.w, memoDraw.h);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!active || e.pointerId !== active.id || !memoDraw) return;
+    e.preventDefault();
+    const evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+    evs.forEach(ev => active.st.pts.push(pos(ev)));
+    drawMemoStroke(memoDraw.ctx, active.st, memoDraw.w, memoDraw.h);
+  });
+  const end = (e) => { if (active && (!e || e.pointerId === active.id)) active = null; };
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('lostpointercapture', end);
+}
+function updateMemoUI() {
+  const main = document.querySelector('.play-main');
+  const wrap = document.querySelector('.play-wrap');
+  const btn = document.getElementById('btnMemo');
+  if (main) main.classList.toggle('memo-open', memo.open);
+  if (wrap) wrap.classList.toggle('memo-on', memo.open);
+  if (btn) {
+    btn.classList.toggle('on', memo.open);
+    btn.setAttribute('aria-expanded', memo.open ? 'true' : 'false');
+    btn.textContent = memo.open ? '📝 메모장 접기' : '📝 메모장 펼치기';
+  }
+  if (memo.open) requestAnimationFrame(() => setupMemoCanvas());
+}
+function refreshMemoTools() {
+  const aside = document.getElementById('memoAside');
+  if (!aside) return;
+  aside.innerHTML = memoPanelHTML();
+  requestAnimationFrame(() => setupMemoCanvas());
+}
 
 const TYPE_LABEL = {
   choice: '보기 고르기', keypad: '숫자 입력', blank: '빈칸 채우기', fracinput: '분수 입력',
@@ -2047,30 +2461,39 @@ function renderPlay() {
   const dots = play.qs.map((_, i) => `<i class="${i < play.idx ? 'on' : i === play.idx ? 'cur' : ''}"></i>`).join('');
   const view = document.getElementById('view-play');
   view.innerHTML = `
-    <div class="play-wrap">
+    <div class="play-wrap ${memo.open ? 'memo-on' : ''}">
       <div class="play-top">
         <button class="back" data-act="play-back" aria-label="단원 목록으로">←</button>
         <div class="play-title"><b>${esc(u.name)}</b><small>${lm.icon} ${lm.label} 단계 · ${play.idx + 1} / ${total} 문제</small></div>
         <div class="combo-pill ${combo >= 2 ? 'hot' : ''}" id="comboPill">🔥 ${combo >= 2 ? combo + '연속' : '콤보 0'}</div>
       </div>
       <div class="progress-dots">${dots}<span>${play.idx + 1}/${total}</span></div>
-      <div class="qcard card" id="qcard">
-        <span class="q-type">${TYPE_LABEL[q.type] || '문제'}</span>
-        <h2 class="q-prompt" id="qPrompt">${esc(q.prompt)}</h2>
-        ${q.sub ? `<p class="q-sub">${esc(q.sub)}</p>` : ''}
-        ${q.visual ? `<div class="q-visual">${renderVisual(q.visual)}</div>` : ''}
-        <div class="q-body" id="qBody">${renderBody(q)}</div>
-        <div class="hint-box" id="hintBox"></div>
-        <div class="fb" id="fb"></div>
+      <div class="memo-toggle-row">
+        <button class="btn-memo ${memo.open ? 'on' : ''}" data-act="toggle-memo" id="btnMemo" aria-expanded="${memo.open ? 'true' : 'false'}" aria-controls="memoAside">${memo.open ? '📝 메모장 접기' : '📝 메모장 펼치기'}</button>
       </div>
-      <div class="action-row" id="actionRow">
-        <button class="btn btn-hint" data-act="show-hint" id="btnHint">💡 힌트</button>
-        <button class="btn btn-primary" data-act="main-action" id="btnMain">${q.type === 'choice' ? '보기를 골라 보세요' : '정답 확인'}</button>
+      <div class="play-main ${memo.open ? 'memo-open' : ''}">
+        <div class="play-col">
+          <div class="qcard card" id="qcard">
+            <span class="q-type">${TYPE_LABEL[q.type] || '문제'}</span>
+            <h2 class="q-prompt" id="qPrompt">${mathHtml(q.prompt)}</h2>
+            ${q.sub ? `<p class="q-sub">${mathHtml(q.sub)}</p>` : ''}
+            ${q.visual ? `<div class="q-visual">${renderVisual(q.visual)}</div>` : ''}
+            <div class="q-body" id="qBody">${renderBody(q)}</div>
+            <div class="hint-box" id="hintBox"></div>
+            <div class="fb" id="fb"></div>
+          </div>
+          <div class="action-row" id="actionRow">
+            <button class="btn btn-hint" data-act="show-hint" id="btnHint">💡 힌트</button>
+            <button class="btn btn-primary" data-act="main-action" id="btnMain">${q.type === 'choice' ? '보기를 골라 보세요' : '정답 확인'}</button>
+          </div>
+        </div>
+        ${memoAsideHTML()}
       </div>
     </div>`;
   const btnMain = document.getElementById('btnMain');
   if (q.type === 'choice') btnMain.disabled = true;
   bindBodyEvents();
+  if (memo.open) setupMemoCanvas();
 }
 
 function updateComboPill(bump) {
@@ -2084,12 +2507,12 @@ function updateComboPill(bump) {
 /* ---------- 공통 시각물 ---------- */
 function renderVisual(v) {
   if (!v) return '';
-  if (v.kind === 'text') return `<div class="viz-text">${esc(v.text)}</div>`;
+  if (v.kind === 'text') return `<div class="viz-text">${mathHtml(v.text)}</div>`;
   if (v.kind === 'angleOnly') return angleOnlySVG(v.deg);
   if (v.kind === 'fracbars') {
     return `<div class="viz-fracbars">${v.bars.map(b => `
       <div class="fbar">
-        <span class="fl">${esc(b.label || '')}</span>
+        <span class="fl">${mathHtml(b.label || '')}</span>
         <div class="fc">${Array.from({ length: b.n }, (_, i) => `<div class="${i < b.filled ? 'on' : ''}"></div>`).join('')}</div>
         <span class="fl"></span>
       </div>`).join('')}</div>`;
@@ -2098,7 +2521,7 @@ function renderVisual(v) {
     return `<div class="viz-place">${v.items.map(([name, n]) => `<div class="pcell"><b>${n}</b><small>${name}의 자리</small></div>`).join('')}</div>`;
   }
   if (v.kind === 'table') {
-    return `<table class="viz-table"><thead><tr>${v.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${v.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    return `<table class="viz-table"><thead><tr>${v.head.map(h => `<th>${mathHtml(h)}</th>`).join('')}</tr></thead><tbody>${v.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th>${mathHtml(c)}</th>` : `<td>${mathHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
   if (v.kind === 'bargraph') return barGraphSVG(v);
   return '';
@@ -2152,7 +2575,7 @@ function barGraphSVG(v) {
 function renderBody(q) {
   if (q.type === 'choice') {
     return `<div class="choice-grid ${q.options.some(o => String(o).length > 10) ? 'one' : ''}" id="choiceGrid">
-      ${q.options.map((o, i) => `<button class="choice-btn" data-act="pick-choice" data-i="${i}">${esc(o)}</button>`).join('')}
+      ${q.options.map((o, i) => `<button class="choice-btn" data-act="pick-choice" data-i="${i}">${mathHtml(o)}</button>`).join('')}
     </div>`;
   }
   if (q.type === 'keypad') {
@@ -2172,8 +2595,8 @@ function renderBody(q) {
   if (q.type === 'match') {
     const ro = cur.match.rightOrder;
     return `<div class="match-grid" id="matchGrid">
-      <div class="match-col">${q.pairs.map((p, i) => `<button class="match-card" data-act="match-pick" data-side="l" data-id="${i}">${esc(p.l)}</button>`).join('')}</div>
-      <div class="match-col">${ro.map(j => `<button class="match-card" data-act="match-pick" data-side="r" data-id="${j}">${esc(q.pairs[j].r)}</button>`).join('')}</div>
+      <div class="match-col">${q.pairs.map((p, i) => `<button class="match-card" data-act="match-pick" data-side="l" data-id="${i}">${mathHtml(p.l)}</button>`).join('')}</div>
+      <div class="match-col">${ro.map(j => `<button class="match-card" data-act="match-pick" data-side="r" data-id="${j}">${mathHtml(q.pairs[j].r)}</button>`).join('')}</div>
     </div>`;
   }
   if (q.type === 'angle') {
@@ -2203,11 +2626,23 @@ function keypadHTML(decimal, compact) {
 }
 function blankTokensHTML(q) {
   let bi = 0;
-  return q.tokens.map(t => {
-    if (typeof t === 'string') return `<span class="tok">${esc(t)}</span>`;
-    const i = bi++;
-    return `<button class="blankbox ${i === cur.blankFocus ? 'focus' : ''}" data-act="focus-blank" data-i="${i}" aria-label="${i + 1}번째 빈칸">${cur.blanks[i] ? esc(cur.blanks[i]) : '?'}</button>`;
-  }).join('');
+  const parts = [];
+  q.tokens.forEach(t => {
+    if (typeof t === 'string') {
+      const m = t.match(/^\s*\/\s*(\d+)\s*$/);
+      if (m && parts.length && parts[parts.length - 1].blank) {
+        parts[parts.length - 1].fracDen = m[1];
+        return;
+      }
+      parts.push({ html: `<span class="tok">${mathHtml(t)}</span>` });
+    } else {
+      const i = bi++;
+      parts.push({ blank: true, html: `<button class="blankbox ${i === cur.blankFocus ? 'focus' : ''}" data-act="focus-blank" data-i="${i}" aria-label="${i + 1}번째 빈칸">${cur.blanks[i] ? esc(cur.blanks[i]) : '?'}</button>` });
+    }
+  });
+  return parts.map(p => p.fracDen
+    ? `<span class="frac frac-blank"><span class="fn">${p.html}</span><span class="fd">${esc(p.fracDen)}</span></span>`
+    : p.html).join('');
 }
 function shapeCtrlHTML(q) {
   const t = q.tools || ['move'];
@@ -2542,7 +2977,7 @@ function handleCorrect() {
 }
 function stepsHTML(q) {
   if (!q.steps || !q.steps.length) return '';
-  return `<ul class="steps">${q.steps.map((s, i) => `<li><b>${i + 1}</b><span>${esc(s)}</span></li>`).join('')}</ul>`;
+  return `<ul class="steps">${q.steps.map((s, i) => `<li><b>${i + 1}</b><span>${mathHtml(s)}</span></li>`).join('')}</ul>`;
 }
 
 function handleWrong() {
@@ -2606,12 +3041,12 @@ function showHintBox(i) {
   const q = cur.q; const box = document.getElementById('hintBox');
   if (!box || !q.hints || !q.hints[i]) return;
   box.classList.add('on');
-  box.innerHTML = q.hints.slice(0, i + 1).map((h, k) => `<div><span class="hstep">힌트 ${k + 1}</span>${esc(h)}</div>`).join('');
+  box.innerHTML = q.hints.slice(0, i + 1).map((h, k) => `<div><span class="hstep">힌트 ${k + 1}</span>${mathHtml(h)}</div>`).join('');
 }
 function showAllHints(q) {
   if (!q.hints || !q.hints.length) return;
   const box = document.getElementById('hintBox');
-  if (box) { box.classList.add('on'); box.innerHTML = q.hints.map((h, k) => `<div><span class="hstep">힌트 ${k + 1}</span>${esc(h)}</div>`).join(''); }
+  if (box) { box.classList.add('on'); box.innerHTML = q.hints.map((h, k) => `<div><span class="hstep">힌트 ${k + 1}</span>${mathHtml(h)}</div>`).join(''); }
 }
 
 /* ---------- 다음 문제 / 결과 ---------- */
@@ -2747,7 +3182,12 @@ Object.assign(activeActions, {
   'play-retry': () => { closeModal(); startLevel(play.unitId, play.lv); },
   'play-next-lv': () => { const u = play.unitId, lv = play.lv + 1; closeModal(); startLevel(u, lv); },
   'play-goto': (el) => { closeModal(); startLevel(el.dataset.unit, +el.dataset.lv); },
-  'play-home': () => { closeModal(); show('home'); }
+  'play-home': () => { closeModal(); show('home'); },
+  'toggle-memo': () => { memo.open = !memo.open; updateMemoUI(); },
+  'memo-color': (el) => { memo.color = el.dataset.color || 'ink'; memo.tool = 'pen'; refreshMemoTools(); },
+  'memo-size': (el) => { memo.size = el.dataset.size || 'm'; memo.tool = 'pen'; refreshMemoTools(); },
+  'memo-tool': (el) => { memo.tool = el.dataset.tool === 'eraser' ? 'eraser' : 'pen'; refreshMemoTools(); },
+  'memo-clear': () => { memo.strokes = []; drawMemoStrokes(); toast('메모장을 모두 지웠어요.', '🧽'); }
 });
 function highlightMatch() {
   if (!cur || !cur.match) return;
@@ -2758,6 +3198,14 @@ function highlightMatch() {
     c.classList.toggle('done', m.done.includes(key));
   });
 }
+
+/* ---------- 메모장 캔버스 크기 대응 ---------- */
+let memoResizeTimer = null;
+window.addEventListener('resize', () => {
+  if (!memo.open) return;
+  clearTimeout(memoResizeTimer);
+  memoResizeTimer = setTimeout(() => drawMemoStrokes(), 120);
+});
 
 /* ---------- 키보드 입력 ---------- */
 window.addEventListener('keydown', (e) => {
@@ -2776,7 +3224,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 /* ============================================================
-   별이와 수학 놀이터 — 개념 실험실
+   한사랑 수학 놀이터 — 개념 실험실
    ============================================================ */
 let activeLab = null;
 let labState = {};
@@ -2853,7 +3301,7 @@ function renderLabInner(id) {
     const { d, shaded } = labState; const n = shaded.size;
     const kindTxt = n === 0 ? '아직 아무 조각도 고르지 않았어요' : n < d ? (n * 2 === d ? `${n}/${d} = 1/2 (반!)` : `${n}/${d} — 진분수`) : n === d ? `${n}/${d} = 1 (전체!)` : `${n}/${d}`;
     return `<div class="shade-pizza" id="labPizza">${pizzaSVG(d, shaded)}</div>
-      <div class="lab-readout">${n} / ${d}<small>${kindTxt}</small></div>
+      <div class="lab-readout">${fracStack(n, d, 'frac-lg')}<small>${mathHtml(kindTxt)}</small></div>
       <div class="preset-row">${[2, 3, 4, 5, 6, 8, 10, 12].map(k => `<button class="preset ${k === d ? 'on' : ''}" data-act="lab-frac-den" data-d="${k}">${k}조각</button>`).join('')}</div>
       <p class="lsb" style="color:var(--sub);font-weight:600;text-align:center">피자 조각을 눌러 칠해 보세요. 조각 수가 분모, 칠한 조각 수가 분자!</p>`;
   }
@@ -3022,7 +3470,7 @@ Object.assign(VIEW_ACTIONS, {
 });
 
 /* ============================================================
-   별이와 수학 놀이터 — 홈 · 보상(스탬프/배지) · 꾸미기 상점
+   한사랑 수학 놀이터 — 홈 · 보상(스탬프/배지) · 꾸미기 상점
    ============================================================ */
 let curGrade = 4;
 

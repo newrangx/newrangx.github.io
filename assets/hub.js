@@ -17,7 +17,8 @@
   /* 이름이 바뀐 사이트 — 저장본의 옛 이름만 새 이름으로 바꾼다(사용자가 직접 고친 이름은 둔다). */
   const RENAMED = [
     { url: 'https://newrangx.github.io/ops-dashboard/', from: '업무 대시보드', to: '매출 현황' },
-    { url: 'https://newrangx.github.io/math4/', from: '초4 수학 놀이터', to: '별이와 수학 놀이터' },
+    { url: 'https://newrangx.github.io/math4/', from: '초4 수학 놀이터', to: '한사랑 수학 놀이터' },
+    { url: 'https://newrangx.github.io/math4/', from: '별이와 수학 놀이터', to: '한사랑 수학 놀이터' },
     { url: 'https://newrangx.github.io/newr-redesign/', from: '뉴랑 디자인 홈페이지 3안', to: '뉴랑 디자인 홈페이지' }
   ];
   /* 설명이 바뀐 사이트 — 저장본의 옛 기본 설명만 새 설명으로 바꾼다(사용자가 직접 쓴 설명은 둔다). */
@@ -133,7 +134,7 @@
     },
     {
       id: 'math4',
-      name: '별이와 수학 놀이터',
+      name: '한사랑 수학 놀이터',
       url: 'https://newrangx.github.io/math4/',
       desc: '3·4·5학년 수학 놀이 · 개념 실험실 5곳·게이미피케이션',
       locked: false
