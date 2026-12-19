@@ -145,6 +145,27 @@
       url: 'https://newrangx.github.io/prompt-reverse-studio/',
       desc: '레퍼런스 이미지 → 스타일 DNA · 스타일 전이 프롬프트',
       locked: false
+    },
+    {
+      id: 'minicert',
+      name: '미니 상장 시안 생성기',
+      url: 'https://newrangx.github.io/mini-cert-studio/',
+      desc: '54×78mm 미니 상장 시안 · 실물 pt 기준 · 고해상도 PNG 저장',
+      locked: false
+    },
+    {
+      id: 'stampstudio',
+      name: '도장 만들기',
+      url: 'https://newrangx.github.io/stamp-studio/',
+      desc: '굵고 둥근 손도장 직인 · 글자 수 자동 격자 · 투명 PNG/SVG',
+      locked: false
+    },
+    {
+      id: 'badgeinsight',
+      name: '배지·상장 레퍼런스 갤러리',
+      url: 'https://newrangx.github.io/badge-insight-web/',
+      desc: '원형 배지 44·58mm · 미니 상장 · 도장 이미지 27장 + 규격 요약',
+      locked: false
     }
   ];
 
@@ -445,6 +466,9 @@
     ,math4: '<path d="M12 3.6 14.5 9l5.9.8-4.3 4.1 1 5.9L12 17l-5.1 2.8 1-5.9L3.6 9.8 9.5 9z"/>'
     ,promptreverse: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 2-.7 2-1.7 0-.7-.4-1.2-.4-1.9 0-.8.7-1.4 1.6-1.4h1.7a3.8 3.8 0 0 0 3.8-3.8c0-4.3-3.9-8.2-8.7-8.2Z"/><circle cx="8.3" cy="12.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10.8" cy="8.8" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="9.3" r=".9" fill="currentColor" stroke="none"/>'
     ,aicollab: '<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/>'
+    ,minicert: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 11.5h6M9 15h3"/><circle cx="15.4" cy="16.2" r="1.6"/>'
+    ,stampstudio: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8.6 8.6h6.8M8.6 12h4.6M8.6 15.4h3"/>'
+    ,badgeinsight: '<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.6v2.4M12 18v2.4M3.6 12H6M18 12h2.4"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 6가지(라이트·다크 각각 hub.css에 정의) */
@@ -452,7 +476,8 @@
     ops: 'sand', marketinsight: 'sage', jobagent: 'mist', hanwha: 'sage', aicollab: 'lilac',
     insight: 'sky', bookmark: 'rose', gbhome: 'sage', routine: 'mist',
     newr: 'sand', drivehub: 'sky', quotecurator: 'lilac',
-    newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac'
+    newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
+    minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -477,7 +502,10 @@
     'https://newrangx.github.io/quote-curation-board/': ['newrangx/quote-curation-board', ''],
     'https://newrangx.github.io/newr-redesign/': ['newrangx/newrangx.github.io', 'newr-redesign'],
     'https://newrangx.github.io/math4/': ['newrangx/newrangx.github.io', 'math4'],
-    'https://newrangx.github.io/prompt-reverse-studio/': ['newrangx/newrangx.github.io', 'prompt-reverse-studio']
+    'https://newrangx.github.io/prompt-reverse-studio/': ['newrangx/newrangx.github.io', 'prompt-reverse-studio'],
+    'https://newrangx.github.io/mini-cert-studio/': ['newrangx/mini-cert-studio', ''],
+    'https://newrangx.github.io/stamp-studio/': ['newrangx/stamp-studio', ''],
+    'https://newrangx.github.io/badge-insight-web/': ['newrangx/badge-insight-web', '']
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
