@@ -147,6 +147,25 @@ body { background-image: var(--bg-grad); background-attachment: fixed; }
 }
 .icon-btn:active { transform: scale(.94); }
 
+/* ---------- 기기 동기화 표시 ---------- */
+.sync-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 42px; padding: 0 12px;
+  border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line);
+  font-weight: 800; font-size: 12.5px; color: var(--sub); white-space: nowrap; transition: transform .15s;
+}
+.sync-pill:active { transform: scale(.94); }
+.sync-pill .sdot { width: 8px; height: 8px; border-radius: 50%; background: var(--sub); flex: 0 0 8px; }
+.sync-pill.on { color: var(--mint-d); }
+.sync-pill.on .sdot { background: var(--good); box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 24%, transparent); }
+.sync-pill.off { color: var(--butter-d); }
+.sync-pill.off .sdot { background: var(--butter); }
+.sync-pill.wait .sdot { animation: syncPulse 1.1s ease-in-out infinite; }
+.sync-pill .smini { display: none; font-size: 15px; line-height: 1; }
+@keyframes syncPulse { 50% { opacity: .3; } }
+.resume-card { padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; border-color: color-mix(in srgb, var(--a) 55%, var(--line)); }
+.resume-card .resume-title { font-weight: 800; font-size: 15.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.resume-card .resume-sub { font-size: 13px; color: var(--sub); font-weight: 700; margin-top: 3px; }
+
 /* ---------- 모바일 하단 탭바 ---------- */
 .tabbar {
   display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
@@ -616,6 +635,11 @@ main { flex: 1; padding-bottom: 48px; }
   .hud-pill { height: 40px; padding: 0 9px 0 6px; font-size: 13px; }
   .hud-pill .lv { font-size: 11.5px; padding: 2px 7px; }
   .icon-btn { width: 40px; height: 40px; font-size: 16px; }
+  .sync-pill { width: 40px; height: 40px; padding: 0; position: relative; }
+  .sync-pill .stxt { display: none; }
+  .sync-pill .smini { display: inline; }
+  .sync-pill .sdot { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; box-shadow: none; }
+  .resume-card .resume-title { font-size: 15px; }
   .hero { padding: 16px; gap: 12px; }
   .hero-avatar { flex-basis: 84px; width: 84px; height: 84px; border-radius: 26px; }
   .hero-avatar svg { width: 68px; height: 68px; }
@@ -676,6 +700,9 @@ main { flex: 1; padding-bottom: 48px; }
   .hud-pill .lv { font-size: 15px; padding: 4px 12px; }
   .hud-pill .t { font-size: 15px; }
   .icon-btn { width: 50px; height: 50px; font-size: 22px; }
+  .sync-pill { height: 50px; padding: 0 16px; font-size: 14.5px; gap: 7px; }
+  .resume-card .resume-title { font-size: 18px; }
+  .resume-card .resume-sub { font-size: 15px; }
   .tabbar button { height: 70px; font-size: 15px; gap: 3px; }
   .tabbar button .ti { font-size: 28px; }
 
@@ -886,6 +913,17 @@ main { flex: 1; padding-bottom: 48px; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
+@media (min-width: 981px) and (max-width: 1030px) {
+  .topbar-in { gap: 8px; }
+  .desktabs { margin-left: 0; }
+  .desktabs button { padding: 0 9px; }
+}
+@media (min-width: 721px) and (max-width: 1260px) {
+  .sync-pill { width: 50px; padding: 0; position: relative; }
+  .sync-pill .stxt { display: none; }
+  .sync-pill .smini { display: inline; }
+  .sync-pill .sdot { position: absolute; top: 5px; right: 5px; box-shadow: none; }
+}
 </style>
 </head>
 <body>
@@ -907,6 +945,7 @@ main { flex: 1; padding-bottom: 48px; }
       <div class="hud">
         <div class="hud-pill" title="레벨과 칭호"><span class="lv" id="hudLv">Lv.1</span><span class="t" id="hudTitle">숫자 새싹</span></div>
         <div class="hud-pill" title="모은 코인"><span aria-hidden="true">🪙</span><span id="hudCoin">0</span></div>
+        <button class="sync-pill wait" id="syncPill" data-act="sync-info" aria-label="기기 동기화 상태" title="폰·태블릿 풀이 기록 동기화"><span class="sdot" aria-hidden="true"></span><span class="stxt">동기화 확인 중</span><span class="smini" aria-hidden="true">☁️</span></button>
         <button class="icon-btn" id="themeBtn" data-act="toggle-theme" aria-label="다크 모드로 바꾸기">🌙</button>
       </div>
     </div>
@@ -930,6 +969,7 @@ main { flex: 1; padding-bottom: 48px; }
 <div id="toastWrap" aria-live="polite"></div>
 <div id="fxLayer" aria-hidden="true"></div>
 <div id="modalRoot"></div>
+<script src="../dsync.js?v=1"></script>
 <script>
 /* ============================================================
    한사랑 수학 놀이터 — 단원·배지·상점·칭찬 카드 데이터
@@ -1949,6 +1989,8 @@ function defaultState() {
     v: 1,
     xp: 0,
     coins: 0,
+    coinsEarned: 0,     // 모은 코인 누적(동기화 합산용)
+    coinsSpent: 0,      // 쓴 코인 누적
     units: {},          // unitId -> { '1': {stars, best}, ... }
     solved: 0,
     correct: 0,
@@ -1983,10 +2025,16 @@ function loadState() {
     if (!state.daily.claimed) state.daily.claimed = {};
     if (!state.owned.acc.includes('ribbon')) state.owned.acc.push('ribbon');
     if (!state.owned.palette.includes('lavender')) state.owned.palette.push('lavender');
+    if (typeof s.coinsEarned !== 'number' || typeof s.coinsSpent !== 'number') {
+      state.coinsEarned = Math.max(0, Number(state.coins) || 0);
+      state.coinsSpent = 0;
+    }
+    state.coins = Math.max(0, (Number(state.coinsEarned) || 0) - (Number(state.coinsSpent) || 0));
   } catch (e) { state = defaultState(); }
 }
-function saveState() {
+function saveState(skipSync) {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  if (!skipSync && !syncApplying) scheduleProgressPush();
 }
 
 /* ---------- 날짜 ---------- */
@@ -2022,7 +2070,9 @@ function addXp(n) {
   return after - before;
 }
 function addCoins(n) {
-  state.coins = Math.max(0, state.coins + n);
+  if (n >= 0) state.coinsEarned = (state.coinsEarned || 0) + n;
+  else state.coinsSpent = (state.coinsSpent || 0) + (-n);
+  state.coins = Math.max(0, (state.coinsEarned || 0) - (state.coinsSpent || 0));
   saveState();
   updateHud();
 }
@@ -2065,7 +2115,7 @@ function checkBadges() {
   const newly = [];
   BADGES.forEach(b => {
     if (!state.badges[b.id] && badgeCondition(b.id)) {
-      state.badges[b.id] = true; state.coins += b.coin; newly.push(b);
+      state.badges[b.id] = true; state.coinsEarned = (state.coinsEarned || 0) + b.coin; state.coins = Math.max(0, state.coinsEarned - (state.coinsSpent || 0)); newly.push(b);
     }
   });
   if (newly.length) { saveState(); updateHud(); }
@@ -2236,6 +2286,14 @@ function show(view) {
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   if (VIEW_RENDERERS[view]) VIEW_RENDERERS[view]();
   updateHud();
+  if (view === 'home') reconcileSessionFromCache();
+}
+/* 홈으로 돌아왔을 때, 풀고 있는 동안 받지 못한 더 새로운 풀던 단계가 있으면 반영한다 */
+function reconcileSessionFromCache() {
+  if (!dsync || !window.DSync) return;
+  const v = dsync.value('session');
+  if (!v || typeof v !== 'object' || !v.at) return;
+  if ((Number(v.at) || 0) > (syncMeta.sessionAt || 0) && !(currentView === 'play' && play)) onRemoteSession(v);
 }
 
 /* ---------- 레벨업 ---------- */
@@ -2434,6 +2492,7 @@ const TYPE_LABEL = {
 function startLevel(unitId, lv) {
   const qs = GENS[unitId][lv - 1]();
   play = { unitId, lv, qs, idx: 0, wrong: 0, xpGained: 0, coinsGained: 0, startLv: levelInfo(state.xp).lv, newBadges: [] };
+  session = null;
   show('play');
   loadQuestion();
 }
@@ -2451,6 +2510,7 @@ function loadQuestion() {
   if (q.type === 'shape') { cur.cells = q.start.map(c => c.slice()); }
   if (q.type === 'angle') { cur.deg = pick([20, 30, 40, 110, 120, 140]); if (Math.abs(cur.deg - q.target) < 12) cur.deg = q.target > 90 ? 40 : 130; }
   renderPlay();
+  touchSession();
 }
 
 /* ---------- 상단/프레임 ---------- */
@@ -2974,6 +3034,7 @@ function handleCorrect() {
     if (msg) comboPop(msg);
   }
   updateHud();
+  touchSession();
 }
 function stepsHTML(q) {
   if (!q.steps || !q.steps.length) return '';
@@ -2995,6 +3056,7 @@ function handleWrong() {
   if (card) { card.classList.remove('shake-soft'); void card.offsetWidth; card.classList.add('shake-soft'); }
   revealFeedback();
   updateHud();
+  touchSession();
 }
 function revealFeedback() {
   setTimeout(() => {
@@ -3072,6 +3134,7 @@ function showResult() {
   const newBadges = checkBadges();
   if (newBadges.length) play.newBadges.push(...newBadges);
   saveState(); updateHud();
+  clearSession();
   const startLv = play.startLv; const endLv = levelInfo(state.xp).lv;
   const leveled = endLv > startLv;
   const badgeHtml = play.newBadges.length ? `<div class="m-note">🎖️ 새 배지: ${play.newBadges.map(b => `${b.icon} ${esc(b.name)}`).join(', ')}</div>` : '';
@@ -3133,6 +3196,7 @@ Object.assign(activeActions, {
       if (cur.wrongHere >= 2) { fb.innerHTML += stepsHTML(q); }
       revealFeedback();
       updateHud();
+      touchSession();
     }
   },
   'key': (el) => keyPress(el.dataset.k),
@@ -3163,6 +3227,7 @@ Object.assign(activeActions, {
       if (cur.wrongHere === 1 && cur.q.hints && cur.q.hints[0]) { cur.hintStep = 1; showHintBox(0); }
       revealFeedback();
       updateHud();
+      touchSession();
     }
   },
   'angle-nudge': (el) => { if (cur.done) return; cur.deg = Math.max(0, Math.min(180, cur.deg + (+el.dataset.d))); refreshAngle(); },
@@ -3535,6 +3600,22 @@ function renderHome() {
       <div class="unit-levels">${lvBtns}</div>
     </div>`;
   }).join('');
+  const resumeHtml = (function () {
+    if (!session || !UNIT_BY_ID[session.unitId] || !Array.isArray(session.qs) || !session.qs.length) return '';
+    const su = UNIT_BY_ID[session.unitId];
+    const slm = LEVEL_META[session.lv] || LEVEL_META[1];
+    const sgr = GRADES.find(x => x.id === (session.grade || su.grade)) || GRADES[1];
+    const n = session.qs.length;
+    const pos = session.done ? (session.idx >= n - 1 ? '결과 보기' : `${Math.min(n, (session.idx | 0) + 2)} / ${n} 문제`) : `${Math.min(n, (session.idx | 0) + 1)} / ${n} 문제`;
+    return `<div class="card resume-card">
+      <span style="font-size:26px">${su.icon}</span>
+      <div style="flex:1;min-width:180px">
+        <div class="resume-title">${esc(sgr.label)} ${esc(su.name)} · ${slm.icon} ${slm.label} 단계 <span class="chip lav">${pos}</span></div>
+        <div class="resume-sub">폰·태블릿 어디서 풀던 그 자리에서 이어서 풀어요.</div>
+      </div>
+      <button class="btn btn-primary btn-sm" data-act="resume-session">▶ 이어서 풀기</button>
+    </div>`;
+  })();
   document.getElementById('view-home').innerHTML = `
     <div class="wrap">
       <div class="home-head">
@@ -3565,6 +3646,7 @@ function renderHome() {
       </div>
       <div class="unit-grid">${unitCards}</div>
       <div class="sec-title">📌 오늘의 이어하기</div>
+      ${resumeHtml}
       <div class="card" style="padding:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
         <span style="font-size:26px">💡</span>
         <div style="flex:1;min-width:180px;font-size:14px;font-weight:700;color:var(--sub)">막히면 <b style="color:var(--ink)">개념 실험실</b>에서 각도기·분수 피자·도형·자릿값 블록·대칭 거울을 직접 만져 보세요.</div>
@@ -3684,6 +3766,7 @@ function renderShop() {
 Object.assign(VIEW_ACTIONS, {
   'set-grade': (el) => { curGrade = +el.dataset.g; renderHome(); },
   'quick-start': () => {
+    if (session && session.grade === curGrade) { resumeSession(); return; }
     // 지금 학년에서 별이 부족한 레벨(먼저 도전하지 않은 단계)부터 시작
     const units = UNIT_DEFS.filter(u => u.grade === curGrade);
     let best = null;
@@ -3697,6 +3780,7 @@ Object.assign(VIEW_ACTIONS, {
     if (!best) best = { u: units[0], lv: 1 };
     startLevel(best.u.id, best.lv);
   },
+  'resume-session': () => { resumeSession(); },
   'claim-mission': (el) => {
     const m = DAILY_MISSIONS.find(x => x.id === el.dataset.id);
     const d = ensureDaily();
@@ -3717,6 +3801,7 @@ Object.assign(VIEW_ACTIONS, {
   'reset-confirm': () => {
     const th = state.theme; state = defaultState(); state.theme = th; combo = 0;
     saveState(); applyLook(); closeModal(); show('home'); toast('기록을 초기화했어요.', '🧹');
+    syncAfterReset();
   },
   'shop-acc': (el) => {
     const a = ACCESSORIES.find(x => x.id === el.dataset.id); if (!a) return;
@@ -3762,12 +3847,491 @@ Object.assign(activeActions, {
   'close-card': () => { closeModal(); if (currentView === 'shop') renderShop(); }
 });
 
+/* ============================================================
+   한사랑 수학 놀이터 — 폰·태블릿 동기화 (Supabase dashboard_state · app='math4')
+   · progress : 학습 기록(레벨·XP·코인·단원 별·스탬프·배지·오늘 미션) — 합산·최댓값 병합
+   · session  : 풀던 단계(단원·문제 번호·오답 기록·문제 목록) — 더 최근 것 우선
+   · dsync.js가 없거나 오프라인이면 이 기기의 localStorage만으로 조용히 동작한다.
+   ============================================================ */
+const SYNC_APP = 'math4';
+const SYNC_META_KEY = 'byeol_math_sync_v1';
+const SESSION_KEY = 'byeol_math_session_v1';
+const ADDITIVE_FIELDS = ['xp', 'coinsEarned', 'coinsSpent', 'solved', 'correct', 'firstTry'];
+
+let dsync = null;
+let syncBootDone = false;
+let lastSyncState = '';
+let syncApplying = false;
+let syncMeta = { dev: '', acked: null, at: 0, resetAt: 0, sessionAt: 0, lastOk: 0, pulledAt: 0 };
+let session = null;
+let syncPushTimer = 0, sessionPushTimer = 0, progressPushForce = false;
+let progressPushing = false, progressDirty = false;
+let syncTickTimer = 0;
+
+/* ---------- 기기 ID·동기화 메타 ---------- */
+function newDevId() { return 'd' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
+function saveSyncMeta() {
+  try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta)); } catch (e) {}
+}
+function loadSyncMeta() {
+  try {
+    const raw = localStorage.getItem(SYNC_META_KEY);
+    const m = raw ? JSON.parse(raw) : null;
+    if (m && typeof m === 'object') syncMeta = Object.assign(syncMeta, m);
+  } catch (e) {}
+  if (!syncMeta.dev) syncMeta.dev = newDevId();
+  saveSyncMeta();
+}
+
+/* ---------- 스냅숏(동기화하는 필드만) ---------- */
+function normalizeSnap(s) {
+  s = (s && typeof s === 'object') ? s : {};
+  const cnt = (v) => { const n = Math.floor(Number(v)); return isFinite(n) && n > 0 ? n : 0; };
+  const flagMap = (o) => { const r = {}; if (o && typeof o === 'object') Object.keys(o).forEach(k => { if (o[k]) r[k] = true; }); return r; };
+  const out = {};
+  ADDITIVE_FIELDS.forEach(k => { out[k] = cnt(s[k]); });
+  out.bestCombo = cnt(s.bestCombo);
+  const units = {};
+  if (s.units && typeof s.units === 'object') {
+    Object.keys(s.units).forEach(uid => {
+      const src = s.units[uid]; if (!src || typeof src !== 'object') return;
+      const dst = {};
+      Object.keys(src).forEach(lv => {
+        const r = src[lv]; if (!r || typeof r !== 'object') return;
+        dst[lv] = { stars: Math.min(3, cnt(r.stars)), best: Math.min(3, cnt(r.best)) };
+      });
+      units[uid] = dst;
+    });
+  }
+  out.units = units;
+  out.concepts = flagMap(s.concepts);
+  out.badges = flagMap(s.badges);
+  const cards = {};
+  if (s.cards && typeof s.cards === 'object') Object.keys(s.cards).forEach(k => { const n = cnt(s.cards[k]); if (n) cards[k] = n; });
+  out.cards = cards;
+  const d = (s.daily && typeof s.daily === 'object') ? s.daily : {};
+  out.daily = {
+    date: typeof d.date === 'string' ? d.date : '',
+    solved: cnt(d.solved), combo: cnt(d.combo), firstTry: cnt(d.firstTry), concept: cnt(d.concept),
+    claimed: flagMap(d.claimed)
+  };
+  const o = (s.owned && typeof s.owned === 'object') ? s.owned : {};
+  const acc = Array.isArray(o.acc) ? Array.from(new Set(o.acc.map(String))) : [];
+  const pal = Array.isArray(o.palette) ? Array.from(new Set(o.palette.map(String))) : [];
+  if (!acc.includes('ribbon')) acc.unshift('ribbon');
+  if (!pal.includes('lavender')) pal.unshift('lavender');
+  out.owned = { acc, palette: pal };
+  const w = (s.wear && typeof s.wear === 'object') ? s.wear : {};
+  let wa = String(w.acc || 'ribbon'); if (!acc.includes(wa)) wa = 'ribbon';
+  let wp = String(w.palette || 'lavender'); if (!pal.includes(wp)) wp = 'lavender';
+  out.wear = { acc: wa, palette: wp };
+  out.coins = Math.max(0, out.coinsEarned - out.coinsSpent);
+  return out;
+}
+function snapshotOf(s) {
+  return normalizeSnap({
+    xp: s.xp, coinsEarned: s.coinsEarned, coinsSpent: s.coinsSpent,
+    solved: s.solved, correct: s.correct, firstTry: s.firstTry, bestCombo: s.bestCombo,
+    units: s.units, concepts: s.concepts, badges: s.badges, cards: s.cards,
+    daily: s.daily, owned: s.owned, wear: s.wear
+  });
+}
+function emptySnap() { return normalizeSnap(null); }
+
+/* ---------- 병합 ----------
+   누적 값(xp·코인·푼 문제 등)은 "서버 값 + 아직 올리지 못한 이 기기의 증가분"으로 합친다.
+   max(서버, 지난 확인값)을 쓰므로 다른 기기가 같은 칸을 덮어썼어도 지난 기록이 되살아난다.
+   별·배지·개념·카드·소유 아이템은 최댓값·합집합으로 모은다. */
+function mergeSnapshots(local, remote, acked, preferLocal) {
+  const L = normalizeSnap(local), R = normalizeSnap(remote), A = normalizeSnap(acked);
+  const out = {};
+  ADDITIVE_FIELDS.forEach(k => { out[k] = Math.max(R[k], A[k]) + Math.max(0, L[k] - A[k]); });
+  out.bestCombo = Math.max(R.bestCombo, L.bestCombo);
+  const units = {};
+  new Set(Object.keys(R.units).concat(Object.keys(L.units))).forEach(uid => {
+    const rs = R.units[uid] || {}, ls = L.units[uid] || {}, dst = {};
+    new Set(Object.keys(rs).concat(Object.keys(ls))).forEach(lv => {
+      const r = rs[lv] || { stars: 0, best: 0 }, l = ls[lv] || { stars: 0, best: 0 };
+      dst[lv] = { stars: Math.max(r.stars, l.stars), best: Math.max(r.best, l.best) };
+    });
+    units[uid] = dst;
+  });
+  out.units = units;
+  const union = (a, b) => { const o = {}; Object.keys(a || {}).forEach(k => { if (a[k]) o[k] = true; }); Object.keys(b || {}).forEach(k => { if (b[k]) o[k] = true; }); return o; };
+  out.concepts = union(R.concepts, L.concepts);
+  out.badges = union(R.badges, L.badges);
+  const cards = {};
+  new Set(Object.keys(R.cards).concat(Object.keys(L.cards))).forEach(k => { const n = Math.max(R.cards[k] || 0, L.cards[k] || 0); if (n) cards[k] = n; });
+  out.cards = cards;
+  if (L.daily.date === R.daily.date) {
+    const sameAck = A.daily.date === R.daily.date;
+    const add = (k) => Math.max(R.daily[k], sameAck ? A.daily[k] : 0) + Math.max(0, L.daily[k] - (sameAck ? A.daily[k] : 0));
+    out.daily = {
+      date: R.daily.date,
+      solved: add('solved'), firstTry: add('firstTry'), concept: add('concept'),
+      combo: Math.max(R.daily.combo, L.daily.combo),
+      claimed: union(R.daily.claimed, L.daily.claimed)
+    };
+  } else {
+    const d = (L.daily.date > R.daily.date) ? L.daily : R.daily;
+    out.daily = { date: d.date, solved: d.solved, combo: d.combo, firstTry: d.firstTry, concept: d.concept, claimed: Object.assign({}, d.claimed) };
+  }
+  const acc = Array.from(new Set(R.owned.acc.concat(L.owned.acc)));
+  const palette = Array.from(new Set(R.owned.palette.concat(L.owned.palette)));
+  out.owned = { acc, palette };
+  const wearSrc = preferLocal ? L : R;
+  out.wear = {
+    acc: acc.includes(wearSrc.wear.acc) ? wearSrc.wear.acc : (acc[0] || 'ribbon'),
+    palette: palette.includes(wearSrc.wear.palette) ? wearSrc.wear.palette : (palette[0] || 'lavender')
+  };
+  out.coins = Math.max(0, out.coinsEarned - out.coinsSpent);
+  return out;
+}
+/* 병합 결과에서 "이 기기가 아직 올리지 못한 몫"을 뺀 값 — 전송이 확인될 때까지 acked로 둔다 */
+function pendingBase(merged, L, A) {
+  const m = normalizeSnap(merged), l = normalizeSnap(L), a = normalizeSnap(A);
+  const out = Object.assign({}, m);
+  ADDITIVE_FIELDS.forEach(k => { out[k] = Math.max(0, m[k] - Math.max(0, l[k] - a[k])); });
+  if (l.daily.date === m.daily.date && l.daily.date === a.daily.date) {
+    out.daily = Object.assign({}, m.daily);
+    ['solved', 'firstTry', 'concept'].forEach(k => { out.daily[k] = Math.max(0, m.daily[k] - Math.max(0, l.daily[k] - a.daily[k])); });
+  }
+  out.coins = Math.max(0, out.coinsEarned - out.coinsSpent);
+  return out;
+}
+function applySnapToState(snap) {
+  const s = normalizeSnap(snap);
+  const theme = state.theme;
+  state.xp = s.xp; state.coins = s.coins; state.coinsEarned = s.coinsEarned; state.coinsSpent = s.coinsSpent;
+  state.solved = s.solved; state.correct = s.correct; state.firstTry = s.firstTry; state.bestCombo = s.bestCombo;
+  state.units = s.units; state.concepts = s.concepts; state.badges = s.badges; state.cards = s.cards; state.daily = s.daily;
+  state.owned = s.owned; state.wear = s.wear; state.theme = theme;
+  syncApplying = true;
+  saveState(true);
+  syncApplying = false;
+  applyLook();
+  updateHud();
+  rerenderAfterRemote();
+}
+function rerenderAfterRemote() {
+  if (currentView === 'play') return;                       // 풀이 중에는 화면을 건드리지 않는다
+  if (currentView === 'home') renderHome();
+  else if (currentView === 'reward') renderReward();
+  else if (currentView === 'shop') renderShop();
+  else if (currentView === 'lab' && !activeLab) renderLabList();
+}
+
+/* ---------- 진행 기록 올리기·받기 ---------- */
+function buildProgressDoc() {
+  return { v: 2, dev: syncMeta.dev, at: syncMeta.at || Date.now(), resetAt: syncMeta.resetAt || 0, state: snapshotOf(state) };
+}
+function scheduleProgressPush(delay, force) {
+  if (force) progressPushForce = true;
+  syncMeta.at = Date.now();
+  saveSyncMeta();
+  clearTimeout(syncPushTimer);
+  syncPushTimer = setTimeout(pushProgressNow, delay === undefined ? 650 : delay);
+}
+/* 올리기 전에 서버의 최신 값을 먼저 받아 합친다(오프라인에 쌓인 기록을 덮어쓰지 않도록) */
+function pullFreshIfStale() {
+  if (!dsync || dsync.status() !== 'on') return Promise.resolve(false);
+  if (Date.now() - (syncMeta.pulledAt || 0) < 3000) return Promise.resolve(true);
+  return dsync.refresh().catch(() => false).then((ok) => {
+    syncMeta.pulledAt = Date.now();
+    saveSyncMeta();
+    return !!ok;
+  });
+}
+function pushProgressNow() {
+  clearTimeout(syncPushTimer); syncPushTimer = 0;
+  if (!dsync || dsync.status() !== 'on') return Promise.resolve(false);
+  if (progressPushing) { progressDirty = true; return Promise.resolve(false); }
+  return pullFreshIfStale().then(() => {
+    if (!dsync || dsync.status() !== 'on') return false;
+    const doc = buildProgressDoc();
+    if (!progressPushForce && syncMeta.acked && DSync.sameJSON(doc.state, syncMeta.acked)) return false;
+    progressPushForce = false;
+    progressPushing = true; progressDirty = false;
+    const pushed = doc.state;
+    return dsync.put('progress', doc).then((row) => {
+      progressPushing = false;
+      if (row) {
+        syncMeta.acked = pushed;
+        syncMeta.lastOk = Date.now();
+        saveSyncMeta();
+      } else {
+        clearTimeout(syncPushTimer);
+        syncPushTimer = setTimeout(pushProgressNow, 10000);      // 전송 실패 — 잠시 뒤 다시
+      }
+      if (progressDirty) { progressDirty = false; return pushProgressNow(); }
+      renderSyncPill();
+      return !!row;
+    });
+  });
+}
+function onRemoteProgress(doc) {
+  if (!doc || typeof doc !== 'object' || !doc.state || !window.DSync) return;
+  syncMeta.pulledAt = Date.now();
+  const rAt = Number(doc.at) || 0;
+  const rReset = Number(doc.resetAt) || 0;
+  if (rReset > (syncMeta.resetAt || 0)) {
+    /* 다른 기기에서 기록을 모두 지운 경우 — 그 기록을 따른다 */
+    syncMeta.resetAt = rReset;
+    syncMeta.at = Math.max(syncMeta.at || 0, rAt);
+    syncMeta.acked = null;
+    applySnapToState(doc.state);
+    syncMeta.acked = snapshotOf(state);
+    syncMeta.lastOk = Date.now();
+    saveSyncMeta();
+    renderSyncPill();
+    return;
+  }
+  if (rReset < (syncMeta.resetAt || 0)) { scheduleProgressPush(60, true); return; }
+  const L = snapshotOf(state);
+  const A = syncMeta.acked || emptySnap();
+  const R = normalizeSnap(doc.state);
+  const merged = mergeSnapshots(L, R, A, (syncMeta.at || 0) >= rAt);
+  const localChanged = !DSync.sameJSON(merged, L);
+  const differsFromRemote = !DSync.sameJSON(merged, R);
+  syncMeta.lastOk = Date.now();
+  if (localChanged) applySnapToState(merged);
+  if (differsFromRemote) {
+    syncMeta.acked = pendingBase(merged, L, A);
+    saveSyncMeta();
+    scheduleProgressPush(120, true);
+  } else {
+    syncMeta.acked = merged;
+    saveSyncMeta();
+    renderSyncPill();
+  }
+}
+
+/* ---------- 풀던 단계(이어서 풀기) ---------- */
+function loadSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    const s = raw ? JSON.parse(raw) : null;
+    if (s && typeof s === 'object' && s.unitId && UNIT_BY_ID[s.unitId] && Array.isArray(s.qs) && s.qs.length) session = s;
+  } catch (e) { session = null; }
+}
+function saveSessionLocal() {
+  try {
+    if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    else localStorage.removeItem(SESSION_KEY);
+  } catch (e) {}
+}
+function touchSession() {
+  if (!play) return;
+  if (!session || session.unitId !== play.unitId || session.lv !== play.lv) {
+    session = { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
+  }
+  session.at = Date.now();
+  session.unitId = play.unitId;
+  session.lv = play.lv;
+  session.idx = play.idx;
+  session.wrong = play.wrong;
+  session.xpGained = play.xpGained;
+  session.coinsGained = play.coinsGained;
+  session.wrongHere = cur ? (cur.wrongHere || 0) : 0;
+  session.done = !!(cur && cur.done);
+  session.qs = play.qs;
+  session.grade = (UNIT_BY_ID[play.unitId] || {}).grade || curGrade;
+  syncMeta.sessionAt = session.at;
+  saveSyncMeta();
+  saveSessionLocal();
+  scheduleSessionPush(300);
+}
+function clearSession() {
+  if (!session) return;
+  session = null;
+  saveSessionLocal();
+  syncMeta.sessionAt = Date.now();
+  saveSyncMeta();
+  scheduleSessionPush(80);
+}
+function scheduleSessionPush(delay) {
+  if (!dsync) return;
+  clearTimeout(sessionPushTimer);
+  sessionPushTimer = setTimeout(pushSessionNow, delay === undefined ? 300 : delay);
+}
+function pushSessionNow() {
+  clearTimeout(sessionPushTimer); sessionPushTimer = 0;
+  if (!dsync || dsync.status() !== 'on') return Promise.resolve(false);
+  return pullFreshIfStale().then(() => {
+    if (!dsync || dsync.status() !== 'on') return false;
+    const doc = session || { cleared: true, at: syncMeta.sessionAt || Date.now() };
+    return dsync.put('session', doc).then((row) => { if (row) { syncMeta.lastOk = Date.now(); saveSyncMeta(); renderSyncPill(); } return !!row; });
+  });
+}
+function onRemoteSession(doc) {
+  if (!doc || typeof doc !== 'object' || !window.DSync) return;
+  syncMeta.pulledAt = Date.now();
+  const rAt = Number(doc.at) || 0;
+  const lAt = syncMeta.sessionAt || 0;
+  if (rAt <= lAt) {
+    if (rAt < lAt) scheduleSessionPush(120);
+    return;
+  }
+  if (currentView === 'play' && play) return;               // 지금 풀고 있으면 덮지 않는다
+  syncMeta.sessionAt = rAt;
+  saveSyncMeta();
+  if (doc.cleared) {
+    session = null; saveSessionLocal();
+    if (currentView === 'home') renderHome();
+    return;
+  }
+  if (doc.unitId && UNIT_BY_ID[doc.unitId] && Array.isArray(doc.qs) && doc.qs.length) {
+    session = doc;
+    saveSessionLocal();
+    if (currentView === 'home') renderHome();
+  }
+}
+function resumeSession() {
+  if (!session || !UNIT_BY_ID[session.unitId] || !Array.isArray(session.qs) || !session.qs.length) return;
+  const s = session;
+  const u = UNIT_BY_ID[s.unitId];
+  const wasDone = !!s.done;
+  const savedWrongHere = s.wrongHere | 0;
+  curGrade = s.grade || u.grade || curGrade;
+  const qs = s.qs;
+  const last = qs.length - 1;
+  const idx = Math.min(last, Math.max(0, s.idx | 0));
+  play = { unitId: s.unitId, lv: s.lv, qs, idx, wrong: s.wrong | 0, xpGained: s.xpGained | 0, coinsGained: s.coinsGained | 0, startLv: levelInfo(state.xp).lv, newBadges: [] };
+  combo = 0;
+  memo.open = false; memo.strokes = [];
+  show('play');
+  loadQuestion();
+  if (wasDone) {
+    if (idx >= last) {
+      cur.done = true; cur.wrongHere = 0;
+      markAnswerUI(true);
+      const fb = document.getElementById('fb');
+      if (fb) { fb.className = 'fb on ok'; fb.innerHTML = `<div class="fb-head">🎉 여기까지 풀었어요! 결과를 확인해요</div>${stepsHTML(cur.q)}`; }
+      const hintBtn = document.getElementById('btnHint'); if (hintBtn) hintBtn.disabled = true;
+      const btnMain = document.getElementById('btnMain');
+      if (btnMain) { btnMain.disabled = false; btnMain.textContent = '결과 보기 🏁'; }
+      updateHud();
+      touchSession();
+    } else {
+      play.idx = idx + 1;
+      loadQuestion();
+    }
+  } else if (savedWrongHere) {
+    cur.wrongHere = savedWrongHere;
+    touchSession();
+  }
+  toast('풀던 곳부터 이어서 풀어요!', '▶️');
+}
+
+/* ---------- 상태 표시(작은 알약) ---------- */
+function currentSyncState() {
+  if (!dsync) return window.DSync ? 'wait' : 'off';
+  const st = dsync.status();
+  if (st === 'on') return 'on';
+  if (st === 'wait') return 'wait';
+  return syncBootDone ? 'off' : 'wait';
+}
+function renderSyncPill() {
+  const el = document.getElementById('syncPill');
+  if (!el) return;
+  const st = currentSyncState();
+  lastSyncState = st;
+  el.classList.remove('on', 'off', 'wait');
+  el.classList.add(st);
+  const label = st === 'on' ? '기기 동기화됨' : st === 'wait' ? '동기화 확인 중' : '이 기기에만 저장';
+  const txt = el.querySelector('.stxt');
+  if (txt) txt.textContent = label;
+  el.setAttribute('aria-label', '기기 동기화 상태: ' + label);
+  el.title = st === 'on' ? '폰·태블릿과 풀이 기록을 자동으로 맞추고 있어요'
+    : st === 'wait' ? '동기화 서버에 연결하는 중이에요'
+      : '지금은 이 기기에만 저장돼요. 연결되면 자동으로 이어져요';
+}
+function syncInfoText() {
+  const st = currentSyncState();
+  if (st === 'on') {
+    const ago = syncMeta.lastOk ? Math.max(0, Math.round((Date.now() - syncMeta.lastOk) / 1000)) : 0;
+    const when = ago < 10 ? '방금' : ago < 60 ? ago + '초 전' : Math.round(ago / 60) + '분 전';
+    return `폰·태블릿과 풀이 기록을 함께 맞추고 있어요. (마지막 확인: ${when})`;
+  }
+  if (st === 'wait') return '동기화 서버에 연결하는 중이에요. 잠시만 기다려 주세요.';
+  return '지금은 이 기기에만 저장되고 있어요. 인터넷에 연결되면 폰·태블릿 기록이 자동으로 이어져요.';
+}
+
+/* ---------- 연결 시작 ---------- */
+function initSync() {
+  renderSyncPill();
+  if (!window.DSync) return;
+  try {
+    dsync = DSync.open(SYNC_APP);
+    dsync.on((key, value) => {
+      if (key === 'progress') onRemoteProgress(value);
+      else if (key === 'session') onRemoteSession(value);
+    });
+    renderSyncPill();
+    dsync.start().then((ok) => {
+      syncBootDone = true;
+      renderSyncPill();
+      if (!ok) return;
+      syncMeta.lastOk = Date.now(); saveSyncMeta();
+      if (dsync.value('progress') === undefined) scheduleProgressPush(30, true);
+      if (dsync.value('session') === undefined && session) scheduleSessionPush(30);
+    });
+    let lastReconnectTry = 0;
+    syncTickTimer = setInterval(() => {
+      const st = currentSyncState();
+      if (st !== lastSyncState) {
+        renderSyncPill();
+        if (st === 'on') {
+          syncMeta.pulledAt = 0;
+          scheduleProgressPush(50);
+          if (session) scheduleSessionPush(60);
+        }
+      }
+      /* dsync의 기본 재시도(5분)를 기다리지 않고 10초마다 다시 연결해 본다 */
+      if (st === 'off' && Date.now() - lastReconnectTry > 10000) {
+        lastReconnectTry = Date.now();
+        try {
+          dsync.start().then((ok) => {
+            if (!ok) return;
+            syncMeta.pulledAt = 0;
+            syncMeta.lastOk = Date.now();
+            saveSyncMeta();
+            renderSyncPill();
+            scheduleProgressPush(60);
+            if (session) scheduleSessionPush(80);
+          });
+        } catch (e) {}
+      }
+    }, 4000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        if (syncPushTimer && dsync && dsync.status() === 'on') pushProgressNow();
+        if (sessionPushTimer && dsync && dsync.status() === 'on') pushSessionNow();
+      }
+    });
+  } catch (e) { dsync = null; renderSyncPill(); }
+}
+function syncAfterReset() {
+  clearSession();
+  syncMeta.resetAt = Date.now();
+  syncMeta.at = Date.now();
+  syncMeta.acked = null;
+  saveSyncMeta();
+  scheduleProgressPush(40, true);
+}
+Object.assign(activeActions, {
+  'sync-info': () => { toast(syncInfoText(), '☁️'); }
+});
+
 /* ---------- 부팅 ---------- */
 loadState();
 ensureDaily();
 applyLook();
 updateHud();
+loadSyncMeta();
+loadSession();
 show('home');
+initSync();
 </script>
 </body>
 </html>
