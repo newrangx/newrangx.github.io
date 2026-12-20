@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일러스트레이터 매일 학습 — 지과장안</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A73E8'/%3E%3Cpath d='M16 5l7 11-7 11-7-11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{ --blue:#1A73E8; --blue-d:#0B4FB8; --tint:#E8F0FE; --tint2:#F3F7FE; --ink:#1F2328; --ink2:#5F6673; --sub:#7D8594; --line:#E1E6ED; --bg:#F8FAFD; --card:#FFFFFF; }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard Variable",Pretendard,sans-serif; font-size:16px; line-height:1.55}
+  h1,h2,h3,h4,p{margin:0}
+  button{font-family:inherit; color:inherit}
+  .bar{position:sticky; top:0; z-index:30; background:var(--card); border-bottom:1px solid var(--line)}
+  .bar-in{max-width:1200px; margin:0 auto; height:64px; padding:0 24px; display:flex; align-items:center; gap:14px}
+  .tile{width:36px; height:36px; border-radius:10px; background:var(--blue); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:17px; flex:0 0 36px}
+  .bar-title{font-size:18px; font-weight:750; letter-spacing:-.01em; white-space:nowrap}
+  .bar-sub{font-size:13px; color:var(--sub); white-space:nowrap}
+  .bar-right{margin-left:auto; display:flex; align-items:center; gap:8px}
+  .chip{display:inline-flex; align-items:center; height:34px; padding:0 13px; border-radius:999px; background:var(--tint); color:var(--blue-d); font-size:13.5px; font-weight:650; white-space:nowrap}
+  .compare{display:flex; gap:4px; align-items:center}
+  .compare a{font-size:13px; padding:6px 11px; border-radius:999px; border:1px solid var(--line); text-decoration:none; color:var(--ink2); font-weight:600; white-space:nowrap}
+  .compare a.on{background:var(--blue); border-color:var(--blue); color:#fff}
+  .wrap{max-width:1200px; margin:0 auto; padding:24px 24px 48px}
+
+  /* Hero */
+  .hero{background:var(--tint); border-radius:20px; padding:26px 30px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:center}
+  .hero-label{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--blue-d); background:#fff; border-radius:999px; padding:5px 12px}
+  .hero h1{margin-top:14px; font-size:28px; font-weight:750; letter-spacing:-.02em; line-height:1.3}
+  .hero p{margin-top:8px; font-size:15.5px; color:#334; max-width:720px}
+  .hero-steps{display:flex; gap:8px; margin-top:18px; flex-wrap:wrap}
+  .hs{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:650; background:#fff; border-radius:999px; padding:7px 12px; color:var(--ink2)}
+  .hs.on{background:var(--blue); color:#fff}
+  .hero-actions{display:flex; flex-direction:column; gap:10px; align-items:stretch; min-width:200px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; height:46px; padding:0 20px; border-radius:12px; border:1px solid transparent; font:inherit; font-size:15px; font-weight:650; cursor:pointer; text-decoration:none; white-space:nowrap}
+  .btn.primary{background:var(--blue); color:#fff}
+  .btn.primary:hover{background:var(--blue-d)}
+  .btn.out{background:#fff; color:var(--blue-d); border-color:#C6D8FA}
+  .btn.out:hover{background:var(--tint2)}
+  .btn.sm{height:38px; padding:0 14px; font-size:13.5px; border-radius:10px}
+
+  /* Stats */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:18px}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px}
+  .stat b{display:block; font-size:24px; font-weight:750; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+  .stat span{font-size:13px; color:var(--sub)}
+  .stat .pbar{height:6px; background:var(--tint); border-radius:3px; overflow:hidden; margin-top:8px}
+  .stat .pbar i{display:block; height:100%; background:var(--blue); border-radius:3px}
+
+  /* Stage tabs */
+  .stage-tabs{display:flex; gap:8px; margin:26px 0 14px; flex-wrap:wrap}
+  .stage-tabs button{height:40px; padding:0 16px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:14.5px; font-weight:650; color:var(--ink2); cursor:pointer; white-space:nowrap}
+  .stage-tabs button:hover{border-color:#C6D8FA}
+  .stage-tabs button.on{background:var(--tint); border-color:#C6D8FA; color:var(--blue-d)}
+  .stage-tabs button em{font-style:normal; color:var(--sub); font-weight:600; margin-left:5px; font-size:12.5px}
+
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px; flex-wrap:wrap}
+  .sec-head h2{font-size:20px; font-weight:750; letter-spacing:-.01em}
+  .sec-head span{font-size:13.5px; color:var(--sub)}
+
+  /* Lesson cards */
+  .lessons{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+  .lc{display:flex; gap:14px; align-items:flex-start; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; cursor:pointer}
+  .lc:hover{border-color:#C6D8FA; background:#FCFDFF}
+  .lc .no{flex:0 0 44px; height:44px; border-radius:12px; background:var(--tint); color:var(--blue-d); display:inline-flex; align-items:center; justify-content:center; font-weight:750; font-size:14.5px}
+  .lc .mid{flex:1; min-width:0}
+  .lc .tt{font-size:17px; font-weight:700; line-height:1.4; letter-spacing:-.01em}
+  .lc .mm{font-size:13px; color:var(--sub); margin-top:3px}
+  .lc .why{font-size:13.5px; color:var(--ink2); margin-top:5px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .lc .rk{flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:8px}
+  .beats{display:flex; gap:4px}
+  .beats i{width:16px; height:4px; border-radius:2px; background:var(--line); display:block}
+  .beats i.on{background:var(--blue)}
+  .tick{width:30px; height:30px; border-radius:50%; border:1.5px solid var(--line); background:#fff; color:transparent; font-size:14px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; justify-content:center}
+  .tick:hover{border-color:var(--blue)}
+  .tick.on{background:var(--blue); border-color:var(--blue); color:#fff}
+
+  /* YouTube */
+  .yt-sec{margin-top:30px}
+  .yt-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+  .yt{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px}
+  .yt .ch{font-size:12.5px; color:var(--blue-d); font-weight:650}
+  .yt .lb{font-size:15px; font-weight:650; margin-top:3px}
+  .yt .nt{font-size:13px; color:var(--ink2); margin-top:3px}
+  .yt .lk{margin-top:8px; display:flex; gap:12px; align-items:center; font-size:13px}
+  .yt a{color:var(--blue-d); text-decoration:none; font-weight:600}
+  .yt a:hover{text-decoration:underline}
+
+  /* Sheet (detail) */
+  .sheet{position:fixed; inset:0; background:rgba(15,23,42,.42); display:none; align-items:flex-start; justify-content:center; padding:40px 20px; z-index:60; overflow:auto}
+  .sheet.open{display:flex}
+  .sheet-card{width:min(860px,100%); background:#fff; border-radius:20px; padding:26px 30px 30px; position:relative; box-shadow:0 20px 60px rgba(15,23,42,.18)}
+  .sheet-close{position:absolute; top:16px; right:16px; width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:#fff; font-size:16px; cursor:pointer}
+  .sheet-close:hover{background:var(--tint)}
+  .sh-top{display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:13px; color:var(--sub)}
+  .sh-tag{background:var(--tint); color:var(--blue-d); border-radius:999px; padding:3px 10px; font-weight:650}
+  .sheet-card h2{font-size:24px; font-weight:750; letter-spacing:-.015em; margin-top:10px; line-height:1.3}
+  .sh-why{color:var(--ink2); margin-top:6px; font-size:15px}
+  .sh-tabs{display:flex; gap:6px; margin:16px 0 4px; flex-wrap:wrap}
+  .sh-tabs button{height:36px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:13.5px; font-weight:650; color:var(--ink2); cursor:pointer}
+  .sh-tabs button.on{background:var(--tint); border-color:#C6D8FA; color:var(--blue-d)}
+  .sh-sec{padding:16px 0; border-bottom:1px solid var(--line)}
+  .sh-sec:last-of-type{border-bottom:0}
+  .sh-sec h3{font-size:15px; font-weight:750; color:var(--blue-d); margin-bottom:8px}
+  .sh-sec ul, .sh-sec ol{margin:0; padding-left:20px}
+  .sh-sec li{font-size:14.5px; margin:4px 0}
+  .sh-sec p{font-size:14.5px}
+  .krow{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+  .krow span{font-family:ui-monospace,Consolas,monospace; font-size:12.5px; background:#F1F4F9; border:1px solid var(--line); border-radius:7px; padding:4px 8px}
+  .st-list label{display:flex; gap:8px; align-items:flex-start; margin:6px 0; font-size:14.5px; cursor:pointer}
+  .st-list input{margin-top:4px; accent-color:var(--blue)}
+  .sh-memo{width:100%; min-height:70px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font:inherit; font-size:14px; margin-top:6px}
+  .sh-memo:focus{outline:none; border-color:var(--blue)}
+  .sh-actions{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:16px}
+  .sh-yt{display:flex; flex-direction:column; gap:6px}
+  .sh-yt a{color:var(--blue-d); font-weight:600; text-decoration:none}
+  .sh-yt .s{font-size:12.5px; color:var(--sub); margin-left:8px; font-weight:500}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1F2328; color:#fff; padding:10px 18px; border-radius:999px; font-size:14px; font-weight:600; opacity:0; transition:.2s; pointer-events:none; z-index:80}
+  .toast.show{opacity:1}
+  .foot{margin-top:34px; border-top:1px solid var(--line); padding-top:16px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:var(--sub)}
+
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr}
+    .hero-actions{flex-direction:row; flex-wrap:wrap}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .lessons,.yt-grid{grid-template-columns:1fr}
+    .bar-sub,.compare{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-in">
+    <span class="tile" aria-hidden="true">✒</span>
+    <div><div class="bar-title">일러스트레이터 매일 학습</div><div class="bar-sub">지과장 스타일 비교안 · 로컬 저장</div></div>
+    <div class="bar-right">
+      <span class="chip" id="xpChip">XP 0 · 손풀기</span>
+      <nav class="compare" aria-label="디자인 비교안">
+        <a href="index.html">피클안</a>
+        <a href="muse.html">뮤대리안</a>
+        <a class="on" href="gemini.html">지과장안</a>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="hero" id="hero"></section>
+  <section class="stats" id="stats"></section>
+  <div class="stage-tabs" id="stageTabs"></div>
+  <div class="sec-head"><h2 id="stageHead">단계 레슨</h2><span id="stageSub"></span></div>
+  <section class="lessons" id="lessons"></section>
+  <section class="yt-sec">
+    <div class="sec-head"><h2>추천 유튜브 · 공식 문서</h2><span id="ytCount"></span></div>
+    <div class="yt-grid" id="ytGrid"></div>
+  </section>
+  <div class="foot">
+    <span>일러스트레이터 학습실 · 지과장안(대안 시안) · 4단계 24레슨 + 캡스톤 4 · 2026 기준</span>
+    <span><a href="index.html">피클안으로</a> · <a href="muse.html">뮤대리안으로</a></span>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="레슨 상세">
+  <div class="sheet-card" id="sheetCard"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DATA = window.AI_LAB;
+  var KEY = 'gemini_illustrator_lab_v1';
+  var BEATS = ['learn', 'example', 'task', 'apply'];
+  var state = load();
+  var stageId = 'ai-s1';
+  var openId = '';
+  var openTab = 0;
+
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if (s && typeof s === 'object') return { startDate: s.startDate || '', lessons: s.lessons || {}, memo: s.memo || {}, steps: s.steps || {} };
+    } catch (e) {}
+    return { startDate: '', lessons: {}, memo: {}, steps: {} };
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 1800); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  if (!state.startDate) state.startDate = today();
+  function cycle() {
+    var a = new Date(state.startDate + 'T00:00:00'), b = new Date(today() + 'T00:00:00');
+    var diff = Math.round((b - a) / 86400000);
+    if (diff < 0) return -1;
+    return diff % 3;
+  }
+  function lOf(id) { return state.lessons[id] || {}; }
+  function isDone(id) { var l = lOf(id); return !!(l.learn && l.example && l.task && l.apply); }
+  function bc(id) { var l = lOf(id), n = 0; BEATS.forEach(function (b) { if (l[b]) n++; }); return n; }
+  function xp() {
+    var sum = 0;
+    DATA.order.forEach(function (it) { sum += bc(it.id) * (it.type === 'capstone' ? 25 : 10); });
+    return sum;
+  }
+  function lvName(x) { return x >= 600 ? '실전 납품' : x >= 300 ? '단계 완주' : x >= 100 ? '툴 정리' : '손풀기'; }
+  function nextItem() { for (var i = 0; i < DATA.order.length; i++) if (!isDone(DATA.order[i].id)) return DATA.order[i]; return null; }
+  function setBeat(id, beat, on) {
+    state.lessons[id] = state.lessons[id] || {};
+    state.lessons[id][beat] = on;
+    save();
+    render();
+  }
+  function doneCount() { return DATA.order.filter(function (it) { return isDone(it.id); }).length; }
+
+  function renderHero() {
+    var c = cycle();
+    var cName = c === 0 ? 'D1 학습' : c === 1 ? 'D2 학습' : c === 2 ? 'D3 복습·휴식' : '시작 전';
+    var it = nextItem();
+    var hero = document.getElementById('hero');
+    if (!it) {
+      hero.innerHTML = '<div><span class="hero-label">' + cName + '</span><h1>24레슨 + 캡스톤 4개 완료</h1><p>클라이언트 납품 세트를 포트폴리오에 정리하세요.</p></div><div class="hero-actions"><button class="btn primary" data-open="ai-c4">캡스톤 C4 보기</button></div>';
+      return;
+    }
+    if (c === 2) {
+      hero.innerHTML = '<div><span class="hero-label">' + cName + ' · ' + today() + '</span><h1>오늘은 복습일</h1>' +
+        '<p>새 레슨은 밀지 않습니다. 어제 과제 메모만 5분 확인하세요.</p>' +
+        '<div class="hero-steps"><span class="hs">학습일 D1·D2에 새 레슨 1개</span><span class="hs on">오늘 복습·휴식</span></div></div>' +
+        '<div class="hero-actions"><button class="btn primary" data-open="' + (state.lastOpen || 'ai-01') + '">최근 레슨 메모 보기</button><button class="btn out" data-open="' + it.id + '">오늘 한 레슨 더 풀기</button></div>';
+      return;
+    }
+    var l = lOf(it.id);
+    var stepsHtml = ['학습', '예시', '실전 과제', '응용'].map(function (nm, i) {
+      return '<span class="hs' + (l[BEATS[i]] ? ' on' : '') + '">' + ['①', '②', '③', '④'][i] + ' ' + nm + (l[BEATS[i]] ? ' ✓' : '') + '</span>';
+    }).join('');
+    hero.innerHTML = '<div><span class="hero-label">' + cName + ' · 오늘의 학습 · ' + esc(it.id) + '</span>' +
+      '<h1>' + esc(it.title) + '</h1><p>' + esc(it.why) + '</p><div class="hero-steps">' + stepsHtml + '</div></div>' +
+      '<div class="hero-actions"><button class="btn primary" data-open="' + it.id + '">학습 시작</button><button class="btn out" data-open="' + (state.lastOpen && DATA.byId[state.lastOpen] ? state.lastOpen : it.id) + '">이어하기</button></div>';
+  }
+
+  function renderStats() {
+    var dc = doneCount();
+    var pct = Math.round(dc / DATA.order.length * 100);
+    var x = xp();
+    document.getElementById('xpChip').textContent = 'XP ' + x + ' · ' + lvName(x);
+    document.getElementById('stats').innerHTML =
+      '<div class="stat"><b>' + dc + ' / ' + DATA.order.length + '</b><span>완료 레슨 + 캡스톤</span></div>' +
+      '<div class="stat"><b>' + x + ' XP</b><span>현재 등급 · ' + lvName(x) + '</span></div>' +
+      '<div class="stat"><b>' + (cycle() >= 0 ? 'D' + (cycle() + 1) : '—') + '</b><span>3일 주기 (D1·D2 학습 / D3 복습)</span></div>' +
+      '<div class="stat"><b>' + pct + '%</b><span>전체 진행률</span><div class="pbar"><i style="width:' + pct + '%"></i></div></div>';
+  }
+
+  function renderStageTabs() {
+    document.getElementById('stageTabs').innerHTML = DATA.stages.map(function (st) {
+      var d = st.lessons.filter(function (l) { return isDone(l.id); }).length;
+      return '<button type="button" class="' + (st.id === stageId ? 'on' : '') + '" data-stage="' + st.id + '">' + st.name + ' ' + st.title + '<em>' + d + '/' + st.lessons.length + '</em></button>';
+    }).join('');
+  }
+
+  function renderLessons() {
+    var st = DATA.stages.filter(function (s) { return s.id === stageId; })[0];
+    document.getElementById('stageHead').textContent = st.name + ' 레슨';
+    document.getElementById('stageSub').textContent = st.goal + ' · ' + st.minutes + '분';
+    var items = st.lessons.concat([st.capstone]);
+    document.getElementById('lessons').innerHTML = items.map(function (it) {
+      var l = lOf(it.id);
+      var dots = BEATS.map(function (b) { return '<i class="' + (l[b] ? 'on' : '') + '"></i>'; }).join('');
+      var done = isDone(it.id);
+      return '<div class="lc" data-open="' + it.id + '" role="button" tabindex="0">' +
+        '<span class="no">' + (it.type === 'capstone' ? 'C' + it.num : pad2(it.num)) + '</span>' +
+        '<div class="mid"><div class="tt">' + esc(it.title) + '</div>' +
+        '<div class="mm">' + esc(it.stageName) + ' · ' + it.minutes + '분 · ' + bc(it.id) + '/4 박자' + (done ? ' · 완료' : '') + '</div>' +
+        '<div class="why">' + esc(it.why) + '</div></div>' +
+        '<div class="rk"><span class="beats">' + dots + '</span>' +
+        '<button type="button" class="tick' + (done ? ' on' : '') + '" data-tick="' + it.id + '" aria-label="레슨 완료 표시" title="' + (done ? '완료 — 누르면 취소' : '레슨 완료로 표시') + '">✓</button></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderYt() {
+    document.getElementById('ytCount').textContent = DATA.ytLibrary.length + '개 링크';
+    document.getElementById('ytGrid').innerHTML = DATA.ytLibrary.map(function (y) {
+      return '<div class="yt"><div class="ch">' + esc(y.channel) + ' · ' + esc(y.stageName) + (y.kind === 'official' ? ' · 공식 문서' : '') + '</div>' +
+        '<div class="lb">' + esc(y.label) + '</div><div class="nt">' + esc(y.note) + '</div>' +
+        '<div class="lk"><a href="' + esc(y.url) + '" target="_blank" rel="noopener">열기 →</a><a href="' + esc(y.search) + '" target="_blank" rel="noopener">검색으로 찾기</a></div></div>';
+    }).join('');
+  }
+
+  function renderSheet() {
+    var sheet = document.getElementById('sheet');
+    if (!openId) { sheet.classList.remove('open'); return; }
+    var it = DATA.byId[openId];
+    var l = lOf(it.id);
+    var per = it.type === 'capstone' ? 25 : 10;
+    var done = isDone(it.id);
+    var body = '';
+    if (openTab === 0) {
+      body = '<div class="sh-sec"><h3>① 학습 핵심</h3><p style="color:var(--ink2); margin-bottom:8px">' + esc(it.why) + '</p>' +
+        '<ul>' + it.learn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        (it.keys && it.keys.length ? '<div class="krow">' + it.keys.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div>' : '') +
+        '</div>';
+    } else if (openTab === 1) {
+      body = '<div class="sh-sec"><h3>② 예시</h3><p>' + esc(it.example) + '</p>' +
+        '<table style="width:100%; border-collapse:collapse; margin-top:10px">' + it.exampleSpec.map(function (r) {
+          return '<tr><th style="text-align:left; width:110px; color:var(--sub); font-size:13px; padding:7px 0; border-bottom:1px solid var(--line)">' + esc(r[0]) + '</th><td style="font-size:14px; padding:7px 0; border-bottom:1px solid var(--line)">' + esc(r[1]) + '</td></tr>';
+        }).join('') + '</table>' +
+        (it.exampleWatch.length ? '<p style="margin-top:10px; color:var(--ink2)">볼 것: ' + it.exampleWatch.map(esc).join(' / ') + '</p>' : '') +
+        '</div>';
+    } else if (openTab === 2) {
+      body = '<div class="sh-sec"><h3>③ 실전 과제 — ' + esc(it.task.name) + '</h3>' +
+        '<p style="color:var(--ink2); margin-bottom:6px">제출물: <b>' + esc(it.task.deliverable) + '</b></p>' +
+        '<div class="st-list">' + it.task.steps.map(function (s, i) {
+          var on = !!(state.steps[it.id] && state.steps[it.id][i]);
+          return '<label><input type="checkbox" data-step="' + it.id + ':' + i + '"' + (on ? ' checked' : '') + '><span>' + esc(s) + '</span></label>';
+        }).join('') + '</div></div>';
+    } else if (openTab === 3) {
+      body = '<div class="sh-sec"><h3>④ 응용 미션</h3><p>' + esc(it.apply) + '</p>' +
+        (it.applyNote ? '<p style="margin-top:8px; color:var(--ink2); font-size:14px">실무 팁: ' + esc(it.applyNote) + '</p>' : '') + '</div>';
+    } else {
+      body = '<div class="sh-sec"><h3>⑤ 추천 유튜브</h3><div class="sh-yt">' + it.youtube.map(function (y) {
+        return '<div><a href="' + esc(y.url) + '" target="_blank" rel="noopener">' + esc(y.label) + ' (' + esc(y.channel) + ') →</a><a class="s" href="' + esc(y.search) + '" target="_blank" rel="noopener">검색으로 찾기</a></div>';
+      }).join('') + '</div></div>';
+    }
+    var tabs = ['① 학습 핵심', '② 예시', '③ 실전 과제', '④ 응용 미션', '⑤ 추천 유튜브'].map(function (nm, i) {
+      return '<button type="button" class="' + (openTab === i ? 'on' : '') + '" data-shtab="' + i + '">' + nm + '</button>';
+    }).join('');
+    document.getElementById('sheetCard').innerHTML =
+      '<button type="button" class="sheet-close" data-close="1" aria-label="닫기">✕</button>' +
+      '<div class="sh-top"><span class="sh-tag">' + esc(it.id) + '</span><span class="sh-tag">' + esc(it.stageName) + '</span><span>' + it.minutes + '분 · ' + per + 'XP · 박자당 ' + per + '</span><span>' + (done ? '완료' : bc(it.id) + '/4 박자') + '</span></div>' +
+      '<h2>' + esc(it.title) + '</h2><p class="sh-why">' + esc(it.why) + '</p>' +
+      '<div class="sh-tabs">' + tabs + '</div>' + body +
+      '<div class="sh-sec"><h3>메모</h3><textarea class="sh-memo" id="shMemo" placeholder="배운 점·막힌 점 1줄">' + esc(state.memo[it.id] || '') + '</textarea></div>' +
+      '<div class="sh-actions">' +
+      BEATS.map(function (b, i) {
+        var nm = ['학습', '예시', '과제', '응용'][i];
+        return '<label style="display:inline-flex; gap:6px; align-items:center; font-size:14px; cursor:pointer"><input type="checkbox" data-beat="' + it.id + ':' + b + '"' + (l[b] ? ' checked' : '') + ' style="width:17px; height:17px; accent-color:var(--blue)">' + nm + ' 완료</label>';
+      }).join('') +
+      '</div>';
+    sheet.classList.add('open');
+  }
+
+  function render() {
+    renderHero();
+    renderStats();
+    renderStageTabs();
+    renderLessons();
+    renderYt();
+    renderSheet();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var tick = t.closest && t.closest('[data-tick]');
+    if (tick) {
+      e.stopPropagation();
+      var id = tick.getAttribute('data-tick');
+      var full = isDone(id);
+      state.lessons[id] = Object.assign({}, state.lessons[id] || {});
+      BEATS.forEach(function (b) { state.lessons[id][b] = !full; });
+      state.lessons[id].at = Date.now();
+      save(); render();
+      toast(full ? '완료를 취소했습니다' : '레슨 완료 · +' + (DATA.byId[id].type === 'capstone' ? 100 : 40) + 'XP');
+      return;
+    }
+    var st = t.closest && t.closest('[data-stage]');
+    if (st) { stageId = st.getAttribute('data-stage'); renderStageTabs(); renderLessons(); return; }
+    var op = t.closest && t.closest('[data-open]');
+    if (op) { openId = op.getAttribute('data-open'); state.lastOpen = openId; openTab = 0; save(); renderSheet(); return; }
+    var sht = t.closest && t.closest('[data-shtab]');
+    if (sht) { openTab = Number(sht.getAttribute('data-shtab')); renderSheet(); return; }
+    if (t.closest && t.closest('[data-close]')) { openId = ''; renderSheet(); return; }
+    if (t.id === 'sheet') { openId = ''; renderSheet(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && openId) { openId = ''; renderSheet(); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('lc')) { openId = e.target.getAttribute('data-open'); save(); renderSheet(); }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.dataset && t.dataset.beat) {
+      var p = t.dataset.beat.split(':');
+      setBeat(p[0], p[1], t.checked);
+      toast(t.checked ? '체크했습니다' : '체크를 해제했습니다');
+    } else if (t.dataset && t.dataset.step) {
+      var q = t.dataset.step.split(':');
+      state.steps[q[0]] = state.steps[q[0]] || {};
+      state.steps[q[0]][q[1]] = t.checked;
+      save();
+      renderLessons();
+    }
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'shMemo') {
+      state.memo[openId] = e.target.value;
+      save();
+    }
+  });
+
+  var first = nextItem();
+  if (first) stageId = first.stageId;
+  render();
+})();
+</script>
+</body>
+</html>

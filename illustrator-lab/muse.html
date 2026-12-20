@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일러스트레이터 일일 학습 — 뮤대리안</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300205B'/%3E%3Cpath d='M16 5l7 11-7 11-7-11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  *{box-sizing:border-box}
+  body{font-family:"Pretendard Variable",Pretendard,sans-serif; margin:0; padding:36px 40px 60px; color:#222; background:#fff; font-size:16px; line-height:1.55}
+  .page{max-width:1160px; margin:0 auto}
+  header.top{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  h1{font-size:26px; margin:0 0 6px; letter-spacing:-.02em}
+  .sub{color:#666; font-size:14px; margin:0 0 14px}
+  .compare{display:flex; gap:6px; align-items:center; font-size:13px; color:#666}
+  .compare a{padding:6px 12px; border:1px solid #ddd; border-radius:999px; text-decoration:none; color:#444; font-weight:600}
+  .compare a.on{background:#00205B; color:#fff; border-color:#00205B}
+  nav.tools{margin:0 0 10px}
+  nav.tools button{margin-right:8px; margin-bottom:8px; padding:10px 16px; border:1px solid #ccc; background:#fff; border-radius:8px; font:inherit; font-size:15px; cursor:pointer; color:#333}
+  nav.tools button.active{background:#00205B; color:#fff; border-color:#00205B; font-weight:700}
+  nav.tools button:not(.active){color:#888}
+  .card{border:1px solid #ddd; border-radius:12px; padding:20px 22px; margin:16px 0}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px}
+  .grid3 .card{margin:0}
+  h2{font-size:18px; margin:0 0 10px; letter-spacing:-.01em}
+  .today-title{font-size:20px; font-weight:700; margin:0 0 4px}
+  .meta{color:#666; font-size:13.5px}
+  .flow{color:#555; font-size:14px; margin:6px 0 12px}
+  .check{display:inline-flex; align-items:center; gap:8px; font-size:15px; cursor:pointer}
+  .check input{width:18px; height:18px; accent-color:#00205B}
+  .bar{height:10px; background:#eee; border-radius:5px; overflow:hidden; margin:6px 0 4px}
+  .bar i{display:block; height:100%; background:#00205B; border-radius:5px}
+  .prow{display:flex; justify-content:space-between; font-size:13.5px; color:#555; margin-top:10px}
+  .stages-list{display:flex; gap:6px; flex-wrap:wrap; margin-top:4px}
+  .stages-list button{padding:8px 12px; border:1px solid #ccc; background:#fff; border-radius:8px; font:inherit; font-size:14px; cursor:pointer}
+  .stages-list button.on{background:#E8EDF7; border-color:#00205B; color:#00205B; font-weight:700}
+  .sec-title{display:flex; align-items:baseline; justify-content:space-between; margin:26px 0 4px}
+  .sec-title h2{font-size:20px; margin:0}
+  .sec-title span{color:#666; font-size:13.5px}
+  .lesson{border:1px solid #ddd; border-radius:12px; margin:10px 0; overflow:hidden}
+  .lesson-head{display:flex; align-items:center; gap:12px; padding:14px 18px; cursor:pointer}
+  .lesson-head .num{color:#00205B; font-weight:700; font-size:14px; min-width:44px}
+  .lesson-head .t{font-weight:700; font-size:16.5px; flex:1}
+  .lesson-head .m{color:#777; font-size:13px; white-space:nowrap}
+  .pill{font-size:12px; padding:3px 9px; border-radius:999px; border:1px solid #ccc; color:#666; white-space:nowrap}
+  .pill.done{background:#00205B; color:#fff; border-color:#00205B}
+  .lesson-body{border-top:1px solid #eee; padding:16px 18px 18px; display:none}
+  .lesson.open .lesson-body{display:block}
+  .lesson h3{font-size:15px; margin:16px 0 6px; color:#00205B}
+  .lesson h3:first-child{margin-top:0}
+  .lesson ul, .lesson ol{margin:0; padding-left:20px}
+  .lesson li{margin:4px 0; font-size:14.5px}
+  .keys span{display:inline-block; border:1px solid #ccc; background:#f6f6f6; border-radius:6px; padding:3px 8px; margin:2px 4px 2px 0; font-size:13px; font-family:ui-monospace,Consolas,monospace}
+  .steps label{display:flex; gap:8px; align-items:flex-start; margin:6px 0; font-size:14.5px; cursor:pointer}
+  .steps input{margin-top:4px; accent-color:#00205B}
+  .yt a{color:#00205B}
+  .yt .search{font-size:13px; color:#666; margin-left:8px}
+  .memo{width:100%; min-height:64px; border:1px solid #ccc; border-radius:8px; padding:8px 10px; font:inherit; font-size:14px; margin-top:6px}
+  .btn{display:inline-block; padding:9px 14px; border-radius:8px; border:1px solid #00205B; background:#00205B; color:#fff; font:inherit; font-size:14px; font-weight:600; cursor:pointer}
+  .btn.ghost{background:#fff; color:#00205B}
+  .foot{margin-top:30px; border-top:1px solid #ddd; padding-top:16px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:#777}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#222; color:#fff; padding:10px 16px; border-radius:999px; font-size:14px; opacity:0; transition:.2s; pointer-events:none}
+  .toast.show{opacity:1}
+  @media (max-width:900px){ body{padding:24px 18px} .grid3{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1>디자인 툴 3종 일일 학습 <span style="font-size:16px; color:#00205B">— 일러스트레이터</span></h1>
+      <p class="sub">뮤대리 초안(오늘 할 일 · 진행률 · 단계 카드)을 발전시킨 비교안입니다. 진행은 이 브라우저에만 저장됩니다.</p>
+    </div>
+    <nav class="compare" aria-label="디자인 비교안">
+      <a href="index.html">피클안</a>
+      <a class="on" href="muse.html">뮤대리안</a>
+      <a href="gemini.html">지과장안</a>
+    </nav>
+  </header>
+
+  <nav class="tools" aria-label="툴 선택">
+    <button type="button" data-tool="ps">포토샵</button>
+    <button type="button" class="active" data-tool="ai">일러스트레이터</button>
+    <button type="button" data-tool="pc">프로크리에이트</button>
+  </nav>
+
+  <div id="topCards" class="grid3"></div>
+
+  <div class="sec-title">
+    <h2 id="stageTitle">단계별 레슨</h2>
+    <span id="stageMeta"></span>
+  </div>
+  <div id="stagesBar" class="stages-list"></div>
+  <div id="lessons"></div>
+
+  <div class="foot">
+    <span>일러스트레이터 학습실 · 뮤대리안(발전형) · 데이터 24레슨 + 캡스톤 4</span>
+    <span><a href="index.html">피클안으로</a> · <a href="gemini.html">지과장안으로</a></span>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DATA = window.AI_LAB;
+  var KEY = 'muse_illustrator_lab_v1';
+  var state = load();
+  var stageId = 'ai-s1';
+  var openId = '';
+
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return { done: s.done || {}, memo: s.memo || {}, steps: s.steps || {} }; } catch (e) {}
+    return { done: {}, memo: {}, steps: {} };
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 1800); }
+  function isDone(id) { return !!state.done[id]; }
+  function firstUndone() { for (var i = 0; i < DATA.order.length; i++) if (!isDone(DATA.order[i].id)) return DATA.order[i]; return null; }
+  function stageById(id) { return DATA.stages.filter(function (s) { return s.id === id; })[0]; }
+
+  function renderTop() {
+    var t = firstUndone();
+    var total = DATA.order.length;
+    var doneCount = DATA.order.filter(function (it) { return isDone(it.id); }).length;
+    var pct = Math.round(doneCount / total * 100);
+
+    var todayHtml = '<div class="card"><h2>오늘 할 일</h2>' +
+      (t
+        ? '<p class="today-title">' + esc(t.title) + '</p>' +
+          '<p class="meta">' + esc(t.id) + ' · ' + t.minutes + '분 · ' + esc(t.stageName) + '</p>' +
+          '<p class="flow">학습 → 예시 → 실전 과제 → 응용</p>' +
+          '<label class="check"><input type="checkbox" id="todayDone"' + (isDone(t.id) ? ' checked' : '') + '> 과제 완료 — 레슨 완료로 기록</label>' +
+          '<div style="margin-top:12px"><button class="btn ghost" type="button" data-open="' + t.id + '">레슨 열기</button></div>'
+        : '<p class="today-title">24레슨 + 캡스톤 4개 완료</p><p class="meta">납품 세트를 포트폴리오에 정리하세요.</p>') +
+      '</div>';
+
+    var progHtml = '<div class="card"><h2>진행률</h2>' +
+      '<div class="prow"><span>전체</span><span>' + doneCount + '/' + total + ' · ' + pct + '%</span></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      DATA.stages.map(function (st) {
+        var d = st.lessons.filter(function (l) { return isDone(l.id); }).length;
+        var p = Math.round(d / st.lessons.length * 100);
+        return '<div class="prow"><span>' + st.name + '</span><span>' + d + '/' + st.lessons.length + ' · ' + p + '%</span></div>' +
+          '<div class="bar"><i style="width:' + p + '%"></i></div>';
+      }).join('') +
+      '</div>';
+
+    var stageHtml = '<div class="card"><h2>단계</h2>' +
+      '<p class="meta">초급 → 중급 → 고급 → 프로 실전</p>' +
+      '<div class="stages-list" style="margin-top:10px">' +
+      DATA.stages.map(function (st) {
+        var d = st.lessons.filter(function (l) { return isDone(l.id); }).length;
+        return '<button type="button" class="' + (st.id === stageId ? 'on' : '') + '" data-stage="' + st.id + '">' + st.name + ' ' + d + '/' + st.lessons.length + '</button>';
+      }).join('') +
+      '</div><p class="meta" style="margin-top:12px">1세션 30~60분 · 3일 중 2일 학습(1일은 복습·휴식)</p></div>';
+
+    document.getElementById('topCards').innerHTML = todayHtml + progHtml + stageHtml;
+  }
+
+  function renderStage() {
+    var st = stageById(stageId);
+    var d = st.lessons.filter(function (l) { return isDone(l.id); }).length;
+    document.getElementById('stageTitle').textContent = st.name + ' — ' + st.title;
+    document.getElementById('stageMeta').textContent = st.goal + ' · ' + d + '/' + st.lessons.length + ' 완료 · ' + st.minutes + '분';
+    document.getElementById('stagesBar').innerHTML = DATA.stages.map(function (s) {
+      return '<button type="button" class="' + (s.id === stageId ? 'on' : '') + '" data-stage="' + s.id + '">' + s.name + '</button>';
+    }).join('');
+
+    var items = st.lessons.concat([st.capstone]);
+    document.getElementById('lessons').innerHTML = items.map(function (it) {
+      var isCap = it.type === 'capstone';
+      var open = openId === it.id;
+      var done = isDone(it.id);
+      var steps = it.task.steps.map(function (s, i) {
+        var on = !!(state.steps[it.id] && state.steps[it.id][i]);
+        return '<label><input type="checkbox" data-step="' + it.id + ':' + i + '"' + (on ? ' checked' : '') + '><span>' + esc(s) + '</span></label>';
+      }).join('');
+      var yts = it.youtube.map(function (y) {
+        return '<li><a href="' + esc(y.url) + '" target="_blank" rel="noopener">' + esc(y.label) + '</a> <span class="meta">(' + esc(y.channel) + ')</span><a class="search" href="' + esc(y.search) + '" target="_blank" rel="noopener">검색으로 찾기</a></li>';
+      }).join('');
+      return '<div class="lesson' + (open ? ' open' : '') + '" id="ls-' + it.id + '">' +
+        '<div class="lesson-head" data-toggle="' + it.id + '">' +
+        '<span class="num">' + (isCap ? it.capLabel : String(it.num).padStart(2, '0')) + '</span>' +
+        '<span class="t">' + esc(it.title) + '</span>' +
+        '<span class="m">' + it.minutes + '분</span>' +
+        '<span class="pill' + (done ? ' done' : '') + '">' + (done ? '완료' : '미완료') + '</span>' +
+        '</div>' +
+        '<div class="lesson-body">' +
+        '<h3>① 학습 핵심</h3><p style="margin:0 0 8px; font-size:14.5px">' + esc(it.why) + '</p>' +
+        '<ul>' + it.learn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        (it.keys && it.keys.length ? '<div class="keys" style="margin-top:8px">' + it.keys.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div>' : '') +
+        '<h3>② 예시</h3><p style="margin:0; font-size:14.5px">' + esc(it.example) + '</p>' +
+        '<p class="meta" style="margin-top:6px">' + it.exampleSpec.map(function (r) { return esc(r[0]) + ': ' + esc(r[1]); }).join(' / ') + '</p>' +
+        '<h3>③ 실전 과제 — ' + esc(it.task.name) + '</h3>' +
+        '<div class="steps">' + steps + '</div>' +
+        '<p class="meta" style="margin-top:6px">제출물: ' + esc(it.task.deliverable) + '</p>' +
+        '<h3>④ 응용 미션</h3><p style="margin:0; font-size:14.5px">' + esc(it.apply) + '</p>' +
+        '<h3>⑤ 추천 유튜브</h3><ul class="yt">' + yts + '</ul>' +
+        '<h3>메모</h3><textarea class="memo" data-memo="' + it.id + '" placeholder="배운 점·막힌 점 1줄">' + esc(state.memo[it.id] || '') + '</textarea>' +
+        '<div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">' +
+        '<button type="button" class="btn" data-done="' + it.id + '">' + (done ? '완료 취소' : '레슨 완료로 기록') + '</button>' +
+        '</div>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  function render() { renderTop(); renderStage(); }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-toggle],[data-stage],[data-open],[data-done],[data-tool]');
+    if (!el) return;
+    if (el.dataset.toggle) {
+      openId = openId === el.dataset.toggle ? '' : el.dataset.toggle;
+      renderStage();
+    } else if (el.dataset.stage) {
+      stageId = el.dataset.stage;
+      render();
+    } else if (el.dataset.open) {
+      openId = el.dataset.open;
+      stageId = DATA.byId[openId].stageId;
+      render();
+      var node = document.getElementById('ls-' + openId);
+      if (node) node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (el.dataset.done) {
+      var id = el.dataset.done;
+      if (isDone(id)) delete state.done[id]; else { state.done[id] = Date.now(); toast('레슨 완료로 기록했습니다'); }
+      save();
+      render();
+    } else if (el.dataset.tool) {
+      if (el.dataset.tool !== 'ai') toast('이 사이트는 일러스트레이터 트랙입니다. 포토샵·프로크리에이트는 별도 사이트입니다.');
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.id === 'todayDone') {
+      var it = firstUndone();
+      if (it) { if (t.checked) state.done[it.id] = Date.now(); else delete state.done[it.id]; save(); render(); }
+    } else if (t.dataset && t.dataset.step) {
+      var p = t.dataset.step.split(':');
+      state.steps[p[0]] = state.steps[p[0]] || {};
+      state.steps[p[0]][p[1]] = t.checked;
+      save();
+    }
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.dataset && e.target.dataset.memo) {
+      state.memo[e.target.dataset.memo] = e.target.value;
+      save();
+    }
+  });
+
+  var first = firstUndone();
+  if (first) stageId = first.stageId;
+  render();
+})();
+</script>
+</body>
+</html>
