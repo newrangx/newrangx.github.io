@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v31 (12-21 최신화: 한화 면접 Q&A 40선·미니 상장 수정 반영) */
+/* 뉴랑 메인 허브 · hub.js · v32 (12-21 최신화: 도장 한글 전용 14종 시안·한화 Q&A 40선·미니 상장 수정 반영) */
 (() => {
   'use strict';
 
@@ -49,7 +49,10 @@
       to: '표준 15mm 직인 · 사각형·동그라미 · 5가지 스타일 · 투명 PNG/SVG' },
     { url: 'https://newrangx.github.io/hanwha-interview.html',
       from: '배경 지식 · 강점·약점 전략 · 예상 Q&A 20 · 모의 연습',
-      to: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 방산 제안서 실무 가이드' }
+      to: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 방산 제안서 실무 가이드' },
+    { url: 'https://newrangx.github.io/stamp-studio/',
+      from: '표준 15mm 직인 · 사각형·동그라미 · 5가지 스타일 · 투명 PNG/SVG',
+      to: '한글 도장 14가지 시안(음각·양각) · 사각형·동그라미 · 표준 15mm · PNG/SVG' }
   ];
 
   const DEFAULT_SITES = [
@@ -176,7 +179,7 @@
       id: 'stampstudio',
       name: '도장 만들기',
       url: 'https://newrangx.github.io/stamp-studio/',
-      desc: '표준 15mm 직인 · 사각형·동그라미 · 5가지 스타일 · 투명 PNG/SVG',
+      desc: '한글 도장 14가지 시안(음각·양각) · 사각형·동그라미 · 표준 15mm · PNG/SVG',
       locked: false
     },
     {
@@ -546,7 +549,7 @@
     'https://newrangx.github.io/ops-dashboard/': '2026-12-15T00:46:07+09:00',
     'https://newrangx.github.io/newrang-market-insight/': '2026-12-18T22:39:23+09:00',
     'https://newrangx.github.io/job-agent-dashboard/': '2026-12-20T09:12:51+09:00',
-    'https://newrangx.github.io/hanwha-interview.html': '2026-12-21T00:55:09+09:00',
+    'https://newrangx.github.io/hanwha-interview.html': '2026-12-21T00:59:36+09:00',
     'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-19T23:03:53+09:00',
     'https://newrangx.github.io/insight-hub/': '2026-12-19T22:52:28+09:00',
     'https://newrangx.github.io/morning-briefing-dashboard/': '2026-12-18T22:34:14+09:00',
@@ -559,7 +562,7 @@
     'https://newrangx.github.io/math4/': '2026-12-20T22:19:22+09:00',
     'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-19T22:47:35+09:00',
     'https://newrangx.github.io/mini-cert-studio/': '2026-12-21T00:49:59+09:00',
-    'https://newrangx.github.io/stamp-studio/': '2026-12-20T22:19:23+09:00',
+    'https://newrangx.github.io/stamp-studio/': '2026-12-21T01:00:01+09:00',
     'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00',
     'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:44+09:00'
   };
