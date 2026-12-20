@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+<title>글반장 네이버 블로그 포스팅 프리뷰</title>
+<meta name="description" content="2026-12-19 작성한 글반장 네이버 블로그 포스팅 3편을 본문과 예시 이미지 순서 그대로 미리 보고, 본문을 복사하고 이미지를 내려받는 페이지.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23334155'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='%23f3f4f6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --surface2:#f8f9fb; --line:#e2e5ea; --line2:#d3d8df;
+  --text:#16191e; --muted:#697180; --faint:#8f97a3;
+  --accent:#334155; --accent-fg:#ffffff; --soft:#eceff3; --soft-hover:#e2e7ee; --strong:#e3e8ef; --strong-hover:#d7dee8;
+  --ok:#2f7a5b; --ok-bg:#e9f4ee;
+  --radius:14px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+html[data-theme="dark"]{
+  --bg:#0f1114; --surface:#171a1f; --surface2:#1c2026; --line:#2a2f38; --line2:#3a414d;
+  --text:#e7e9ed; --muted:#9aa2af; --faint:#737c8a;
+  --accent:#d9dee6; --accent-fg:#12151a; --soft:#222730; --soft-hover:#2b313c; --strong:#2a323f; --strong-hover:#343d4c;
+  --ok:#7cc7a1; --ok-bg:#17291f;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+button,input,select,textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+[hidden]{display:none !important}
+img{max-width:100%}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* top */
+.top{position:sticky; top:0; z-index:30; background:var(--bg); border-bottom:1px solid var(--line)}
+.top-inner{max-width:920px; margin:0 auto; padding:12px 20px 0; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.brand{display:flex; align-items:center; gap:11px; min-width:0}
+.brand-badge{width:40px; height:40px; border-radius:11px; background:var(--soft); color:var(--text); display:flex; align-items:center; justify-content:center; flex:none}
+.brand-badge svg{width:22px; height:22px}
+.brand h1{margin:0; font-size:19px; font-weight:700; letter-spacing:-.015em; line-height:1.25; white-space:nowrap}
+.brand p{margin:2px 0 0; font-size:13.5px; color:var(--muted); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.top-actions{display:flex; align-items:center; gap:8px; flex:none}
+@media (max-width:640px){
+  .top-inner{padding:10px 14px 0}
+  .brand p{display:none}
+  .brand h1{font-size:17px}
+  .brand-badge{width:36px; height:36px}
+}
+
+/* buttons — centered both axes, large touch targets */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:46px; padding:0 18px; border-radius:12px;
+  border:1px solid var(--line2); background:var(--surface); color:var(--text);
+  font-size:15.5px; font-weight:600; line-height:1.2; text-align:center; white-space:nowrap;
+  text-decoration:none; transition:background .15s, border-color .15s, opacity .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{background:var(--soft)}
+.btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.btn.strong{background:var(--strong); border-color:var(--line2); font-weight:700}
+.btn.strong:hover{background:var(--strong-hover)}
+.btn.sm{min-height:38px; padding:0 13px; font-size:14px; border-radius:10px}
+.btn .ic{width:18px; height:18px; flex:none}
+.btn.sm .ic{width:16px; height:16px}
+.btn.done{border-color:var(--ok); background:var(--ok-bg); color:var(--ok)}
+
+/* tabs */
+.tabs{
+  max-width:920px; margin:0 auto; padding:0 20px;
+  display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; flex:1 0 auto;
+  min-height:54px; padding:0 16px; border:0; border-bottom:3px solid transparent; background:transparent;
+  color:var(--muted); font-size:16.5px; font-weight:600; line-height:1.2; text-align:center; white-space:nowrap;
+  transition:color .15s, border-color .15s;
+}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--text); border-bottom-color:var(--accent); font-weight:700}
+.tab .num{
+  display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%;
+  background:var(--soft); color:var(--muted); font-size:12.5px; font-weight:700; flex:none;
+}
+.tab[aria-selected="true"] .num{background:var(--strong); color:var(--text)}
+@media (max-width:640px){
+  .tabs{padding:0 10px; gap:0}
+  .tab{min-height:50px; padding:0 10px; font-size:15px; flex:1 1 0}
+  .tab .num{display:none}
+}
+
+/* layout */
+.wrap{max-width:920px; margin:0 auto; padding:18px 20px 56px}
+.hint{
+  margin:0 0 14px; padding:0 2px; font-size:14.5px; color:var(--muted); line-height:1.55;
+}
+.post-head{padding:6px 0 18px; border-bottom:1px solid var(--line)}
+.post-title{
+  margin:0; font-size:27px; font-weight:800; line-height:1.35; letter-spacing:-.02em;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.post-note{margin:8px 0 0; font-size:15.5px; color:var(--muted); line-height:1.5; word-break:keep-all}
+.post-meta{margin:6px 0 0; font-size:14px; color:var(--faint)}
+.actions{display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:16px}
+.status{margin:10px 0 0; font-size:14.5px; color:var(--ok); font-weight:600; line-height:1.5}
+.status:empty{display:none}
+.status.err{color:#b42318}
+@media (max-width:640px){
+  .wrap{padding:14px 16px 44px}
+  .post-title{font-size:22.5px}
+  .actions{gap:8px}
+  .actions .btn{min-height:48px}
+  .actions .btn.grow{flex:1 1 100%}
+}
+
+/* article */
+.article{max-width:720px; margin:0 auto; padding-top:6px}
+.article p{
+  margin:0 0 24px; font-size:18.5px; line-height:1.92; letter-spacing:-.005em;
+  white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere;
+}
+.article h2{
+  margin:42px 0 18px; padding-top:24px; border-top:1px solid var(--line);
+  font-size:21.5px; font-weight:800; line-height:1.45; letter-spacing:-.015em;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.article > :first-child{margin-top:20px}
+@media (max-width:640px){
+  .article p{font-size:17.5px; line-height:1.88; margin-bottom:22px}
+  .article h2{font-size:19.5px; margin-top:36px; padding-top:20px}
+}
+
+/* figures */
+.fig{margin:24px 0 34px; padding:0}
+.fig-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px}
+.fig-cap{margin:0; font-size:15px; font-weight:700; color:var(--text); line-height:1.4; word-break:keep-all}
+.fig-link{display:block; text-decoration:none; -webkit-tap-highlight-color:transparent}
+.fig-link img{
+  display:block; margin:0 auto; border:1px solid var(--line); border-radius:12px; background:var(--surface2);
+  height:auto;
+}
+.fig.land .fig-link img{width:100%}
+.fig.port .fig-link img{max-height:640px; width:auto; max-width:100%}
+.fig-file{margin:8px 0 0; font-size:13px; color:var(--faint); font-family:var(--mono); word-break:break-all}
+.fig.port .fig-file{text-align:center}
+@media (max-width:640px){
+  .fig.port .fig-link img{width:100%; max-height:none}
+  .fig-cap{font-size:14.5px}
+}
+
+/* footer */
+.foot{max-width:920px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:14.5px; line-height:1.7}
+.foot-inner{border-top:1px solid var(--line); padding-top:18px; display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; justify-content:space-between}
+.foot a{color:var(--text); font-weight:600; text-decoration:none; border-bottom:1px solid var(--line2)}
+.foot a:hover{border-bottom-color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9.5l3 3V19.5H6z"/><path d="M9 9.5h6M9 13h6M9 16.5h4"/></svg>
+      </span>
+      <div>
+        <h1>블로그 포스팅 프리뷰</h1>
+        <p>글반장 · 네이버 블로그 3편 · 2026-12-19 작성</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="themeBtn" class="btn sm" type="button" aria-label="다크 모드 켜기">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <span id="themeLabel">다크</span>
+      </button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="포스팅 선택" id="tabs"></nav>
+</header>
+
+<main class="wrap">
+  <p class="hint">글을 고르고 [본문 텍스트 복사]를 누른 뒤 네이버 스마트에디터에 붙여넣습니다. 글 안에 표시된 순서대로 [이미지 저장]을 눌러 받은 이미지를 넣습니다.</p>
+
+  <section aria-labelledby="postTitle">
+    <div class="post-head">
+      <h2 class="post-title" id="postTitle">불러오는 중…</h2>
+      <p class="post-note" id="postNote"></p>
+      <p class="post-meta" id="postMeta"></p>
+      <div class="actions">
+        <button class="btn strong grow" id="copyBody" type="button">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>
+          <span>본문 텍스트 복사</span>
+        </button>
+        <button class="btn" id="copyTitle" type="button">제목 복사</button>
+        <button class="btn" id="copyTags" type="button">태그 복사</button>
+      </div>
+      <p class="status" id="copyStatus" role="status" aria-live="polite"></p>
+    </div>
+
+    <article class="article" id="postBody" aria-label="포스팅 본문"></article>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>2026-12-19 피클 작성 · 글반장 문장 수집 네이버 블로그 포스팅 3편</span>
+    <span><a href="https://newrangx.github.io/banjang/" target="_blank" rel="noopener">글반장 문장 수집</a> · <a href="https://newrangx.github.io/" target="_blank" rel="noopener">뉴랑 메인 허브</a></span>
+  </div>
+</footer>
+
+<script src="posts.js"></script>
+<script>
+(() => {
+  'use strict';
+  const POSTS = Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
+  const META = window.BLOG_IMG_META || {};
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const fileOf = (n) => '글반장_블로그_예시이미지_' + n + '.png';
+
+  /* ---------- 테마: 라이트 기본 + 다크 토글 ---------- */
+  const THEME_KEY = 'blog-preview-theme';
+  const themeBtn = $('#themeBtn'), themeLabel = $('#themeLabel');
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    const dark = t === 'dark';
+    themeLabel.textContent = dark ? '라이트' : '다크';
+    themeBtn.setAttribute('aria-label', dark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  let theme = 'light';
+  try { theme = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) {}
+  applyTheme(theme);
+  themeBtn.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  });
+
+  /* ---------- 탭 ---------- */
+  const tabsEl = $('#tabs');
+  const bodyEl = $('#postBody');
+  const titleEl = $('#postTitle');
+  const noteEl = $('#postNote');
+  const metaEl = $('#postMeta');
+  const statusEl = $('#copyStatus');
+  let current = 0;
+  let statusTimer = null;
+
+  const tabBtns = POSTS.map((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab';
+    b.id = 'tab-' + p.slug;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', 'postBody');
+    b.setAttribute('aria-selected', 'false');
+    b.tabIndex = -1;
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = String(i + 1);
+    b.appendChild(num);
+    b.appendChild(document.createTextNode(p.tab));
+    b.addEventListener('click', () => select(i, true));
+    b.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      ev.preventDefault();
+      const next = (i + (ev.key === 'ArrowRight' ? 1 : POSTS.length - 1)) % POSTS.length;
+      select(next, true);
+      tabBtns[next].focus();
+    });
+    tabsEl.appendChild(b);
+    return b;
+  });
+
+  function esc(s) { return String(s); }
+
+  function renderPost(post) {
+    titleEl.textContent = post.title;
+    noteEl.textContent = post.note || '';
+    const imgCount = (post.images || []).length;
+    metaEl.textContent = '2026-12-19 작성 · 본문 ' + post.copyText.length.toLocaleString() + '자 · 이미지 ' + imgCount + '장';
+
+    bodyEl.textContent = '';
+    const frag = document.createDocumentFragment();
+    post.blocks.forEach((b) => {
+      if (b.type === 'h') {
+        const h = document.createElement('h2');
+        h.textContent = b.text;
+        frag.appendChild(h);
+      } else if (b.type === 'p') {
+        const p = document.createElement('p');
+        p.textContent = b.text;
+        frag.appendChild(p);
+      } else if (b.type === 'img') {
+        const n = b.n;
+        const m = META[String(n)] || {};
+        const fig = document.createElement('figure');
+        fig.className = 'fig ' + (m.w && m.h && m.w > m.h ? 'land' : 'port');
+
+        const head = document.createElement('div');
+        head.className = 'fig-head';
+        const cap = document.createElement('figcaption');
+        cap.className = 'fig-cap';
+        cap.textContent = b.caption;
+        head.appendChild(cap);
+
+        const dl = document.createElement('a');
+        dl.className = 'btn sm';
+        dl.href = 'png/' + pad2(n) + '.png';
+        dl.download = fileOf(n);
+        dl.setAttribute('aria-label', fileOf(n) + ' 내려받기');
+        dl.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10.5"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg><span>이미지 저장</span>';
+        head.appendChild(dl);
+        fig.appendChild(head);
+
+        const link = document.createElement('a');
+        link.className = 'fig-link';
+        link.href = 'png/' + pad2(n) + '.png';
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.title = '원본 크기로 보기';
+        const img = document.createElement('img');
+        img.src = 'img/' + pad2(n) + '.webp';
+        img.alt = b.caption + ' — ' + fileOf(n);
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        if (m.w && m.h) { img.width = m.w; img.height = m.h; }
+        img.addEventListener('error', () => {
+          img.onerror = null;
+          img.src = 'png/' + pad2(n) + '.png';
+        });
+        link.appendChild(img);
+        fig.appendChild(link);
+
+        const f = document.createElement('p');
+        f.className = 'fig-file';
+        f.textContent = fileOf(n) + (m.w && m.h ? ' · ' + m.w + '×' + m.h : '');
+        fig.appendChild(f);
+
+        frag.appendChild(fig);
+      }
+    });
+    bodyEl.appendChild(frag);
+  }
+
+  function select(i, scroll) {
+    if (!POSTS.length) return;
+    current = (i + POSTS.length) % POSTS.length;
+    const post = POSTS[current];
+    tabBtns.forEach((b, k) => {
+      const on = k === current;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    statusEl.textContent = '';
+    statusEl.classList.remove('err');
+    renderPost(post);
+    try { history.replaceState(null, '', '#' + post.slug); } catch (e) {}
+    document.title = post.title + ' — 글반장 블로그 프리뷰';
+    if (scroll) window.scrollTo(0, 0);
+  }
+
+  /* ---------- 복사 ---------- */
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function flash(btn, ok, message) {
+    if (statusTimer) clearTimeout(statusTimer);
+    statusEl.textContent = message;
+    statusEl.classList.toggle('err', !ok);
+    if (ok) {
+      const label = btn.querySelector('span') || btn;
+      const before = label.textContent;
+      btn.classList.add('done');
+      label.textContent = '복사됨 ✓';
+      setTimeout(() => { btn.classList.remove('done'); label.textContent = before; }, 1800);
+      statusTimer = setTimeout(() => { statusEl.textContent = ''; }, 6000);
+    }
+  }
+
+  $('#copyBody').addEventListener('click', async (ev) => {
+    const btn = ev.currentTarget;
+    const post = POSTS[current];
+    const ok = await copyText(post.copyText);
+    flash(btn, ok, ok
+      ? '본문 ' + post.copyText.length.toLocaleString() + '자를 복사했습니다. 스마트에디터에 붙여넣은 뒤 이미지는 표시 위치에 넣으세요.'
+      : '복사하지 못했습니다. 본문을 길게 눌러 직접 선택해 복사해 주세요.');
+  });
+  $('#copyTitle').addEventListener('click', async (ev) => {
+    const btn = ev.currentTarget;
+    const post = POSTS[current];
+    const ok = await copyText(post.title);
+    flash(btn, ok, ok ? '제목을 복사했습니다.' : '복사하지 못했습니다.');
+  });
+  $('#copyTags').addEventListener('click', async (ev) => {
+    const btn = ev.currentTarget;
+    const post = POSTS[current];
+    const ok = await copyText(post.tags);
+    flash(btn, ok, ok ? '네이버 태그를 복사했습니다. 태그 입력란에 붙여넣으세요.' : '복사하지 못했습니다.');
+  });
+
+  /* ---------- 시작 ---------- */
+  if (!POSTS.length) {
+    titleEl.textContent = '포스팅 데이터를 불러오지 못했습니다.';
+  } else {
+    const slug = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    const idx = POSTS.findIndex((p) => p.slug === slug);
+    select(idx >= 0 ? idx : 0, false);
+    window.addEventListener('hashchange', () => {
+      const s = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+      const k = POSTS.findIndex((p) => p.slug === s);
+      if (k >= 0 && k !== current) select(k, false);
+    });
+  }
+})();
+</script>
+</body>
+</html>

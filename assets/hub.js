@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v28 (하단 진행·검토 중인 사이트 URL 모음 + 카드별 3안 비교 quick 칩 + 아침 브리핑 카드) */
+/* 뉴랑 메인 허브 · hub.js · v29 (블로그 포스팅 프리뷰 카드·URL 추가) */
 (() => {
   'use strict';
 
@@ -172,6 +172,13 @@
       name: '배지·상장 레퍼런스 갤러리',
       url: 'https://newrangx.github.io/badge-insight-web/',
       desc: '원형 배지 44·58mm · 미니 상장 · 도장 이미지 27장 + 규격 요약',
+      locked: false
+    },
+    {
+      id: 'blogpreview',
+      name: '블로그 포스팅 프리뷰',
+      url: 'https://newrangx.github.io/blog-preview/',
+      desc: '글반장 네이버 블로그 3편 · 본문 복사 · 예시 이미지 12장 저장',
       locked: false
     }
   ];
@@ -477,6 +484,7 @@
     ,stampstudio: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8.6 8.6h6.8M8.6 12h4.6M8.6 15.4h3"/>'
     ,badgeinsight: '<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.6v2.4M12 18v2.4M3.6 12H6M18 12h2.4"/>'
     ,morningbrief: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/>'
+    ,blogpreview: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 6가지(라이트·다크 각각 hub.css에 정의) */
@@ -486,7 +494,7 @@
     newr: 'sand', drivehub: 'sky', quotecurator: 'lilac',
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky',
-    morningbrief: 'sand'
+    morningbrief: 'sand', blogpreview: 'mist'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -515,7 +523,8 @@
     'https://newrangx.github.io/prompt-reverse-studio/': ['newrangx/newrangx.github.io', 'prompt-reverse-studio'],
     'https://newrangx.github.io/mini-cert-studio/': ['newrangx/mini-cert-studio', ''],
     'https://newrangx.github.io/stamp-studio/': ['newrangx/stamp-studio', ''],
-    'https://newrangx.github.io/badge-insight-web/': ['newrangx/badge-insight-web', '']
+    'https://newrangx.github.io/badge-insight-web/': ['newrangx/badge-insight-web', ''],
+    'https://newrangx.github.io/blog-preview/': ['newrangx/newrangx.github.io', 'blog-preview']
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -539,7 +548,8 @@
     'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-19T22:47:35+09:00',
     'https://newrangx.github.io/mini-cert-studio/': '2026-12-19T22:49:57+09:00',
     'https://newrangx.github.io/stamp-studio/': '2026-12-19T22:49:57+09:00',
-    'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00'
+    'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00',
+    'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:44+09:00'
   };
   let statusMap = readStatus();
 
@@ -1589,6 +1599,11 @@
       { label: '문장 수집', url: 'https://newrangx.github.io/banjang/', path: '/banjang/' },
       { label: '소개', url: 'https://newrangx.github.io/banjang/about.html', path: '/banjang/about.html' },
       { label: '운세 안내', url: 'https://newrangx.github.io/banjang/fortune-guide.html', path: '/banjang/fortune-guide.html' }
+    ] },
+    { name: '블로그 포스팅 프리뷰', links: [
+      { label: '업데이트', url: 'https://newrangx.github.io/blog-preview/#update', path: '/blog-preview/#update' },
+      { label: '운세 × 문장', url: 'https://newrangx.github.io/blog-preview/#fortune', path: '/blog-preview/#fortune' },
+      { label: '타로 78장', url: 'https://newrangx.github.io/blog-preview/#tarot', path: '/blog-preview/#tarot' }
     ] },
     { name: '한사랑 수학 놀이터', links: [
       { label: '최종', url: 'https://newrangx.github.io/math4/', path: '/math4/' },

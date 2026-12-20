@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T23:03:00+09:00",
+  "updated": "2026-12-20T22:13:00+09:00",
   "items": [
     {
       "id": "hanwha-interview-master",
@@ -9,6 +9,14 @@
       "due": "2026-12-21",
       "link": "https://newrangx.github.io/hanwha-interview.html",
       "linkLabel": "통합본 보기"
+    },
+    {
+      "id": "blog-preview-review",
+      "kind": "review",
+      "title": "글반장 블로그 포스팅 프리뷰 3편 확인",
+      "note": "네이버 블로그 3편 · 본문 복사·예시 이미지 12장 순서 확인",
+      "link": "https://newrangx.github.io/blog-preview/",
+      "linkLabel": "프리뷰 열기"
     },
     {
       "id": "banjang-v3-result",
