@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-21T00:47:00+09:00",
+  "updated": "2026-12-21T00:57:00+09:00",
   "items": [
     {
       "id": "hanwha-interview-master",
       "kind": "interview",
       "title": "한화시스템(방산) 면접 대비 — 오늘 13:00",
-      "note": "12.21(월) 13:00 한화빌딩 3층 · 배경 지식·강약점·Q&A 20선 통합본 · 12:50 도착",
+      "note": "12.21(월) 13:00 한화빌딩 3층 · 배경 지식·강약점·Q&A 40선 · 방산 제안서 실무 가이드 · 12:50 도착",
       "due": "2026-12-21",
       "link": "https://newrangx.github.io/hanwha-interview.html",
       "linkLabel": "통합본 보기"
@@ -54,7 +54,7 @@
       "id": "mini-cert-stamp-review",
       "kind": "review",
       "title": "미니 상장·도장·배지 갤러리 3종 사이트 검토",
-      "note": "미니 상장 시안 생성기 · 도장 만들기(5가지 스타일·사각형/동그라미·15mm) · 배지·상장 레퍼런스 27장",
+      "note": "미니 상장(테두리 기본 고정·도장 옵션 정리) · 도장 만들기(5가지 스타일·사각형/동그라미·15mm) · 배지·상장 레퍼런스 27장",
       "link": "https://newrangx.github.io/mini-cert-studio/",
       "linkLabel": "미니 상장 보기"
     },
