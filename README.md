@@ -9,20 +9,26 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트
+## 수록 사이트 (2026-12-21 기준 20곳)
 
 | 사이트 | 주소 |
 |---|---|
-| 업무 대시보드 (PIN) | https://newrangx.github.io/ops-dashboard/ |
+| 매출 현황 (PIN) | https://newrangx.github.io/ops-dashboard/ |
+| 뉴랑마켓 인사이트 | https://newrangx.github.io/newrang-market-insight/ |
+| 취업 에이전트 | https://newrangx.github.io/job-agent-dashboard/ |
+| 한화시스템 면접 대비 | https://newrangx.github.io/hanwha-interview.html |
+| AI 협업 현황 | https://newrangx.github.io/ai-collab-dashboard/ |
 | 오늘의 인사이트 허브 | https://newrangx.github.io/insight-hub/ |
-| 북마크 보드 | https://newrangx.github.io/bookmark-dashboard/ |
-| AI 협업 현황 (3안 비교) | https://newrangx.github.io/ai-collab-dashboard/ |
-| 글반장 문장 아카이브 | https://newrangx.github.io/banjang/ |
-| 100일 실행 루틴 | https://newrangx.github.io/banjang/routine/ |
-| 뉴랑 디자인 | https://newr.kr/ |
-| 초4 수학 놀이터 → 한사랑 수학 놀이터 | https://newrangx.github.io/math4/ |
-| 프롬프트 리버스 스튜디오 | https://newrangx.github.io/prompt-reverse-studio/ |
 | 아침 브리핑 대시보드 | https://newrangx.github.io/morning-briefing-dashboard/ |
+| 북마크 보드 | https://newrangx.github.io/bookmark-dashboard/ |
+| 글반장 소개 홈페이지 (3안 비교) | https://newrangx.github.io/geulbanjang-home/ |
+| 100일 실행 루틴 | https://newrangx.github.io/banjang/routine/ |
+| 뉴랑 디자인 (공식) | https://newr.kr/ |
+| 구글 드라이브 대시보드 | https://newrangx.github.io/projects/drive-hub/ |
+| 글반장 문장 큐레이터 | https://newrangx.github.io/quote-curation-board/ |
+| 뉴랑 디자인 홈페이지 | https://newrangx.github.io/newr-redesign/ |
+| 한사랑 수학 놀이터 | https://newrangx.github.io/math4/ |
+| 프롬프트 리버스 스튜디오 | https://newrangx.github.io/prompt-reverse-studio/ |
 | 미니 상장 시안 생성기 | https://newrangx.github.io/mini-cert-studio/ |
 | 도장 만들기 | https://newrangx.github.io/stamp-studio/ |
 | 배지·상장 레퍼런스 갤러리 | https://newrangx.github.io/badge-insight-web/ |
@@ -67,7 +73,7 @@
 - 완료 건은 `완료 N건` 접기 요약으로 두고, 상단 오른쪽 **전체 현황 열기 ↗**로 전체 대시보드에 갑니다. 불러오지 못하면 폴백 안내를 보여 줍니다.
 
 ## 진행·검토 중인 사이트 URL 모음 (하단)
-- AI 협업 현황 아래에 오늘 작업한 사이트·서브 페이지 주소를 한곳에 모아 둡니다(`hub.js`의 `SITE_URLS`).
+- AI 협업 현황 아래에 운영 중인 사이트 20곳과 서브 페이지 주소를 21개 그룹으로 모아 둡니다(`hub.js`의 `SITE_URLS`).
 - 그룹마다 사이트 이름 + 주소 칩(라벨 + 경로)을 나열하고, 칩을 누르면 바로 열립니다. 모든 칩은 `a[data-track]`으로 클릭 통계에 잡힙니다.
 - 주소를 추가·수정할 때는 `hub.js`의 `SITE_URLS` 배열만 고치면 됩니다.
 

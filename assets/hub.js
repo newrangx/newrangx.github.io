@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v29 (블로그 포스팅 프리뷰 카드·URL 추가) */
+/* 뉴랑 메인 허브 · hub.js · v30 (12-21 최신화: 문장 큐레이터 8세트 119건·수학 동기화·도장 스타일·블로그 프리뷰 URL 보강) */
 (() => {
   'use strict';
 
@@ -37,7 +37,16 @@
       to: '3·4·5학년 수학 놀이 · 개념 실험실 5곳·게이미피케이션' },
     { url: 'https://newrangx.github.io/newr-redesign/',
       from: '탈-AI 리디자인 — Editorial · Swiss · Quiet Luxury 비교',
-      to: '에버노트형 개편 — Unsplash 배경·크몽 리뷰 189건·전문 에이전시 톤' }
+      to: '에버노트형 개편 — Unsplash 배경·크몽 리뷰 189건·전문 에이전시 톤' },
+    { url: 'https://newrangx.github.io/quote-curation-board/',
+      from: 'SNS·책·명언 새 문장 탐색·스킵·데이터 추출',
+      to: '새 문장 8세트 119건 · 스킵·담기 · 폰·PC 동기화 · 내보내기' },
+    { url: 'https://newrangx.github.io/math4/',
+      from: '3·4·5학년 수학 놀이 · 개념 실험실 5곳·게이미피케이션',
+      to: '3·4·5학년 수학 놀이 · 개념 실험실 5곳 · 폰·태블릿 풀이 동기화' },
+    { url: 'https://newrangx.github.io/stamp-studio/',
+      from: '굵고 둥근 손도장 직인 · 글자 수 자동 격자 · 투명 PNG/SVG',
+      to: '표준 15mm 직인 · 사각형·동그라미 · 5가지 스타일 · 투명 PNG/SVG' }
   ];
 
   const DEFAULT_SITES = [
@@ -129,7 +138,7 @@
       id: 'quotecurator',
       name: '글반장 문장 큐레이터',
       url: 'https://newrangx.github.io/quote-curation-board/',
-      desc: 'SNS·책·명언 새 문장 탐색·스킵·데이터 추출',
+      desc: '새 문장 8세트 119건 · 스킵·담기 · 폰·PC 동기화 · 내보내기',
       locked: false
     },
     {
@@ -143,7 +152,7 @@
       id: 'math4',
       name: '한사랑 수학 놀이터',
       url: 'https://newrangx.github.io/math4/',
-      desc: '3·4·5학년 수학 놀이 · 개념 실험실 5곳·게이미피케이션',
+      desc: '3·4·5학년 수학 놀이 · 개념 실험실 5곳 · 폰·태블릿 풀이 동기화',
       locked: false
     },
     {
@@ -164,7 +173,7 @@
       id: 'stampstudio',
       name: '도장 만들기',
       url: 'https://newrangx.github.io/stamp-studio/',
-      desc: '굵고 둥근 손도장 직인 · 글자 수 자동 격자 · 투명 PNG/SVG',
+      desc: '표준 15mm 직인 · 사각형·동그라미 · 5가지 스타일 · 투명 PNG/SVG',
       locked: false
     },
     {
@@ -533,21 +542,21 @@
   const UPDATED_BAKED = {
     'https://newrangx.github.io/ops-dashboard/': '2026-12-15T00:46:07+09:00',
     'https://newrangx.github.io/newrang-market-insight/': '2026-12-18T22:39:23+09:00',
-    'https://newrangx.github.io/job-agent-dashboard/': '2026-12-19T22:20:54+09:00',
+    'https://newrangx.github.io/job-agent-dashboard/': '2026-12-20T09:12:51+09:00',
     'https://newrangx.github.io/hanwha-interview.html': '2026-12-19T00:55:03+09:00',
-    'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-19T01:25:35+09:00',
+    'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-19T23:03:53+09:00',
     'https://newrangx.github.io/insight-hub/': '2026-12-19T22:52:28+09:00',
     'https://newrangx.github.io/morning-briefing-dashboard/': '2026-12-18T22:34:14+09:00',
     'https://newrangx.github.io/bookmark-dashboard/': '2026-12-16T23:27:53+09:00',
     'https://newrangx.github.io/geulbanjang-home/': '2026-12-12T22:50:44+09:00',
     'https://newrangx.github.io/banjang/routine/': '2026-12-19T22:49:10+09:00',
     'https://newrangx.github.io/projects/drive-hub/': '2026-12-16T23:27:50+09:00',
-    'https://newrangx.github.io/quote-curation-board/': '2026-12-19T00:41:36+09:00',
+    'https://newrangx.github.io/quote-curation-board/': '2026-12-20T22:02:52+09:00',
     'https://newrangx.github.io/newr-redesign/': '2026-12-19T01:20:03+09:00',
-    'https://newrangx.github.io/math4/': '2026-12-19T22:43:32+09:00',
+    'https://newrangx.github.io/math4/': '2026-12-20T22:19:22+09:00',
     'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-19T22:47:35+09:00',
     'https://newrangx.github.io/mini-cert-studio/': '2026-12-19T22:49:57+09:00',
-    'https://newrangx.github.io/stamp-studio/': '2026-12-19T22:49:57+09:00',
+    'https://newrangx.github.io/stamp-studio/': '2026-12-20T22:19:23+09:00',
     'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00',
     'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:44+09:00'
   };
@@ -1622,6 +1631,26 @@
     { name: '프롬프트 리버스 스튜디오', links: [
       { url: 'https://newrangx.github.io/prompt-reverse-studio/', path: '/prompt-reverse-studio/' }
     ] },
+    { name: '한화시스템 면접 대비', links: [
+      { url: 'https://newrangx.github.io/hanwha-interview.html', path: '/hanwha-interview.html' }
+    ] },
+    { name: '취업 에이전트 대시보드', links: [
+      { label: '메인', url: 'https://newrangx.github.io/job-agent-dashboard/', path: '/job-agent-dashboard/' },
+      { label: '진행 상황', url: 'https://newrangx.github.io/job-agent-dashboard/status.html', path: '/job-agent-dashboard/status.html' },
+      { label: '지과장 안', url: 'https://newrangx.github.io/job-agent-dashboard/gemini.html', path: '/job-agent-dashboard/gemini.html' }
+    ] },
+    { name: '뉴랑마켓 인사이트', links: [
+      { url: 'https://newrangx.github.io/newrang-market-insight/', path: '/newrang-market-insight/' }
+    ] },
+    { name: '문장 큐레이터', links: [
+      { url: 'https://newrangx.github.io/quote-curation-board/', path: '/quote-curation-board/' }
+    ] },
+    { name: '매출 현황 (PIN)', links: [
+      { url: 'https://newrangx.github.io/ops-dashboard/', path: '/ops-dashboard/' }
+    ] },
+    { name: 'AI 협업 현황', links: [
+      { url: 'https://newrangx.github.io/ai-collab-dashboard/', path: '/ai-collab-dashboard/' }
+    ] },
     { name: '오늘의 인사이트 허브', links: [
       { url: 'https://newrangx.github.io/insight-hub/', path: '/insight-hub/' }
     ] },
@@ -1629,21 +1658,27 @@
       { label: '피클 안', url: 'https://newrangx.github.io/morning-briefing-dashboard/', path: '/morning-briefing-dashboard/' },
       { label: '지과장 안', url: 'https://drive.google.com/file/d/1-3MUgGGNzHOep95TtmnUWT9jeplQAoY2/view', path: 'drive.google.com/아침브리핑_대시보드.html' }
     ] },
+    { name: '북마크 보드', links: [
+      { url: 'https://newrangx.github.io/bookmark-dashboard/', path: '/bookmark-dashboard/' }
+    ] },
     { name: '뉴랑 디자인 홈페이지', links: [
       { label: '최종', url: 'https://newrangx.github.io/newr-redesign/', path: '/newr-redesign/' },
       { label: '3안 비교', url: 'https://newrangx.github.io/newr-redesign/compare.html', path: '/newr-redesign/compare.html' }
     ] },
-    { name: '한화시스템 면접 대비', links: [
-      { url: 'https://newrangx.github.io/hanwha-interview.html', path: '/hanwha-interview.html' }
+    { name: '글반장 소개 홈페이지', links: [
+      { label: '3안 비교', url: 'https://newrangx.github.io/geulbanjang-home/', path: '/geulbanjang-home/' },
+      { label: '지과장 안', url: 'https://newrangx.github.io/geulbanjang-home/gemini.html', path: '/geulbanjang-home/gemini.html' },
+      { label: '뮤대리 안', url: 'https://newrangx.github.io/geulbanjang-home/muse.html', path: '/geulbanjang-home/muse.html' },
+      { label: '피클 안', url: 'https://newrangx.github.io/geulbanjang-home/pickle.html', path: '/geulbanjang-home/pickle.html' }
     ] },
-    { name: '취업 에이전트 대시보드', links: [
-      { url: 'https://newrangx.github.io/job-agent-dashboard/', path: '/job-agent-dashboard/' }
+    { name: '100일 실행 루틴', links: [
+      { url: 'https://newrangx.github.io/banjang/routine/', path: '/banjang/routine/' }
     ] },
-    { name: '뉴랑마켓 인사이트', links: [
-      { url: 'https://newrangx.github.io/newrang-market-insight/', path: '/newrang-market-insight/' }
+    { name: '구글 드라이브 대시보드', links: [
+      { url: 'https://newrangx.github.io/projects/drive-hub/', path: '/projects/drive-hub/' }
     ] },
-    { name: '문장 큐레이터', links: [
-      { url: 'https://newrangx.github.io/quote-curation-board/', path: '/quote-curation-board/' }
+    { name: '뉴랑 디자인 (공식)', links: [
+      { url: 'https://newr.kr/', path: 'newr.kr' }
     ] }
   ];
 

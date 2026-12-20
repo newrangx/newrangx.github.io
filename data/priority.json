@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-20T22:13:00+09:00",
+  "updated": "2026-12-21T00:47:00+09:00",
   "items": [
     {
       "id": "hanwha-interview-master",
       "kind": "interview",
-      "title": "한화시스템(방산) 12/21 면접 대비 통합본 확인",
-      "note": "12.21(월) 13:00 · 배경 지식·강약점·Q&A 20선",
+      "title": "한화시스템(방산) 면접 대비 — 오늘 13:00",
+      "note": "12.21(월) 13:00 한화빌딩 3층 · 배경 지식·강약점·Q&A 20선 통합본 · 12:50 도착",
       "due": "2026-12-21",
       "link": "https://newrangx.github.io/hanwha-interview.html",
       "linkLabel": "통합본 보기"
@@ -14,7 +14,7 @@
       "id": "blog-preview-review",
       "kind": "review",
       "title": "글반장 블로그 포스팅 프리뷰 3편 확인",
-      "note": "네이버 블로그 3편 · 본문 복사·예시 이미지 12장 순서 확인",
+      "note": "네이버 블로그 3편 · 본문 복사·예시 이미지 12장 저장",
       "link": "https://newrangx.github.io/blog-preview/",
       "linkLabel": "프리뷰 열기"
     },
@@ -27,6 +27,14 @@
       "linkLabel": "통합 소개 보기"
     },
     {
+      "id": "quote-curator-8sets",
+      "kind": "review",
+      "title": "글반장 문장 큐레이터 새 문장 3세트(42건) 확인",
+      "note": "8세트 119건 · '새 글 업데이트'로 다음 세트 · 폰·PC 동기화 보완",
+      "link": "https://newrangx.github.io/quote-curation-board/",
+      "linkLabel": "큐레이터 열기"
+    },
+    {
       "id": "morning-briefing-3way",
       "kind": "check",
       "title": "아침 브리핑 대시보드 3안 비교 — 뮤대리 시안 대기",
@@ -37,8 +45,8 @@
     {
       "id": "math4-url",
       "kind": "check",
-      "title": "한사랑 수학 놀이터(3·4·5학년) URL 확인",
-      "note": "따님 전달용 URL · 태블릿 UI·세로 분수·메모장 개편 완료",
+      "title": "한사랑 수학 놀이터(3·4·5학년) URL·동기화 확인",
+      "note": "따님 전달용 URL · 태블릿 UI·세로 분수·메모장 · 폰·태블릿 이어 풀기 동기화",
       "link": "https://newrangx.github.io/math4/",
       "linkLabel": "수학 놀이터 열기"
     },
@@ -46,7 +54,7 @@
       "id": "mini-cert-stamp-review",
       "kind": "review",
       "title": "미니 상장·도장·배지 갤러리 3종 사이트 검토",
-      "note": "미니 상장 시안 생성기 · 도장 만들기(직인) · 배지·상장 레퍼런스 27장",
+      "note": "미니 상장 시안 생성기 · 도장 만들기(5가지 스타일·사각형/동그라미·15mm) · 배지·상장 레퍼런스 27장",
       "link": "https://newrangx.github.io/mini-cert-studio/",
       "linkLabel": "미니 상장 보기"
     },
