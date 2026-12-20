@@ -292,12 +292,14 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .tone-lilac{--ico-bg:#E9E5F1;--ico-fg:#575074}
 .tone-rose{--ico-bg:#F4E6E3;--ico-fg:#814F45}
 .tone-sky{--ico-bg:#DFECED;--ico-fg:#356466}
+.tone-amber{--ico-bg:#F7E9D2;--ico-fg:#8A5514}
 html[data-theme="dark"] .tone-sage{--ico-bg:#23312A;--ico-fg:#A9CDB5}
 html[data-theme="dark"] .tone-sand{--ico-bg:#322C24;--ico-fg:#D8C09E}
 html[data-theme="dark"] .tone-mist{--ico-bg:#22303C;--ico-fg:#AFCAE0}
 html[data-theme="dark"] .tone-lilac{--ico-bg:#2C2938;--ico-fg:#C4BADD}
 html[data-theme="dark"] .tone-rose{--ico-bg:#342926;--ico-fg:#E2B6A9}
 html[data-theme="dark"] .tone-sky{--ico-bg:#213133;--ico-fg:#A6D2D4}
+html[data-theme="dark"] .tone-amber{--ico-bg:#3A2B16;--ico-fg:#E6BC7E}
 .card-title{
   font-size:19px;line-height:1.36;font-weight:800;letter-spacing:-.028em;
   flex:1;min-width:0;

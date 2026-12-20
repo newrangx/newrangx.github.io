@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v34 (12-21: 프로크리에이트 학습실(/procreate-lab/) 카드·3안 링크 추가) */
+/* 뉴랑 메인 허브 · hub.js · v35 (12-21: 일러스트레이터 학습실(/illustrator-lab/) 카드·3안 링크 추가) */
 (() => {
   'use strict';
 
@@ -166,6 +166,13 @@
       name: '포토샵 학습실',
       url: 'https://newrangx.github.io/photoshop-lab/',
       desc: '4단계 24레슨+4캡스톤 · 4박자 학습·과제·유튜브 · 3일 중 2일 루틴',
+      locked: false
+    },
+    {
+      id: 'illustratorlab',
+      name: '일러스트레이터 학습실',
+      url: 'https://newrangx.github.io/illustrator-lab/',
+      desc: '4단계 24레슨+4캡스톤 · 펜툴·패턴·인쇄 · 3일 중 2일 루틴',
       locked: false
     },
     {
@@ -515,16 +522,19 @@
     ,morningbrief: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/>'
     ,blogpreview: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"/>'
     ,photoshoplab: '<rect x="3.5" y="5" width="17" height="13.5" rx="2.5"/><path d="m7.5 15 3-3 2.4 2.4 2-2 3.1 3.1"/><circle cx="9" cy="9.3" r="1.2"/>'
+    ,illustratorlab: '<path d="M12 3.5 19 12l-7 8.5L5 12z"/><circle cx="12" cy="12" r="1.6"/>'
+    ,procreatelab: '<path d="M4 20c2.5-.8 4.6-2.7 6.4-5.4L18 5.6l1.9 1.9-8.9 7.5C8.2 17.1 6.2 19.2 4 20z"/><path d="m14.5 9.5 2 2"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
-  /* 파스텔 원형 배지 색 — 저채도 6가지(라이트·다크 각각 hub.css에 정의) */
+  /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
   const ICON_TONE = {
     ops: 'sand', marketinsight: 'sage', jobagent: 'mist', hanwha: 'sage', aicollab: 'lilac',
     insight: 'sky', bookmark: 'rose', gbhome: 'sage', routine: 'mist',
     newr: 'sand', drivehub: 'sky', quotecurator: 'lilac',
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky',
-    morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky'
+    morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky',
+    illustratorlab: 'amber', procreatelab: 'lilac'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -556,6 +566,7 @@
     'https://newrangx.github.io/badge-insight-web/': ['newrangx/badge-insight-web', ''],
     'https://newrangx.github.io/blog-preview/': ['newrangx/newrangx.github.io', 'blog-preview'],
     'https://newrangx.github.io/photoshop-lab/': ['newrangx/newrangx.github.io', 'photoshop-lab'],
+    'https://newrangx.github.io/illustrator-lab/': ['newrangx/newrangx.github.io', 'illustrator-lab'],
     'https://newrangx.github.io/procreate-lab/': ['newrangx/newrangx.github.io', 'procreate-lab']
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
@@ -583,6 +594,7 @@
     'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00',
     'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:44+09:00',
     'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:25:00+09:00',
+    'https://newrangx.github.io/illustrator-lab/': '2026-12-21T01:18:26+09:00',
     'https://newrangx.github.io/procreate-lab/': '2026-12-21T01:32:00+09:00'
   };
   let statusMap = readStatus();
@@ -1657,6 +1669,11 @@
       { label: '피클 안', url: 'https://newrangx.github.io/photoshop-lab/', path: '/photoshop-lab/' },
       { label: '뮤대리 안', url: 'https://newrangx.github.io/photoshop-lab/muse.html', path: '/photoshop-lab/muse.html' },
       { label: '지과장 안', url: 'https://newrangx.github.io/photoshop-lab/gemini.html', path: '/photoshop-lab/gemini.html' }
+    ] },
+    { name: '일러스트레이터 학습실', links: [
+      { label: '피클 안', url: 'https://newrangx.github.io/illustrator-lab/', path: '/illustrator-lab/' },
+      { label: '뮤대리 안', url: 'https://newrangx.github.io/illustrator-lab/muse.html', path: '/illustrator-lab/muse.html' },
+      { label: '지과장 안', url: 'https://newrangx.github.io/illustrator-lab/gemini.html', path: '/illustrator-lab/gemini.html' }
     ] },
     { name: '프로크리에이트 학습실', links: [
       { label: '피클 안', url: 'https://newrangx.github.io/procreate-lab/', path: '/procreate-lab/' },
