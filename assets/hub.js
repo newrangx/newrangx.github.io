@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v33 (12-21: 포토샵 학습실(/photoshop-lab/) 카드·3안 링크 추가) */
+/* 뉴랑 메인 허브 · hub.js · v34 (12-21: 프로크리에이트 학습실(/procreate-lab/) 카드·3안 링크 추가) */
 (() => {
   'use strict';
 
@@ -166,6 +166,13 @@
       name: '포토샵 학습실',
       url: 'https://newrangx.github.io/photoshop-lab/',
       desc: '4단계 24레슨+4캡스톤 · 4박자 학습·과제·유튜브 · 3일 중 2일 루틴',
+      locked: false
+    },
+    {
+      id: 'procreatelab',
+      name: '프로크리에이트 학습실',
+      url: 'https://newrangx.github.io/procreate-lab/',
+      desc: '4단계 24레슨+4캡스톤 · 제스처·채색·굿즈 · 3일 중 2일 루틴 (iPad 실습)',
       locked: false
     },
     {
@@ -548,7 +555,8 @@
     'https://newrangx.github.io/stamp-studio/': ['newrangx/stamp-studio', ''],
     'https://newrangx.github.io/badge-insight-web/': ['newrangx/badge-insight-web', ''],
     'https://newrangx.github.io/blog-preview/': ['newrangx/newrangx.github.io', 'blog-preview'],
-    'https://newrangx.github.io/photoshop-lab/': ['newrangx/newrangx.github.io', 'photoshop-lab']
+    'https://newrangx.github.io/photoshop-lab/': ['newrangx/newrangx.github.io', 'photoshop-lab'],
+    'https://newrangx.github.io/procreate-lab/': ['newrangx/newrangx.github.io', 'procreate-lab']
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -574,7 +582,8 @@
     'https://newrangx.github.io/stamp-studio/': '2026-12-21T01:00:01+09:00',
     'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00',
     'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:44+09:00',
-    'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:25:00+09:00'
+    'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:25:00+09:00',
+    'https://newrangx.github.io/procreate-lab/': '2026-12-21T01:32:00+09:00'
   };
   let statusMap = readStatus();
 
@@ -1648,6 +1657,11 @@
       { label: '피클 안', url: 'https://newrangx.github.io/photoshop-lab/', path: '/photoshop-lab/' },
       { label: '뮤대리 안', url: 'https://newrangx.github.io/photoshop-lab/muse.html', path: '/photoshop-lab/muse.html' },
       { label: '지과장 안', url: 'https://newrangx.github.io/photoshop-lab/gemini.html', path: '/photoshop-lab/gemini.html' }
+    ] },
+    { name: '프로크리에이트 학습실', links: [
+      { label: '피클 안', url: 'https://newrangx.github.io/procreate-lab/', path: '/procreate-lab/' },
+      { label: '뮤대리 안', url: 'https://newrangx.github.io/procreate-lab/muse.html', path: '/procreate-lab/muse.html' },
+      { label: '지과장 안', url: 'https://newrangx.github.io/procreate-lab/gemini.html', path: '/procreate-lab/gemini.html' }
     ] },
     { name: '프롬프트 리버스 스튜디오', links: [
       { url: 'https://newrangx.github.io/prompt-reverse-studio/', path: '/prompt-reverse-studio/' }

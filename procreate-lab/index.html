@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로크리에이트 학습실 — 매일 한 레슨, iPad로 바로 실습</title>
+<meta name="description" content="프로크리에이트(Procreate 5.4) 4단계 24레슨 + 4캡스톤. 학습은 PC, 실습은 iPad. 3일 중 2일 학습 루틴·진행 동기화.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B5BD6'/%3E%3Cpath d='M8 24c2.8-.9 5-3 7-5.8l6-8.2 2 1.9-8.4 8.4C12.6 22.4 10.4 24.4 8 24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2.5-.8 4.6-2.7 6.4-5.4L18 5.6l1.9 1.9-8.9 7.5C8.2 17.1 6.2 19.2 4 20z"/><path d="M14.5 9.5l2 2"/></svg>
+      </span>
+      <div>
+        <strong>프로크리에이트 학습실</strong>
+        <small>iPad 실습 · PC 열람 · Procreate 5.4</small>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span class="chip point" id="cycleChip"><span class="dot"></span>D1 학습</span>
+      <span class="chip" id="xpChip">XP <b>0</b> · 손풀기</span>
+      <nav class="compare" aria-label="3안 비교">
+        <a class="on" href="index.html" aria-current="page">피클 정식</a>
+        <a href="muse.html">뮤대리 시안</a>
+        <a href="gemini.html">지과장 시안</a>
+      </nav>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="라이트/다크 전환">☾</button>
+    </div>
+  </div>
+</header>
+
+<nav class="stages" aria-label="4단계 커리큘럼">
+  <div class="stages-in" id="stageTabs"></div>
+</nav>
+
+<main class="wrap">
+
+  <section class="top-grid" aria-label="오늘의 세션과 3일 주기">
+    <article class="panel today" id="todayPanel">
+      <div id="todayBody"></div>
+      <div class="timer" id="timerBox">
+        <span class="t-label">집중 타이머</span>
+        <span class="t-clock" id="timerClock">25:00</span>
+        <button class="btn sm ghost" id="timerToggle" type="button">시작</button>
+        <button class="btn sm ghost" id="timerReset" type="button">리셋</button>
+        <span class="t-label" id="timerHint">25분 집중 후 5분 휴식</span>
+      </div>
+    </article>
+    <aside class="panel cycle" id="cyclePanel" aria-label="3일 주기"></aside>
+  </section>
+
+  <section class="sec" id="stageSection">
+    <div class="sec-head">
+      <div>
+        <h2 id="stageTitle"><span class="ico" aria-hidden="true">🗂️</span><span class="t"></span></h2>
+        <p class="sub" id="stageGoal"></p>
+      </div>
+      <div class="sec-meta" id="stageMeta"></div>
+    </div>
+    <div class="lesson-grid" id="lessonGrid"></div>
+  </section>
+
+  <section class="sec" id="detailSection" hidden>
+    <div id="detailHead"></div>
+    <div class="stepper" id="detailStepper" role="tablist" aria-label="레슨 4박자"></div>
+    <div class="detail-grid">
+      <div class="detail-main" id="detailBody"></div>
+      <aside class="detail-aside" id="detailAside"></aside>
+    </div>
+  </section>
+
+  <section class="sec" id="ytSection">
+    <div class="sec-head">
+      <div>
+        <h2><span class="ico" aria-hidden="true">▶️</span>유튜브 라이브러리</h2>
+        <p class="sub">단계별 추천 채널·재생목록 — 실제 링크(2026-12-21 확인)와 채널명 검색 링크를 함께 둔다.</p>
+      </div>
+      <div class="sec-meta" id="ytMeta"></div>
+    </div>
+    <div class="filter-row" id="ytFilter"></div>
+    <div class="yt-grid" id="ytGrid"></div>
+    <div class="official-row" id="ytOfficial"></div>
+  </section>
+
+  <section class="sec" id="recordSection">
+    <div class="sec-head">
+      <div>
+        <h2><span class="ico" aria-hidden="true">🏅</span>기록 — 진행률·배지</h2>
+        <p class="sub">레슨 4박자 각 10XP · 캡스톤 각 25XP. 완료는 이 기기와 동기화 계정에 함께 저장된다.</p>
+      </div>
+      <div class="sec-meta" id="recordMeta"></div>
+    </div>
+    <div class="record-stats" id="recordStats"></div>
+    <div class="badges" id="badgeGrid"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div>프로크리에이트 학습실 · 2026년 기준(Procreate 5.4) · 학습은 PC, 실습은 iPad · <span class="sync-dot" id="footSync"><i></i>기기 동기화 확인 중</span></div>
+  <div class="foot-links">
+    <a href="index.html">피클 정식</a>
+    <a href="muse.html">뮤대리 시안</a>
+    <a href="gemini.html">지과장 시안</a>
+    <a href="https://help.procreate.com/procreate" target="_blank" rel="noopener">Procreate Handbook ↗</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="dsync.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
