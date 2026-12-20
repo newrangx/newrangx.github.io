@@ -39,10 +39,10 @@ window.PSLAB = {
 
   /* 단계별 유튜브 라이브러리(탭 필터용) */
   ytLibrary: [
-    { stage: 's1', title: '초보 — 완주용', keys: ['pix-beginners', 'phlearn-30', 'adobe-beginners', 'envato-ps', 'designbase', 'jovely', 'ib96'] },
-    { stage: 's2', title: '중급 — 실전 튜토리얼', keys: ['pix-ch', 'ptc-composite', 'phlearn-tut', 'rollstory', 'johnkoba', 'madia'] },
-    { stage: 's3', title: '고급 — 심화', keys: ['pix-best', 'ptc-ch', 'terry', 'spoon', 'coax'] },
-    { stage: 's4', title: '프로 실전 — 납품·포트폴리오', keys: ['ptc-site', 'adobekr', 'rollstory', 'adobe-learn', 'behance', 'notefolio'] }
+    { stage: 's1', title: '완주용 시리즈', keys: ['pix-beginners', 'phlearn-30', 'adobe-beginners', 'envato-ps', 'designbase', 'jovely', 'ib96'] },
+    { stage: 's2', title: '실전 튜토리얼', keys: ['pix-ch', 'ptc-composite', 'phlearn-tut', 'rollstory', 'johnkoba', 'madia'] },
+    { stage: 's3', title: '심화', keys: ['pix-best', 'ptc-ch', 'terry', 'spoon', 'coax'] },
+    { stage: 's4', title: '납품·포트폴리오', keys: ['ptc-site', 'adobekr', 'rollstory', 'adobe-learn', 'behance', 'notefolio'] }
   ],
 
   stages: [

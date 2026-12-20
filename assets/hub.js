@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v32 (12-21 최신화: 도장 한글 전용 14종 시안·한화 Q&A 40선·미니 상장 수정 반영) */
+/* 뉴랑 메인 허브 · hub.js · v33 (12-21: 포토샵 학습실(/photoshop-lab/) 카드·3안 링크 추가) */
 (() => {
   'use strict';
 
@@ -159,6 +159,13 @@
       name: '한사랑 수학 놀이터',
       url: 'https://newrangx.github.io/math4/',
       desc: '3·4·5학년 수학 놀이 · 개념 실험실 5곳 · 폰·태블릿 풀이 동기화',
+      locked: false
+    },
+    {
+      id: 'photoshoplab',
+      name: '포토샵 학습실',
+      url: 'https://newrangx.github.io/photoshop-lab/',
+      desc: '4단계 24레슨+4캡스톤 · 4박자 학습·과제·유튜브 · 3일 중 2일 루틴',
       locked: false
     },
     {
@@ -500,6 +507,7 @@
     ,badgeinsight: '<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.6v2.4M12 18v2.4M3.6 12H6M18 12h2.4"/>'
     ,morningbrief: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/>'
     ,blogpreview: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"/>'
+    ,photoshoplab: '<rect x="3.5" y="5" width="17" height="13.5" rx="2.5"/><path d="m7.5 15 3-3 2.4 2.4 2-2 3.1 3.1"/><circle cx="9" cy="9.3" r="1.2"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 6가지(라이트·다크 각각 hub.css에 정의) */
@@ -509,7 +517,7 @@
     newr: 'sand', drivehub: 'sky', quotecurator: 'lilac',
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky',
-    morningbrief: 'sand', blogpreview: 'mist'
+    morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -539,7 +547,8 @@
     'https://newrangx.github.io/mini-cert-studio/': ['newrangx/mini-cert-studio', ''],
     'https://newrangx.github.io/stamp-studio/': ['newrangx/stamp-studio', ''],
     'https://newrangx.github.io/badge-insight-web/': ['newrangx/badge-insight-web', ''],
-    'https://newrangx.github.io/blog-preview/': ['newrangx/newrangx.github.io', 'blog-preview']
+    'https://newrangx.github.io/blog-preview/': ['newrangx/newrangx.github.io', 'blog-preview'],
+    'https://newrangx.github.io/photoshop-lab/': ['newrangx/newrangx.github.io', 'photoshop-lab']
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -564,7 +573,8 @@
     'https://newrangx.github.io/mini-cert-studio/': '2026-12-21T00:49:59+09:00',
     'https://newrangx.github.io/stamp-studio/': '2026-12-21T01:00:01+09:00',
     'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00',
-    'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:44+09:00'
+    'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:44+09:00',
+    'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:25:00+09:00'
   };
   let statusMap = readStatus();
 
@@ -1633,6 +1643,11 @@
     ] },
     { name: '배지·상장·도장 이미지 갤러리', links: [
       { url: 'https://newrangx.github.io/badge-insight-web/', path: '/badge-insight-web/' }
+    ] },
+    { name: '포토샵 학습실', links: [
+      { label: '피클 안', url: 'https://newrangx.github.io/photoshop-lab/', path: '/photoshop-lab/' },
+      { label: '뮤대리 안', url: 'https://newrangx.github.io/photoshop-lab/muse.html', path: '/photoshop-lab/muse.html' },
+      { label: '지과장 안', url: 'https://newrangx.github.io/photoshop-lab/gemini.html', path: '/photoshop-lab/gemini.html' }
     ] },
     { name: '프롬프트 리버스 스튜디오', links: [
       { url: 'https://newrangx.github.io/prompt-reverse-studio/', path: '/prompt-reverse-studio/' }
