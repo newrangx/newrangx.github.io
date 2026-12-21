@@ -2284,6 +2284,11 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
     panels.forEach(function (p) {
       if (p.getAttribute('data-panel') === name) { p.hidden = false; } else { p.hidden = true; }
     });
+    tabBtns.forEach(function (b) {
+      if (b.getAttribute('data-tab') === name && b.parentNode && b.parentNode.scrollWidth > b.parentNode.clientWidth) {
+        b.parentNode.scrollLeft = Math.max(0, b.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2);
+      }
+    });
     store.set('hanwha-tab', name);
     if (!opts || opts.hash !== false) {
       try { history.replaceState(null, '', '#' + name); } catch (e) {}
