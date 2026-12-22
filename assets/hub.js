@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v36 (12-22: 카드·우선 처리 항목 접기(완료·보관함)·숨기기·삭제, 숨긴·삭제 항목 관리, 최신 갱신 시각) */
+/* 뉴랑 메인 허브 · hub.js · v37 (12-22: 전화영어 앱 2종(/english-kids/, /english-adult/) 카드 추가) */
 (() => {
   'use strict';
 
@@ -183,6 +183,20 @@
       name: '프로크리에이트 학습실',
       url: 'https://newrangx.github.io/procreate-lab/',
       desc: '4단계 24레슨+4캡스톤 · 제스처·채색·굿즈 · 3일 중 2일 루틴 (iPad 실습)',
+      locked: false
+    },
+    {
+      id: 'englishkids',
+      name: '한사랑 전화영어',
+      url: 'https://newrangx.github.io/english-kids/',
+      desc: '초4 전화영어 · 피클 음성 통화 · 예습·피드백·단어카드 · 출석률',
+      locked: false
+    },
+    {
+      id: 'englishadult',
+      name: '뉴랑 전화영어',
+      url: 'https://newrangx.github.io/english-adult/',
+      desc: '성인 실전 회화 6트랙 · 피클 음성 통화 · 교정 리포트·표현 노트·출석률',
       locked: false
     },
     {
@@ -545,6 +559,8 @@
     ,photoshoplab: '<rect x="3.5" y="5" width="17" height="13.5" rx="2.5"/><path d="m7.5 15 3-3 2.4 2.4 2-2 3.1 3.1"/><circle cx="9" cy="9.3" r="1.2"/>'
     ,illustratorlab: '<path d="M12 3.5 19 12l-7 8.5L5 12z"/><circle cx="12" cy="12" r="1.6"/>'
     ,procreatelab: '<path d="M4 20c2.5-.8 4.6-2.7 6.4-5.4L18 5.6l1.9 1.9-8.9 7.5C8.2 17.1 6.2 19.2 4 20z"/><path d="m14.5 9.5 2 2"/>'
+    ,englishkids: '<path d="M5 5.5h14v10H9.5L5 19V5.5Z"/><path d="M9 9h6M9 12h4"/>'
+    ,englishadult: '<path d="M5 4.5h3.2l1.6 4-2 1.5a11 11 0 0 0 5.7 5.7l1.5-2 4 1.6V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 6 1.5 1.5 0 0 1 5 4.5Z"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -555,7 +571,7 @@
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky',
-    illustratorlab: 'amber', procreatelab: 'lilac'
+    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -588,7 +604,9 @@
     'https://newrangx.github.io/blog-preview/': ['newrangx/newrangx.github.io', 'blog-preview'],
     'https://newrangx.github.io/photoshop-lab/': ['newrangx/newrangx.github.io', 'photoshop-lab'],
     'https://newrangx.github.io/illustrator-lab/': ['newrangx/newrangx.github.io', 'illustrator-lab'],
-    'https://newrangx.github.io/procreate-lab/': ['newrangx/newrangx.github.io', 'procreate-lab']
+    'https://newrangx.github.io/procreate-lab/': ['newrangx/newrangx.github.io', 'procreate-lab'],
+    'https://newrangx.github.io/english-kids/': ['newrangx/newrangx.github.io', 'english-kids'],
+    'https://newrangx.github.io/english-adult/': ['newrangx/newrangx.github.io', 'english-adult'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -616,7 +634,9 @@
     'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:47+09:00',
     'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:17:19+09:00',
     'https://newrangx.github.io/illustrator-lab/': '2026-12-21T01:18:26+09:00',
-    'https://newrangx.github.io/procreate-lab/': '2026-12-21T01:23:36+09:00'
+    'https://newrangx.github.io/procreate-lab/': '2026-12-21T01:23:36+09:00',
+    'https://newrangx.github.io/english-kids/': '2026-12-22T22:55:00+09:00',
+    'https://newrangx.github.io/english-adult/': '2026-12-22T22:55:00+09:00'
   };
   let statusMap = readStatus();
 
@@ -2139,6 +2159,12 @@
       { label: '피클 안', url: 'https://newrangx.github.io/procreate-lab/', path: '/procreate-lab/' },
       { label: '뮤대리 안', url: 'https://newrangx.github.io/procreate-lab/muse.html', path: '/procreate-lab/muse.html' },
       { label: '지과장 안', url: 'https://newrangx.github.io/procreate-lab/gemini.html', path: '/procreate-lab/gemini.html' }
+    ] },
+    { name: '한사랑 전화영어 (초4)', links: [
+      { url: 'https://newrangx.github.io/english-kids/', path: '/english-kids/' }
+    ] },
+    { name: '뉴랑 전화영어 (성인)', links: [
+      { url: 'https://newrangx.github.io/english-adult/', path: '/english-adult/' }
     ] },
     { name: '프롬프트 리버스 스튜디오', links: [
       { url: 'https://newrangx.github.io/prompt-reverse-studio/', path: '/prompt-reverse-studio/' }

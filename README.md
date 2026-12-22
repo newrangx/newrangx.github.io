@@ -10,7 +10,7 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-22 기준 23곳)
+## 수록 사이트 (2026-12-22 기준 25곳)
 
 | 사이트 | 주소 |
 |---|---|
@@ -37,6 +37,8 @@
 | 도장 만들기 | https://newrangx.github.io/stamp-studio/ |
 | 배지·상장 레퍼런스 갤러리 | https://newrangx.github.io/badge-insight-web/ |
 | 블로그 포스팅 프리뷰 | https://newrangx.github.io/blog-preview/ |
+| 한사랑 전화영어 (초4) | https://newrangx.github.io/english-kids/ |
+| 뉴랑 전화영어 (성인) | https://newrangx.github.io/english-adult/ |
 
 사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
 전화 영어 스피킹 앱 2종(초4·성인)은 배포 URL이 확정되면 `assets/hub.js`의 `DEFAULT_SITES` 끝에 카드로 추가합니다(같은 파일의 자리 주석 참고). 아직 배포 전이라 비워 두었습니다.
