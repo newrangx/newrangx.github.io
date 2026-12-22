@@ -5,11 +5,12 @@
 
 - 주소: https://newrangx.github.io/
 - 구성: `index.html` · `assets/hub.css` · `assets/hub.js` · `manifest.json` · `icons/`
-- 사이트 추가·수정·숨김·순서 변경: 상단 **관리** (설정은 브라우저 `localStorage`에 저장)
+- 사이트 추가·수정·숨김·삭제·순서 변경: 상단 **관리** (설정은 브라우저 `localStorage`에 저장, `dsync.js`로 폰·PC 동기화)
+- 카드·우선 처리 항목의 **완료·접기 · 숨기기 · 삭제**: 카드 오른쪽 아래 `⋯` 또는 우선 처리 항목의 `⋯` 버튼(2026-12-22 추가)
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-21 기준 20곳)
+## 수록 사이트 (2026-12-22 기준 23곳)
 
 | 사이트 | 주소 |
 |---|---|
@@ -28,13 +29,25 @@
 | 글반장 문장 큐레이터 | https://newrangx.github.io/quote-curation-board/ |
 | 뉴랑 디자인 홈페이지 | https://newrangx.github.io/newr-redesign/ |
 | 한사랑 수학 놀이터 | https://newrangx.github.io/math4/ |
+| 포토샵 학습실 | https://newrangx.github.io/photoshop-lab/ |
+| 일러스트레이터 학습실 | https://newrangx.github.io/illustrator-lab/ |
+| 프로크리에이트 학습실 | https://newrangx.github.io/procreate-lab/ |
 | 프롬프트 리버스 스튜디오 | https://newrangx.github.io/prompt-reverse-studio/ |
 | 미니 상장 시안 생성기 | https://newrangx.github.io/mini-cert-studio/ |
 | 도장 만들기 | https://newrangx.github.io/stamp-studio/ |
 | 배지·상장 레퍼런스 갤러리 | https://newrangx.github.io/badge-insight-web/ |
 | 블로그 포스팅 프리뷰 | https://newrangx.github.io/blog-preview/ |
 
-사이트를 새로 만들면 상단 **사이트 추가**로 등록하면 됩니다.
+사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
+전화 영어 스피킹 앱 2종(초4·성인)은 배포 URL이 확정되면 `assets/hub.js`의 `DEFAULT_SITES` 끝에 카드로 추가합니다(같은 파일의 자리 주석 참고). 아직 배포 전이라 비워 두었습니다.
+
+## 완료·접기 · 숨기기 · 삭제 (2026-12-22)
+- 일반 사이트 카드와 상단 우선 처리 항목 모두에서 `⋯` 버튼을 누르면 **항목 관리** 창이 열립니다.
+- **완료·접기**: 기본 화면에서 빼고 사이트 그리드 아래의 접이식 **「완료·보관함 (N)」** 섹션으로 모읍니다. 보관함을 펼치면 항목마다 **되돌리기**가 있습니다. 우선 처리 항목의 기존 **완료** 버튼도 같은 보관함으로 옮깁니다.
+- **숨기기**: 화면에서 감춥니다. 푸터 **「숨김·삭제 관리 (N)」**이나 관리 창의 **숨긴·삭제 항목 관리**에서 **표시**로 되돌립니다.
+- **삭제하기**: 확인 단계를 거쳐 목록에서 지웁니다. 기본 내장 카드는 `removed` 목록으로, 사용자가 추가한 카드는 `removedCustom` 목록으로 남아 **숨김·삭제 관리 → 삭제한 사이트**에서 **되돌리기**가 됩니다(기본 카드는 원래 순서 자리로 복귀).
+- 상태 저장: 사이트의 `folded`·`hidden`·`removed`·`removedCustom`은 `layout` 문서에 들어가 `dsync` `hub` 앱으로 동기화됩니다. 우선 처리 항목은 `priorityHidden`(완료)·`priorityMuted`(숨김)·`priorityRemoved`(삭제) 세 플래그 맵으로 같은 시각 `t`를 찍어 마지막 조작이 이기게 했습니다(기존 `priorityHidden` 데이터와 호환).
+- 보관함 펼침 상태는 `newrang-hub-archive-open`에, 우선 처리 접힘은 기존 `newrang-hub-priority-open`에 이 기기 별로 저장됩니다.
 
 ## 카드 하단 상태
 - 카드 맨 아래 `오늘 09:12 갱신`은 그 사이트 저장소의 **마지막 커밋 시각**입니다. GitHub 공개 API로 받아 이 기기에 6시간 캐시합니다.
@@ -66,14 +79,14 @@
 
 - `kind`: `deadline`(마감) · `interview`(면접) · `confirm`(컨펌) · `check`(확인) · `review`(검토). `due`는 `YYYY-MM-DD`(없어도 됨), `link`·`linkLabel`·`note`는 선택.
 - 정렬은 기한이 가까운 순(기한 없음은 뒤), 같은 날짜면 `deadline → interview → confirm → check → review`. 기한이 오늘이거나 지났으면 빨간 날짜로 표시합니다.
-- 각 항목 오른쪽의 **완료** 버튼을 누르면 목록에서 즉시 숨겨집니다. 숨김 상태는 `localStorage`(`newrang-hub-priority-hidden`)에 저장되고 `dsync.js`의 `hub` 앱 `priorityHidden` 키로 폰·PC가 합쳐집니다. 모두 숨기면 빈 상태와 **숨긴 항목 복원** 링크가 나옵니다.
+- 각 항목 오른쪽의 **완료** 버튼을 누르면 완료·보관함으로 옮겨집니다. `⋯` 버튼에서는 완료·접기·숨기기·삭제를 고를 수 있습니다. 상태는 `localStorage`(`newrang-hub-priority-hidden`·`-muted`·`-removed`)에 저장되고 `dsync.js`의 `hub` 앱 `priorityHidden`·`priorityMuted`·`priorityRemoved` 키로 폰·PC가 합쳐집니다. 모두 처리하면 빈 상태 안내가 나오고, 되돌리기는 보관함이나 숨김·삭제 관리에서 합니다.
 
 ## AI 협업 현황 (하단 노출)
 - 카드 그리드 아래에서 `ai-collab-dashboard/data/collabs.json`을 읽어 진행 중·대기·예정 항목과 단계 진행 바를 바로 보여 줍니다.
 - 완료 건은 `완료 N건` 접기 요약으로 두고, 상단 오른쪽 **전체 현황 열기 ↗**로 전체 대시보드에 갑니다. 불러오지 못하면 폴백 안내를 보여 줍니다.
 
 ## 진행·검토 중인 사이트 URL 모음 (하단)
-- AI 협업 현황 아래에 운영 중인 사이트 20곳과 서브 페이지 주소를 21개 그룹으로 모아 둡니다(`hub.js`의 `SITE_URLS`).
+- AI 협업 현황 아래에 운영 중인 사이트 24개 그룹(카드 23곳 + 글반장 바로가기)의 서브 페이지 주소를 모아 둡니다(`hub.js`의 `SITE_URLS`).
 - 그룹마다 사이트 이름 + 주소 칩(라벨 + 경로)을 나열하고, 칩을 누르면 바로 열립니다. 모든 칩은 `a[data-track]`으로 클릭 통계에 잡힙니다.
 - 주소를 추가·수정할 때는 `hub.js`의 `SITE_URLS` 배열만 고치면 됩니다.
 

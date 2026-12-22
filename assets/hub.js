@@ -1,4 +1,4 @@
-/* 뉴랑 메인 허브 · hub.js · v35 (12-21: 일러스트레이터 학습실(/illustrator-lab/) 카드·3안 링크 추가) */
+/* 뉴랑 메인 허브 · hub.js · v36 (12-22: 카드·우선 처리 항목 접기(완료·보관함)·숨기기·삭제, 숨긴·삭제 항목 관리, 최신 갱신 시각) */
 (() => {
   'use strict';
 
@@ -52,7 +52,10 @@
       to: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 방산 제안서 실무 가이드' },
     { url: 'https://newrangx.github.io/stamp-studio/',
       from: '표준 15mm 직인 · 사각형·동그라미 · 5가지 스타일 · 투명 PNG/SVG',
-      to: '한글 도장 14가지 시안(음각·양각) · 사각형·동그라미 · 표준 15mm · PNG/SVG' }
+      to: '한글 도장 14가지 시안(음각·양각) · 사각형·동그라미 · 표준 15mm · PNG/SVG' },
+    { url: 'https://newrangx.github.io/hanwha-interview.html',
+      from: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 방산 제안서 실무 가이드',
+      to: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 제출 이력서 예상질문 26 · 방산 제안서 실무 가이드' }
   ];
 
   const DEFAULT_SITES = [
@@ -81,7 +84,7 @@
       id: 'hanwha',
       name: '한화시스템 면접 대비',
       url: 'https://newrangx.github.io/hanwha-interview.html',
-      desc: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 방산 제안서 실무 가이드',
+      desc: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 제출 이력서 예상질문 26 · 방산 제안서 실무 가이드',
       locked: false
     },
     {
@@ -219,11 +222,16 @@
     }
   ];
 
+  /* 전화 영어 스피킹 앱 2종(초4·성인) — 배포 URL 확정 후 추가할 자리.
+     아직 저장소·주소가 없으므로 카드와 URL 모음에 넣지 않는다. 배포되면 아래 형식으로 DEFAULT_SITES 끝에 넣고
+     ICONS·ICON_TONE·REPO_OF·CARD_QUICK·SITE_URLS·README를 함께 채운다.
+     { id: 'english-phone-kids', name: '전화 영어 (초4)', url: 'https://newrangx.github.io/<repo>/', desc: '...', locked: false } */
+
   /* ---------- state ---------- */
   const clone = (o) => JSON.parse(JSON.stringify(o));
 
   function defaultState() {
-    return { v: 1, title: DEFAULT_TITLE, sites: clone(DEFAULT_SITES), removed: [] };
+    return { v: 2, title: DEFAULT_TITLE, sites: clone(DEFAULT_SITES), removed: [], removedCustom: [] };
   }
 
   function load() {
@@ -238,6 +246,19 @@
 
     s.title = typeof s.title === 'string' && s.title.trim() ? s.title : DEFAULT_TITLE;
     s.removed = Array.isArray(s.removed) ? s.removed : [];
+    s.removedCustom = Array.isArray(s.removedCustom) ? s.removedCustom.filter((x) => x && x.name && x.url).map((x) => ({
+      id: x.id || uid(),
+      name: String(x.name),
+      url: String(x.url),
+      desc: String(x.desc || ''),
+      locked: !!x.locked,
+      hidden: false,
+      folded: false,
+      foldedAt: '',
+      custom: true,
+      deletedAt: x.deletedAt ? String(x.deletedAt) : ''
+    })) : [];
+    s.v = 2;
     s.sites = s.sites.filter((x) => x && x.name && x.url).map((x) => ({
       id: x.id || uid(),
       name: String(x.name),
@@ -245,6 +266,8 @@
       desc: String(x.desc || ''),
       locked: !!x.locked,
       hidden: !!x.hidden,
+      folded: !!x.folded && !x.hidden,
+      foldedAt: x.foldedAt ? String(x.foldedAt) : '',
       custom: !!x.custom
     }));
 
@@ -289,7 +312,7 @@
     try { localStorage.setItem(SYNC_TS, v); } catch (e) {}
   }
   function layoutDoc(s) {
-    return { title: s.title, sites: s.sites, removed: s.removed };
+    return { title: s.title, sites: s.sites, removed: s.removed, removedCustom: s.removedCustom || [] };
   }
 
   function pushLayout() {
@@ -305,6 +328,8 @@
     state = load();
     applyTitle();
     render();
+    renderArchive();
+    renderTrash();
     if (manageDlg && manageDlg.open) renderManager();
     return true;
   }
@@ -323,23 +348,19 @@
         }
         return;
       }
-      if (key === 'priorityHidden') {
-        const remote = value && typeof value === 'object' ? value : {};
-        const merged = DSync.mergeFlags(priorityHidden, remote);
-        if (!DSync.sameJSON(merged, priorityHidden)) {
-          priorityHidden = merged;
-          savePriorityHidden();
-          renderPriority();
-        }
-        if (!DSync.sameJSON(merged, remote)) hubSync.put('priorityHidden', merged);
+      if (key === 'priorityHidden' || key === 'priorityMuted' || key === 'priorityRemoved') {
+        syncPriorityFlagKey(key, value);
       }
     });
     hubSync.start().then((ok) => {
       if (!ok) return;
       if (hubSync.value('layout') === undefined) pushLayout();
-      if (hubSync.value('priorityHidden') === undefined && Object.keys(priorityHidden).length) {
-        hubSync.put('priorityHidden', priorityHidden);
-      }
+      ['priorityHidden', 'priorityMuted', 'priorityRemoved'].forEach((k) => {
+        if (hubSync.value(k) === undefined) {
+          const map = priorityMapOf(k);
+          if (Object.keys(map).length) hubSync.put(k, map);
+        }
+      });
     });
   }
 
@@ -476,7 +497,7 @@
   function visibleSites() {
     const q = filter.q.trim().toLowerCase();
     const list = state.sites.filter((s) => {
-      if (s.hidden) return false;
+      if (s.hidden || s.folded) return false;
       if (!q) return true;
       return (s.name + ' ' + s.desc + ' ' + s.url).toLowerCase().includes(q);
     });
@@ -575,9 +596,9 @@
      (GitHub API가 막혀도 빈 칸 대신 이 값이 남고, 받아 오면 더 새 값으로 바뀐다) */
   const UPDATED_BAKED = {
     'https://newrangx.github.io/ops-dashboard/': '2026-12-15T00:46:07+09:00',
-    'https://newrangx.github.io/newrang-market-insight/': '2026-12-18T22:39:23+09:00',
-    'https://newrangx.github.io/job-agent-dashboard/': '2026-12-20T09:12:51+09:00',
-    'https://newrangx.github.io/hanwha-interview.html': '2026-12-21T00:59:36+09:00',
+    'https://newrangx.github.io/newrang-market-insight/': '2026-12-21T07:31:45+09:00',
+    'https://newrangx.github.io/job-agent-dashboard/': '2026-12-22T09:10:29+09:00',
+    'https://newrangx.github.io/hanwha-interview.html': '2026-12-21T11:27:23+09:00',
     'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-19T23:03:53+09:00',
     'https://newrangx.github.io/insight-hub/': '2026-12-19T22:52:28+09:00',
     'https://newrangx.github.io/morning-briefing-dashboard/': '2026-12-18T22:34:14+09:00',
@@ -592,10 +613,10 @@
     'https://newrangx.github.io/mini-cert-studio/': '2026-12-21T00:49:59+09:00',
     'https://newrangx.github.io/stamp-studio/': '2026-12-21T01:00:01+09:00',
     'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00',
-    'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:44+09:00',
-    'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:25:00+09:00',
+    'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:47+09:00',
+    'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:17:19+09:00',
     'https://newrangx.github.io/illustrator-lab/': '2026-12-21T01:18:26+09:00',
-    'https://newrangx.github.io/procreate-lab/': '2026-12-21T01:32:00+09:00'
+    'https://newrangx.github.io/procreate-lab/': '2026-12-21T01:23:36+09:00'
   };
   let statusMap = readStatus();
 
@@ -663,7 +684,12 @@
     return fmtLastOpen(stats[url] && stats[url].last) || '갱신 정보 없음';
   }
   function statusLineHTML(s) {
-    return `<p class="card-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.1 1.9"/></svg><span data-status-url="${esc(s.url)}">${esc(statusTextOf(s.url))}</span></p>`;
+    return `<div class="card-footrow">
+          <p class="card-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.1 1.9"/></svg><span data-status-url="${esc(s.url)}">${esc(statusTextOf(s.url))}</span></p>
+          <button class="card-more" type="button" data-site-more="${esc(s.id)}" aria-label="${esc(s.name)} 관리" title="관리 — 완료·접기 · 숨기기 · 삭제">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>`;
   }
   function paintStatus() {
     document.querySelectorAll('[data-status-url]').forEach((el) => {
@@ -716,41 +742,99 @@
 
   /* ---------- 우선 처리 · 컨펌·검토 필요 (data/priority.json) ---------- */
   /* 정적 JSON 한 장만 읽어서 표시한다. 지과장·뮤대리가 내용을 모아 PR로 올리면
-     허브 코드는 손대지 않고 파일만 바꿔 합치면 된다. 접기 상태는 이 기기에 저장한다. */
+     허브 코드는 손대지 않고 파일만 바꿔 합치면 된다. 접기 상태는 이 기기에 저장한다.
+     상태는 세 가지다 — done(완료·보관함으로 접기) · muted(숨기기) · removed(삭제). */
   const PRIORITY_FILE = 'data/priority.json';
   const PRIORITY_KEY = 'newrang-hub-priority-open';
   const PRIORITY_HIDE_KEY = 'newrang-hub-priority-hidden';
+  const PRIORITY_MUTE_KEY = 'newrang-hub-priority-muted';
+  const PRIORITY_DEL_KEY = 'newrang-hub-priority-removed';
+  const PRIORITY_META_KEY = 'newrang-hub-priority-meta';
   const PRIORITY_KINDS = { deadline: '마감', interview: '면접', confirm: '컨펌', check: '확인', review: '검토' };
   let priority = null;
   let priorityOpen = true;
   let priorityHidden = {};
+  let priorityMuted = {};
+  let priorityRemoved = {};
+  let priorityMeta = {};
   try { priorityOpen = localStorage.getItem(PRIORITY_KEY) !== '0'; } catch (e) {}
-  try {
-    const raw = JSON.parse(localStorage.getItem(PRIORITY_HIDE_KEY) || '{}');
-    if (raw && typeof raw === 'object' && !Array.isArray(raw)) priorityHidden = raw;
-  } catch (e) { priorityHidden = {}; }
 
-  /* 완료(숨김) 상태 — { id: { v: 0|1, t: 시각 } }. dsync 'hub' 앱의 priorityHidden 키로 폰·PC가 합쳐진다. */
-  function savePriorityHidden() {
-    try { localStorage.setItem(PRIORITY_HIDE_KEY, JSON.stringify(priorityHidden)); } catch (e) {}
+  function readFlagStore(k) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(k) || '{}');
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) return raw;
+    } catch (e) {}
+    return {};
   }
-  function pushPriorityHidden() {
+  priorityHidden = readFlagStore(PRIORITY_HIDE_KEY);
+  priorityMuted = readFlagStore(PRIORITY_MUTE_KEY);
+  priorityRemoved = readFlagStore(PRIORITY_DEL_KEY);
+  try {
+    const raw = JSON.parse(localStorage.getItem(PRIORITY_META_KEY) || '{}');
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) priorityMeta = raw;
+  } catch (e) { priorityMeta = {}; }
+
+  function priorityItems() {
+    return priority && Array.isArray(priority.items) ? priority.items : [];
+  }
+  function priorityMapOf(key) {
+    if (key === 'priorityMuted') return priorityMuted;
+    if (key === 'priorityRemoved') return priorityRemoved;
+    return priorityHidden;
+  }
+  function savePriorityFlags() {
+    try {
+      localStorage.setItem(PRIORITY_HIDE_KEY, JSON.stringify(priorityHidden));
+      localStorage.setItem(PRIORITY_MUTE_KEY, JSON.stringify(priorityMuted));
+      localStorage.setItem(PRIORITY_DEL_KEY, JSON.stringify(priorityRemoved));
+      localStorage.setItem(PRIORITY_META_KEY, JSON.stringify(priorityMeta));
+    } catch (e) {}
+  }
+  function pushPriorityFlags() {
     if (!hubSync || hubSync.status() !== 'on') return;
     hubSync.put('priorityHidden', priorityHidden);
+    hubSync.put('priorityMuted', priorityMuted);
+    hubSync.put('priorityRemoved', priorityRemoved);
   }
-  function isPriorityHidden(id) {
-    const e = priorityHidden && priorityHidden[String(id)];
+  function isPriorityFlag(map, id) {
+    const e = map && map[String(id)];
     return !!(e && e.v);
   }
-  function setPriorityHidden(id, on) {
+  function isPriorityDone(id) { return isPriorityFlag(priorityHidden, id); }
+  function isPriorityMuted(id) { return isPriorityFlag(priorityMuted, id); }
+  function isPriorityRemoved(id) { return isPriorityFlag(priorityRemoved, id); }
+  function isPriorityActive(id) { return !isPriorityDone(id) && !isPriorityMuted(id) && !isPriorityRemoved(id); }
+
+  /* 상태 값 — { id: { v: 0|1, t: 시각 } }. dsync 'hub' 앱의 priorityHidden(done)·priorityMuted·priorityRemoved 키로
+     폰·PC가 합쳐진다. 세 키 모두 같은 시각 t로 함께 적어 마지막 조작이 이긴다. */
+  function setPriorityStatus(id, status) {
     const t = Date.now();
-    if (window.DSync) {
-      priorityHidden = DSync.setFlag(priorityHidden, id, on, t);
-    } else {
-      priorityHidden = Object.assign({}, priorityHidden, { [String(id)]: { v: on ? 1 : 0, t: t } });
+    const apply = (map, on) => (window.DSync ? DSync.setFlag(map, id, on, t) : Object.assign({}, map, { [String(id)]: { v: on ? 1 : 0, t: t } }));
+    priorityHidden = apply(priorityHidden, status === 'done');
+    priorityMuted = apply(priorityMuted, status === 'muted');
+    priorityRemoved = apply(priorityRemoved, status === 'removed');
+    if (status === 'removed') {
+      const it = priorityItems().find((x) => String(x.id) === String(id));
+      if (it) priorityMeta[String(id)] = { title: it.title || '', kind: it.kind || 'review', note: it.note || '', removedAt: t };
     }
-    savePriorityHidden();
-    pushPriorityHidden();
+    savePriorityFlags();
+    pushPriorityFlags();
+  }
+
+  function syncPriorityFlagKey(key, value) {
+    const remote = value && typeof value === 'object' ? value : {};
+    const local = priorityMapOf(key);
+    const merged = window.DSync ? DSync.mergeFlags(local, remote) : remote;
+    if (!DSync.sameJSON(merged, local)) {
+      if (key === 'priorityMuted') priorityMuted = merged;
+      else if (key === 'priorityRemoved') priorityRemoved = merged;
+      else priorityHidden = merged;
+      savePriorityFlags();
+      renderPriority();
+      renderArchive();
+      renderTrash();
+    }
+    if (!DSync.sameJSON(merged, remote)) hubSync.put(key, merged);
   }
 
   /* 오늘(KST)과 기한 날짜의 차이 — 오늘 0, 내일 1, 지남 -1 */
@@ -776,7 +860,7 @@
   function renderPriority() {
     const sec = $('#priority');
     if (!sec) return;
-    const items = priority && Array.isArray(priority.items) ? priority.items : [];
+    const items = priorityItems();
     if (!items.length) { sec.hidden = true; return; }
     sec.hidden = false;
 
@@ -787,8 +871,7 @@
       if (ua !== ub) return ua - ub;
       return (kindRank[a.kind] == null ? 9 : kindRank[a.kind]) - (kindRank[b.kind] == null ? 9 : kindRank[b.kind]);
     });
-    const visible = sorted.filter((it) => !isPriorityHidden(it.id));
-    const hiddenCount = sorted.length - visible.length;
+    const visible = sorted.filter((it) => isPriorityActive(it.id));
 
     $('#priorityCount').textContent = String(visible.length);
     const updated = priority && priority.updated ? fmtUpdated(priority.updated) : '';
@@ -800,8 +883,9 @@
       const due = priorityDueText(it.due);
       const link = it.link
         ? `<a class="p-link" href="${esc(it.link)}">${esc(it.linkLabel || '열기')} →</a>` : '';
+      const iid = esc(it.id || '');
       return `
-        <li class="p-item" data-kind="${kind}" data-id="${esc(it.id || '')}">
+        <li class="p-item" data-kind="${kind}" data-id="${iid}">
           <span class="p-kind">${esc(PRIORITY_KINDS[kind])}</span>
           <div class="p-main">
             <p class="p-title">${esc(it.title || '')}</p>
@@ -811,43 +895,27 @@
             ${due ? `<span class="p-due${diff !== null && diff <= 1 ? ' is-urgent' : ''}">${esc(due)}</span>` : ''}
             ${link}
           </div>
-          <button class="p-done" type="button" data-priority-done="${esc(it.id || '')}" aria-label="${esc((it.title || '항목') + ' 완료(숨김)')}" title="완료 처리하고 목록에서 숨기기">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>완료</span>
-          </button>
+          <div class="p-act">
+            <button class="p-done" type="button" data-priority-done="${iid}" aria-label="${esc((it.title || '항목') + ' 완료·보관함으로 옮기기')}" title="완료 처리하고 완료·보관함으로 옮기기">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>완료</span>
+            </button>
+            <button class="p-more" type="button" data-priority-more="${iid}" aria-label="${esc((it.title || '항목') + ' 관리')}" title="관리 — 완료·접기 · 숨기기 · 삭제">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>
+            </button>
+          </div>
         </li>`;
-    }).join('') : '<li class="p-empty">표시할 우선 처리 항목이 없습니다. 모두 완료했습니다.</li>';
-
-    const foot = $('#priorityFoot');
-    if (foot) {
-      foot.hidden = hiddenCount === 0;
-      const rb = $('#priorityRestore');
-      if (rb) rb.textContent = `숨긴 항목 ${hiddenCount}개 복원`;
-    }
+    }).join('') : '<li class="p-empty">표시할 우선 처리 항목이 없습니다. 완료·숨김·삭제한 항목은 보관함이나 숨김·삭제 관리에서 되돌릴 수 있습니다.</li>';
 
     sec.classList.toggle('collapsed', !priorityOpen);
     const btn = $('#priorityToggle');
     if (btn) btn.setAttribute('aria-expanded', String(priorityOpen));
   }
 
-  function restorePriorityHidden() {
-    const t = Date.now();
-    Object.keys(priorityHidden).forEach((id) => {
-      if (priorityHidden[id] && priorityHidden[id].v) {
-        if (window.DSync) priorityHidden = DSync.setFlag(priorityHidden, id, false, t);
-        else priorityHidden[id] = { v: 0, t: t };
-      }
-    });
-    savePriorityHidden();
-    pushPriorityHidden();
-    renderPriority();
-    toast('숨긴 항목을 되살렸습니다');
-  }
-
   function loadPriority() {
     if (location.protocol === 'file:') return;
     fetch(PRIORITY_FILE, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
-      .then((data) => { priority = data; renderPriority(); })
+      .then((data) => { priority = data; renderPriority(); renderArchive(); renderTrash(); })
       .catch(() => { /* 파일이 없거나 오프라인이면 섹션을 숨긴다 */ });
   }
 
@@ -863,17 +931,398 @@
   const priorityList = $('#priorityList');
   if (priorityList) {
     priorityList.addEventListener('click', (ev) => {
+      const more = ev.target.closest('button[data-priority-more]');
+      if (more) { openItemDlg('priority', more.getAttribute('data-priority-more')); return; }
       const btn = ev.target.closest('button[data-priority-done]');
       if (!btn) return;
       const id = btn.getAttribute('data-priority-done');
       if (!id) return;
-      setPriorityHidden(id, true);
+      setPriorityStatus(id, 'done');
       renderPriority();
-      toast('완료 처리했습니다');
+      renderArchive();
+      renderTrash();
+      toast('완료·보관함으로 옮겼습니다');
     });
   }
-  const priorityRestore = $('#priorityRestore');
-  if (priorityRestore) priorityRestore.addEventListener('click', restorePriorityHidden);
+
+  /* ---------- 완료·보관함 (접은 사이트 · 완료한 우선 처리 항목) ---------- */
+  const ARCHIVE_KEY = 'newrang-hub-archive-open';
+  let archiveOpen = false;
+  try { archiveOpen = localStorage.getItem(ARCHIVE_KEY) === '1'; } catch (e) {}
+
+  function sortedPriorityItems() {
+    const kindRank = { deadline: 0, interview: 1, confirm: 2, check: 3, review: 4 };
+    return priorityItems().slice().sort((a, b) => {
+      const da = priorityDayDiff(a.due), db = priorityDayDiff(b.due);
+      const ua = da === null ? 9999 : da, ub = db === null ? 9999 : db;
+      if (ua !== ub) return ua - ub;
+      return (kindRank[a.kind] == null ? 9 : kindRank[a.kind]) - (kindRank[b.kind] == null ? 9 : kindRank[b.kind]);
+    });
+  }
+
+  function archiveItems() {
+    const out = [];
+    state.sites.filter((s) => s.folded && !s.hidden).forEach((s) => {
+      out.push({ type: 'site', id: s.id, title: s.name, sub: prettyUrl(s.url) });
+    });
+    sortedPriorityItems().filter((it) => isPriorityDone(it.id)).forEach((it) => {
+      out.push({
+        type: 'priority',
+        id: String(it.id || ''),
+        title: it.title || '',
+        sub: (PRIORITY_KINDS[it.kind] || '우선 처리') + (it.note ? ' · ' + it.note : '')
+      });
+    });
+    return out;
+  }
+
+  function renderArchive() {
+    const sec = $('#archive');
+    if (!sec) return;
+    const list = archiveItems();
+    sec.hidden = list.length === 0;
+    const countEl = $('#archiveCount');
+    if (countEl) countEl.textContent = String(list.length);
+    const sub = $('#archiveSub');
+    if (sub) {
+      const nSite = list.filter((x) => x.type === 'site').length;
+      const nPri = list.length - nSite;
+      const parts = [];
+      if (nSite) parts.push('사이트 ' + nSite);
+      if (nPri) parts.push('우선 처리 ' + nPri);
+      sub.textContent = parts.join(' · ');
+    }
+    const listEl = $('#archiveList');
+    if (listEl) {
+      listEl.innerHTML = list.map((it) => `
+        <li class="a-item" data-archive-type="${it.type}" data-archive-id="${esc(it.id)}">
+          <span class="a-kind">${it.type === 'site' ? '사이트' : '우선 처리'}</span>
+          <div class="a-main">
+            <p class="a-title">${esc(it.title)}</p>
+            ${it.sub ? `<p class="a-note">${esc(it.sub)}</p>` : ''}
+          </div>
+          <button class="a-restore" type="button" data-archive-restore aria-label="${esc(it.title)} 되돌리기">되돌리기</button>
+        </li>`).join('');
+    }
+    const body = $('#archiveBody');
+    if (body) body.hidden = !archiveOpen;
+    sec.classList.toggle('open', archiveOpen);
+    const btn = $('#archiveToggle');
+    if (btn) btn.setAttribute('aria-expanded', String(archiveOpen));
+  }
+
+  const archiveToggle = $('#archiveToggle');
+  if (archiveToggle) {
+    archiveToggle.addEventListener('click', () => {
+      archiveOpen = !archiveOpen;
+      try { localStorage.setItem(ARCHIVE_KEY, archiveOpen ? '1' : '0'); } catch (e) {}
+      renderArchive();
+    });
+  }
+
+  const archiveList = $('#archiveList');
+  if (archiveList) {
+    archiveList.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-archive-restore]');
+      if (!btn) return;
+      const li = btn.closest('.a-item');
+      if (!li) return;
+      const type = li.dataset.archiveType, id = li.dataset.archiveId;
+      if (type === 'site') {
+        const s = state.sites.find((x) => x.id === id);
+        if (!s) return;
+        s.folded = false;
+        s.foldedAt = '';
+        save(); render(); renderArchive(); renderTrash();
+        toast('기본 목록으로 되돌렸습니다');
+      } else {
+        setPriorityStatus(id, 'active');
+        renderPriority(); renderArchive(); renderTrash();
+        toast('우선 처리 항목으로 되돌렸습니다');
+      }
+    });
+  }
+
+  /* ---------- 숨긴·삭제 항목 관리 ---------- */
+  function deletedSitesList() {
+    const out = [];
+    const seen = new Set();
+    state.removed.forEach((url) => {
+      if (seen.has(url)) return;
+      seen.add(url);
+      const d = DEFAULT_SITES.find((x) => x.url === url);
+      out.push({ url, name: d ? d.name : nameByUrl(url), sub: prettyUrl(url) });
+    });
+    (state.removedCustom || []).forEach((x) => {
+      if (seen.has(x.url)) return;
+      seen.add(x.url);
+      out.push({ url: x.url, name: x.name, sub: prettyUrl(x.url) });
+    });
+    return out;
+  }
+
+  function trashCounts() {
+    const hiddenSites = state.sites.filter((s) => s.hidden);
+    const deletedSites = deletedSitesList();
+    const muted = priorityItems().filter((it) => isPriorityMuted(it.id));
+    const removed = priorityItems().filter((it) => isPriorityRemoved(it.id));
+    return { hiddenSites, deletedSites, muted, removed, total: hiddenSites.length + deletedSites.length + muted.length + removed.length };
+  }
+
+  function trashRowHTML(title, sub, act, key, btnLabel) {
+    return `
+      <div class="t-row">
+        <div class="t-main">
+          <p class="t-title">${esc(title)}</p>
+          ${sub ? `<p class="t-sub">${esc(sub)}</p>` : ''}
+        </div>
+        <button class="t-btn" type="button" data-trash-act="${act}" data-key="${esc(key)}">${btnLabel}</button>
+      </div>`;
+  }
+  function trashSectionHTML(title, rows) {
+    if (!rows.length) return '';
+    return `<section class="trash-sec">
+      <div class="trash-sec-head"><h3 class="trash-sec-title">${esc(title)}</h3><span class="trash-sec-count">${rows.length}</span></div>
+      ${rows.join('')}
+    </section>`;
+  }
+
+  function removedPriorityList() {
+    const out = [];
+    const seen = new Set();
+    priorityItems().filter((it) => isPriorityRemoved(it.id)).forEach((it) => {
+      seen.add(String(it.id));
+      out.push(it);
+    });
+    Object.keys(priorityRemoved).forEach((id) => {
+      const e = priorityRemoved[id];
+      if (!e || !e.v || seen.has(String(id))) return;
+      const m = priorityMeta[id] || {};
+      out.push({ id: id, title: m.title || id, kind: m.kind || 'review', note: m.note || '' });
+    });
+    return out;
+  }
+
+  function renderTrash() {
+    const c = trashCounts();
+    const removedP = removedPriorityList();
+    const total = c.hiddenSites.length + c.deletedSites.length + c.muted.length + removedP.length;
+    const countEl = $('#trashCount');
+    if (countEl) countEl.textContent = String(total);
+    const mc = $('#manageTrashCount');
+    if (mc) mc.textContent = total ? String(total) : '';
+    const list = $('#trashList');
+    if (!list) return;
+    const secs = [
+      trashSectionHTML('숨긴 사이트', c.hiddenSites.map((s) => trashRowHTML(s.name, prettyUrl(s.url), 'show-site', s.id, '표시'))),
+      trashSectionHTML('삭제한 사이트', c.deletedSites.map((d) => trashRowHTML(d.name, d.sub, 'restore-site', d.url, '되돌리기'))),
+      trashSectionHTML('숨긴 우선 처리', c.muted.map((it) => trashRowHTML(it.title || '', PRIORITY_KINDS[it.kind] || '', 'show-priority', it.id, '표시'))),
+      trashSectionHTML('삭제한 우선 처리', removedP.map((it) => trashRowHTML(it.title || '', PRIORITY_KINDS[it.kind] || '', 'restore-priority', it.id, '되돌리기')))
+    ];
+    list.innerHTML = secs.filter(Boolean).join('') || '<p class="trash-empty">숨기거나 삭제한 항목이 없습니다.</p>';
+  }
+
+  function restoreDeletedSite(url) {
+    let restored = false;
+    if (state.removed.includes(url)) {
+      state.removed = state.removed.filter((u) => u !== url);
+      const d = DEFAULT_SITES.find((x) => x.url === url);
+      if (d && !state.sites.some((s) => s.url === d.url)) {
+        const c = clone(d);
+        c.hidden = false; c.folded = false; c.foldedAt = '';
+        const di = DEFAULT_SITES.findIndex((x) => x.url === url);
+        let pos = 0;
+        if (di > 0) {
+          pos = state.sites.length;
+          for (let i = di - 1; i >= 0; i--) {
+            const at = state.sites.findIndex((s) => s.url === DEFAULT_SITES[i].url);
+            if (at >= 0) { pos = at + 1; break; }
+          }
+        }
+        state.sites.splice(pos, 0, c);
+        restored = true;
+      }
+    }
+    const ci = (state.removedCustom || []).findIndex((x) => x.url === url);
+    if (ci >= 0) {
+      const c = state.removedCustom.splice(ci, 1)[0];
+      if (!state.sites.some((s) => s.url === c.url)) {
+        state.sites.push({ id: c.id || uid(), name: c.name, url: c.url, desc: c.desc || '', locked: !!c.locked, hidden: false, folded: false, foldedAt: '', custom: true });
+      }
+      restored = true;
+    }
+    return restored;
+  }
+
+  function deleteSite(s) {
+    state.sites = state.sites.filter((x) => x.id !== s.id);
+    if (DEFAULT_SITES.some((d) => d.url === s.url)) {
+      if (!state.removed.includes(s.url)) state.removed.push(s.url);
+    } else if (!(state.removedCustom || []).some((x) => x.url === s.url)) {
+      state.removedCustom = state.removedCustom || [];
+      state.removedCustom.push({ id: s.id, name: s.name, url: s.url, desc: s.desc || '', locked: !!s.locked, custom: true, deletedAt: new Date().toISOString() });
+    }
+    save();
+    render();
+    renderArchive();
+    renderTrash();
+  }
+
+  const trashDlg = $('#trashDlg');
+  function openTrash() {
+    renderTrash();
+    if (trashDlg && !trashDlg.open) trashDlg.showModal();
+  }
+  const trashBtn = $('#trashBtn');
+  if (trashBtn) trashBtn.addEventListener('click', openTrash);
+  const manageTrashBtn = $('#manageTrashBtn');
+  if (manageTrashBtn) manageTrashBtn.addEventListener('click', () => {
+    if (manageDlg && manageDlg.open) manageDlg.close();
+    openTrash();
+  });
+  const trashList = $('#trashList');
+  if (trashList) {
+    trashList.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-trash-act]');
+      if (!btn) return;
+      const act = btn.dataset.trashAct, key = btn.dataset.key;
+      if (act === 'show-site') {
+        const s = state.sites.find((x) => x.id === key);
+        if (!s) return;
+        s.hidden = false;
+        save(); render(); renderArchive(); renderTrash();
+        toast('사이트를 다시 표시했습니다');
+      } else if (act === 'restore-site') {
+        if (restoreDeletedSite(key)) {
+          save(); render(); renderArchive(); renderTrash();
+          toast('삭제한 사이트를 되돌렸습니다');
+        }
+      } else if (act === 'show-priority' || act === 'restore-priority') {
+        setPriorityStatus(key, 'active');
+        renderPriority(); renderArchive(); renderTrash();
+        toast(act === 'show-priority' ? '우선 처리 항목을 다시 표시했습니다' : '삭제한 우선 처리 항목을 되돌렸습니다');
+      }
+    });
+  }
+
+  /* ---------- 카드·우선 처리 항목 관리 (완료·접기 · 숨기기 · 삭제) ---------- */
+  const itemDlg = $('#itemDlg');
+  let itemTarget = null;
+
+  function resetItemView() {
+    const acts = $('#itemActions'), conf = $('#itemConfirm'), foot = $('#itemDlgFoot');
+    if (acts) acts.hidden = false;
+    if (conf) conf.hidden = true;
+    if (foot) foot.hidden = false;
+  }
+
+  function openItemDlg(type, id) {
+    if (!itemDlg) return;
+    let name = '', desc = '', kindLabel = '', confirmText = '';
+    if (type === 'site') {
+      const s = state.sites.find((x) => x.id === id);
+      if (!s) return;
+      itemTarget = { type: 'site', id: s.id };
+      kindLabel = '사이트';
+      name = s.name;
+      desc = s.desc || prettyUrl(s.url);
+      confirmText = `"${s.name}"을(를) 목록에서 삭제할까요? 숨긴·삭제 항목 관리에서 언제든지 되돌릴 수 있습니다.`;
+    } else {
+      const it = priorityItems().find((x) => String(x.id) === String(id));
+      if (!it) return;
+      itemTarget = { type: 'priority', id: String(it.id) };
+      kindLabel = '우선 처리 · ' + (PRIORITY_KINDS[it.kind] || '검토');
+      name = it.title || '';
+      desc = it.note || priorityDueText(it.due) || '';
+      confirmText = `"${it.title || '항목'}"을(를) 우선 처리 목록에서 삭제할까요? 숨긴·삭제 항목 관리에서 되돌릴 수 있습니다.`;
+    }
+    $('#itemDlgKind').textContent = kindLabel;
+    $('#itemDlgName').textContent = name;
+    const descEl = $('#itemDlgDesc');
+    descEl.textContent = desc;
+    descEl.hidden = !desc;
+    $('#itemConfirmDesc').textContent = confirmText;
+    resetItemView();
+    if (!itemDlg.open) itemDlg.showModal();
+  }
+
+  function foldTarget() {
+    if (!itemTarget) return;
+    if (itemTarget.type === 'site') {
+      const s = state.sites.find((x) => x.id === itemTarget.id);
+      if (!s) return;
+      s.folded = true; s.hidden = false; s.foldedAt = new Date().toISOString();
+      save(); render(); renderArchive(); renderTrash();
+    } else {
+      setPriorityStatus(itemTarget.id, 'done');
+      renderPriority(); renderArchive(); renderTrash();
+    }
+    if (itemDlg.open) itemDlg.close();
+    toast('완료·보관함으로 옮겼습니다');
+  }
+
+  function hideTarget() {
+    if (!itemTarget) return;
+    if (itemTarget.type === 'site') {
+      const s = state.sites.find((x) => x.id === itemTarget.id);
+      if (!s) return;
+      s.hidden = true; s.folded = false; s.foldedAt = '';
+      save(); render(); renderArchive(); renderTrash();
+    } else {
+      setPriorityStatus(itemTarget.id, 'muted');
+      renderPriority(); renderArchive(); renderTrash();
+    }
+    if (itemDlg.open) itemDlg.close();
+    toast('숨겼습니다. 숨김·삭제 관리에서 다시 표시할 수 있습니다');
+  }
+
+  const itemActions = $('#itemActions');
+  if (itemActions) {
+    itemActions.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-item-act]');
+      if (!btn || !itemTarget) return;
+      const act = btn.dataset.itemAct;
+      if (act === 'delete') {
+        $('#itemActions').hidden = true;
+        $('#itemConfirm').hidden = false;
+        $('#itemDlgFoot').hidden = true;
+        return;
+      }
+      if (act === 'fold') foldTarget();
+      else if (act === 'hide') hideTarget();
+    });
+  }
+  const itemConfirmCancel = $('#itemConfirmCancel');
+  if (itemConfirmCancel) itemConfirmCancel.addEventListener('click', resetItemView);
+  const itemConfirmYes = $('#itemConfirmYes');
+  if (itemConfirmYes) {
+    itemConfirmYes.addEventListener('click', () => {
+      if (!itemTarget) return;
+      if (itemTarget.type === 'site') {
+        const s = state.sites.find((x) => x.id === itemTarget.id);
+        if (s) deleteSite(s);
+      } else {
+        setPriorityStatus(itemTarget.id, 'removed');
+        renderPriority(); renderArchive(); renderTrash();
+      }
+      if (itemDlg.open) itemDlg.close();
+      toast('삭제했습니다. 숨김·삭제 관리에서 되돌릴 수 있습니다');
+    });
+  }
+  if (itemDlg) {
+    itemDlg.addEventListener('close', () => { itemTarget = null; resetItemView(); });
+    /* 폰에서는 아래로 밀어 닫기 */
+    let swX = 0, swY = 0;
+    itemDlg.addEventListener('touchstart', (ev) => {
+      if (ev.touches.length === 1) { swX = ev.touches[0].clientX; swY = ev.touches[0].clientY; }
+    }, { passive: true });
+    itemDlg.addEventListener('touchend', (ev) => {
+      if (!ev.changedTouches.length) return;
+      const dx = ev.changedTouches[0].clientX - swX, dy = ev.changedTouches[0].clientY - swY;
+      const body = itemDlg.querySelector('.dlg-body');
+      if (dy > 70 && Math.abs(dx) < 60 && (!body || body.scrollTop <= 0)) itemDlg.close();
+    }, { passive: true });
+  }
 
   /* 카드 안 바로가기 칩 — 여러 AI에게 함께 시킨 사이트는 3안(최종·지과장·뮤대리·피클)을,
      나머지는 서브 페이지로 한 번에 갈 수 있게 한다. 카드 본체를 누르면 메인으로 열린다. */
@@ -953,7 +1402,7 @@
     $('#empty').hidden = list.length > 0;
     $('#sites').classList.toggle('is-editing', editing);
 
-    const total = state.sites.filter((s) => !s.hidden).length;
+    const total = state.sites.filter((s) => !s.hidden && !s.folded).length;
     $('#hubSub').textContent = `사이트 ${total}곳`;
     $('#footCount').textContent = `사이트 ${total}곳`;
     document.body.dataset.count = String(total);
@@ -968,6 +1417,8 @@
     const note = $('#statsNote');
     if (note) note.textContent = serverStats ? 'PC·모바일 합산' : '이 기기 기록';
     if (note) note.title = serverStats ? 'Supabase에 쌓인 PC·모바일 클릭 합산' : 'Supabase 연동 전에는 이 브라우저에서 연 횟수만 셉니다';
+    renderArchive();
+    renderTrash();
   }
 
   /* 순서가 바뀔 때 카드가 제자리에서 미끄러지듯 이동한다(FLIP). */
@@ -1112,13 +1563,10 @@
   $('#deleteBtn').addEventListener('click', () => {
     const s = state.sites.find((x) => x.id === editingId);
     if (!s) return;
-    if (!window.confirm(`"${s.name}"을(를) 목록에서 삭제할까요?\n언제든지 '기본 목록으로 되돌리기'로 복구할 수 있습니다.`)) return;
-    state.sites = state.sites.filter((x) => x.id !== editingId);
-    if (!state.removed.includes(s.url)) state.removed.push(s.url);
-    save();
-    render();
+    if (!window.confirm(`"${s.name}"을(를) 목록에서 삭제할까요?\n숨긴·삭제 항목 관리에서 언제든지 되돌릴 수 있습니다.`)) return;
+    deleteSite(s);
     editDlg.close();
-    toast('삭제했습니다');
+    toast('삭제했습니다. 숨긴·삭제 관리에서 되돌릴 수 있습니다');
   });
 
   /* ---------- manage dialog ---------- */
@@ -1130,9 +1578,9 @@
     $('#fHubTitle').value = state.title;
 
     $('#manageList').innerHTML = state.sites.map((s, i) => `
-      <div class="m-row" data-id="${esc(s.id)}" data-hidden="${!!s.hidden}">
+      <div class="m-row" data-id="${esc(s.id)}" data-hidden="${!!s.hidden || !!s.folded}">
         <div class="m-main">
-          <div class="m-name">${esc(s.name)}${s.hidden ? '<span class="m-hidden">숨김</span>' : ''}</div>
+          <div class="m-name">${esc(s.name)}${s.hidden ? '<span class="m-hidden">숨김</span>' : ''}${s.folded ? '<span class="m-hidden">보관함</span>' : ''}</div>
           ${isGitHubHost(s.url) ? '' : `<div class="m-url">${esc(prettyUrl(s.url))}</div>`}
         </div>
         <div class="m-actions">
@@ -1174,7 +1622,13 @@
       openEdit(id);
       return;
     } else if (act === 'hide') {
-      state.sites[idx].hidden = !state.sites[idx].hidden;
+      if (state.sites[idx].hidden) {
+        state.sites[idx].hidden = false;
+      } else {
+        state.sites[idx].hidden = true;
+        state.sites[idx].folded = false;
+        state.sites[idx].foldedAt = '';
+      }
     } else {
       return;
     }
@@ -1247,6 +1701,12 @@
   }
 
   $('#sites').addEventListener('click', (ev) => {
+    const more = ev.target.closest('button[data-site-more]');
+    if (more) {
+      ev.preventDefault();
+      openItemDlg('site', more.getAttribute('data-site-more'));
+      return;
+    }
     const btn = ev.target.closest('button[data-move]');
     if (!btn) return;
     ev.preventDefault();
@@ -1344,7 +1804,7 @@
   function commitOrder() {
     const domIds = [...document.querySelectorAll('#sites .card')].map((c) => c.dataset.id);
     const visiblePos = [];
-    state.sites.forEach((s, i) => { if (!s.hidden) visiblePos.push(i); });
+    state.sites.forEach((s, i) => { if (!s.hidden && !s.folded) visiblePos.push(i); });
     if (domIds.length !== visiblePos.length) return false;
     const byId = new Map(state.sites.map((s) => [s.id, s]));
     const next = state.sites.slice();
@@ -1524,7 +1984,7 @@
     const rows = [];
     state.sites.forEach((s) => {
       seen.add(s.url);
-      rows.push({ url: s.url, name: s.name, tag: s.hidden ? '숨김' : '', st: statFor(s), order: rows.length });
+      rows.push({ url: s.url, name: s.name, tag: s.hidden ? '숨김' : (s.folded ? '보관' : ''), st: statFor(s), order: rows.length });
     });
     EXTRA_LINKS.forEach((x) => {
       if (seen.has(x.url)) return;
@@ -1888,6 +2348,8 @@
   applyTitle();
   applyTheme(document.documentElement.dataset.theme);
   render();
+  renderArchive();
+  renderTrash();
   renderUrls();
   loadPriority();
   loadCollab();

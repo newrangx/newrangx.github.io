@@ -17,7 +17,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/hub.css?v=19">
+<link rel="stylesheet" href="assets/hub.css?v=20">
 </head>
 <body>
 
@@ -50,7 +50,7 @@
   <p class="updated">
     <span class="u-dot" aria-hidden="true"></span>
     <span>최종 업데이트</span>
-    <time id="updatedAt" datetime="2026-12-21T01:27+09:00">2026.12.21 01:27</time>
+    <time id="updatedAt" datetime="2026-12-22T22:37+09:00">2026.12.22 22:37</time>
   </p>
 
   <!-- 우선 처리 · 컨펌·검토 필요 (data/priority.json) -->
@@ -66,15 +66,12 @@
     </div>
     <div class="priority-body" id="priorityBody">
       <ul class="priority-list" id="priorityList"></ul>
-      <div class="priority-foot" id="priorityFoot" hidden>
-        <button class="p-restore" id="priorityRestore" type="button">숨긴 항목 복원</button>
-      </div>
     </div>
   </section>
 
   <section class="intro" id="intro">
     <span class="intro-dot" aria-hidden="true"></span>
-    <p>카드를 누르면 <b>이 창에서</b> 열립니다. <b>뒤로 가기</b>(폰은 오른쪽으로 밀기) 한 번이면 돌아옵니다. 순서는 <b>순서 편집</b>에서 카드를 <b>길게 눌러 끌면</b> 바로 바뀝니다.</p>
+    <p>카드를 누르면 <b>이 창에서</b> 열립니다. <b>뒤로 가기</b>(폰은 오른쪽으로 밀기) 한 번이면 돌아옵니다. 순서는 <b>순서 편집</b>에서 카드를 <b>길게 눌러 끌면</b> 바로 바뀌고, 카드의 <b>⋯</b> 버튼으로 <b>완료·접기</b>·<b>숨기기</b>·<b>삭제</b>를 할 수 있습니다.</p>
     <button class="intro-close" id="introClose" type="button" aria-label="안내 닫기">
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -102,9 +99,25 @@
   <div class="empty" id="empty" hidden>
     <div class="empty-mark">🔍</div>
     <p class="empty-title">조건에 맞는 사이트가 없습니다</p>
-    <p class="empty-desc">검색어를 지우면 전체 목록이 나옵니다.</p>
+    <p class="empty-desc">검색어를 지우거나 보관함·숨김 목록에서 되돌릴 수 있습니다.</p>
     <button class="btn" id="emptyReset" type="button">검색 지우기</button>
   </div>
+
+  <!-- 완료·보관함 (접은 사이트 · 완료한 우선 처리 항목) -->
+  <section class="archive" id="archive" aria-label="완료·보관함" hidden>
+    <div class="archive-head">
+      <button class="archive-toggle" id="archiveToggle" type="button" aria-expanded="false" aria-controls="archiveBody">
+        <svg class="a-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1.5"/><path d="M6 9v9.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/></svg>
+        <span class="archive-title">완료·보관함</span>
+        <span class="archive-count num" id="archiveCount">0</span>
+        <span class="archive-sub" id="archiveSub"></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="archive-body" id="archiveBody" hidden>
+      <ul class="archive-list" id="archiveList"></ul>
+    </div>
+  </section>
 
   <section class="quick" aria-label="글반장 바로가기">
     <span class="q-label">글반장</span>
@@ -165,6 +178,11 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
       <span>클릭 통계</span>
       <span class="foot-stat-note" id="statsNote">이 기기 기록</span>
+    </button>
+    <button class="foot-stat" id="trashBtn" type="button" title="숨기거나 삭제한 항목 되돌리기">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M6.5 7l.8 11.5A1.5 1.5 0 0 0 8.8 20h6.4a1.5 1.5 0 0 0 1.5-1.5L17.5 7"/></svg>
+      <span>숨김·삭제 관리</span>
+      <span class="foot-count" id="trashCount">0</span>
     </button>
     <div class="spacer"></div>
     <span class="foot-note">홈 화면에 추가하면 앱처럼 열립니다</span>
@@ -236,7 +254,8 @@
 
     <div class="manage-list" id="manageList"></div>
 
-    <p class="field-hint manage-note">순서는 위아래 화살표로 바꿉니다. 숨긴 사이트는 메인 화면에 나오지 않습니다. 변경 내용은 이 브라우저에만 저장됩니다.</p>
+    <p class="field-hint manage-note">순서는 위아래 화살표로 바꿉니다. 숨긴 사이트는 메인 화면에 나오지 않습니다. 변경 내용은 폰·PC에 동기화됩니다.</p>
+    <button class="manage-trash-btn" id="manageTrashBtn" type="button">숨긴·삭제 항목 관리 <span id="manageTrashCount"></span> →</button>
 
     <div class="backup-row">
       <div class="backup-text">
@@ -258,6 +277,64 @@
 </dialog>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- 카드·우선 처리 항목 관리 (완료·접기 · 숨기기 · 삭제) -->
+<dialog id="itemDlg" class="sheet-dlg" aria-labelledby="itemDlgTitle">
+  <div class="dlg-head">
+    <h2 id="itemDlgTitle">항목 관리</h2>
+    <button class="icon-btn sm" type="button" data-close aria-label="닫기">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body">
+    <div class="item-dlg-target">
+      <span class="item-dlg-kind" id="itemDlgKind">사이트</span>
+      <p class="item-dlg-name" id="itemDlgName"></p>
+      <p class="item-dlg-desc" id="itemDlgDesc"></p>
+    </div>
+    <div class="item-actions" id="itemActions">
+      <button class="item-act" type="button" data-item-act="fold">
+        <span class="ia-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1.5"/><path d="M6 9v9.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/></svg></span>
+        <span class="ia-main"><span class="ia-title">완료·접기</span><span class="ia-sub">기본 화면에서 빼고 완료·보관함으로 모읍니다</span></span>
+      </button>
+      <button class="item-act" type="button" data-item-act="hide">
+        <span class="ia-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 12S7 5.5 12 5.5 20.5 12 20.5 12 17 18.5 12 18.5 3.5 12 3.5 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4.5 19.5 19.5 4.5"/></svg></span>
+        <span class="ia-main"><span class="ia-title">숨기기</span><span class="ia-sub">화면에서 감춥니다. 숨김·삭제 관리에서 다시 표시할 수 있습니다</span></span>
+      </button>
+      <button class="item-act danger" type="button" data-item-act="delete">
+        <span class="ia-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M6.5 7l.8 11.5A1.5 1.5 0 0 0 8.8 20h6.4a1.5 1.5 0 0 0 1.5-1.5L17.5 7"/><path d="M10 11v5M14 11v5"/></svg></span>
+        <span class="ia-main"><span class="ia-title">삭제하기</span><span class="ia-sub">목록에서 지웁니다. 숨김·삭제 관리에서 되돌릴 수 있습니다</span></span>
+      </button>
+    </div>
+    <div class="item-confirm" id="itemConfirm" hidden>
+      <p class="ic-title">삭제할까요?</p>
+      <p class="ic-desc" id="itemConfirmDesc"></p>
+      <div class="ic-foot">
+        <button class="btn ghost" type="button" id="itemConfirmCancel">취소</button>
+        <button class="btn danger solid" type="button" id="itemConfirmYes">삭제하기</button>
+      </div>
+    </div>
+  </div>
+  <div class="dlg-foot" id="itemDlgFoot">
+    <div class="spacer"></div>
+    <button class="btn ghost" type="button" data-close>닫기</button>
+  </div>
+</dialog>
+
+<!-- 숨긴·삭제 항목 관리 -->
+<dialog id="trashDlg" aria-labelledby="trashTitle">
+  <div class="dlg-head">
+    <h2 id="trashTitle">숨긴·삭제 항목 관리</h2>
+  </div>
+  <div class="dlg-body">
+    <p class="trash-note">숨기거나 삭제한 사이트와 우선 처리 항목이 여기 모입니다. 되돌리면 목록에 다시 나타납니다.</p>
+    <div class="trash-list" id="trashList"></div>
+  </div>
+  <div class="dlg-foot">
+    <div class="spacer"></div>
+    <button class="btn" type="button" data-close>닫기</button>
+  </div>
+</dialog>
 
 <!-- 클릭 통계 -->
 <dialog id="statsDlg" aria-labelledby="statsTitle">
@@ -283,6 +360,6 @@
 </dialog>
 
 <script src="dsync.js?v=1"></script>
-<script src="assets/hub.js?v=35"></script>
+<script src="assets/hub.js?v=36"></script>
 </body>
 </html>
