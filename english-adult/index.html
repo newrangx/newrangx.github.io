@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뉴랑 전화영어 — Pickle English Call</title>
+<meta name="description" content="피클이 실제 음성 전화로 성인 실전 영어 회화를 진행하고, 이 앱에서 트랙 예습·전화 설정·교정 리포트·표현 노트·출석률을 관리하는 성인 전용 전화영어 허브">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141A" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="뉴랑 전화영어">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/adult.css?v=1">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 4.5h3.2l1.6 4-2 1.5a11 11 0 0 0 5.7 5.7l1.5-2 4 1.6V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 6 1.5 1.5 0 0 1 5 4.5Z"/></svg>
+      </span>
+      <div>
+        <h1>뉴랑 전화영어</h1>
+        <p class="brand-sub">Pickle English Call · 성인 실전 회화</p>
+      </div>
+    </div>
+    <nav class="navtabs" id="navtabs" role="tablist" aria-label="메뉴">
+      <button class="navtab on" type="button" role="tab" aria-selected="true" data-tab="today"><span class="ico">◻</span>오늘</button>
+      <button class="navtab" type="button" role="tab" aria-selected="false" data-tab="tracks"><span class="ico">▤</span>트랙</button>
+      <button class="navtab" type="button" role="tab" aria-selected="false" data-tab="call"><span class="ico">☎</span>전화</button>
+      <button class="navtab" type="button" role="tab" aria-selected="false" data-tab="feedback"><span class="ico">✎</span>피드백</button>
+      <button class="navtab" type="button" role="tab" aria-selected="false" data-tab="notes"><span class="ico">≡</span>표현</button>
+      <button class="navtab" type="button" role="tab" aria-selected="false" data-tab="attend"><span class="ico">◉</span>출석</button>
+    </nav>
+    <div class="top-actions">
+      <button id="syncPill" class="sync-pill" type="button" title="폰·PC 동기화 상태 새로 확인"><span class="dot"></span><span id="syncText">연결 중</span></button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="라이트·다크 전환" title="라이트 / 다크">☾</button>
+      <button id="setBtn" class="icon-btn" type="button" aria-label="설정" title="설정">⚙</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="demoBanner" class="demo-banner" hidden></div>
+  <section class="view on" id="view-today" role="tabpanel" aria-label="오늘"></section>
+  <section class="view" id="view-tracks" role="tabpanel" aria-label="트랙"></section>
+  <section class="view" id="view-call" role="tabpanel" aria-label="전화"></section>
+  <section class="view" id="view-feedback" role="tabpanel" aria-label="피드백"></section>
+  <section class="view" id="view-notes" role="tabpanel" aria-label="표현"></section>
+  <section class="view" id="view-attend" role="tabpanel" aria-label="출석"></section>
+  <p class="foot-note">뉴랑 전화영어 · 피클(Pickle) 음성 통화 연동 허브 · 기록은 이 기기에 저장되고 폰·PC·태블릿이 같은 계정으로 이어집니다.</p>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-back" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h3 id="sheetTitle">제목</h3>
+      <button class="icon-btn" type="button" data-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot" id="sheetFoot"></div>
+  </div>
+</div>
+
+<script src="dsync.js"></script>
+<script src="assets/adult-data.js?v=1"></script>
+<script src="assets/adult-app.js?v=1"></script>
+</body>
+</html>

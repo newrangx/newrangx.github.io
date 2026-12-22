@@ -1,0 +1,14 @@
+{
+  "name": "한사랑 전화영어",
+  "short_name": "한사랑 전화영어",
+  "description": "피클 선생님과 전화로 영어 말하기 — 예습·전화 예약·피드백·단어장·출석률",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF8F6",
+  "theme_color": "#B7A1F5",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
