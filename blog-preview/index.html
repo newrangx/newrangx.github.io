@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
-<title>글반장 네이버 블로그 포스팅 프리뷰</title>
-<meta name="description" content="2026-12-19 작성한 글반장 네이버 블로그 포스팅 3편을 본문과 예시 이미지 순서 그대로 미리 보고, 본문을 복사하고 이미지를 내려받는 페이지.">
+<title>네이버 블로그 포스팅 프리뷰 — 글반장 3편 · 수학 놀이터 배포판 3안</title>
+<meta name="description" content="글반장 네이버 블로그 포스팅 3편(2026-12-19)과 '○○의 수학 놀이터' 배포판 포스팅 3안(피클·지과장·뮤대리, 2026-12-22)을 본문과 예시 이미지 순서 그대로 미리 보고, 본문을 복사하고 이미지를 내려받는 페이지.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23334155'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='%23f3f4f6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -93,9 +93,13 @@ a{color:inherit}
   background:var(--soft); color:var(--muted); font-size:12.5px; font-weight:700; flex:none;
 }
 .tab[aria-selected="true"] .num{background:var(--strong); color:var(--text)}
+@media (min-width:641px){
+  .tabs{gap:2px}
+  .tab{padding:0 10px; font-size:15px}
+}
 @media (max-width:640px){
-  .tabs{padding:0 10px; gap:0}
-  .tab{min-height:50px; padding:0 10px; font-size:15px; flex:1 1 0}
+  .tabs{padding:0 10px; gap:2px}
+  .tab{min-height:50px; padding:0 11px; font-size:14.5px; flex:0 0 auto}
   .tab .num{display:none}
 }
 
@@ -115,6 +119,14 @@ a{color:inherit}
 .status{margin:10px 0 0; font-size:14.5px; color:var(--ok); font-weight:600; line-height:1.5}
 .status:empty{display:none}
 .status.err{color:#b42318}
+.post-banner{margin:12px 0 0; padding:11px 14px; border:1px solid var(--line2); border-radius:12px; background:var(--surface2); font-size:14.5px; color:var(--muted); line-height:1.6; word-break:keep-all}
+.post-alts{margin:10px 0 0; padding:12px 14px; border:1px dashed var(--line2); border-radius:12px; background:var(--surface); font-size:15px; color:var(--text); line-height:1.6}
+.post-alts .alts-h{display:block; margin-bottom:4px; font-size:13px; font-weight:700; color:var(--muted); letter-spacing:.01em}
+.post-alts ol{margin:0; padding-left:20px}
+.post-alts li{margin:2px 0; word-break:keep-all}
+@media (max-width:640px){
+  .post-banner,.post-alts{font-size:14px; padding:11px 12px}
+}
 @media (max-width:640px){
   .wrap{padding:14px 16px 44px}
   .post-title{font-size:22.5px}
@@ -175,7 +187,7 @@ a{color:inherit}
       </span>
       <div>
         <h1>블로그 포스팅 프리뷰</h1>
-        <p>글반장 · 네이버 블로그 3편 · 2026-12-19 작성</p>
+        <p>글반장 3편 · 수학 놀이터 배포판 3안 · 2026-12-22 추가</p>
       </div>
     </div>
     <div class="top-actions">
@@ -196,6 +208,8 @@ a{color:inherit}
       <h2 class="post-title" id="postTitle">불러오는 중…</h2>
       <p class="post-note" id="postNote"></p>
       <p class="post-meta" id="postMeta"></p>
+      <div class="post-banner" id="postBanner" hidden></div>
+      <div class="post-alts" id="postAlts" hidden></div>
       <div class="actions">
         <button class="btn strong grow" id="copyBody" type="button">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>
@@ -213,7 +227,7 @@ a{color:inherit}
 
 <footer class="foot">
   <div class="foot-inner">
-    <span>2026-12-19 피클 작성 · 글반장 문장 수집 네이버 블로그 포스팅 3편</span>
+    <span>2026-12-19 글반장 3편 · 2026-12-22 수학 놀이터 배포판 3안(피클·지과장·뮤대리) — 피클 작성</span>
     <span><a href="https://newrangx.github.io/banjang/" target="_blank" rel="noopener">글반장 문장 수집</a> · <a href="https://newrangx.github.io/" target="_blank" rel="noopener">뉴랑 메인 허브</a></span>
   </div>
 </footer>
@@ -223,10 +237,8 @@ a{color:inherit}
 (() => {
   'use strict';
   const POSTS = Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
-  const META = window.BLOG_IMG_META || {};
   const $ = (sel, root) => (root || document).querySelector(sel);
   const pad2 = (n) => String(n).padStart(2, '0');
-  const fileOf = (n) => '글반장_블로그_예시이미지_' + n + '.png';
 
   /* ---------- 테마: 라이트 기본 + 다크 토글 ---------- */
   const THEME_KEY = 'blog-preview-theme';
@@ -253,6 +265,8 @@ a{color:inherit}
   const titleEl = $('#postTitle');
   const noteEl = $('#postNote');
   const metaEl = $('#postMeta');
+  const bannerEl = $('#postBanner');
+  const altsEl = $('#postAlts');
   const statusEl = $('#copyStatus');
   let current = 0;
   let statusTimer = null;
@@ -289,7 +303,25 @@ a{color:inherit}
     titleEl.textContent = post.title;
     noteEl.textContent = post.note || '';
     const imgCount = (post.images || []).length;
-    metaEl.textContent = '2026-12-19 작성 · 본문 ' + post.copyText.length.toLocaleString() + '자 · 이미지 ' + imgCount + '장';
+    const META = post.imgMeta || window.BLOG_IMG_META || {};
+    const fileOf = (n) => (post.filePrefix || '글반장_블로그_예시이미지_') + n + '.png';
+    const lead = (post.cat ? '카테고리 ' + post.cat + ' · ' : '') + (post.author ? '작성자 ' + post.author + ' · ' : '');
+    metaEl.textContent = lead + (post.date || '2026-12-19') + ' 작성 · 본문 ' + post.copyText.length.toLocaleString() + '자 · 이미지 ' + imgCount + '장';
+
+    if (bannerEl) {
+      bannerEl.hidden = !post.status;
+      bannerEl.textContent = post.status || '';
+    }
+    if (altsEl) {
+      if (post.altTitles && post.altTitles.length) {
+        altsEl.hidden = false;
+        altsEl.innerHTML = '<span class="alts-h">제목 후보 ' + post.altTitles.length + '개 (하나를 골라 제목 칸에 넣습니다)</span><ol>' +
+          post.altTitles.map(function (t) { return '<li>' + String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('') + '</ol>';
+      } else {
+        altsEl.hidden = true;
+        altsEl.innerHTML = '';
+      }
+    }
 
     bodyEl.textContent = '';
     const frag = document.createDocumentFragment();
@@ -317,7 +349,7 @@ a{color:inherit}
 
         const dl = document.createElement('a');
         dl.className = 'btn sm';
-        dl.href = 'png/' + pad2(n) + '.png';
+        dl.href = (post.imgDir || '') + 'png/' + pad2(n) + '.png';
         dl.download = fileOf(n);
         dl.setAttribute('aria-label', fileOf(n) + ' 내려받기');
         dl.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10.5"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg><span>이미지 저장</span>';
@@ -326,19 +358,19 @@ a{color:inherit}
 
         const link = document.createElement('a');
         link.className = 'fig-link';
-        link.href = 'png/' + pad2(n) + '.png';
+        link.href = (post.imgDir || '') + 'png/' + pad2(n) + '.png';
         link.target = '_blank';
         link.rel = 'noopener';
         link.title = '원본 크기로 보기';
         const img = document.createElement('img');
-        img.src = 'img/' + pad2(n) + '.webp';
+        img.src = (post.imgDir || '') + 'img/' + pad2(n) + '.webp';
         img.alt = b.caption + ' — ' + fileOf(n);
         img.loading = 'lazy';
         img.decoding = 'async';
         if (m.w && m.h) { img.width = m.w; img.height = m.h; }
         img.addEventListener('error', () => {
           img.onerror = null;
-          img.src = 'png/' + pad2(n) + '.png';
+          img.src = (post.imgDir || '') + 'png/' + pad2(n) + '.png';
         });
         link.appendChild(img);
         fig.appendChild(link);
@@ -363,11 +395,18 @@ a{color:inherit}
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;
     });
+    try {
+      const ab = tabBtns[current];
+      if (ab && tabsEl.scrollWidth > tabsEl.clientWidth) {
+        const left = ab.getBoundingClientRect().left - tabsEl.getBoundingClientRect().left + tabsEl.scrollLeft;
+        tabsEl.scrollTo({ left: Math.max(0, left - (tabsEl.clientWidth - ab.offsetWidth) / 2), behavior: 'smooth' });
+      }
+    } catch (e) {}
     statusEl.textContent = '';
     statusEl.classList.remove('err');
     renderPost(post);
     try { history.replaceState(null, '', '#' + post.slug); } catch (e) {}
-    document.title = post.title + ' — 글반장 블로그 프리뷰';
+    document.title = post.title + ' — 블로그 포스팅 프리뷰';
     if (scroll) window.scrollTo(0, 0);
   }
 
