@@ -34,6 +34,7 @@
 | 미니 상장 시안 생성기 | https://newrangx.github.io/mini-cert-studio/ |
 | 도장 만들기 | https://newrangx.github.io/stamp-studio/ |
 | 배지·상장 레퍼런스 갤러리 | https://newrangx.github.io/badge-insight-web/ |
+| 원형 배지 랩 | https://newrangx.github.io/circle-badge-lab/ |
 | 블로그 포스팅 프리뷰 | https://newrangx.github.io/blog-preview/ |
 | 검색 광고 | https://newrangx.github.io/ad-dashboard/ |
 

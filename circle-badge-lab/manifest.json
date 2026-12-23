@@ -1,0 +1,12 @@
+{
+  "name": "원형 배지 랩",
+  "short_name": "배지 랩",
+  "description": "뉴랑마켓 원형 배지 44·58mm 신규 디자인 시안 갤러리 · AI 팀 진행 보드 · 개선 메모",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F8",
+  "theme_color": "#F4F6F8",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

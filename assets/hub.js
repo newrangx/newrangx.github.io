@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v41 (12-24: 검색 광고 대시보드(/ad-dashboard/) 카드 추가) */
+/* 메인 허브 · hub.js · v42 (12-24: 원형 배지 랩(/circle-badge-lab/) 카드 추가) */
 (() => {
   'use strict';
 
@@ -210,6 +210,13 @@
       name: '검색 광고',
       url: 'https://newrangx.github.io/ad-dashboard/',
       desc: '뉴랑마켓 검색광고 진행 상황·비용·클릭·잔액 추적',
+      locked: false
+    },
+    {
+      id: 'badgelab',
+      name: '원형 배지 랩',
+      url: 'https://newrangx.github.io/circle-badge-lab/',
+      desc: '원형 배지 44·58mm 신규 시안 30종 · 기차역 스탬프 12곳 · AI 팀 진행 보드·메모',
       locked: false
     }
   ];
@@ -555,6 +562,7 @@
     ,englishkids: '<path d="M5 5.5h14v10H9.5L5 19V5.5Z"/><path d="M9 9h6M9 12h4"/>'
     ,englishadult: '<path d="M5 4.5h3.2l1.6 4-2 1.5a11 11 0 0 0 5.7 5.7l1.5-2 4 1.6V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 6 1.5 1.5 0 0 1 5 4.5Z"/>'
     ,addash: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/><path d="m8 11.4 1.8-1.9 1.7 1.7 2.7-2.9"/>'
+    ,badgelab: '<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="6.1"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/><path d="M12 3.4v2.1M12 18.5v2.1M3.4 12h2.1M18.5 12h2.1"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -565,7 +573,7 @@
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
-    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber'
+    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -602,6 +610,7 @@
     'https://newrangx.github.io/english-kids/': ['newrangx/newrangx.github.io', 'english-kids'],
     'https://newrangx.github.io/english-adult/': ['newrangx/newrangx.github.io', 'english-adult'],
     'https://newrangx.github.io/ad-dashboard/': ['newrangx/newrangx.github.io', 'ad-dashboard'],
+    'https://newrangx.github.io/circle-badge-lab/': ['newrangx/newrangx.github.io', 'circle-badge-lab'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -628,6 +637,7 @@
     'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00',
     'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:47+09:00',
     'https://newrangx.github.io/ad-dashboard/': '2026-12-24T01:30:00+09:00',
+    'https://newrangx.github.io/circle-badge-lab/': '2026-12-24T02:25:00+09:00',
     'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:17:19+09:00',
     'https://newrangx.github.io/illustrator-lab/': '2026-12-21T01:18:26+09:00',
     'https://newrangx.github.io/procreate-lab/': '2026-12-21T01:23:36+09:00',
