@@ -192,6 +192,15 @@ body.ovon .shot .gline{display:block}
 .status-dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; background:var(--ink-3); vertical-align:middle; flex:0 0 7px}
 .st-ok{background:var(--ok)} .st-warn{background:var(--warn)} .st-idle{background:var(--ink-3)} .st-red{background:var(--red)}
 
+.resp{border-top:1px solid var(--line); margin-top:12px; margin-bottom:12px}
+.rrow{display:grid; grid-template-columns:112px minmax(0,1fr); gap:10px; padding:10px 0; border-bottom:1px solid var(--line)}
+.rb{font-size:12px; color:var(--ink-2); line-height:1.6; min-width:0; word-break:break-word}
+.rb b{color:var(--ink); font-weight:700}
+.rb code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; background:var(--surface-2); padding:1px 4px; border-radius:4px; word-break:break-all}
+.rb a{color:var(--accent-strong); text-decoration:underline; text-underline-offset:2px}
+.rwarn{color:var(--warn)}
+@media (max-width:760px){ .rrow{grid-template-columns:1fr; gap:4px} }
+
 /* 4. 메모 */
 .note-form{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
 .note-form select{height:36px; border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:0 8px; font-size:12.5px; max-width:190px}
@@ -373,6 +382,12 @@ body.ovon .shot .gline{display:block}
       <span class="bcount">피클 · 지과장 · 뮤대리 — 요청 → 응답 → 반영 상태 · 폰·PC 동기화</span>
     </div>
     <div class="team" id="teamList"></div>
+    <div class="resp" aria-label="AI 팀 응답 결과">
+      <div class="rrow"><span class="who"><span class="av">지</span><span>지과장<small>02:31 응답</small></span></span>
+        <div class="rb"><b>10장 PNG + 생성 md</b> — <code>지과장_2026-12-24_글반장배경_01~10.png</code> (832×1248 · 2:3, 폴더 <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">글반장_배경이미지</a>) · <code>지과장_2026-12-24_글반장배경_생성.md</code>(9,465B · 프롬프트 10종·헥스표) → 피클이 코드 다운로드로 받아 <a href="https://drive.google.com/file/d/1cRU_cB50gyrPNXYspkng1eLhQOE_mpXi/view" target="_blank" rel="noopener">05 폴더에 이관</a>.<br><span class="rwarn">⚠ 검수 메모: 10장 중 8장 우하단에 생성 도구 ✦ 스파클 워터마크가 찍혀 있음(01·02·03·04·05·08·09·10) → 갤러리 반영 전 제거 또는 재생성 필요. 상단 35% std 7.5~30.8·edge 4.0~12.2로 여백 자체는 양호.</span></div></div>
+      <div class="rrow"><span class="who"><span class="av">뮤</span><span>뮤대리<small>02:32 응답</small></span></span>
+        <div class="rb"><b>기획 md</b> — <code>뮤대리_2026-12-24_글반장배경_기획.md</code>(2,041B) → <a href="https://drive.google.com/file/d/1FbQRJ91ssSwbQIWVVGfoHQyA3Tlk5cGZ/view" target="_blank" rel="noopener">05 AI 협업·대화기록</a>. 프롬프트 10종 · 스타일 태그/상단 헥스/권장 텍스트 색 표(#ABC4EB·#8496A3·#203446·#F1F1EF·#D4A495) · 모바일 카드 가독성 메모. <b>이미지 생성은 없음</b>(기획·프롬프트만).</div></div>
+    </div>
     <p class="note">배경 이미지 모음: <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">20 AI 에이전트 &gt; 글반장_배경이미지</a> · 협업 문서: <a href="https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ" target="_blank" rel="noopener">20 AI 에이전트 &gt; 05 AI 협업·대화기록</a> (newrangx@gmail.com 계정) · 파일은 AI명_날짜_주제.md 규칙</p>
   </section>
 
@@ -488,11 +503,11 @@ var TEAM_DEFAULT = [
    link:DRIVE_FOLDER, linkLabel:'20 AI 에이전트 > 글반장_배경이미지',
    status:'반영 완료', reflected:'반영 완료', memo:'02:26~02:29 생성 · 2:3 정규화(832×1248 원본 → 1080×1620) · 상단 35% 여백 지표 10/10 통과 · 눈검수 완료'},
   {id:'ji-bg', who:'지과장', role:'제미나이 Pro · newrangx', av:'지', title:'배경 이미지 8~10장 + 영문 프롬프트 세트 (NotebookLM · 고급 모드 활용)',
-   file:'지과장_2026-12-24_글반장배경_생성.md', link:'https://gemini.google.com/app/1a734cddfff7e1be', linkLabel:'Gemini 채팅방',
-   status:'요청 완료 · 생성 중', reflected:'미반영', memo:'02:33 전송 · 완료 대기 없이 종료 · Drive 업로드 불가 시 채팅 코드 출력 요청 · 4원칙·톤 기준 포함'},
+   file:'지과장_2026-12-24_글반장배경_01~10.png · 지과장_2026-12-24_글반장배경_생성.md', link:'https://gemini.google.com/app/1a734cddfff7e1be', linkLabel:'Gemini 채팅방',
+   status:'응답 완료 · 반영 대기', reflected:'미반영', memo:'02:31 응답 · 10장 PNG 드라이브 업로드 + md(9,465B) 피클이 05 폴더로 이관(ID 1cRU_…). ⚠ 8장 우하단 ✦ 스파클 워터마크 — 갤러리 반영 전 제거·재생성 필요'},
   {id:'mu-bg', who:'뮤대리', role:'새 뮤즈 · newrx', av:'뮤', title:'배경 이미지 8~10장 + 프롬프트·시안 (05 AI 협업·대화기록 저장)',
    file:'뮤대리_2026-12-24_글반장배경_기획.md', link:'https://muse.ai/', linkLabel:'Muse 기본 채팅',
-   status:'요청 완료 · 생성 중', reflected:'미반영', memo:'02:35 전송 · 완료 대기 없이 종료 · 4원칙·톤 기준 포함'}
+   status:'응답 완료 · 반영 대기', reflected:'미반영', memo:'02:32 응답 · 기획 md(2,041B) 05 폴더 저장(ID 1FbQRJ91) · 프롬프트 10종·헥스표·모바일 메모 — 이미지 생성은 없음(기획·프롬프트만)'}
 ];
 
 /* ───────────────────────── 2. 유틸 ───────────────────────── */
@@ -614,7 +629,7 @@ function renderStats(){
     + '<div class="stat"><p class="k">피클 1차 샘플</p><p class="v">'+done+'<small>장</small></p><p class="d">자연·빛 2 · 창가 1 · 도시·건축 2 · 바다 1 · 인물 1 · 일러스트 1 · 정물 2</p></div>'
     + '<div class="stat"><p class="k">규격</p><p class="v">1080×1620<small>2:3</small></p><p class="d">기존 글반장 카드와 동일 비율</p></div>'
     + '<div class="stat"><p class="k">상단 35% 여백</p><p class="v">'+passed+'<small>/ '+done+' 통과</small></p><p class="d">상단 std 4~23 · 기준선 오버레이로 확인</p></div>'
-    + '<div class="stat"><p class="k">검토</p><p class="v">'+picked+'<small>/ '+done+' 채택</small></p><p class="d">메모 '+notes+'건 · 지과장·뮤대리 요청 중</p></div>';
+    + '<div class="stat"><p class="k">검토</p><p class="v">'+picked+'<small>/ '+done+' 채택</small></p><p class="d">메모 '+notes+'건 · AI 팀 응답 2/2(반영 대기)</p></div>';
 }
 
 function renderFilters(){

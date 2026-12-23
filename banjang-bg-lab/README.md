@@ -9,5 +9,7 @@
 - 기능: 스타일 필터 · 텍스트 오버레이 미리보기 토글(상단 35% 기준선) · 크게 보기 모달 · 채택/수정/보류 · 개선 메모 · AI 팀 진행 보드
 - 저장: `localStorage` + `dsync.js` (`app='banjangBgLab'`, keys `cards`/`team`/`notes`)
 - AI 팀 문서: `지과장_2026-12-24_글반장배경_생성.md`, `뮤대리_2026-12-24_글반장배경_기획.md` → 드라이브 `20 AI 에이전트 > 05 AI 협업·대화기록` (`1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ`)
+- AI 팀 응답(02:31~02:32): 지과장 10장 PNG(`지과장_2026-12-24_글반장배경_01~10.png`) + md 9,465B(피클이 05 폴더로 이관, ID `1cRU_cB50gyrPNXYspkng1eLhQOE_mpXi`) · 뮤대리 기획 md 2,041B(ID `1FbQRJ91ssSwbQIWVVGfoHQyA3Tlk5cGZ`)
+- ⚠ 지과장 이미지 8장에 ✦ 스파클 워터마크(우하단) — 갤러리 반영 전 제거 또는 재생성 필요
 
 라이브: https://newrangx.github.io/banjang-bg-lab/
