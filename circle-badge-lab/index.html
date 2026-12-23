@@ -334,7 +334,7 @@ var REFS = [
 ];
 
 var STATUS = ['시안','수정 중','확정'];
-var T_STATUS = ['대기','요청 완료 · 생성 중','응답 확인 · 이관 필요','반영 완료','보류'];
+var T_STATUS = ['대기','요청 완료 · 생성 중','응답 확인 · 이관 필요','응답 완료 · 반영 대기','반영 완료','보류'];
 var T_REFLECT = ['미반영','일부 반영','반영 완료'];
 
 /* kind: 'badge'(풀컬러 핀버튼) | 'stamp'(단색 잉크 스탬프) */
@@ -595,16 +595,16 @@ var TEAM_DEFAULT = [
    status:'반영 완료', reflected:'반영 완료', memo:'단색 잉크 스탬프 12곳 · JR 프레임 감각만 차용'},
   {id:'ji-badge', who:'지과장', role:'제미나이 Pro · newrangx', av:'지', title:'원형 배지 12종 + 확장 테마·상품화 포인트 (파일 1)', file:'지과장_2026-12-24_원형배지_신규디자인.md',
    link:'https://gemini.google.com/app/f667f2279f4dd59a', linkLabel:'Gemini 채팅방',
-   status:'응답 확인 · 이관 필요', reflected:'미반영', memo:'02:05 전송. 응답은 채팅 본문으로만 받음(드라이브 업로드 불가) → 05 폴더 업로드 필요. 보드 직접 열람 불가로 레퍼런스 패턴은 일반 문법 기준.'},
+   status:'응답 완료 · 반영 대기', reflected:'미반영', memo:'02:05 전송 · 완료 후 피클이 05 폴더에 이관(13,704B, ID 1HlaFPyJ…). 보드 직접 열람 불가로 레퍼런스 패턴은 일반 문법 기준.'},
   {id:'ji-stamp', who:'지과장', role:'제미나이 Pro · newrangx', av:'지', title:'한국 기차역 스탬프 (10~14곳) (파일 2)', file:'지과장_2026-12-24_한국기차역스탬프_신규디자인.md',
    link:'https://gemini.google.com/app/f667f2279f4dd59a', linkLabel:'Gemini 채팅방',
-   status:'응답 확인 · 이관 필요', reflected:'미반영', memo:'같은 채팅에서 함께 작성. 본문 출력 확인 → 피클 이관 필요.'},
+   status:'응답 완료 · 반영 대기', reflected:'미반영', memo:'같은 채팅에서 12곳 작성 완료 · 피클이 05 폴더에 이관(10,967B, ID 1E1qm1YZ…). 권역 3세트·단가 제안 포함.'},
   {id:'mu-badge', who:'뮤대리', role:'새 뮤즈 · newrx@naver.com', av:'뮤', title:'원형 배지 12종 + 확장 테마·상품화 포인트 (파일 1)', file:'뮤대리_2026-12-24_원형배지_신규디자인.md',
    link:'https://muse.ai/', linkLabel:'Muse 기본 채팅',
-   status:'요청 완료 · 생성 중', reflected:'미반영', memo:'02:05 기본 채팅으로 전송 · 처리 중 확인 후 대기 안 함'},
+   status:'응답 완료 · 반영 대기', reflected:'미반영', memo:'02:05 전송 직후 05 폴더 저장 완료(2,100B, ID 1PSl8Urt…). 12종 표 + 확장 테마.'},
   {id:'mu-stamp', who:'뮤대리', role:'새 뮤즈 · newrx@naver.com', av:'뮤', title:'한국 기차역 스탬프 (최대한 많이) (파일 2)', file:'뮤대리_2026-12-24_한국기차역스탬프_신규디자인.md',
    link:'https://muse.ai/', linkLabel:'Muse 기본 채팅',
-   status:'요청 완료 · 생성 중', reflected:'미반영', memo:'같은 메시지에 두 요청(SNS 등 연계 포인트) 포함 전송'}
+   status:'응답 완료 · 반영 대기', reflected:'미반영', memo:'같은 메시지로 05 폴더 저장 완료(1,457B, ID 1irLWySg…). 기차역 스탬프 시안.'}
 ];
 
 var REF_META = '2026-12-24 02:03~02:04 KST · 피클 직접 열람 기준';
@@ -1067,10 +1067,8 @@ function renderGrid(){
 }
 
 var stClass = function(s){
-  if(s.indexOf('완료') >= 0) return 'st-ok';
-  if(s.indexOf('이관') >= 0 || s.indexOf('보류') >= 0) return 'st-warn';
-  if(s.indexOf('생성 중') >= 0 || s.indexOf('요청') >= 0) return 'st-warn';
-  if(s.indexOf('대기') >= 0) return 'st-idle';
+  if(s.indexOf('반영 완료') >= 0) return 'st-ok';
+  if(s.indexOf('반영 대기') >= 0 || s.indexOf('이관') >= 0 || s.indexOf('생성 중') >= 0 || s.indexOf('요청') >= 0 || s.indexOf('보류') >= 0) return 'st-warn';
   return 'st-idle';
 };
 function teamHTML(){
