@@ -29,6 +29,7 @@ a { color: inherit; }
 [hidden] { display: none !important; }
 
 :root {
+  color-scheme: light;
   --bg: #F4F6F8;
   --surface: #FFFFFF;
   --surface2: #F8F9FB;
@@ -48,6 +49,7 @@ a { color: inherit; }
   --topbar-bg: rgba(244, 246, 248, .92);
 }
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0F1319;
   --surface: #161B23;
   --surface2: #1C222C;
