@@ -175,6 +175,7 @@ a { color: inherit; }
   border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; flex: none;
 }
 .st-ready { background: var(--surface3); color: var(--sub); }
+.st-review { background: var(--warn-s); color: var(--warn); }
 .st-run { background: var(--good-s); color: var(--good); }
 .st-pause { background: var(--warn-s); color: var(--warn); }
 .st-end { background: var(--surface3); color: var(--sub); opacity: .82; }
@@ -208,6 +209,8 @@ a { color: inherit; }
 .camp-line p { color: var(--ink); }
 .camp-line a { color: var(--a-d); font-weight: 650; text-decoration: none; }
 .camp-line a:hover { text-decoration: underline; }
+.camp-ad .ad-title { display: block; font-weight: 700; color: var(--ink); }
+.camp-ad .ad-desc { display: block; color: var(--sub); }
 
 /* ---------- 일별 기록 폼 ---------- */
 .rec-form {
@@ -290,7 +293,7 @@ a { color: inherit; }
 .sheet-foot .btn { flex: 1; min-width: 0; }
 .sheet-foot .btn.grow-2 { flex: 1.4; }
 
-.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); gap: 6px; }
 .seg label { position: relative; display: block; }
 .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .seg span {

@@ -9,7 +9,8 @@
   var APP_KEY = 'ad-dashboard';
   var STORE_KEY = 'ad-dashboard-v1';
   var THEME_KEY = 'ad-dashboard-theme';
-  var STATUSES = ['준비', '진행 중', '일시정지', '종료'];
+  var SCHEMA_V = 2;
+  var STATUSES = ['준비', '검토중', '진행 중', '일시정지', '종료'];
   var PLATFORMS = ['네이버 파워링크', '네이버 쇼핑검색'];
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -44,21 +45,39 @@
   }
 
   /* ---------- 상태 ---------- */
+  // v2(2026-12-24): 실제 세팅값(비즈머니 10,000원 · 뉴랑마켓_브랜드방어 검토중)을 기본값으로
+  var SEED_CAMPAIGN1 = {
+    id: 'c-brand', name: '뉴랑마켓_브랜드방어', platform: '네이버 파워링크', status: '검토중',
+    group: '뉴랑마켓', url: 'https://smartstore.naver.com/badgeters', keywords: '뉴랑마켓',
+    bid: 70, daily: 500,
+    adTitle: '뉴랑마켓 공식 스토어',
+    adDesc: '미니 자석상장, 핀버튼, 커스텀 굿즈. 소량부터 단체 주문까지 뉴랑마켓',
+    memo: '비즈채널·소재 검토중, 영업일 1~2일 소요 · 확장검색·ADVoost Max OFF 확인 · 제외 검색어 노랑마켓/노란마켓 · 월 1~2만 원 상한 · 키워드 \'뉴랑 마켓\'은 띄어쓰기 불가로 \'뉴랑마켓\'에 통합',
+    updatedAt: 0, createdAt: 0
+  };
+  var SEED_BALANCE = 10000;
+  var SEED_BALANCE_NOTE = '2026-12-24 네이버애즈 충전·확인 기준';
+  var V1_BALANCE = 5000;
+  var V1_BALANCE_NOTE = '2026-12-02 확인 기준';
+  var V1_CAMP1_NAME = '뉴랑마켓 브랜드 방어 (파워링크)';
+
   function seed() {
     return {
-      v: 1,
+      v: SCHEMA_V,
       updatedAt: 0,
-      settings: { balance: 5000, balanceNote: '2026-12-02 확인 기준', monthlyCap: null, updatedAt: 0 },
+      settings: { balance: SEED_BALANCE, balanceNote: SEED_BALANCE_NOTE, monthlyCap: null, updatedAt: 0 },
       campaigns: [
         {
-          id: 'c-brand', name: '뉴랑마켓 브랜드 방어 (파워링크)', platform: '네이버 파워링크', status: '준비',
-          url: 'https://smartstore.naver.com/badgeters', keywords: '뉴랑마켓, 뉴랑 마켓',
-          bid: 70, daily: 500, memo: '월 1~2만 원 상한 · 노랑마켓 등 제외 키워드', updatedAt: 0, createdAt: 0
+          id: SEED_CAMPAIGN1.id, name: SEED_CAMPAIGN1.name, platform: SEED_CAMPAIGN1.platform, status: SEED_CAMPAIGN1.status,
+          group: SEED_CAMPAIGN1.group, url: SEED_CAMPAIGN1.url, keywords: SEED_CAMPAIGN1.keywords,
+          bid: SEED_CAMPAIGN1.bid, daily: SEED_CAMPAIGN1.daily,
+          adTitle: SEED_CAMPAIGN1.adTitle, adDesc: SEED_CAMPAIGN1.adDesc,
+          memo: SEED_CAMPAIGN1.memo, updatedAt: 0, createdAt: 0
         },
         {
           id: 'c-shopping', name: '뉴랑마켓 쇼핑검색 (선택)', platform: '네이버 쇼핑검색', status: '준비',
-          url: '', keywords: '뉴랑마켓, 미니 자석상장 인접',
-          bid: 50, daily: 500, memo: '', updatedAt: 0, createdAt: 0
+          group: '', url: '', keywords: '뉴랑마켓, 미니 자석상장 인접',
+          bid: 50, daily: 500, adTitle: '', adDesc: '', memo: '', updatedAt: 0, createdAt: 0
         }
       ],
       records: [],
@@ -72,10 +91,13 @@
       name: String(c.name || ''),
       platform: PLATFORMS.indexOf(String(c.platform)) >= 0 ? String(c.platform) : (String(c.platform || '네이버 파워링크')),
       status: STATUSES.indexOf(String(c.status)) >= 0 ? String(c.status) : '준비',
+      group: String(c.group || ''),
       url: String(c.url || ''),
       keywords: String(c.keywords || ''),
       bid: num(c.bid),
       daily: num(c.daily),
+      adTitle: String(c.adTitle || ''),
+      adDesc: String(c.adDesc || ''),
       memo: String(c.memo || ''),
       updatedAt: num(c.updatedAt),
       createdAt: num(c.createdAt)
@@ -122,19 +144,38 @@
     if (Array.isArray(raw.campaigns)) out.campaigns = raw.campaigns.filter(function (c) { return c && typeof c === 'object'; }).map(normCamp);
     if (Array.isArray(raw.records)) out.records = raw.records.filter(function (r) { return r && typeof r === 'object'; }).map(normRec);
     out.deleted = normDeleted(raw.deleted);
-    out.v = 1;
+    out.v = num(raw.v) || 1;
     return out;
+  }
+
+  // v1 → v2 1회 이행: 사용자가 손대지 않은 옛 시드(updatedAt 0)만 새 실세팅 기본값으로 교체.
+  function migrateV1(s) {
+    if (!s || (s.v || 1) >= SCHEMA_V) return s;
+    var st = s.settings;
+    if (st && st.updatedAt === 0 && num(st.balance) === V1_BALANCE && st.balanceNote === V1_BALANCE_NOTE) {
+      st.balance = SEED_BALANCE;
+      st.balanceNote = SEED_BALANCE_NOTE;
+    }
+    s.campaigns.forEach(function (c) {
+      if (c.id === SEED_CAMPAIGN1.id && c.updatedAt === 0 && c.name === V1_CAMP1_NAME) {
+        var keepCreated = c.createdAt;
+        Object.keys(SEED_CAMPAIGN1).forEach(function (k) { c[k] = SEED_CAMPAIGN1[k]; });
+        c.createdAt = keepCreated;
+        c.updatedAt = 0;
+      }
+    });
+    s.v = SCHEMA_V;
+    return s;
   }
 
   function loadLocal() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
       if (!raw) return null;
-      return normState(JSON.parse(raw));
+      return migrateV1(normState(JSON.parse(raw)));
     } catch (e) { return null; }
   }
   var state = loadLocal() || seed();
-  var hadLocal = !!loadLocal();
 
   function saveLocal() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -142,7 +183,7 @@
   var dsync = null, syncState = 'wait', putTimer = null;
   function exportDoc() {
     return {
-      v: 1, updatedAt: state.updatedAt, settings: state.settings,
+      v: state.v || SCHEMA_V, updatedAt: state.updatedAt, settings: state.settings,
       campaigns: state.campaigns, records: state.records, deleted: state.deleted
     };
   }
@@ -165,6 +206,7 @@
         .filter(function (x) { return !(del[x.id] && del[x.id] > (x.updatedAt || 0)); });
     });
     out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
+    out.v = Math.max(a.v || 1, b.v || 1);
     return out;
   }
   function schedulePut() {
@@ -192,8 +234,12 @@
     dsync.start().then(function (ok) {
       syncState = ok ? 'on' : 'off'; updateSyncUI();
       if (ok) {
-        if (dsync.value('state') !== undefined) mergeRemote(dsync.value('state'));
-        else schedulePut();
+        var rv = dsync.value('state');
+        if (rv !== undefined) {
+          mergeRemote(rv);
+          // 원격이 옛 v1 시드면 이행된 병합본을 다시 올려 다른 기기도 맞춘다(병합 결과라 데이터 유실 없음)
+          if (rv && num(rv.v) < SCHEMA_V) schedulePut();
+        } else schedulePut();
       }
     });
   }
@@ -273,11 +319,12 @@
   function renderKpi() {
     var el = $id('kpis'); if (!el) return;
     var c = calc();
-    var run = 0, pause = 0, ready = 0, ended = 0;
+    var run = 0, pause = 0, ready = 0, ended = 0, review = 0;
     state.campaigns.forEach(function (x) {
       if (x.status === '진행 중') run++;
       else if (x.status === '일시정지') pause++;
       else if (x.status === '종료') ended++;
+      else if (x.status === '검토중') review++;
       else ready++;
     });
     var bal = num(state.settings.balance);
@@ -305,7 +352,7 @@
       + '<div class="kpi">'
       +   '<span class="k-label">현재 상태</span>'
       +   '<strong class="k-val">운영 중 <small style="margin-left:0">' + run + '</small></strong>'
-      +   '<span class="k-sub">대기 ' + ready + ' · 일시정지 ' + pause + ' · 종료 ' + ended + '</span>'
+      +   '<span class="k-sub">' + (review ? '검토중 ' + review + ' · ' : '') + '대기 ' + ready + ' · 일시정지 ' + pause + ' · 종료 ' + ended + '</span>'
       + '</div>'
       + '<div class="kpi">'
       +   '<span class="k-label">보유 잔액 <button class="k-edit" type="button" data-act="settings" aria-label="잔액·예산 설정" title="잔액·예산 설정">✎</button></span>'
@@ -333,6 +380,7 @@
   /* ---------- 렌더: 캠페인 ---------- */
   function statusClass(s) {
     if (s === '진행 중') return 'st-run';
+    if (s === '검토중') return 'st-review';
     if (s === '일시정지') return 'st-pause';
     if (s === '종료') return 'st-end';
     return 'st-ready';
@@ -356,8 +404,17 @@
       var urlLine = urlOk
         ? '<div class="camp-line"><span class="kl">링크</span><p><a href="' + esc(cp.url) + '" target="_blank" rel="noopener">' + esc(prettyUrl(cp.url)) + ' ↗</a></p></div>'
         : '';
+      var groupLine = cp.group
+        ? '<div class="camp-line"><span class="kl">광고그룹</span><p>' + esc(cp.group) + '</p></div>'
+        : '';
+      var adLine = (cp.adTitle || cp.adDesc)
+        ? '<div class="camp-line"><span class="kl">소재</span><p class="camp-ad">'
+          + (cp.adTitle ? '<strong class="ad-title">' + esc(cp.adTitle) + '</strong>' : '')
+          + (cp.adDesc ? '<span class="ad-desc">' + esc(cp.adDesc) + '</span>' : '')
+          + '</p></div>'
+        : '';
       var memoLine = cp.memo
-        ? '<div class="camp-line"><span class="kl">중단 기준</span><p>' + esc(cp.memo) + '</p></div>'
+        ? '<div class="camp-line"><span class="kl">메모</span><p>' + esc(cp.memo) + '</p></div>'
         : '';
       return ''
         + '<article class="camp">'
@@ -371,6 +428,7 @@
         +     '</div>'
         +   '</div>'
         +   '<div class="camp-kw"><span class="kl">키워드</span>' + kwHtml + '</div>'
+        +   groupLine
         +   '<dl class="camp-stats">'
         +     '<div><dt>입찰가</dt><dd>' + won(cp.bid) + '</dd></div>'
         +     '<div><dt>일 예산</dt><dd>' + won(cp.daily) + '</dd></div>'
@@ -378,6 +436,7 @@
         +     '<div><dt>클릭</dt><dd>' + fmt(m.clicks) + '</dd></div>'
         +     '<div><dt>주문</dt><dd>' + fmt(m.orders) + '</dd></div>'
         +   '</dl>'
+        +   adLine
         +   memoLine
         +   urlLine
         + '</article>';
@@ -544,7 +603,7 @@
   /* ---------- 캠페인 추가·수정 ---------- */
   function openCampaignModal(id) {
     var cp = id ? state.campaigns.filter(function (x) { return x.id === id; })[0] : null;
-    var v = cp || { name: '', platform: '네이버 파워링크', status: '준비', keywords: '', bid: '', daily: '', url: '', memo: '' };
+    var v = cp || { name: '', platform: '네이버 파워링크', status: '준비', group: '', keywords: '', bid: '', daily: '', adTitle: '', adDesc: '', url: '', memo: '' };
     var statusHtml = '<div class="seg" role="radiogroup" aria-label="상태">' + STATUSES.map(function (s) {
       return '<label><input type="radio" name="fStatus" value="' + esc(s) + '"' + (v.status === s ? ' checked' : '') + '><span>' + esc(s) + '</span></label>';
     }).join('') + '</div>';
@@ -559,13 +618,20 @@
       +   fieldHtml('fPlatform', '플랫폼', platHtml)
       +   fieldHtml('fStatusBox', '상태', statusHtml)
       + '</div>'
-      + fieldHtml('fKeywords', '키워드 (쉼표로 구분)', '<input type="text" id="fKeywords" maxlength="160" placeholder="뉴랑마켓, 뉴랑 마켓" value="' + esc(v.keywords) + '">')
+      + '<div class="row2">'
+      +   fieldHtml('fGroup', '광고그룹 (선택)', '<input type="text" id="fGroup" maxlength="40" placeholder="예: 뉴랑마켓" value="' + esc(v.group) + '">')
+      +   fieldHtml('fKeywords', '키워드 (쉼표로 구분)', '<input type="text" id="fKeywords" maxlength="160" placeholder="뉴랑마켓" value="' + esc(v.keywords) + '">')
+      + '</div>'
       + '<div class="row2">'
       +   fieldHtml('fBid', '입찰가 (원)', '<input type="number" id="fBid" inputmode="numeric" min="0" step="10" placeholder="' + (v.platform === '네이버 쇼핑검색' ? '최저 50' : '최저 70') + '" value="' + esc(v.bid === '' ? '' : num(v.bid)) + '">')
       +   fieldHtml('fDaily', '일 예산 (원)', '<input type="number" id="fDaily" inputmode="numeric" min="0" step="50" placeholder="예: 500" value="' + esc(v.daily === '' ? '' : num(v.daily)) + '">')
       + '</div>'
+      + '<div class="row2">'
+      +   fieldHtml('fAdTitle', '소재 제목 (선택)', '<input type="text" id="fAdTitle" maxlength="15" placeholder="예: 뉴랑마켓 공식 스토어" value="' + esc(v.adTitle) + '">')
+      +   fieldHtml('fAdDesc', '소재 설명 (선택)', '<input type="text" id="fAdDesc" maxlength="45" placeholder="파워링크 소재 설명 (45자)" value="' + esc(v.adDesc) + '">')
+      + '</div>'
       + fieldHtml('fUrl', '스토어 URL (선택)', '<input type="url" id="fUrl" maxlength="200" placeholder="https://smartstore.naver.com/badgeters" value="' + esc(v.url) + '">')
-      + fieldHtml('fMemo', '중단 기준 메모 (선택)', '<textarea id="fMemo" rows="2" maxlength="200" placeholder="예: 월 1~2만 원 상한 · 노랑마켓 등 제외 키워드">' + esc(v.memo) + '</textarea>');
+      + fieldHtml('fMemo', '메모 (선택)', '<textarea id="fMemo" rows="2" maxlength="200" placeholder="예: 비즈채널·소재 검토중 · 제외 검색어 · 월 1~2만 원 상한">' + esc(v.memo) + '</textarea>');
     var foot = (cp ? '<button type="button" class="btn danger" id="mDel">삭제</button>' : '')
       + '<button type="button" class="btn ghost" data-close="1">취소</button>'
       + '<button type="submit" class="btn primary">' + (cp ? '저장' : '추가') + '</button>';
@@ -588,9 +654,12 @@
         name: name,
         platform: $id('fPlatform').value,
         status: checked ? checked.value : '준비',
+        group: $id('fGroup').value.trim(),
         keywords: $id('fKeywords').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean).join(', '),
         bid: num($id('fBid').value),
         daily: num($id('fDaily').value),
+        adTitle: $id('fAdTitle').value.trim(),
+        adDesc: $id('fAdDesc').value.trim(),
         url: $id('fUrl').value.trim(),
         memo: $id('fMemo').value.trim(),
         updatedAt: Date.now()
@@ -759,8 +828,11 @@
     dsync.refresh().then(function (ok) {
       syncState = ok ? 'on' : 'off'; updateSyncUI();
       if (ok) {
-        if (dsync.value('state') !== undefined) mergeRemote(dsync.value('state'));
-        else schedulePut();
+        var rv2 = dsync.value('state');
+        if (rv2 !== undefined) {
+          mergeRemote(rv2);
+          if (rv2 && num(rv2.v) < SCHEMA_V) schedulePut();
+        } else schedulePut();
         toast('동기화 확인됨');
       } else toast('연결 안 됨 — 이 기기에만 저장됩니다');
     });
@@ -777,7 +849,7 @@
   applyTheme(theme);
 
   recDate.value = todayYmd();
-  if (!hadLocal) saveLocal();
+  saveLocal();
   renderAll();
   initSync();
 })();
