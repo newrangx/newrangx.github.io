@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>글반장 배경 랩 — 2:3 배경 이미지 자체 생성</title>
+<meta name="description" content="글반장 문장 수집 배경 이미지 자체 생성 파이프라인 · 기존 톤 앤 매너 기준 · 피클 1차 샘플 10장 · 텍스트 오버레이 미리보기 · AI 팀 진행 보드">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="글반장 배경 랩">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --surface-2:#F7F9FA; --surface-3:#EEF1F4;
+  --ink:#191F28; --ink-2:#454F5B; --ink-3:#6B7684;
+  --line:#E7EAEE; --line-strong:#D9DEE4;
+  --accent:#334155; --accent-strong:#1E293B; --accent-soft:rgba(51,65,85,.07);
+  --solid:#334155; --solid-hover:#1E293B; --solid-ink:#FFFFFF;
+  --ok:#0E7A4F; --ok-soft:rgba(14,122,79,.1);
+  --warn:#B45309; --warn-soft:rgba(180,83,9,.1);
+  --red:#C0392B; --red-soft:rgba(192,57,43,.09);
+  --shadow-card:0 1px 2px rgba(17,24,39,.04);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#101214; --surface:#17191C; --surface-2:#1E2126; --surface-3:#262A30;
+  --ink:#F2F4F6; --ink-2:#C2CAD2; --ink-3:#8E98A3;
+  --line:#2A2F36; --line-strong:#3A4048;
+  --accent:#A9B5C4; --accent-strong:#E2E8F0; --accent-soft:rgba(169,181,196,.14);
+  --solid:#CBD5E1; --solid-hover:#E2E8F0; --solid-ink:#14171A;
+  --ok:#4ADE9B; --ok-soft:rgba(74,222,155,.12);
+  --warn:#FBBF24; --warn-soft:rgba(251,191,36,.12);
+  --red:#E8756A; --red-soft:rgba(232,117,106,.12);
+  --shadow-card:none;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg); color:var(--ink); font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif; font-size:14.5px; line-height:1.5; letter-spacing:-.01em; -webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+
+.top{border-bottom:1px solid var(--line); background:var(--surface); position:sticky; top:0; z-index:30}
+.top-in{max-width:1200px; margin:0 auto; padding:13px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.brand{display:flex; align-items:center; gap:11px; min-width:0}
+.brand .mark{width:34px; height:34px; flex:0 0 34px; border-radius:50%; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-strong)}
+.brand .mark svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.brand h1{margin:0; font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.25}
+.brand .sub{margin:2px 0 0; font-size:12px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.top-act{display:flex; align-items:center; gap:8px; flex:0 0 auto}
+.sync-pill{display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 11px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); font-size:12px; color:var(--ink-2)}
+.sync-pill .dot{width:7px; height:7px; border-radius:50%; background:var(--ink-3)}
+.sync-pill.on .dot{background:var(--ok)}
+.sync-pill.off .dot{background:var(--warn)}
+.icon-btn{width:34px; height:34px; border:1px solid var(--line-strong); border-radius:50%; background:var(--surface); font-size:15px; line-height:1; display:grid; place-items:center}
+
+.wrap{max-width:1200px; margin:0 auto; padding:0 20px 40px}
+
+.stats{display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line)}
+.stat{padding:20px 16px 18px; border-left:1px solid var(--line); min-width:0}
+.stat:first-child{border-left:0; padding-left:2px}
+.stat .k{font-size:12px; color:var(--ink-3); margin:0 0 4px}
+.stat .v{font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+.stat .v small{font-size:12.5px; font-weight:600; color:var(--ink-2); margin-left:4px; letter-spacing:0}
+.stat .d{font-size:11.5px; color:var(--ink-3); margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+.block{padding:22px 0 20px; border-bottom:1px solid var(--line)}
+.block:last-of-type{border-bottom:0}
+.bhead{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.bhead h2{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em; display:inline-flex; align-items:center; gap:7px}
+.bhead .ic{font-size:15px; color:var(--accent); width:18px; text-align:center}
+.bcount{font-size:11.5px; color:var(--ink-3)}
+.note{font-size:11.5px; color:var(--ink-3); line-height:1.6; margin:10px 0 0}
+.note a{color:var(--accent-strong); text-decoration:underline; text-underline-offset:2px}
+.sub-h{margin:18px 0 8px; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+
+/* 1. 톤 기준 */
+.guide-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; border-top:1px solid var(--line)}
+.gcard{padding:12px 0 11px; border-bottom:1px solid var(--line); min-width:0}
+.gcard h3{margin:0 0 5px; font-size:12.5px; font-weight:800; letter-spacing:-.01em; display:flex; align-items:center; gap:6px}
+.gcard h3 .gn{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; background:var(--accent-soft); color:var(--accent-strong); font-size:10.5px; font-weight:800}
+.gcard p, .gcard ul{margin:0; font-size:12px; color:var(--ink-2); line-height:1.6}
+.gcard ul{padding:0; list-style:none}
+.gcard li{position:relative; padding-left:10px}
+.gcard li::before{content:""; position:absolute; left:1px; top:8px; width:4px; height:4px; border-radius:50%; background:var(--accent)}
+.gcard b{color:var(--ink); font-weight:700}
+.swatches{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.swatch{display:inline-flex; align-items:center; gap:6px; padding:3px 9px 3px 4px; border:1px solid var(--line); border-radius:999px; background:var(--surface); font-size:11px; color:var(--ink-2); white-space:nowrap}
+.swatch i{width:16px; height:16px; border-radius:50%; border:1px solid rgba(0,0,0,.08); display:inline-block}
+.swatch code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; color:var(--ink); letter-spacing:0}
+.refshots{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px}
+.refshot{margin:0}
+.refshot img{width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--line); background:var(--surface-3)}
+.refshot figcaption{margin-top:5px; font-size:10.5px; color:var(--ink-3); line-height:1.5}
+.principles{margin:0; padding:0; list-style:none; border-top:1px solid var(--line)}
+.principles li{display:flex; gap:9px; padding:9px 0; border-bottom:1px solid var(--line); font-size:12.5px; color:var(--ink-2); line-height:1.55}
+.principles li .pn{flex:0 0 20px; height:20px; border-radius:50%; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-strong); font-size:11px; font-weight:800}
+.principles li b{color:var(--ink); font-weight:700}
+
+/* 2. 갤러리 */
+.filters{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.chips{display:flex; gap:6px; flex-wrap:wrap}
+.chip{height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); font-size:12.5px; font-weight:600; color:var(--ink-2); display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+.chip.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong)}
+.chip .n{font-size:11px; color:var(--ink-3); font-weight:600}
+.chip.on .n{color:var(--accent-strong); opacity:.75}
+.toggle.on{background:var(--warn-soft); border-color:var(--warn); color:var(--warn)}
+.fright{display:flex; align-items:center; gap:6px}
+
+.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-card); overflow:hidden; display:flex; flex-direction:column; min-width:0}
+.shot{position:relative; margin:0; aspect-ratio:2/3; overflow:hidden; background:#111; container-type:inline-size; cursor:zoom-in}
+.shot img{width:100%; height:100%; object-fit:cover; display:block}
+.shot .gline{display:none; position:absolute; left:0; right:0; top:35%; border-top:1px dashed rgba(255,255,255,.82); z-index:3; pointer-events:none}
+.shot .gline i{position:absolute; right:5px; top:-15px; font-style:normal; font-size:9px; font-weight:700; letter-spacing:0; color:#fff; background:rgba(20,22,26,.62); padding:1px 5px; border-radius:4px; line-height:1.4}
+.shot .ov{display:none; position:absolute; left:5.5%; right:5.5%; top:5.5%; height:29.5%; z-index:2; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:1.2cqw; pointer-events:none}
+body.ovon .shot .ov{display:flex}
+body.ovon .shot .gline{display:block}
+.ov .ob{font-size:2.5cqw; font-weight:700; letter-spacing:.16em; padding:.5cqw 1.8cqw; border:1px solid currentColor; border-radius:999px; opacity:.62; line-height:1.2}
+.ov .oq{margin:0; font-size:4.05cqw; font-weight:700; line-height:1.48; letter-spacing:-.02em; word-break:keep-all}
+.ov .oa{font-size:2.35cqw; opacity:.82; letter-spacing:-.01em}
+.ov.dark{color:#1E242B}
+.ov.light{color:#F6F7F9; text-shadow:0 1px 7px rgba(0,0,0,.5)}
+.ov.light .ob{text-shadow:none}
+
+.card .meta{padding:10px 12px 8px; flex:1; min-width:0}
+.chipsrow{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:5px}
+.tchip{font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--surface-3); color:var(--ink-2)}
+.tchip.grp{background:var(--accent-soft); color:var(--accent-strong); font-weight:600}
+.card h3{margin:0; font-size:14.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+.card .concept{margin:4px 0 0; font-size:12px; color:var(--ink-2); line-height:1.5}
+.hexrow{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:7px 0 0; font-size:11px; color:var(--ink-3)}
+.hexrow .sw{width:14px; height:14px; border-radius:50%; border:1px solid rgba(0,0,0,.1); display:inline-block}
+.hexrow code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; color:var(--ink-2); letter-spacing:0}
+.hexrow b{color:var(--ink-2); font-weight:700}
+.details{margin-top:8px; border-top:1px solid var(--line); padding-top:7px}
+.details summary{list-style:none; cursor:pointer; font-size:12px; font-weight:600; color:var(--ink-2); display:flex; justify-content:space-between; align-items:center; gap:6px}
+.details summary::-webkit-details-marker{display:none}
+.details summary span{font-size:11px; color:var(--ink-3); font-weight:500}
+.details[open] summary span::before{content:"접기"}
+.details[open] summary span{font-size:0}
+.details[open] summary span::before{font-size:11px}
+.dbody{padding-top:8px}
+.drow{margin:0 0 6px; font-size:11.5px; color:var(--ink-2); line-height:1.5; word-break:break-word}
+.drow b{display:inline-block; min-width:56px; color:var(--ink-3); font-weight:600; margin-right:4px}
+.drow a{color:var(--accent-strong); text-decoration:underline; text-underline-offset:2px}
+.dprompt{margin:6px 0 0; padding:7px 8px; background:var(--surface-2); border-radius:8px; font-size:10.5px; line-height:1.5; color:var(--ink-2); word-break:break-word}
+.dprompt b{display:block; color:var(--ink-3); margin-bottom:2px; font-size:10px}
+.cardfoot{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px 10px; border-top:1px solid var(--line)}
+.seg{display:inline-flex; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden; background:var(--surface)}
+.seg button{height:28px; padding:0 8px; border:0; border-left:1px solid var(--line-strong); background:transparent; font-size:11px; font-weight:600; color:var(--ink-3)}
+.seg button:first-child{border-left:0}
+.seg button.on[data-s="채택"]{background:var(--ok-soft); color:var(--ok)}
+.seg button.on[data-s="수정"]{background:var(--warn-soft); color:var(--warn)}
+.seg button.on[data-s="보류"]{background:var(--surface-3); color:var(--ink)}
+.linkbtn{border:0; background:transparent; padding:4px 2px; font-size:11.5px; font-weight:600; color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; white-space:nowrap}
+.editform{padding:10px 12px 12px; border-top:1px solid var(--line); background:var(--surface-2); display:grid; gap:7px}
+.editform label{display:grid; gap:2px; font-size:11px; color:var(--ink-3); font-weight:600}
+.editform textarea{width:100%; border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:7px 8px; font-size:12.5px; line-height:1.45; min-height:56px; resize:vertical}
+.editform .erow{display:flex; gap:6px; justify-content:flex-end}
+.btn{height:32px; padding:0 12px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface); font-size:12.5px; font-weight:600; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; text-decoration:none}
+.btn.primary{background:var(--solid); border-color:var(--solid); color:var(--solid-ink)}
+.btn.ghost{background:transparent}
+.btn.sm{height:28px; padding:0 9px; font-size:11.5px}
+.card .savedmemo{margin:6px 0 0; font-size:11.5px; color:var(--ink-2); background:var(--surface-2); border-radius:8px; padding:6px 8px; line-height:1.5; word-break:break-word}
+.empty{padding:18px 0; font-size:12.5px; color:var(--ink-3); text-align:center; border-bottom:1px solid var(--line)}
+
+/* 3. AI 팀 보드 */
+.team{border-top:1px solid var(--line)}
+.trow{display:grid; grid-template-columns:112px minmax(0,1.5fr) 170px 120px minmax(0,1.2fr); gap:10px; align-items:start; padding:11px 0; border-bottom:1px solid var(--line)}
+.trow.head{font-size:11px; color:var(--ink-3); font-weight:600; padding:6px 0; border-bottom:1px solid var(--line-strong)}
+.who{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:800; min-width:0}
+.who .av{width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:11px; font-weight:800; flex:0 0 24px; background:var(--accent-soft); color:var(--accent-strong)}
+.who small{display:block; font-size:10.5px; color:var(--ink-3); font-weight:500; word-break:break-all; line-height:1.35}
+.tmain{min-width:0}
+.tmain .tt{font-size:12.5px; font-weight:700; line-height:1.4}
+.tmain .tf{display:block; margin-top:3px; font-size:11px; color:var(--ink-3); word-break:break-all; font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tmain .tl{margin-top:3px; font-size:11px}
+.tmain .tl a{color:var(--accent-strong); text-decoration:underline; text-underline-offset:2px; word-break:break-all}
+.trow select,.trow input.tmemo{width:100%; border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:6px 7px; font-size:11.5px; line-height:1.4}
+.stwrap{display:flex; align-items:center; gap:4px; min-width:0}
+.stwrap select{flex:1; min-width:0}
+.trow select{height:32px; padding:0 6px}
+.status-dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; background:var(--ink-3); vertical-align:middle; flex:0 0 7px}
+.st-ok{background:var(--ok)} .st-warn{background:var(--warn)} .st-idle{background:var(--ink-3)} .st-red{background:var(--red)}
+
+/* 4. 메모 */
+.note-form{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
+.note-form select{height:36px; border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:0 8px; font-size:12.5px; max-width:190px}
+.note-form input{flex:1; min-width:180px; height:36px; border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:0 10px; font-size:13px}
+.note-form .btn{height:36px}
+.note-list{border-top:1px solid var(--line)}
+.note-item{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line)}
+.note-item .nb{flex:0 0 auto; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--surface-3); color:var(--ink-2); max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.note-item .nt{flex:1; min-width:0; font-size:12.5px; color:var(--ink); line-height:1.5; word-break:break-word}
+.note-item .nm{display:block; font-size:10.5px; color:var(--ink-3); margin-top:2px}
+.note-item .del{border:0; background:transparent; color:var(--ink-3); font-size:12px; padding:2px 4px}
+.foot-note{text-align:center; font-size:11.5px; color:var(--ink-3); line-height:1.6; margin:24px 0 0}
+.toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(16px); background:var(--ink); color:var(--bg); padding:9px 15px; border-radius:999px; font-size:12.5px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:80; max-width:90vw; text-align:center}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+/* 확대 보기 */
+.modal{position:fixed; inset:0; background:rgba(12,14,17,.72); z-index:70; display:flex; align-items:center; justify-content:center; padding:16px}
+.modal-card{width:min(480px, 100%); max-height:100%; overflow:auto; background:var(--surface); border-radius:16px; border:1px solid var(--line); box-shadow:0 18px 50px rgba(0,0,0,.35); padding:12px}
+.modal-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px}
+.modal-head h3{margin:0; font-size:14px; font-weight:800; letter-spacing:-.02em}
+.mshot{border-radius:10px}
+.mshot.hide-ov .ov{display:none!important}
+.mshot.hide-guide .gline{display:none!important}
+.modal-foot{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center}
+.modal-foot .spacer{flex:1}
+
+@media (min-width:900px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+}
+@media (min-width:1180px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 14px 32px}
+  .top-in{padding:11px 14px}
+  .brand .sub{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0; padding-left:2px; border-top:1px solid var(--line)}
+  .stat:nth-child(4){border-top:1px solid var(--line)}
+  .stat .v{font-size:21px}
+  .guide-grid{grid-template-columns:1fr}
+  .refshots{grid-template-columns:1fr}
+  .fright{width:100%}
+  .grid{gap:10px}
+  .card .meta{padding:8px 9px 6px}
+  .card h3{font-size:13px}
+  .cardfoot{padding:7px 9px 9px; flex-wrap:wrap; gap:6px}
+  .seg button{padding:0 6px; font-size:10.5px}
+  .linkbtn{font-size:11px}
+  .trow{grid-template-columns:1fr 1fr; gap:6px}
+  .trow.head{display:none}
+  .trow .who{grid-column:1 / -1}
+  .trow .tmain{grid-column:1 / -1}
+  .trow .memoWrap{grid-column:1 / -1}
+  .note-form select{max-width:none; flex:1}
+}
+@media (max-width:380px){
+  .tchip{font-size:10px; padding:1px 6px}
+  .card h3{font-size:12px}
+}
+</style>
+</head>
+<body class="ovon">
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M7.5 7.6h9M7.5 10.6h5"/><path d="M4 15l4.2-4 3.3 3.1L14.2 12l5.8 5.5"/></svg>
+      </span>
+      <div style="min-width:0">
+        <h1>글반장 배경 랩</h1>
+        <p class="sub">글반장 문장 수집 · 2:3 배경 이미지 자체 생성 · 상단 35% 텍스트 여백</p>
+      </div>
+    </div>
+    <div class="top-act">
+      <button id="syncPill" class="sync-pill" type="button" title="폰·PC 동기화 상태"><span class="dot"></span><span id="syncText">연결 중</span></button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="라이트·다크 전환" title="라이트 / 다크">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" id="stats" aria-label="요약"></section>
+
+  <!-- 1. 기존 톤 앤 매너 기준 -->
+  <section class="block" id="guideSec">
+    <div class="bhead">
+      <h2><span class="ic">◑</span>기존 글반장 톤 앤 매너 기준</h2>
+      <span class="bcount">2026-12-24 · 기존 카드 18장 직접 확인 (최근 카드 2912~2921 · 2896~2900 · 2398 · 2400 · 2698 · 2700)</span>
+    </div>
+    <div class="guide-grid">
+      <div class="gcard">
+        <h3><span class="gn">1</span>규격·비율</h3>
+        <ul>
+          <li><b>1080×1620 (2:3 세로)</b> — 기존 카드 전부 동일 비율. 새 배경도 2:3으로 통일.</li>
+          <li>해상도: 원본 카드 1080×1620 (w=1200 표시용).</li>
+        </ul>
+      </div>
+      <div class="gcard">
+        <h3><span class="gn">2</span>상단 35% 텍스트 여백</h3>
+        <ul>
+          <li>명언 텍스트는 <b>상단 중앙, 세로 8~40% 구간</b>에 얹힘 (짧은 문장 8~28%, 긴 문장 8~40%).</li>
+          <li><b>상단 30~40%는 하늘·안개·흰 종이·벽면 같은 저복잡 영역</b>으로 비워 둠.</li>
+          <li>인물·사물·주제는 <b>하단 55~60% 아래</b>. 상단에 시선을 끄는 물체 두지 않음.</li>
+        </ul>
+      </div>
+      <div class="gcard">
+        <h3><span class="gn">3</span>인물·구도</h3>
+        <ul>
+          <li>인물은 <b>뒷모습(back view)</b>, 멀리 작은 실루엣, 역광, 손 클로즈업 중심 — <b>얼굴 정면 클로즈업 없음</b>.</li>
+          <li>주제는 작게, 여백은 크게. 단순한 원경·미니멀 구도.</li>
+          <li>일러스트는 수채화 종이 질감 또는 플랫 일러스트.</li>
+        </ul>
+      </div>
+      <div class="gcard">
+        <h3><span class="gn">4</span>질감·색감</h3>
+        <ul>
+          <li><b>35mm 필름 그레인 · 자연광 · 저채도 · 저대비 매트 톤.</b></li>
+          <li>실내는 램프·창가 자연광의 웜톤, 야경·안개는 딥 틸·네이비·블랙.</li>
+          <li>과한 HDR·보케·광택·네온 금지. 이미지 안 텍스트·로고·워터마크 없음.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="swatches" aria-label="실측 색상">
+      <span class="swatch"><i style="background:#0C0C0E"></i>단색·야간 <code>#0C0C0E</code></span>
+      <span class="swatch"><i style="background:#203446"></i>딥 틸 <code>#203446</code></span>
+      <span class="swatch"><i style="background:#6E89BA"></i>노을 하늘 <code>#6E89BA</code></span>
+      <span class="swatch"><i style="background:#8496A3"></i>흐린 바다 <code>#8496A3</code></span>
+      <span class="swatch"><i style="background:#ABC4EB"></i>안개 하늘 <code>#ABC4EB</code></span>
+      <span class="swatch"><i style="background:#D4A495"></i>노을 피치 <code>#D4A495</code></span>
+      <span class="swatch"><i style="background:#764638"></i>램프 웜 <code>#764638</code></span>
+      <span class="swatch"><i style="background:#F1F1EF"></i>수채화 종이 <code>#F1F1EF</code></span>
+      <span class="swatch"><i style="background:#E6DFD4"></i>크림 <code>#E6DFD4</code></span>
+    </div>
+
+    <div class="refshots">
+      <figure class="refshot">
+        <img src="img/refs_card_sheet.webp" alt="기존 글반장 카드 10장 (2917·2914·2920·2919·2913·2912·2916·2921·2915·2918)" loading="lazy">
+        <figcaption>실측 1 — 2917 · 2914 · 2920 · 2919 · 2913 / 2912 · 2916 · 2921 · 2915 · 2918 (좌→우)</figcaption>
+      </figure>
+      <figure class="refshot">
+        <img src="img/refs_card_sheet2.webp" alt="기존 글반장 카드 8장 (2896·2398·2698·2400·2700·2899·2897·2900)" loading="lazy">
+        <figcaption>실측 2 — 2896 · 2398 · 2698 · 2400 / 2700 · 2899 · 2897 · 2900 (좌→우)</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-h">이번 차수 필수 생성 원칙 (사용자 지시 2026-12-24)</h3>
+    <ol class="principles">
+      <li><span class="pn">1</span><span><b>수량 확대 — 8~10장 이상.</b> 자연·빛 / 창가·카페·실내 / 도시·골목·건축 / 계절·하늘·바다 / 조용한 인물 스냅 / 미니멀 정물 등 다양하게.</span></li>
+      <li><span class="pn">2</span><span><b>AI 느낌 최소화.</b> 과한 광택·네온·초현실·과도한 HDR·보케·매끈한 피부·완벽한 대칭 금지. 필름 그레인, 자연광, 약간 담백한 저채도 색감, 실제 35mm 스냅 사진 또는 담백한 일러스트 질감.</span></li>
+      <li><span class="pn">3</span><span><b>인물은 반드시 아시아(한국인) 인물.</b></span></li>
+      <li><span class="pn">4</span><span><b>얼굴 비노출.</b> 뒷모습, 멀리 작게 보이는 실루엣, 역광, 손·발·책·커피 클로즈업 등 익명성·여운 있게.</span></li>
+      <li><span class="pn">5</span><span><b>상단 30~40% 깨끗한 텍스트 여백 + 이미지 내 텍스트·워터마크 절대 없음.</b> 명언은 나중에 프로그램이 상단에 얹음.</span></li>
+    </ol>
+  </section>
+
+  <!-- 2. 생성 이미지 갤러리 -->
+  <section class="block" id="gallerySec">
+    <div class="bhead">
+      <h2><span class="ic">◉</span>생성 이미지 갤러리 — 피클 1차 샘플</h2>
+      <span class="bcount" id="gCount"></span>
+    </div>
+    <div class="filters">
+      <div class="chips" id="groupChips"></div>
+      <div class="fright">
+        <button id="ovBtn" class="chip toggle on" type="button" aria-pressed="true" title="상단 35%에 명언 텍스트를 얹어 여백 적합성 확인">텍스트 오버레이 미리보기</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">이미지를 누르면 크게 볼 수 있습니다. 점선은 상단 35% 텍스트 여백 기준선, 오버레이 문장은 실제 글반장 문장(빅터 프랭클)으로 얹은 미리보기입니다. 원본 PNG(1080×1620)는 드라이브 <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">20 AI 에이전트 &gt; 글반장_배경이미지</a>에 있습니다.</p>
+  </section>
+
+  <!-- 3. AI 팀 진행 보드 -->
+  <section class="block" id="teamSec">
+    <div class="bhead">
+      <h2><span class="ic">⇄</span>AI 팀 진행 보드</h2>
+      <span class="bcount">피클 · 지과장 · 뮤대리 — 요청 → 응답 → 반영 상태 · 폰·PC 동기화</span>
+    </div>
+    <div class="team" id="teamList"></div>
+    <p class="note">배경 이미지 모음: <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">20 AI 에이전트 &gt; 글반장_배경이미지</a> · 협업 문서: <a href="https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ" target="_blank" rel="noopener">20 AI 에이전트 &gt; 05 AI 협업·대화기록</a> (newrangx@gmail.com 계정) · 파일은 AI명_날짜_주제.md 규칙</p>
+  </section>
+
+  <!-- 4. 개선·승인 메모 -->
+  <section class="block" id="notesSec">
+    <div class="bhead">
+      <h2><span class="ic">✎</span>개선·승인 메모</h2>
+      <span class="bcount" id="noteCount"></span>
+    </div>
+    <form id="noteForm" class="note-form" autocomplete="off">
+      <select id="noteCard" aria-label="대상 이미지"></select>
+      <input id="noteText" type="text" maxlength="240" placeholder="개선·승인 메모 (예: 03 상단 밝기 좋음 · 채택)">
+      <button class="btn primary" type="submit">메모 추가</button>
+    </form>
+    <div id="noteList" class="note-list"></div>
+  </section>
+
+  <p class="foot-note">글반장 배경 랩 · 글반장 문장 수집 2:3 배경 이미지 자체 생성 1차 샘플<br>갤러리 카드의 채택·수정·보류, 팀 보드, 메모는 이 기기에 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="mTitle"></h3>
+      <button type="button" id="mClose" class="icon-btn" aria-label="닫기">✕</button>
+    </div>
+    <div class="shot mshot" id="mShot"></div>
+    <div class="modal-foot">
+      <button type="button" id="mOv" class="chip toggle">텍스트 오버레이</button>
+      <button type="button" id="mGuide" class="chip toggle">35% 기준선</button>
+      <a id="mDrive" class="btn sm" href="#" target="_blank" rel="noopener">드라이브 원본 ↗</a>
+      <span class="spacer"></span>
+      <span id="mMeta" class="bcount"></span>
+    </div>
+  </div>
+</div>
+
+<script src="dsync.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ───────────────────────── 1. 데이터 ───────────────────────── */
+var GROUPS = [
+  {k:'all', label:'전체'},
+  {k:'nature', label:'자연·빛'},
+  {k:'window', label:'창가·실내'},
+  {k:'city', label:'도시·건축'},
+  {k:'season', label:'계절·하늘·바다'},
+  {k:'people', label:'조용한 인물 스냅'},
+  {k:'illustration', label:'일러스트·수채화'},
+  {k:'still', label:'미니멀 정물'}
+];
+var GROUP_LABEL = {}; GROUPS.forEach(function(g){ GROUP_LABEL[g.k] = g.label; });
+
+var QUOTE = { q:'더 이상 상황을 바꿀 수 없을 때,<br>우리는 스스로를 변화시켜야 한다.', a:'빅터 프랭클, 《죽음의 수용소에서》' };
+
+/* 기존 글반장 카드 실측 — 2026-12-24 피클 직접 확인 */
+var GUIDE_SWATCHES = [];
+
+var STATUS = ['채택','수정','보류'];
+var T_STATUS = ['대기','요청 완료 · 생성 중','응답 확인 · 이관 필요','응답 완료 · 반영 대기','반영 완료','보류'];
+var T_REFLECT = ['미반영','일부 반영','반영 완료'];
+
+var ITEMS = [
+  {id:'bg01', no:'01', group:'nature', title:'강가 해 질 녘 · 뒷모습', desc:'노을 진 강가에 뒷모습으로 서 있는 작은 사람. 상단 55%가 하늘 그라데이션.',
+   topHex:'#949FA8', textColor:'dark', driveId:'1C7eXnTsz4KWFr0qnKl3m0rxovZe2d14O', file:'피클_2026-12-24_글반장배경_01.png',
+   prompt:'Vertical 2:3 portrait photo. A lone Korean person seen from far behind, small in the lower-right third, standing at the edge of a calm river bank at dusk in a dark coat, silhouette against a soft gradient sky that fills the upper 40% of the frame (pale slate blue fading to muted peach and amber near the horizon). Reeds along the bottom edge, still water reflection. 35mm film photograph, natural available light, muted desaturated teal and warm peach palette, fine film grain, candid documentary feel, soft matte contrast, no HDR, no neon, no glossy sheen, no heavy bokeh. Upper 35-40% clean and uncluttered. No text, no letters, no logos, no watermark.'},
+
+  {id:'bg02', no:'02', group:'nature', title:'안개 낀 아침 숲길 · 작은 뒷모습', desc:'짙은 안개 숲길, 아주 작은 뒷모습이 걷고 있는 원경. 상단은 옅은 회녹색 안개 여백.',
+   topHex:'#C5CEC6', textColor:'dark', driveId:'1w1q4r3vMy_9I-ikKh6WcwtVKetRhG0wj', file:'피클_2026-12-24_글반장배경_02.png',
+   prompt:'A quiet misty forest path in early morning, soft fog drifting through tall trees, pale grey-green haze filling the top 40% of the frame as clean negative space. A tiny distant figure seen from behind walking away along the path in the lower third, wearing a muted olive jacket. Overcast diffused light, muted desaturated sage green and cool grey palette, low contrast matte finish. 35mm film photograph, natural available light, fine film grain, candid documentary feel, no HDR, no neon, no glossy sheen, no heavy bokeh. Vertical 2:3 portrait. Upper 35-40% clean, uncluttered, low-detail negative space. Absolutely no text, no letters, no logos, no watermarks.'},
+
+  {id:'bg03', no:'03', group:'window', title:'비 오는 창가 · 머그컵을 쥔 두 손', desc:'비 내리는 카페 창가, 따뜻한 세라믹 컵을 감싼 한국인 여성의 두 손(얼굴 없음). 상단은 흐린 창.',
+   topHex:'#D9DADC', textColor:'dark', driveId:'1VqWjjwEIhAp9r5vW8dgz1xQzwGGxbn-c', file:'피클_2026-12-24_글반장배경_03.png',
+   prompt:'Close-up of a Korean woman\'s hands wrapped around a warm ceramic cup on a wooden cafe table beside a rainy window; only her hands, knit sleeve, cup and the table edge appear in the lower half, no face visible. Upper 40% is a clean pale overcast window glass with soft raindrops and a softly blurred grey exterior. Natural window light, warm beige and muted grey palette, calm and intimate. 35mm film photograph, muted desaturated palette, fine film grain, candid documentary feel, soft matte contrast, no HDR, no neon, no glossy sheen, no heavy bokeh. Vertical 2:3 portrait. Upper 35-40% clean, low-detail negative space. No text, no letters, no logos, no watermarks.'},
+
+  {id:'bg04', no:'04', group:'still', title:'빈 노트와 펜 · 플랫레이', desc:'따뜻한 오프화이트 종이 위 빈 스프링 노트와 펜. 상단 45%가 완전한 빈 종이 여백.',
+   topHex:'#D8D4CB', textColor:'dark', driveId:'13MjPcNB4VBtisf0vJ2n_0zBnPCuqC2CK', file:'피클_2026-12-24_글반장배경_04.png',
+   prompt:'Minimal flat-lay still life on a warm off-white textured paper surface: a plain blank spiral notebook and a simple pen lying in the lower third, soft directional daylight from the left casting a subtle shadow. Upper 45% is completely empty pale paper as clean negative space. Muted cream and soft grey palette, calm editorial still life. 35mm film photograph, natural available light, fine film grain, soft matte contrast, no HDR, no neon, no glossy sheen. Vertical 2:3 portrait. No text, no letters, no writing on the notebook, no logos, no watermarks.'},
+
+  {id:'bg05', no:'05', group:'city', title:'비 온 뒤 저녁 골목 · 뒷모습', desc:'비 온 뒤 젖은 서울 골목, 가로등 불빛을 받으며 걸어가는 뒷모습. 상단 40%는 슬레이트빛 하늘.',
+   topHex:'#849EB5', textColor:'dark', driveId:'1NVZ1L-zQtNuBsWbC4RWx3-LGTuLnAk0U', file:'피클_2026-12-24_글반장배경_05.png',
+   prompt:'A quiet Seoul back alley just after rain at dusk, wet asphalt reflecting soft warm streetlight; a lone Korean man seen from behind walking away, small in the lower third, dark jacket. The upper 40% is a clean, soft, low-detail slate-blue evening sky above a muted upper wall. Muted cool blue-grey with a touch of warm amber, candid street snapshot, no neon signs, no readable signage. 35mm film photograph, natural low light, fine film grain, soft matte contrast, no HDR, no neon, no heavy bokeh. Vertical 2:3 portrait. Upper 35-40% clean, uncluttered. No text, no letters, no logos, no watermarks.'},
+
+  {id:'bg06', no:'06', group:'city', title:'콘크리트 벽과 좁은 창', desc:'여백 있는 미니멀 건축. 옅은 콘크리트 벽과 오른쪽 좁은 창, 아래로 떨어지는 햇빛 그림자.',
+   topHex:'#AFAFAA', textColor:'dark', driveId:'1v37jXf1QuQL0ETTyRXgwXaXMPDK35J7H', file:'피클_2026-12-24_글반장배경_06.png',
+   prompt:'Minimal architecture: a pale concrete wall with a tall narrow window on the right, a soft patch of daylight falling across the lower part of the wall, the faint shadow of a dry branch. Upper 40% is a quiet, evenly lit plain concrete surface as clean negative space. Muted warm grey and slate palette, calm architectural still, no people. 35mm film photograph, natural available light, fine film grain, soft matte contrast, no HDR, no neon, no glossy sheen. Vertical 2:3 portrait. Upper 35-40% clean, uncluttered. No text, no letters, no logos, no watermarks.'},
+
+  {id:'bg07', no:'07', group:'season', title:'겨울 바다 · 작은 뒷모습', desc:'흐린 겨울 바다. 물가에 서 있는 아주 작은 뒷모습, 상단 55%는 옅은 회백색 하늘.',
+   topHex:'#DBDCE4', textColor:'dark', driveId:'1Dk2_OYZ8Qvt5XFpH-Fa5wuF--0WKDce9', file:'피클_2026-12-24_글반장배경_07.png',
+   prompt:'Winter sea under a pale overcast sky: soft grey-blue water with gentle small waves in the lower half, a single distant figure in a dark coat seen from behind standing at the waterline, very small near the bottom third. Upper 40% is a broad clean pale grey sky with faint cloud texture. Muted desaturated blue-grey palette, quiet and spacious. 35mm film photograph, natural available light, fine film grain, soft matte contrast, no HDR, no neon, no heavy bokeh. Vertical 2:3 portrait. Upper 35-40% clean, uncluttered. No text, no letters, no logos, no watermarks.'},
+
+  {id:'bg08', no:'08', group:'people', title:'버스 창가 · 블루아워 뒷모습', desc:'해 질 녘 버스 창가에 앉은 한국인 승객의 뒷머리·어깨(얼굴 없음). 상단은 블루아워 창밖 하늘.',
+   topHex:'#525C6F', textColor:'light', driveId:'10bJDhyMURowySkCqtkwcawajpL5lpgS2', file:'피클_2026-12-24_글반장배경_08.png',
+   prompt:'Quiet commuter moment: back view of a Korean person\'s head and shoulders, face not visible, sitting beside a bus window at dusk, seen from behind in the lower third; the upper 40% is the clean dusk sky through the bus window with a muted blue-hour gradient and a soft distant city line at the very horizon, no readable signage. Muted indigo and warm interior beige, natural low light. 35mm film photograph, fine film grain, candid documentary feel, soft matte contrast, no HDR, no neon, no heavy bokeh. Vertical 2:3 portrait. Upper 35-40% clean, low-detail negative space. No text, no letters, no logos, no watermarks.'},
+
+  {id:'bg09', no:'09', group:'illustration', title:'창턱에 앉아 책 읽는 뒷모습', desc:'담백한 수채화·잉크 일러스트. 창턱에 앉아 책을 읽는 뒷모습, 상단 55%는 흰 종이 여백.',
+   topHex:'#F4F4F1', textColor:'dark', driveId:'19p45ZCvAtVo74qcfJQbfUP8_du1s22gF', file:'피클_2026-12-24_글반장배경_09.png',
+   prompt:'Gentle muted watercolor and ink illustration on textured white paper: a Korean person seen from behind sitting on a windowsill reading a book, small in the lower third, soft washes of slate blue, sage green and warm sand. The upper 40% is blank white paper with faint wash texture as clean negative space. Hand-painted texture, subtle paper grain, calm and restrained, no bright saturated colors. Hand-painted illustration, not a photograph; no text, no letters, no watermarks anywhere.'},
+
+  {id:'bg10', no:'10', group:'still', title:'창가 유리병과 마른 가지', desc:'린넨 식탁 위 투명 유리병에 꽂힌 마른 가지. 상단 55%는 따뜻한 회백색 벽면 여백.',
+   topHex:'#8E8776', textColor:'light', driveId:'1Cidyc3itE33XtJOE5EYd2EAnhYT9m20-', file:'피클_2026-12-24_글반장배경_10.png',
+   prompt:'Minimal still life: a clear glass vase holding a single dried branch standing on a pale linen-covered table near a window, in the lower half; soft window light casts a long gentle shadow. Upper 40% is a clean pale warm-grey wall as negative space. Muted sand, cream and sage palette, calm editorial feel. 35mm film photograph, natural available light, fine film grain, soft matte contrast, no HDR, no neon, no glossy sheen. Vertical 2:3 portrait. Upper 35-40% clean, uncluttered. No text, no letters, no logos, no watermarks.'}
+];
+
+var DRIVE_FOLDER = 'https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis';
+
+var TEAM_DEFAULT = [
+  {id:'pk-bg', who:'피클', role:'본진·배포', av:'P', title:'1차 샘플 10장 생성 · 1080×1620 PNG · 드라이브 업로드', file:'피클_2026-12-24_글반장배경_01~10.png',
+   link:DRIVE_FOLDER, linkLabel:'20 AI 에이전트 > 글반장_배경이미지',
+   status:'반영 완료', reflected:'반영 완료', memo:'02:26~02:29 생성 · 2:3 정규화(832×1248 원본 → 1080×1620) · 상단 35% 여백 지표 10/10 통과 · 눈검수 완료'},
+  {id:'ji-bg', who:'지과장', role:'제미나이 Pro · newrangx', av:'지', title:'배경 이미지 8~10장 + 영문 프롬프트 세트 (NotebookLM · 고급 모드 활용)',
+   file:'지과장_2026-12-24_글반장배경_생성.md', link:'https://gemini.google.com/app/1a734cddfff7e1be', linkLabel:'Gemini 채팅방',
+   status:'요청 완료 · 생성 중', reflected:'미반영', memo:'02:33 전송 · 완료 대기 없이 종료 · Drive 업로드 불가 시 채팅 코드 출력 요청 · 4원칙·톤 기준 포함'},
+  {id:'mu-bg', who:'뮤대리', role:'새 뮤즈 · newrx', av:'뮤', title:'배경 이미지 8~10장 + 프롬프트·시안 (05 AI 협업·대화기록 저장)',
+   file:'뮤대리_2026-12-24_글반장배경_기획.md', link:'https://muse.ai/', linkLabel:'Muse 기본 채팅',
+   status:'요청 완료 · 생성 중', reflected:'미반영', memo:'02:35 전송 · 완료 대기 없이 종료 · 4원칙·톤 기준 포함'}
+];
+
+/* ───────────────────────── 2. 유틸 ───────────────────────── */
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function $(id){ return document.getElementById(id); }
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 1700);
+}
+function fmtTime(ms){
+  if(!ms) return '';
+  var d = new Date(ms), p = function(n){ return (n<10?'0':'')+n; };
+  return (d.getMonth()+1)+'.'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+var itemById = {}; ITEMS.forEach(function(it){ itemById[it.id] = it; });
+
+/* ───────────────────────── 3. 상태 · 저장 · 동기화 ───────────────────────── */
+var LKEY = 'banjang-bg-lab-v1';
+var TKEY = 'banjang-bg-lab-theme';
+function loadLocal(){
+  try{ var raw = localStorage.getItem(LKEY); if(raw){ var o = JSON.parse(raw); return {cards:o.cards||{}, team:o.team||{}, notes:Array.isArray(o.notes)?o.notes:[]}; } }catch(e){}
+  return {cards:{}, team:{}, notes:[]};
+}
+var state = loadLocal();
+function saveLocal(){ try{ localStorage.setItem(LKEY, JSON.stringify(state)); }catch(e){} }
+function mergeMaps(a, b){
+  var out = {}, k;
+  for(k in (a||{})) if(Object.prototype.hasOwnProperty.call(a,k)) out[k] = a[k];
+  for(k in (b||{})){
+    if(!Object.prototype.hasOwnProperty.call(b,k)) continue;
+    var x = out[k], y = b[k];
+    if(!x || (Number(y && y.at) || 0) > (Number(x && x.at) || 0)) out[k] = y;
+  }
+  return out;
+}
+function mergeNotes(a, b){
+  var map = {}, i;
+  (a||[]).concat(b||[]).forEach(function(n){ if(n && n.id){ map[n.id] = n; } });
+  var out = [];
+  for(i in map) if(Object.prototype.hasOwnProperty.call(map,i)) out.push(map[i]);
+  out.sort(function(x,y){ return (x.at||0) - (y.at||0); });
+  return out;
+}
+var DS = null, syncMode = 'wait';
+try{ if(window.DSync) DS = window.DSync.open('banjangBgLab'); }catch(e){ DS = null; }
+function pushKey(key){
+  if(!DS) return;
+  if(key === 'cards') DS.put('cards', state.cards);
+  else if(key === 'team') DS.put('team', state.team);
+  else if(key === 'notes') DS.put('notes', state.notes);
+}
+function updateSync(){
+  var pill = $('syncPill'), txt = $('syncText');
+  pill.classList.remove('on','off','wait');
+  if(!DS){ pill.classList.add('off'); txt.textContent = '로컬 저장'; return; }
+  var st = DS.status();
+  if(st === 'on'){ pill.classList.add('on'); txt.textContent = '동기화됨'; }
+  else if(st === 'starting' || syncMode === 'wait'){ pill.classList.add('wait'); txt.textContent = '연결 중'; }
+  else { pill.classList.add('off'); txt.textContent = '로컬 저장'; }
+}
+if(DS){
+  DS.on(function(key, val){
+    if(key === 'cards') state.cards = mergeMaps(state.cards, val);
+    else if(key === 'team') state.team = mergeMaps(state.team, val);
+    else if(key === 'notes') state.notes = mergeNotes(state.notes, val);
+    else return;
+    saveLocal(); renderAll(); updateSync();
+  });
+  DS.start().then(function(ok){
+    syncMode = ok ? 'on' : 'off'; updateSync();
+    if(ok){ pushKey('cards'); pushKey('team'); pushKey('notes'); }
+  }).catch(function(){ syncMode = 'off'; updateSync(); });
+}
+
+/* ───────────────────────── 4. 렌더 ───────────────────────── */
+var ui = { group:'all', ov:true, zoom:null };
+
+function cstate(id){
+  var c = state.cards[id] || {};
+  return { status: STATUS.indexOf(c.status) >= 0 ? c.status : '', memo: c.memo || '', at: c.at || 0 };
+}
+function setCard(id, patch){
+  var prev = state.cards[id] || {}, next = {}, k, p;
+  for(k in prev) if(Object.prototype.hasOwnProperty.call(prev,k)) next[k] = prev[k];
+  for(p in patch) if(Object.prototype.hasOwnProperty.call(patch,p)) next[p] = patch[p];
+  next.at = Date.now(); state.cards[id] = next; saveLocal(); pushKey('cards'); renderCards(); renderStats();
+}
+function tstate(t){
+  var v = state.team[t.id] || {};
+  return {
+    status: T_STATUS.indexOf(v.status) >= 0 ? v.status : t.status,
+    reflected: T_REFLECT.indexOf(v.reflected) >= 0 ? v.reflected : t.reflected,
+    memo: (v.memo === undefined || v.memo === null) ? t.memo : v.memo,
+    at: v.at || 0
+  };
+}
+function setTeam(id, patch){
+  var prev = state.team[id] || {}, next = {}, k, p;
+  for(k in prev) if(Object.prototype.hasOwnProperty.call(prev,k)) next[k] = prev[k];
+  for(p in patch) if(Object.prototype.hasOwnProperty.call(patch,p)) next[p] = patch[p];
+  next.at = Date.now(); state.team[id] = next; saveLocal(); pushKey('team'); renderTeam();
+}
+
+function shotHTML(it){
+  return '<img src="img/bg_'+it.no+'.webp" alt="'+esc(it.title)+' — 글반장 배경 '+it.no+'" loading="lazy" decoding="async">'
+    + '<span class="gline" aria-hidden="true"><i>35%</i></span>'
+    + '<div class="ov '+it.textColor+'">'
+    +   '<span class="ob">글반장</span>'
+    +   '<p class="oq">'+QUOTE.q+'</p>'
+    +   '<span class="oa">'+esc(QUOTE.a)+'</span>'
+    + '</div>';
+}
+
+function renderStats(){
+  var done = ITEMS.length, passed = ITEMS.length;
+  var picked = ITEMS.filter(function(i){ return cstate(i.id).status === '채택'; }).length;
+  var notes = state.notes.length;
+  $('stats').innerHTML = ''
+    + '<div class="stat"><p class="k">피클 1차 샘플</p><p class="v">'+done+'<small>장</small></p><p class="d">자연·빛 2 · 창가 1 · 도시·건축 2 · 바다 1 · 인물 1 · 일러스트 1 · 정물 2</p></div>'
+    + '<div class="stat"><p class="k">규격</p><p class="v">1080×1620<small>2:3</small></p><p class="d">기존 글반장 카드와 동일 비율</p></div>'
+    + '<div class="stat"><p class="k">상단 35% 여백</p><p class="v">'+passed+'<small>/ '+done+' 통과</small></p><p class="d">상단 std 4~23 · 기준선 오버레이로 확인</p></div>'
+    + '<div class="stat"><p class="k">검토</p><p class="v">'+picked+'<small>/ '+done+' 채택</small></p><p class="d">메모 '+notes+'건 · 지과장·뮤대리 요청 중</p></div>';
+}
+
+function renderFilters(){
+  var counts = {all: ITEMS.length};
+  GROUPS.forEach(function(g){ if(g.k !== 'all') counts[g.k] = 0; });
+  ITEMS.forEach(function(i){ if(counts[i.group] !== undefined) counts[i.group]++; });
+  $('groupChips').innerHTML = GROUPS.map(function(g){
+    return '<button type="button" class="chip'+(ui.group===g.k?' on':'')+'" data-group="'+g.k+'">'+g.label+'<span class="n">'+counts[g.k]+'</span></button>';
+  }).join('');
+  $('ovBtn').classList.toggle('on', ui.ov);
+  $('ovBtn').setAttribute('aria-pressed', ui.ov ? 'true' : 'false');
+  document.body.classList.toggle('ovon', ui.ov);
+}
+
+function cardHTML(it){
+  var c = cstate(it.id);
+  var tcol = it.textColor === 'dark' ? '짙은 글자' : '흰 글자';
+  var details = '<details class="details"><summary>프롬프트 · 원본 <span>더 보기</span></summary><div class="dbody">'
+    + '<p class="drow"><b>드라이브</b><a href="https://drive.google.com/file/d/'+it.driveId+'/view" target="_blank" rel="noopener">'+esc(it.file)+' ↗</a></p>'
+    + '<p class="drow"><b>원본</b>1080×1620 PNG · 2:3 세로 · 2026-12-24</p>'
+    + '<p class="dprompt"><b>이미지 프롬프트 (영문)</b>'+esc(it.prompt)+'</p>'
+    + '</div></details>';
+  var saved = c.memo ? '<p class="savedmemo">✎ '+esc(c.memo)+'</p>' : '';
+  return '<article class="card" data-id="'+it.id+'">'
+    + '<figure class="shot" data-act="zoom" role="button" tabindex="0" aria-label="'+esc(it.no+' '+it.title)+' 크게 보기">'+shotHTML(it)+'</figure>'
+    + '<div class="meta">'
+    +   '<div class="chipsrow"><span class="tchip">'+it.no+'</span><span class="tchip grp">'+esc(GROUP_LABEL[it.group]||'')+'</span></div>'
+    +   '<h3>'+esc(it.title)+'</h3>'
+    +   '<p class="concept">'+esc(it.desc)+'</p>'
+    +   '<p class="hexrow"><span class="sw" style="background:'+it.topHex+'"></span>상단 35% 평균 <code>'+it.topHex+'</code> · 권장 <b>'+tcol+'</b></p>'
+    +   details + saved
+    + '</div>'
+    + '<div class="cardfoot">'
+    +   '<div class="seg" role="group" aria-label="검토 상태">'
+    +     STATUS.map(function(s){ return '<button type="button" data-act="status" data-s="'+s+'" class="'+(c.status===s?'on':'')+'" aria-pressed="'+(c.status===s?'true':'false')+'">'+s+'</button>'; }).join('')
+    +   '</div>'
+    +   '<button type="button" class="linkbtn" data-act="edit">메모</button>'
+    + '</div>'
+    + '<form class="editform" hidden autocomplete="off">'
+    +   '<label>검토 메모<textarea name="memo" maxlength="300" placeholder="예: 상단 밝기 좋음 · 03은 창밖 대비 약간 낮춤">'+esc(c.memo)+'</textarea></label>'
+    +   '<div class="erow"><button type="button" class="btn ghost sm" data-act="cancel">닫기</button><button type="submit" class="btn primary sm">저장</button></div>'
+    + '</form>'
+    + '</article>';
+}
+
+function renderCards(){
+  var list = ITEMS.filter(function(it){ return ui.group === 'all' || it.group === ui.group; });
+  $('gCount').textContent = '표시 '+list.length+' / 전체 '+ITEMS.length+'장 · 2026-12-24 · AI 피클 · 2:3';
+  $('grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="empty">조건에 맞는 이미지가 없습니다.</p>';
+  // 메모 대상 select
+  var sel = $('noteCard');
+  var keep = sel.value;
+  sel.innerHTML = ITEMS.map(function(it){ return '<option value="'+it.id+'">'+esc(it.no+' · '+it.title)+'</option>'; }).join('');
+  if(keep && itemById[keep]) sel.value = keep;
+}
+
+function stClass(s){
+  if(s.indexOf('반영 완료') >= 0) return 'st-ok';
+  if(s.indexOf('반영 대기') >= 0 || s.indexOf('이관') >= 0 || s.indexOf('생성 중') >= 0 || s.indexOf('요청') >= 0 || s.indexOf('보류') >= 0) return 'st-warn';
+  return 'st-idle';
+}
+function renderTeam(){
+  var head = '<div class="trow head"><span>담당</span><span>요청 내용 · 파일</span><span>요청 상태</span><span>반영 여부</span><span>메모</span></div>';
+  var rows = TEAM_DEFAULT.map(function(t){
+    var v = tstate(t);
+    return '<div class="trow" data-tid="'+t.id+'">'
+      + '<div class="who"><span class="av">'+esc(t.av)+'</span><span>'+esc(t.who)+'<small>'+esc(t.role)+'</small></span></div>'
+      + '<div class="tmain"><div class="tt">'+esc(t.title)+'</div><span class="tf">'+esc(t.file)+'</span>'
+      +   '<div class="tl"><a href="'+t.link+'" target="_blank" rel="noopener">'+esc(t.linkLabel)+' ↗</a></div></div>'
+      + '<div class="stwrap"><span class="status-dot '+stClass(v.status)+'"></span><select data-tact="status" aria-label="요청 상태">'+T_STATUS.map(function(s){ return '<option'+(v.status===s?' selected':'')+'>'+s+'</option>'; }).join('')+'</select></div>'
+      + '<div><select data-tact="reflected" aria-label="반영 여부">'+T_REFLECT.map(function(s){ return '<option'+(v.reflected===s?' selected':'')+'>'+s+'</option>'; }).join('')+'</select></div>'
+      + '<div class="memoWrap"><input class="tmemo" type="text" data-tact="memo" maxlength="180" value="'+esc(v.memo)+'" placeholder="메모"></div>'
+      + '</div>';
+  }).join('');
+  $('teamList').innerHTML = head + rows;
+}
+
+function renderNotes(){
+  $('noteCount').textContent = state.notes.length + '건';
+  if(!state.notes.length){ $('noteList').innerHTML = '<p class="empty">아직 메모가 없습니다. 갤러리 카드에서 채택·수정·보류를 고르거나 위에서 메모를 추가하세요.</p>'; return; }
+  $('noteList').innerHTML = state.notes.slice().reverse().map(function(n){
+    var it = itemById[n.itemId];
+    var label = it ? (it.no + ' · ' + it.title) : (n.itemId || '전체');
+    return '<div class="note-item" data-nid="'+esc(n.id)+'">'
+      + '<span class="nb">'+esc(label)+'</span>'
+      + '<div class="nt">'+esc(n.text)+'<span class="nm">'+fmtTime(n.at)+'</span></div>'
+      + '<button type="button" class="del" data-nact="del" aria-label="메모 삭제">✕</button>'
+      + '</div>';
+  }).join('');
+}
+
+function renderAll(){ renderStats(); renderFilters(); renderCards(); renderTeam(); renderNotes(); }
+
+/* ───────────────────────── 5. 이벤트 ───────────────────────── */
+$('groupChips').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-group]') : null;
+  if(!b) return;
+  ui.group = b.getAttribute('data-group'); renderFilters(); renderCards();
+});
+$('ovBtn').addEventListener('click', function(){
+  ui.ov = !ui.ov; renderFilters(); toast(ui.ov ? '텍스트 오버레이 미리보기 켬' : '텍스트 오버레이 미리보기 끔');
+});
+$('grid').addEventListener('click', function(e){
+  var t = e.target;
+  var card = t.closest ? t.closest('.card') : null;
+  if(!card) return;
+  var id = card.getAttribute('data-id');
+  var actEl = t.closest ? t.closest('[data-act]') : null;
+  if(!actEl) return;
+  var act = actEl.getAttribute('data-act');
+  if(act === 'zoom'){ openModal(id); return; }
+  if(act === 'status'){
+    var s = actEl.getAttribute('data-s'); var cur = cstate(id).status;
+    setCard(id, {status: cur === s ? '' : s});
+    toast(cur === s ? '검토 상태 해제' : '검토 상태: ' + s);
+    return;
+  }
+  if(act === 'edit'){ var f = card.querySelector('.editform'); f.hidden = !f.hidden; if(!f.hidden){ var ta = f.querySelector('textarea'); if(ta) ta.focus(); } return; }
+  if(act === 'cancel'){ var f2 = card.querySelector('.editform'); f2.hidden = true; return; }
+});
+$('grid').addEventListener('submit', function(e){
+  var f = e.target.closest ? e.target.closest('.editform') : null;
+  if(!f) return;
+  e.preventDefault();
+  var card = f.closest('.card'); var id = card.getAttribute('data-id');
+  var val = f.querySelector('textarea').value.trim();
+  setCard(id, {memo: val}); toast('메모 저장');
+});
+$('grid').addEventListener('keydown', function(e){
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  var sh = e.target.closest ? e.target.closest('.shot') : null;
+  if(!sh) return;
+  e.preventDefault();
+  var card = sh.closest('.card'); if(card) openModal(card.getAttribute('data-id'));
+});
+$('teamList').addEventListener('change', function(e){
+  var el = e.target; var act = el.getAttribute && el.getAttribute('data-tact');
+  if(!act) return;
+  var row = el.closest('.trow'); if(!row) return;
+  var id = row.getAttribute('data-tid');
+  var patch = {}; patch[act] = el.value;
+  setTeam(id, patch); toast('팀 보드 저장');
+});
+$('noteForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var txt = $('noteText').value.trim(); if(!txt) return;
+  var itemId = $('noteCard').value || 'all';
+  state.notes.push({ id: 'n' + Date.now() + '_' + Math.random().toString(36).slice(2,7), itemId: itemId, text: txt, at: Date.now() });
+  saveLocal(); pushKey('notes'); $('noteText').value = ''; renderNotes(); renderStats(); toast('메모 추가');
+});
+$('noteList').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-nact="del"]') : null; if(!b) return;
+  var row = b.closest('.note-item'); var nid = row.getAttribute('data-nid');
+  state.notes = state.notes.filter(function(n){ return n.id !== nid; });
+  saveLocal(); pushKey('notes'); renderNotes(); renderStats(); toast('메모 삭제');
+});
+
+/* 확대 보기 */
+function openModal(id){
+  var it = itemById[id]; if(!it) return;
+  ui.zoom = id;
+  $('mTitle').textContent = it.no + ' · ' + it.title;
+  var ms = $('mShot'); ms.innerHTML = shotHTML(it);
+  $('mDrive').href = 'https://drive.google.com/file/d/' + it.driveId + '/view';
+  $('mMeta').textContent = '상단 35% 평균 ' + it.topHex + ' · ' + (it.textColor === 'dark' ? '짙은 글자' : '흰 글자');
+  syncModal();
+  $('modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('mClose').focus();
+}
+function closeModal(){ $('modal').hidden = true; ui.zoom = null; document.body.style.overflow = ''; }
+function syncModal(){
+  var ms = $('mShot');
+  ms.classList.toggle('hide-ov', !ui.ov);
+  ms.classList.toggle('hide-guide', !ui.guide);
+  $('mOv').classList.toggle('on', ui.ov);
+  $('mGuide').classList.toggle('on', ui.guide !== false);
+  $('mOv').setAttribute('aria-pressed', ui.ov ? 'true' : 'false');
+  $('mGuide').setAttribute('aria-pressed', (ui.guide !== false) ? 'true' : 'false');
+}
+$('mClose').addEventListener('click', closeModal);
+$('modal').addEventListener('click', function(e){ if(e.target === $('modal')) closeModal(); });
+$('mOv').addEventListener('click', function(){ ui.ov = !ui.ov; renderFilters(); syncModal(); });
+$('mGuide').addEventListener('click', function(){ ui.guide = (ui.guide === false) ? true : false; syncModal(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('modal').hidden) closeModal(); });
+
+/* 테마 */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  $('themeBtn').textContent = t === 'dark' ? '☀' : '☾';
+  try{ localStorage.setItem(TKEY, t); }catch(e){}
+}
+(function initTheme(){
+  var t = 'light';
+  try{ t = localStorage.getItem(TKEY) || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }catch(e){}
+  applyTheme(t);
+})();
+$('themeBtn').addEventListener('click', function(){
+  var cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+/* 시작 */
+renderAll(); updateSync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "글반장 배경 랩",
+  "short_name": "배경 랩",
+  "description": "글반장 문장 수집 2:3 배경 이미지 자체 생성 · 톤 앤 매너 기준 · 피클 1차 샘플 10장 · AI 팀 진행 보드",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F8",
+  "theme_color": "#F4F6F8",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
