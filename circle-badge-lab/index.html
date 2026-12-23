@@ -161,6 +161,8 @@ a{color:inherit}
 .tmain .tl{margin-top:3px; font-size:11px}
 .tmain .tl a{color:var(--accent-strong); text-decoration:underline; text-underline-offset:2px; word-break:break-all}
 .trow select,.trow input.tmemo{width:100%; border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:6px 7px; font-size:11.5px; line-height:1.4}
+.stwrap{display:flex; align-items:center; gap:4px; min-width:0}
+.stwrap select{flex:1; min-width:0}
 .trow select{height:32px; padding:0 6px}
 .status-dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; background:var(--ink-3); vertical-align:middle}
 .st-ok{background:var(--ok)} .st-warn{background:var(--warn)} .st-idle{background:var(--ink-3)} .st-red{background:var(--red)}
@@ -1079,7 +1081,7 @@ function teamHTML(){
       + '<div class="who"><span class="av">' + esc(t.av) + '</span><span>' + esc(t.who) + '<small>' + esc(t.role) + '</small></span></div>'
       + '<div class="tmain"><div class="tt">' + esc(t.title) + '</div><span class="tf">' + esc(t.file) + '</span>'
       +   '<div class="tl"><a href="' + t.link + '" target="_blank" rel="noopener">' + esc(t.linkLabel) + ' ↗</a></div></div>'
-      + '<div><span class="status-dot ' + stClass(v.status) + '"></span><select data-tact="status" aria-label="요청 상태">' + T_STATUS.map(function(s){ return '<option' + (v.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>'
+      + '<div class="stwrap"><span class="status-dot ' + stClass(v.status) + '"></span><select data-tact="status" aria-label="요청 상태">' + T_STATUS.map(function(s){ return '<option' + (v.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>'
       + '<div><select data-tact="reflected" aria-label="반영 여부">' + T_REFLECT.map(function(s){ return '<option' + (v.reflected === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>'
       + '<div class="memoWrap"><input class="tmemo" type="text" data-tact="memo" maxlength="180" value="' + esc(v.memo) + '" placeholder="진행 메모"></div>'
       + '</div>';
