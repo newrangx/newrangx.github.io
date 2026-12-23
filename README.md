@@ -7,6 +7,8 @@
 - 구성: `index.html` · `assets/hub.css` · `assets/hub.js` · `manifest.json` · `icons/`
 - 사이트 추가·수정·숨김·삭제·순서 변경: 상단 **관리** (설정은 브라우저 `localStorage`에 저장, `dsync.js`로 폰·PC 동기화)
 - 카드·우선 처리 항목의 **완료·접기 · 숨기기 · 삭제**: 카드 오른쪽 아래 `⋯` 또는 우선 처리 항목의 `⋯` 버튼(2026-12-22 추가)
+- 카드 제목 바꾸기: 카드 `⋯` → **이름 변경**(빈 제목 불가 · **기본값으로** 되돌리기 · `localStorage`와 `dsync` `hub/layout`에 함께 저장, 2026-12-24 추가)
+- 묶음 카드(`홈페이지` · `Study`): 일반 카드와 같은 크기·높이로 두고, 카드를 누르면 세부 링크 시트(모바일은 아래로 밀어 닫기, ESC·배경 클릭·닫기 버튼)가 열립니다(2026-12-24). 그리드는 `grid-auto-rows:1fr`로 모든 카드 높이를 맞춥니다.
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
@@ -19,9 +21,9 @@
 | 취업 에이전트 | https://newrangx.github.io/job-agent-dashboard/ |
 | 한화시스템 면접 대비 | https://newrangx.github.io/hanwha-interview.html |
 | AI 협업 현황 | https://newrangx.github.io/ai-collab-dashboard/ |
-| 오늘의 인사이트 허브 | https://newrangx.github.io/insight-hub/ |
+| 오늘의 인사이트 | https://newrangx.github.io/insight-hub/ |
 | 아침 브리핑 대시보드 | https://newrangx.github.io/morning-briefing-dashboard/ |
-| 북마크 보드 | https://newrangx.github.io/bookmark-dashboard/ |
+| 북마크 | https://newrangx.github.io/bookmark-dashboard/ |
 | 홈페이지 (묶음 카드) | https://newr.kr/ · https://newrangx.github.io/newr-redesign/ · https://newrangx.github.io/geulbanjang-home/ |
 | 100일 실행 루틴 | https://newrangx.github.io/banjang/routine/ |
 | 구글 드라이브 대시보드 | https://newrangx.github.io/projects/drive-hub/ |
@@ -35,7 +37,12 @@
 | 블로그 포스팅 프리뷰 | https://newrangx.github.io/blog-preview/ |
 
 사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
-홈페이지 관련 3곳과 학습·전화영어 5곳은 각각 `홈페이지`·`Study` 묶음 카드 안 세부 링크로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`).
+홈페이지 관련 3곳과 학습·전화영어 5곳은 각각 `홈페이지`·`Study` 묶음 카드로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`). 카드 배지의 `3곳`·`5곳`을 누르지 않고 **카드 자체를 누르면** 세부 링크 시트가 열리고, 각 링크는 기존처럼 `data-track`으로 클릭을 셉니다.
+
+## 카드 이름 변경 · 묶음 카드 시트 (2026-12-24)
+- 모든 사이트 카드(일반·묶음 카드 모두)의 `⋯` → **이름 변경**으로 제목을 직접 바꿉니다. 저장하면 `localStorage`(`newrang-hub-v1`)와 `dsync` `hub/layout`에 즉시 반영되어 새로고침·다른 기기에서도 유지됩니다.
+- 빈 제목은 저장되지 않고, **기본값으로**를 누르면 `DEFAULT_SITES`의 원래 이름으로 돌아갑니다(사용자 추가 카드는 처음 이름).
+- 기본 제목 변경은 `DEFAULT_SITES`와 `RENAMED`(마이그레이션)에 함께 넣습니다: `북마크 보드` → `북마크`, `오늘의 인사이트 허브` → `오늘의 인사이트`(2026-12-24).
 
 ## 완료·접기 · 숨기기 · 삭제 (2026-12-22)
 - 일반 사이트 카드와 상단 우선 처리 항목 모두에서 `⋯` 버튼을 누르면 **항목 관리** 창이 열립니다.

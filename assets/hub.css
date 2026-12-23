@@ -260,7 +260,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 
 /* ---------- grid & card ---------- */
-.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
 @media (min-width:900px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px} }
 
 .card{
@@ -279,8 +279,24 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 @media (prefers-reduced-motion:reduce){ .card,.card:active{transform:none!important} }
 .card.is-return{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 
-.card-hit{position:absolute;inset:0;border-radius:var(--r-lg);z-index:1}
+.card-hit{
+  position:absolute;inset:0;border-radius:var(--r-lg);z-index:1;
+  display:block;background:none;border:0;padding:0;margin:0;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+}
 .card-hit:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* 묶음 카드(홈페이지 · Study) — 일반 카드와 같은 크기, 링크 수 배지 + 펼침 표시 */
+.group-count{
+  flex:0 0 auto;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-strong);
+  font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+}
+.card-go{
+  position:absolute;top:0;right:0;width:34px;height:34px;margin:-5px -5px 0 0;
+  display:grid;place-items:center;color:var(--ink-3);pointer-events:none;
+}
+.card-go svg{width:17px;height:17px;stroke-width:2.2;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.card.is-editing .group-count{display:none}
 
 .card-top{
   display:flex;align-items:center;gap:11px;
@@ -352,7 +368,7 @@ html[data-theme="dark"] .tone-amber{--ico-bg:#3A2B16;--ico-fg:#E6BC7E}
 .card-footrow{
   margin-top:auto;padding-top:12px;
   display:flex;align-items:center;gap:6px;
-  position:relative;z-index:3;
+  position:relative;z-index:3;pointer-events:none;
 }
 .card-footrow .card-foot{margin-top:0;padding-top:0;flex:1;min-width:0}
 .card-more{
@@ -373,31 +389,6 @@ html[data-theme="dark"] .tone-amber{--ico-bg:#3A2B16;--ico-fg:#E6BC7E}
 .card-quick .q-chip{height:28px;padding:0 10px;font-size:12px;gap:4px;background:var(--surface-2)}
 .card-quick .q-chip:hover{background:var(--accent-soft)}
 .card.is-editing .card-quick{display:none}
-
-/* 묶음 카드 안 세부 링크 (홈페이지 · Study) */
-.card-links{
-  position:relative;z-index:3;display:flex;flex-direction:column;
-  margin-top:12px;padding-top:2px;border-top:1px solid var(--line);
-}
-.card-link{
-  display:flex;align-items:center;gap:6px;
-  padding:8px 2px;border-top:1px solid var(--line);
-  font-size:13.5px;font-weight:750;letter-spacing:-.015em;line-height:1.35;color:var(--ink-2);
-  text-decoration:none;transition:color .15s ease,transform .12s ease;
-}
-.card-link:first-child{border-top:0}
-.card-link:hover{color:var(--accent-strong)}
-.card-link:active{transform:scale(.99)}
-.cl-txt{display:flex;flex-direction:column;min-width:0;flex:1}
-.cl-label{word-break:keep-all}
-.cl-sub{
-  margin-top:2px;font-size:11px;font-weight:500;color:var(--ink-3);
-  font-family:"Pretendard Variable",ui-monospace,SFMono-Regular,monospace;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.card-link:hover .cl-sub{color:var(--accent-strong)}
-.card-link svg{width:14px;height:14px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
-.card.is-editing .card-links{display:none}
 
 /*순서 편집*/
 .edit-toggle{height:52px;flex:0 0 auto;border-radius:14px}
@@ -630,6 +621,28 @@ body:has(.edit-bar:not([hidden])) .wrap{padding-bottom:96px}
 .item-act.danger .ia-title{color:var(--danger)}
 .item-act.danger .ia-ico{background:rgba(226,59,75,.09);color:var(--danger)}
 html[data-theme="dark"] .item-act.danger .ia-ico{background:rgba(255,122,133,.14)}
+/* ---------- 묶음 카드 세부 링크 시트 · 이름 변경 ---------- */
+.group-note{margin:0;font-size:13.5px;font-weight:600;color:var(--ink-3)}
+.group-list{display:flex;flex-direction:column;margin-top:12px;border-top:1px solid var(--line)}
+.group-link{
+  display:flex;align-items:center;gap:10px;min-height:62px;padding:13px 2px;
+  border-top:1px solid var(--line);text-decoration:none;color:var(--ink);
+  transition:color .15s ease,transform .12s ease;
+}
+.group-link:first-child{border-top:0}
+.group-link:hover{color:var(--accent-strong)}
+.group-link:active{transform:scale(.99)}
+.gl-main{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.gl-label{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.gl-sub{
+  font-size:12.5px;font-weight:500;color:var(--ink-3);
+  font-family:"Pretendard Variable",ui-monospace,SFMono-Regular,monospace;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.group-link:hover .gl-sub{color:var(--accent-strong)}
+.group-link svg{flex:0 0 auto;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+.rename-target{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--ink-3)}
+#renameForm{display:flex;flex-direction:column;flex:1;min-height:0}
 .item-confirm{margin-top:14px;padding:14px 2px 2px;border-top:1px solid var(--line)}
 .ic-title{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .ic-desc{margin-top:6px;font-size:14px;line-height:1.55;font-weight:600;color:var(--ink-2)}
@@ -891,10 +904,13 @@ dialog[open]{display:flex;flex-direction:column}
   .q-chip svg{width:13px;height:13px}
   .card-quick{gap:4px;margin-top:8px}
   .card-quick .q-chip{height:26px;padding:0 8px;font-size:11.5px}
-  .card-links{margin-top:8px}
-  .card-link{font-size:11.5px;padding:6px 1px;gap:3px}
-  .cl-sub{font-size:9.5px;margin-top:1px}
-  .card-link svg{width:11px;height:11px}
+  .group-count{height:20px;padding:0 7px;font-size:11px}
+  .card-go{width:30px;height:30px;margin:-2px -4px 0 0}
+  .card-go svg{width:15px;height:15px}
+  .group-link{min-height:64px;padding:14px 2px}
+  .gl-label{font-size:17px}
+  .gl-sub{font-size:12.5px}
+  .group-link svg{width:17px;height:17px}
   .ss-num{font-size:30px}
   .s-row{padding:8px 10px;gap:8px;grid-template-columns:20px minmax(0,1fr) auto}
   .s-name{font-size:14.5px}

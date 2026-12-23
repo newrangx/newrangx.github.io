@@ -17,7 +17,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/hub.css?v=22">
+<link rel="stylesheet" href="assets/hub.css?v=23">
 </head>
 <body>
 
@@ -50,7 +50,7 @@
   <p class="updated">
     <span class="u-dot" aria-hidden="true"></span>
     <span>최종 업데이트</span>
-    <time id="updatedAt" datetime="2026-12-24T00:36+09:00">2026.12.24 00:36</time>
+    <time id="updatedAt" datetime="2026-12-24T01:05+09:00">2026.12.24 01:05</time>
   </p>
 
   <!-- 우선 처리 · 컨펌·검토 필요 (data/priority.json) -->
@@ -71,7 +71,7 @@
 
   <section class="intro" id="intro">
     <span class="intro-dot" aria-hidden="true"></span>
-    <p>카드를 누르면 <b>이 창에서</b> 열립니다. <b>뒤로 가기</b>(폰은 오른쪽으로 밀기) 한 번이면 돌아옵니다. 순서는 <b>순서 편집</b>에서 카드를 <b>길게 눌러 끌면</b> 바로 바뀌고, 카드의 <b>⋯</b> 버튼으로 <b>완료·접기</b>·<b>숨기기</b>·<b>삭제</b>를 할 수 있습니다.</p>
+    <p>카드를 누르면 <b>이 창에서</b> 열립니다. <b>뒤로 가기</b>(폰은 오른쪽으로 밀기) 한 번이면 돌아옵니다. 순서는 <b>순서 편집</b>에서 카드를 <b>길게 눌러 끌면</b> 바로 바뀌고, 카드의 <b>⋯</b> 버튼으로 <b>이름 변경</b>·<b>완료·접기</b>·<b>숨기기</b>·<b>삭제</b>를 할 수 있습니다.</p>
     <button class="intro-close" id="introClose" type="button" aria-label="안내 닫기">
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -283,6 +283,10 @@
       <p class="item-dlg-desc" id="itemDlgDesc"></p>
     </div>
     <div class="item-actions" id="itemActions">
+      <button class="item-act" type="button" data-item-act="rename">
+        <span class="ia-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0 0-3L17.5 5.5a2.1 2.1 0 0 0-3 0L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg></span>
+        <span class="ia-main"><span class="ia-title">이름 변경</span><span class="ia-sub">이 카드의 제목을 직접 바꿉니다 · 폰·PC에 함께 저장</span></span>
+      </button>
       <button class="item-act" type="button" data-item-act="fold">
         <span class="ia-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1.5"/><path d="M6 9v9.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/></svg></span>
         <span class="ia-main"><span class="ia-title">완료·접기</span><span class="ia-sub">기본 화면에서 빼고 완료·보관함으로 모읍니다</span></span>
@@ -309,6 +313,50 @@
     <div class="spacer"></div>
     <button class="btn ghost" type="button" data-close>닫기</button>
   </div>
+</dialog>
+
+<!-- 묶음 카드(홈페이지 · Study) 세부 링크 -->
+<dialog id="groupDlg" class="sheet-dlg" aria-labelledby="groupDlgTitle">
+  <div class="dlg-head">
+    <h2 id="groupDlgTitle">홈페이지</h2>
+    <button class="icon-btn sm" type="button" data-close aria-label="닫기">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body">
+    <p class="group-note" id="groupDlgNote"></p>
+    <div class="group-list" id="groupList"></div>
+  </div>
+  <div class="dlg-foot">
+    <div class="spacer"></div>
+    <button class="btn ghost" type="button" data-close>닫기</button>
+  </div>
+</dialog>
+
+<!-- 카드 이름 변경 -->
+<dialog id="renameDlg" class="sheet-dlg" aria-labelledby="renameTitle">
+  <form id="renameForm" novalidate>
+    <div class="dlg-head">
+      <h2 id="renameTitle">이름 변경</h2>
+      <button class="icon-btn sm" type="button" data-close aria-label="닫기">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <p class="rename-target" id="renameTarget"></p>
+      <label class="field">
+        <span class="field-label">카드 제목</span>
+        <input id="fRename" type="text" maxlength="40" placeholder="새 제목" autocomplete="off" required>
+      </label>
+      <p class="form-error" id="renameError" hidden></p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost sm" type="button" id="renameReset">기본값으로</button>
+      <div class="spacer"></div>
+      <button class="btn ghost" type="button" data-close>취소</button>
+      <button class="btn primary" type="submit" id="renameSave">저장</button>
+    </div>
+  </form>
 </dialog>
 
 <!-- 숨긴·삭제 항목 관리 -->
@@ -350,6 +398,6 @@
 </dialog>
 
 <script src="dsync.js?v=1"></script>
-<script src="assets/hub.js?v=39"></script>
+<script src="assets/hub.js?v=40"></script>
 </body>
 </html>

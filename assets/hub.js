@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v39 (12-24: URL 모음 제거 · '메인 허브' · 홈페이지/Study 묶음 카드 · 한성 전화영어 · 블로그 프리뷰 개편) */
+/* 메인 허브 · hub.js · v40 (12-24: 홈페이지·Study 묶음 카드 = 일반 카드 동일 크기 + 클릭 시 세부 링크 시트 · 카드 ⋯ 이름 변경) */
 (() => {
   'use strict';
 
@@ -22,7 +22,9 @@
     { url: 'https://newrangx.github.io/math4/', from: '초4 수학 놀이터', to: '한사랑 수학 놀이터' },
     { url: 'https://newrangx.github.io/math4/', from: '별이와 수학 놀이터', to: '한사랑 수학 놀이터' },
     { url: 'https://newrangx.github.io/newr-redesign/', from: '뉴랑 디자인 홈페이지 3안', to: '뉴랑 디자인 홈페이지' },
-    { url: 'https://newrangx.github.io/english-adult/', from: '뉴랑 전화영어', to: '한성 전화영어' }
+    { url: 'https://newrangx.github.io/english-adult/', from: '뉴랑 전화영어', to: '한성 전화영어' },
+    { url: 'https://newrangx.github.io/bookmark-dashboard/', from: '북마크 보드', to: '북마크' },
+    { url: 'https://newrangx.github.io/insight-hub/', from: '오늘의 인사이트 허브', to: '오늘의 인사이트' }
   ];
   /* 하나로 묶은 카드 — 저장본에 옛 기본 카드가 남아 있으면 묶음 카드 하나로 바꾼다. */
   const MERGED_INTO = [
@@ -107,7 +109,7 @@
     },
     {
       id: 'insight',
-      name: '오늘의 인사이트 허브',
+      name: '오늘의 인사이트',
       url: 'https://newrangx.github.io/insight-hub/',
       desc: 'AI·디자인·마케팅·국내 소식 · 벤치마킹 인사이트 20건 · AI 활용법·GitHub 추천 통합',
       locked: false
@@ -121,7 +123,7 @@
     },
     {
       id: 'bookmark',
-      name: '북마크 보드',
+      name: '북마크',
       url: 'https://newrangx.github.io/bookmark-dashboard/',
       desc: '인스타·스레드·X 저장 글을 위젯 카드로 정리',
       locked: false
@@ -252,7 +254,8 @@
       hidden: !!x.hidden,
       folded: !!x.folded && !x.hidden,
       foldedAt: x.foldedAt ? String(x.foldedAt) : '',
-      custom: !!x.custom
+      custom: !!x.custom,
+      origName: x.origName ? String(x.origName) : ''
     }));
 
     // 허브에서 내린 사이트는 저장본에서도 걸러낸다.
@@ -689,7 +692,7 @@
   function statusLineHTML(s) {
     return `<div class="card-footrow">
           <p class="card-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.1 1.9"/></svg><span data-status-url="${esc(s.url)}">${esc(statusTextOf(s.url))}</span></p>
-          <button class="card-more" type="button" data-site-more="${esc(s.id)}" aria-label="${esc(s.name)} 관리" title="관리 — 완료·접기 · 숨기기 · 삭제">
+          <button class="card-more" type="button" data-site-more="${esc(s.id)}" aria-label="${esc(s.name)} 관리" title="관리 — 이름 변경 · 완료·접기 · 숨기기 · 삭제">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>
           </button>
         </div>`;
@@ -1246,6 +1249,8 @@
     descEl.hidden = !desc;
     $('#itemConfirmDesc').textContent = confirmText;
     resetItemView();
+    const renameBtn = $('#itemActions') ? $('#itemActions').querySelector('button[data-item-act="rename"]') : null;
+    if (renameBtn) renameBtn.hidden = type !== 'site';
     if (!itemDlg.open) itemDlg.showModal();
   }
 
@@ -1285,6 +1290,10 @@
       const btn = ev.target.closest('button[data-item-act]');
       if (!btn || !itemTarget) return;
       const act = btn.dataset.itemAct;
+      if (act === 'rename') {
+        if (itemTarget.type === 'site') openRename(itemTarget.id);
+        return;
+      }
       if (act === 'delete') {
         $('#itemActions').hidden = true;
         $('#itemConfirm').hidden = false;
@@ -1324,6 +1333,129 @@
       const dx = ev.changedTouches[0].clientX - swX, dy = ev.changedTouches[0].clientY - swY;
       const body = itemDlg.querySelector('.dlg-body');
       if (dy > 70 && Math.abs(dx) < 60 && (!body || body.scrollTop <= 0)) itemDlg.close();
+    }, { passive: true });
+  }
+
+  /* ---------- 묶음 카드(홈페이지 · Study) 세부 링크 시트 ---------- */
+  const groupDlg = $('#groupDlg');
+  let groupTargetId = null;
+
+  function openGroupDlg(id) {
+    const s = state.sites.find((x) => x.id === id);
+    const group = s ? groupOf(s) : null;
+    if (!group || !groupDlg) return;
+    groupTargetId = id;
+    $('#groupDlgTitle').textContent = s.name;
+    $('#groupDlgNote').textContent = `링크 ${group.length}곳 · 누르면 바로 열립니다`;
+    $('#groupList').innerHTML = group.map((q) => `
+      <a class="group-link" href="${esc(q.url)}" data-track data-track-name="${esc(q.name)}" title="${esc(q.name)}">
+        <span class="gl-main">
+          <span class="gl-label">${esc(q.label)}</span>
+          <span class="gl-sub">${esc(q.sub || prettyUrl(q.url))}</span>
+        </span>
+        ${LINK_ARROW}
+      </a>`).join('');
+    if (!groupDlg.open) groupDlg.showModal();
+  }
+
+  if (groupDlg) {
+    /* 배경을 누르면 닫기 (ESC는 dialog 기본 동작) */
+    groupDlg.addEventListener('click', (ev) => { if (ev.target === groupDlg) groupDlg.close(); });
+    groupDlg.addEventListener('close', () => { groupTargetId = null; });
+    /* 폰에서는 아래로 밀어 닫기 */
+    let gsX = 0, gsY = 0;
+    groupDlg.addEventListener('touchstart', (ev) => {
+      if (ev.touches.length === 1) { gsX = ev.touches[0].clientX; gsY = ev.touches[0].clientY; }
+    }, { passive: true });
+    groupDlg.addEventListener('touchend', (ev) => {
+      if (!ev.changedTouches.length) return;
+      const dx = ev.changedTouches[0].clientX - gsX, dy = ev.changedTouches[0].clientY - gsY;
+      const body = groupDlg.querySelector('.dlg-body');
+      if (dy > 70 && Math.abs(dx) < 60 && (!body || body.scrollTop <= 0)) groupDlg.close();
+    }, { passive: true });
+  }
+
+  /* ---------- 카드 이름 변경 (⋯ → 이름 변경) ---------- */
+  const renameDlg = $('#renameDlg');
+  let renameId = null;
+
+  function defaultNameOf(s) {
+    const d = DEFAULT_SITES.find((x) => x.id === s.id);
+    if (d) return d.name;
+    return s.origName || s.name;
+  }
+
+  function openRename(id) {
+    const s = state.sites.find((x) => x.id === id);
+    if (!s || !renameDlg) return;
+    renameId = id;
+    $('#renameTarget').textContent = `지금 이름: ${s.name}`;
+    $('#fRename').value = s.name;
+    $('#renameError').hidden = true;
+    const def = defaultNameOf(s);
+    const resetBtn = $('#renameReset');
+    if (resetBtn) {
+      resetBtn.hidden = !def;
+      resetBtn.disabled = !def || def === s.name;
+    }
+    if (itemDlg && itemDlg.open) itemDlg.close();
+    if (!renameDlg.open) renameDlg.showModal();
+    setTimeout(() => { const f = $('#fRename'); if (f) { f.focus(); f.select(); } }, 30);
+  }
+
+  function commitRename(name, msg) {
+    const s = state.sites.find((x) => x.id === renameId);
+    if (!s) return false;
+    const def = defaultNameOf(s);
+    if (!DEFAULT_SITES.some((d) => d.id === s.id) && !s.origName && name !== def) s.origName = s.name;
+    if (name === def) delete s.origName;
+    s.name = name;
+    save();
+    render();
+    renderArchive();
+    renderTrash();
+    if (manageDlg && manageDlg.open) renderManager();
+    if (renameDlg && renameDlg.open) renameDlg.close();
+    toast(msg);
+    return true;
+  }
+
+  const renameForm = $('#renameForm');
+  if (renameForm) {
+    renameForm.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const s = state.sites.find((x) => x.id === renameId);
+      if (!s) return;
+      const v = $('#fRename').value.trim().replace(/\s+/g, ' ');
+      const err = $('#renameError');
+      if (!v) { err.textContent = '제목을 비울 수 없습니다. 이름을 입력해 주세요.'; err.hidden = false; $('#fRename').focus(); return; }
+      err.hidden = true;
+      if (v === s.name) { renameDlg.close(); return; }
+      commitRename(v, '카드 이름을 바꿨습니다');
+    });
+  }
+  const renameResetBtn = $('#renameReset');
+  if (renameResetBtn) {
+    renameResetBtn.addEventListener('click', () => {
+      const s = state.sites.find((x) => x.id === renameId);
+      if (!s) return;
+      const def = defaultNameOf(s);
+      if (!def || def === s.name) return;
+      commitRename(def, '기본 이름으로 되돌렸습니다');
+    });
+  }
+  if (renameDlg) {
+    renameDlg.addEventListener('click', (ev) => { if (ev.target === renameDlg) renameDlg.close(); });
+    renameDlg.addEventListener('close', () => { renameId = null; });
+    let rsX = 0, rsY = 0;
+    renameDlg.addEventListener('touchstart', (ev) => {
+      if (ev.touches.length === 1) { rsX = ev.touches[0].clientX; rsY = ev.touches[0].clientY; }
+    }, { passive: true });
+    renameDlg.addEventListener('touchend', (ev) => {
+      if (!ev.changedTouches.length) return;
+      const dx = ev.changedTouches[0].clientX - rsX, dy = ev.changedTouches[0].clientY - rsY;
+      const body = renameDlg.querySelector('.dlg-body');
+      if (dy > 70 && Math.abs(dx) < 60 && (!body || body.scrollTop <= 0)) renameDlg.close();
     }, { passive: true });
   }
 
@@ -1378,14 +1510,14 @@
   };
   const LINK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 
+  /* 묶음 카드(홈페이지 · Study)는 카드 안에 링크를 펼치지 않는다. 카드를 누르면 시트에서 고른다. */
+  function groupOf(s) {
+    const g = GROUP_LINKS[s.id];
+    return g && g.length ? g : null;
+  }
+
   function cardLinksHTML(s) {
-    const group = GROUP_LINKS[s.id];
-    if (group && group.length) {
-      return `
-        <div class="card-links" role="group" aria-label="${esc(s.name)} 바로가기">
-          ${group.map((q) => `<a class="card-link" href="${esc(q.url)}" data-track data-track-name="${esc(q.name)}" title="${esc(q.name)}"><span class="cl-txt"><span class="cl-label">${esc(q.label)}</span><span class="cl-sub">${esc(q.sub || prettyUrl(q.url))}</span></span>${LINK_ARROW}</a>`).join('')}
-        </div>`;
-    }
+    if (groupOf(s)) return '';
     const list = CARD_QUICK[s.url];
     if (!list || !list.length) return '';
     return `
@@ -1402,16 +1534,26 @@
           <button class="ed-btn" type="button" data-move="-1" aria-label="앞으로 이동" ${i === 0 ? 'disabled' : ''}>${LEFT_ICON}<span>앞</span></button>
           <button class="ed-btn" type="button" data-move="1" aria-label="뒤로 이동" ${i === total - 1 ? 'disabled' : ''}><span>뒤</span>${RIGHT_ICON}</button>
         </div>` : '';
+    const group = groupOf(s);
     const corner = editing
       ? `<span class="grip" aria-hidden="true">${GRIP_ICON}</span>`
-      : `<a class="newtab" href="${esc(s.url)}" target="_blank" rel="noopener" data-track data-track-name="${esc(s.name)}"
+      : group
+        ? `<span class="card-go" aria-hidden="true">${LINK_ARROW}</span>`
+        : `<a class="newtab" href="${esc(s.url)}" target="_blank" rel="noopener" data-track data-track-name="${esc(s.name)}"
              aria-label="${esc(s.name)} 새 탭으로 열기" title="새 탭으로 열기">${NEWTAB_ICON}</a>`;
+    const hit = editing
+      ? ''
+      : group
+        ? `<button class="card-hit" type="button" data-open-group="${esc(s.id)}" aria-label="${esc(s.name)} 링크 ${group.length}곳 보기" title="눌러서 링크 ${group.length}곳 보기"></button>`
+        : `<a class="card-hit" href="${esc(s.url)}" data-track data-track-name="${esc(s.name)}" aria-label="${esc(s.name)} 열기"></a>`;
+    const badge = group ? `<span class="group-count">${group.length}곳</span>` : '';
     return `
       <article class="card${editing ? ' is-editing' : ''}" data-id="${esc(s.id)}">
-        ${editing ? '' : `<a class="card-hit" href="${esc(s.url)}" data-track data-track-name="${esc(s.name)}" aria-label="${esc(s.name)} 열기"></a>`}
+        ${hit}
         <div class="card-top">
           ${cardIcon(s)}
           <h3 class="card-title">${esc(s.name)}</h3>
+          ${badge}
           ${pin}
           ${corner}
         </div>
@@ -1728,6 +1870,12 @@
   }
 
   $('#sites').addEventListener('click', (ev) => {
+    const go = ev.target.closest('button[data-open-group]');
+    if (go) {
+      ev.preventDefault();
+      openGroupDlg(go.getAttribute('data-open-group'));
+      return;
+    }
     const more = ev.target.closest('button[data-site-more]');
     if (more) {
       ev.preventDefault();
