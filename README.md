@@ -12,7 +12,7 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-24 기준 19곳)
+## 수록 사이트 (2026-12-24 기준 20곳)
 
 | 사이트 | 주소 |
 |---|---|
@@ -35,6 +35,7 @@
 | 도장 만들기 | https://newrangx.github.io/stamp-studio/ |
 | 배지·상장 레퍼런스 갤러리 | https://newrangx.github.io/badge-insight-web/ |
 | 블로그 포스팅 프리뷰 | https://newrangx.github.io/blog-preview/ |
+| 검색 광고 | https://newrangx.github.io/ad-dashboard/ |
 
 사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
 홈페이지 관련 3곳과 학습·전화영어 5곳은 각각 `홈페이지`·`Study` 묶음 카드로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`). 카드 배지의 `3곳`·`5곳`을 누르지 않고 **카드 자체를 누르면** 세부 링크 시트가 열리고, 각 링크는 기존처럼 `data-track`으로 클릭을 셉니다.

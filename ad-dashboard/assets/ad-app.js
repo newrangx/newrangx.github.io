@@ -1,0 +1,783 @@
+/* ============================================================
+   검색 광고 대시보드 — ad-app.js
+   뉴랑마켓 네이버 검색광고 전용 (네이버 파워링크 · 네이버 쇼핑검색)
+   상태: localStorage('ad-dashboard-v1') + dsync.js (app='ad-dashboard')
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var APP_KEY = 'ad-dashboard';
+  var STORE_KEY = 'ad-dashboard-v1';
+  var THEME_KEY = 'ad-dashboard-theme';
+  var STATUSES = ['준비', '진행 중', '일시정지', '종료'];
+  var PLATFORMS = ['네이버 파워링크', '네이버 쇼핑검색'];
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function $id(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid() { return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function num(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var n = Number(String(v == null ? '' : v).replace(/[^\d.-]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function won(n) { return fmt(n) + '원'; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymdOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayYmd() { return ymdOf(new Date()); }
+  function parseYmd(ymd) {
+    var p = String(ymd || '').split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function fmtMD(d) { return (d.getMonth() + 1) + '.' + d.getDate(); }
+  function dateBits(ymd) {
+    var d = parseYmd(ymd);
+    if (!d) return { md: String(ymd || ''), wd: '' };
+    return { md: (d.getMonth() + 1) + '.' + d.getDate(), wd: WEEK[d.getDay()] };
+  }
+
+  /* ---------- 상태 ---------- */
+  function seed() {
+    return {
+      v: 1,
+      updatedAt: 0,
+      settings: { balance: 5000, balanceNote: '2026-12-02 확인 기준', monthlyCap: null, updatedAt: 0 },
+      campaigns: [
+        {
+          id: 'c-brand', name: '뉴랑마켓 브랜드 방어 (파워링크)', platform: '네이버 파워링크', status: '준비',
+          url: 'https://smartstore.naver.com/badgeters', keywords: '뉴랑마켓, 뉴랑 마켓',
+          bid: 70, daily: 500, memo: '월 1~2만 원 상한 · 노랑마켓 등 제외 키워드', updatedAt: 0, createdAt: 0
+        },
+        {
+          id: 'c-shopping', name: '뉴랑마켓 쇼핑검색 (선택)', platform: '네이버 쇼핑검색', status: '준비',
+          url: '', keywords: '뉴랑마켓, 미니 자석상장 인접',
+          bid: 50, daily: 500, memo: '', updatedAt: 0, createdAt: 0
+        }
+      ],
+      records: [],
+      deleted: { campaigns: {}, records: {} }
+    };
+  }
+
+  function normCamp(c) {
+    return {
+      id: String(c.id || uid()),
+      name: String(c.name || ''),
+      platform: PLATFORMS.indexOf(String(c.platform)) >= 0 ? String(c.platform) : (String(c.platform || '네이버 파워링크')),
+      status: STATUSES.indexOf(String(c.status)) >= 0 ? String(c.status) : '준비',
+      url: String(c.url || ''),
+      keywords: String(c.keywords || ''),
+      bid: num(c.bid),
+      daily: num(c.daily),
+      memo: String(c.memo || ''),
+      updatedAt: num(c.updatedAt),
+      createdAt: num(c.createdAt)
+    };
+  }
+  function normRec(r) {
+    return {
+      id: String(r.id || uid()),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || '')) ? String(r.date) : todayYmd(),
+      campaignId: String(r.campaignId || ''),
+      impressions: num(r.impressions),
+      clicks: num(r.clicks),
+      cost: num(r.cost),
+      orders: num(r.orders),
+      memo: String(r.memo || ''),
+      updatedAt: num(r.updatedAt),
+      createdAt: num(r.createdAt)
+    };
+  }
+  function normDeleted(raw) {
+    var out = { campaigns: {}, records: {} };
+    if (!raw || typeof raw !== 'object') return out;
+    ['campaigns', 'records'].forEach(function (k) {
+      var src = raw[k];
+      if (!src || typeof src !== 'object') return;
+      Object.keys(src).forEach(function (id) { out[k][id] = num(src[id]); });
+    });
+    return out;
+  }
+  function normState(raw) {
+    var base = seed();
+    if (!raw || typeof raw !== 'object') return base;
+    var out = base;
+    out.updatedAt = num(raw.updatedAt);
+    if (raw.settings && typeof raw.settings === 'object') {
+      var s = raw.settings;
+      out.settings = {
+        balance: num(s.balance),
+        balanceNote: typeof s.balanceNote === 'string' ? s.balanceNote : base.settings.balanceNote,
+        monthlyCap: (s.monthlyCap === null || s.monthlyCap === undefined || s.monthlyCap === '') ? null : num(s.monthlyCap),
+        updatedAt: num(s.updatedAt)
+      };
+    }
+    if (Array.isArray(raw.campaigns)) out.campaigns = raw.campaigns.filter(function (c) { return c && typeof c === 'object'; }).map(normCamp);
+    if (Array.isArray(raw.records)) out.records = raw.records.filter(function (r) { return r && typeof r === 'object'; }).map(normRec);
+    out.deleted = normDeleted(raw.deleted);
+    out.v = 1;
+    return out;
+  }
+
+  function loadLocal() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      return normState(JSON.parse(raw));
+    } catch (e) { return null; }
+  }
+  var state = loadLocal() || seed();
+  var hadLocal = !!loadLocal();
+
+  function saveLocal() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* ---------- 동기화 (dsync.js · app='ad-dashboard') ---------- */
+  var dsync = null, syncState = 'wait', putTimer = null;
+  function exportDoc() {
+    return {
+      v: 1, updatedAt: state.updatedAt, settings: state.settings,
+      campaigns: state.campaigns, records: state.records, deleted: state.deleted
+    };
+  }
+  function mergeStates(local, remote) {
+    var a = normState(local), b = normState(remote), out = a;
+    if ((b.settings.updatedAt || 0) > (a.settings.updatedAt || 0)) out.settings = b.settings;
+    ['campaigns', 'records'].forEach(function (k) {
+      var map = {};
+      out[k].forEach(function (x) { map[x.id] = x; });
+      b[k].forEach(function (x) {
+        var cur = map[x.id];
+        if (!cur || (x.updatedAt || 0) > (cur.updatedAt || 0)) map[x.id] = x;
+      });
+      var del = {};
+      var da = a.deleted[k] || {}, db = b.deleted[k] || {};
+      Object.keys(da).forEach(function (id) { del[id] = Math.max(del[id] || 0, num(da[id])); });
+      Object.keys(db).forEach(function (id) { del[id] = Math.max(del[id] || 0, num(db[id])); });
+      out.deleted[k] = del;
+      out[k] = Object.keys(map).map(function (id) { return map[id]; })
+        .filter(function (x) { return !(del[x.id] && del[x.id] > (x.updatedAt || 0)); });
+    });
+    out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
+    return out;
+  }
+  function schedulePut() {
+    if (putTimer) clearTimeout(putTimer);
+    putTimer = setTimeout(function () {
+      putTimer = null;
+      if (dsync && dsync.status() === 'on') { try { dsync.put('state', exportDoc()); } catch (e) {} }
+    }, 600);
+  }
+  function persist() { state.updatedAt = Date.now(); saveLocal(); schedulePut(); }
+  function mergeRemote(value) {
+    if (!value || typeof value !== 'object') return;
+    var merged = mergeStates(state, value);
+    if (JSON.stringify(merged) === JSON.stringify(state)) return;
+    state = merged; saveLocal(); renderAll(); schedulePut();
+  }
+  function updateSyncUI() {
+    var p = $id('syncPill'), t = $id('syncText'); if (!p || !t) return;
+    p.classList.toggle('on', syncState === 'on');
+    t.textContent = syncState === 'on' ? '폰·PC 동기화' : (syncState === 'wait' ? '연결 중' : '이 기기에만 저장');
+    p.title = syncState === 'on' ? '폰·PC·태블릿과 동기화됨 (' + APP_KEY + ')' : '연결이 안 되면 이 기기에만 저장됩니다';
+  }
+  function pullRemote() {
+    if (!dsync) return;
+    dsync.start().then(function (ok) {
+      syncState = ok ? 'on' : 'off'; updateSyncUI();
+      if (ok) {
+        if (dsync.value('state') !== undefined) mergeRemote(dsync.value('state'));
+        else schedulePut();
+      }
+    });
+  }
+  function initSync() {
+    if (!window.DSync) { syncState = 'off'; updateSyncUI(); return; }
+    try {
+      dsync = window.DSync.open(APP_KEY);
+      dsync.on(function (key, value) { if (key === 'state') mergeRemote(value); });
+      pullRemote();
+      setInterval(function () {
+        if (dsync && dsync.status() !== 'on') dsync.start().then(function (ok) { if (ok) { syncState = 'on'; updateSyncUI(); } });
+      }, 20000);
+    } catch (e) { dsync = null; syncState = 'off'; updateSyncUI(); }
+  }
+
+  /* ---------- 테마 · 토스트 ---------- */
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+    var b = $id('themeBtn'); if (b) b.textContent = theme === 'dark' ? '☀' : '☾';
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  }
+  var toastTimer = null;
+  function toast(msg, undoable) {
+    var t = $id('toast'), m = $id('toastMsg'), u = $id('toastUndo');
+    if (!t || !m) return;
+    m.textContent = msg;
+    if (u) u.hidden = !(undoable && undoSnap);
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, undoable ? 5200 : 2400);
+  }
+
+  /* ---------- 되돌리기 ---------- */
+  var undoSnap = null;
+  function pushUndo() {
+    try { undoSnap = JSON.stringify(state); } catch (e) { undoSnap = null; }
+  }
+  function doUndo() {
+    if (!undoSnap) return;
+    var s; try { s = JSON.parse(undoSnap); } catch (e) { undoSnap = null; return; }
+    undoSnap = null;
+    var now = Date.now();
+    s.updatedAt = now;
+    if (s.settings) s.settings.updatedAt = now;
+    (s.campaigns || []).forEach(function (c) { c.updatedAt = now; });
+    (s.records || []).forEach(function (r) { r.updatedAt = now; });
+    state = normState(s);
+    persist(); renderAll();
+    var t = $id('toast'); if (t) t.classList.remove('on');
+    toast('되돌렸습니다.');
+  }
+
+  /* ---------- 계산 ---------- */
+  function autoCap() {
+    var d = 0; state.campaigns.forEach(function (c) { d += num(c.daily); });
+    return d * 30;
+  }
+  function capValue() {
+    var s = state.settings;
+    return (s.monthlyCap === null || s.monthlyCap === undefined) ? autoCap() : num(s.monthlyCap);
+  }
+  function calc() {
+    var out = { cost: 0, clicks: 0, imp: 0, orders: 0, monthCost: 0, byCamp: {} };
+    var ym = todayYmd().slice(0, 7);
+    state.records.forEach(function (r) {
+      var cost = num(r.cost), clicks = num(r.clicks), imp = num(r.impressions), orders = num(r.orders);
+      out.cost += cost; out.clicks += clicks; out.imp += imp; out.orders += orders;
+      if (String(r.date || '').slice(0, 7) === ym) out.monthCost += cost;
+      var m = out.byCamp[r.campaignId];
+      if (!m) m = out.byCamp[r.campaignId] = { cost: 0, clicks: 0, imp: 0, orders: 0 };
+      m.cost += cost; m.clicks += clicks; m.imp += imp; m.orders += orders;
+    });
+    return out;
+  }
+
+  /* ---------- 렌더: KPI ---------- */
+  function renderKpi() {
+    var el = $id('kpis'); if (!el) return;
+    var c = calc();
+    var run = 0, pause = 0, ready = 0, ended = 0;
+    state.campaigns.forEach(function (x) {
+      if (x.status === '진행 중') run++;
+      else if (x.status === '일시정지') pause++;
+      else if (x.status === '종료') ended++;
+      else ready++;
+    });
+    var bal = num(state.settings.balance);
+    var spent = c.cost;
+    var balAfter = bal - spent;
+    var note = state.settings.balanceNote || '';
+    var balSub = spent > 0
+      ? ('충전 ' + won(bal) + ' − 지출 ' + won(spent))
+      : (note || '✎를 눌러 직접 수정');
+
+    var cap = capValue();
+    var auto = state.settings.monthlyCap === null || state.settings.monthlyCap === undefined;
+    var pct = cap > 0 ? Math.round(c.monthCost / cap * 100) : 0;
+    var barW = Math.max(0, Math.min(100, pct));
+    var capSub;
+    if (cap <= 0) capSub = '상한 미설정 — ✎에서 설정';
+    else if (c.monthCost > cap) capSub = '상한 ' + won(cap) + ' · ' + pct + '% · 초과 ' + won(c.monthCost - cap);
+    else capSub = '상한 ' + won(cap) + ' · ' + pct + '% · 남은 ' + won(cap - c.monthCost);
+    var capTitle = auto ? ('자동 상한: 일 예산 합계 ' + won(autoCap() / 30) + ' × 30일 = ' + won(autoCap())) : '직접 설정한 월 상한';
+
+    var cpc = c.clicks > 0 ? Math.round(c.cost / c.clicks) : 0;
+    var orderRate = c.clicks > 0 ? Math.round(c.orders / c.clicks * 1000) / 10 : 0;
+
+    el.innerHTML = ''
+      + '<div class="kpi">'
+      +   '<span class="k-label">현재 상태</span>'
+      +   '<strong class="k-val">운영 중 <small style="margin-left:0">' + run + '</small></strong>'
+      +   '<span class="k-sub">대기 ' + ready + ' · 일시정지 ' + pause + ' · 종료 ' + ended + '</span>'
+      + '</div>'
+      + '<div class="kpi">'
+      +   '<span class="k-label">보유 잔액 <button class="k-edit" type="button" data-act="settings" aria-label="잔액·예산 설정" title="잔액·예산 설정">✎</button></span>'
+      +   '<strong class="k-val">' + fmt(balAfter) + '<small>원</small></strong>'
+      +   '<span class="k-sub" title="' + esc(note) + '">' + esc(balSub) + '</span>'
+      + '</div>'
+      + '<div class="kpi">'
+      +   '<span class="k-label">이번 달 광고비 <button class="k-edit" type="button" data-act="settings" aria-label="잔액·예산 설정" title="잔액·예산 설정">✎</button></span>'
+      +   '<strong class="k-val">' + fmt(c.monthCost) + '<small>원</small></strong>'
+      +   '<div class="k-bar" title="' + esc(capTitle) + '"><i style="width:' + barW + '%"></i></div>'
+      +   '<span class="k-sub" title="' + esc(capTitle) + '">' + esc(capSub) + '</span>'
+      + '</div>'
+      + '<div class="kpi">'
+      +   '<span class="k-label">누적 클릭</span>'
+      +   '<strong class="k-val">' + fmt(c.clicks) + '<small>회</small></strong>'
+      +   '<span class="k-sub">평균 CPC ' + won(cpc) + ' · 노출 ' + fmt(c.imp) + '회</span>'
+      + '</div>'
+      + '<div class="kpi">'
+      +   '<span class="k-label">주문</span>'
+      +   '<strong class="k-val">' + fmt(c.orders) + '<small>건</small></strong>'
+      +   '<span class="k-sub">클릭당 주문율 ' + orderRate + '%</span>'
+      + '</div>';
+  }
+
+  /* ---------- 렌더: 캠페인 ---------- */
+  function statusClass(s) {
+    if (s === '진행 중') return 'st-run';
+    if (s === '일시정지') return 'st-pause';
+    if (s === '종료') return 'st-end';
+    return 'st-ready';
+  }
+  function prettyUrl(u) {
+    return String(u || '').replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  }
+  function renderCampaigns() {
+    var c = calc();
+    var el = $id('campList'); if (!el) return;
+    var cnt = $id('campCount'); if (cnt) cnt.textContent = state.campaigns.length ? state.campaigns.length + '개' : '';
+    if (!state.campaigns.length) {
+      el.innerHTML = '<div class="empty">등록된 캠페인이 없습니다. 오른쪽 <b>＋ 캠페인 추가</b>로 시작하세요.</div>';
+      return;
+    }
+    el.innerHTML = state.campaigns.map(function (cp) {
+      var m = c.byCamp[cp.id] || { cost: 0, clicks: 0, imp: 0, orders: 0 };
+      var kws = String(cp.keywords || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      var kwHtml = kws.length ? kws.map(function (k) { return '<span class="chip">' + esc(k) + '</span>'; }).join('') : '<span class="muted" style="font-size:13.5px">키워드 없음</span>';
+      var urlOk = /^https?:\/\//i.test(cp.url || '');
+      var urlLine = urlOk
+        ? '<div class="camp-line"><span class="kl">링크</span><p><a href="' + esc(cp.url) + '" target="_blank" rel="noopener">' + esc(prettyUrl(cp.url)) + ' ↗</a></p></div>'
+        : '';
+      var memoLine = cp.memo
+        ? '<div class="camp-line"><span class="kl">중단 기준</span><p>' + esc(cp.memo) + '</p></div>'
+        : '';
+      return ''
+        + '<article class="camp">'
+        +   '<div class="camp-top">'
+        +     '<span class="badge ' + statusClass(cp.status) + '">' + esc(cp.status) + '</span>'
+        +     '<span class="plat">' + esc(cp.platform) + '</span>'
+        +     '<h3 class="camp-name">' + esc(cp.name) + '</h3>'
+        +     '<div class="camp-act">'
+        +       '<button class="tbtn" type="button" data-act="camp-edit" data-id="' + esc(cp.id) + '">수정</button>'
+        +       '<button class="tbtn danger" type="button" data-act="camp-del" data-id="' + esc(cp.id) + '">삭제</button>'
+        +     '</div>'
+        +   '</div>'
+        +   '<div class="camp-kw"><span class="kl">키워드</span>' + kwHtml + '</div>'
+        +   '<dl class="camp-stats">'
+        +     '<div><dt>입찰가</dt><dd>' + won(cp.bid) + '</dd></div>'
+        +     '<div><dt>일 예산</dt><dd>' + won(cp.daily) + '</dd></div>'
+        +     '<div><dt>누적 소진</dt><dd>' + won(m.cost) + '</dd></div>'
+        +     '<div><dt>클릭</dt><dd>' + fmt(m.clicks) + '</dd></div>'
+        +     '<div><dt>주문</dt><dd>' + fmt(m.orders) + '</dd></div>'
+        +   '</dl>'
+        +   memoLine
+        +   urlLine
+        + '</article>';
+    }).join('');
+  }
+
+  /* ---------- 렌더: 기록 폼(캠페인 선택) ---------- */
+  function renderRecSelect() {
+    var sel = $id('recCamp'); if (!sel) return;
+    var cur = sel.value;
+    if (!state.campaigns.length) {
+      sel.innerHTML = '<option value="">캠페인을 먼저 추가하세요</option>';
+      return;
+    }
+    sel.innerHTML = state.campaigns.map(function (cp) {
+      return '<option value="' + esc(cp.id) + '">' + esc(cp.name) + '</option>';
+    }).join('');
+    if (cur && state.campaigns.some(function (cp) { return cp.id === cur; })) sel.value = cur;
+  }
+
+  /* ---------- 렌더: 기록 목록 ---------- */
+  function campName(id) {
+    for (var i = 0; i < state.campaigns.length; i++) if (state.campaigns[i].id === id) return state.campaigns[i].name;
+    return '(삭제된 캠페인)';
+  }
+  function sortedRecords() {
+    return state.records.slice().sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0);
+    });
+  }
+  function renderRecords() {
+    var el = $id('recList'); if (!el) return;
+    var list = sortedRecords();
+    if (!list.length) {
+      el.innerHTML = '<div class="empty">아직 일별 기록이 없습니다. 위 폼에서 날짜와 비용을 입력해 첫 기록을 남겨 보세요.</div>';
+      return;
+    }
+    el.innerHTML = list.map(function (r) {
+      var d = dateBits(r.date);
+      return ''
+        + '<div class="rec-row">'
+        +   '<div class="rec-date"><strong>' + esc(d.md) + '</strong><span>' + esc(d.wd) + '요일</span></div>'
+        +   '<div class="rec-main">'
+        +     '<span class="rec-camp">' + esc(campName(r.campaignId)) + '</span>'
+        +     (r.memo ? '<span class="rec-memo">' + esc(r.memo) + '</span>' : '')
+        +   '</div>'
+        +   '<div class="rec-stats">'
+        +     '<span>노출<b>' + fmt(r.impressions) + '</b></span>'
+        +     '<span>클릭<b>' + fmt(r.clicks) + '</b></span>'
+        +     '<span>비용<b>' + won(r.cost) + '</b></span>'
+        +     '<span>주문<b>' + fmt(r.orders) + '</b></span>'
+        +   '</div>'
+        +   '<div class="rec-act">'
+        +     '<button class="tbtn" type="button" data-act="rec-edit" data-id="' + esc(r.id) + '">수정</button>'
+        +     '<button class="tbtn danger" type="button" data-act="rec-del" data-id="' + esc(r.id) + '">삭제</button>'
+        +   '</div>'
+        + '</div>';
+    }).join('');
+  }
+
+  /* ---------- 렌더: 차트 (인라인 SVG) ---------- */
+  function renderChart() {
+    var el = $id('chart'); if (!el) return;
+    var W = Math.max(280, Math.floor(el.clientWidth || 760));
+    var days = 14;
+    var arr = [];
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    for (var i = days - 1; i >= 0; i--) {
+      var d = new Date(today.getTime()); d.setDate(today.getDate() - i);
+      arr.push({ d: d, ymd: ymdOf(d), cost: 0 });
+    }
+    var idx = {}; arr.forEach(function (a, i) { idx[a.ymd] = i; });
+    state.records.forEach(function (r) { var i = idx[r.date]; if (i !== undefined) arr[i].cost += num(r.cost); });
+    var total = arr.reduce(function (s, a) { return s + a.cost; }, 0);
+    var sumEl = $id('chartSum');
+    if (sumEl) sumEl.textContent = total > 0 ? ('14일 합계 ' + won(total)) : '기록 없음';
+
+    var H = W < 520 ? 152 : 178;
+    var padL = 6, padR = 6, padT = 26, padB = 24;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var step = plotW / days;
+    var barW = Math.min(34, Math.max(10, step * 0.52));
+    var max = Math.max.apply(null, arr.map(function (a) { return a.cost; }));
+    var baseY = padT + plotH;
+    var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="최근 14일 광고비 소진 추이">'];
+    out.push('<line class="c-axis" x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padR) + '" y2="' + baseY + '"/>');
+
+    if (max <= 0) {
+      var msg = W < 480 ? '아직 지출 기록이 없습니다' : '아직 지출 기록이 없습니다 — 첫 기록을 남기면 14일 추이가 표시됩니다';
+      out.push('<text class="c-empty" x="' + (W / 2).toFixed(1) + '" y="' + (padT + plotH / 2 + 4).toFixed(1) + '" text-anchor="middle">' + msg + '</text>');
+    } else {
+      arr.forEach(function (a, i) {
+        var x = padL + step * i + (step - barW) / 2;
+        if (a.cost > 0) {
+          var h = Math.max(3, (a.cost / max) * plotH);
+          var y = baseY - h;
+          out.push('<rect class="c-bar' + (i === days - 1 ? ' today' : '') + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(5, barW / 2).toFixed(1) + '"><title>' + esc(a.ymd) + ' · ' + won(a.cost) + '</title></rect>');
+          if (W >= 520 || a.cost === max) {
+            out.push('<text class="c-val" x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle">' + fmt(a.cost) + '</text>');
+          }
+        } else {
+          out.push('<rect class="c-bar" x="' + x.toFixed(1) + '" y="' + (baseY - 2) + '" width="' + barW.toFixed(1) + '" height="2" rx="1" opacity=".16"><title>' + esc(a.ymd) + ' · 0원</title></rect>');
+        }
+      });
+    }
+
+    var k = W < 420 ? 3 : 2;
+    arr.forEach(function (a, i) {
+      var isLast = i === days - 1;
+      if (!isLast && (i % k !== 0 || (days - 1 - i) < k)) return;
+      var cx = padL + step * i + step / 2;
+      out.push('<text class="c-txt" x="' + cx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + fmtMD(a.d) + '</text>');
+    });
+    out.push('</svg>');
+    el.innerHTML = out.join('');
+  }
+
+  function renderAll() {
+    renderKpi();
+    renderCampaigns();
+    renderRecSelect();
+    renderRecords();
+    renderChart();
+  }
+
+  /* ---------- 모달 ---------- */
+  var modal = $id('modal'), sheetTitle = $id('sheetTitle'), sheetBody = $id('sheetBody'),
+      sheetFoot = $id('sheetFoot'), sheetForm = $id('sheetForm');
+  function openModal(title, bodyHtml, footHtml) {
+    sheetTitle.textContent = title;
+    sheetBody.innerHTML = bodyHtml;
+    sheetFoot.innerHTML = footHtml;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.hidden = true;
+    sheetBody.innerHTML = '';
+    sheetFoot.innerHTML = '';
+    sheetForm.onsubmit = null;
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && modal && !modal.hidden) closeModal();
+  });
+  modal.addEventListener('click', function (ev) {
+    if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-close') === '1') closeModal();
+  });
+
+  function confirmBox(title, msgHtml, okLabel, onOk) {
+    openModal(title,
+      '<p class="sheet-msg">' + msgHtml + '</p>',
+      '<button type="button" class="btn ghost" data-close="1">취소</button>'
+      + '<button type="button" class="btn danger" id="confirmOk">' + esc(okLabel || '확인') + '</button>');
+    sheetForm.onsubmit = function (ev) { ev.preventDefault(); };
+    $id('confirmOk').onclick = function () { closeModal(); onOk(); };
+  }
+
+  function fieldHtml(id, label, inner, cls) {
+    return '<div class="field' + (cls ? ' ' + cls : '') + '"><label for="' + id + '">' + label + '</label>' + inner + '</div>';
+  }
+
+  /* ---------- 캠페인 추가·수정 ---------- */
+  function openCampaignModal(id) {
+    var cp = id ? state.campaigns.filter(function (x) { return x.id === id; })[0] : null;
+    var v = cp || { name: '', platform: '네이버 파워링크', status: '준비', keywords: '', bid: '', daily: '', url: '', memo: '' };
+    var statusHtml = '<div class="seg" role="radiogroup" aria-label="상태">' + STATUSES.map(function (s) {
+      return '<label><input type="radio" name="fStatus" value="' + esc(s) + '"' + (v.status === s ? ' checked' : '') + '><span>' + esc(s) + '</span></label>';
+    }).join('') + '</div>';
+    var platOpts = PLATFORMS.slice();
+    if (platOpts.indexOf(v.platform) < 0) platOpts.push(v.platform);
+    var platHtml = '<select id="fPlatform">' + platOpts.map(function (p) {
+      return '<option value="' + esc(p) + '"' + (p === v.platform ? ' selected' : '') + '>' + esc(p) + '</option>';
+    }).join('') + '</select>';
+    var body = ''
+      + fieldHtml('fName', '캠페인명', '<input type="text" id="fName" maxlength="60" placeholder="예: 뉴랑마켓 브랜드 방어 (파워링크)" value="' + esc(v.name) + '">')
+      + '<div class="row2">'
+      +   fieldHtml('fPlatform', '플랫폼', platHtml)
+      +   fieldHtml('fStatusBox', '상태', statusHtml)
+      + '</div>'
+      + fieldHtml('fKeywords', '키워드 (쉼표로 구분)', '<input type="text" id="fKeywords" maxlength="160" placeholder="뉴랑마켓, 뉴랑 마켓" value="' + esc(v.keywords) + '">')
+      + '<div class="row2">'
+      +   fieldHtml('fBid', '입찰가 (원)', '<input type="number" id="fBid" inputmode="numeric" min="0" step="10" placeholder="' + (v.platform === '네이버 쇼핑검색' ? '최저 50' : '최저 70') + '" value="' + esc(v.bid === '' ? '' : num(v.bid)) + '">')
+      +   fieldHtml('fDaily', '일 예산 (원)', '<input type="number" id="fDaily" inputmode="numeric" min="0" step="50" placeholder="예: 500" value="' + esc(v.daily === '' ? '' : num(v.daily)) + '">')
+      + '</div>'
+      + fieldHtml('fUrl', '스토어 URL (선택)', '<input type="url" id="fUrl" maxlength="200" placeholder="https://smartstore.naver.com/badgeters" value="' + esc(v.url) + '">')
+      + fieldHtml('fMemo', '중단 기준 메모 (선택)', '<textarea id="fMemo" rows="2" maxlength="200" placeholder="예: 월 1~2만 원 상한 · 노랑마켓 등 제외 키워드">' + esc(v.memo) + '</textarea>');
+    var foot = (cp ? '<button type="button" class="btn danger" id="mDel">삭제</button>' : '')
+      + '<button type="button" class="btn ghost" data-close="1">취소</button>'
+      + '<button type="submit" class="btn primary">' + (cp ? '저장' : '추가') + '</button>';
+    openModal(cp ? '캠페인 수정' : '캠페인 추가', body, foot);
+
+    var platSel = $id('fPlatform'), bidInput = $id('fBid');
+    platSel.addEventListener('change', function () {
+      if (bidInput.value !== '') return;
+      bidInput.placeholder = platSel.value === '네이버 쇼핑검색' ? '최저 50' : '최저 70';
+    });
+    if (cp) {
+      $id('mDel').onclick = function () { closeModal(); askDelCampaign(cp.id); };
+    }
+    sheetForm.onsubmit = function (ev) {
+      ev.preventDefault();
+      var name = $id('fName').value.trim();
+      if (!name) { toast('캠페인명을 입력해 주세요.'); $id('fName').focus(); return; }
+      var checked = sheetBody.querySelector('input[name="fStatus"]:checked');
+      var data = {
+        name: name,
+        platform: $id('fPlatform').value,
+        status: checked ? checked.value : '준비',
+        keywords: $id('fKeywords').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean).join(', '),
+        bid: num($id('fBid').value),
+        daily: num($id('fDaily').value),
+        url: $id('fUrl').value.trim(),
+        memo: $id('fMemo').value.trim(),
+        updatedAt: Date.now()
+      };
+      pushUndo();
+      if (cp) {
+        Object.keys(data).forEach(function (k) { cp[k] = data[k]; });
+      } else {
+        data.id = uid(); data.createdAt = Date.now();
+        state.campaigns.push(normCamp(data));
+      }
+      closeModal();
+      persist(); renderAll();
+      toast(cp ? '캠페인을 수정했습니다.' : '캠페인을 추가했습니다.', true);
+    };
+  }
+
+  function askDelCampaign(id) {
+    var cp = state.campaigns.filter(function (x) { return x.id === id; })[0];
+    if (!cp) return;
+    var n = state.records.filter(function (r) { return r.campaignId === id; }).length;
+    var msg = '“' + esc(cp.name) + '” 캠페인을 삭제할까요?' + (n ? '<br>이 캠페인의 일별 기록 ' + n + '건도 함께 삭제됩니다.' : '');
+    confirmBox('캠페인 삭제', msg, '삭제', function () {
+      pushUndo();
+      var ts = Date.now();
+      state.campaigns = state.campaigns.filter(function (x) { return x.id !== id; });
+      state.deleted.campaigns[id] = ts;
+      state.records = state.records.filter(function (r) {
+        if (r.campaignId === id) { state.deleted.records[r.id] = ts; return false; }
+        return true;
+      });
+      if (editingRec && !state.records.some(function (r) { return r.id === editingRec; })) resetRecForm();
+      persist(); renderAll();
+      toast('캠페인을 삭제했습니다.', true);
+    });
+  }
+
+  /* ---------- 예산 설정 ---------- */
+  function openSettingsModal() {
+    var s = state.settings;
+    var body = ''
+      + '<div class="row2">'
+      +   fieldHtml('sBalance', '보유 잔액 (원)', '<input type="number" id="sBalance" inputmode="numeric" min="0" step="100" value="' + esc(num(s.balance)) + '">')
+      +   fieldHtml('sNote', '잔액 확인 메모', '<input type="text" id="sNote" maxlength="40" placeholder="2026-12-02 확인 기준" value="' + esc(s.balanceNote) + '">')
+      + '</div>'
+      + fieldHtml('sCap', '월 예산 상한 (원)', '<input type="number" id="sCap" inputmode="numeric" min="0" step="1000" placeholder="자동 (' + fmt(autoCap()) + '원)" value="' + esc(s.monthlyCap === null || s.monthlyCap === undefined ? '' : num(s.monthlyCap)) + '">')
+      + '<p class="sheet-note">비워 두면 자동 상한 — 캠페인 일 예산 합계 ' + won(autoCap() / 30) + ' × 30일 = ' + won(autoCap()) + '원.<br>네이버 검색광고 잔액·월 상한은 직접 넣어 두면 이번 달 광고비 비율이 바로 계산됩니다.</p>';
+    var foot = '<button type="button" class="btn ghost" data-close="1">취소</button>'
+      + '<button type="submit" class="btn primary">저장</button>';
+    openModal('잔액 · 예산 설정', body, foot);
+    sheetForm.onsubmit = function (ev) {
+      ev.preventDefault();
+      pushUndo();
+      state.settings.balance = Math.max(0, num($id('sBalance').value));
+      state.settings.balanceNote = $id('sNote').value.trim();
+      var capRaw = $id('sCap').value.trim();
+      state.settings.monthlyCap = capRaw === '' ? null : Math.max(0, num(capRaw));
+      state.settings.updatedAt = Date.now();
+      closeModal();
+      persist(); renderAll();
+      toast('잔액·예산 설정을 저장했습니다.', true);
+    };
+  }
+
+  /* ---------- 일별 기록 폼 ---------- */
+  var editingRec = null;
+  var recForm = $id('recForm'), recDate = $id('recDate'), recCamp = $id('recCamp'),
+      recImp = $id('recImp'), recClicks = $id('recClicks'), recCost = $id('recCost'),
+      recOrders = $id('recOrders'), recMemo = $id('recMemo'),
+      recSubmit = $id('recSubmit'), recCancel = $id('recCancel');
+
+  function resetRecForm(keepDateAndCamp) {
+    editingRec = null;
+    recImp.value = ''; recClicks.value = ''; recCost.value = ''; recOrders.value = ''; recMemo.value = '';
+    if (!keepDateAndCamp) { recDate.value = todayYmd(); }
+    recSubmit.textContent = '기록 저장';
+    recCancel.hidden = true;
+  }
+  function startEditRec(id) {
+    var r = state.records.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    editingRec = id;
+    recDate.value = r.date;
+    renderRecSelect();
+    recCamp.value = r.campaignId;
+    recImp.value = r.impressions || '';
+    recClicks.value = r.clicks || '';
+    recCost.value = r.cost || '';
+    recOrders.value = r.orders || '';
+    recMemo.value = r.memo || '';
+    recSubmit.textContent = '수정 저장';
+    recCancel.hidden = false;
+    var sec = $id('recSec'); if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { recCost.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function askDelRecord(id) {
+    var r = state.records.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    var d = dateBits(r.date);
+    confirmBox('기록 삭제', d.md + ' ' + esc(campName(r.campaignId)) + ' 기록(' + won(r.cost) + ')을 삭제할까요?', '삭제', function () {
+      pushUndo();
+      state.records = state.records.filter(function (x) { return x.id !== id; });
+      state.deleted.records[id] = Date.now();
+      if (editingRec === id) resetRecForm();
+      persist(); renderAll();
+      toast('기록을 삭제했습니다.', true);
+    });
+  }
+
+  recForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!state.campaigns.length) { toast('먼저 캠페인을 추가해 주세요.'); return; }
+    var date = recDate.value;
+    if (!date) { toast('날짜를 선택해 주세요.'); recDate.focus(); return; }
+    var cid = recCamp.value;
+    if (!cid) { toast('캠페인을 선택해 주세요.'); recCamp.focus(); return; }
+    var data = {
+      date: date,
+      campaignId: cid,
+      impressions: Math.max(0, num(recImp.value)),
+      clicks: Math.max(0, num(recClicks.value)),
+      cost: Math.max(0, num(recCost.value)),
+      orders: Math.max(0, num(recOrders.value)),
+      memo: recMemo.value.trim()
+    };
+    if (editingRec) {
+      var r = state.records.filter(function (x) { return x.id === editingRec; })[0];
+      pushUndo();
+      if (r) { Object.keys(data).forEach(function (k) { r[k] = data[k]; }); r.updatedAt = Date.now(); }
+      resetRecForm(true);
+      persist(); renderAll();
+      toast('기록을 수정했습니다.', true);
+    } else {
+      data.id = uid(); data.createdAt = Date.now(); data.updatedAt = Date.now();
+      state.records.push(normRec(data));
+      recImp.value = ''; recClicks.value = ''; recCost.value = ''; recOrders.value = ''; recMemo.value = '';
+      persist(); renderAll();
+      toast('기록을 저장했습니다.');
+      try { recCost.focus({ preventScroll: true }); } catch (e) {}
+    }
+  });
+  recCancel.addEventListener('click', function () { resetRecForm(); });
+
+  /* ---------- 공통 클릭 위임 ---------- */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    var id = el.getAttribute('data-id');
+    if (act === 'settings') openSettingsModal();
+    else if (act === 'camp-edit') openCampaignModal(id);
+    else if (act === 'camp-del') askDelCampaign(id);
+    else if (act === 'rec-edit') startEditRec(id);
+    else if (act === 'rec-del') askDelRecord(id);
+  });
+
+  /* ---------- 초기화 ---------- */
+  $id('themeBtn').addEventListener('click', function () {
+    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+  $id('addCampaignTop').addEventListener('click', function () { openCampaignModal(null); });
+  $id('addCampaignBtn').addEventListener('click', function () { openCampaignModal(null); });
+  $id('toastUndo').addEventListener('click', doUndo);
+  $id('syncPill').addEventListener('click', function () {
+    if (!dsync) { toast('동기화를 불러오지 못했습니다. 이 기기에만 저장됩니다.'); return; }
+    dsync.refresh().then(function (ok) {
+      syncState = ok ? 'on' : 'off'; updateSyncUI();
+      if (ok) {
+        if (dsync.value('state') !== undefined) mergeRemote(dsync.value('state'));
+        else schedulePut();
+        toast('동기화 확인됨');
+      } else toast('연결 안 됨 — 이 기기에만 저장됩니다');
+    });
+  });
+
+  var rsz = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(rsz);
+    rsz = setTimeout(renderChart, 120);
+  });
+
+  var theme = 'light';
+  try { theme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+  applyTheme(theme);
+
+  recDate.value = todayYmd();
+  if (!hadLocal) saveLocal();
+  renderAll();
+  initSync();
+})();

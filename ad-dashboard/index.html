@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>검색 광고 — 뉴랑마켓 네이버 검색광고</title>
+<meta name="description" content="뉴랑마켓 네이버 검색광고(파워링크·쇼핑검색) 진행 상황·잔액·광고비·클릭·주문을 한 화면에서 추적하는 대시보드">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1319" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="검색 광고">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/ad.css?v=1">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/><path d="M8 11.4l1.8-1.9 1.7 1.7 2.7-2.9"/></svg>
+      </span>
+      <div class="brand-txt">
+        <h1>검색 광고</h1>
+        <p class="brand-sub">뉴랑마켓 · 최저가 브랜드 노출 방어 (파워링크 70원 · 쇼핑검색 50원)</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="syncPill" class="sync-pill" type="button" title="폰·PC 동기화 상태 새로 확인"><span class="dot"></span><span id="syncText">연결 중</span></button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="라이트·다크 전환" title="라이트 / 다크">☾</button>
+      <button id="addCampaignTop" class="btn primary sm top-add" type="button">＋ 캠페인</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-label="요약"></section>
+
+  <section class="block" id="campSec">
+    <div class="bhead">
+      <h2>캠페인 진행 현황</h2>
+      <span class="bcount" id="campCount"></span>
+      <button class="btn ghost sm" type="button" id="addCampaignBtn">＋ 캠페인 추가</button>
+    </div>
+    <div id="campList"></div>
+  </section>
+
+  <section class="block" id="recSec">
+    <div class="bhead">
+      <h2>일별 비용·성과 기록</h2>
+      <span class="bcount">기록하면 위 요약과 캠페인 누적액에 바로 합산됩니다</span>
+    </div>
+
+    <form id="recForm" class="rec-form" autocomplete="off" novalidate>
+      <div class="field f-date">
+        <label for="recDate">날짜</label>
+        <input type="date" id="recDate" required>
+      </div>
+      <div class="field f-camp">
+        <label for="recCamp">캠페인</label>
+        <select id="recCamp" required></select>
+      </div>
+      <div class="field f-imp">
+        <label for="recImp">노출</label>
+        <input type="number" id="recImp" inputmode="numeric" min="0" step="1" placeholder="0">
+      </div>
+      <div class="field f-click">
+        <label for="recClicks">클릭</label>
+        <input type="number" id="recClicks" inputmode="numeric" min="0" step="1" placeholder="0">
+      </div>
+      <div class="field f-cost">
+        <label for="recCost">비용 (원)</label>
+        <input type="number" id="recCost" inputmode="numeric" min="0" step="10" placeholder="0">
+      </div>
+      <div class="field f-order">
+        <label for="recOrders">주문 (건)</label>
+        <input type="number" id="recOrders" inputmode="numeric" min="0" step="1" placeholder="0">
+      </div>
+      <div class="field f-memo">
+        <label for="recMemo">메모</label>
+        <input type="text" id="recMemo" maxlength="80" placeholder="예: 파워링크 1일차 · 노출만">
+      </div>
+      <div class="field f-btns">
+        <button type="button" class="btn ghost" id="recCancel" hidden>취소</button>
+        <button type="submit" class="btn primary" id="recSubmit">기록 저장</button>
+      </div>
+    </form>
+
+    <div class="chart-box">
+      <div class="chart-head">
+        <h3>최근 14일 소진 추이</h3>
+        <span id="chartSum"></span>
+      </div>
+      <div class="chart" id="chart"></div>
+    </div>
+
+    <div id="recList" class="rec-list"></div>
+  </section>
+
+  <p class="foot-note">뉴랑마켓 네이버 검색광고 전용 · 최저가 브랜드 노출 방어<br>기록은 이 기기에 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+  <button type="button" id="toastUndo" hidden>되돌리기</button>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-back" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h3 id="sheetTitle">제목</h3>
+      <button class="icon-btn" type="button" data-close="1" aria-label="닫기">✕</button>
+    </div>
+    <form id="sheetForm" autocomplete="off" novalidate>
+      <div class="sheet-body" id="sheetBody"></div>
+      <div class="sheet-foot" id="sheetFoot"></div>
+    </form>
+  </div>
+</div>
+
+<script src="dsync.js"></script>
+<script src="assets/ad-app.js?v=1"></script>
+</body>
+</html>

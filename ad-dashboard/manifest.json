@@ -1,0 +1,14 @@
+{
+  "name": "검색 광고 — 뉴랑마켓 네이버 검색광고",
+  "short_name": "검색 광고",
+  "description": "뉴랑마켓 네이버 검색광고(파워링크·쇼핑검색) 진행 상황·잔액·광고비·클릭·주문 추적",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F8",
+  "theme_color": "#4C6B8F",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
