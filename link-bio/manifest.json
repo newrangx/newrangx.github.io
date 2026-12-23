@@ -1,0 +1,12 @@
+{
+  "name": "뉴랑 링크 — 뉴랑마켓 · 글반장 · 뉴랑 디자인",
+  "short_name": "뉴랑 링크",
+  "description": "뉴랑의 링크 모음 — 뉴랑마켓, 글반장, 오늘의 운세 × 문장, 뉴랑 디자인 문의",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F8",
+  "theme_color": "#334155",
+  "lang": "ko",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

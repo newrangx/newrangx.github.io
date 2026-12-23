@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v42 (12-24: 원형 배지 랩(/circle-badge-lab/) 카드 추가) */
+/* 메인 허브 · hub.js · v44 (12-24: 링크인바이오(/link-bio/) · 글반장 배경 랩(/banjang-bg-lab/) 카드 추가) */
 (() => {
   'use strict';
 
@@ -217,6 +217,20 @@
       name: '원형 배지 랩',
       url: 'https://newrangx.github.io/circle-badge-lab/',
       desc: '원형 배지 44·58mm 신규 시안 30종 · 기차역 스탬프 12곳 · AI 팀 진행 보드·메모',
+      locked: false
+    },
+    {
+      id: 'linkbio',
+      name: '링크인바이오',
+      url: 'https://newrangx.github.io/link-bio/',
+      desc: '뉴랑마켓·글반장·뉴랑 디자인·문의 링크 모음 · 3안 비교 · ?edit=1 편집 · 클릭 집계',
+      locked: false
+    },
+    {
+      id: 'banjangbglab',
+      name: '글반장 배경 랩',
+      url: 'https://newrangx.github.io/banjang-bg-lab/',
+      desc: '글반장 2:3 배경 이미지 자체 생성 10장 · 상단 35% 여백 · 톤 기준·AI 팀 진행 보드',
       locked: false
     }
   ];
@@ -563,6 +577,8 @@
     ,englishadult: '<path d="M5 4.5h3.2l1.6 4-2 1.5a11 11 0 0 0 5.7 5.7l1.5-2 4 1.6V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 6 1.5 1.5 0 0 1 5 4.5Z"/>'
     ,addash: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/><path d="m8 11.4 1.8-1.9 1.7 1.7 2.7-2.9"/>'
     ,badgelab: '<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="6.1"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/><path d="M12 3.4v2.1M12 18.5v2.1M3.4 12h2.1M18.5 12h2.1"/>'
+    ,linkbio: '<path d="M10.4 13.6a4 4 0 0 0 5.6 0l2.9-2.9a4 4 0 0 0-5.6-5.6l-1.2 1.2"/><path d="M13.6 10.4a4 4 0 0 0-5.6 0l-2.9 2.9a4 4 0 0 0 5.6 5.6l1.2-1.2"/>'
+    ,banjangbglab: '<rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M7.5 7.6h9M7.5 10.6h5"/><path d="M4 15l4.2-4 3.3 3.1L14.2 12l5.8 5.5"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -573,7 +589,7 @@
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
-    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber'
+    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -611,6 +627,8 @@
     'https://newrangx.github.io/english-adult/': ['newrangx/newrangx.github.io', 'english-adult'],
     'https://newrangx.github.io/ad-dashboard/': ['newrangx/newrangx.github.io', 'ad-dashboard'],
     'https://newrangx.github.io/circle-badge-lab/': ['newrangx/newrangx.github.io', 'circle-badge-lab'],
+    'https://newrangx.github.io/link-bio/': ['newrangx/newrangx.github.io', 'link-bio'],
+    'https://newrangx.github.io/banjang-bg-lab/': ['newrangx/newrangx.github.io', 'banjang-bg-lab'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -638,6 +656,8 @@
     'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:47+09:00',
     'https://newrangx.github.io/ad-dashboard/': '2026-12-24T01:30:00+09:00',
     'https://newrangx.github.io/circle-badge-lab/': '2026-12-24T02:32:00+09:00',
+    'https://newrangx.github.io/link-bio/': '2026-12-24T02:34:00+09:00',
+    'https://newrangx.github.io/banjang-bg-lab/': '2026-12-24T02:52:00+09:00',
     'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:17:19+09:00',
     'https://newrangx.github.io/illustrator-lab/': '2026-12-21T01:18:26+09:00',
     'https://newrangx.github.io/procreate-lab/': '2026-12-21T01:23:36+09:00',
@@ -1510,6 +1530,12 @@
     ],
     'https://newrangx.github.io/insight-hub/': [
       { label: 'AI 활용법', url: 'https://newrangx.github.io/insight-hub/#aiplaybook', name: '오늘의 인사이트 허브 — AI 활용법·GitHub 추천' }
+    ],
+    'https://newrangx.github.io/link-bio/': [
+      { label: '3안 비교', url: 'https://newrangx.github.io/link-bio/compare.html', name: '뉴랑 링크 — 3안 비교' },
+      { label: 'A 리스트', url: 'https://newrangx.github.io/link-bio/?v=a', name: '뉴랑 링크 — A안 미니멀 리스트형' },
+      { label: 'B 벤토', url: 'https://newrangx.github.io/link-bio/?v=b', name: '뉴랑 링크 — B안 벤토 그리드형' },
+      { label: 'C 카드', url: 'https://newrangx.github.io/link-bio/?v=c', name: '뉴랑 링크 — C안 에디토리얼 카드형' }
     ]
   };
 

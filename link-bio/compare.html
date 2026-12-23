@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴랑 링크 — 3안 비교 (A 리스트 · B 벤토 · C 에디토리얼)</title>
+<meta name="description" content="뉴랑 링크인바이오 3안 비교 — A 미니멀 리스트형, B 벤토 그리드형, C 에디토리얼 카드형. 같은 링크, 세 가지 UI/UX.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F6F8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#F4F6F8;--surface:#FFFFFF;--ink:#191F28;--ink-2:#454F5B;--ink-3:#6B7684;--line:#E0E4E9;--line-strong:#D3D9E0;--solid:#334155;--ok:#0E7A4F;--amber-bg:#FBF0D9;--amber:#764B0A;--green-bg:#E3F2E8;--green:#0E5B35;--paper:#F6F2EA;--indigo-bg:#E7ECF8;--indigo:#243A73}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;font-size:15px;line-height:1.55;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:20}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;flex-wrap:wrap}
+.top-in b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.top-in .sub{font-size:12.5px;color:var(--ink-3);margin-left:8px}
+.top-in nav{display:flex;gap:6px;flex-wrap:wrap}
+.top-in nav a{display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.top-in nav a.on{background:var(--solid);color:#fff;border-color:transparent}
+h1{font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.2;margin:34px 0 8px}
+.lead{margin:0;color:var(--ink-2);font-size:14.5px;max-width:72ch}
+.lead b{color:var(--ink);font-weight:700}
+
+.frames{display:grid;grid-template-columns:repeat(3, 390px);gap:22px;justify-content:center;margin:26px 0 8px}
+.frame{min-width:0}
+.frame .cap{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 8px}
+.frame .cap .k{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--ink-3)}
+.frame .cap .n{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.frame .open{font-size:12px;font-weight:700;color:var(--indigo);border-bottom:1px solid currentColor}
+.phone{width:390px;height:760px;border-radius:26px;border:1px solid var(--line-strong);background:#fff;overflow:hidden;box-shadow:0 14px 36px rgba(17,24,39,.09)}
+.phone iframe{width:390px;height:760px;border:0;display:block}
+.frame .row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.frame .row a{display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);font-size:12px;font-weight:700;color:var(--ink-2)}
+.frame .row a.solid{background:var(--solid);color:#fff;border-color:transparent}
+
+.sec{padding:30px 0 8px;border-top:1px solid var(--line);margin-top:30px}
+.sec h2{margin:0 0 14px;font-size:17px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:12px;color:var(--ink-3);font-weight:700;letter-spacing:.02em;width:auto}
+tbody th{font-weight:700;color:var(--ink);white-space:nowrap;width:132px;padding-right:14px}
+td .m{color:var(--ink-3);font-size:12px;display:block;margin-top:2px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-right:4px}
+.tag.g{background:var(--green-bg);color:var(--green)}
+.tag.b{background:var(--indigo-bg);color:var(--indigo)}
+.tag.c{background:var(--paper);color:#5B4A2E;border:1px solid #E2D9C6}
+.small{font-size:12px;color:var(--ink-3);line-height:1.6}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px}
+.box h3{margin:0 0 6px;font-size:14px;font-weight:800}
+.box p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.6;overflow:auto;margin:8px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0;white-space:pre-wrap;word-break:break-all}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:18px 0 46px;font-size:12px;color:var(--ink-3)}
+@media (max-width:1270px){
+  .frames{grid-template-columns:1fr;justify-items:center}
+  .cards{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .phone, .phone iframe{width:100%;max-width:390px}
+  .phone{height:700px}
+  .phone iframe{height:700px}
+  tbody th{white-space:normal;width:92px}
+  table{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <div><b>뉴랑 링크</b><span class="sub">3안 비교 · 2026-12-24</span></div>
+  <nav>
+    <a href="index.html?v=a">A안 열기</a>
+    <a href="index.html?v=b">B안 열기</a>
+    <a href="index.html?v=c">C안 열기</a>
+    <a href="index.html" class="on">기본 프로필</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1>같은 링크, 세 가지 첫 화면.</h1>
+  <p class="lead"><b>인스타그램 · 스레드 · X · 페이스북 프로필 URL</b>에 한 주소만 걸고 쓰는 링크인바이오입니다. 아래 세 폰 화면은 실제로 움직이는 페이지(390px)입니다. 마음에 드는 안을 고르면 <b>편집 모드(&nbsp;?edit=1&nbsp;)에서 기본 스타일</b>로 설정할 수 있고, <b>프로필 URL 복사</b> 버튼이 고른 안의 주소를 복사합니다.</p>
+
+  <div class="frames">
+    <div class="frame">
+      <div class="cap"><span><span class="k">A안</span> <span class="n">미니멀 리스트형</span></span><a class="open" href="index.html?v=a">열기 →</a></div>
+      <div class="phone"><iframe src="index.html?v=a&embed=1" title="A안 미니멀 리스트형" loading="lazy"></iframe></div>
+      <div class="row"><a href="index.html?v=a">A안 열기</a><a href="index.html?v=a" data-dark-hint="1">다크는 우측 상단 달 아이콘</a></div>
+    </div>
+    <div class="frame">
+      <div class="cap"><span><span class="k">B안</span> <span class="n">벤토 그리드형</span></span><a class="open" href="index.html?v=b">열기 →</a></div>
+      <div class="phone"><iframe src="index.html?v=b&embed=1" title="B안 벤토 그리드형" loading="lazy"></iframe></div>
+      <div class="row"><a href="index.html?v=b">B안 열기</a></div>
+    </div>
+    <div class="frame">
+      <div class="cap"><span><span class="k">C안</span> <span class="n">에디토리얼 카드형</span></span><a class="open" href="index.html?v=c">열기 →</a></div>
+      <div class="phone"><iframe src="index.html?v=c&embed=1" title="C안 에디토리얼 카드형" loading="lazy"></iframe></div>
+      <div class="row"><a href="index.html?v=c">C안 열기</a></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2>3안 한눈 비교</h2>
+    <table>
+      <thead><tr><th>항목</th><th>A · 미니멀 리스트형</th><th>B · 벤토 그리드형</th><th>C · 에디토리얼 카드형</th></tr></thead>
+      <tbody>
+        <tr><th>벤치마킹 기준</th><td>Linktree · 리틀리 정석<span class="m">세로 버튼 스택 + 하단 SNS 아이콘</span></td><td>Bento.me 감성<span class="m">비대칭 타일 그리드(2026-02 서비스 종료)</span></td><td>인포크링크 + 스튜디오 톤<span class="m">대표 카드 2개 + 접이식 세부 링크</span></td></tr>
+        <tr><th>첫 화면 구성</th><td>프로필 → 대표 CTA 1개(뉴랑마켓) → 구분선 목록</td><td>프로필 → 타일 4개(뉴랑마켓·글반장·뉴랑 디자인·문의) → 나머지 타일</td><td>브랜드 소개 → 큰 카드 2개(뉴랑마켓·글반장) → 2버튼(뉴랑 디자인·문의)</td></tr>
+        <tr><th>390px 첫 화면(700px 기준) 주요 4버튼</th><td>전부 노출 (하단 y 557px)</td><td>전부 노출 (하단 y 458px)</td><td>전부 노출 (하단 y 507px)</td></tr>
+        <tr><th>프로필·CTA 위계</th><td>대표 1개만 실선(짙은 남회색) 강조</td><td>타일 크기·브랜드 컬러로 위계</td><td>번호(01·02) 큰 카드 + 문의 버튼 실선 강조</td></tr>
+        <tr><th>카드 스타일</th><td>흰 목록 + 1px 구분선, 높이 56~62px</td><td>라운드 18px 타일, 높이 62~112px</td><td>각진 카드(라운드 6px) + 접이식(아코디언)</td></tr>
+        <tr><th>색</th><td>#F4F6F8 · #FFFFFF · #191F28 · #334155</td><td>타일별 파스텔: #E3F2E8 · #E7ECF8 · #1E252D · #F8E9EC · #FBF0D9 · #ECEAE4</td><td>종이 톤: #F6F2EA · #FBF9F4 · #1B1A16 · #1F2A33</td></tr>
+        <tr><th>타이포(Pretendard)</th><td>이름 21/800 · 버튼 14.5/700 · 설명 12/400</td><td>이름 18/800 · 타일 제목 17~20/800 · 지표 11.5~12/600</td><td>이름 34/800 · 카드 제목 20/800 · 설명 12.5/400</td></tr>
+        <tr><th>공통 기능</th><td colspan="3">라이트 기본 + 다크 토글 · 프로필 URL 복사 · 링크별 클릭·조회 집계(localStorage + dsync <code>link-bio</code>) · 편집 모드(<code>?edit=1</code> 또는 하단 작은 연필): 스타일 전환·프로필 수정·링크 추가/수정/숨김/순서/삭제 · OG·Twitter 카드 · 모바일 390px 우선 / PC 1440px 중앙</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2>시장 조사 요약 (2026-12-24 확인)</h2>
+    <table>
+      <thead><tr><th>서비스</th><th>무료 범위</th><th>유료·한계</th><th>배운 점</th></tr></thead>
+      <tbody>
+        <tr><th>Linktree</th><td>링크 무제한, 대표 링크 1개, 28일 분석, QR·단축 주소</td><td>Starter $8~9/월(개별 링크 클릭·90일), Pro $15~17/월(푸터 제거·상세 유입·365일), Premium $25~35/월(전체 기간·내보내기). 무료 일부 국가에서 링크 사이 광고 테스트</td><td>버튼 세로 스택, 무료 통계는 페이지 합계만 — <b>개별 클릭 수를 내 페이지에서 직접 세면 무료 한계를 없앨 수 있음</b></td></tr>
+        <tr><th>Bento.me</th><td>—</td><td>2026-02-13 종료, 모든 주소가 linktr.ee로 리다이렉트. 사용자 데이터 삭제</td><td>타일 그리드 감성은 가져오되 <b>외부 SaaS 종속은 피하고 GitHub Pages에 직접 호스팅</b></td></tr>
+        <tr><th>Beacons</th><td>링크 무제한, 미디어 킷, 판매 수수료 9%</td><td>Creator $10/월(커스텀 도메인), Creator Plus $30/월(수수료 0%)</td><td>판매·DM·수집을 한곳에 넣으면 화면이 대시보드처럼 무거워짐 — 뉴랑은 스마트스토어로 보내는 문 하나면 충분</td></tr>
+        <tr><th>Lnk.Bio</th><td>링크 무제한, 테마 350개 이상, 조회·링크별 클릭 무료</td><td>Mini $0.99/월·평생 $9.99, Unique $24.99(1회)·브랜딩 제거</td><td>무료에서도 링크별 클릭을 보여 주는 점이 국내 서비스와의 차이</td></tr>
+        <tr><th>리틀리</th><td>페이지 1개, 블록 50종 이상, 수익화(파일 판매·예약·후원), 실시간 분석(유입·클릭·채널·국가), 문의 알림톡</td><td>프로 2,450원/월~ (로고 제거·기간별 데이터·엑셀·GA4), 브랜드 9,450원/월~ (커스텀 도메인·팀)</td><td>국내형은 '블록'을 쌓는 방식 — 세로 스택 + 문의 동선이 정석. 무료도 분석이 세지만 로고·기간 제한</td></tr>
+        <tr><th>인포크링크</th><td>링크 무제한, 스마트스토어 상품 연동, 기본 통계</td><td>Pro 5,900원/월(통계·블록 꾸미기·짧은 주소·광고 제거), Manager 18,900원/월(인스타 자동 DM)</td><td><b>스마트스토어 연동</b>이 셀러에게 강한 포인트 — 뉴랑마켓을 첫 버튼으로 두는 근거</td></tr>
+        <tr><th>마이링크</th><td>전 기능 무료, 카카오 가입, 유입·이탈·클릭 통계, Q&amp;A 블록</td><td>—</td><td>반복 문의를 Q&amp;A 블록으로 줄이는 발상. 뉴랑은 '문의하기' 버튼과 이메일로 단순화</td></tr>
+        <tr><th>모바일 첫 화면 원칙</th><td colspan="2">주요 CTA는 스크롤 없이 첫 화면에. 버튼 높이 44~48px 이상, 전체 너비. 첫 화면에 들어가는 건 프로필·한 줄·주요 버튼 3~4개가 상한. 링크는 5개 이하가 이상적</td><td>세 안 모두 첫 화면에 주요 4버튼이 들어오도록 설계하고, 세부 링크는 아래로 내림</td></tr>
+      </tbody>
+    </table>
+    <p class="small">출처: linx.ly/blog/linktree-pricing · entry.fyi/guides/link-in-bio-tools-compared · kasbu.bio/blog/bento-alternatives-2026 · sublyna.com/blog/bento-me-alternatives · start.litt.ly/plan · litt.ly/guide · start.litt.ly/feature/analytics · inpock.co.kr/plan · blog.inpock.co.kr/inpokplan · abz.gitbook.io/inpocklink · milink.co.kr · commentlink.co/blog/link-in-bio-layout · unil.ink/blog/link-in-bio-layout-ideas · mydropai.com/post/how-to-create-high-converting-link-in-bio-page (2026-12-24 열람, 가격은 지역·시점에 따라 변동)</p>
+  </section>
+
+  <section class="sec">
+    <h2>어떻게 쓰고 고치나</h2>
+    <div class="cards">
+      <div class="box"><h3>1. 프로필에 거는 주소</h3><p>기본은 <b>https://newrangx.github.io/link-bio/</b> (A안). B안은 끝에 <code>?v=b</code>, C안은 <code>?v=c</code>. 편집 모드에서 기본 스타일을 바꾸면 주소 하나로 그 안이 열리고, 복사 버튼도 그 주소를 복사합니다.</p></div>
+      <div class="box"><h3>2. 편집 모드</h3><p>주소 끝에 <code>?edit=1</code>을 붙이거나, 페이지 맨 아래 흐린 연필 아이콘을 누릅니다. 공개 화면에는 편집 바가 보이지 않습니다. 링크 추가·수정·숨김·순서·삭제, 프로필 문구, 스타일을 바꾸면 바로 저장됩니다.</p></div>
+      <div class="box"><h3>3. 저장과 집계</h3><p>수정 내용은 이 기기 <code>localStorage</code>에 저장되고 <code>dsync.js</code>(app <code>link-bio</code>, key <code>layout</code>)로 폰·PC가 동기화됩니다. 조회·링크별 클릭은 이벤트 합집합으로 세어 편집 모드에서 봅니다(<code>clicks</code>). 인스타 인앱 브라우저는 저장소가 분리되니 추세용으로 보세요.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">뉴랑 링크 3안 비교 · 2026-12-24 · 뉴랑 디자인 · <a href="index.html" style="text-decoration:underline">기본 프로필 열기</a></div></footer>
+</body>
+</html>
