@@ -36,6 +36,7 @@
 | 배지·상장 레퍼런스 갤러리 | https://newrangx.github.io/badge-insight-web/ |
 | 원형 배지 랩 | https://newrangx.github.io/circle-badge-lab/ |
 | 글반장 배경 랩 | https://newrangx.github.io/banjang-bg-lab/ |
+| 정상석·등산 굿즈 조사 | https://newrangx.github.io/mountain-goods/ |
 | 블로그 포스팅 프리뷰 | https://newrangx.github.io/blog-preview/ |
 | 검색 광고 | https://newrangx.github.io/ad-dashboard/ |
 | 링크인바이오 | https://newrangx.github.io/link-bio/ |

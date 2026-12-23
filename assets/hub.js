@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v44 (12-24: 링크인바이오(/link-bio/) · 글반장 배경 랩(/banjang-bg-lab/) 카드 추가) */
+/* 메인 허브 · hub.js · v45 (12-24: 정상석·등산 굿즈 조사(/mountain-goods/) 카드 추가) */
 (() => {
   'use strict';
 
@@ -231,6 +231,13 @@
       name: '글반장 배경 랩',
       url: 'https://newrangx.github.io/banjang-bg-lab/',
       desc: '글반장 2:3 배경 이미지 자체 생성 10장 · 상단 35% 여백 · 톤 기준·AI 팀 진행 보드',
+      locked: false
+    },
+    {
+      id: 'mountaingoods',
+      name: '정상석·등산 굿즈 조사',
+      url: 'https://newrangx.github.io/mountain-goods/',
+      desc: '정상석·산악회 굿즈 실물 25종 갤러리 · 저작권 가이드 · 일러스트 프롬프트 생성기',
       locked: false
     }
   ];
@@ -579,6 +586,7 @@
     ,badgelab: '<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="6.1"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/><path d="M12 3.4v2.1M12 18.5v2.1M3.4 12h2.1M18.5 12h2.1"/>'
     ,linkbio: '<path d="M10.4 13.6a4 4 0 0 0 5.6 0l2.9-2.9a4 4 0 0 0-5.6-5.6l-1.2 1.2"/><path d="M13.6 10.4a4 4 0 0 0-5.6 0l-2.9 2.9a4 4 0 0 0 5.6 5.6l1.2-1.2"/>'
     ,banjangbglab: '<rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M7.5 7.6h9M7.5 10.6h5"/><path d="M4 15l4.2-4 3.3 3.1L14.2 12l5.8 5.5"/>'
+    ,mountaingoods: '<path d="M3.2 18.5 9 8.4l3.2 5.4 2.3-3.1 6.3 7.8z"/><path d="M8.2 10.6h1.8M16.2 14.1h1.6"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -589,7 +597,7 @@
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
-    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage'
+    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -629,6 +637,7 @@
     'https://newrangx.github.io/circle-badge-lab/': ['newrangx/newrangx.github.io', 'circle-badge-lab'],
     'https://newrangx.github.io/link-bio/': ['newrangx/newrangx.github.io', 'link-bio'],
     'https://newrangx.github.io/banjang-bg-lab/': ['newrangx/newrangx.github.io', 'banjang-bg-lab'],
+    'https://newrangx.github.io/mountain-goods/': ['newrangx/newrangx.github.io', 'mountain-goods'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -658,6 +667,7 @@
     'https://newrangx.github.io/circle-badge-lab/': '2026-12-24T02:32:00+09:00',
     'https://newrangx.github.io/link-bio/': '2026-12-24T02:34:00+09:00',
     'https://newrangx.github.io/banjang-bg-lab/': '2026-12-24T02:52:00+09:00',
+    'https://newrangx.github.io/mountain-goods/': '2026-12-24T02:55:00+09:00',
     'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:17:19+09:00',
     'https://newrangx.github.io/illustrator-lab/': '2026-12-21T01:18:26+09:00',
     'https://newrangx.github.io/procreate-lab/': '2026-12-21T01:23:36+09:00',

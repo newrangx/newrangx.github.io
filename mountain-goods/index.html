@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정상석·등산 굿즈 시장조사 — 실물 상품 갤러리 · 뉴랑마켓 적용 전략</title>
+<meta name="description" content="산 정상석·등산 동호회(산악회) 굿즈 시장 조사 · 실제 판매 상품 25종 이미지 갤러리 · 저작권 가이드 · 정상석 일러스트 프롬프트 생성기">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23334155'/%3E%3Cpath d='M5 24 13 10l4 7 3-4 7 11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --surface-2:#F7F9FA; --surface-3:#EEF1F4;
+  --ink:#191F28; --ink-2:#454F5B; --ink-3:#6B7684;
+  --line:#E7EAEE; --line-strong:#D9DEE4;
+  --accent:#334155; --accent-strong:#1E293B; --accent-soft:rgba(51,65,85,.07);
+  --solid:#334155; --solid-hover:#1E293B; --solid-ink:#FFFFFF;
+  --ok:#0E7A4F; --ok-soft:rgba(14,122,79,.1);
+  --warn:#B45309; --warn-soft:rgba(180,83,9,.1);
+  --red:#C0392B; --red-soft:rgba(192,57,43,.09);
+  --shadow-card:0 1px 2px rgba(17,24,39,.04);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#101214; --surface:#17191C; --surface-2:#1E2126; --surface-3:#262A30;
+  --ink:#F2F4F6; --ink-2:#C2CAD2; --ink-3:#8E98A3;
+  --line:#2A2F36; --line-strong:#3A4048;
+  --accent:#A9B5C4; --accent-strong:#E2E8F0; --accent-soft:rgba(169,181,196,.14);
+  --solid:#CBD5E1; --solid-hover:#E2E8F0; --solid-ink:#14171A;
+  --ok:#4ADE9B; --ok-soft:rgba(74,222,155,.12);
+  --warn:#FBBF24; --warn-soft:rgba(251,191,36,.12);
+  --red:#E8756A; --red-soft:rgba(232,117,106,.12);
+  --shadow-card:none;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg); color:var(--ink); font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif; font-size:14.5px; line-height:1.5; letter-spacing:-.01em; -webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+
+.top{border-bottom:1px solid var(--line); background:var(--surface); position:sticky; top:0; z-index:30}
+.top-in{max-width:1200px; margin:0 auto; padding:13px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.brand{display:flex; align-items:center; gap:11px; min-width:0}
+.brand .mark{width:34px; height:34px; flex:0 0 34px; border-radius:50%; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-strong)}
+.brand .mark svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round}
+.brand h1{margin:0; font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.25}
+.brand .sub{margin:2px 0 0; font-size:12px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.top-act{display:flex; align-items:center; gap:8px; flex:0 0 auto}
+.sync-pill{display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 11px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); font-size:12px; color:var(--ink-2)}
+.sync-pill .dot{width:7px; height:7px; border-radius:50%; background:var(--ink-3)}
+.sync-pill.on .dot{background:var(--ok)}
+.sync-pill.off .dot{background:var(--warn)}
+.icon-btn{width:34px; height:34px; border:1px solid var(--line-strong); border-radius:50%; background:var(--surface); font-size:15px; line-height:1; display:grid; place-items:center}
+
+.wrap{max-width:1200px; margin:0 auto; padding:0 20px 48px}
+
+.stats{display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line)}
+.stat{padding:20px 16px 18px; border-left:1px solid var(--line); min-width:0}
+.stat:first-child{border-left:0; padding-left:2px}
+.stat .k{font-size:12px; color:var(--ink-3); margin:0 0 4px}
+.stat .v{font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+.stat .v small{font-size:12.5px; font-weight:600; color:var(--ink-2); margin-left:4px; letter-spacing:0}
+.stat .d{font-size:11.5px; color:var(--ink-3); margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+.block{padding:24px 0 22px; border-bottom:1px solid var(--line)}
+.block:last-of-type{border-bottom:0}
+.bhead{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.bhead h2{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em; display:inline-flex; align-items:center; gap:7px}
+.bhead h2 .ic{font-size:15px; opacity:.8}
+.bcount{font-size:12px; color:var(--ink-3)}
+.note{font-size:12px; color:var(--ink-3); margin:10px 0 0; line-height:1.55}
+.note a,.lnk{color:var(--accent-strong); text-decoration:underline; text-underline-offset:2px; word-break:break-all}
+.lead{font-size:13.5px; color:var(--ink-2); margin:0 0 12px; line-height:1.6; max-width:920px}
+.lead b{color:var(--ink); font-weight:700}
+
+.sumgrid{display:grid; grid-template-columns:1.25fr 1fr; gap:0; border-bottom:1px solid var(--line); padding-bottom:6px}
+.sumcol{padding:2px 22px 2px 0; min-width:0}
+.sumcol + .sumcol{border-left:1px solid var(--line); padding:2px 0 2px 22px}
+.sumcol h3{margin:0 0 8px; font-size:13.5px; font-weight:800}
+.klist{list-style:none; margin:0; padding:0}
+.klist li{position:relative; padding:7px 0 7px 13px; font-size:13px; color:var(--ink-2); line-height:1.55; border-top:1px solid var(--line)}
+.klist li:first-child{border-top:0}
+.klist li::before{content:""; position:absolute; left:1px; top:14px; width:4px; height:4px; border-radius:50%; background:var(--accent)}
+.klist li b{color:var(--ink); font-weight:700}
+.top3{list-style:none; margin:0; padding:0; counter-reset:t3}
+.top3 li{counter-increment:t3; position:relative; padding:9px 0 9px 34px; border-top:1px solid var(--line); font-size:13px; line-height:1.5}
+.top3 li:first-child{border-top:0}
+.top3 li::before{content:counter(t3); position:absolute; left:0; top:9px; width:22px; height:22px; border-radius:50%; background:var(--accent-soft); color:var(--accent-strong); font-size:11.5px; font-weight:800; display:grid; place-items:center}
+.top3 b{display:block; font-size:13.5px; color:var(--ink); font-weight:800}
+.top3 span{color:var(--ink-2)}
+
+/* gallery */
+.filters{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.chips{display:flex; gap:6px; flex-wrap:wrap}
+.chip{height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); font-size:12.5px; font-weight:600; color:var(--ink-2); display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+.chip.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong)}
+.chip .n{font-size:11px; color:var(--ink-3); font-weight:600}
+.chip.on .n{color:var(--accent-strong); opacity:.75}
+.fright{display:flex; align-items:center; gap:6px}
+.fright select{height:32px; padding:0 26px 0 10px; border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); font-size:12.5px; max-width:170px}
+
+.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-card); overflow:hidden; display:flex; flex-direction:column; min-width:0; text-align:left; padding:0; cursor:pointer; transition:border-color .15s ease, transform .15s ease}
+.card:hover{border-color:var(--line-strong)}
+.card:active{transform:scale(.995)}
+.card .thumb{position:relative; background:var(--surface-2); padding:10px; display:flex; align-items:center; justify-content:center; aspect-ratio:1/1; overflow:hidden}
+.card .thumb img{max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; border-radius:6px}
+.card .thumb .cat{position:absolute; left:10px; top:10px; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--surface); border:1px solid var(--line); color:var(--ink-2)}
+.card .thumb .noimg{font-size:12px; color:var(--ink-3)}
+.card .meta{padding:10px 12px 12px; flex:1; display:flex; flex-direction:column; min-width:0}
+.card h3{margin:0; font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.card .seller{margin:3px 0 0; font-size:11.5px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.card .prow{margin:7px 0 0; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap}
+.card .price{font-size:14.5px; font-weight:800; letter-spacing:-.01em}
+.card .orig{font-size:11.5px; color:var(--ink-3); text-decoration:line-through}
+.card .off{font-size:11px; font-weight:700; color:var(--warn); background:var(--warn-soft); border-radius:6px; padding:1px 5px}
+.card .feat{margin:6px 0 0; font-size:11.5px; color:var(--ink-2); line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.card .go{margin-top:9px; font-size:11.5px; color:var(--ink-3); display:flex; justify-content:space-between; align-items:center}
+.card .go b{color:var(--accent-strong); font-weight:700}
+.empty{padding:30px 0; text-align:center; color:var(--ink-3); font-size:13px}
+
+/* modal */
+.modal{position:fixed; inset:0; z-index:60; display:none}
+.modal.open{display:block}
+.modal .bd{position:absolute; inset:0; background:rgba(15,20,28,.55)}
+.sheet{position:absolute; left:50%; bottom:0; transform:translate(-50%,0); width:min(680px,100%); max-height:92vh; overflow:auto; background:var(--surface); border-radius:18px 18px 0 0; box-shadow:0 -10px 40px rgba(0,0,0,.25); padding:0 0 18px; touch-action:pan-y}
+.sheet .handle{position:sticky; top:0; z-index:2; background:var(--surface); padding:10px 16px 8px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line)}
+.sheet .handle .bar{width:44px; height:5px; border-radius:999px; background:var(--line-strong); margin:0 auto}
+.sheet .handle button{width:30px; height:30px; border-radius:50%; border:1px solid var(--line-strong); background:var(--surface); font-size:14px; line-height:1}
+.sheet .pic{background:var(--surface-2); display:flex; align-items:center; justify-content:center; padding:16px; max-height:46vh}
+.sheet .pic img{max-width:100%; max-height:42vh; object-fit:contain; border-radius:8px}
+.sheet .info{padding:14px 18px 0}
+.sheet .catline{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px}
+.tchip{font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; background:var(--surface-3); color:var(--ink-2)}
+.sheet h3{margin:0; font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.35}
+.sheet .prow{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:8px 0 2px}
+.sheet .price{font-size:20px; font-weight:800}
+.sheet .orig{font-size:12.5px; color:var(--ink-3); text-decoration:line-through}
+.sheet .off{font-size:11.5px; font-weight:700; color:var(--warn); background:var(--warn-soft); border-radius:6px; padding:1px 6px}
+.sheet .seller{font-size:12.5px; color:var(--ink-3); margin-top:2px}
+.dl{display:grid; grid-template-columns:86px 1fr; gap:0; margin:12px 0 0; border-top:1px solid var(--line)}
+.dl dt{padding:8px 0; font-size:12px; color:var(--ink-3); border-bottom:1px solid var(--line)}
+.dl dd{margin:0; padding:8px 0; font-size:12.5px; color:var(--ink-2); border-bottom:1px solid var(--line); line-height:1.55; word-break:keep-all}
+.dl dd b{color:var(--ink)}
+.modal-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+.btn{height:40px; padding:0 15px; border-radius:10px; border:1px solid var(--line-strong); background:var(--surface); font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+.btn.primary{background:var(--solid); border-color:var(--solid); color:var(--solid-ink)}
+.btn.primary:hover{background:var(--solid-hover)}
+.btn.small{height:32px; padding:0 11px; font-size:12px; border-radius:8px}
+
+/* analysis */
+.cols2{display:grid; grid-template-columns:1fr 1fr; gap:0}
+.col{padding:2px 22px 2px 0}
+.col + .col{border-left:1px solid var(--line); padding:2px 0 2px 22px}
+.col h3{margin:0 0 8px; font-size:13.5px; font-weight:800; display:flex; align-items:center; gap:6px}
+.col h3 .tag{font-size:11px; font-weight:700; padding:1px 7px; border-radius:999px; background:var(--surface-3); color:var(--ink-2)}
+.numlist{list-style:none; margin:0; padding:0; counter-reset:nl}
+.numlist li{counter-increment:nl; position:relative; padding:8px 0 8px 26px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink-2); line-height:1.55}
+.numlist li:first-child{border-top:0}
+.numlist li::before{content:counter(nl); position:absolute; left:0; top:9px; width:18px; height:18px; border-radius:50%; background:var(--surface-3); color:var(--ink-2); font-size:10.5px; font-weight:800; display:grid; place-items:center}
+.numlist li b{color:var(--ink); font-weight:700}
+.gap li::before{background:var(--warn-soft); color:var(--warn)}
+
+/* table */
+.tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse; width:100%; font-size:12.5px}
+table.t th,table.t td{padding:8px 10px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); line-height:1.5}
+table.t th{color:var(--ink-3); font-weight:700; font-size:11.5px; white-space:nowrap; border-bottom:1px solid var(--line-strong)}
+table.t td b{font-weight:700}
+table.t tr:last-child td{border-bottom:0}
+table.t td.num,table.t th.num{text-align:right; white-space:nowrap}
+.pill{display:inline-block; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; background:var(--surface-3); color:var(--ink-2); white-space:nowrap}
+.pill.ok{background:var(--ok-soft); color:var(--ok)}
+.pill.warn{background:var(--warn-soft); color:var(--warn)}
+.pill.red{background:var(--red-soft); color:var(--red)}
+
+/* prompt builder */
+.pb{display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.pb-left{padding:16px 20px 18px 0; border-right:1px solid var(--line); min-width:0}
+.pb-right{padding:16px 0 18px 20px; min-width:0}
+.frow{margin-bottom:12px}
+.frow label,.frow .lbl{display:block; font-size:12px; font-weight:700; color:var(--ink-2); margin-bottom:5px}
+.frow .hint{font-weight:500; color:var(--ink-3); margin-left:4px}
+.inp,select.inp,textarea.inp{width:100%; height:38px; border:1px solid var(--line-strong); border-radius:9px; background:var(--surface); padding:0 11px; font-size:13px; outline:none}
+select.inp{padding-right:28px}
+textarea.inp{height:auto; padding:10px 11px; line-height:1.55; resize:vertical; font-size:12.5px}
+.inp:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.moods{display:flex; gap:6px; flex-wrap:wrap}
+.mood{display:inline-flex; align-items:center; gap:5px; height:32px; padding:0 11px; border:1px solid var(--line-strong); border-radius:999px; font-size:12px; font-weight:600; color:var(--ink-2); cursor:pointer; background:var(--surface)}
+.mood input{display:none}
+.mood.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong)}
+.hexwrap{display:flex; align-items:center; gap:8px}
+.hexwrap input[type=color]{width:38px; height:38px; padding:2px; border:1px solid var(--line-strong); border-radius:9px; background:var(--surface)}
+.hexwrap textarea.inp{display:none}
+.hexwrap input.hextext{flex:1; height:38px; border:1px solid var(--line-strong); border-radius:9px; background:var(--surface); padding:0 11px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.02em; text-transform:uppercase}
+.pb-out-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:6px}
+.pb-out-head h4{margin:0; font-size:12.5px; font-weight:800; color:var(--ink-2)}
+.pb-out-head .dirty{font-size:11px; color:var(--warn); font-weight:700}
+.pb-out-head .btns{display:flex; gap:6px}
+.outline{font-size:12.5px; color:var(--ink-2); line-height:1.55; margin:0 0 4px}
+.pb-actions{display:flex; gap:6px; flex-wrap:wrap; margin-top:12px}
+.presets{margin-top:16px; border-top:1px solid var(--line); padding-top:14px}
+.presets .ph{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.presets .ph h4{margin:0; font-size:12.5px; font-weight:800; color:var(--ink-2)}
+.preset-form{display:flex; gap:6px; flex-wrap:wrap}
+.preset-form input{height:34px; border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:0 10px; font-size:12.5px; min-width:160px; flex:1}
+.plist{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px}
+.pchip{display:inline-flex; align-items:center; gap:5px; height:32px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); padding:0 5px 0 11px; font-size:12px; font-weight:600; color:var(--ink-2)}
+.pchip button.load{border:0; background:none; padding:0; font-weight:700; color:inherit}
+.pchip button.del{border:0; background:var(--surface-3); width:20px; height:20px; border-radius:50%; font-size:11px; line-height:1; display:grid; place-items:center; color:var(--ink-3)}
+.pempty{font-size:12px; color:var(--ink-3); margin-top:6px}
+
+/* AI team */
+.team td:first-child{white-space:nowrap; font-weight:700}
+.srclist{list-style:none; margin:10px 0 0; padding:0}
+.srclist li{padding:7px 0; border-top:1px solid var(--line); font-size:12px; color:var(--ink-3); line-height:1.55}
+.srclist li:first-child{border-top:0}
+.srclist a{color:var(--accent-strong); text-decoration:underline; text-underline-offset:2px; word-break:break-all}
+
+.toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,14px); background:var(--solid); color:var(--solid-ink); padding:9px 16px; border-radius:999px; font-size:12.5px; font-weight:700; opacity:0; pointer-events:none; transition:all .2s ease; z-index:80}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+footer{padding:18px 0 6px; font-size:11.5px; color:var(--ink-3); line-height:1.6}
+
+@media (min-width:760px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1080px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+}
+@media (max-width:820px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0; padding-left:2px}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .sumgrid,.cols2{grid-template-columns:1fr}
+  .sumcol + .sumcol,.col + .col{border-left:0; padding-left:0; border-top:1px solid var(--line); padding-top:14px; margin-top:12px}
+  .sumcol{padding-right:0}
+  .col{padding-right:0}
+  .pb{grid-template-columns:1fr}
+  .pb-left{border-right:0; padding-right:0; border-bottom:1px solid var(--line); padding-bottom:14px}
+  .pb-right{padding-left:0; padding-top:14px}
+  .brand .sub{max-width:52vw}
+}
+@media (max-width:520px){
+  .wrap{padding:0 14px 40px}
+  .top-in{padding:11px 14px}
+  .brand h1{font-size:16.5px}
+  .stat .v{font-size:19px}
+  .stat .v small{font-size:11px; margin-left:3px}
+  .sync-pill{padding:0 9px}
+  .sheet{max-height:94vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19.5 9.2 8.6l3.3 5.4 2.4-3.2L21 19.5z"/><path d="M8.1 10.6h2.2M16.4 13.9h1.8"/></svg></span>
+      <div>
+        <h1>정상석·등산 굿즈 시장조사</h1>
+        <p class="sub">산 정상석 · 명산 배지·패치 · 완등 인증 · 산악회 단체 굿즈 25종 실물 이미지 갤러리</p>
+      </div>
+    </div>
+    <div class="top-act">
+      <button id="syncPill" class="sync-pill" type="button" title="프리셋 폰·PC 동기화 상태"><span class="dot"></span><span id="syncText">연결 중</span></button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="다크 모드 전환">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 핵심 요약 -->
+  <section class="block" id="summary">
+    <div class="stats" id="stats"></div>
+    <div class="sumgrid" style="margin-top:4px">
+      <div class="sumcol">
+        <h3>한 줄 요약</h3>
+        <ul class="klist">
+          <li><b>2030 혼산·등산크루</b>는 정상석 미니어처·키링·일러스트 스티커를 SNS 인증·수집용으로 소액 구매. 실제 판매 6,000~14,000원대가 주류.</li>
+          <li><b>4060 산악회</b>는 10좌 단위 패치·완주증·완주패·단체 기념품(핀버튼·아크릴·상패). 총무가 개별 실명·날짜를 넣어 단체 주문.</li>
+          <li><b>수집·완등 인증</b>이 핵심 동력. 정상회담(니맘을뺏지) 정상석 금속 뱃지 5,000원, 앙스·mt.d 정상석 스티커 지도 13,000~23,300원, 블랙야크 BAC 10좌 패치 7,000원·완주증 12,500원.</li>
+          <li><b>시장 빈틈</b>: 1~30개 소량 커스텀 산악회 굿즈, 정상석+날짜+이름 미니 자석상장(4,000~6,000원), 100대 명산 컬렉션 마그넷보드, 일러스트 정상석 라인.</li>
+        </ul>
+      </div>
+      <div class="sumcol">
+        <h3>뉴랑마켓 바로 적용 TOP 3</h3>
+        <ol class="top3">
+          <li><b>완등 기념 미니 자석상장 (54×78mm)</b><span>정상석 그래픽 + 산 이름·해발·등반일·성명 · 개인 4,000~6,000원 · 1개부터, 단체 30개+ 할인</span></li>
+          <li><b>정상석 일러스트 핀버튼·자석배지 (44/58mm)</b><span>프롬프트 생성기로 만든 일러스트 그대로 출력 · 개인 1,500~2,500원 · 단체 30개+ 별도 견적</span></li>
+          <li><b>100대 명산 컬렉션 마그넷보드 + 아크릴 자석 (64×64mm)</b><span>보드 25,000~35,000원 + 자석 5,000~7,000원/개 · 완등할 때마다 추가 구매</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 갤러리 -->
+  <section class="block" id="gallery">
+    <div class="bhead">
+      <h2><span class="ic">🖼</span> 실제 판매 상품 갤러리</h2>
+      <span class="bcount" id="galCount"></span>
+    </div>
+    <div class="filters">
+      <div class="chips" id="catChips"></div>
+      <div class="fright">
+        <select id="sortSel" aria-label="정렬">
+          <option value="rec">추천순</option>
+          <option value="asc">낮은 가격순</option>
+          <option value="desc">높은 가격순</option>
+          <option value="name">이름순</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">※ 썸네일은 각 판매 페이지의 공개 대표 이미지를 리서치·비교 목적으로 축소 저장한 것입니다(로컬 <code>images/*.jpg</code>). 상품·가격·품절 여부는 2026-12-24 확인 시점 기준이며 바뀔 수 있습니다. 카드를 누르면 큰 이미지와 상세 정보가 열립니다. 모바일에서는 아래로 밀어 닫습니다.</p>
+  </section>
+
+  <!-- 3. 시장 분석 -->
+  <section class="block" id="analysis">
+    <div class="bhead">
+      <h2><span class="ic">📊</span> 시장 분석 &amp; 경쟁 구조</h2>
+      <span class="bcount">판매 페이지 25종 · AI 팀 조사 교차</span>
+    </div>
+    <p class="lead">정상석 굿즈는 <b>"정상석 앞 인증샷"을 실물로 바꾸는 것</b>이 구매 이유다. 비석의 윤곽·서체·고도를 그대로 살린 소품이 반응이 좋고, 다녀온 산마다 하나씩 모으는 <b>컬렉션 구조</b>가 재구매를 만든다.</p>
+    <div class="cols2">
+      <div class="col">
+        <h3>잘 팔리는 요소 <span class="tag">검증 사례</span></h3>
+        <ol class="numlist">
+          <li><b>정상석을 그대로 본뜬 형태</b> — 정상회담 인왕산 뱃지(9.5×32mm 금속, 5,000원), 우리산돌 대청봉 마그넷(10,000원)은 실제 비석 윤곽·서체·고도를 재현. "훈장처럼 배낭에 단다"는 후기.</li>
+          <li><b>100대 명산 수집·기록 형식</b> — 앙스 스티커 지도(23,300원·구매 55명), mt.d 하이킹 트래커(22,000원·11차 입고)·정상석 포스터(13,000원), BAC 10좌 패치(7,000원). 다녀올 때마다 하나씩 채움.</li>
+          <li><b>저가 진입 → 상위 세트</b> — 키링·배지 5,000~7,000원에서 세트(3대명산 마그넷 세트 24,900원), 3+1(6,900원), 완주패 120,000원·완등 기념패 130,000원까지.</li>
+          <li><b>입체·녹색 마케팅</b> — 산과벗공작소 텀블벅(5대 명산 211%·국립공원 17종 128% 달성), 위케어 설악산 배지 6종(수익금 클린 활동), 국립공원 캐릭터 팝업.</li>
+          <li><b>시즌 이벤트 수요</b> — 시산제(2~3월)·단풍 산행(10~11월)·송년회(11~12월)·완등 시상. 산악회 총무가 반복 발주하는 구간.</li>
+        </ol>
+      </div>
+      <div class="col">
+        <h3>시장 빈틈 <span class="tag">뉴랑마켓 공략점</span></h3>
+        <ol class="numlist gap">
+          <li><b>소량 커스텀 산악회 굿즈</b> — 금속뱃지·자수패치 업체는 디자인당 20~100개 MOQ, 메탈뱃지 100개·납기 4~5주. 핀버튼 대량 공급도 100개 기본. <b>1~30개·개별 명단 대응</b>이 비어 있다.</li>
+          <li><b>정상석+날짜+이름 각인 미니 자석상장</b> — 완주증은 종이(12,500원), 완주패는 원목 120,000원. 54×78mm 자석상장 4,000~6,000원대 상품이 없다.</li>
+          <li><b>100대 명산 컬렉션 마그넷보드</b> — 포스터·스티커 지도는 있으나 <b>자석·배지를 붙이는 보드 + 시리즈 패키지</b>는 미약. 보드 판매가 단품 재구매를 묶는다.</li>
+          <li><b>일러스트 정상석 라인</b> — 정상회담·산과벗의 금속뱃지, 스티커 지도 2종 외에 플랫/스탬프풍 일러스트 마그넷·스티커·키링이 적다. 템플릿으로 100대 명산 확장 가능.</li>
+          <li><b>빠른 시안·소량 출고</b> — 자체 인쇄(L8050)·44/58mm 배지 프레스로 시안 확정 후 단기 출고. 총무가 가장 불안해하는 오타·납기 지연을 줄인다.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 뉴랑마켓 적용 전략 -->
+  <section class="block" id="strategy">
+    <div class="bhead">
+      <h2><span class="ic">🏷</span> 뉴랑마켓 적용 전략</h2>
+      <span class="bcount">기존 장비: L8050 인쇄 · 44/58mm 배지 프레스 · 미니 자석상장 · 포토마그넷 · 아크릴 자석</span>
+    </div>
+    <div class="tblwrap">
+      <table class="t">
+        <thead><tr><th>#</th><th>상품 라인</th><th>규격·구성</th><th class="num">개인가 (1~9개)</th><th class="num">단체가 (30개+ / 100개+)</th><th>MOQ</th><th>타깃</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>정상석 일러스트 핀버튼·자석배지</b></td><td>44 / 58mm 유광(무여백), 일러스트 템플릿 출력</td><td class="num">1,500~2,500원</td><td class="num">30개+ 별도 견적 · 100개+ 단가 협의</td><td>1개</td><td>2030 크루 · 4060 산악회</td></tr>
+          <tr><td>2</td><td><b>완등 기념 미니 자석상장</b></td><td>54×78mm · 정상석 그래픽 + 산 이름·해발·등반일·성명</td><td class="num">4,000~6,000원</td><td class="num">30개 10~20% · 100개 25~35% 할인 검토</td><td>1개</td><td>완등 기념 · 산악회 시상</td></tr>
+          <tr><td>3</td><td><b>등산 인증 포토마그넷</b></td><td>50×50 / 54×78mm · 정상석 인증샷 + 텍스트 오버레이</td><td class="num">4,000~6,000원</td><td class="num">10개 단위 할인</td><td>1개</td><td>2030 혼산 · 가족 등산</td></tr>
+          <tr><td>4</td><td><b>정상석·산악회 아크릴 자석</b></td><td>64×64mm · 산 이름·해발·크루 로고 · 컬렉션 보드 호환</td><td class="num">5,000~7,000원</td><td class="num">30개 이상 단가 협의</td><td>5개</td><td>냉장고·보드 수집가</td></tr>
+          <tr><td>5</td><td><b>산악회 시산제·송년 패키지</b></td><td>미니 자석상장 1 + 44mm 자석배지 1 + OPP/대지 포장</td><td class="num">7,000~9,500원</td><td class="num">20세트 이상 견적 · 회원별 이름 무료 변경 옵션</td><td>10세트</td><td>4060 산악회 총무</td></tr>
+          <tr><td>+</td><td><b>등산 인증 도장·스탬프 굿즈</b> <span class="pill">옵션</span></td><td>기존 <code>stamp-studio</code> 한글 도장 14종 시안 활용 · 스탬프북·배지 패키지</td><td class="num">3,000~8,000원</td><td class="num">단체 스탬프북 별도 견적</td><td>1개</td><td>100대 명산 완등 기록</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">※ 단가는 자재·잉크·포장·수수료·부가세 확정 전 <b>초기 제안가</b>입니다. 기존 44/58mm 배지 단가표와 겹치지 않게 일반 인쇄(기성)와 개별 명단·그래픽 커스텀을 이원화해 조정합니다.</p>
+
+    <div class="cols2" style="margin-top:16px">
+      <div class="col">
+        <h3>세트 구성 3종</h3>
+        <ol class="numlist">
+          <li><b>완등 세트 (1인)</b> — 미니 자석상장 1 + 일러스트 자석배지 1 = 6,000~8,000원. "오른 산의 기록" 카드 포장.</li>
+          <li><b>크루 세트 (5~20명)</b> — 같은 산 배지·마그넷 5~20개 + 전원 이름 각인 자석상장. 15,000~20,000원/인.</li>
+          <li><b>산악회 패키지 (30~100명)</b> — 자석상장 + 배지 + 스탬프북. 10세트부터, 개별 이름·직책 기입.</li>
+        </ol>
+      </div>
+      <div class="col">
+        <h3>타깃 채널 우선순위</h3>
+        <ol class="numlist">
+          <li><b>네이버 스마트스토어(뉴랑마켓)</b> — "정상석 자석", "산악회 기념품", "100대 명산 배지", "미니 자석상장" 키워드 + 톡톡 시안 상담.</li>
+          <li><b>블로그·인스타그램</b> — 완등 기록·제작기·산악회 시안 사례. 프롬프트 생성기로 만든 시안을 시리즈로 발행.</li>
+          <li><b>텀블벅(기획 테스트)</b> — "한국 명산 정상석 일러스트 자석배지 컬렉션" 선주문 검증 후 상시 판매 전환.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--line)">
+      <p class="lead" style="margin-bottom:6px"><b>첫 캠페인 제안 — "오른 산의 기록, 냉장고 위 작은 정상석"</b></p>
+      <p class="lead" style="margin-bottom:0">1월 초 샘플 제작 → 2027년 1~2월 시산제·신년 산행 시즌 오픈. 개인은 완등 사진 또는 산 이름·날짜만 보내면 24시간 내 시안 회신·1개부터 제작. 산악회는 10개 이상 주문 시 회원별 이름 변경 옵션과 총무용 시안 확인 링크 제공. 주문제작 상품은 청약철회 제한을 상세페이지·주문 전 동의 절차에 고지.</p>
+    </div>
+  </section>
+
+  <!-- 5. 저작권 -->
+  <section class="block" id="copyright">
+    <div class="bhead">
+      <h2><span class="ic">©</span> 저작권 없이 정상석 이미지·일러스트 쓰는 방법</h2>
+      <span class="bcount">공공누리 · Wikimedia · Unsplash/Pixabay · 제작 안전 순위</span>
+    </div>
+    <div class="tblwrap">
+      <table class="t">
+        <thead><tr><th>출처 / 라이선스</th><th>상업용 굿즈 제작</th><th>조건·제한</th><th>판정</th></tr></thead>
+        <tbody>
+          <tr><td><b>한국관광공사 포토코리아</b><br><span class="pill">공공누리 제1유형</span></td><td>가능(조건부)</td><td>출처 표시 필수 — <code>[ⓒ한국관광공사 포토코리아 · 촬영자]</code> + 원문 링크. 상업·비상업 이용, 2차 변형 가능. 단 CI·BI 로고, 상표권 등록, 사진 재판매·제3자 제공, 용도 외 사용은 불가. 사진별로 유형이 다르므로 다운로드 화면의 공공누리 마크를 반드시 확인.</td><td><span class="pill ok">조건부 OK</span></td></tr>
+          <tr><td><b>공공누리 제2~4유형</b></td><td>불가</td><td>제2유형 상업 이용 금지 · 제3유형 변경 금지(일러스트 재가공 불가) · 제4유형 상업·변경 모두 금지. 별도 이용허락 없이는 굿즈 판매 불가.</td><td><span class="pill red">사용 금지</span></td></tr>
+          <tr><td><b>Wikimedia Commons — CC0</b></td><td>가능</td><td>저작자 표시 의무 없음. 상업·변형 모두 허용.</td><td><span class="pill ok">안전·권장</span></td></tr>
+          <tr><td><b>Wikimedia Commons — CC BY</b></td><td>가능(조건부)</td><td>저작자·출처·라이선스 링크·변경 여부를 표시. 상업 이용 가능.</td><td><span class="pill ok">조건부 OK</span></td></tr>
+          <tr><td><b>Wikimedia Commons — CC BY-SA</b></td><td>주의</td><td>상업 이용은 가능하나 2차 저작물(일러스트)도 같은 CC BY-SA로 공개해야 함. 상업 판매 협상에 부담 → 직접 쓰지 않는 편이 낫다. NC·ND는 Commons에 상시 저작물로 올라오지 않음.</td><td><span class="pill warn">비권장</span></td></tr>
+          <tr><td><b>Unsplash</b></td><td>제한적</td><td>웹·상업 프로젝트에 무료 사용·출처 불요. 그러나 공식 안내: "사진을 인쇄·실물 상품에 인쇄해 파는 라이선스는 제공하지 않는다" → <b>원본 사진 그대로 굿즈 판매 불가</b>. 새 창작 요소를 더한 경우만 가능.</td><td><span class="pill warn">원본 굿즈 불가</span></td></tr>
+          <tr><td><b>Pixabay</b></td><td>제한적</td><td>상업 이용·출처 불요. 다만 <b>Standalone 판매 금지</b> — 필터·색 변경·크롭만 한 원본은 판매 불가, 의미 있는 변형·새 디자인 통합 시에만 굿즈 판매 가능.</td><td><span class="pill warn">변형 시 OK</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">근거: 한국관광공사 관광사진 정보(공공누리 제1유형, data.go.kr 15101914) · 공공누리 유형 안내(kogl.or.kr·copyright.or.kr) · Wikimedia Commons Licensing · Unsplash Help Center "Can I use Unsplash images as part of a product to sell?" · Pixabay Content License / FAQ.</p>
+
+    <div class="cols2" style="margin-top:16px">
+      <div class="col">
+        <h3>피해야 할 것 <span class="tag" style="background:var(--red-soft); color:var(--red)">분쟁 위험</span></h3>
+        <ol class="numlist gap">
+          <li><b>타인 블로그·인스타 정상석 사진 트레이싱</b> — 허락 없이 선을 따거나 일러스트·스타일 변환하면 원 사진의 구도·빛·배경이 남아 <b>복제권·2차적 저작물 작성권 침해</b>. "그림으로 바꿨으니 괜찮다"는 성립하지 않는다.</li>
+          <li><b>공식 로고·인증마크 모방</b> — 블랙야크 BAC, 산림청·국립공원공단 로고, 100대 명산 인증 패치 디자인을 그대로 쓰면 상표·저작권 문제. "100대 명산"이라는 일반 명칭은 쓸 수 있지만 로고·배지 디자인은 모방 금지.</li>
+          <li><b>Unsplash·Pixabay 원본 인쇄 판매</b> — 두 곳 모두 원본 그대로의 인쇄·실물 상품 판매를 라이선스에서 제외한다.</li>
+          <li><b>CC BY-SA 일러스트를 그대로 상품화</b> — 파생물까지 같은 라이선스로 풀어야 하는 조건이 따라붙는다.</li>
+        </ol>
+      </div>
+      <div class="col">
+        <h3>가장 안전한 방법 <span class="tag" style="background:var(--ok-soft); color:var(--ok)">안전도 순</span></h3>
+        <ol class="numlist">
+          <li><b>직접 촬영 / 고객 제보 사진 리라이팅</b> — 직접 찍은 사진, 또는 주문자가 직접 찍어 보낸 사진을 참고해 새로 그림. 제보 시 "본인 촬영·사용권 보유" 동의 문구를 받는다.</li>
+          <li><b>기하학·타이포 기반 자체 제작</b> — 사다리꼴·바위 형태 도형 + 능선 + 산 이름·해발고도를 직접 디자인. 사진 트레이싱 없이 가장 안전.</li>
+          <li><b>AI 텍스트 프롬프트 생성</b> — 이미지→이미지(남의 사진 넣기) 금지. 아래 <b>프롬프트 생성기</b>의 영문/국문 프롬프트로 새 일러스트를 만들고 벡터로 정리한 뒤 산 이름·고도를 폰트로 얹는다. 사용 AI 툴의 상업 이용 약관도 확인.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 프롬프트 생성기 -->
+  <section class="block" id="prompt">
+    <div class="bhead">
+      <h2><span class="ic">✨</span> 정상석 일러스트 프롬프트 생성기</h2>
+      <span class="bcount">산 이름·해발·스타일·요소·컬러·형태 → 영문/국문 이미지 생성 프롬프트</span>
+    </div>
+    <p class="lead">값을 바꾸면 오른쪽 프롬프트가 즉시 다시 조합됩니다. 프롬프트는 <b>글자 없는 빈 정상석</b>을 만들도록 설계했으니, 생성 후 일러스트레이터·포토샵에서 산 이름과 해발고도를 폰트로 얹으세요. 마음에 드는 조합은 이름을 붙여 <b>프리셋 저장</b>(이 기기 + 폰·PC 동기화)해 두었다가 다시 불러올 수 있습니다.</p>
+
+    <div class="pb">
+      <div class="pb-left">
+        <div class="two">
+          <div class="frow">
+            <label for="pName">산 이름</label>
+            <input id="pName" class="inp" type="text" value="북한산 백운대" placeholder="예: 북한산 백운대">
+          </div>
+          <div class="frow">
+            <label for="pElev">해발고도</label>
+            <input id="pElev" class="inp" type="text" value="836m" placeholder="예: 836m">
+          </div>
+        </div>
+        <div class="two">
+          <div class="frow">
+            <label for="pStyle">스타일</label>
+            <select id="pStyle" class="inp">
+              <option value="line">미니멀 라인아트</option>
+              <option value="flat">플랫 2~3색</option>
+              <option value="stamp">JR 스탬프 단색</option>
+              <option value="retro">레트로 아웃도어 패치</option>
+            </select>
+          </div>
+          <div class="frow">
+            <label for="pShape">형태</label>
+            <select id="pShape" class="inp">
+              <option value="circle44">원형 배지 44mm</option>
+              <option value="circle58" selected>원형 배지 58mm</option>
+              <option value="diecut">다이컷 (스티커·아크릴)</option>
+              <option value="rect">직사각 마그넷 54×78mm</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="lbl">분위기 요소 <span class="hint">여러 개 선택 가능</span></span>
+          <div class="moods" id="moods">
+            <label class="mood"><input type="checkbox" data-mood="pine" checked>소나무</label>
+            <label class="mood"><input type="checkbox" data-mood="cloud">구름</label>
+            <label class="mood"><input type="checkbox" data-mood="snow">눈</label>
+            <label class="mood"><input type="checkbox" data-mood="sunrise">일출</label>
+            <label class="mood"><input type="checkbox" data-mood="autumn">단풍</label>
+          </div>
+        </div>
+        <div class="frow">
+          <label for="pHex">메인 컬러 헥스</label>
+          <div class="hexwrap">
+            <input id="pHex" type="color" value="#334155" aria-label="메인 컬러 선택">
+            <input id="pHexText" class="hextext" type="text" value="#334155" maxlength="7" placeholder="#334155">
+          </div>
+        </div>
+        <div class="pb-actions">
+          <button id="btnRegen" class="btn small" type="button">↺ 기본값으로 다시 만들기</button>
+        </div>
+      </div>
+
+      <div class="pb-right">
+        <div class="pb-out-head">
+          <h4>English prompt</h4>
+          <div class="btns">
+            <span class="dirty" id="dirtyEn" hidden>직접 편집됨</span>
+            <button class="btn small" type="button" data-copy="en">복사</button>
+          </div>
+        </div>
+        <textarea id="outEn" class="inp" rows="6" spellcheck="false"></textarea>
+        <div class="pb-out-head" style="margin-top:12px">
+          <h4>국문 프롬프트</h4>
+          <div class="btns">
+            <span class="dirty" id="dirtyKr" hidden>직접 편집됨</span>
+            <button class="btn small" type="button" data-copy="kr">복사</button>
+          </div>
+        </div>
+        <textarea id="outKr" class="inp" rows="5" spellcheck="false"></textarea>
+        <div class="pb-actions">
+          <button class="btn small" type="button" data-copy="both">둘 다 복사</button>
+          <button class="btn small primary" type="button" id="btnSavePreset">★ 프리셋 저장</button>
+        </div>
+
+        <div class="presets">
+          <div class="ph">
+            <h4>저장한 프리셋 <span id="presetCount" class="bcount"></span></h4>
+          </div>
+          <div class="preset-form">
+            <input id="presetName" type="text" placeholder="프리셋 이름 (예: 북한산 라인아트 58mm)" maxlength="40">
+          </div>
+          <div class="plist" id="presetList"></div>
+          <p class="pempty" id="presetEmpty">저장한 프리셋이 없습니다. 값을 고른 뒤 [★ 프리셋 저장]을 누르면 이 기기에 저장되고, 폰·PC 동기화가 연결되면 자동으로 맞춰집니다.</p>
+        </div>
+      </div>
+    </div>
+    <p class="note">프롬프트 원칙: ① 텍스트는 넣지 않는다(<code>no text / no letters / no watermark</code>) — 한글 폰트 깨짐 방지. ② 남의 사진을 참고 이미지로 넣지 않는다. ③ 실존 브랜드 로고·캐릭터·산림청/BAC 인증마크를 요청하지 않는다. ④ 생성 결과는 상업 이용이 허용된 AI 도구 약관을 확인하고 벡터로 정리해 쓴다.</p>
+  </section>
+
+  <!-- 7. AI 팀 -->
+  <section class="block" id="team">
+    <div class="bhead">
+      <h2><span class="ic">🤝</span> AI 팀 조사 현황</h2>
+      <span class="bcount">2026-12-24 02:2x KST · 피클 · 지과장 · 뮤대리</span>
+    </div>
+    <div class="tblwrap">
+      <table class="t team">
+        <thead><tr><th>담당</th><th>상태</th><th>보낸 요청 · 결과 위치</th><th>요약</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>피클</td>
+            <td><span class="pill ok">완료</span></td>
+            <td>이 페이지 — 실물 판매 상품 25종 이미지·가격·링크, 라이선스 가이드, 프롬프트 생성기.</td>
+            <td>시장조사 주 담당. 실제 판매 페이지에서 확인한 상품만 수록(추측·가짜 이미지 없음).</td>
+          </tr>
+          <tr>
+            <td>지과장<br><span class="bcount">제미나이 Pro</span></td>
+            <td><span class="pill ok">완료</span></td>
+            <td>
+              요청: <a class="lnk" href="https://gemini.google.com/app/574098bd1bc1c13d" target="_blank" rel="noopener">gemini.google.com/app/574098bd1bc1c13d</a><br>
+              파일: <a class="lnk" href="https://docs.google.com/document/d/1zrO1TV7WQyRahrMYziiBhYBHJpBu_sRD/edit" target="_blank" rel="noopener">지과장_2026-12-24_산정상석_등산동호회_굿즈시장조사.md</a> (Drive 05 폴더 · 피클 대리 업로드 · 20.6KB)
+            </td>
+            <td>1~7절(시장·타깃·품목·가격대·채널·빈틈·뉴랑마켓 5종 라인업) + 추가 8~10절(심플 일러스트 4유형, 라이선스 표, 4스타일 영문/국문 프롬프트). 웹 검색 비활성으로 수치·가격·링크는 "미검증"으로 구분.</td>
+          </tr>
+          <tr>
+            <td>뮤대리<br><span class="bcount">새 뮤즈 newrx@naver.com</span></td>
+            <td><span class="pill ok">완료</span></td>
+            <td>
+              요청: muse.ai 기본 채팅 (2026-12-24 02:24 전송)<br>
+              파일: <a class="lnk" href="https://docs.google.com/document/d/1i3zykzR284SqVW825ONaCXvGa33vRKWI/edit" target="_blank" rel="noopener">뮤대리_2026-12-24_산정상석_등산동호회_굿즈시장조사.md</a> (Drive 05 폴더 · 2.8KB)
+            </td>
+            <td>요약본. 타깃·채널·빈틈·라이선스·프롬프트 변수·뉴랑마켓 5종을 간결하게 정리. 가격·규모 수치는 "미검증".</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">지과장은 채팅 세션에서 드라이브 직접 쓰기가 되지 않아(본문 전체 출력) 피클이 코드 다운로드 본문을 그대로 옮겨 05 폴더에 대리 업로드했습니다.</p>
+  </section>
+
+  <footer>
+    <p>⛰ 정상석·등산 굿즈 시장조사 갤러리 · 2026-12-24 · 내부 리서치용(noindex) · 이미지 저작권은 각 판매처에 있으며 비교·리서치 목적의 축소 썸네일로만 사용합니다.</p>
+  </footer>
+</main>
+
+<!-- modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="bd" data-close></div>
+  <div class="sheet" id="sheet">
+    <div class="handle"><span class="bar"></span><button type="button" data-close aria-label="닫기">✕</button></div>
+    <div class="pic" id="mPic"></div>
+    <div class="info">
+      <div class="catline" id="mCats"></div>
+      <h3 id="mTitle"></h3>
+      <div class="prow" id="mPrice"></div>
+      <div class="seller" id="mSeller"></div>
+      <dl class="dl" id="mDl"></dl>
+      <div class="modal-actions">
+        <a class="btn primary" id="mLink" href="#" target="_blank" rel="noopener">원본 상품 페이지 열기 ↗</a>
+        <button class="btn" type="button" data-close>닫기</button>
+      </div>
+      <p class="note">가격·재고·옵션은 확인 시점(2026-12-24) 기준입니다. 썸네일은 각 판매 페이지 대표 이미지를 축소 저장한 리서치용 이미지입니다.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="dsync.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ───────────────────────── 데이터 ───────────────────────── */
+const CATS = {
+  all:{label:'전체'},
+  magnet:{label:'정상석 마그넷·키링'},
+  illust:{label:'정상석 일러스트·스티커'},
+  badge:{label:'명산 배지·패치'},
+  cert:{label:'완등 인증서·액자'},
+  group:{label:'동호회 단체·기타'}
+};
+
+const PRODUCTS = [
+  /* ── 정상석 마그넷·키링 ── */
+  {id:'zpt-seorak-magnet', cat:'magnet', rec:9, name:'설악산 대청봉 정상석 마그넷', seller:'제로포인트트레일 · 네이버쇼핑', price:10000, orig:null, off:null, img:'images/zpt-seorak-magnet.jpg',
+    link:'https://search.shopping.naver.com/catalog/91487211208',
+    feat:'정상석 입체 조형 자석 소품 · 1,708m · 한라산·지리산 3종과 3종 세트(24,900원) 운영 · 배송 4,500원',
+    detail:'정상석 질감을 살린 조형 마그넷. 한라산 백록담·지리산 천왕봉·설악산 대청봉 3종이 따로 있고, 3대명산 마그넷 세트는 정가 30,000원에서 17% 할인된 24,900원에 팔린다. 제로포인트트레일(제주 한라산 0m→정상 트레킹 챌린지 브랜드) 공식몰·네이버쇼핑에서 판매.', review:'네이버쇼핑 찜 5 · 리뷰 미확인'},
+
+  {id:'zpt-3summit-set', cat:'magnet', rec:8, name:'3대명산 마그넷 세트 (한라산·지리산·설악산)', seller:'제로포인트트레일 · 네이버쇼핑', price:24900, orig:30000, off:'17%', img:'images/zpt-3summit-set.jpg',
+    link:'https://search.shopping.naver.com/catalog/91489102887',
+    feat:'정상석 마그넷 3종 세트 · 정가 30,000원 → 24,900원 · 찜 20 · 배송 4,500원',
+    detail:'3대명산 정상석 마그넷을 묶은 세트 상품. 단품(10,000원×3=30,000원)보다 5,100원 저렴. 세트 구성이 객단가를 올리는 국내 사례.', review:'네이버쇼핑 찜 20 · 평점 5.0(1)'},
+
+  {id:'oursandol-seorak-magnet', cat:'magnet', rec:10, name:'우리산돌 설악산대청봉 마그넷 (1708m)', seller:'니맘을뺏지', price:10000, orig:null, off:null, img:'images/oursandol-seorak-magnet.jpg',
+    link:'https://www.yourheartbadge.co.kr/product/detail.html?product_no=2996',
+    feat:'정상석 질감 그대로 담은 자석 소품 · 설악산 대청봉 1708m · "우리산돌" 시리즈 · 배송 2,500원',
+    detail:'화강암 질감 위에 붉은 "대청봉 1708m" 서체를 그대로 살린 마그넷. 우리산돌 시리즈로 다른 산도 있다. 니맘을뺏지(정상회담) 몰에서 판매.', review:'리뷰 수 미확인'},
+
+  {id:'frice-gwanaksan-clicker', cat:'magnet', rec:8, name:'프라이스 관악산 정상석 클리커 키링', seller:'프라이스 · 니맘을뺏지 입점', price:13900, orig:null, off:null, img:'images/frice-gwanaksan-clicker.jpg',
+    link:'https://yourheartbadge.co.kr/product/%EA%B4%80%EC%95%85%EC%82%B0%EC%A0%95%EC%83%81%EC%84%9D%ED%81%B4%EB%A6%AC%EC%BB%A4%ED%82%A4%EB%A7%81/3051/',
+    feat:'관악산 연주대 정상석 모양 클리커 키링 · 13,900원 · 북한산 백운대 버전도 있음 · 출시 후 품절·재입고(디에디트 2026-05)',
+    detail:'정상석을 누를 수 있는 클리커(손맛) 키링으로 재해석한 라이프스타일 굿즈. 디에디트 신상 리스트에 소개될 만큼 화제성이 있었고, 출시 직후 품절 후 재입고됐다. 배송비 2,500원·평일 12시까지 당일 출고.', review:'리뷰 2건 (2026-09·10)'},
+
+  {id:'godshop-summit-keyring8', cat:'magnet', rec:8, name:'갓샵 정상석 키링 8종 (아크릴)', seller:'갓샵 · 텐바이텐', price:5900, orig:6550, off:'10%', img:'images/godshop-summit-keyring8.jpg',
+    link:'https://www.10x10.co.kr/shopping/category_prd.asp?itemid=6459794',
+    feat:'아크릴 키링 · 8종 옵션: 관악산·덕유산·도봉산·마니산·북한산·설악산·지리산·한라산 · 제조 먼스플라이(한달살이)',
+    detail:'실사 정상석 사진을 아크릴 키링으로 만든 대중적 상품. "산악회 선물 기념품"으로 검색·판매되고 있어 단체 선물 수요를 겨냥한다. 텐바이텐 5,900원, 예스24 정가 6,550원→5,900원.', review:'예스24 평점 10.0(1)'},
+
+  {id:'wood-drawing-keyring', cat:'magnet', rec:6, name:'산 정상석 드로잉키링 (우드)', seller:'보아라 공방 · 아이디어스', price:14000, orig:30000, off:'55%', img:'images/wood-drawing-keyring.jpg',
+    link:'https://www.idus.com/v2/product/a0dde857-f72f-4408-bd52-1aac532f3d8e',
+    feat:'우드 각인 키링 · 전체 9.1cm(고리 포함) · 가로 2.7×세로 5.7cm · 각인·프린트 가능 · 쿠폰가 13,500원 · 7일 이내 제작',
+    detail:'원목에 산 정상석 그림과 산 이름·날짜를 새긴 핸드메이드 키링. 정가 30,000원에서 55% 할인 중. 대량 주문 시 작가 메시지 문의.', review:'찜 9 · 리뷰 미확인'},
+
+  {id:'talkdeal-seorak-miniature', cat:'magnet', rec:7, name:'설악산 대청봉 정상석 미니어처 장식품', seller:'스토리메이커 · 톡딜(카카오스토어)', price:12900, orig:17900, off:'27%', img:'images/talkdeal-seorak-miniature.jpg',
+    link:'https://store.kakao.com/storymaker/products/158857846',
+    feat:'실사 풍 미니어처 피규어 · 정가 17,900원 → 12,900원 · 속초여행·등산선물 포지션',
+    detail:'정상석을 실제 바위처럼 만든 미니어처 장식품. 레진·석고 계열 실사 미니어처의 시장가를 보여주는 사례(약 1.3만원대). 파손·무게·배송 리스크가 있는 유형.', review:'리뷰 1개 · 만족도 4/4'},
+
+  /* ── 정상석 일러스트·스티커 ── */
+  {id:'angs-100summit-sticker-map', cat:'illust', rec:10, name:'앙스 100대명산 지도 정상석 스티커 등산 포스터', seller:'앙스 · 아이디어스', price:23300, orig:31000, off:'25%', img:'images/angs-100summit-sticker-map.jpg',
+    link:'https://www.idus.com/v2/product/e29d80e7-fa6c-4162-9e1c-b3d48bdc3bd7',
+    feat:'정상석을 하나하나 일러스트로 그린 리무버블 스티커 + A2 스티커 포스터 + A4 완성 포스터 · 쿠폰 적용 시 19,300원 · 구매 고객 55명 · 평점 5.0(6)',
+    detail:'"만화 같기도 하고 캐릭터 같기도 한" 손그림 정상석 스티커. 다녀온 산에 스티커를 붙여 지도를 채우는 완등 기록형 상품. 오늘의집에도 28,000원→19,800원으로 판매 중.', review:'구매 55명 · 평점 5.0(6)'},
+
+  {id:'mtd-hiking-tracker', cat:'illust', rec:9, name:'mt.d 100대 명산 하이킹 트래커 (포스터+스티커)', seller:'YOUR-MIND (mt.d)', price:22000, orig:null, off:null, img:'images/mtd-hiking-tracker.jpg',
+    link:'https://your-mind.com/product/11%EC%B0%A8-%EC%9E%85%EA%B3%A0-100%EB%8C%80-%EB%AA%85%EC%82%B0-%ED%95%98%EC%9D%B4%ED%82%B9-%ED%8A%B8%EB%9E%98%EC%BB%A4-%C2%B7-mtd/4626/',
+    feat:'A2 420×594mm 포스터 + 스티커 세트 · 11차 입고 · 정상석 하단에 날짜 기입 · 국립공원 지역별 컬러 구분',
+    detail:'산림청 지정 100대 명산의 정상석 모음집. 다녀온 산 스티커를 붙이고 날짜를 적는 기록형 상품으로, 11차 입고될 만큼 판매가 이어지고 있다. 라이선스 상품은 "마운틴듀오의 100대 명산 정상석 모음집 포스터는 국내 최초 제작되어 완판" 기록(레이디경향 2023).', review:'리뷰 수 미확인 (판매 페이지 기준)'},
+
+  {id:'mtd-summit-poster', cat:'illust', rec:8, name:'mt.d 100대 명산 정상석 포스터', seller:'YOUR-MIND (mt.d)', price:13000, orig:null, off:null, img:'images/mtd-summit-poster.jpg',
+    link:'https://your-mind.com/product/5%EC%B0%A8-%EC%9E%85%EA%B3%A0-100%EB%8C%80-%EB%AA%85%EC%82%B0-%EC%A0%95%EC%83%81%EC%84%9D-%ED%8F%AC%EC%8A%A4%ED%84%B0-%C2%B7-mtd/4625/',
+    feat:'A2 420×594mm 포스터 1장 · 5차 입고 · 가나다라 순 정리, 우측 하단 지역·고도순 · 등반 날짜 기입란',
+    detail:'100대 명산 정상석을 한 장에 모은 포스터. 액자에 걸어만 두어도 인테리어가 되는 디자인으로, 지도 포스터·트래커의 진입 상품 역할.', review:'리뷰 수 미확인'},
+
+  {id:'godshop-poster-sticker-set', cat:'illust', rec:7, name:'갓샵 100대 명산 등산 지도 포스터 + 정상석 스티커 세트 (시즌3)', seller:'갓샵', price:13410, orig:14900, off:'10%', img:'images/godshop-poster-sticker-set.jpg',
+    link:'https://godshop.co.kr/product/100%EB%8C%80-%EB%AA%85%EC%82%B0-%EB%93%B1%EC%82%B0-%EC%A7%80%EB%8F%84-%ED%8F%AC%EC%8A%A4%ED%84%B0-%EC%A0%95%EC%83%81%EC%84%9D-%EC%8A%A4%ED%8B%B0%EC%BB%A4-%EC%84%B8%ED%8A%B8-%EC%8B%9C%EC%A6%8C3-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD-%EB%B0%B1%EB%8C%80-%EC%82%B0-%ED%95%9C%EA%B5%AD-%EC%82%B0%EB%A6%BC%EC%B2%AD-%EC%A7%80%EC%A0%95-%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90-%EA%B8%B0%EB%A1%9D-%EC%82%B0%EC%95%85-%EB%8F%99%ED%98%B8%ED%9A%8C-%EC%84%A0%EB%AC%BC/4470',
+    feat:'포스터 + 정상석 스티커 세트 · 정가 14,900원 → 13,410원 · 제조 바이소코리아 · "산악회 선물 기념품" 키워드',
+    detail:'100대 명산 지도 포스터와 정상석 스티커를 묶은 저가 입문 세트. 갓샵·오늘의집에서 판매. 시즌3까지 버전업하며 꾸준히 팔리는 카테고리.', review:'리뷰 수 미확인'},
+
+  /* ── 명산 배지·패치 ── */
+  {id:'inwang-badge', cat:'badge', rec:8, name:'정상회담 인왕산 정상석 뱃지 (금속)', seller:'니맘을뺏지', price:5000, orig:null, off:null, img:'images/inwang-badge.jpg',
+    link:'https://yourheartbadge.co.kr/product/%EC%9D%B8%EC%99%95%EC%82%B0%EB%B1%83%EC%A7%80/2369/',
+    feat:'금속 뱃지 9.5×32mm · 니켈도금·수지칠 · 서울 종로구 해발 338.2m · 세로 "인왕산정상" 서체와 종로구 각인까지 재현',
+    detail:'정상회담 "정상석·표지석 컬렉션" 009번. 정상회담 100대 명산 001–100, 플러스 101–161까지 시리즈가 있다. 배경지와 함께 발송, 배송비 2,500원·낮 12시 전 당일 출고.', review:'리뷰 18건'},
+
+  {id:'myeongseong-badge', cat:'badge', rec:6, name:'정상회담 명성산 정상석 뱃지 (금속)', seller:'니맘을뺏지', price:5000, orig:null, off:null, img:'images/myeongseong-badge.jpg',
+    link:'https://yourheartbadge.co.kr/product/%EB%AA%85%EC%84%B1%EC%82%B0%EB%B1%83%EC%A7%80/2581/',
+    feat:'금속 뱃지 14×29.5mm · 흑니켈도금·수지칠 · 강원 철원 해발 923m · 세로 "명성산" 서체·923m 각인',
+    detail:'정상회담 컬렉션 086번. 산마다 다른 정상석 윤곽·서체를 그대로 뱃지로 옮긴 시리즈로, "산을 다녀올 때마다 뱃지를 단다"는 수집 후기가 이어진다.', review:'리뷰 수 미확인'},
+
+  {id:'sanandbut-seorak-badge', cat:'badge', rec:9, name:'산과벗공작소 설악산대청봉 배지', seller:'산과벗공작소 · 니맘을뺏지', price:7000, orig:null, off:null, img:'images/sanandbut-seorak-badge.jpg',
+    link:'https://www.yourheartbadge.co.kr/product/detail.html?product_no=2342',
+    feat:'금속 뱃지 · 정상석 실루엣·서체 유지 + 비비드한 컬러 · 30×30mm 이내(5대 명산 기준) · 텀블벅 5대 명산 뱃지 211% 달성',
+    detail:'두 디자이너가 만든 산과벗공작소의 정상석 뱃지. "산마다 다른 정체성·서체·실루엣에 비비드한 색을 입혀 감정을 담았다"는 기획. 텀블벅 5대 명산 뱃지 2,116,000원(211%), 국립공원 정상석 17종 1,286,600원(128%) 달성 후 상시 판매.', review:'리뷰 수 미확인'},
+
+  {id:'wecare-bukhansan-badge', cat:'badge', rec:7, name:'위케어 북한산비봉 배지', seller:'위케어 · 니맘을뺏지', price:8000, orig:null, off:null, img:'images/wecare-bukhansan-badge.jpg',
+    link:'https://yourheartbadge.co.kr/product/%EB%B6%81%ED%95%9C%EC%82%B0%EB%B9%84%EB%B4%89%EB%B0%B0%EC%A7%80/2591/',
+    feat:'북한산 비봉 정상석을 본뜬 금속 뱃지 · 8,000원 · 위케어 설악산 배지 6종(대청봉·공룡능선·울산바위·토왕성폭포·솜다리·반달가슴곰)과 같은 라인',
+    detail:'자연 보호 단체 위케어의 산 배지. 설악산 배지 수익금 일부는 설악산 클린 활동에 지원된다. "산 기념품 + 친환경 서사"의 대표 사례.', review:'리뷰 3건'},
+
+  {id:'comvayou-acrylic-badge', cat:'badge', rec:8, name:'[3+1] 설악산·한라산·지리산 정상석 아크릴 뱃지', seller:'컴바이유 · 아이디어스', price:6900, orig:7500, off:'8%', img:'images/comvayou-acrylic-badge.jpg',
+    link:'https://www.idus.com/v2/product/f858aae4-2452-44c2-a67b-9aa3e1de1f7c',
+    feat:'아크릴 뱃지 3+1 · 정가 7,500원 → 6,900원 · 핸드메이드 수량 제작 · 작가 평점 4.9 · 10일 이내 배송',
+    detail:'설악산·한라산·지리산 정상석을 컬러 일러스트로 표현한 아크릴 뱃지. 3+1 프로모션으로 객단가를 높인 사례.', review:'아이디어스 작가 평점 4.9'},
+
+  {id:'bac-10patch', cat:'badge', rec:9, name:'BAC 10좌 패치 (블랙야크 100대 명산)', seller:'BLACKYAK BAC 샵', price:7000, orig:null, off:null, img:'images/bac-10patch.jpg',
+    link:'https://bac.blackyak.com/BAC/BacShop/view/?ProductSaleCategory=PR00101&fiProductsSale_key=2058',
+    feat:'10좌 인증 자수 패치 · 7,000원 · 10·20·30…100좌 패치 각각 판매 · 100회 이상 인증 시 구매 가능',
+    detail:'블랙야크 알파인클럽(BAC) 100대 명산 프로그램의 10좌 단위 인증 패치. 10좌마다 하나씩 받아 모으는 구조로, 완주패치세트(15,000원)·완주증(12,500원)·완주패(120,000원)로 이어진다. 배송비 2,500원·3만원 이상 무료.', review:'리뷰 수 미확인'},
+
+  {id:'bac-patchset-100', cat:'badge', rec:8, name:'BAC 명산100 완주패치세트', seller:'BLACKYAK BAC 샵', price:15000, orig:null, off:null, img:'images/bac-patchset-100.jpg',
+    link:'https://bac.blackyak.com/BAC/BacShop/view/?ProductSaleCategory=PR00101&fiProductsSale_key=2114',
+    feat:'완주 패치 세트 · 15,000원 · BYN 블랙야크 공식몰에서는 12,000원(20% 할인) · 백두대간·섬&산100 세트도 동일 구성',
+    detail:'100대 명산 완주 기념 패치 세트. BAC 계열 완주 굿즈는 패치·완주증·완주패·완주자 타올로 층이 나뉘어 있어, 단체 완등 시상 상품 기획의 참고가 된다.', review:'리뷰 수 미확인'},
+
+  /* ── 완등 인증서·액자 ── */
+  {id:'bac-cert-100', cat:'cert', rec:9, name:'BAC 완주증 명산100', seller:'BLACKYAK BAC 샵', price:12500, orig:null, off:null, img:'images/bac-cert-100.jpg',
+    link:'https://bac.blackyak.com/BAC/BacShop/view/?ProductSaleCategory=PR00104&fiProductsSale_key=2108',
+    feat:'완주 인증서 · 실명 입력 주문제작 · 12,500원 · 100회 이상 인증 시 최대 10개 구매 가능 · 제작 최대 1달',
+    detail:'완주자 실명이 들어가는 주문제작 인증서. 수령 후 교환·반품 불가. 배송비 2,500원·3만원 이상 무료. "종이 인증서"가 시장의 기준선임을 보여준다.', review:'리뷰 수 미확인'},
+
+  {id:'bac-plate-100', cat:'cert', rec:8, name:'BAC 완주패 명산100 (원목)', seller:'BLACKYAK BAC 샵', price:120000, orig:null, off:null, img:'images/bac-plate-100.jpg',
+    link:'https://bac.blackyak.com/BAC/BacShop/view/?ProductSaleCategory=PR00104&fiProductsSale_key=2105',
+    feat:'원목 완주패 · 120,000원 · 실명 주문제작 · 100회 이상 인증 시 구매 가능 · 백두대간·섬&산100 동일 가격',
+    detail:'100대 명산 완등 기념 원목 패. 고가·고부피 상품으로, 4만~6만원대 미니 자석상장과는 가격·용도가 다르다.', review:'리뷰 수 미확인'},
+
+  {id:'wootte-100summit-plaque', cat:'cert', rec:7, name:'등산 100대 명산 완등 기념패 상패', seller:'우뜨 (원목상패 주문제작)', price:130000, orig:160000, off:'19%', img:'images/wootte-100summit-plaque.jpg',
+    link:'https://www.wootte.com/goods/goods_view.php?goodsNo=1000001675',
+    feat:'원목 상패 · 정가 160,000원 → 130,000원 · 에쉬/레드오크 · 고급형 바침대 +50,000원 · 배송비 무료',
+    detail:'등산 100대 명산 완등 기념 상패. 같은 몰에서 산악회 트로피 상패 80,000원, 산악동호회 감사패 110,000원, 국공연산 200km 종주 기념패 110,000원을 판매한다. 상패 시장의 가격대(8만~18만원) 기준.', review:'리뷰 수 미확인'},
+
+  /* ── 동호회 단체·기타 ── */
+  {id:'marpple-club-pin', cat:'group', rec:9, name:'금수강산악회 홍보뺏찌 (58mm 핀버튼)', seller:'금수강산악회 · 마플샵', price:2200, orig:null, off:null, img:'images/marpple-club-pin.jpg',
+    link:'https://marpple.shop/kr/goldwateriver/products/9724645',
+    feat:'58mm 원형 핀버튼 · 양철·유광 코팅 · 2,200원 · 산악회 공식 밴드·인스타 홍보용 자체 제작 사례',
+    detail:'산악회가 직접 만든 홍보용 핀버튼. 마플샵 제작배송으로 산악회 단체가 소량·주문제작 핀버튼을 쓰는 실제 사례다.', review:'리뷰 수 미확인'},
+
+  {id:'inupt-acrylic-magnet', cat:'group', rec:8, name:'아크릴 마그넷 (주문제작)', seller:'이넙트', price:1650, orig:null, off:null, img:'images/inupt-acrylic-magnet.jpg',
+    link:'https://inupt.io/product/%EC%95%84%ED%81%AC%EB%A6%B4-%EB%A7%88%EA%B7%B8%EB%84%B7/213/',
+    feat:'1개당 1,650원 · 최소 주문 50개 · 자유형 커팅 · 배송비 4,000원(20만원 이상 무료)',
+    detail:'B2B 커스텀 아크릴 마그넷의 단가 벤치마크. 자유형 커팅으로 정상석 실루엣 그대로 제작 가능하지만 MOQ가 50개라 소량 대응은 어렵다.', review:'사용후기 6'},
+
+  {id:'customaker-acrylic-magnet', cat:'group', rec:7, name:'주문제작 커스텀 아크릴 마그넷', seller:'커스텀메이커', price:9900, orig:null, off:null, img:'images/customaker-acrylic-magnet.jpg',
+    link:'https://www.customaker.co.kr/goods/goods_view.php?goodsNo=1000000414',
+    feat:'9,900원 · 옵션당 최소 1개 · 기본형(원본사진 풀인쇄) / 자유형(사진배경 제거) · 제작 2~5일 · 배송비 3,000원',
+    detail:'1개부터 주문 가능한 커스텀 아크릴 마그넷(사진·배경 제거 옵션). 소량 커스텀 시장의 단가 기준(약 1만원)으로, 뉴랑마켓 64×64mm 자석 5,000~7,000원 제안의 가격 경쟁력을 보여준다.', review:'리뷰 수 미확인'},
+
+  {id:'ruashop-pinbutton', cat:'group', rec:7, name:'원형 핀버튼 제작 (사이즈 8종·재질 10종)', seller:'루아샵 (공장 자체생산)', price:450, orig:null, off:null, img:'images/ruashop-pinbutton.jpg',
+    link:'https://m.ruashop.co.kr/goods/goods_view.php?goodsNo=1000000016',
+    feat:'1개 450원 · 10개 400원 · 30개 380원 · 100개 310원 · 1,000개 150원 · 10,000개 140원 · 배송비 3,500원(7만원 이상 무료)',
+    detail:'핀버튼 자체 공장의 수량별 단가표. 대량은 100~150원대까지 내려가지만 소량(1~10개)은 400~450원. 뉴랑마켓이 1개부터 1,500원대(일러스트 커스텀 포함)로 포지션하는 근거.', review:'리뷰 수 미확인'}
+];
+
+/* ───────────────────────── 유틸 ───────────────────────── */
+const $ = (id) => document.getElementById(id);
+const won = (n) => n.toLocaleString('ko-KR') + '원';
+function toast(msg){
+  const t = $('toast'); if(!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 1700);
+}
+
+/* ───────────────────────── 테마 ───────────────────────── */
+const TKEY = 'mountain-goods-theme-v1';
+function bootTheme(){
+  let saved = null; try{ saved = localStorage.getItem(TKEY); }catch(e){}
+  const dark = saved ? saved === 'dark' : false;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  $('themeBtn').textContent = dark ? '☀' : '☾';
+}
+$('themeBtn').addEventListener('click', function(){
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  $('themeBtn').textContent = dark ? '☾' : '☀';
+  try{ localStorage.setItem(TKEY, dark ? 'light' : 'dark'); }catch(e){}
+});
+
+/* ───────────────────────── 통계 ───────────────────────── */
+function median(arr){
+  const a = arr.slice().sort((x,y)=>x-y);
+  const n = a.length; if(!n) return 0;
+  return n % 2 ? a[(n-1)/2] : Math.round((a[n/2-1] + a[n/2]) / 2);
+}
+function renderStats(){
+  const n = PRODUCTS.length;
+  const imgs = PRODUCTS.filter(p=>p.img).length;
+  const prices = PRODUCTS.map(p=>p.price);
+  const min = Math.min.apply(null, prices), max = Math.max.apply(null, prices);
+  const med = median(prices);
+  const buckets = [
+    {k:'5천↓', lo:0, hi:5000},
+    {k:'5천~1.5만', lo:5001, hi:15000},
+    {k:'1.5만~3만', lo:15001, hi:30000},
+    {k:'3만~10만', lo:30001, hi:100000},
+    {k:'10만↑', lo:100001, hi:Infinity}
+  ].map(b=>({k:b.k, n:prices.filter(p=>p>=b.lo && p<=b.hi).length}));
+  const distText = buckets.filter(b=>b.n>0).map(b=>b.k+' '+b.n).join(' · ');
+  $('stats').innerHTML = ''
+    + '<div class="stat"><p class="k">조사 상품</p><p class="v">'+n+'<small>종</small></p><p class="d">실제 판매 페이지 확인 · 5개 카테고리</p></div>'
+    + '<div class="stat"><p class="k">이미지 확보</p><p class="v">'+imgs+' / '+n+'<small>종</small></p><p class="d">로컬 저장 썸네일 · 깨짐 0</p></div>'
+    + '<div class="stat"><p class="k">가격대</p><p class="v">'+won(min)+' ~ '+won(max)+'</p><p class="d" title="'+distText+'">중앙값 '+won(med)+' · '+distText+'</p></div>'
+    + '<div class="stat"><p class="k">주요 타깃</p><p class="v">2030 · 4060<small>양분</small></p><p class="d">2030 혼산·크루 ↔ 4060 산악회 단체</p></div>';
+}
+
+/* ───────────────────────── 갤러리 ───────────────────────── */
+const ui = { cat:'all', sort:'rec' };
+
+function catCount(c){ return c === 'all' ? PRODUCTS.length : PRODUCTS.filter(p=>p.cat === c).length; }
+function renderCats(){
+  const order = ['all','magnet','illust','badge','cert','group'];
+  $('catChips').innerHTML = order.map(c =>
+    '<button type="button" class="chip'+(ui.cat===c?' on':'')+'" data-cat="'+c+'">'+CATS[c].label+' <span class="n">'+catCount(c)+'</span></button>'
+  ).join('');
+}
+function sortedList(){
+  const list = PRODUCTS.filter(p => ui.cat === 'all' || p.cat === ui.cat);
+  const s = ui.sort;
+  list.sort((a,b)=>{
+    if(s === 'asc') return a.price - b.price;
+    if(s === 'desc') return b.price - a.price;
+    if(s === 'name') return a.name.localeCompare(b.name, 'ko');
+    return (b.rec - a.rec) || (a.price - b.price);
+  });
+  return list;
+}
+function priceHtml(p){
+  let h = '<span class="price">'+won(p.price)+'</span>';
+  if(p.orig && p.orig > p.price) h += '<span class="orig">'+won(p.orig)+'</span>';
+  if(p.off) h += '<span class="off">'+p.off+'</span>';
+  return h;
+}
+function renderGrid(){
+  const list = sortedList();
+  $('galCount').textContent = CATS[ui.cat].label + ' ' + list.length + '종 · 확인 시점 2026-12-24';
+  if(!list.length){ $('grid').innerHTML = '<div class="empty">해당 카테고리 상품이 없습니다.</div>'; return; }
+  $('grid').innerHTML = list.map(p =>
+    '<button type="button" class="card" data-id="'+p.id+'">'
+      + '<div class="thumb"><span class="cat">'+CATS[p.cat].label+'</span>'
+      + (p.img ? '<img src="'+p.img+'" alt="'+p.name.replace(/"/g,'&quot;')+'" decoding="async" data-fallback="1">' : '<span class="noimg">이미지 미확보</span>')
+      + '</div>'
+      + '<div class="meta"><h3>'+p.name+'</h3><p class="seller">'+p.seller+'</p>'
+      + '<div class="prow">'+priceHtml(p)+'</div>'
+      + '<p class="feat">'+p.feat+'</p>'
+      + '<div class="go"><span>상세 보기</span><b>원본 ↗</b></div></div>'
+      + '</button>'
+  ).join('');
+}
+function bindImgFallback(){
+  $('grid').addEventListener('error', function(e){
+    const img = e.target;
+    if(img && img.tagName === 'IMG' && img.getAttribute('data-fallback')){
+      img.style.display = 'none';
+      const d = document.createElement('span'); d.className = 'noimg'; d.textContent = '이미지 미확보';
+      if(img.parentNode) img.parentNode.appendChild(d);
+    }
+  }, true);
+}
+
+/* modal */
+let modalProduct = null;
+function openModal(p){
+  modalProduct = p;
+  $('mCats').innerHTML = '<span class="tchip">'+CATS[p.cat].label+'</span>' + (p.off ? '<span class="tchip">할인 '+p.off+'</span>' : '');
+  $('mTitle').textContent = p.name;
+  $('mPrice').innerHTML = priceHtml(p);
+  $('mSeller').textContent = p.seller;
+  $('mPic').innerHTML = p.img ? '<img src="'+p.img+'" alt="'+p.name.replace(/"/g,'&quot;')+'">' : '<span class="noimg">이미지 미확보</span>';
+  const rows = [];
+  rows.push('<dt>판매/리뷰</dt><dd>'+(p.review || '미확인')+(p.orig && p.orig > p.price ? ' · 정가 '+won(p.orig)+' ('+p.off+' 할인)' : '')+'</dd>');
+  rows.push('<dt>특징·옵션</dt><dd>'+p.feat+'</dd>');
+  rows.push('<dt>상세</dt><dd>'+p.detail+'</dd>');
+  $('mDl').innerHTML = rows.join('');
+  $('mLink').href = p.link;
+  $('modal').classList.add('open');
+  $('sheet').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  $('modal').classList.remove('open');
+  document.body.style.overflow = '';
+  modalProduct = null;
+}
+$('grid').addEventListener('click', function(e){
+  const card = e.target.closest('.card'); if(!card) return;
+  const p = PRODUCTS.find(x=>x.id === card.getAttribute('data-id'));
+  if(p) openModal(p);
+});
+$('modal').addEventListener('click', function(e){
+  if(e.target.closest('[data-close]')) closeModal();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && $('modal').classList.contains('open')) closeModal();
+});
+/* 스와이프 닫기 (아래로 또는 좌우로) */
+(function(){
+  const sheet = $('sheet');
+  let sx = 0, sy = 0, st = 0, dragging = false;
+  sheet.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1) return;
+    if(sheet.scrollTop > 0) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); dragging = true;
+  }, {passive:true});
+  sheet.addEventListener('touchend', function(e){
+    if(!dragging) return; dragging = false;
+    const t = e.changedTouches[0]; const dx = t.clientX - sx, dy = t.clientY - sy;
+    const dt = Date.now() - st;
+    if(dy > 80 || Math.abs(dx) > 90 || (dt < 260 && (dy > 40 || Math.abs(dx) > 50))) closeModal();
+  }, {passive:true});
+})();
+
+/* ───────────────────────── 프롬프트 생성기 ───────────────────────── */
+const STYLE_INFO = {
+  line: {
+    label:'미니멀 라인아트',
+    en: function(v){ return 'Minimalist monoline vector illustration of a Korean mountain summit stone marker, centered inside a ' + v.shape + ', accompanied by simple ' + v.sub + '. Clean uniform stroke weight, flat geometric shapes, generous negative space on the stone face for custom typography, strictly no text, no letters, no watermark. Color palette: ' + v.palette + '. Crisp edges, editorial icon style, suitable for screen printing and button badge production, solid plain background.'; },
+    kr: function(v){ return v.shapeKr + ' 프레임 안에 배치된 한국 산 정상석의 미니멀 모노라인 벡터 일러스트. 간단한 ' + v.subKr + ' 요소 포함. 균일한 굵기의 깔끔한 선, 단순화된 기하학 형태, 추후 산 이름과 해발고도를 넣을 수 있도록 정상석 전면은 텍스트 없이 깨끗하게 비워둘 것. 색상: ' + v.paletteKr + '. 배지·자석 인쇄용 단색 배경, 글자 및 워터마크 없음.'; }
+  },
+  flat: {
+    label:'플랫 2~3색',
+    en: function(v){ return 'Modern flat vector illustration of a Korean granite summit marker stone with ' + v.sub + ' in the background, framed within a ' + v.shape + '. Limited ' + v.palette + ' color palette (maximum 3 solid colors), no gradients, no drop shadows, crisp shapes, high contrast, minimalist Korean editorial poster aesthetic. Blank smooth area on the front of the stone reserved for adding "' + v.name + ' ' + v.elev + '" later in Illustrator. Strictly no text, no watermark.'; },
+    kr: function(v){ return v.shapeKr + ' 안에 담긴 한국 산 정상석과 ' + v.subKr + ' 배경의 모던 플랫 벡터 일러스트. 그라데이션·그림자 없이 ' + v.paletteKr + ' 최대 3가지 단색으로만 면 분할. 고대비 미니멀 에디토리얼 스타일, 추후 \'' + v.name + ' ' + v.elev + '\'을 편집 프로그램에서 넣을 수 있도록 정상석 앞면을 빈 면으로 유지. 텍스트·워터마크 제외.'; }
+  },
+  stamp: {
+    label:'JR 스탬프 단색',
+    en: function(v){ return 'Authentic single-color rubber stamp illustration inspired by classic Japanese and Korean railway station commemorative stamps, depicting a mountain summit stone marker and ' + v.sub + ' inside a ' + v.shape + ' border. Distressed ink texture, bold high-contrast silhouette, monochrome ' + v.palette + ' ink on pure white background. Leave clean blank banner areas at top and stone center for later typography ("' + v.name + '", "' + v.elev + '"). No generated text, no gradients.'; },
+    kr: function(v){ return '클래식 기차역 기념 스탬프 느낌의 단색 고무인 일러스트. ' + v.shapeKr + ' 테두리 안에 산 정상석과 ' + v.subKr + '을 고대비 실루엣과 거친 잉크 질감으로 표현. 순백 배경 위 ' + v.paletteKr + ' 단색 잉크. 추후 \'' + v.name + '\'과 \'' + v.elev + '\'을 넣을 수 있도록 상단과 정상석 중앙의 여백 확보. 그라데이션·자동 생성 텍스트 없음.'; }
+  },
+  retro: {
+    label:'레트로 아웃도어 패치',
+    en: function(v){ return 'Vintage 1970s national park outdoor emblem illustration featuring a mountain summit stone marker and ' + v.sub + ', enclosed in a thick-bordered ' + v.shape + '. Bold clean vector shapes, retro ' + v.palette + ' palette, subtle halftone feel without photorealism, balanced symmetrical layout. Include blank curved ribbon banner spaces with no text so "' + v.name + '" and "' + v.elev + '" can be added manually. Print-ready flat vector look, no letters, no watermark.'; },
+    kr: function(v){ return '1970년대 빈티지 국립공원 엠블럼 스타일의 산 정상석과 ' + v.subKr + ' 일러스트. 두꺼운 테두리의 ' + v.shapeKr + ' 프레임, 대칭적이고 균형 잡힌 구도, 레트로 ' + v.paletteKr + ' 배색. 추후 \'' + v.name + '\'과 \'' + v.elev + '\'을 수동으로 배치할 수 있도록 글자 없는 리본/배너 공간만 남길 것. 인쇄용 플랫 벡터 느낌, 텍스트·워터마크 없음.'; }
+  }
+};
+const SHAPE_INFO = {
+  circle44: { en:'circular badge, 44mm diameter, round border', kr:'원형 배지 44mm(원형 테두리)' },
+  circle58: { en:'circular badge, 58mm diameter, round border', kr:'원형 배지 58mm(원형 테두리)' },
+  diecut:   { en:'die-cut sticker shape following the summit stone silhouette', kr:'정상석 실루엣을 따라 자른 다이컷(스티커·아크릴) 형태' },
+  rect:     { en:'rounded rectangle magnet, 54×78mm portrait', kr:'직사각 마그넷 54×78mm 세로형(모서리 둥글게)' }
+};
+const MOOD_INFO = {
+  pine:    { en:'pine tree and ridge', kr:'소나무와 능선' },
+  cloud:   { en:'soft clouds', kr:'구름' },
+  snow:    { en:'snow-capped ridge', kr:'눈 덮인 능선' },
+  sunrise: { en:'sunrise glow behind the peak', kr:'봉우리 뒤 일출' },
+  autumn:  { en:'autumn maple foliage', kr:'단풍잎' }
+};
+function isHex(h){ return /^#[0-9a-fA-F]{6}$/.test(h); }
+function hexName(hex){ return hex.toUpperCase(); }
+
+let dirtyEn = false, dirtyKr = false;
+function formState(){
+  const name = ($('pName').value || '').trim() || '북한산 백운대';
+  const elev = ($('pElev').value || '').trim() || '836m';
+  const style = $('pStyle').value;
+  const shape = $('pShape').value;
+  let hex = ($('pHexText').value || '').trim();
+  if(!isHex(hex)) hex = $('pHex').value || '#334155';
+  const moods = Array.from(document.querySelectorAll('#moods input:checked')).map(i=>i.getAttribute('data-mood'));
+  return { name, elev, style, shape, hex: hex.toUpperCase(), moods };
+}
+function buildVars(st){
+  const sk = st.style, sh = SHAPE_INFO[st.shape] || SHAPE_INFO.circle58;
+  const mEn = st.moods.map(m=>MOOD_INFO[m].en), mKr = st.moods.map(m=>MOOD_INFO[m].kr);
+  const sub = mEn.length ? mEn.join(', ') : 'open sky';
+  const subKr = mKr.length ? mKr.join(', ') : '맑은 하늘';
+  const h = hexName(st.hex);
+  let palette, paletteKr;
+  if(sk === 'line'){ palette = 'monochrome ink ' + h + ' on white'; paletteKr = '흰 바탕 + ' + h + ' 단색 라인'; }
+  else if(sk === 'flat'){ palette = 'anchored on ' + h + ' and two muted complementary tones'; paletteKr = h + ' 기준 + 저채도 보색 2가지'; }
+  else if(sk === 'stamp'){ palette = h; paletteKr = h; }
+  else { palette = 'retro palette anchored on ' + h + ' with cream and navy accents'; paletteKr = h + ' 기준 + 크림·네이비 포인트(레트로)'; }
+  return { name: st.name, elev: st.elev, shape: sh.en, shapeKr: sh.kr, sub, subKr, palette, paletteKr };
+}
+function renderPrompts(force){
+  const st = formState();
+  const v = buildVars(st);
+  const info = STYLE_INFO[st.style];
+  if(force || !dirtyEn){ $('outEn').value = info.en(v); dirtyEn = false; $('dirtyEn').hidden = true; }
+  if(force || !dirtyKr){ $('outKr').value = info.kr(v); dirtyKr = false; $('dirtyKr').hidden = true; }
+  saveForm(st);
+}
+$('outEn').addEventListener('input', function(){ dirtyEn = true; $('dirtyEn').hidden = false; });
+$('outKr').addEventListener('input', function(){ dirtyKr = true; $('dirtyKr').hidden = false; });
+['pName','pElev','pStyle','pShape','pHexText'].forEach(id=>{
+  $(id).addEventListener('input', ()=>renderPrompts(false));
+  $(id).addEventListener('change', ()=>renderPrompts(false));
+});
+$('pHex').addEventListener('input', function(){
+  $('pHexText').value = $('pHex').value.toUpperCase();
+  renderPrompts(false);
+});
+$('pHexText').addEventListener('input', function(){
+  const v = $('pHexText').value.trim();
+  if(isHex(v)) $('pHex').value = v;
+});
+$('moods').addEventListener('click', function(e){
+  const lab = e.target.closest('.mood'); if(!lab) return;
+  setTimeout(function(){
+    document.querySelectorAll('#moods .mood').forEach(l=>{
+      const cb = l.querySelector('input'); l.classList.toggle('on', !!(cb && cb.checked));
+    });
+    renderPrompts(false);
+  }, 0);
+});
+$('btnRegen').addEventListener('click', function(){
+  $('pName').value = '북한산 백운대'; $('pElev').value = '836m';
+  $('pStyle').value = 'line'; $('pShape').value = 'circle58';
+  $('pHex').value = '#334155'; $('pHexText').value = '#334155';
+  document.querySelectorAll('#moods input').forEach(i=>{ i.checked = i.getAttribute('data-mood') === 'pine'; });
+  document.querySelectorAll('#moods .mood').forEach(l=>{ const cb = l.querySelector('input'); l.classList.toggle('on', !!(cb && cb.checked)); });
+  renderPrompts(true);
+  toast('기본값으로 다시 만들었습니다');
+});
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta); return ok;
+}
+function copyText(text, msg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>toast(msg)).catch(()=>{ toast(fallbackCopy(text) ? msg : '복사에 실패했습니다 — 직접 선택해 복사하세요'); });
+  } else {
+    toast(fallbackCopy(text) ? msg : '복사에 실패했습니다 — 직접 선택해 복사하세요');
+  }
+}
+document.querySelectorAll('[data-copy]').forEach(btn=>{
+  btn.addEventListener('click', function(){
+    const w = btn.getAttribute('data-copy');
+    if(w === 'en') copyText($('outEn').value, '영문 프롬프트를 복사했습니다');
+    else if(w === 'kr') copyText($('outKr').value, '국문 프롬프트를 복사했습니다');
+    else copyText($('outEn').value + '\n\n' + $('outKr').value, '영문·국문 프롬프트를 복사했습니다');
+  });
+});
+
+/*── 프리셋 (localStorage + dsync) ──*/
+const PKEY = 'mountain-goods-presets-v1';
+const FKEY = 'mountain-goods-form-v1';
+let presets = [];
+try{ presets = JSON.parse(localStorage.getItem(PKEY) || '[]'); if(!Array.isArray(presets)) presets = []; }catch(e){ presets = []; }
+function savePresetsLocal(){ try{ localStorage.setItem(PKEY, JSON.stringify(presets)); }catch(e){} }
+function saveForm(st){ try{ localStorage.setItem(FKEY, JSON.stringify(st)); }catch(e){} }
+function loadForm(){
+  let st = null; try{ st = JSON.parse(localStorage.getItem(FKEY) || 'null'); }catch(e){}
+  if(!st || typeof st !== 'object') return;
+  if(st.name) $('pName').value = st.name;
+  if(st.elev) $('pElev').value = st.elev;
+  if(st.style && STYLE_INFO[st.style]) $('pStyle').value = st.style;
+  if(st.shape && SHAPE_INFO[st.shape]) $('pShape').value = st.shape;
+  if(isHex(st.hex || '')){ $('pHex').value = st.hex; $('pHexText').value = st.hex.toUpperCase(); }
+  if(Array.isArray(st.moods)){
+    document.querySelectorAll('#moods input').forEach(i=>{ i.checked = st.moods.indexOf(i.getAttribute('data-mood')) >= 0; });
+    document.querySelectorAll('#moods .mood').forEach(l=>{ const cb = l.querySelector('input'); l.classList.toggle('on', !!(cb && cb.checked)); });
+  }
+}
+function mergePresets(a, b){
+  const map = {};
+  (a||[]).concat(b||[]).forEach(n=>{ if(n && n.id){ const ex = map[n.id]; if(!ex || (n.at||0) > (ex.at||0)) map[n.id] = n; } });
+  const out = Object.keys(map).map(k=>map[k]);
+  out.sort((x,y)=>(y.at||0)-(x.at||0));
+  return out;
+}
+function renderPresets(){
+  $('presetCount').textContent = presets.length ? presets.length + '개' : '';
+  $('presetEmpty').hidden = presets.length > 0;
+  $('presetList').innerHTML = presets.map(p=>
+    '<span class="pchip"><button type="button" class="load" data-load="'+p.id+'" title="불러오기">'+ (p.name || STYLE_INFO[(p.data&&p.data.style)||'line'].label) +'</button><button type="button" class="del" data-del="'+p.id+'" aria-label="삭제">✕</button></span>'
+  ).join('');
+}
+$('btnSavePreset').addEventListener('click', function(){
+  const st = formState();
+  const autoName = st.name + ' · ' + STYLE_INFO[st.style].label + ' · ' + ({circle44:'44mm',circle58:'58mm',diecut:'다이컷',rect:'마그넷'}[st.shape]);
+  const nm = ($('presetName').value || '').trim() || autoName;
+  const item = { id:'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), name: nm, at: Date.now(), data: st };
+  presets = mergePresets(presets, [item]);
+  savePresetsLocal(); renderPresets();
+  $('presetName').value = '';
+  if(DS) DS.put('presets', presets);
+  toast('프리셋을 저장했습니다');
+});
+$('presetList').addEventListener('click', function(e){
+  const ld = e.target.closest('[data-load]');
+  const dl = e.target.closest('[data-del]');
+  if(ld){
+    const p = presets.find(x=>x.id === ld.getAttribute('data-load')); if(!p || !p.data) return;
+    const d = p.data;
+    $('pName').value = d.name || ''; $('pElev').value = d.elev || '';
+    if(STYLE_INFO[d.style]) $('pStyle').value = d.style;
+    if(SHAPE_INFO[d.shape]) $('pShape').value = d.shape;
+    if(isHex(d.hex || '')){ $('pHex').value = d.hex; $('pHexText').value = d.hex.toUpperCase(); }
+    document.querySelectorAll('#moods input').forEach(i=>{ i.checked = (d.moods||[]).indexOf(i.getAttribute('data-mood')) >= 0; });
+    document.querySelectorAll('#moods .mood').forEach(l=>{ const cb = l.querySelector('input'); l.classList.toggle('on', !!(cb && cb.checked)); });
+    renderPrompts(true);
+    toast('프리셋 "' + (p.name||'') + '"을 불러왔습니다');
+  } else if(dl){
+    const id = dl.getAttribute('data-del');
+    presets = presets.filter(x=>x.id !== id);
+    savePresetsLocal(); renderPresets();
+    if(DS) DS.put('presets', presets);
+    toast('프리셋을 삭제했습니다');
+  }
+});
+
+/*── dsync ──*/
+let DS = null, syncMode = 'wait';
+try{ if(window.DSync) DS = window.DSync.open('mountainGoods'); }catch(e){ DS = null; }
+function updateSync(){
+  const pill = $('syncPill'), txt = $('syncText');
+  pill.classList.remove('on','off','wait');
+  if(!DS){ pill.classList.add('off'); txt.textContent = '로컬 저장'; return; }
+  const st = DS.status();
+  if(st === 'on'){ pill.classList.add('on'); txt.textContent = '동기화됨'; }
+  else if(st === 'starting' || syncMode === 'wait'){ pill.classList.add('wait'); txt.textContent = '연결 중'; }
+  else { pill.classList.add('off'); txt.textContent = '로컬 저장'; }
+}
+if(DS){
+  DS.on(function(key, val){
+    if(key !== 'presets') return;
+    if(!Array.isArray(val)) return;
+    presets = mergePresets(presets, val);
+    savePresetsLocal(); renderPresets(); updateSync();
+  });
+  DS.start().then(function(ok){
+    syncMode = ok ? 'on' : 'off';
+    updateSync();
+    if(ok) DS.put('presets', presets);
+  }).catch(function(){ syncMode = 'off'; updateSync(); });
+} else { updateSync(); }
+$('syncPill').addEventListener('click', function(){
+  if(!DS){ toast('이 기기에만 저장 중입니다'); return; }
+  DS.refresh().then(function(ok){ updateSync(); toast(ok ? '동기화 확인됨' : '오프라인 · 이 기기에 저장 중'); }).catch(function(){ toast('오프라인 · 이 기기에 저장 중'); });
+});
+
+/* ───────────────────────── 초기화 ───────────────────────── */
+bootTheme();
+renderStats();
+renderCats();
+renderGrid();
+bindImgFallback();
+$('catChips').addEventListener('click', function(e){
+  const b = e.target.closest('[data-cat]'); if(!b) return;
+  ui.cat = b.getAttribute('data-cat');
+  renderCats(); renderGrid();
+});
+$('sortSel').addEventListener('change', function(e){ ui.sort = e.target.value; renderGrid(); });
+
+loadForm();
+document.querySelectorAll('#moods .mood').forEach(l=>{ const cb = l.querySelector('input'); l.classList.toggle('on', !!(cb && cb.checked)); });
+renderPrompts(true);
+renderPresets();
+updateSync();
+
+/* 테스트용 노출 */
+window.__MG = { PRODUCTS: PRODUCTS, CATS: CATS, getPresets: function(){ return presets; } };
+})();
+</script>
+</body>
+</html>
