@@ -1,4 +1,4 @@
-# 일러스트레이터 학습실 (illustrator-lab)
+# 일러스트레이터 Study (illustrator-lab)
 
 일러스트레이터(Illustrator)를 **매일 30~60분씩** 익히는 PC 우선 개인 학습 사이트입니다.
 빌드 도구 없이 정적 HTML·바닐라 JS로 동작하며, GitHub Pages로 배포됩니다.

@@ -1,9 +1,9 @@
-/* 포토샵 학습실 — 커리큘럼 데이터 (2026-12-21)
+/* 포토샵 Study — 커리큘럼 데이터 (2026-12-21)
    출처: 피클 시장조사·설계서 「디자인 툴 3종 학습 사이트」 중 Photoshop 파트.
    유튜브·공식 링크는 2026-12-20~21 조사 기준. 링크가 깨지면 채널명 검색 링크로 대체한다. */
 window.PSLAB = {
   tool: {
-    id: 'photoshop', ko: '포토샵 학습실', en: 'Photoshop Lab', point: '#2B9BE8', platform: 'PC (Windows)', standard: '2026년 기준'
+    id: 'photoshop', ko: '포토샵 Study', en: 'Photoshop Lab', point: '#2B9BE8', platform: 'PC (Windows)', standard: '2026년 기준'
   },
 
   /* 유튜브·공식 자료 라이브러리 — 레슨은 key로 참조 */

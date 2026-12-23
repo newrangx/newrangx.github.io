@@ -1,4 +1,4 @@
-# 프로크리에이트 학습실 (Procreate Lab)
+# 프로크리에이트 Study (Procreate Lab)
 
 프로크리에이트(Procreate 5.4)를 **4단계 24레슨 + 4캡스톤**으로 매일 학습하는 PC 우선 사이트.
 학습은 PC에서, 실습은 iPad Procreate에서 한다.

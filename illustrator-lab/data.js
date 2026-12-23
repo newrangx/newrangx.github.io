@@ -1,4 +1,4 @@
-/* 일러스트레이터 학습실 — 커리큘럼 데이터 (2026-12-21, 24레슨 + 캡스톤 4)
+/* 일러스트레이터 Study — 커리큘럼 데이터 (2026-12-21, 24레슨 + 캡스톤 4)
    출처: documents/2026-12-21_피클_디자인툴3종_학습사이트_시장조사.md §4.2
    유튜브·공식 링크는 2026-12-20~21 조사값. 링크가 깨지면 각 항목의 '검색으로 찾기'(fallback)를 쓴다. */
 (function () {
@@ -1345,7 +1345,7 @@
       id: 'illustrator-lab',
       tool: 'Illustrator',
       ko: '일러스트레이터',
-      title: '일러스트레이터 학습실',
+      title: '일러스트레이터 Study',
       point: '#F08A00',
       storageKey: 'illustrator_lab_state_v1',
       app: 'illustrator-lab',

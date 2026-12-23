@@ -1,4 +1,4 @@
-/* 프로크리에이트 학습실 — app.js
+/* 프로크리에이트 Study — app.js
    상태: localStorage('procreate_lab_state_v1') + dsync.js(Supabase dashboard_state, app='procreate-lab')
    3일 주기(D1 학습 → D2 학습 → D3 복습) · 4박자 학습 · XP·스탬프·배지 */
 (function () {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>뉴랑 메인 허브</title>
+<title>메인 허브</title>
 <meta name="description" content="뉴랑이 운영하는 사이트들을 한 화면에서 열고, 뒤로 가기 한 번으로 돌아오는 메인 허브.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
@@ -17,7 +17,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/hub.css?v=20">
+<link rel="stylesheet" href="assets/hub.css?v=22">
 </head>
 <body>
 
@@ -30,8 +30,8 @@
         <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
       </span>
       <div class="brand-text">
-        <h1 id="hubTitle">뉴랑 메인 허브</h1>
-        <div class="brand-sub" id="hubSub">사이트 25곳</div>
+        <h1 id="hubTitle">메인 허브</h1>
+        <div class="brand-sub" id="hubSub">사이트 19곳</div>
       </div>
     </div>
     <div class="spacer"></div>
@@ -50,7 +50,7 @@
   <p class="updated">
     <span class="u-dot" aria-hidden="true"></span>
     <span>최종 업데이트</span>
-    <time id="updatedAt" datetime="2026-12-22T22:55+09:00">2026.12.22 22:55</time>
+    <time id="updatedAt" datetime="2026-12-24T00:36+09:00">2026.12.24 00:36</time>
   </p>
 
   <!-- 우선 처리 · 컨펌·검토 필요 (data/priority.json) -->
@@ -161,18 +161,8 @@
     </div>
   </section>
 
-  <!-- 진행·검토 중인 사이트 URL 모음 (hub.js SITE_URLS) -->
-  <section class="urls" id="urlIndex" aria-label="진행·검토 중인 사이트 URL 모음">
-    <div class="urls-head">
-      <svg class="urls-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg>
-      <h2 class="urls-title">진행·검토 중인 사이트 URL 모음</h2>
-      <span class="urls-sub" id="urlsSub">누르면 바로 이동</span>
-    </div>
-    <div class="urls-body" id="urlsBody"></div>
-  </section>
-
   <footer class="foot">
-    <span id="footCount">사이트 25곳</span>
+    <span id="footCount">사이트 19곳</span>
     <span class="foot-dot">·</span>
     <button class="foot-stat" id="statsBtn" type="button" title="사이트별 클릭 통계 보기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
@@ -238,7 +228,7 @@
     <div class="field">
       <span class="field-label">허브 이름</span>
       <div class="inline-row">
-        <input id="fHubTitle" type="text" maxlength="30" placeholder="뉴랑 메인 허브">
+        <input id="fHubTitle" type="text" maxlength="30" placeholder="메인 허브">
         <button class="btn" type="button" id="saveTitleBtn">저장</button>
       </div>
       <span class="field-hint">브라우저 탭과 상단 제목에 함께 표시됩니다.</span>
@@ -360,6 +350,6 @@
 </dialog>
 
 <script src="dsync.js?v=1"></script>
-<script src="assets/hub.js?v=37"></script>
+<script src="assets/hub.js?v=39"></script>
 </body>
 </html>

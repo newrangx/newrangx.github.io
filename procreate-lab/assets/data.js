@@ -1,9 +1,9 @@
-/* 프로크리에이트 학습실 — 커리큘럼 데이터 (2026-12-21)
+/* 프로크리에이트 Study — 커리큘럼 데이터 (2026-12-21)
    출처: 피클 시장조사·설계서 「디자인 툴 3종 학습 사이트」 중 Procreate 파트(§4.3) + Procreate Handbook 확인(2026-12-21).
    실습은 iPad Procreate 5.4 기준, 학습은 PC에서 한다. 링크가 깨지면 채널명 검색 링크(search)로 대체한다. */
 window.PRLAB = {
   tool: {
-    id: 'procreate', ko: '프로크리에이트 학습실', en: 'Procreate Lab',
+    id: 'procreate', ko: '프로크리에이트 Study', en: 'Procreate Lab',
     point: '#5B5BD6', platform: 'iPad 실습 · PC 열람', standard: '2026년 기준 · Procreate 5.4'
   },
 

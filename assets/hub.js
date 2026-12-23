@@ -1,9 +1,11 @@
-/* 뉴랑 메인 허브 · hub.js · v37 (12-22: 전화영어 앱 2종(/english-kids/, /english-adult/) 카드 추가) */
+/* 메인 허브 · hub.js · v39 (12-24: URL 모음 제거 · '메인 허브' · 홈페이지/Study 묶음 카드 · 한성 전화영어 · 블로그 프리뷰 개편) */
 (() => {
   'use strict';
 
   const KEY = 'newrang-hub-v1';
-  const DEFAULT_TITLE = '뉴랑 메인 허브';
+  const DEFAULT_TITLE = '메인 허브';
+  /* 옛 기본 제목 — 저장본에 남아 있으면 새 기본 제목으로 바꾼다(직접 고친 다른 제목은 둔다). */
+  const OLD_DEFAULT_TITLE = '뉴랑 메인 허브';
 
   /* 허브에서 내린 사이트 — 저장본이 남아 있어도 다시 붙이지 않고, 보이지도 않는다. */
   const RETIRED = [
@@ -19,7 +21,13 @@
     { url: 'https://newrangx.github.io/ops-dashboard/', from: '업무 대시보드', to: '매출 현황' },
     { url: 'https://newrangx.github.io/math4/', from: '초4 수학 놀이터', to: '한사랑 수학 놀이터' },
     { url: 'https://newrangx.github.io/math4/', from: '별이와 수학 놀이터', to: '한사랑 수학 놀이터' },
-    { url: 'https://newrangx.github.io/newr-redesign/', from: '뉴랑 디자인 홈페이지 3안', to: '뉴랑 디자인 홈페이지' }
+    { url: 'https://newrangx.github.io/newr-redesign/', from: '뉴랑 디자인 홈페이지 3안', to: '뉴랑 디자인 홈페이지' },
+    { url: 'https://newrangx.github.io/english-adult/', from: '뉴랑 전화영어', to: '한성 전화영어' }
+  ];
+  /* 하나로 묶은 카드 — 저장본에 옛 기본 카드가 남아 있으면 묶음 카드 하나로 바꾼다. */
+  const MERGED_INTO = [
+    { id: 'homes', from: ['gbhome', 'newr', 'newrredesign'] },
+    { id: 'study', from: ['photoshoplab', 'illustratorlab', 'procreatelab', 'englishkids', 'englishadult'] }
   ];
   /* 설명이 바뀐 사이트 — 저장본의 옛 기본 설명만 새 설명으로 바꾼다(사용자가 직접 쓴 설명은 둔다). */
   const DESC_UPDATES = [
@@ -55,7 +63,10 @@
       to: '한글 도장 14가지 시안(음각·양각) · 사각형·동그라미 · 표준 15mm · PNG/SVG' },
     { url: 'https://newrangx.github.io/hanwha-interview.html',
       from: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 방산 제안서 실무 가이드',
-      to: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 제출 이력서 예상질문 26 · 방산 제안서 실무 가이드' }
+      to: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 제출 이력서 예상질문 26 · 방산 제안서 실무 가이드' },
+    { url: 'https://newrangx.github.io/blog-preview/',
+      from: '글반장 네이버 블로그 3편 · 본문 복사 · 예시 이미지 12장 저장',
+      to: '글반장 운세·타로 2편 + 수학 놀이터 배포판 · 본문 복사·예시 이미지 28장 저장' }
   ];
 
   const DEFAULT_SITES = [
@@ -116,10 +127,10 @@
       locked: false
     },
     {
-      id: 'gbhome',
-      name: '글반장 소개 홈페이지',
-      url: 'https://newrangx.github.io/geulbanjang-home/',
-      desc: '첫 방문자용 소개 3안(제미나이·뮤즈·피클) 비교',
+      id: 'homes',
+      name: '홈페이지',
+      url: 'https://newr.kr/',
+      desc: '뉴랑 디자인 · 뉴랑 디자인 홈페이지 · 글반장 소개 홈페이지',
       locked: false
     },
     {
@@ -127,13 +138,6 @@
       name: '100일 실행 루틴',
       url: 'https://newrangx.github.io/banjang/routine/',
       desc: '매일 3블록 체크·3줄 기록·실행률 회고',
-      locked: false
-    },
-    {
-      id: 'newr',
-      name: '뉴랑 디자인',
-      url: 'https://newr.kr/',
-      desc: '디자인 에이전시 공식 홈페이지',
       locked: false
     },
     {
@@ -151,13 +155,6 @@
       locked: false
     },
     {
-      id: 'newrredesign',
-      name: '뉴랑 디자인 홈페이지',
-      url: 'https://newrangx.github.io/newr-redesign/',
-      desc: '에버노트형 개편 — Unsplash 배경·크몽 리뷰 189건·전문 에이전시 톤',
-      locked: false
-    },
-    {
       id: 'math4',
       name: '한사랑 수학 놀이터',
       url: 'https://newrangx.github.io/math4/',
@@ -165,38 +162,10 @@
       locked: false
     },
     {
-      id: 'photoshoplab',
-      name: '포토샵 학습실',
+      id: 'study',
+      name: 'Study',
       url: 'https://newrangx.github.io/photoshop-lab/',
-      desc: '4단계 24레슨+4캡스톤 · 4박자 학습·과제·유튜브 · 3일 중 2일 루틴',
-      locked: false
-    },
-    {
-      id: 'illustratorlab',
-      name: '일러스트레이터 학습실',
-      url: 'https://newrangx.github.io/illustrator-lab/',
-      desc: '4단계 24레슨+4캡스톤 · 펜툴·패턴·인쇄 · 3일 중 2일 루틴',
-      locked: false
-    },
-    {
-      id: 'procreatelab',
-      name: '프로크리에이트 학습실',
-      url: 'https://newrangx.github.io/procreate-lab/',
-      desc: '4단계 24레슨+4캡스톤 · 제스처·채색·굿즈 · 3일 중 2일 루틴 (iPad 실습)',
-      locked: false
-    },
-    {
-      id: 'englishkids',
-      name: '한사랑 전화영어',
-      url: 'https://newrangx.github.io/english-kids/',
-      desc: '초4 전화영어 · 피클 음성 통화 · 예습·피드백·단어카드 · 출석률',
-      locked: false
-    },
-    {
-      id: 'englishadult',
-      name: '뉴랑 전화영어',
-      url: 'https://newrangx.github.io/english-adult/',
-      desc: '성인 실전 회화 6트랙 · 피클 음성 통화 · 교정 리포트·표현 노트·출석률',
+      desc: '포토샵·일러스트레이터·프로크리에이트 Study · 한사랑·한성 전화영어',
       locked: false
     },
     {
@@ -231,14 +200,14 @@
       id: 'blogpreview',
       name: '블로그 포스팅 프리뷰',
       url: 'https://newrangx.github.io/blog-preview/',
-      desc: '글반장 네이버 블로그 3편 · 본문 복사 · 예시 이미지 12장 저장',
+      desc: '글반장 운세·타로 2편 + 수학 놀이터 배포판 · 본문 복사·예시 이미지 28장 저장',
       locked: false
     }
   ];
 
   /* 전화 영어 스피킹 앱 2종(초4·성인) — 배포 URL 확정 후 추가할 자리.
-     아직 저장소·주소가 없으므로 카드와 URL 모음에 넣지 않는다. 배포되면 아래 형식으로 DEFAULT_SITES 끝에 넣고
-     ICONS·ICON_TONE·REPO_OF·CARD_QUICK·SITE_URLS·README를 함께 채운다.
+     아직 저장소·주소가 없으므로 카드에 넣지 않는다. 배포되면 아래 형식으로 DEFAULT_SITES 끝에 넣고
+     ICONS·ICON_TONE·REPO_OF·CARD_QUICK·README를 함께 채운다.
      { id: 'english-phone-kids', name: '전화 영어 (초4)', url: 'https://newrangx.github.io/<repo>/', desc: '...', locked: false } */
 
   /* ---------- state ---------- */
@@ -259,6 +228,7 @@
     if (!s || !Array.isArray(s.sites)) return defaultState();
 
     s.title = typeof s.title === 'string' && s.title.trim() ? s.title : DEFAULT_TITLE;
+    if (s.title === OLD_DEFAULT_TITLE) s.title = DEFAULT_TITLE;
     s.removed = Array.isArray(s.removed) ? s.removed : [];
     s.removedCustom = Array.isArray(s.removedCustom) ? s.removedCustom.filter((x) => x && x.name && x.url).map((x) => ({
       id: x.id || uid(),
@@ -292,6 +262,17 @@
     });
     DESC_UPDATES.forEach((d) => {
       s.sites.forEach((x) => { if (x.url === d.url && x.desc === d.from) x.desc = d.to; });
+    });
+    // 홈페이지·Study 카드는 묶음 카드 하나로 합친다(처음 나오던 자리에 둔다).
+    MERGED_INTO.forEach((m) => {
+      const def = DEFAULT_SITES.find((d) => d.id === m.id);
+      if (!def) return;
+      const hasNew = s.sites.some((x) => x.id === m.id);
+      const first = s.sites.findIndex((x) => m.from.includes(x.id));
+      s.sites = s.sites.filter((x) => !m.from.includes(x.id));
+      if (hasNew) return;
+      if (first >= 0) s.sites.splice(Math.min(first, s.sites.length), 0, clone(def));
+      else s.sites.push(clone(def));
     });
 
     // 새 기본 사이트가 생기면 기존 저장본에도 이어 붙인다. 사용자가 지운 것은 되살리지 않는다.
@@ -542,6 +523,7 @@
     insight: '<path d="M12 3.5a5.5 5.5 0 0 0-3.2 10v1.9h6.4v-1.9A5.5 5.5 0 0 0 12 3.5Z"/><path d="M10 18.8h4"/>',
     bookmark: '<path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/>',
     gbhome: '<path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/>',
+    homes: '<path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/><path d="M8 10.5h8"/>',
     routine: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3.5V6M16 3.5V6M3.5 9.5h17"/><path d="m9 14 2 2 4-4"/>',
     newr: '<path d="M12 3.5 4.5 8v8l7.5 4.5 7.5-4.5V8z"/><path d="M12 12v8.5"/><path d="m4.5 8 7.5 4 7.5-4"/>',
     drivehub: '<path d="M6.5 18.5h11a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.7-1.2A3.5 3.5 0 0 0 6.5 18.5Z"/>',
@@ -557,6 +539,7 @@
     ,morningbrief: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/>'
     ,blogpreview: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"/>'
     ,photoshoplab: '<rect x="3.5" y="5" width="17" height="13.5" rx="2.5"/><path d="m7.5 15 3-3 2.4 2.4 2-2 3.1 3.1"/><circle cx="9" cy="9.3" r="1.2"/>'
+    ,study: '<path d="M4 5.5h6.5v13H4z"/><path d="M13.5 5.5H20v13h-6.5z"/><path d="M4 5.5c2.2-.6 4.4-.6 6.5 0M13.5 5.5c2.1-.6 4.3-.6 6.5 0"/>'
     ,illustratorlab: '<path d="M12 3.5 19 12l-7 8.5L5 12z"/><circle cx="12" cy="12" r="1.6"/>'
     ,procreatelab: '<path d="M4 20c2.5-.8 4.6-2.7 6.4-5.4L18 5.6l1.9 1.9-8.9 7.5C8.2 17.1 6.2 19.2 4 20z"/><path d="m14.5 9.5 2 2"/>'
     ,englishkids: '<path d="M5 5.5h14v10H9.5L5 19V5.5Z"/><path d="M9 9h6M9 12h4"/>'
@@ -566,11 +549,11 @@
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
   const ICON_TONE = {
     ops: 'sand', marketinsight: 'sage', jobagent: 'mist', hanwha: 'sage', aicollab: 'lilac',
-    insight: 'sky', bookmark: 'rose', gbhome: 'sage', routine: 'mist',
+    insight: 'sky', bookmark: 'rose', gbhome: 'sage', homes: 'sand', routine: 'mist',
     newr: 'sand', drivehub: 'sky', quotecurator: 'lilac',
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky',
-    morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky',
+    morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
     illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist'
   };
   function cardIcon(s) {
@@ -1378,7 +1361,31 @@
     ]
   };
 
-  function cardQuickHTML(s) {
+  /* 묶음 카드 안 세부 링크 — 카드 하나 안에서 각 사이트로 바로 열고, 링크별로 클릭 통계를 센다. */
+  const GROUP_LINKS = {
+    homes: [
+      { label: '뉴랑 디자인', sub: 'newr.kr', url: 'https://newr.kr/', name: '뉴랑 디자인' },
+      { label: '뉴랑 디자인 홈페이지', sub: 'newr-redesign', url: 'https://newrangx.github.io/newr-redesign/', name: '뉴랑 디자인 홈페이지' },
+      { label: '글반장 소개 홈페이지', sub: 'geulbanjang-home', url: 'https://newrangx.github.io/geulbanjang-home/', name: '글반장 소개 홈페이지' }
+    ],
+    study: [
+      { label: '포토샵 Study', sub: 'photoshop-lab', url: 'https://newrangx.github.io/photoshop-lab/', name: '포토샵 Study' },
+      { label: '일러스트레이터 Study', sub: 'illustrator-lab', url: 'https://newrangx.github.io/illustrator-lab/', name: '일러스트레이터 Study' },
+      { label: '프로크리에이트 Study', sub: 'procreate-lab', url: 'https://newrangx.github.io/procreate-lab/', name: '프로크리에이트 Study' },
+      { label: '한사랑 전화영어', sub: 'english-kids', url: 'https://newrangx.github.io/english-kids/', name: '한사랑 전화영어' },
+      { label: '한성 전화영어', sub: 'english-adult', url: 'https://newrangx.github.io/english-adult/', name: '한성 전화영어' }
+    ]
+  };
+  const LINK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+
+  function cardLinksHTML(s) {
+    const group = GROUP_LINKS[s.id];
+    if (group && group.length) {
+      return `
+        <div class="card-links" role="group" aria-label="${esc(s.name)} 바로가기">
+          ${group.map((q) => `<a class="card-link" href="${esc(q.url)}" data-track data-track-name="${esc(q.name)}" title="${esc(q.name)}"><span class="cl-txt"><span class="cl-label">${esc(q.label)}</span><span class="cl-sub">${esc(q.sub || prettyUrl(q.url))}</span></span>${LINK_ARROW}</a>`).join('')}
+        </div>`;
+    }
     const list = CARD_QUICK[s.url];
     if (!list || !list.length) return '';
     return `
@@ -1410,7 +1417,7 @@
         </div>
         <p class="card-desc">${esc(s.desc)}</p>
         ${urlLine}
-        ${editing ? '' : cardQuickHTML(s)}
+        ${editing ? '' : cardLinksHTML(s)}
         ${editBar}
         ${editing ? '' : statusLineHTML(s)}
       </article>`;
@@ -1995,6 +2002,14 @@
   function nameByUrl(url) {
     const s = state.sites.find((x) => x.url === url);
     if (s) return s.name;
+    for (const id in GROUP_LINKS) {
+      const g = GROUP_LINKS[id].find((y) => y.url === url);
+      if (g) return g.name;
+    }
+    for (const k in CARD_QUICK) {
+      const q = CARD_QUICK[k].find((y) => y.url === url);
+      if (q) return q.name;
+    }
     const x = EXTRA_LINKS.find((y) => y.url === url);
     return x ? x.name : prettyUrl(url);
   }
@@ -2005,6 +2020,13 @@
     state.sites.forEach((s) => {
       seen.add(s.url);
       rows.push({ url: s.url, name: s.name, tag: s.hidden ? '숨김' : (s.folded ? '보관' : ''), st: statFor(s), order: rows.length });
+    });
+    Object.keys(GROUP_LINKS).forEach((id) => {
+      GROUP_LINKS[id].forEach((x) => {
+        if (seen.has(x.url)) return;
+        seen.add(x.url);
+        rows.push({ url: x.url, name: x.name, tag: '카드 링크', st: statFor(x), order: rows.length });
+      });
     });
     EXTRA_LINKS.forEach((x) => {
       if (seen.has(x.url)) return;
@@ -2117,127 +2139,6 @@
 
   // 뒤로 가기로 돌아왔을 때 보던 위치를 그대로 되살린다.
   if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
-
-  /* ---------- 진행·검토 중인 사이트 URL 모음 (메인 허브 하단) ---------- */
-  /* 대화창에서 주소를 다시 묻지 않아도 되게, 진행·검토 중인 사이트와 서브 페이지 주소를 한곳에 모은다. */
-  const SITE_URLS = [
-    { name: '글반장 문장 수집', links: [
-      { label: '문장 수집', url: 'https://newrangx.github.io/banjang/', path: '/banjang/' },
-      { label: '소개', url: 'https://newrangx.github.io/banjang/about.html', path: '/banjang/about.html' },
-      { label: '운세 안내', url: 'https://newrangx.github.io/banjang/fortune-guide.html', path: '/banjang/fortune-guide.html' }
-    ] },
-    { name: '블로그 포스팅 프리뷰', links: [
-      { label: '업데이트', url: 'https://newrangx.github.io/blog-preview/#update', path: '/blog-preview/#update' },
-      { label: '운세 × 문장', url: 'https://newrangx.github.io/blog-preview/#fortune', path: '/blog-preview/#fortune' },
-      { label: '타로 78장', url: 'https://newrangx.github.io/blog-preview/#tarot', path: '/blog-preview/#tarot' }
-    ] },
-    { name: '한사랑 수학 놀이터', links: [
-      { label: '최종', url: 'https://newrangx.github.io/math4/', path: '/math4/' },
-      { label: '지과장 안', url: 'https://newrangx.github.io/math4/gemini.html', path: '/math4/gemini.html' },
-      { label: '뮤대리 안', url: 'https://newrangx.github.io/math4/muse.html', path: '/math4/muse.html' }
-    ] },
-    { name: '미니 상장 시안 생성기', links: [
-      { url: 'https://newrangx.github.io/mini-cert-studio/', path: '/mini-cert-studio/' }
-    ] },
-    { name: '도장 만들기 (직인 스튜디오)', links: [
-      { url: 'https://newrangx.github.io/stamp-studio/', path: '/stamp-studio/' }
-    ] },
-    { name: '배지·상장·도장 이미지 갤러리', links: [
-      { url: 'https://newrangx.github.io/badge-insight-web/', path: '/badge-insight-web/' }
-    ] },
-    { name: '포토샵 학습실', links: [
-      { label: '피클 안', url: 'https://newrangx.github.io/photoshop-lab/', path: '/photoshop-lab/' },
-      { label: '뮤대리 안', url: 'https://newrangx.github.io/photoshop-lab/muse.html', path: '/photoshop-lab/muse.html' },
-      { label: '지과장 안', url: 'https://newrangx.github.io/photoshop-lab/gemini.html', path: '/photoshop-lab/gemini.html' }
-    ] },
-    { name: '일러스트레이터 학습실', links: [
-      { label: '피클 안', url: 'https://newrangx.github.io/illustrator-lab/', path: '/illustrator-lab/' },
-      { label: '뮤대리 안', url: 'https://newrangx.github.io/illustrator-lab/muse.html', path: '/illustrator-lab/muse.html' },
-      { label: '지과장 안', url: 'https://newrangx.github.io/illustrator-lab/gemini.html', path: '/illustrator-lab/gemini.html' }
-    ] },
-    { name: '프로크리에이트 학습실', links: [
-      { label: '피클 안', url: 'https://newrangx.github.io/procreate-lab/', path: '/procreate-lab/' },
-      { label: '뮤대리 안', url: 'https://newrangx.github.io/procreate-lab/muse.html', path: '/procreate-lab/muse.html' },
-      { label: '지과장 안', url: 'https://newrangx.github.io/procreate-lab/gemini.html', path: '/procreate-lab/gemini.html' }
-    ] },
-    { name: '한사랑 전화영어 (초4)', links: [
-      { url: 'https://newrangx.github.io/english-kids/', path: '/english-kids/' }
-    ] },
-    { name: '뉴랑 전화영어 (성인)', links: [
-      { url: 'https://newrangx.github.io/english-adult/', path: '/english-adult/' }
-    ] },
-    { name: '프롬프트 리버스 스튜디오', links: [
-      { url: 'https://newrangx.github.io/prompt-reverse-studio/', path: '/prompt-reverse-studio/' }
-    ] },
-    { name: '한화시스템 면접 대비', links: [
-      { url: 'https://newrangx.github.io/hanwha-interview.html', path: '/hanwha-interview.html' }
-    ] },
-    { name: '취업 에이전트 대시보드', links: [
-      { label: '메인', url: 'https://newrangx.github.io/job-agent-dashboard/', path: '/job-agent-dashboard/' },
-      { label: '진행 상황', url: 'https://newrangx.github.io/job-agent-dashboard/status.html', path: '/job-agent-dashboard/status.html' },
-      { label: '지과장 안', url: 'https://newrangx.github.io/job-agent-dashboard/gemini.html', path: '/job-agent-dashboard/gemini.html' }
-    ] },
-    { name: '뉴랑마켓 인사이트', links: [
-      { url: 'https://newrangx.github.io/newrang-market-insight/', path: '/newrang-market-insight/' }
-    ] },
-    { name: '문장 큐레이터', links: [
-      { url: 'https://newrangx.github.io/quote-curation-board/', path: '/quote-curation-board/' }
-    ] },
-    { name: '매출 현황 (PIN)', links: [
-      { url: 'https://newrangx.github.io/ops-dashboard/', path: '/ops-dashboard/' }
-    ] },
-    { name: 'AI 협업 현황', links: [
-      { url: 'https://newrangx.github.io/ai-collab-dashboard/', path: '/ai-collab-dashboard/' }
-    ] },
-    { name: '오늘의 인사이트 허브', links: [
-      { url: 'https://newrangx.github.io/insight-hub/', path: '/insight-hub/' }
-    ] },
-    { name: '아침 브리핑 대시보드', links: [
-      { label: '피클 안', url: 'https://newrangx.github.io/morning-briefing-dashboard/', path: '/morning-briefing-dashboard/' },
-      { label: '지과장 안', url: 'https://drive.google.com/file/d/1-3MUgGGNzHOep95TtmnUWT9jeplQAoY2/view', path: 'drive.google.com/아침브리핑_대시보드.html' }
-    ] },
-    { name: '북마크 보드', links: [
-      { url: 'https://newrangx.github.io/bookmark-dashboard/', path: '/bookmark-dashboard/' }
-    ] },
-    { name: '뉴랑 디자인 홈페이지', links: [
-      { label: '최종', url: 'https://newrangx.github.io/newr-redesign/', path: '/newr-redesign/' },
-      { label: '3안 비교', url: 'https://newrangx.github.io/newr-redesign/compare.html', path: '/newr-redesign/compare.html' }
-    ] },
-    { name: '글반장 소개 홈페이지', links: [
-      { label: '3안 비교', url: 'https://newrangx.github.io/geulbanjang-home/', path: '/geulbanjang-home/' },
-      { label: '지과장 안', url: 'https://newrangx.github.io/geulbanjang-home/gemini.html', path: '/geulbanjang-home/gemini.html' },
-      { label: '뮤대리 안', url: 'https://newrangx.github.io/geulbanjang-home/muse.html', path: '/geulbanjang-home/muse.html' },
-      { label: '피클 안', url: 'https://newrangx.github.io/geulbanjang-home/pickle.html', path: '/geulbanjang-home/pickle.html' }
-    ] },
-    { name: '100일 실행 루틴', links: [
-      { url: 'https://newrangx.github.io/banjang/routine/', path: '/banjang/routine/' }
-    ] },
-    { name: '구글 드라이브 대시보드', links: [
-      { url: 'https://newrangx.github.io/projects/drive-hub/', path: '/projects/drive-hub/' }
-    ] },
-    { name: '뉴랑 디자인 (공식)', links: [
-      { url: 'https://newr.kr/', path: 'newr.kr' }
-    ] }
-  ];
-
-  function renderUrls() {
-    const body = $('#urlsBody');
-    if (!body) return;
-    body.innerHTML = SITE_URLS.map((g) => {
-      const chips = g.links.map((l) => {
-        const name = g.name + ' — ' + (l.label || l.path);
-        return `<a class="u-chip" href="${esc(l.url)}" data-track data-track-name="${esc(name)}" title="${esc(l.url)}">` +
-          (l.label ? `<span class="u-l">${esc(l.label)}</span>` : '') +
-          `<span class="u-p">${esc(l.path)}</span></a>`;
-      }).join('');
-      return `<div class="u-row">
-        <h3 class="u-name">${esc(g.name)}</h3>
-        <div class="u-links">${chips}</div>
-      </div>`;
-    }).join('');
-    const sub = $('#urlsSub');
-    if (sub) sub.textContent = SITE_URLS.length + '곳 · 눌러서 바로 이동';
-  }
 
   /* ---------- AI 협업 현황 (메인 허브 하단 노출) ---------- */
   /* ai-collab-dashboard 의 data/collabs.json 을 그대로 읽어 진행 중·대기·예정 항목과
@@ -2376,7 +2277,6 @@
   render();
   renderArchive();
   renderTrash();
-  renderUrls();
   loadPriority();
   loadCollab();
   loadStats();

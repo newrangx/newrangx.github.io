@@ -1,4 +1,4 @@
-# 뉴랑 메인 허브
+# 메인 허브
 
 뉴랑이 운영하는 사이트들을 한 화면 카드로 모아 두는 개인 런처입니다.
 카드를 누르면 같은 창에서 사이트가 열리고, PC는 뒤로 가기·폰은 오른쪽으로 밀기 한 번이면 이 화면으로 돌아옵니다.
@@ -10,7 +10,7 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-22 기준 25곳)
+## 수록 사이트 (2026-12-24 기준 19곳)
 
 | 사이트 | 주소 |
 |---|---|
@@ -22,26 +22,20 @@
 | 오늘의 인사이트 허브 | https://newrangx.github.io/insight-hub/ |
 | 아침 브리핑 대시보드 | https://newrangx.github.io/morning-briefing-dashboard/ |
 | 북마크 보드 | https://newrangx.github.io/bookmark-dashboard/ |
-| 글반장 소개 홈페이지 (3안 비교) | https://newrangx.github.io/geulbanjang-home/ |
+| 홈페이지 (묶음 카드) | https://newr.kr/ · https://newrangx.github.io/newr-redesign/ · https://newrangx.github.io/geulbanjang-home/ |
 | 100일 실행 루틴 | https://newrangx.github.io/banjang/routine/ |
-| 뉴랑 디자인 (공식) | https://newr.kr/ |
 | 구글 드라이브 대시보드 | https://newrangx.github.io/projects/drive-hub/ |
 | 글반장 문장 큐레이터 | https://newrangx.github.io/quote-curation-board/ |
-| 뉴랑 디자인 홈페이지 | https://newrangx.github.io/newr-redesign/ |
 | 한사랑 수학 놀이터 | https://newrangx.github.io/math4/ |
-| 포토샵 학습실 | https://newrangx.github.io/photoshop-lab/ |
-| 일러스트레이터 학습실 | https://newrangx.github.io/illustrator-lab/ |
-| 프로크리에이트 학습실 | https://newrangx.github.io/procreate-lab/ |
+| Study (묶음 카드) | https://newrangx.github.io/photoshop-lab/ · https://newrangx.github.io/illustrator-lab/ · https://newrangx.github.io/procreate-lab/ · https://newrangx.github.io/english-kids/ · https://newrangx.github.io/english-adult/ |
 | 프롬프트 리버스 스튜디오 | https://newrangx.github.io/prompt-reverse-studio/ |
 | 미니 상장 시안 생성기 | https://newrangx.github.io/mini-cert-studio/ |
 | 도장 만들기 | https://newrangx.github.io/stamp-studio/ |
 | 배지·상장 레퍼런스 갤러리 | https://newrangx.github.io/badge-insight-web/ |
 | 블로그 포스팅 프리뷰 | https://newrangx.github.io/blog-preview/ |
-| 한사랑 전화영어 (초4) | https://newrangx.github.io/english-kids/ |
-| 뉴랑 전화영어 (성인) | https://newrangx.github.io/english-adult/ |
 
 사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
-전화 영어 스피킹 앱 2종(초4·성인)은 배포 URL이 확정되면 `assets/hub.js`의 `DEFAULT_SITES` 끝에 카드로 추가합니다(같은 파일의 자리 주석 참고). 아직 배포 전이라 비워 두었습니다.
+홈페이지 관련 3곳과 학습·전화영어 5곳은 각각 `홈페이지`·`Study` 묶음 카드 안 세부 링크로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`).
 
 ## 완료·접기 · 숨기기 · 삭제 (2026-12-22)
 - 일반 사이트 카드와 상단 우선 처리 항목 모두에서 `⋯` 버튼을 누르면 **항목 관리** 창이 열립니다.
@@ -86,11 +80,6 @@
 ## AI 협업 현황 (하단 노출)
 - 카드 그리드 아래에서 `ai-collab-dashboard/data/collabs.json`을 읽어 진행 중·대기·예정 항목과 단계 진행 바를 바로 보여 줍니다.
 - 완료 건은 `완료 N건` 접기 요약으로 두고, 상단 오른쪽 **전체 현황 열기 ↗**로 전체 대시보드에 갑니다. 불러오지 못하면 폴백 안내를 보여 줍니다.
-
-## 진행·검토 중인 사이트 URL 모음 (하단)
-- AI 협업 현황 아래에 운영 중인 사이트 24개 그룹(카드 23곳 + 글반장 바로가기)의 서브 페이지 주소를 모아 둡니다(`hub.js`의 `SITE_URLS`).
-- 그룹마다 사이트 이름 + 주소 칩(라벨 + 경로)을 나열하고, 칩을 누르면 바로 열립니다. 모든 칩은 `a[data-track]`으로 클릭 통계에 잡힙니다.
-- 주소를 추가·수정할 때는 `hub.js`의 `SITE_URLS` 배열만 고치면 됩니다.
 
 ## 카드 안 바로가기 칩 (3안 비교)
 - 여러 AI에게 함께 시킨 사이트 카드에는 `최종 · 지과장 안 · 뮤대리 안 · 피클 안 · 3안 비교` 같은 `quick` 칩을 카드 안에 붙입니다(`hub.js`의 `CARD_QUICK`, 사이트 URL 기준).

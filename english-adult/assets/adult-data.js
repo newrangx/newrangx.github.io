@@ -1,4 +1,4 @@
-/* 뉴랑 전화영어 — 성인 실전 회화 트랙 데이터
+/* 한성 전화영어 — 성인 실전 회화 트랙 데이터
    2026-12-22 제작 · 15년 차 시니어 디자이너 / 1인 스튜디오 기준 B1~C1 */
 (function () {
   'use strict';
@@ -384,7 +384,7 @@
   ];
 
   window.ADULT_DATA = {
-    appName: '뉴랑 전화영어',
+    appName: '한성 전화영어',
     learner: { name: '한성', role: '15년 차 시니어 디자이너 · 1인 스튜디오 운영' },
     weekdays: WEEKDAYS,
     tracks: TRACKS,

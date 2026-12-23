@@ -1,4 +1,4 @@
-# 포토샵 학습실 (photoshop-lab)
+# 포토샵 Study (photoshop-lab)
 
 PC 우선(1440px) 포토샵 매일 학습 사이트. 4단계 24레슨 + 4캡스톤(28단위), 레슨마다 4박자(학습·예시·실전 과제·응용) + 추천 유튜브.
 빌드 도구 없이 정적 HTML·CSS·바닐라 JS, Pretendard CDN만 사용.

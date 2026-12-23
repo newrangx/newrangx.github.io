@@ -1,5 +1,5 @@
 /* ============================================================
-   뉴랑 전화영어 — adult-app.js
+   한성 전화영어 — adult-app.js
    상태: localStorage('english_adult_state_v1') + dsync.js
         (Supabase dashboard_state · app='english-adult' · key='state')
    통화 기록: data/sessions.json 자동 불러오기 · ?import= · JSON 붙여넣기
@@ -322,7 +322,7 @@
     var lv = levelById(sch.level), sp = speedById(sch.speed), fm = fbModeById(sch.feedback);
     var last = latestCorrection(), mission = lastMission();
     var lines = [
-      '[뉴랑 전화영어 요청]',
+      '[한성 전화영어 요청]',
       '· 누구: 한성 (' + D.learner.role + ') — 건조하고 명확한 실무 파트너 톤, 군더더기 없이 즉각 교정',
       '· 전화: ' + fmtKoDate(callDate) + ' ' + sch.time + ' · 약 ' + sch.mins + '분',
       '· 트랙: ' + t.ko + ' (' + t.en + ') · 난이도 ' + t.level + ' / 요청 ' + lv.label + ' · ' + lv.desc,
@@ -1168,7 +1168,7 @@
     $id('setBundled').onclick = function () { fetchBundled(false); };
     $id('setExOn').onclick = function () { closeModal(); loadExamples(); };
     $id('setExOff').onclick = function () { closeModal(); clearExamples(); };
-    $id('setExport').onclick = function () { downloadJson({ app: APP_KEY, exportedAt: new Date().toISOString(), state: state }, '뉴랑-전화영어-백업-' + todayYmd().replace(/-/g, '') + '.json'); toast('백업 파일을 내려받았습니다.'); };
+    $id('setExport').onclick = function () { downloadJson({ app: APP_KEY, exportedAt: new Date().toISOString(), state: state }, '한성-전화영어-백업-' + todayYmd().replace(/-/g, '') + '.json'); toast('백업 파일을 내려받았습니다.'); };
     $id('setImportBtn').onclick = function () { $id('setImportFile').click(); };
     $id('setImportFile').onchange = function (e) {
       var f = e.target.files && e.target.files[0]; if (!f) return;
