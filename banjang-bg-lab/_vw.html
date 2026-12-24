@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>viewport-check</title>
+<style>html,body{margin:0;background:#7a7a7a}body{display:flex;justify-content:center;align-items:flex-start}
+iframe{border:0;display:block;background:#fff}
+iframe.d{border:0;border-radius:0}</style></head>
+<body><iframe id="f" src="./?v=6"></iframe>
+<script>
+var p=new URLSearchParams(location.search), f=document.getElementById('f');
+var w=+p.get('w')||390, h=+p.get('h')||844;
+f.style.width=w+'px'; f.style.height=h+'px';
+f.addEventListener('load', function(){
+  try{
+    if(p.get('dark')) f.contentDocument.documentElement.setAttribute('data-theme','dark');
+    if(p.get('ov')) f.contentDocument.body.classList.add('ovon');
+    if(p.get('q')){ var q=f.contentDocument.getElementById('q'); q.value=p.get('q'); q.dispatchEvent(new Event('input')); }
+    if(p.get('filter')) f.contentDocument.getElementById('filterBtn').click();
+  }catch(e){}
+});
+</script>
+</body></html>
