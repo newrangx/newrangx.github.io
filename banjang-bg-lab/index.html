@@ -372,7 +372,7 @@ body.ovon .shot .gline{display:block}
     <div class="frow"><span class="flabel">차수</span><div class="fchips" id="roundFilter"></div></div>
     <div class="frow"><span class="flabel">검토</span><div class="fchips" id="statFilter"></div></div>
     <div class="frow"><span class="flabel">태그 조건</span><div class="fchips"><span class="fmode" id="modeSeg" role="group" aria-label="태그 조건"><button type="button" data-mode="and" class="on">모두 포함 (AND)</button><button type="button" data-mode="or">하나라도 (OR)</button></span></div></div>
-    <p class="fnote">태그를 여러 개 고르면 <b>모두 포함</b>이 기본입니다(예: 뒤모습 아님 · 창가 + 새벽). 카드 안의 태그를 눌러도 바로 걸러집니다.</p>
+    <p class="fnote">태그를 여러 개 고르면 <b>모두 포함</b>이 기본입니다(예: 창가 + 새벽, 2차 + 뒷모습). 카드 안의 태그를 눌러도 바로 걸러집니다.</p>
   </section>
 
   <section id="gallerySec">
@@ -598,6 +598,7 @@ var TEAM_DEFAULT = [
 /* ───────────────────────── 1. 데이터 ───────────────────────── */
 var META = null, ITEMS = [], itemById = {}, TAG_GROUPS = [], GROUP_LABEL = {};
 
+function no2(n){ n = String(n==null?'':n); return n.length < 2 ? '0' + n : n; }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function $(id){ return document.getElementById(id); }
 function toast(msg){
@@ -752,7 +753,7 @@ function anyFilter(){
 
 /* ───────────────────────── 4. 렌더 ───────────────────────── */
 function shotHTML(it){
-  return '<img src="'+esc(it.img)+'" alt="'+esc(it.no+' '+it.title+' — 글반장 배경 이미지')+'" loading="lazy" decoding="async" width="720" height="1080">'
+  return '<img src="'+esc(it.img)+'" alt="'+esc(no2(it.no)+' '+it.title+' — 글반장 배경 이미지')+'" loading="lazy" decoding="async" width="720" height="1080">'
     + '<span class="gline" aria-hidden="true"><i>35%</i></span>'
     + '<div class="ov '+esc(it.textColor)+'">'
     +   '<span class="ob">글반장</span>'
@@ -856,9 +857,9 @@ function cardHTML(it){
     return '<button type="button" class="tag'+(on?' on':'')+'" data-act="tag" data-tag="'+esc(t)+'" aria-pressed="'+(on?'true':'false')+'">#'+esc(t)+'</button>';
   }).join('');
   return '<article class="card" data-id="'+esc(it.id)+'">'
-    + '<figure class="shot" data-act="zoom" role="button" tabindex="0" aria-label="'+esc(it.no+' '+it.title)+' 크게 보기">'
+    + '<figure class="shot" data-act="zoom" role="button" tabindex="0" aria-label="'+esc(no2(it.no)+' '+it.title)+' 크게 보기">'
     +   shotHTML(it)
-    +   '<span class="no">'+esc(it.no)+'</span>'
+    +   '<span class="no">'+esc(no2(it.no))+'</span>'
     +   '<span class="rd'+(it.round==='2차'?' r2':'')+'">'+esc(it.round)+'</span>'
     + '</figure>'
     + '<div class="meta">'
@@ -882,7 +883,7 @@ function renderGallery(){
   renderCounts();
   // 메모 대상 select
   var sel = $('noteCard'); var keep = sel.value;
-  sel.innerHTML = ITEMS.map(function(it){ return '<option value="'+esc(it.id)+'">'+esc(it.no+' · '+it.title)+'</option>'; }).join('');
+  sel.innerHTML = ITEMS.map(function(it){ return '<option value="'+esc(it.id)+'">'+esc(no2(it.no)+' · '+it.title)+'</option>'; }).join('');
   if(keep && itemById[keep]) sel.value = keep;
 }
 
@@ -912,7 +913,7 @@ function renderNotes(){
   if(!state.notes.length){ $('noteList').innerHTML = '<p class="empty">아직 메모가 없습니다. 갤러리에서 이미지를 크게 열어 채택·수정·보류를 고르거나 위에서 메모를 추가하세요.</p>'; return; }
   $('noteList').innerHTML = state.notes.slice().reverse().map(function(n){
     var it = itemById[n.itemId];
-    var label = it ? (it.no + ' · ' + it.title) : (n.itemId || '전체');
+    var label = it ? (no2(it.no) + ' · ' + it.title) : (n.itemId || '전체');
     return '<div class="note-item" data-nid="'+esc(n.id)+'">'
       + '<span class="nb">'+esc(label)+'</span>'
       + '<div class="nt">'+esc(n.text)+'<span class="nm">'+fmtTime(n.at)+'</span></div>'
@@ -1001,7 +1002,7 @@ $('noteList').addEventListener('click', function(e){
 
 function copyTags(it){
   var txt = it.title + '\n' + it._tags.map(function(t){ return '#' + t.replace(/\s+/g, ''); }).join(' ');
-  copyText(txt, '태그 복사됨 — ' + it.no + ' ' + it.title);
+  copyText(txt, '태그 복사됨 — ' + no2(it.no) + ' ' + it.title);
 }
 
 /* ───────────────────────── 6. 확대 보기 모달 ───────────────────────── */
@@ -1034,14 +1035,14 @@ function groupTagsHTML(it){
 }
 function applyModalItem(it){
   ui.zoom = it.id;
-  $('mTitle').textContent = it.no + ' · ' + it.title;
+  $('mTitle').textContent = no2(it.no) + ' · ' + it.title;
   $('mShot').innerHTML = shotHTML(it);
   $('mDrive').href = driveView(it.driveId);
   $('mDl').href = driveDl(it.driveId);
   $('mMeta').textContent = '상단 35% 평균 ' + it.topHex + ' · ' + (it.textColor === 'dark' ? '짙은 글자' : '흰 글자') + ' · std ' + it.std;
   $('mCount').textContent = (mIdx + 1) + ' / ' + mList.length;
-  $('modal').setAttribute('aria-label', '이미지 크게 보기 ' + (mIdx + 1) + ' / ' + mList.length + ' — ' + it.no + ' ' + it.title);
-  $('mChips').innerHTML = '<span class="tchip">'+esc(it.no)+'</span><span class="tchip grp">'+esc(GROUP_LABEL[it.group]||'')+'</span><span class="tchip">'+esc(it.ai)+' · '+esc(it.round)+'</span><span class="tchip">'+esc(it.added)+'</span>';
+  $('modal').setAttribute('aria-label', '이미지 크게 보기 ' + (mIdx + 1) + ' / ' + mList.length + ' — ' + no2(it.no) + ' ' + it.title);
+  $('mChips').innerHTML = '<span class="tchip">'+esc(no2(it.no))+'</span><span class="tchip grp">'+esc(GROUP_LABEL[it.group]||'')+'</span><span class="tchip">'+esc(it.ai)+' · '+esc(it.round)+'</span><span class="tchip">'+esc(it.added)+'</span>';
   $('mDesc').textContent = it.desc;
   $('mTags').innerHTML = groupTagsHTML(it);
   $('mPrompt').textContent = it.prompt;
