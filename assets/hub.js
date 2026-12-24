@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v46 (12-24: 원형 배지 랩 6주제 48종 리뉴얼 v2 반영) */
+/* 메인 허브 · hub.js · v47 (12-24: 글반장 SNS 인기글 큐레이터 카드명·설명 갱신) */
 (() => {
   'use strict';
 
@@ -24,7 +24,8 @@
     { url: 'https://newrangx.github.io/newr-redesign/', from: '뉴랑 디자인 홈페이지 3안', to: '뉴랑 디자인 홈페이지' },
     { url: 'https://newrangx.github.io/english-adult/', from: '뉴랑 전화영어', to: '한성 전화영어' },
     { url: 'https://newrangx.github.io/bookmark-dashboard/', from: '북마크 보드', to: '북마크' },
-    { url: 'https://newrangx.github.io/insight-hub/', from: '오늘의 인사이트 허브', to: '오늘의 인사이트' }
+    { url: 'https://newrangx.github.io/insight-hub/', from: '오늘의 인사이트 허브', to: '오늘의 인사이트' },
+    { url: 'https://newrangx.github.io/quote-curation-board/', from: '글반장 문장 큐레이터', to: '글반장 SNS 인기글 큐레이터' }
   ];
   /* 하나로 묶은 카드 — 저장본에 옛 기본 카드가 남아 있으면 묶음 카드 하나로 바꾼다. */
   const MERGED_INTO = [
@@ -51,6 +52,9 @@
     { url: 'https://newrangx.github.io/quote-curation-board/',
       from: 'SNS·책·명언 새 문장 탐색·스킵·데이터 추출',
       to: '새 문장 8세트 119건 · 스킵·담기 · 폰·PC 동기화 · 내보내기' },
+    { url: 'https://newrangx.github.io/quote-curation-board/',
+      from: '새 문장 8세트 119건 · 스킵·담기 · 폰·PC 동기화 · 내보내기',
+      to: 'SNS 좋아요·공유 많은 글 21건 · 채택·보류·제외 · 문구 다듬기 · 직접 추가 · 폰·PC 동기화' },
     { url: 'https://newrangx.github.io/math4/',
       from: '3·4·5학년 수학 놀이 · 개념 실험실 5곳·게이미피케이션',
       to: '3·4·5학년 수학 놀이 · 개념 실험실 5곳 · 폰·태블릿 풀이 동기화' },
@@ -151,9 +155,9 @@
     },
     {
       id: 'quotecurator',
-      name: '글반장 문장 큐레이터',
+      name: '글반장 SNS 인기글 큐레이터',
       url: 'https://newrangx.github.io/quote-curation-board/',
-      desc: '새 문장 8세트 119건 · 스킵·담기 · 폰·PC 동기화 · 내보내기',
+      desc: 'SNS 좋아요·공유 많은 글 21건 · 채택·보류·제외 · 문구 다듬기 · 직접 추가 · 폰·PC 동기화',
       locked: false
     },
     {
