@@ -1,7 +1,7 @@
 {
-  "name": "원형 배지 랩",
-  "short_name": "배지 랩",
-  "description": "뉴랑마켓 원형 배지 44·58mm 2차 리뉴얼 — 6주제 48종 시안 갤러리 · 선택 · 메모 · PDF 내보내기",
+  "name": "핀 배지 스튜디오",
+  "short_name": "핀 배지",
+  "description": "뉴랑마켓 원형 배지 44·58mm — 6주제 78종 정원(1:1 동일 지름) 시안 갤러리 · PSD/SVG/PNG 내보내기 · 좋아요·건너뛰기 취향 학습 · 스타일 기반 추가 요청",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F4F6F8",

@@ -1,6 +1,6 @@
-/* 원형 배지 랩 v2 데이터 — 2026-12-24 · 피클 6주제 48종 + 지과장 6주제 30종(이미지 렌더 피클) */
+/* 핀 배지 스튜디오 데이터 — 2026-12-25 · 피클 48종 + 지과장 30종 · 78종 정원(지름 960px) 규격화 */
 window.BADGE_DATA = {
- "version": "v2-2026-12-24",
+ "version": "v3-2026-12-25",
  "themes": [
   {
    "k": "mountain",
@@ -80,7 +80,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 소나무 1겹 축약 / 58mm: 숲 3겹·별 장식까지 선명",
    "prompt": "A circular embroidered patch badge design, vintage outdoor wappen style. Snow-capped mountain peak with a low rising sun and layered pine treeline inside a round badge. Thick stitched dashed edge border, arched lettering 'ALPINE CLUB' at the top and small text 'EST. 1998' at the bottom. Deep forest green (#1F3D2E), cream twill (#F3E9D2), burnt orange (#C25B2E), mustard sun (#D9A441). Flat vector illustration with subtle fabric texture, bold clean silhouettes. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/mt01.webp"
+   "img": "items/mt01.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9984,
+    "protrPxBefore": 1.5,
+    "note": ""
+   }
   },
   {
    "id": "mt02",
@@ -102,7 +111,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 등고선 5줄 유지 / 58mm: 눈금·해 광선 추가",
    "prompt": "A minimalist circular badge design in fine single-line topographic contour style. Thin deep teal (#1F4E5A) lines on a warm cream (#F4EFE4) circle, concentric contour lines shaping a sharp mountain peak with a small orange sun disc (#D9822B) and a tiny hiker silhouette standing on the ridge. Thin double-ring border. Arched text 'SLOW RIDGE' at the top and 'ABOVE THE CLOUDS' at the bottom in small widely spaced capitals. Flat vector, generous negative space. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/mt02.webp"
+   "img": "items/mt02.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9996,
+    "protrPxBefore": 1.3,
+    "note": ""
+   }
   },
   {
    "id": "mt03",
@@ -124,7 +142,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 정상석 글자 2줄 이내 / 58mm: 능선·구름 디테일 유지",
    "prompt": "A single-color ink stamp circular badge, indigo blue (#27346B) ink on off-white paper (#F2EEE3). Rough hand-stamped texture with slightly uneven ink coverage. Double-ring circular frame; inside, a hand-carved granite summit stone marker on a mountain ridge with small pine trees and clouds. Arched Korean text '백운대 정상' at the top and '836M SUMMIT' at the bottom in serif lettering. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/mt03.webp"
+   "img": "items/mt03.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9992,
+    "protrPxBefore": 1.3,
+    "note": ""
+   }
   },
   {
    "id": "mt04",
@@ -147,7 +174,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 광선 12개 이내 / 58mm: 설면 하이라이트·광선 유지",
    "prompt": "A hard enamel pin badge design with shiny gold metal outlines and glossy raised enamel fills. A sharp mountain peak in navy (#132A4A) and teal (#1F8A8A) with white snow caps, and a large coral-orange sun (#F26B3A) rising behind it, radiating amber and cream sunrise rays (#F6C453). Arched text 'FIRST LIGHT' at the top and '05:32 AM' at the bottom in gold-outlined lettering. Glossy highlights, circular pin design. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/mt04.webp"
+   "img": "items/mt04.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9952,
+    "protrPxBefore": 1.0,
+    "note": ""
+   }
   },
   {
    "id": "mt05",
@@ -170,7 +206,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 액스 교차부 단순화 / 58mm: 밧줄 꼬임·별 유지",
    "prompt": "A circular embroidered adventure patch badge, retro scout wappen style. Crossed ice axes and a coiled rope behind a jagged mountain ridge, three small stars and a curved ribbon banner. Olive green (#5B6236), rust (#B4552D), cream (#EFE3C8), dark charcoal (#2B2B22). Stitched dashed border. Arched text 'RIDGE CREW' at the top and 'KOREA 2026' at the bottom. Flat vector with fabric stitch texture. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/mt05.webp"
+   "img": "items/mt05.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9996,
+    "protrPxBefore": 1.4,
+    "note": ""
+   }
   },
   {
    "id": "mt06",
@@ -192,7 +237,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 봉우리 5개·100 깃발만 / 58mm: 번호 마커·하프톤 유지",
    "prompt": "A retro risograph print circular badge with visible grain and halftone texture, bold two-color ink: deep blue (#1B3A6B) and tomato orange (#E4572E) on cream paper (#F1E7D0). A jagged range of many peaks with tiny numbered flag markers and a big '100' on a summit flag. Bold condensed arched text '100 PEAKS' at the top and 'COLLECT THEM ALL' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/mt06.webp"
+   "img": "items/mt06.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9996,
+    "protrPxBefore": 1.0,
+    "note": ""
+   }
   },
   {
    "id": "mt07",
@@ -214,7 +268,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 한글 아치 굵기 유지 / 58mm: 리본 문구 선명",
    "prompt": "A bold typographic newtro sporty circular badge. Deep navy (#132A4A) ring with large cream (#F5F1E6) arched Korean lettering '한강 산악회' on top, geometric orange (#FF5A1F) chevron mountain peaks with three ridge lines in the center, and a diagonal ribbon at the bottom reading 'SINCE 2019 · SEOUL'. High contrast, clean geometric shapes. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/mt07.webp"
+   "img": "items/mt07.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": true,
+    "ratioBefore": 0.9998,
+    "protrPxBefore": 157.0,
+    "note": "리본 돌출부 원형 클립 보정 (원본 돌출 157px)"
+   }
   },
   {
    "id": "mt08",
@@ -237,7 +300,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 고양이+봉우리만 / 58mm: 별·구름 유지",
    "prompt": "A cute flat sticker-style circular badge. A chubby orange tabby cat wearing a tiny bucket hat and a backpack, standing on a mint green mountain peak next to a small summit flag, with a pale blue sky (#BFE3F2), soft clouds and small stars. Pastel palette with coral (#F28B6B), cream (#FFF6E5), green (#4A7C59), thick rounded outlines. Arched text 'PEAK CAT' at the top and small Korean text '한 걸음 더' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/mt08.webp"
+   "img": "items/mt08.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 0.7,
+    "note": ""
+   }
   },
   {
    "id": "cp01",
@@ -260,7 +332,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 텐트+불+소나무 2그루 / 58mm: 연기·능선 추가",
    "prompt": "A circular embroidered camping patch badge, vintage wappen style. A glowing A-frame tent with warm windows, a campfire with curling smoke in front, pine trees on both sides and a mountain ridge with a sun behind. Olive green (#3F5B3A), burnt orange (#C8642B), cream (#F2E8D0), mustard (#E0A93B). Thick stitched dashed border. Arched text 'CAMP & STAY' at the top and 'INTO THE WOODS' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cp01.webp"
+   "img": "items/cp01.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9914,
+    "protrPxBefore": 2.9,
+    "note": ""
+   }
   },
   {
    "id": "cp02",
@@ -283,7 +364,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 불꽃 2겹·장작만 / 58mm: 마시멜로·불티 유지",
    "prompt": "A glossy hard enamel pin badge design with gold metal outlines on a deep navy (#1B2233) round background. A layered campfire with crossed logs, coral (#F26B3A), amber (#F6C453) and cream flames, a marshmallow on a skewer held above the flame, and tiny glowing sparks. Arched text 'BONFIRE NIGHT' at the top and 'KEEP WARM' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cp02.webp"
+   "img": "items/cp02.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9919,
+    "protrPxBefore": 1.2,
+    "note": ""
+   }
   },
   {
    "id": "cp03",
@@ -305,7 +395,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 소나무 5그루·달만 / 58mm: 별·연기 유지",
    "prompt": "A single-color ink stamp circular badge, deep forest green (#1E4B3A) ink on off-white paper (#F3EFE2). Rough hand-stamped ink texture. Double-ring frame with a pine forest silhouette, a small tent with rising smoke tucked between the trees, a crescent moon and tiny stars above. Arched text 'FOREST CAMP' at the top and 'SLOW NIGHT 22:10' at the bottom in serif lettering. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cp03.webp"
+   "img": "items/cp03.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 0.8,
+    "note": ""
+   }
   },
   {
    "id": "cp04",
@@ -327,7 +426,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 랜턴 실루엣만 / 58mm: 별·유리 디테일 유지",
    "prompt": "A minimalist circular badge in fine terracotta single-line art (#B4532A) on a warm cream circle (#F4EFE4). A vintage camping lantern drawn in thin continuous lines, with four tiny stars and a thin crescent moon in deep green (#1F3B36). Thin single-ring border. Arched text 'LANTERN LIGHT' at the top and 'UNDER THE STARS' at the bottom in small spaced capitals. Lots of negative space. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cp04.webp"
+   "img": "items/cp04.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9996,
+    "protrPxBefore": 0.9,
+    "note": ""
+   }
   },
   {
    "id": "cp05",
@@ -350,7 +458,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 머그+김 1줄 / 58mm: 로고·원두·김 3줄 유지",
    "prompt": "A circular embroidered camping patch badge, vintage wappen style. A cream enamel coffee mug with a dark blue rim and a tiny mountain-and-sun logo printed on it, three curls of steam rising, two coffee beans beside it. Warm brown (#6B4A2F), cream (#F2E3C6), tangerine (#E07A2F), forest green (#3D4F3A). Stitched dashed border. Arched text 'MORNING COFFEE' at the top and 'CAMP BREW' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cp05.webp"
+   "img": "items/cp05.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9936,
+    "protrPxBefore": 1.5,
+    "note": ""
+   }
   },
   {
    "id": "cp06",
@@ -372,7 +489,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 텐트+달+별 5개 / 58mm: 은하수 띠·그레인 유지",
    "prompt": "A retro risograph print circular badge with visible grain, two-color ink: deep indigo (#1E1B4B) and fluorescent pink (#FF5C8A) with pale yellow highlights (#FFE8A3). A starry night sky with a milky way band, a crescent moon, and a small tent silhouette between pine trees on the bottom. Arched bold text 'STARRY CAMP' at the top and 'SLEEP UNDER THE SKY' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cp06.webp"
+   "img": "items/cp06.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9949,
+    "protrPxBefore": 1.3,
+    "note": ""
+   }
   },
   {
    "id": "cp07",
@@ -395,7 +521,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 타이포+배낭만 / 58mm: 스트라이프·리본 유지",
    "prompt": "A bold typographic newtro sporty circular badge. Deep forest green (#1F3B2D) background with large cream (#F1E7C9) arched lettering 'GO CAMP' on top, a flat backpack icon in the center over three diagonal stripes in yellow (#F2B233) and rust red (#E4572E), and a bottom ribbon strip reading 'BACKPACK & FREEDOM'. High contrast, clean geometric shapes. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cp07.webp"
+   "img": "items/cp07.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9995,
+    "protrPxBefore": 1.0,
+    "note": ""
+   }
   },
   {
    "id": "cp08",
@@ -418,7 +553,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 곰+불꽃만 / 58mm: 텐트·풀 유지",
    "prompt": "A cute flat sticker-style circular badge. A friendly brown bear sitting and roasting a marshmallow on a stick over a tiny campfire, with a small mint green tent and grass beside it. Warm pastel peach sky (#FFE8C7), bear brown (#C97B4A), sage green (#7FA88B), thick rounded outlines (#4B3A2E). Arched text 'TEDDY CAMP' at the top and 'ROAST & REST' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cp08.webp"
+   "img": "items/cp08.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9958,
+    "protrPxBefore": 0.9,
+    "note": ""
+   }
   },
   {
    "id": "kg01",
@@ -441,7 +585,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 무지개 3색만 / 58mm: 5색·구름·해 유지",
    "prompt": "A cute circular kids badge in flat sticker illustration style. Smiling crayon-drawn rainbow with fluffy cloud and happy sun, thick chunky outlines, soft pastel colors (coral #F28B7A, mint #8FD3C1, butter yellow #F6D26B, cream #F6E5D8). Arched Korean text '해솔 유치원' in friendly rounded lettering at the top and 'HAPPY DAYS' small at the bottom. Round sticker design. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/kg01.webp"
+   "img": "items/kg01.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9995,
+    "protrPxBefore": 1.5,
+    "note": ""
+   }
   },
   {
    "id": "kg02",
@@ -464,7 +617,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 곰+새싹만 / 58mm: 잎·별 추가",
    "prompt": "A cute flat illustration circular badge for kindergarten. A chubby baby bear holding a small green sprout in a pot with both paws, smiling, on a soft mint background (#E7F3E2) with tiny leaves and stars. Pastel green (#8CCB9B), bear brown (#C99A6B), soft yellow (#FFE9A8), thick rounded outlines. Arched Korean text '씩씩반' at the top and 'SPROUT BUDDY' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/kg02.webp"
+   "img": "items/kg02.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9997,
+    "protrPxBefore": 0.9,
+    "note": ""
+   }
   },
   {
    "id": "kg03",
@@ -487,7 +649,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 구름+달만 / 58mm: 별·zzz 유지",
    "prompt": "A cute flat sticker-style circular badge for kindergarten. A sleepy smiling cloud with closed eyes and tiny 'zzz' beside a happy crescent moon in a soft lavender night sky (#E9E4F7), with small yellow stars (#FFE08A) and purple pastel accents (#B7A8E0). Thick rounded outlines. Arched Korean text '꿈나라' at the top and 'SLEEPY CLOUD' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/kg03.webp"
+   "img": "items/kg03.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9996,
+    "protrPxBefore": 0.8,
+    "note": ""
+   }
   },
   {
    "id": "kg04",
@@ -510,7 +681,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 이름 띠 6자 이내 / 58mm: 꽃 화관·이름 8자",
    "prompt": "A cute embroidered name patch badge, round stitched style. A smiling white bunny face wearing a daisy flower crown, on a soft cream background (#FFF3F1) with pink (#F2A7A0) and mint (#8CCB9B) accents, and a blank cream ribbon banner in the lower center for a name. Stitched dashed border, fabric embroidery texture. Arched Korean text '우리 반' at the top and 'HELLO FRIEND' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/kg04.webp"
+   "img": "items/kg04.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": true,
+    "clipped": false,
+    "ratioBefore": 0.9864,
+    "protrPxBefore": 1.7,
+    "note": "타원 보정 → 정원 (장단축 비 0.986)"
+   }
   },
   {
    "id": "kg05",
@@ -533,7 +713,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 병아리 얼굴만 / 58mm: 색종이·껍질 유지",
    "prompt": "A cute flat sticker-style circular badge. A fluffy yellow chick wearing a cracked eggshell as a hat, rosy cheeks, on a butter yellow background (#FFF6D6) with pastel confetti and tiny flowers (#F28B6B, #7BB6E8). Thick rounded brown outlines. Arched Korean text '삐약삐약' at the top and 'HAPPY CHICK' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/kg05.webp"
+   "img": "items/kg05.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9996,
+    "protrPxBefore": 0.8,
+    "note": ""
+   }
   },
   {
    "id": "kg06",
@@ -556,7 +745,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 얼굴 3개만 / 58mm: 풀잎·리본 유지",
    "prompt": "A cute flat illustration circular emblem badge for kindergarten. Three smiling animal faces side by side: a lion in the center, an elephant on the left and a giraffe on the right, on a light green background (#EAF6E0) with grass leaves at the bottom. Pastel colors: leaf green (#9BCB6B), butter yellow (#F2B233), coral (#F28B6B), thick rounded outlines. Arched Korean text '동물 친구들' at the top and 'ZOO FRIENDS' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/kg06.webp"
+   "img": "items/kg06.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9986,
+    "protrPxBefore": 1.0,
+    "note": ""
+   }
   },
   {
    "id": "kg07",
@@ -579,7 +777,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 태양 얼굴+광선 8개 / 58mm: 질감·구름 유지",
    "prompt": "A cute hand-drawn crayon style circular badge. A smiling sun drawn with visible crayon scribble texture and rays, on textured cream paper (#FFF4D9), a small blue crayon cloud, orange (#FFB84D) and coral (#F26B3A) crayon strokes, with a blue (#7BB6E8) crayon border ring. Arched Korean text '해처럼 씩씩' at the top and 'SUNNY KIDS' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/kg07.webp"
+   "img": "items/kg07.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9968,
+    "protrPxBefore": 1.7,
+    "note": ""
+   }
   },
   {
    "id": "kg08",
@@ -602,7 +809,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 꿀벌+꽃 1송이 / 58mm: 궤적·하트 유지",
    "prompt": "A cute flat sticker-style circular badge. A smiling chubby bumblebee with two wings and a dotted flight trail, flying near two yellow daisies, on a soft cream background (#FFF8DC) with sky blue (#8CC3E8) accents and honey yellow (#F6C945), thick rounded brown outlines. Arched Korean text '꿀벌 반' at the top and 'BUSY BEES' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/kg08.webp"
+   "img": "items/kg08.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9991,
+    "protrPxBefore": 1.4,
+    "note": ""
+   }
   },
   {
    "id": "el01",
@@ -625,7 +841,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 책+횃불만 / 58mm: 월계관 잎·리본 문구 유지",
    "prompt": "A classic school crest circular badge, vintage university emblem style but kid-friendly. A navy shield (#1B2A4A) with an open cream book and a golden torch flame, laurel branches on both sides and a ribbon at the bottom. Gold (#D9A441), cream (#F1E7D2), burgundy accent (#8E2F2F), engraved line shading. Arched text 'BOOK CLUB' at the top and Korean text '독서왕' on the bottom ribbon. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/el01.webp"
+   "img": "items/el01.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": true,
+    "ratioBefore": 0.9984,
+    "protrPxBefore": 71.5,
+    "note": "리본 돌출부 원형 클립 보정 (원본 돌출 72px)"
+   }
   },
   {
    "id": "el02",
@@ -648,7 +873,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 플라스크+궤도만 / 58mm: 거품·돋보기 유지",
    "prompt": "A bold typographic sporty circular badge for a school science club. Teal background (#0F5C6B) with large cream (#F3F1E7) arched text 'SCIENCE CREW' on top, a yellow (#FFD23F) bubbling flask and an atom orbit in the center, small magnifying glass and orange (#F26B3A) accents, a bottom ribbon with Korean text '과학 탐험대'. Clean flat shapes, high contrast. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/el02.webp"
+   "img": "items/el02.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": true,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 127.0,
+    "note": "리본 돌출부 원형 클립 보정 (원본 돌출 127px)"
+   }
   },
   {
    "id": "el03",
@@ -671,7 +905,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 축구공+반 이름만 / 58mm: 월계관·줄무늬 유지",
    "prompt": "A varsity sports crest circular badge for elementary school. A red shield (#B3282D) with vertical cream stripes, a classic soccer ball in the center with gold laurel wreath (#D9A441), navy accents (#1B2A4A). Top banner with Korean text '3학년 2반' and bottom gold ribbon reading 'GO GO GO FC'. Patch embroidery texture, bold clean shapes. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/el03.webp"
+   "img": "items/el03.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9951,
+    "protrPxBefore": 2.7,
+    "note": ""
+   }
   },
   {
    "id": "el04",
@@ -694,7 +937,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 번개+한글 아치만 / 58mm: 줄무늬·리본 유지",
    "prompt": "A retro sporty typographic circular badge. Royal blue (#2547B8) background with a yellow lightning bolt (#FFD23F) and diagonal stripes, big bold white arched Korean text '체육대회' at the top, red (#E8452C) ribbon at the bottom reading 'SPORTS DAY 2026', white outer ring. Bold condensed lettering, high energy, flat vector. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/el04.webp"
+   "img": "items/el04.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9997,
+    "protrPxBefore": 0.9,
+    "note": ""
+   }
   },
   {
    "id": "el05",
@@ -717,7 +969,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 지구+새싹만 / 58mm: 화살표·구름 유지",
    "prompt": "A circular embroidered patch badge for a school eco club. A smiling green Earth with cream continents and two sprout leaves on top, surrounded by three recycling arrows and a small cloud, on a cream (#F1E7CF) background with green (#2E7D5B), sky blue (#8CC3E8) and mustard (#E0A93B). Stitched dashed border, fabric stitch texture. Arched text 'EARTH KEEPERS' at the top and Korean text '지구를 지켜라' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/el05.webp"
+   "img": "items/el05.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": true,
+    "clipped": false,
+    "ratioBefore": 0.9798,
+    "protrPxBefore": 3.5,
+    "note": "타원 보정 → 정원 (장단축 비 0.980)"
+   }
   },
   {
    "id": "el06",
@@ -740,7 +1001,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 텐트+나침반만 / 58mm: 모닥불·능선 유지",
    "prompt": "A circular embroidered scout patch badge, vintage wappen style. A cream canvas tent on khaki green (#5A5B2E), a compass rose and mountain ridge behind it, a small campfire in front, rust orange (#C25B2E) and deep green (#1F3D2E). Thick stitched border. Arched text 'SCOUT CLUB' at the top and Korean text '제1호 2026' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/el06.webp"
+   "img": "items/el06.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9956,
+    "protrPxBefore": 3.9,
+    "note": ""
+   }
   },
   {
    "id": "el07",
@@ -763,7 +1033,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 연필+궤적 1줄 / 58mm: 별·행성 유지",
    "prompt": "A cute flat illustration circular badge. A yellow pencil turned into a rocket ship with a red eraser thruster and a small round window, flying with a rainbow trail, small stars and a tiny planet around it, on a cream (#FFF3D6) background with yellow (#F6C945), coral (#F26B6B) and blue (#6BAED6). Thick rounded outlines. Arched text 'PENCIL POWER' at the top and Korean text '상상은 힘차게' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/el07.webp"
+   "img": "items/el07.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 0.9,
+    "note": ""
+   }
   },
   {
    "id": "el08",
@@ -785,7 +1064,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 숫자+연필만 / 58mm: 별·점선 링 유지",
    "prompt": "A minimalist single-line circular badge for a school class. Thin navy (#1B3A6B) line art on a warm cream circle (#F4EFE4): two crossed pencils, a big bold '3-2' number inside a thin circle in the center, a small star and a dotted ring, one orange accent dot (#E4572E). Arched Korean text '3학년 2반' at the top and 'OUR CLASS' at the bottom. Lots of clean negative space. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/el08.webp"
+   "img": "items/el08.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9996,
+    "protrPxBefore": 0.7,
+    "note": ""
+   }
   },
   {
    "id": "un01",
@@ -808,7 +1096,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 방패+책만 / 58mm: 별·리본 문구 유지",
    "prompt": "A classic college crest circular badge, engraved vintage style. A navy shield (#14284B) with a gold chevron (#D4A445) and an open cream book, three small gold stars above, laurel branches on both sides and a cream scroll ribbon at the bottom. Cream (#F3ECD9), burgundy accent (#7A1F2B), fine engraved line shading and gold outlines. Arched text 'NORTHFIELD COLLEGE' at the top and 'LUX ET LABOR 1889' on the bottom ribbon. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/un01.webp"
+   "img": "items/un01.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9994,
+    "protrPxBefore": 1.0,
+    "note": ""
+   }
   },
   {
    "id": "un02",
@@ -831,7 +1128,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 레터+바만 / 58mm: 체인스티치·아치 문구 유지",
    "prompt": "A varsity chenille letter patch circular badge. A big red chenille letter 'N' (#B3282D) with fluffy chain-stitch texture and two navy bars (#1B2A4A) on either side, on a cream felt circle (#F4EEE1) with gold stitched border (#D9A441). Arched embroidered text 'STATE UNIVERSITY' at the top and 'CLASS OF 2027' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/un02.webp"
+   "img": "items/un02.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": true,
+    "clipped": false,
+    "ratioBefore": 0.9824,
+    "protrPxBefore": 3.8,
+    "note": "타원 보정 → 정원 (장단축 비 0.982)"
+   }
   },
   {
    "id": "un03",
@@ -854,7 +1160,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 픽+번개만 / 58mm: 웨이브·별 유지",
    "prompt": "A glossy hard enamel pin badge design with metal outlines. A black (#141414) round pin with a hot pink (#FF2E7E) guitar pick in the center containing a cream lightning bolt (#F5F1E6), purple (#7B5CFF) sound waves on both sides and three tiny stars. Arched text 'INDIE ROCK SOCIETY' at the top and 'LIVE IN THE BASEMENT' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/un03.webp"
+   "img": "items/un03.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": true,
+    "clipped": true,
+    "ratioBefore": 0.9858,
+    "protrPxBefore": 7.0,
+    "note": "외곽 미세 돌출 정원 클립 보정 (7px)"
+   }
   },
   {
    "id": "un04",
@@ -876,7 +1191,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 조리개+카트리지 / 58mm: 필름 프레임 3칸 유지",
    "prompt": "A single-color ink stamp circular badge, black (#1C1C1C) ink on off-white paper (#F1ECE0), rough stamped ink texture. Double-ring frame; inside a 35mm film canister with a film strip flowing out with three frames, and a camera aperture iris on the right. Arched text 'PHOTOGRAPHY CLUB' at the top and '35MM EST. 1998' at the bottom in serif lettering. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/un04.webp"
+   "img": "items/un04.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9997,
+    "protrPxBefore": 1.3,
+    "note": ""
+   }
   },
   {
    "id": "un05",
@@ -899,7 +1223,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 책+등잔만 / 58mm: 월계관·라틴 리본 유지",
    "prompt": "A classic literary society crest circular badge, vintage engraved style. An oxblood shield (#5A1A22) with an open book and an oil lamp flame, laurel branches around and two cream ribbons (top and bottom). Parchment cream (#E9DCC0), gold (#C9993D), navy accent (#1F2A3B), fine engraved line shading. Arched text 'LITERARY SOCIETY' at the top and 'SAPERE AUDE' on the bottom ribbon. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/un05.webp"
+   "img": "items/un05.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 1.1,
+    "note": ""
+   }
   },
   {
    "id": "un06",
@@ -921,7 +1254,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 별+타이포만 / 58mm: 줄무늬·리본 유지",
    "prompt": "A bold retro varsity typographic circular badge. Navy (#12284A) background with large cream (#F4EEE1) arched lettering 'ATHLETIC DEPT.' on top, a big orange star (#F0822B) in the center with small horizontal bars on both sides, and a bottom ribbon reading 'CAMPUS PRIDE 1926'. White outer ring, high contrast flat vector. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/un06.webp"
+   "img": "items/un06.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9998,
+    "protrPxBefore": 0.8,
+    "note": ""
+   }
   },
   {
    "id": "un07",
@@ -944,7 +1286,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 아치+해만 / 58mm: 가로수·새 유지",
    "prompt": "A retro risograph print circular badge with visible grain and halftone texture, two-color ink: burgundy (#7A1F2B) and muted blue (#2E4A6B) with warm amber (#E9A23B) on cream paper (#F2E6CF). A university gate arch with a clock tower, a path between rows of trees leading inside, a sun and two tiny birds. Bold arched text 'CAMPUS DAYS' at the top and 'GOOD OLD DAYS' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/un07.webp"
+   "img": "items/un07.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9997,
+    "protrPxBefore": 1.1,
+    "note": ""
+   }
   },
   {
    "id": "un08",
@@ -967,7 +1318,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 학사모+졸업장만 / 58mm: 리본·월계잎 유지",
    "prompt": "A glossy hard enamel pin badge design with gold metal outlines. A black (#1B1B1F) round pin with a graduation cap and a cream diploma scroll tied with a burgundy ribbon (#7A1F2B), small gold laurel leaves on both sides and two tiny sparkles. Gold (#D9A441), cream (#F3E7D3). Arched text 'GRADUATE' at the top and 'CLASS OF 2026' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/un08.webp"
+   "img": "items/un08.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9978,
+    "protrPxBefore": 1.2,
+    "note": ""
+   }
   },
   {
    "id": "cl01",
@@ -989,7 +1349,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 신발+타이포만 / 58mm: 속도선·리본 유지",
    "prompt": "A bold newtro sporty typographic circular badge. Black (#101820) background with large cream (#F5F5F0) arched lettering 'RUN CLUB' on top, a neon lime (#C6FF3D) running shoe silhouette with three speed lines behind it, and a lime bottom ribbon reading 'SAT 6AM 5K'. High contrast, flat vector, crisp geometric shapes. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cl01.webp"
+   "img": "items/cl01.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9998,
+    "protrPxBefore": 0.9,
+    "note": ""
+   }
   },
   {
    "id": "cl02",
@@ -1012,7 +1381,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 주사위+미플 1개 / 58mm: 카드·말 유지",
    "prompt": "A cute flat sticker-style circular badge. A smiling dice with dots, two colorful meeple figures, two playing cards and a tiny horse token, arranged playfully on a cream (#FDF0D5) circle with coral (#E76F51), teal (#2A9D8F) and dark navy (#264653) accents. Thick rounded outlines. Arched text 'BOARD GAME CLUB' at the top and 'ROLL & PLAY' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cl02.webp"
+   "img": "items/cl02.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 0.4,
+    "note": ""
+   }
   },
   {
    "id": "cl03",
@@ -1034,7 +1412,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 릴+빔만 / 58mm: 티켓 리본·먼지 유지",
    "prompt": "A vintage cinema stamp style circular badge, two-color letterpress print: black (#191919) and bright red (#C8392B) on cream paper (#F1E9D8). A film reel projector on the left casting a beam of light with tiny stars and dust toward a ticket-shaped ribbon. Rough ink texture. Arched text 'FILM SOCIETY' at the top and 'NOW SHOWING 7PM' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cl03.webp"
+   "img": "items/cl03.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9989,
+    "protrPxBefore": 1.1,
+    "note": ""
+   }
   },
   {
    "id": "cl04",
@@ -1057,7 +1444,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 잔+김만 / 58mm: 원두·잎 유지",
    "prompt": "A circular embroidered coffee patch badge, vintage wappen style. A cream drip coffee cup with two curls of steam on deep brown (#4B3427), three coffee beans and a coffee leaf branch below, a small heart above. Cream (#F1E3CB), warm caramel (#C97B3D), forest green (#3F5B3A). Stitched dashed border, fabric stitch texture. Arched text 'COFFEE CLUB' at the top and 'BREW TOGETHER' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cl04.webp"
+   "img": "items/cl04.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9933,
+    "protrPxBefore": 2.9,
+    "note": ""
+   }
   },
   {
    "id": "cl05",
@@ -1080,7 +1476,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 크루아상+하트만 / 58mm: 거품기·밀 유지",
    "prompt": "A cute flat sticker-style circular badge. A big golden croissant, a whisk and a wheat stalk beside it, with two tiny hearts, on a warm cream (#FFF1DC) circle. Caramel (#E8A24A), butter yellow (#F2C14E), brown (#8B5E3C), thick rounded outlines. Arched text 'BAKING DAYS' at the top and 'SWEET & WARM' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cl05.webp"
+   "img": "items/cl05.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 1.0,
+    "note": ""
+   }
   },
   {
    "id": "cl06",
@@ -1103,7 +1508,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 기타+번개만 / 58mm: 음표·스피커 유지",
    "prompt": "A bold newtro sporty typographic circular badge. Black (#141414) background with a cream (#F5F1E6) electric guitar with red body (#E8452C) in the center, a yellow lightning bolt (#FFD23F) behind it, two small music notes and speaker grille patterns on the sides. Arched bold text 'GARAGE BAND' at the top and 'LOUD & PROUD' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cl06.webp"
+   "img": "items/cl06.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 0.9,
+    "note": ""
+   }
   },
   {
    "id": "cl07",
@@ -1125,7 +1539,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 손+하트만 / 58mm: 새싹·점 유지",
    "prompt": "A minimalist single-line circular badge in warm terracotta line art (#C25B3A) on a cream circle (#F4EFE4). Two cupped hands holding a heart with a small two-leaf sprout inside, three tiny dots above, thin double-ring border in deep teal (#2E5C55). Arched text 'VOLUNTEER CREW' at the top and 'BETTER TOGETHER' at the bottom in small spaced capitals. Generous negative space. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cl07.webp"
+   "img": "items/cl07.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9997,
+    "protrPxBefore": 0.8,
+    "note": ""
+   }
   },
   {
    "id": "cl08",
@@ -1148,7 +1571,16 @@ window.BADGE_DATA = {
    "fit": "44mm: 책더미+고양이만 / 58mm: 티컵·김 유지",
    "prompt": "A cozy cute flat illustration circular badge. A stack of three books in brown (#8C5A3C), terracotta (#D97A5A) and sage green (#6B8F71), with a round-faced cat wearing round glasses sitting on top and a steaming tea cup beside it, on a warm cream (#F6EBDD) background. Thick rounded outlines. Arched text 'BOOK CLUB' at the top and 'ONE MORE CHAPTER' at the bottom. Circular badge design, centered on a plain white background, isolated, no mockup, no pin, no watermark, crisp clean vector edges, high detail.",
    "author": "피클",
-   "img": "items/cl08.webp"
+   "img": "items/cl08.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 0.5,
+    "note": ""
+   }
   },
   {
    "id": "jk01",
@@ -1173,7 +1605,16 @@ window.BADGE_DATA = {
    "prompt": "Circular embroidered patch design for a 58mm pin badge, vintage 1970s hiking club style. Three layered mountain peaks with a burnt orange rising sun and pine tree silhouettes in the foreground. Thick overlock stitched border, woven twill fabric texture, forest green, burnt orange, off-white, and dark wood palette. Arched bold vintage serif text on top reading \"SUMMIT CHASER\" and bottom reading \"ELEV. 1,915M\". Flat lay, studio lighting, isolated on white background, no drop shadow.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk01.webp"
+   "img": "items/jk01.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": true,
+    "clipped": false,
+    "ratioBefore": 0.977,
+    "protrPxBefore": 3.3,
+    "note": "타원 보정 → 정원 (장단축 비 0.977)"
+   }
   },
   {
    "id": "jk02",
@@ -1197,7 +1638,16 @@ window.BADGE_DATA = {
    "prompt": "Minimalist circular 44mm matte button badge design, modern gorpcore aesthetic. Intricate topographic contour lines radiating across a matte black background in sand beige thin line art. A delicate geometric compass needle and summit triangle symbol in the center. Clean micro-typography arched around the rim reading \"37°39'N 126°58'E\" and \"TRAIL & TOPOGRAPHY\". Flat 2D vector style, crisp edges, isolated on white.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk02.webp"
+   "img": "items/jk02.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 0.9,
+    "note": ""
+   }
   },
   {
    "id": "jk03",
@@ -1221,7 +1671,16 @@ window.BADGE_DATA = {
    "prompt": "Circular button badge design styled like an analog rubber ink stamp from a mountain shelter. Slightly distressed stamp red and charcoal ink on a warm cream paper texture background. Central woodcut illustration of a cozy gable-roof mountain cabin with chimney smoke and hiking boots. Double ring border with arched stamped typography \"MOUNTAIN HUT CHECKPOINT\" and \"NO. 04\". Isolated flat graphic.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk03.webp"
+   "img": "items/jk03.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9954,
+    "protrPxBefore": 0.9,
+    "note": ""
+   }
   },
   {
    "id": "jk04",
@@ -1245,7 +1704,16 @@ window.BADGE_DATA = {
    "prompt": "Circular 44mm pin button design, 90s retro sporty graphic style for trail running. Cobalt blue background with acid lime halftone dot gradient. Bold italic condensed typography \"PEAK\" centered with a sharp lightning-like mountain ridge slicing through it. Arched white text reading \"RUN THE RIDGE\" on top and \"HIGH ALTITUDE CLUB\" below. High contrast, energetic, vector graphic.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk04.webp"
+   "img": "items/jk04.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9981,
+    "protrPxBefore": 1.5,
+    "note": ""
+   }
   },
   {
    "id": "jk05",
@@ -1270,7 +1738,16 @@ window.BADGE_DATA = {
    "prompt": "Cute flat vector sticker-style circular badge design. A cheerful little dog wearing a mustard knit beanie and a teal hiking backpack, standing proudly on a summit rock. Thick deep navy outlines, warm peach sunset sky background with tiny floating stars and wildflowers. Arched playful rounded typography \"SLOW & STEADY\" and \"HAPPY HIKER\". Bright, charming, isolated.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk05.webp"
+   "img": "items/jk05.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9998,
+    "protrPxBefore": 0.7,
+    "note": ""
+   }
   },
   {
    "id": "jk06",
@@ -1295,7 +1772,16 @@ window.BADGE_DATA = {
    "prompt": "Circular embroidered patch badge design for camping. Deep midnight navy sky filled with tiny stitched stars. Center features a glowing campfire with ember gold and fire red layered threads in front of a silhouette A-frame tent and pine trees. Thick gold overlock stitched edge. Arched vintage text \"UNDER THE STARS\" and \"CAMPFIRE STORIES\". Tactile thread texture.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk06.webp"
+   "img": "items/jk06.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": true,
+    "clipped": false,
+    "ratioBefore": 0.9831,
+    "protrPxBefore": 3.8,
+    "note": "타원 보정 → 정원 (장단축 비 0.983)"
+   }
   },
   {
    "id": "jk07",
@@ -1319,7 +1805,16 @@ window.BADGE_DATA = {
    "prompt": "Minimalist monoline circular badge design on an oatmeal paper background. Espresso brown single-weight line art of an enamel camping kettle pouring into a coffee dripper, with the rising steam curving into the shape of mountain peaks. Delicate arched sans-serif typography reading \"CAMP COFFEE CLUB\" and \"BREWED IN THE WILD\". Clean modern outdoor aesthetic.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk07.webp"
+   "img": "items/jk07.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9997,
+    "protrPxBefore": 0.8,
+    "note": ""
+   }
   },
   {
    "id": "jk08",
@@ -1343,7 +1838,16 @@ window.BADGE_DATA = {
    "prompt": "Circular badge design in 2-color risograph print style. Vintage cream paper background with emerald green and coral red ink slightly misregistered for overlap effects. Central heraldic shield crest containing crossed camping axes, a vintage lantern, and a crescent moon. Heavy grain and halftone dots. Arched classic block text \"WOODLAND OUTFITTERS\" and \"OUTDOOR SOCIETY\".",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk08.webp"
+   "img": "items/jk08.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9993,
+    "protrPxBefore": 1.0,
+    "note": ""
+   }
   },
   {
    "id": "jk09",
@@ -1368,7 +1872,16 @@ window.BADGE_DATA = {
    "prompt": "Cute flat illustration circular badge with a terracotta gingham checkered border. In the center, a smiling marshmallow on a roasting stick, slightly toasted brown on top with melting drips, floating over a tiny stylized campfire. Playful slate blue typography arched reading \"STAY TOASTY\" and \"S'MORES LOVER\". Clean sticker aesthetic, warm cozy colors.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk09.webp"
+   "img": "items/jk09.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9996,
+    "protrPxBefore": 1.3,
+    "note": ""
+   }
   },
   {
    "id": "jk10",
@@ -1393,7 +1906,16 @@ window.BADGE_DATA = {
    "prompt": "Circular button badge illustrated to mimic a hard enamel pin with dark metallic divider lines separating flat glossy color fills. A classic retro camper van driving along a winding coastal road toward a layered sunset in yellow, orange, and sky blue. Arched enamel-style metallic text \"ROAM FREE\" and \"VANLIFE EXPEDITION\". Crisp vector graphic.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk10.webp"
+   "img": "items/jk10.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": true,
+    "clipped": false,
+    "ratioBefore": 0.9898,
+    "protrPxBefore": 1.0,
+    "note": "타원 보정 → 정원 (장단축 비 0.990)"
+   }
   },
   {
    "id": "jk11",
@@ -1418,7 +1940,16 @@ window.BADGE_DATA = {
    "prompt": "Charming flat vector illustration circular badge for kindergarten kids. A cute smiling little astronaut waving from a small rocket flying past a yellow crescent moon and pastel ringed planet. Deep space blue background sprinkled with mint and yellow stars. Rounded friendly typography \"DREAM BIG\" and \"LITTLE EXPLORER\". Safe, joyful, high-clarity children's product design.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk11.webp"
+   "img": "items/jk11.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 1.1,
+    "note": ""
+   }
   },
   {
    "id": "jk12",
@@ -1443,7 +1974,16 @@ window.BADGE_DATA = {
    "prompt": "Circular kids badge design with playful oil pastel and crayon brush textures. A cheerful smiling sun drawn in tangerine and soft yellow surrounded by fluffy mint clouds on a white paper-grain background. Scalloped polka-dot inner border. Hand-lettered friendly arched text \"SUNSHINE CLASS\" and \"PLAY · LEARN · GROW\". Warm, handmade feel.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk12.webp"
+   "img": "items/jk12.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9985,
+    "protrPxBefore": 1.2,
+    "note": ""
+   }
   },
   {
    "id": "jk13",
@@ -1468,7 +2008,16 @@ window.BADGE_DATA = {
    "prompt": "Circular embroidered felt patch style badge for young children. Soft cream felt background with a cute olive green baby brontosaurus dino holding a tiny leaf, crafted with visible satin stitch embroidery textures. Caramel and earth orange border ring. Arched stitched typography \"TINY DINO CREW\" and \"ROAR & SMILE\". Scandinavian nursery aesthetic.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk13.webp"
+   "img": "items/jk13.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9989,
+    "protrPxBefore": 1.5,
+    "note": ""
+   }
   },
   {
    "id": "jk14",
@@ -1493,7 +2042,16 @@ window.BADGE_DATA = {
    "prompt": "Storybook illustration style circular badge for kindergarten. A sweet little squirrel holding an acorn sitting on a tiny red gingham picnic blanket against a sage mint forest backdrop. Soft dark brown outlines, butter cream sky, falling autumn leaves. Gentle rounded typography \"FOREST FRIENDS\" and \"KINDERGARTEN PICNIC\".",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk14.webp"
+   "img": "items/jk14.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 1.2,
+    "note": ""
+   }
   },
   {
    "id": "jk15",
@@ -1517,7 +2075,16 @@ window.BADGE_DATA = {
    "prompt": "Classic preppy circular crest badge for a kindergarten uniform. Deep navy background with gold laurel wreaths framing a central shield featuring a small open picture book and a glowing star. Ivory double pinstripe border. Classic serif arched text \"LITTLE SCHOLARS\" and \"EST. 2026\". Refined, balanced, prestigious look.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk15.webp"
+   "img": "items/jk15.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9979,
+    "protrPxBefore": 1.2,
+    "note": ""
+   }
   },
   {
    "id": "jk16",
@@ -1542,7 +2109,16 @@ window.BADGE_DATA = {
    "prompt": "Vibrant retro circular badge design for elementary school. Bold school bus yellow and deep navy color scheme. Center features a crisp graphic of a classic front-view yellow school bus above a black and white checkerboard banner. Energetic 3D shadow typography reading \"READY FOR SCHOOL\" and \"ELEMENTARY CREW\". Fun teen-pop sticker vibe.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk16.webp"
+   "img": "items/jk16.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9996,
+    "protrPxBefore": 1.0,
+    "note": ""
+   }
   },
   {
    "id": "jk17",
@@ -1566,7 +2142,16 @@ window.BADGE_DATA = {
    "prompt": "Vintage risograph circular badge for an elementary school reading club. Burgundy red and dusty blue ink on warm parchment paper background. Central engraved-style illustration of a cute owl wearing round glasses perched on a stack of hardcover books. Subtle halftone grain. Arched classic serif text \"READING CHAMPION\" and \"BOOKWORM SOCIETY\".",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk17.webp"
+   "img": "items/jk17.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9997,
+    "protrPxBefore": 1.1,
+    "note": ""
+   }
   },
   {
    "id": "jk18",
@@ -1591,7 +2176,16 @@ window.BADGE_DATA = {
    "prompt": "Circular embroidered patch badge for an elementary school field day sports event. Field green stitched background with a bold trophy yellow cup centered over diagonal white running track stripes. Heavy black zigzag stitched rim. Bold athletic block arched text \"FIELD DAY\" and \"TEAM SPIRIT · 2026\". Classic varsity patch feel.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk18.webp"
+   "img": "items/jk18.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9973,
+    "protrPxBefore": 3.0,
+    "note": ""
+   }
   },
   {
    "id": "jk19",
@@ -1616,7 +2210,16 @@ window.BADGE_DATA = {
    "prompt": "Circular badge styled like a glossy hard enamel pin with silver metallic outlines. Royal purple background featuring an Erlenmeyer flask bubbling with electric cyan and neon pink liquid, tiny geometric sparkles, and an orbiting atom ring. Arched crisp sans-serif text \"JUNIOR SCIENTIST\" and \"CURIOSITY LAB\". Modern STEM aesthetic.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk19.webp"
+   "img": "items/jk19.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": true,
+    "clipped": true,
+    "ratioBefore": 0.9811,
+    "protrPxBefore": 4.5,
+    "note": "외곽 미세 돌출 정원 클립 보정 (4px)"
+   }
   },
   {
    "id": "jk20",
@@ -1641,7 +2244,16 @@ window.BADGE_DATA = {
    "prompt": "Cute kawaii flat sticker circular badge for kids. Pastel pink subtle grid background. In the center, two crossed pastel colored pencils with a winking heart-shaped eraser mascot. Soft mauve thick outlines and tiny floating sparkles. Playful arched bubble text \"GOOD VIBES ONLY\" and \"CREATIVE KIDS\". Clean, sweet stationery aesthetic.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk20.webp"
+   "img": "items/jk20.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9994,
+    "protrPxBefore": 1.1,
+    "note": ""
+   }
   },
   {
    "id": "jk21",
@@ -1665,7 +2277,16 @@ window.BADGE_DATA = {
    "prompt": "Classic fictional Ivy League circular university crest badge. Deep ivy green and antique gold on a textured cream parchment background. Central heraldic shield containing a torch, an open book, and three small stars, flanked by detailed laurel wreaths. Prestigious serif arched text \"ALPINE UNIVERSITY\" and \"EST. 1926\". Vintage collegiate aesthetic, no real school logos.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk21.webp"
+   "img": "items/jk21.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9997,
+    "protrPxBefore": 1.0,
+    "note": ""
+   }
   },
   {
    "id": "jk22",
@@ -1689,7 +2310,16 @@ window.BADGE_DATA = {
    "prompt": "Circular vintage collegiate embroidered patch badge. Crimson red background with off-white thick chenille-style varsity letter \"N\" centered over a navy mini pennant flag. Stitched double border ring. Classic block arched text \"NORTHWOOD COLLEGE\" and \"CAMPUS ATHLETICS\". Tactile fabric thread texture, 1980s American campus vibe.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk22.webp"
+   "img": "items/jk22.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.998,
+    "protrPxBefore": 3.0,
+    "note": ""
+   }
   },
   {
    "id": "jk23",
@@ -1713,7 +2343,16 @@ window.BADGE_DATA = {
    "prompt": "Minimalist architectural circular badge design. Deep midnight blue background featuring fine brass gold line art of a classic gothic university arched window and clock tower silhouette with a delicate crescent moon. Clean modern serif typography arched in silver white reading \"SOLSTICE ACADEMY\" and \"FACULTY OF ARTS\". Elegant, understated.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk23.webp"
+   "img": "items/jk23.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9996,
+    "protrPxBefore": 0.7,
+    "note": ""
+   }
   },
   {
    "id": "jk24",
@@ -1737,7 +2376,16 @@ window.BADGE_DATA = {
    "prompt": "Energetic circular varsity sports badge design. Royal blue background with white diagonal stripes and a bold gold outlined number \"94\" behind a sleek geometric bird wing emblem. Arched athletic typography reading \"BLUEJAY PRIDE\" and \"CLASS OF 2026\". Y2K collegiate merchandise style, vibrant vector.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk24.webp"
+   "img": "items/jk24.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 1.0,
+    "note": ""
+   }
   },
   {
    "id": "jk25",
@@ -1761,7 +2409,16 @@ window.BADGE_DATA = {
    "prompt": "Circular vintage seal stamp badge design. Textured warm beige paper background with dark brown and moss green distressed ink. Detailed botanical ink illustration of aspen leaves in the center inside an ornate double circular border. Arched classic serif text \"ASPEN STATE\" and \"BOTANICAL ARCHIVE\". Academic antique archive feel.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk25.webp"
+   "img": "items/jk25.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9986,
+    "protrPxBefore": 1.0,
+    "note": ""
+   }
   },
   {
    "id": "jk26",
@@ -1785,7 +2442,16 @@ window.BADGE_DATA = {
    "prompt": "Minimalist circular badge for a 35mm analog film photography club. Matte camera black background featuring a crisp white line art camera aperture shutter in the center with one tiny red exposure dot. Inner border designed with subtle film sprocket holes. Clean condensed arched typography \"35MM FILM SOCIETY\" and \"DEVELOP & CAPTURE\".",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk26.webp"
+   "img": "items/jk26.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9999,
+    "protrPxBefore": 0.7,
+    "note": ""
+   }
   },
   {
    "id": "jk27",
@@ -1810,7 +2476,16 @@ window.BADGE_DATA = {
    "prompt": "Circular button badge cleverly designed to look like a real black vinyl LP record with subtle concentric grooves and glossy diagonal light reflections. Center record label in vibrant coral orange and lemon yellow with bold retro typography reading \"MIDNIGHT SPIN\" and \"SIDE A · 33 1/3 RPM\". High-impact music club merchandise.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk27.webp"
+   "img": "items/jk27.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9995,
+    "protrPxBefore": 0.9,
+    "note": ""
+   }
   },
   {
    "id": "jk28",
@@ -1835,7 +2510,16 @@ window.BADGE_DATA = {
    "prompt": "Artistic circular badge for an urban sketching and watercolor club. Textured cold-press paper background with soft washes of ochre and terracotta watercolor paint. Center features a crisp deep teal ink illustration of a vintage fountain pen nib resting over a tiny ink bottle. Arched hand-drawn serif text \"URBAN SKETCHERS\" and \"INK & WATERCOLOR\".",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk28.webp"
+   "img": "items/jk28.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": true,
+    "clipped": true,
+    "ratioBefore": 0.9777,
+    "protrPxBefore": 22.6,
+    "note": "외곽 미세 돌출 정원 클립 보정 (23px)"
+   }
   },
   {
    "id": "jk29",
@@ -1860,7 +2544,16 @@ window.BADGE_DATA = {
    "prompt": "Trendy circular embroidered patch badge for an urban running crew. Dark slate woven background featuring a stitched winged vintage running sneaker in off-white and dusty rose thread. Thick mauve overlock border. Bold retro sans-serif arched text \"CITY RUNNERS\" and \"RUN TOGETHER\". Chic athletic club aesthetic.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk29.webp"
+   "img": "items/jk29.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9979,
+    "protrPxBefore": 2.8,
+    "note": ""
+   }
   },
   {
    "id": "jk30",
@@ -1884,7 +2577,34 @@ window.BADGE_DATA = {
    "prompt": "Mystical circular badge in vintage risograph print style for an astronomy club. Deep indigo night sky with grainy star gold ink printing an intricate astrolabe ring, a silhouette of a brass telescope, and connected constellation lines. Arched delicate serif typography \"STARGAZERS SOCIETY\" and \"LOOK UP · KEEP WONDERING\". Celestial antique map feel.",
    "author": "지과장",
    "render": "피클",
-   "img": "items/jk30.webp"
+   "img": "items/jk30.webp",
+   "norm": {
+    "diameter": 960,
+    "radius": 480,
+    "ellipseFixed": false,
+    "clipped": false,
+    "ratioBefore": 0.9998,
+    "protrPxBefore": 1.2,
+    "note": ""
+   }
   }
- ]
+ ],
+ "title": "핀 배지 스튜디오",
+ "standard": {
+  "canvas": 1024,
+  "diameter": 960,
+  "radius": 480,
+  "guideInsetPct": 3.125,
+  "checked": 78,
+  "ellipseFixed": 9,
+  "clipped": 6,
+  "ribbonClipped": 3,
+  "ribbonIds": [
+   "mt07",
+   "el01",
+   "el02"
+  ],
+  "normalizedAt": "2026-12-25",
+  "how": "원본 1024 PNG → 그림자 제외 배지 마스크 → 타원 피팅(중심·장단축·각도) → r=480 정원 아핀 보정 → 안티에일리어싱 정원 클립(원 밖 완전 투명)"
+ }
 };
