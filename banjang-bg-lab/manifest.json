@@ -1,7 +1,7 @@
 {
-  "name": "글반장 배경 랩",
-  "short_name": "배경 랩",
-  "description": "글반장 문장 수집 2:3 배경 이미지 자체 생성 · 톤 앤 매너 기준 · 피클 1차 샘플 10장 · AI 팀 진행 보드",
+  "name": "글반장 배경 이미지",
+  "short_name": "배경 이미지",
+  "description": "글반장 문장 수집 2:3 배경 이미지 누적 아카이브 · 핀터레스트형 스크롤 갤러리 · 태그·설명 검색 · 상단 35% 텍스트 여백 미리보기",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F4F6F8",

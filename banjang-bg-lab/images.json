@@ -1,0 +1,1105 @@
+{
+ "schema": 2,
+ "title": "글반장 배경 이미지",
+ "updated": "2026-12-25",
+ "ratio": "2:3",
+ "size": "1080×1620",
+ "webSize": "720×1080 WebP",
+ "driveFolder": "https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis",
+ "tagGroups": [
+  {
+   "key": "mood",
+   "label": "분위기"
+  },
+  {
+   "key": "color",
+   "label": "색감"
+  },
+  {
+   "key": "time",
+   "label": "시간대"
+  },
+  {
+   "key": "place",
+   "label": "장소"
+  },
+  {
+   "key": "subject",
+   "label": "인물·소재"
+  },
+  {
+   "key": "season",
+   "label": "계절"
+  },
+  {
+   "key": "style",
+   "label": "스타일"
+  }
+ ],
+ "groupLabels": {
+  "nature": "자연·빛",
+  "window": "창가·실내",
+  "city": "도시·건축",
+  "season": "계절·하늘·바다",
+  "people": "조용한 인물 스냅",
+  "illustration": "일러스트·수채화",
+  "still": "미니멀 정물"
+ },
+ "howto": [
+  "1) 원본(1080×1620)을 드라이브 20 AI 에이전트 > 글반장_배경이미지에 업로드 — 파일명 피클_3차_NN_슬러그.jpg (지과장·뮤대리는 AI명_3차_NN_슬러그.jpg)",
+  "2) 사이트용 img/bg_NN.webp (720×1080, WebP) 추가",
+  "3) 이 파일(images.json) images 배열 끝에 항목 하나 추가 — id·no·ai·round·group·title·desc·tags·img·file·driveId·prompt·topHex·textColor·std·edge·added",
+  "4) 커밋·푸시하면 갤러리·검색·태그 필터·누적 현황이 자동 반영됨 (코드 수정 불필요)"
+ ],
+ "images": [
+  {
+   "id": "bg01",
+   "no": 1,
+   "ai": "피클",
+   "round": "1차",
+   "group": "nature",
+   "title": "강가 해 질 녘 · 뒷모습",
+   "desc": "노을 진 강가에 뒷모습으로 서 있는 작은 사람. 상단 55%가 하늘 그라데이션.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "저채도",
+     "웜톤"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "강가"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "물결"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_01.webp",
+   "file": "피클_2026-12-24_글반장배경_01.png",
+   "driveId": "1C7eXnTsz4KWFr0qnKl3m0rxovZe2d14O",
+   "prompt": "Vertical 2:3 portrait photo. A lone Korean person seen from far behind, small in the lower-right third, standing at the edge of a calm river bank at dusk in a dark coat, silhouette against a soft gradient sky that fills the upper 40% of the frame (pale slate blue fading to muted peach and amber near the horizon). Reeds along the bottom edge, still water reflection. 35mm film photograph, natural available light, muted desaturated teal and warm peach palette, fine film grain, candid documentary feel, soft matte contrast, no HDR, no neon, no glossy sheen, no heavy bokeh. Upper 35-40% clean and uncluttered. No text, no letters, no logos, no watermark.",
+   "topHex": "#949FA8",
+   "textColor": "dark",
+   "std": 22.4,
+   "edge": 2.1,
+   "added": "2026-12-24",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg02",
+   "no": 2,
+   "ai": "피클",
+   "round": "1차",
+   "group": "nature",
+   "title": "안개 낀 아침 숲길 · 작은 뒷모습",
+   "desc": "짙은 안개 숲길, 아주 작은 뒷모습이 걷고 있는 원경. 상단은 옅은 회녹색 안개 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "몽환적"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "숲"
+    ],
+    "subject": [
+     "뒷모습",
+     "안개",
+     "실루엣"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_02.webp",
+   "file": "피클_2026-12-24_글반장배경_02.png",
+   "driveId": "1w1q4r3vMy_9I-ikKh6WcwtVKetRhG0wj",
+   "prompt": "A quiet misty forest path in early morning, soft fog drifting through tall trees, pale grey-green haze filling the top 40% of the frame as clean negative space. A tiny distant figure seen from behind walking away along the path in the lower third, wearing a muted olive jacket. Overcast diffused light, muted desaturated sage green and cool grey palette, low contrast matte finish. 35mm film photograph, natural available light, fine film grain, candid documentary feel, no HDR, no neon, no glossy sheen, no heavy bokeh. Vertical 2:3 portrait. Upper 35-40% clean, uncluttered, low-detail negative space. Absolutely no text, no letters, no logos, no watermarks.",
+   "topHex": "#C5CEC6",
+   "textColor": "dark",
+   "std": 12.6,
+   "edge": 4.28,
+   "added": "2026-12-24",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg03",
+   "no": 3,
+   "ai": "피클",
+   "round": "1차",
+   "group": "window",
+   "title": "비 오는 창가 · 머그컵을 쥔 두 손",
+   "desc": "비 내리는 카페 창가, 따뜻한 세라믹 컵을 감싼 한국인 여성의 두 손(얼굴 없음). 상단은 흐린 창.",
+   "tags": {
+    "mood": [
+     "포근한",
+     "차분한"
+    ],
+    "color": [
+     "저채도",
+     "웜톤"
+    ],
+    "time": [
+     "흐린날"
+    ],
+    "place": [
+     "창가",
+     "카페",
+     "실내"
+    ],
+    "subject": [
+     "손",
+     "머그컵",
+     "빗방울",
+     "창문"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_03.webp",
+   "file": "피클_2026-12-24_글반장배경_03.png",
+   "driveId": "1VqWjjwEIhAp9r5vW8dgz1xQzwGGxbn-c",
+   "prompt": "Close-up of a Korean woman's hands wrapped around a warm ceramic cup on a wooden cafe table beside a rainy window; only her hands, knit sleeve, cup and the table edge appear in the lower half, no face visible. Upper 40% is a clean pale overcast window glass with soft raindrops and a softly blurred grey exterior. Natural window light, warm beige and muted grey palette, calm and intimate. 35mm film photograph, muted desaturated palette, fine film grain, candid documentary feel, soft matte contrast, no HDR, no neon, no glossy sheen, no heavy bokeh. Vertical 2:3 portrait. Upper 35-40% clean, low-detail negative space. No text, no letters, no logos, no watermarks.",
+   "topHex": "#D9DADC",
+   "textColor": "dark",
+   "std": 22.7,
+   "edge": 3.27,
+   "added": "2026-12-24",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg04",
+   "no": 4,
+   "ai": "피클",
+   "round": "1차",
+   "group": "still",
+   "title": "빈 노트와 펜 · 플랫레이",
+   "desc": "따뜻한 오프화이트 종이 위 빈 스프링 노트와 펜. 상단 45%가 완전한 빈 종이 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "차분한"
+    ],
+    "color": [
+     "뉴트럴",
+     "웜톤"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "실내"
+    ],
+    "subject": [
+     "노트",
+     "책상"
+    ],
+    "season": [],
+    "style": [
+     "미니멀",
+     "에디토리얼",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_04.webp",
+   "file": "피클_2026-12-24_글반장배경_04.png",
+   "driveId": "13MjPcNB4VBtisf0vJ2n_0zBnPCuqC2CK",
+   "prompt": "Minimal flat-lay still life on a warm off-white textured paper surface: a plain blank spiral notebook and a simple pen lying in the lower third, soft directional daylight from the left casting a subtle shadow. Upper 45% is completely empty pale paper as clean negative space. Muted cream and soft grey palette, calm editorial still life. 35mm film photograph, natural available light, fine film grain, soft matte contrast, no HDR, no neon, no glossy sheen. Vertical 2:3 portrait. No text, no letters, no writing on the notebook, no logos, no watermarks.",
+   "topHex": "#D8D4CB",
+   "textColor": "dark",
+   "std": 12.6,
+   "edge": 3.01,
+   "added": "2026-12-24",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg05",
+   "no": 5,
+   "ai": "피클",
+   "round": "1차",
+   "group": "city",
+   "title": "비 온 뒤 저녁 골목 · 뒷모습",
+   "desc": "비 온 뒤 젖은 서울 골목, 가로등 불빛을 받으며 걸어가는 뒷모습. 상단 40%는 슬레이트빛 하늘.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "차분한"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤"
+    ],
+    "time": [
+     "저녁"
+    ],
+    "place": [
+     "골목",
+     "도시"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_05.webp",
+   "file": "피클_2026-12-24_글반장배경_05.png",
+   "driveId": "1NVZ1L-zQtNuBsWbC4RWx3-LGTuLnAk0U",
+   "prompt": "A quiet Seoul back alley just after rain at dusk, wet asphalt reflecting soft warm streetlight; a lone Korean man seen from behind walking away, small in the lower third, dark jacket. The upper 40% is a clean, soft, low-detail slate-blue evening sky above a muted upper wall. Muted cool blue-grey with a touch of warm amber, candid street snapshot, no neon signs, no readable signage. 35mm film photograph, natural low light, fine film grain, soft matte contrast, no HDR, no neon, no heavy bokeh. Vertical 2:3 portrait. Upper 35-40% clean, uncluttered. No text, no letters, no logos, no watermarks.",
+   "topHex": "#849EB5",
+   "textColor": "dark",
+   "std": 6.9,
+   "edge": 1.62,
+   "added": "2026-12-24",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg06",
+   "no": 6,
+   "ai": "피클",
+   "round": "1차",
+   "group": "city",
+   "title": "콘크리트 벽과 좁은 창",
+   "desc": "여백 있는 미니멀 건축. 옅은 콘크리트 벽과 오른쪽 좁은 창, 아래로 떨어지는 햇빛 그림자.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "차분한"
+    ],
+    "color": [
+     "뉴트럴",
+     "저채도"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "도시",
+     "실내"
+    ],
+    "subject": [
+     "창문",
+     "그림자"
+    ],
+    "season": [],
+    "style": [
+     "미니멀",
+     "자연광",
+     "에디토리얼"
+    ]
+   },
+   "img": "img/bg_06.webp",
+   "file": "피클_2026-12-24_글반장배경_06.png",
+   "driveId": "1v37jXf1QuQL0ETTyRXgwXaXMPDK35J7H",
+   "prompt": "Minimal architecture: a pale concrete wall with a tall narrow window on the right, a soft patch of daylight falling across the lower part of the wall, the faint shadow of a dry branch. Upper 40% is a quiet, evenly lit plain concrete surface as clean negative space. Muted warm grey and slate palette, calm architectural still, no people. 35mm film photograph, natural available light, fine film grain, soft matte contrast, no HDR, no neon, no glossy sheen. Vertical 2:3 portrait. Upper 35-40% clean, uncluttered. No text, no letters, no logos, no watermarks.",
+   "topHex": "#AFAFAA",
+   "textColor": "dark",
+   "std": 11.9,
+   "edge": 3.69,
+   "added": "2026-12-24",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg07",
+   "no": 7,
+   "ai": "피클",
+   "round": "1차",
+   "group": "season",
+   "title": "겨울 바다 · 작은 뒷모습",
+   "desc": "흐린 겨울 바다. 물가에 서 있는 아주 작은 뒷모습, 상단 55%는 옅은 회백색 하늘.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "고요한"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤"
+    ],
+    "time": [
+     "낮",
+     "흐린날"
+    ],
+    "place": [
+     "바다"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "물결"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_07.webp",
+   "file": "피클_2026-12-24_글반장배경_07.png",
+   "driveId": "1Dk2_OYZ8Qvt5XFpH-Fa5wuF--0WKDce9",
+   "prompt": "Winter sea under a pale overcast sky: soft grey-blue water with gentle small waves in the lower half, a single distant figure in a dark coat seen from behind standing at the waterline, very small near the bottom third. Upper 40% is a broad clean pale grey sky with faint cloud texture. Muted desaturated blue-grey palette, quiet and spacious. 35mm film photograph, natural available light, fine film grain, soft matte contrast, no HDR, no neon, no heavy bokeh. Vertical 2:3 portrait. Upper 35-40% clean, uncluttered. No text, no letters, no logos, no watermarks.",
+   "topHex": "#DBDCE4",
+   "textColor": "dark",
+   "std": 4.0,
+   "edge": 2.34,
+   "added": "2026-12-24",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg08",
+   "no": 8,
+   "ai": "피클",
+   "round": "1차",
+   "group": "people",
+   "title": "버스 창가 · 블루아워 뒷모습",
+   "desc": "해 질 녘 버스 창가에 앉은 한국인 승객의 뒷머리·어깨(얼굴 없음). 상단은 블루아워 창밖 하늘.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤"
+    ],
+    "time": [
+     "해질녘",
+     "저녁"
+    ],
+    "place": [
+     "버스",
+     "창가"
+    ],
+    "subject": [
+     "뒷모습",
+     "창문"
+    ],
+    "season": [],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_08.webp",
+   "file": "피클_2026-12-24_글반장배경_08.png",
+   "driveId": "10bJDhyMURowySkCqtkwcawajpL5lpgS2",
+   "prompt": "Quiet commuter moment: back view of a Korean person's head and shoulders, face not visible, sitting beside a bus window at dusk, seen from behind in the lower third; the upper 40% is the clean dusk sky through the bus window with a muted blue-hour gradient and a soft distant city line at the very horizon, no readable signage. Muted indigo and warm interior beige, natural low light. 35mm film photograph, fine film grain, candid documentary feel, soft matte contrast, no HDR, no neon, no heavy bokeh. Vertical 2:3 portrait. Upper 35-40% clean, low-detail negative space. No text, no letters, no logos, no watermarks.",
+   "topHex": "#525C6F",
+   "textColor": "light",
+   "std": 57.1,
+   "edge": 2.47,
+   "added": "2026-12-24",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg09",
+   "no": 9,
+   "ai": "피클",
+   "round": "1차",
+   "group": "illustration",
+   "title": "창턱에 앉아 책 읽는 뒷모습",
+   "desc": "담백한 수채화·잉크 일러스트. 창턱에 앉아 책을 읽는 뒷모습, 상단 55%는 흰 종이 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "포근한"
+    ],
+    "color": [
+     "저채도",
+     "뉴트럴"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "창가",
+     "실내"
+    ],
+    "subject": [
+     "뒷모습",
+     "책",
+     "창문"
+    ],
+    "season": [],
+    "style": [
+     "일러스트",
+     "수채화"
+    ]
+   },
+   "img": "img/bg_09.webp",
+   "file": "피클_2026-12-24_글반장배경_09.png",
+   "driveId": "19p45ZCvAtVo74qcfJQbfUP8_du1s22gF",
+   "prompt": "Gentle muted watercolor and ink illustration on textured white paper: a Korean person seen from behind sitting on a windowsill reading a book, small in the lower third, soft washes of slate blue, sage green and warm sand. The upper 40% is blank white paper with faint wash texture as clean negative space. Hand-painted texture, subtle paper grain, calm and restrained, no bright saturated colors. Hand-painted illustration, not a photograph; no text, no letters, no watermarks anywhere.",
+   "topHex": "#F4F4F1",
+   "textColor": "dark",
+   "std": 3.1,
+   "edge": 5.88,
+   "added": "2026-12-24",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg10",
+   "no": 10,
+   "ai": "피클",
+   "round": "1차",
+   "group": "still",
+   "title": "창가 유리병과 마른 가지",
+   "desc": "린넨 식탁 위 투명 유리병에 꽂힌 마른 가지. 상단 55%는 따뜻한 회백색 벽면 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "차분한"
+    ],
+    "color": [
+     "뉴트럴",
+     "웜톤"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "창가",
+     "실내"
+    ],
+    "subject": [
+     "나뭇가지",
+     "창문"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "미니멀",
+     "자연광",
+     "에디토리얼"
+    ]
+   },
+   "img": "img/bg_10.webp",
+   "file": "피클_2026-12-24_글반장배경_10.png",
+   "driveId": "1Cidyc3itE33XtJOE5EYd2EAnhYT9m20-",
+   "prompt": "Minimal still life: a clear glass vase holding a single dried branch standing on a pale linen-covered table near a window, in the lower half; soft window light casts a long gentle shadow. Upper 40% is a clean pale warm-grey wall as negative space. Muted sand, cream and sage palette, calm editorial feel. 35mm film photograph, natural available light, fine film grain, soft matte contrast, no HDR, no neon, no glossy sheen. Vertical 2:3 portrait. Upper 35-40% clean, uncluttered. No text, no letters, no logos, no watermarks.",
+   "topHex": "#8E8776",
+   "textColor": "light",
+   "std": 17.9,
+   "edge": 2.01,
+   "added": "2026-12-24",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg11",
+   "no": 11,
+   "ai": "피클",
+   "round": "2차",
+   "group": "window",
+   "title": "새벽 창가 · 김 오르는 머그컵",
+   "desc": "새벽 빛이 스며드는 낡은 나무 창턱 위, 김 오르는 머그컵 하나. 상단 45%는 안개 낀 창 유리 여백.",
+   "tags": {
+    "mood": [
+     "차분한",
+     "포근한"
+    ],
+    "color": [
+     "뉴트럴",
+     "저채도"
+    ],
+    "time": [
+     "새벽",
+     "아침"
+    ],
+    "place": [
+     "창가",
+     "실내"
+    ],
+    "subject": [
+     "머그컵",
+     "창문",
+     "커튼"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_11.webp",
+   "file": "피클_2차_11_새벽창가커피.jpg",
+   "driveId": "1xvJ0fUOriVh_JFo5fRft2mZLZmShuW80",
+   "prompt": "Vertical 2:3 portrait film photograph. Close-up still life: a simple ceramic mug of black coffee steaming gently on a weathered wooden windowsill at dawn, placed in the lower third of the frame. The upper 45 percent is a large clean pale window glass showing soft dawn fog and a faint pale blue-grey gradient, thin edge of a sheer curtain at the side. Natural soft morning light, muted cream, warm brown and cool grey palette, fine film grain, soft matte contrast, no HDR, no neon, no glossy sheen, no heavy bokeh. Upper 40 percent clean and low-detail negative space. No text, no letters, no logos, no watermarks.",
+   "topHex": "#D2D2D1",
+   "textColor": "dark",
+   "std": 22.6,
+   "edge": 5.28,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg12",
+   "no": 12,
+   "ai": "피클",
+   "round": "2차",
+   "group": "people",
+   "title": "퇴근길 지하철 · 손잡이와 창밖 노을",
+   "desc": "저녁 지하철 창가, 손잡이를 잡은 승객의 소매와 어깨(얼굴 없음). 상단 45%는 창밖 블루아워 하늘과 강 건너 도시 실루엣.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤"
+    ],
+    "time": [
+     "해질녘",
+     "저녁"
+    ],
+    "place": [
+     "지하철",
+     "창가",
+     "도시"
+    ],
+    "subject": [
+     "손",
+     "창문",
+     "실루엣"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_12.webp",
+   "file": "피클_2차_12_퇴근길지하철창.jpg",
+   "driveId": "193OGQbnJenRYfvKhCqd7HoK4fSEklY_o",
+   "prompt": "Vertical 2:3 portrait film photograph. Quiet evening commute inside a Seoul subway car: over-the-shoulder view from behind of a Korean commuter, back of shoulder and coat and a hand on a strap, face not visible, occupying the lower third of the frame. The upper 45 percent is the large subway window with a calm blue-hour sky gradient and a faint low city skyline silhouette, soft interior reflections. Muted navy, cool grey and warm interior beige. Natural low light, fine film grain, soft matte contrast, candid documentary feel, no HDR, no neon, no heavy bokeh. Upper 40 percent clean, low-detail negative space. No signage, no text, no letters, no logos, no watermarks.",
+   "topHex": "#5D6770",
+   "textColor": "light",
+   "std": 41.8,
+   "edge": 7.03,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg13",
+   "no": 13,
+   "ai": "피클",
+   "round": "2차",
+   "group": "window",
+   "title": "빗방울 맺힌 유리창 · 흐린 거리",
+   "desc": "흐린 날 창 유리에 맺힌 빗방울 클로즈업. 상단 55%는 옅은 회녹색 유리 여백, 아래로 흐릿한 거리와 작은 불빛.",
+   "tags": {
+    "mood": [
+     "차분한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤",
+     "뉴트럴"
+    ],
+    "time": [
+     "흐린날",
+     "낮"
+    ],
+    "place": [
+     "창가",
+     "도시"
+    ],
+    "subject": [
+     "빗방울",
+     "창문"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_13.webp",
+   "file": "피클_2차_13_빗방울맺힌유리.jpg",
+   "driveId": "1or-eYTT6c0xH0KBBlTYpMlCJ9yYMKCfM",
+   "prompt": "Vertical 2:3 portrait film photograph. Macro close-up of raindrops on a window glass in soft overcast daylight: the upper 55 percent is pale misty glass with scattered clear droplets and an out-of-focus grey-green exterior, the lower part holds a softly blurred city street with muted warm shop lights. No people. Cool grey and desaturated teal palette. Natural light, fine film grain, matte low contrast, no HDR, no neon, no heavy bokeh. Upper 45 percent clean and low-detail. No text, no letters, no logos, no watermarks.",
+   "topHex": "#C5D3D3",
+   "textColor": "dark",
+   "std": 6.3,
+   "edge": 5.63,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg14",
+   "no": 14,
+   "ai": "피클",
+   "round": "2차",
+   "group": "city",
+   "title": "비 오는 서울 골목 · 우산 쓴 뒷모습",
+   "desc": "가을비 내리는 오래된 주택가 골목, 우산을 쓴 뒷모습을 멀리 두고. 상단 40%는 잔뜩 흐린 하늘과 낮은 담장.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "고요한"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤"
+    ],
+    "time": [
+     "낮",
+     "흐린날"
+    ],
+    "place": [
+     "골목",
+     "도시"
+    ],
+    "subject": [
+     "뒷모습",
+     "우산",
+     "실루엣"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_14.webp",
+   "file": "피클_2차_14_비오는서울골목.jpg",
+   "driveId": "1-dad_5lgr47XTfwTNYX1NeqUdrOMUZTY",
+   "prompt": "Vertical 2:3 portrait film photograph. A narrow old residential alley in Seoul on a rainy afternoon, wet stone walls and low gates glistening; a lone Korean person holding a dark umbrella seen from behind walking away, small in the lower third of the frame. The upper 40 percent is a flat pale grey overcast sky and the tops of quiet walls, low detail. Muted slate, moss grey and warm stone palette. Natural overcast light, fine film grain, soft matte contrast, no readable signs, no HDR, no neon, no heavy bokeh. Upper 35 to 40 percent clean negative space. No text, no letters, no logos, no watermarks.",
+   "topHex": "#E3E3E9",
+   "textColor": "dark",
+   "std": 9.6,
+   "edge": 4.87,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg15",
+   "no": 15,
+   "ai": "피클",
+   "round": "2차",
+   "group": "window",
+   "title": "조용한 서재 · 스탠드와 펼친 책",
+   "desc": "밤의 서재, 펼친 책과 은은한 황동 스탠드, 머그컵. 상단 45%는 램프 빛이 번지는 깊은 회갈색 벽면 여백.",
+   "tags": {
+    "mood": [
+     "따뜻한",
+     "포근한",
+     "고요한"
+    ],
+    "color": [
+     "저채도",
+     "웜톤"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "서재",
+     "실내"
+    ],
+    "subject": [
+     "책",
+     "램프",
+     "머그컵",
+     "책상"
+    ],
+    "season": [],
+    "style": [
+     "35mm 필름",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_15.webp",
+   "file": "피클_2차_15_조용한서재책상.jpg",
+   "driveId": "1FBkGWhh9oJkCzVh8_Lj1kIosXIl3eQ9w",
+   "prompt": "Vertical 2:3 portrait film photograph. A quiet home study corner at night: a wooden desk with an open book, a small brass desk lamp glowing warm, and a ceramic cup in the lower half of the frame; the upper 45 percent is a clean deep warm grey plaster wall with a soft pool of lamplight fading upward. No people. Muted warm brown, amber and dark taupe palette, calm and intimate. Low natural lamplight, fine film grain, soft matte contrast, no HDR, no neon, no glossy sheen, no heavy bokeh. Upper 40 percent clean low-detail negative space. No text, no readable writing, no letters, no logos, no watermarks.",
+   "topHex": "#3E372B",
+   "textColor": "light",
+   "std": 21.6,
+   "edge": 5.9,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg16",
+   "no": 16,
+   "ai": "피클",
+   "round": "2차",
+   "group": "nature",
+   "title": "늦가을 소나무 숲길 · 작은 뒷모습",
+   "desc": "낮게 기운 햇살이 스며드는 소나무 숲길, 멀리 작은 뒷모습이 걷는다. 상단 45%는 옅은 황금빛 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "따뜻한"
+    ],
+    "color": [
+     "저채도",
+     "웜톤"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "숲"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_16.webp",
+   "file": "피클_2차_16_소나무숲길뒷모습.jpg",
+   "driveId": "1JC3Q2j6tbKsr9SsqlK3l-7-ZI4UPzFt2",
+   "prompt": "Vertical 2:3 portrait film photograph. A quiet dirt forest path on a late autumn afternoon, seen from a low angle looking ahead; the upper 45 percent of the frame is open pale hazy golden-grey sky above a low line of treetops, clean and uncluttered as negative space. Tall Korean pine trees and warm autumn foliage frame the middle and lower part, warm low sunlight slanting through the trunks, a small distant figure seen from behind walking away along the path in the lower third wearing a muted brown coat. Muted olive green, warm ochre and soft grey palette. Natural backlight, fine film grain, soft matte contrast, candid documentary feel, no HDR, no neon, no heavy bokeh. Upper 40 percent clean, low-detail negative space. No text, no letters, no logos, no watermarks.",
+   "topHex": "#A6A59D",
+   "textColor": "dark",
+   "std": 25.5,
+   "edge": 5.75,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg17",
+   "no": 17,
+   "ai": "피클",
+   "round": "2차",
+   "group": "nature",
+   "title": "노을 진 한강 · 빈 벤치와 긴 그림자",
+   "desc": "해 질 녘 한강변 산책로의 빈 나무 벤치와 길게 드리운 그림자. 상단 45%는 옅은 노을 하늘 그라데이션.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "저채도",
+     "웜톤"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "강가",
+     "도시"
+    ],
+    "subject": [
+     "벤치",
+     "그림자"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_17.webp",
+   "file": "피클_2차_17_노을한강빈벤치.jpg",
+   "driveId": "11TV0oIFEqnFsPVZ4OAG2YT04FvUhof0s",
+   "prompt": "Vertical 2:3 portrait film photograph. An empty wooden bench on a riverside park path in Seoul at sunset, seen from a slight side angle in the lower third of the frame, a long soft shadow stretching across the pavement; the upper 45 percent is a broad calm sunset sky gradient of pale slate blue fading to muted peach and amber over a quiet river horizon. No people. Muted, desaturated warm-cool palette. Natural available light, fine film grain, soft matte contrast, no HDR, no neon, no heavy bokeh. Upper 40 percent clean, low-detail negative space. No text, no letters, no logos, no watermarks.",
+   "topHex": "#9C9FA9",
+   "textColor": "dark",
+   "std": 20.6,
+   "edge": 4.73,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg18",
+   "no": 18,
+   "ai": "피클",
+   "round": "2차",
+   "group": "window",
+   "title": "오후 창가 빈 의자 · 벽면 그림자",
+   "desc": "오후 햇살이 드는 빈 방, 창가 곁 나무 의자 한 자루와 벽에 길게 진 그림자. 상단 45%는 크림빛 회벽 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "차분한"
+    ],
+    "color": [
+     "뉴트럴",
+     "웜톤"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "실내",
+     "창가"
+    ],
+    "subject": [
+     "의자",
+     "그림자",
+     "창문"
+    ],
+    "season": [],
+    "style": [
+     "미니멀",
+     "자연광",
+     "에디토리얼"
+    ]
+   },
+   "img": "img/bg_18.webp",
+   "file": "피클_2차_18_빈의자와그림자.jpg",
+   "driveId": "1eHq_wdOp-VFJGtcdx1mMbFc95hoSEHnV",
+   "prompt": "Vertical 2:3 portrait film photograph. Minimal interior: a single empty wooden chair beside a large window in late afternoon; the upper 45 percent is a plain warm off-white plaster wall crossed by a soft diagonal window-light shadow, and the chair with its long shadow sits in the lower half. No people. Muted cream, sand and soft grey-brown palette, calm editorial feel. Natural window light, fine film grain, soft matte contrast, no HDR, no neon, no glossy sheen, no heavy bokeh. Upper 40 percent clean, low-detail negative space. No text, no letters, no logos, no watermarks.",
+   "topHex": "#958C7D",
+   "textColor": "dark",
+   "std": 34.1,
+   "edge": 8.0,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg19",
+   "no": 19,
+   "ai": "피클",
+   "round": "2차",
+   "group": "season",
+   "title": "겨울 하늘 · 앙상한 나뭇가지",
+   "desc": "화면 왼쪽 아래에서 뻗어 오른 앙상한 나뭇가지와 넓은 겨울 하늘. 상단 55%가 옅은 회청색 하늘 여백.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "고요한"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤"
+    ],
+    "time": [
+     "낮",
+     "흐린날"
+    ],
+    "place": [],
+    "subject": [
+     "나뭇가지",
+     "실루엣"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_19.webp",
+   "file": "피클_2차_19_겨울나뭇가지하늘.jpg",
+   "driveId": "15v1OqnW1pNB2AOo-R-_FSYllpJ4gdBe1",
+   "prompt": "Vertical 2:3 portrait film photograph. Bare winter tree branches in fine dark silhouette rising from the lower left corner against a vast, pale, softly clouded winter sky that fills the upper 55 percent of the frame as clean negative space. No people, no buildings. Muted cool grey-blue and faint warm cream palette. Natural daylight, fine film grain, soft matte contrast, no HDR, no neon, no heavy bokeh. Upper 45 percent clean, uncluttered. No text, no letters, no logos, no watermarks.",
+   "topHex": "#A9AAAF",
+   "textColor": "dark",
+   "std": 15.4,
+   "edge": 6.24,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg20",
+   "no": 20,
+   "ai": "피클",
+   "round": "2차",
+   "group": "still",
+   "title": "손으로 든 노트 · 창가 책상",
+   "desc": "창가 나무 책상에서 펜을 든 두 손과 펼친 빈 노트(얼굴 없음). 상단 45%는 따뜻한 회백색 벽면 여백.",
+   "tags": {
+    "mood": [
+     "따뜻한",
+     "차분한"
+    ],
+    "color": [
+     "뉴트럴",
+     "웜톤"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "실내",
+     "창가"
+    ],
+    "subject": [
+     "손",
+     "노트"
+    ],
+    "season": [],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_20.webp",
+   "file": "피클_2차_20_손으로든노트.jpg",
+   "driveId": "1UVgxpir4NW1huHFgEeg6sUdO7T87trDr",
+   "prompt": "Vertical 2:3 portrait film photograph. Close-up of a Korean person with two hands holding a small plain open notebook and a pencil at a cafe table near a window, only the hands, knit sleeves and notebook appear in the lower half of the frame, no face, no readable writing. The upper 45 percent is a softly blurred pale warm-grey interior wall and window light, clean low detail. Natural window light from the side, muted cream, beige and soft brown palette. Fine film grain, soft matte contrast, no HDR, no neon, no heavy bokeh. Upper 40 percent clean, low-detail negative space. No text, no letters, no logos, no watermarks.",
+   "topHex": "#928B7C",
+   "textColor": "dark",
+   "std": 22.4,
+   "edge": 5.66,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg21",
+   "no": 21,
+   "ai": "피클",
+   "round": "2차",
+   "group": "city",
+   "title": "첫눈 내린 골목집 · 겨울 오후",
+   "desc": "눈송이 흩날리는 겨울 오후, 기와지붕에 눈이 얹힌 주택가 골목. 상단 45%는 옅은 회색 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤",
+     "뉴트럴"
+    ],
+    "time": [
+     "낮",
+     "흐린날"
+    ],
+    "place": [
+     "골목",
+     "도시"
+    ],
+    "subject": [
+     "눈"
+    ],
+    "season": [
+     "겨울",
+     "첫눈"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_21.webp",
+   "file": "피클_2차_21_첫눈내린골목집.jpg",
+   "driveId": "17niFhgDkcz13sWQrec4JXLz4G6vq1WIa",
+   "prompt": "Vertical 2:3 portrait film photograph. Early winter light snowfall on a quiet Korean residential street: a row of low houses and garden walls with a thin layer of snow and one faint warm window light, the upper 45 percent is a pale grey overcast sky with gentle falling snow. No people. Muted cool grey, soft white and a small warm amber accent. Natural overcast light, fine film grain, soft matte contrast, no HDR, no neon, no heavy bokeh. Upper 40 percent clean, uncluttered. No text, no letters, no logos, no watermarks.",
+   "topHex": "#E3E4E9",
+   "textColor": "dark",
+   "std": 8.4,
+   "edge": 5.22,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  },
+  {
+   "id": "bg22",
+   "no": 22,
+   "ai": "피클",
+   "round": "2차",
+   "group": "illustration",
+   "title": "수채화 · 비 오는 골목 우산 뒷모습",
+   "desc": "담백한 수채화·잉크 일러스트. 비 젖은 골목을 우산 쓰고 걸어가는 뒷모습. 상단 45%는 흰 종이 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "차분한"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤"
+    ],
+    "time": [
+     "낮",
+     "흐린날"
+    ],
+    "place": [
+     "골목",
+     "도시"
+    ],
+    "subject": [
+     "뒷모습",
+     "우산"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "일러스트",
+     "수채화"
+    ]
+   },
+   "img": "img/bg_22.webp",
+   "file": "피클_2차_22_수채화비오는골목.jpg",
+   "driveId": "1VGNQB4DjqKphK25DQs8wdE22g2-pbs3-",
+   "prompt": "Vertical 2:3 portrait watercolor and ink illustration on textured white paper: a small rain-soaked Korean alley with a lone umbrella figure seen from behind at the lower right, soft washes of slate blue, grey and warm ochre; the upper 45 percent is blank white paper with faint wash texture as clean negative space. Hand-painted texture, subtle paper grain, calm and restrained, no bright saturated colors. Hand-painted illustration, not a photograph. Upper 40 percent clean negative space. No text, no letters, no logos, no watermarks.",
+   "topHex": "#F5F4F0",
+   "textColor": "dark",
+   "std": 4.2,
+   "edge": 7.94,
+   "added": "2026-12-25",
+   "size": "1080×1620"
+  }
+ ]
+}
