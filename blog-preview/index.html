@@ -147,9 +147,17 @@ a{color:inherit}
   word-break:keep-all; overflow-wrap:anywhere;
 }
 .article > :first-child{margin-top:20px}
+.article ul.blist{margin:0 0 24px; padding-left:22px; font-size:18.5px; line-height:1.8; letter-spacing:-.005em; word-break:keep-all; overflow-wrap:anywhere}
+.article ul.blist li{margin:4px 0}
+.figph{margin:24px 0 30px; padding:13px 15px; border:1px dashed var(--line2); border-radius:12px; background:var(--surface2)}
+.figph .ph-h{display:block; font-size:14.5px; font-weight:700; color:var(--text); margin-bottom:5px; word-break:keep-all}
+.figph .ph-p{margin:0; font-size:13.5px; line-height:1.55; color:var(--muted); white-space:pre-wrap; word-break:break-word}
+.figph .ph-note{display:block; margin-top:6px; font-size:12px; color:var(--faint)}
 @media (max-width:640px){
   .article p{font-size:17.5px; line-height:1.88; margin-bottom:22px}
   .article h2{font-size:19.5px; margin-top:36px; padding-top:20px}
+  .article ul.blist{font-size:17px; line-height:1.8; margin-bottom:22px}
+  .figph{padding:11px 13px}
 }
 
 /* figures */
@@ -174,19 +182,36 @@ a{color:inherit}
 .compare{margin:14px 0 0; padding:14px 16px; border:1px solid var(--line2); border-radius:12px; background:var(--surface2)}
 .cmp-h{font-size:13.5px; font-weight:700; color:var(--muted); margin-bottom:8px}
 .cmp-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px}
-.cmp-slot{border:1px solid var(--line); border-radius:10px; padding:9px 11px; background:var(--surface)}
+.cmp-slot{display:block; width:100%; text-align:left; font:inherit; color:inherit; border:1px solid var(--line); border-radius:10px; padding:9px 11px; background:var(--surface)}
+button.cmp-slot{cursor:pointer; transition:border-color .15s, background .15s}
+button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
 .cmp-slot.done{border-color:var(--ok); background:var(--ok-bg)}
+.cmp-slot.done:hover{background:var(--ok-bg); border-color:var(--ok)}
+.cmp-slot.active{outline:2px solid var(--accent); outline-offset:-2px}
+.cmp-slot.wait{opacity:.82}
 .cmp-slot .cmp-name{display:block; font-size:14.5px; font-weight:700; color:var(--text)}
 .cmp-slot.done .cmp-name{color:var(--ok)}
 .cmp-slot .cmp-tag{display:inline-block; margin-left:6px; font-size:11.5px; font-weight:700; padding:1px 6px; border-radius:999px; background:var(--soft); color:var(--muted); vertical-align:middle}
 .cmp-slot.done .cmp-tag{background:var(--surface); color:var(--ok)}
+.cmp-slot.active .cmp-tag{background:var(--accent); color:var(--accent-fg)}
 .cmp-slot .cmp-detail{display:block; margin-top:3px; font-size:12.5px; color:var(--muted); line-height:1.45; word-break:keep-all}
+.cmp-sum{margin-top:14px; padding-top:12px; border-top:1px solid var(--line2)}
+.cmp-sum-h{font-size:13.5px; font-weight:700; color:var(--muted); margin:0 0 6px}
+.cmp-rev{margin:0 0 12px; padding-left:18px; font-size:13.5px; line-height:1.55; color:var(--text); word-break:keep-all}
+.cmp-rev li{margin:4px 0}
+.cmp-sum .tbl-wrap{margin:0 0 8px}
+.cmp-sum .tbl{min-width:0; font-size:13px; line-height:1.5}
+.cmp-sum .tbl th, .cmp-sum .tbl td{padding:6px 8px}
+.cmp-wait{margin:6px 0 0; font-size:12.5px; color:var(--muted); line-height:1.5}
 @media (max-width:640px){
   .compare{padding:12px}
   .cmp-grid{grid-template-columns:1fr 1fr}
   .cmp-slot{padding:8px 9px}
   .cmp-slot .cmp-name{font-size:13.5px}
   .cmp-slot .cmp-detail{font-size:12px}
+  .cmp-rev{font-size:12.5px; padding-left:16px}
+  .cmp-sum .tbl{font-size:12px}
+  .cmp-sum .tbl th, .cmp-sum .tbl td{padding:5px 6px}
 }
 
 /* table */
@@ -298,6 +323,8 @@ a{color:inherit}
   const cmpEl = $('#postCompare');
   const statusEl = $('#copyStatus');
   let current = 0;
+  let currentView = null;
+  let activeVariant = null;
   let statusTimer = null;
 
   const tabBtns = POSTS.map((p, i) => {
@@ -328,24 +355,63 @@ a{color:inherit}
 
   function esc(s) { return String(s); }
 
+  function escText(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+
+  function compareSummaryHtml(post) {
+    const s = post.compareSummary;
+    if (!s) return '';
+    let h = '';
+    if (s.v1Review && s.v1Review.length) {
+      h += '<div class="cmp-sum"><div class="cmp-sum-h">3인 v1 비교 핵심</div><ul class="cmp-rev">' +
+        s.v1Review.map(function (x) { return '<li>' + escText(x) + '</li>'; }).join('') + '</ul>';
+    }
+    if (s.changes && s.changes.rows) {
+      h += '<div class="cmp-sum-h">v1 → v2 변경점</div><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+        s.changes.head.map(function (c) { return '<th>' + escText(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        s.changes.rows.map(function (r) {
+          return '<tr>' + r.map(function (c, ci) {
+            return ci === 0 ? '<th>' + escText(c) + '</th>' : '<td>' + escText(c) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    if (s.waitNote) h += '<p class="cmp-wait">' + escText(s.waitNote) + '</p>';
+    if (h && !s.v1Review) h = '<div class="cmp-sum">' + h + '</div>';
+    else if (h) h += '</div>';
+    return h;
+  }
+
   function renderPost(post) {
-    titleEl.textContent = post.title;
-    noteEl.textContent = post.note || '';
-    const imgCount = (post.images || []).length;
-    const META = post.imgMeta || window.BLOG_IMG_META || {};
-    const fileOf = (n) => (post.filePrefix || '글반장_블로그_예시이미지_') + n + '.png';
-    const lead = (post.cat ? '카테고리 ' + post.cat + ' · ' : '') + (post.author ? '작성자 ' + post.author + ' · ' : '');
-    metaEl.textContent = lead + (post.date || '2026-12-19') + ' 작성 · 본문 ' + post.copyText.length.toLocaleString() + '자 · 이미지 ' + imgCount + '장';
+    const variants = (post.variants && post.variants.length) ? post.variants : null;
+    let variant = null;
+    if (variants) {
+      if (activeVariant) variant = variants.find(function (v) { return v.id === activeVariant && v.status === 'done'; }) || null;
+      if (!variant) variant = variants.find(function (v) { return v.useMain; }) || null;
+    }
+    const view = (variant && !variant.useMain) ? variant : post;
+    currentView = view;
+    titleEl.textContent = view.title || post.title;
+    noteEl.textContent = view.note || '';
+    const imgCount = (view.images || []).length;
+    const META = view.imgMeta || post.imgMeta || window.BLOG_IMG_META || {};
+    const fileOf = (n) => (view.filePrefix || post.filePrefix || '글반장_블로그_예시이미지_') + n + '.png';
+    const lead = (view.cat || post.cat ? '카테고리 ' + (view.cat || post.cat) + ' · ' : '') + (view.author || post.author ? '작성자 ' + (view.author || post.author) + ' · ' : '');
+    const viewDate = view.date || post.date || '2026-12-19';
+    metaEl.textContent = lead + viewDate + ' 작성 · 본문 ' + (view.copyText || '').length.toLocaleString() + '자 · 이미지 ' + imgCount + '장' +
+      (variant ? ' · ' + variant.label : '');
 
     if (bannerEl) {
-      bannerEl.hidden = !post.status;
-      bannerEl.textContent = post.status || '';
+      const parts = [];
+      if (variant) parts.push('지금 보는 글 — ' + variant.label + ' (' + variant.author + ') · ' + (variant.detail || ''));
+      if (post.status) parts.push(post.status);
+      bannerEl.hidden = !parts.length;
+      bannerEl.textContent = parts.join(' / ');
     }
     if (altsEl) {
-      if (post.altTitles && post.altTitles.length) {
+      const alts = view.altTitles || post.altTitles;
+      if (alts && alts.length) {
         altsEl.hidden = false;
-        altsEl.innerHTML = '<span class="alts-h">제목 후보 ' + post.altTitles.length + '개 (하나를 골라 제목 칸에 넣습니다)</span><ol>' +
-          post.altTitles.map(function (t) { return '<li>' + String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('') + '</ol>';
+        altsEl.innerHTML = '<span class="alts-h">제목 후보 ' + alts.length + '개 (하나를 골라 제목 칸에 넣습니다)</span><ol>' +
+          alts.map(function (t) { return '<li>' + String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('') + '</ol>';
       } else {
         altsEl.hidden = true;
         altsEl.innerHTML = '';
@@ -353,16 +419,31 @@ a{color:inherit}
     }
 
     if (cmpEl) {
-      if (post.compareSlots && post.compareSlots.length) {
-        const done = post.compareSlots.filter(function (s) { return s.status === 'done'; }).length;
+      if (variants || (post.compareSlots && post.compareSlots.length)) {
+        const slots = variants || post.compareSlots;
+        const done = slots.filter(function (s) { return s.status === 'done'; }).length;
         cmpEl.hidden = false;
-        cmpEl.innerHTML = '<div class="cmp-h">AI팀 3인 비교 · ' + done + '/' + post.compareSlots.length + ' 도착 (v1 3종 → 비교 검토 → v2 3종)</div><div class="cmp-grid">' +
-          post.compareSlots.map(function (s) {
-            const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-            return '<div class="cmp-slot ' + (s.status === 'done' ? 'done' : 'wait') + '"><span class="cmp-name">' + esc(s.label) +
-              '<span class="cmp-tag">' + (s.status === 'done' ? '도착' : '대기') + '</span></span><span class="cmp-detail">' +
-              (s.status === 'done' ? '' : esc(s.author) + ' · ') + esc(s.detail || '') + '</span></div>';
-          }).join('') + '</div>';
+        cmpEl.innerHTML = '<div class="cmp-h">AI팀 3인 비교 · ' + done + '/' + slots.length + ' 도착 — 도착한 칸을 누르면 그 글이 본문에 열립니다</div><div class="cmp-grid">' +
+          slots.map(function (s) {
+            const isOn = !!(variant && s.status === 'done' && variant.id === s.id);
+            const cls = 'cmp-slot ' + (s.status === 'done' ? 'done' : 'wait') + (isOn ? ' active' : '');
+            const tag = s.status === 'done' ? (isOn ? '보는 중' : '도착') : '대기';
+            const inner = '<span class="cmp-name">' + escText(s.label) +
+              '<span class="cmp-tag">' + tag + '</span></span><span class="cmp-detail">' +
+              (s.status === 'done' ? '' : escText(s.author) + ' · ') + escText(s.detail || '') + '</span>';
+            if (s.status === 'done') {
+              return '<button type="button" class="' + cls + '" data-vid="' + escText(s.id) + '" aria-pressed="' + (isOn ? 'true' : 'false') + '">' + inner + '</button>';
+            }
+            return '<div class="' + cls + '" aria-disabled="true">' + inner + '</div>';
+          }).join('') + '</div>' + compareSummaryHtml(post);
+        Array.prototype.forEach.call(cmpEl.querySelectorAll('button.cmp-slot'), function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-vid');
+            if (id === activeVariant) return;
+            activeVariant = id;
+            renderPost(post);
+          });
+        });
       } else {
         cmpEl.hidden = true;
         cmpEl.innerHTML = '';
@@ -371,7 +452,7 @@ a{color:inherit}
 
     bodyEl.textContent = '';
     const frag = document.createDocumentFragment();
-    post.blocks.forEach((b) => {
+    (view.blocks || []).forEach((b) => {
       if (b.type === 'h') {
         const h = document.createElement('h2');
         h.textContent = b.text;
@@ -396,6 +477,24 @@ a{color:inherit}
           tbody.appendChild(tr);
         });
         tbl.appendChild(tbody); wrap.appendChild(tbl); frag.appendChild(wrap);
+      } else if (b.type === 'ul') {
+        const ul = document.createElement('ul');
+        ul.className = 'blist';
+        (b.items || []).forEach(function (it) { const li = document.createElement('li'); li.textContent = it; ul.appendChild(li); });
+        frag.appendChild(ul);
+      } else if (b.type === 'ph') {
+        const box = document.createElement('div');
+        box.className = 'figph';
+        const lh = document.createElement('span');
+        lh.className = 'ph-h';
+        lh.textContent = b.label;
+        box.appendChild(lh);
+        const pp = document.createElement('p');
+        pp.className = 'ph-p';
+        pp.textContent = b.text;
+        box.appendChild(pp);
+        if (b.note) { const nt = document.createElement('span'); nt.className = 'ph-note'; nt.textContent = b.note; box.appendChild(nt); }
+        frag.appendChild(box);
       } else if (b.type === 'img') {
         const n = b.n;
         const m = META[String(n)] || {};
@@ -411,7 +510,7 @@ a{color:inherit}
 
         const dl = document.createElement('a');
         dl.className = 'btn sm';
-        dl.href = (post.imgDir || '') + 'png/' + pad2(n) + '.png';
+        dl.href = (view.imgDir || post.imgDir || '') + 'png/' + pad2(n) + '.png';
         dl.download = fileOf(n);
         dl.setAttribute('aria-label', fileOf(n) + ' 내려받기');
         dl.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10.5"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg><span>이미지 저장</span>';
@@ -420,19 +519,19 @@ a{color:inherit}
 
         const link = document.createElement('a');
         link.className = 'fig-link';
-        link.href = (post.imgDir || '') + 'png/' + pad2(n) + '.png';
+        link.href = (view.imgDir || post.imgDir || '') + 'png/' + pad2(n) + '.png';
         link.target = '_blank';
         link.rel = 'noopener';
         link.title = '원본 크기로 보기';
         const img = document.createElement('img');
-        img.src = (post.imgDir || '') + 'img/' + pad2(n) + '.webp';
+        img.src = (view.imgDir || post.imgDir || '') + 'img/' + pad2(n) + '.webp';
         img.alt = b.caption + ' — ' + fileOf(n);
         img.loading = 'lazy';
         img.decoding = 'async';
         if (m.w && m.h) { img.width = m.w; img.height = m.h; }
         img.addEventListener('error', () => {
           img.onerror = null;
-          img.src = (post.imgDir || '') + 'png/' + pad2(n) + '.png';
+          img.src = (view.imgDir || post.imgDir || '') + 'png/' + pad2(n) + '.png';
         });
         link.appendChild(img);
         fig.appendChild(link);
@@ -464,6 +563,7 @@ a{color:inherit}
         tabsEl.scrollTo({ left: Math.max(0, left - (tabsEl.clientWidth - ab.offsetWidth) / 2), behavior: 'smooth' });
       }
     } catch (e) {}
+    activeVariant = null;
     statusEl.textContent = '';
     statusEl.classList.remove('err');
     renderPost(post);
@@ -513,7 +613,7 @@ a{color:inherit}
 
   $('#copyBody').addEventListener('click', async (ev) => {
     const btn = ev.currentTarget;
-    const post = POSTS[current];
+    const post = currentView || POSTS[current];
     const ok = await copyText(post.copyText);
     flash(btn, ok, ok
       ? '본문 ' + post.copyText.length.toLocaleString() + '자를 복사했습니다. 스마트에디터에 붙여넣은 뒤 이미지는 표시 위치에 넣으세요.'
@@ -521,13 +621,13 @@ a{color:inherit}
   });
   $('#copyTitle').addEventListener('click', async (ev) => {
     const btn = ev.currentTarget;
-    const post = POSTS[current];
+    const post = currentView || POSTS[current];
     const ok = await copyText(post.title);
     flash(btn, ok, ok ? '제목을 복사했습니다.' : '복사하지 못했습니다.');
   });
   $('#copyTags').addEventListener('click', async (ev) => {
     const btn = ev.currentTarget;
-    const post = POSTS[current];
+    const post = currentView || POSTS[current];
     const ok = await copyText(post.tags);
     flash(btn, ok, ok ? '네이버 태그를 복사했습니다. 태그 입력란에 붙여넣으세요.' : '복사하지 못했습니다.');
   });
