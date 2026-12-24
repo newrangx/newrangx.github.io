@@ -1056,8 +1056,8 @@ window.BLOG_POSTS = [
     "id": "muse-v1",
     "label": "뮤대리 v1",
     "author": "뮤대리",
-    "status": "wait",
-    "detail": "20:58 요청 · 드라이브 저장 대기"
+    "status": "done",
+    "detail": "2026-12-24 · 2,795자 · 21:35 비교·반영 예정"
    },
    {
     "id": "pickle-v2",
