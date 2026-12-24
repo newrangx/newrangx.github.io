@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ko" data-pv-theme="light" data-dev-theme="light" data-mode="after" data-hl="on" data-b2="on" data-a2="question">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#E8ECF0">
+<title>글반장 B안 시각 시안 미리보기 (검토용)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ============================================================
+   미리보기 프레임 (저채도 슬레이트 톤 · 라이트 기본 + 다크 토글)
+   ============================================================ */
+*{box-sizing:border-box}
+html{margin:0;padding:0;scroll-behavior:auto}
+body{margin:0;padding:0;background:var(--pv-bg);color:var(--pv-text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:70px}
+:root{
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --pv-bg:#E8ECF0; --pv-surface:#FFFFFF; --pv-surface2:#F2F5F8; --pv-text:#1A2330; --pv-muted:#5B6A79;
+  --pv-line:#D3DAE1; --pv-line2:#E3E8EC; --pv-accent:#314B63; --pv-accent-ink:#2A445E;
+  --pv-accent-soft:rgba(49,75,99,.08); --pv-accent-line:rgba(49,75,99,.30);
+  --pv-shadow:0 1px 2px rgba(26,35,48,.06), 0 14px 34px -26px rgba(26,35,48,.45);
+  --pv-badge-bg:#FFF3D4; --pv-badge-line:#DFB150; --pv-badge-ink:#77540E;
+  --pv-ok:#2F6B4F; --pv-ok-soft:rgba(47,107,79,.10); --pv-ok-line:rgba(47,107,79,.32);
+}
+html[data-pv-theme="dark"]{
+  --pv-bg:#0E1319; --pv-surface:#151B23; --pv-surface2:#1A222B; --pv-text:#E6EAEE; --pv-muted:#93A0AE;
+  --pv-line:#2A3440; --pv-line2:#212A34; --pv-accent:#9DBAD6; --pv-accent-ink:#C6D8E9;
+  --pv-accent-soft:rgba(157,186,214,.12); --pv-accent-line:rgba(157,186,214,.36);
+  --pv-shadow:0 1px 2px rgba(0,0,0,.4);
+  --pv-badge-bg:rgba(223,177,80,.16); --pv-badge-line:rgba(223,177,80,.48); --pv-badge-ink:#EBCF8F;
+  --pv-ok:#8FC7A6; --pv-ok-soft:rgba(143,199,166,.12); --pv-ok-line:rgba(143,199,166,.36);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pv-accent);outline-offset:2px}
+
+/* 상단 컨트롤 바 */
+.pv-head{position:sticky;top:0;z-index:40;background:var(--pv-bg);border-bottom:1px solid var(--pv-line)}
+.pv-head-in{max-width:1360px;margin:0 auto;padding:12px 18px 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pv-brand{min-width:0;flex:1 1 280px}
+.pv-title{font-size:19px;font-weight:750;letter-spacing:-.03em;line-height:1.3}
+.pv-desc{margin-top:2px;font-size:13px;color:var(--pv-muted);line-height:1.45;word-break:keep-all}
+.pv-ctrls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pv-seg{display:inline-flex;background:var(--pv-surface2);border:1px solid var(--pv-line);border-radius:12px;padding:3px;gap:2px}
+.pv-seg button{height:44px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--pv-muted);font:inherit;font-size:15px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.pv-seg button[aria-pressed="true"]{background:var(--pv-surface);color:var(--pv-text);box-shadow:var(--pv-shadow);font-weight:750}
+.pv-seg-sm button{height:40px;padding:0 14px;font-size:14px}
+.pv-toggle,.pv-theme{height:44px;padding:0 14px;border:1px solid var(--pv-line);border-radius:11px;background:var(--pv-surface);color:var(--pv-text);font:inherit;font-size:15px;font-weight:650;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pv-toggle .pv-tgl-state{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 8px;border-radius:999px;font-size:12.5px;font-weight:750;background:var(--pv-surface2);color:var(--pv-muted);border:1px solid var(--pv-line)}
+.pv-toggle[aria-pressed="true"]{border-color:var(--pv-badge-line);background:var(--pv-badge-bg);color:var(--pv-badge-ink)}
+.pv-toggle[aria-pressed="true"] .pv-tgl-state{background:transparent;border-color:var(--pv-badge-line);color:var(--pv-badge-ink)}
+.pv-tabs{max-width:1360px;margin:0 auto;padding:0 18px 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pv-tabs button{height:46px;padding:0 10px;border:1px solid var(--pv-line);border-radius:11px;background:var(--pv-surface);color:var(--pv-muted);font:inherit;font-size:15px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-tabs button[aria-selected="true"]{border-color:var(--pv-accent-line);background:var(--pv-accent-soft);color:var(--pv-accent-ink);font-weight:750}
+
+/* 본문 */
+.pv-main{max-width:1360px;margin:0 auto;padding:16px 18px 6px}
+.pv-screen{display:none}
+.pv-screen.on{display:block}
+.pv-screen-head{margin:4px 0 14px}
+.pv-screen-head h2{margin:0 0 5px;font-size:20px;font-weight:750;letter-spacing:-.03em}
+.pv-screen-head h2 code{font-family:inherit;color:var(--pv-accent-ink)}
+.pv-hint{margin:0;font-size:14.5px;line-height:1.62;color:var(--pv-muted);word-break:keep-all;max-width:76em}
+.pv-hint b{color:var(--pv-text);font-weight:700}
+.pv-note{margin:10px 0 0;padding:10px 14px;border:1px solid var(--pv-line);border-radius:11px;background:var(--pv-surface);font-size:13.5px;line-height:1.6;color:var(--pv-muted);word-break:keep-all;max-width:76em}
+.pv-extra{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pv-extra-lb{font-size:14px;font-weight:700;color:var(--pv-text)}
+html[data-mode="before"] .pv-only-after{display:none}
+html[data-mode="before"] .pv-only-before{display:none}
+
+/* 화면 스테이지 (변경 후 / 변경 전 / 나란히) */
+.pv-stage{display:grid;gap:18px;align-items:start}
+html[data-mode="after"] .pv-stage,
+html[data-mode="before"] .pv-stage{grid-template-columns:minmax(0,760px);justify-content:center}
+html[data-mode="after"] .pane-before,
+html[data-mode="before"] .pane-after{display:none}
+html[data-mode="compare"] .pv-stage{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-mode="after"] .pv-screen[data-screen="image"] .pv-stage,
+html[data-mode="before"] .pv-screen[data-screen="image"] .pv-stage{grid-template-columns:minmax(0,540px)}
+.pane{min-width:0}
+.pane-label{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13.5px;font-weight:750;color:var(--pv-muted);letter-spacing:-.01em}
+.pane-label i{width:8px;height:8px;border-radius:50%;background:#9AA7B4;display:inline-block;flex:0 0 auto}
+.pane-after .pane-label{color:var(--pv-ok)}
+.pane-after .pane-label i{background:#2F7A57}
+html[data-pv-theme="dark"] .pane-after .pane-label{color:var(--pv-ok)}
+
+/* 변경 지점 배지 · 변경 전 자리 표시 */
+.bdg{display:inline-flex;align-items:center;gap:4px;margin:0 0 6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:750;letter-spacing:-.01em;line-height:1.4;background:var(--pv-badge-bg);color:var(--pv-badge-ink);border:1px solid var(--pv-badge-line);white-space:nowrap}
+html[data-hl="off"] .bdg{display:none}
+.ins{display:inline-flex;align-items:center;padding:3px 9px;border:1px dashed var(--pv-accent-line);border-radius:8px;font-size:12px;font-weight:650;color:var(--pv-muted);background:var(--pv-surface2);line-height:1.45;white-space:normal;text-align:left}
+html[data-hl="off"] .ins{display:none}
+.insrow{margin:8px 0 0}
+html[data-hl="off"] .insrow{display:none}
+html[data-b2="off"] .pane-after .b2line{display:none}
+
+/* ============================================================
+   미리보기 속 글반장 화면 (.dev) — 라이브 CSS 토큰 이식
+   ============================================================ */
+.dev{
+  --bg:#F4F6F8; --text:#191F28; --muted:#6B7684; --line:#E5E8EB;
+  --card:#FFFFFF; --card2:#F2F4F6; --pill:rgba(25,31,40,.05); --copy:#191F28;
+  --line-strong:#D1D6DB; --line-soft:#EDF0F3;
+  --accent:#00205B; --accent-2:#00163F; --on-accent:#FFFFFF; --accent-ink:#00205B;
+  --accent-soft:rgba(0,32,91,.07); --accent-line:rgba(0,32,91,.25);
+  --focus:rgba(0,32,91,.20);
+  --cardback-a:#0B2545; --cardback-b:#00163F; --tgold:#D9B56C;
+  --shadow:0 1px 2px rgba(25,31,40,.06);
+  --danger:#D93B3B;
+  --gbf-face:linear-gradient(180deg,#FFFFFF 0%,#F1F3F5 100%); --gbf-edge:rgba(25,31,40,.10);
+  background:var(--bg); color:var(--text);
+  font-family:var(--font); font-size:15px; line-height:1.5; text-align:left;
+  position:relative; overflow:clip; border-radius:22px; border:1px solid var(--pv-line);
+  box-shadow:var(--pv-shadow);
+  container-type:inline-size;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-dev-theme="dark"] .dev{
+  --bg:#0B0F14; --text:#E9EBEE; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.10);
+  --card:#12161C; --card2:#171C23; --pill:rgba(255,255,255,.06); --copy:#F2F4F6;
+  --line-strong:rgba(255,255,255,.24); --line-soft:rgba(255,255,255,.13);
+  --accent:#3F6BBF; --accent-2:#2B539E; --accent-ink:#A6C1F0;
+  --accent-soft:rgba(63,107,191,.22); --accent-line:rgba(126,160,232,.42);
+  --focus:rgba(90,135,225,.32);
+  --cardback-a:#17386F; --cardback-b:#0B2545; --tgold:#E2C283;
+  --shadow:0 1px 2px rgba(0,0,0,.5);
+  --danger:#FF8A8A;
+  --gbf-face:linear-gradient(180deg,#16181B 0%,#111315 100%); --gbf-edge:rgba(255,255,255,.09);
+}
+.dev.seo{
+  --accent:#0C644B; --accent-ink:#0C644B; --accent-soft:rgba(12,100,75,.08); --accent-line:rgba(12,100,75,.26); --line-strong:#D5DAE0;
+}
+html[data-dev-theme="dark"] .dev.seo{
+  --accent:#107F5F; --accent-ink:#3CC298; --accent-soft:rgba(16,127,95,.16); --accent-line:rgba(16,127,95,.40); --line-strong:rgba(255,255,255,.26);
+}
+.dev a{color:inherit;text-decoration:none}
+.dev button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dev select{font:inherit}
+.dev [hidden]{display:none!important}
+.dev .wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+@container (min-width:640px){ .dev .wrap{padding:0 20px} }
+
+/* 헤더 */
+.dev header.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.dev .top-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.dev .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:17px}
+.dev .brand svg{height:24px;width:auto;display:block;fill:currentColor;color:var(--text)}
+.dev .nav{display:none;gap:18px;font-size:13.5px;color:var(--muted)}
+.dev .nav a:hover{color:var(--text)}
+.dev .top-acts{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.dev .top-r{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.dev .icbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);background:var(--pill)}
+.dev .icbtn svg{width:17px;height:17px;display:block}
+.dev .icbtn .ic-sun{display:none}
+html[data-dev-theme="dark"] .dev .icbtn .ic-sun{display:block}
+html[data-dev-theme="dark"] .dev .icbtn .ic-moon{display:none}
+@container (min-width:640px){ .dev .nav{display:flex} }
+
+/* B2 최근에 뽑은 문장 (홈 한 줄) */
+.dev .b2line{padding-top:10px}
+.dev .b2btn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);text-align:left}
+.dev .b2btn:hover{border-color:var(--accent-line)}
+.dev .b2-k{flex:0 0 auto;font-size:13px;font-weight:750;color:var(--accent-ink);letter-spacing:-.01em}
+.dev .b2-q{flex:1 1 auto;min-width:0;font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev .b2-go{flex:0 0 auto;font-size:14px;color:var(--muted)}
+
+/* 운세 바 */
+.dev .gbf-bar{padding:10px 0 4px}
+.dev .gbf-toggle{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:16px;text-align:left;
+  background:#0C644B;border:1px solid #0A5741;border-radius:14px;
+  box-shadow:0 10px 22px -20px rgba(9,60,45,.5),var(--shadow)}
+.dev .gbf-toggle:hover{background:#0E6C52;border-color:#0F7559}
+.dev .gbf-txt{display:block;min-width:0;flex:1 1 auto}
+.dev .gbf-txt b{display:block;color:#FFFFFF;font-size:17.5px;font-weight:750;letter-spacing:-.03em;line-height:1.3}
+.dev .gbf-txt span{display:block;margin-top:4px;color:rgba(255,255,255,.82);font-size:13px;font-weight:500;line-height:1.45;word-break:keep-all}
+.dev .gbf-more{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:30px;color:rgba(255,255,255,.85);font-size:0}
+.dev .gbf-more svg{width:16px;height:16px;display:block;transform:rotate(180deg)}
+html[data-dev-theme="dark"] .dev .gbf-toggle{background:#094D3A;border-color:#0B5A43;box-shadow:0 12px 26px -24px rgba(0,0,0,.9)}
+html[data-dev-theme="dark"] .dev .gbf-toggle:hover{background:#0B5943;border-color:#0F6E55}
+html[data-dev-theme="dark"] .dev .gbf-txt b{color:#F5FAF8}
+html[data-dev-theme="dark"] .dev .gbf-txt span{color:#B9D5CA}
+html[data-dev-theme="dark"] .dev .gbf-more{color:#CFE4DC}
+@container (min-width:720px){
+  .dev .gbf-bar .gbf-toggle{padding:20px 24px;border-radius:16px;gap:16px}
+  .dev .gbf-txt{display:flex;align-items:baseline;gap:14px}
+  .dev .gbf-txt b{font-size:20px;flex:0 0 auto;white-space:nowrap}
+  .dev .gbf-txt span{margin-top:0;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dev .gbf-more{width:34px;height:34px}
+  .dev .gbf-more svg{width:18px;height:18px}
+}
+
+/* 운세 패널 */
+.dev .gb-fortune{width:calc(100% - 24px);max-width:1180px;margin:12px auto 18px;border:1px solid var(--gbf-edge);border-radius:18px;background:var(--gbf-face)}
+.dev .gbf-in{max-width:720px;margin:0 auto;padding:18px 18px 16px}
+.dev .gbf-guide{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.dev .gbf-guide a{margin-left:auto;font-size:13px;font-weight:700;color:var(--accent-ink);padding:5px 2px;display:inline-flex;align-items:center;gap:4px}
+.dev .gbf-guide a:hover{text-decoration:underline;text-underline-offset:3px}
+.dev .tabbar{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-bottom:1px solid var(--line);margin:0}
+.dev .tab{height:46px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:15.5px;font-weight:650;letter-spacing:-.02em;color:var(--muted)}
+.dev .tab:hover{color:var(--text)}
+.dev .tab[aria-selected="true"]{color:var(--accent-ink);font-weight:750;box-shadow:inset 0 -2px 0 0 var(--accent)}
+.dev .tab-sub{margin:10px 2px 0;font-size:14px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.dev .panel{padding:14px 0 2px}
+
+/* 타로 패널 (간이 재현) */
+.dev .tsegs{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.dev .tseg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.dev .tseg button{height:40px;padding:0 16px;border-radius:999px;font-size:14.5px;font-weight:650;color:var(--muted)}
+.dev .tseg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink)}
+.dev .tcount{font-size:13.5px;font-weight:650;color:var(--muted);white-space:nowrap}
+.dev .tcount b{color:var(--accent-ink);font-weight:750}
+.dev .pick{margin:2px 0 12px;font-size:15.5px;font-weight:700;letter-spacing:-.02em}
+.dev .pick span{display:block;margin-top:5px;font-size:13px;color:var(--muted);font-weight:400;letter-spacing:0}
+.dev .dock{display:flex;align-items:center;gap:6px;overflow:hidden;padding:14px 2px 10px}
+.dev .tcard{flex:0 0 auto;width:62px;aspect-ratio:3/5;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:linear-gradient(160deg,#153566 0%,#0B2545 100%);border:1px solid rgba(217,181,108,.46);box-shadow:0 2px 7px rgba(0,0,0,.18);
+  color:#D9B56C;font-weight:750;font-size:15px;transform:scale(.94);opacity:.92}
+.dev .tcard.center{transform:scale(1.14);opacity:1;z-index:2}
+.dev .tcard em{font-style:normal;font-size:18px;line-height:1}
+.dev .tcard b{font-size:12px;font-weight:750}
+.dev .dockhint{display:flex;justify-content:space-between;margin:6px 2px 0;font-size:12.5px;color:var(--muted)}
+
+/* 사주 폼 */
+.dev .form{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.dev .seg{display:inline-flex;background:var(--card2);border-radius:999px;padding:3px;gap:2px}
+.dev .seg button{height:40px;padding:0 18px;border-radius:999px;font-size:14.5px;font-weight:650;color:var(--muted)}
+.dev .seg button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+html[data-dev-theme="dark"] .dev .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink)}
+.dev .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.dev .fields.two{grid-template-columns:1.6fr 1fr;align-items:end;margin-top:8px}
+.dev .field{min-width:0}
+.dev .field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.dev .fsel{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 30px 0 12px;font-size:15px;font-weight:600;color:var(--text);appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%236B7684' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;background-size:12px}
+.dev .leapwrap{display:flex;align-items:center;gap:8px;height:50px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14.5px;font-weight:600;color:var(--muted)}
+.dev .leapwrap input{width:18px;height:18px;accent-color:var(--accent)}
+.dev .form-note{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.dev .sitblock{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.dev .slabel{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0}
+.dev .slabel b{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.dev .slabel span{font-size:12.5px;color:var(--muted)}
+.dev .sitgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:11px}
+.dev .sbtn{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:650;color:var(--muted)}
+.dev .sbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink)}
+.dev .btnrow{margin-top:16px}
+.dev .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:52px;border-radius:14px;padding:0 18px;font-size:15.5px;font-weight:650;color:var(--text);border:1px solid var(--line-strong);background:var(--card)}
+.dev .btn.primary{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink);font-weight:750}
+html[data-dev-theme="dark"] .dev .btn.primary{background:rgba(63,107,191,.22);border-color:rgba(126,160,232,.36);color:#C3D6F6}
+.dev .btn.block{width:100%}
+.dev .btn.big{height:56px;font-size:17px;font-weight:750;border-radius:16px}
+.dev .privacy{margin:12px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+.dev .srcnote{display:block;margin-top:10px;font-style:normal;font-size:11.5px;line-height:1.5;color:var(--muted);letter-spacing:0;font-weight:400;word-break:keep-all}
+
+/* 띠 · 별자리 선택 */
+.dev .steplab{display:flex;align-items:baseline;gap:8px;margin:2px 0 12px;font-size:15px;font-weight:700;flex-wrap:wrap}
+.dev .steplab b{font-size:12.5px;font-weight:750;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 10px}
+.dev .steplab span{font-size:12.5px;font-weight:400;color:var(--muted)}
+.dev .grid12{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dev .pickbtn{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:9px 3px 8px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:13px;font-weight:650;color:var(--text)}
+.dev .pickbtn .em{display:flex;align-items:center;justify-content:center;width:40px;height:40px}
+.dev .pickbtn .em img{display:block;width:100%;height:100%;object-fit:contain}
+@container (min-width:640px){
+  .dev .grid12{grid-template-columns:repeat(6,1fr);gap:8px}
+  .dev .pickbtn .em{width:46px;height:46px}
+}
+
+/* B1 질문형 진입 카드 */
+.dev .entry{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.dev .entry-h{margin:0 0 10px;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.dev .entry-h span{margin-left:6px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.dev .entry-list{display:grid;gap:8px}
+.dev .entry-card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
+.dev .entry-card:hover{border-color:var(--accent-line)}
+.dev .entry-card b{font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.dev .entry-card b i{font-style:normal;color:var(--accent-ink);margin-left:5px}
+.dev .entry-card small{font-size:12.5px;color:var(--muted)}
+@container (min-width:640px){ .dev .entry-list{grid-template-columns:repeat(3,1fr);gap:10px} }
+
+/* 홈 '문장 모음' 맥락 (간이) */
+.dev .home-main{padding:6px 0 24px}
+.dev .meta-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dev .meta-h h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.03em}
+.dev .sortpill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;font-weight:600;color:var(--text)}
+.dev .sortpill svg{width:14px;height:14px;color:var(--muted)}
+.dev .pin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.dev .qcard{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.dev .qcard .thumb{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;color:#fff;font-size:13px;line-height:1.65;font-weight:500;text-shadow:0 1px 2px rgba(0,0,0,.3);word-break:keep-all;background:linear-gradient(165deg,#7C9BB0 0%,#3F5C70 55%,#22364A 100%)}
+.dev .qcard .thumb.t2{background:linear-gradient(165deg,#31485A 0%,#5C7C92 60%,#9DB6C6 100%)}
+.dev .qcard .txt{padding:10px 12px 12px}
+.dev .qcard .txt p{margin:0;font-size:15px;line-height:1.55;font-weight:600;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.dev .qcard .txt small{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+/* 결과 카드 (2번 화면) */
+.dev .reswrap{padding:16px 12px 28px}
+.dev .res{max-width:720px;margin:0 auto}
+.dev .rescard{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:18px 16px 16px;box-shadow:var(--shadow)}
+.dev .rtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dev .rtag{font-size:12.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 10px;letter-spacing:-.01em}
+.dev .rdate{font-size:12.5px;color:var(--muted)}
+.dev .sharepill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line-strong);background:var(--card);color:var(--text);font-size:13.5px;font-weight:650}
+.dev .sharepill svg{width:15px;height:15px;color:var(--accent-ink)}
+.dev .headline{margin:14px 0 0;font-size:20.5px;line-height:1.52;letter-spacing:-.025em;font-weight:750;word-break:keep-all;overflow-wrap:anywhere}
+.dev .rsub{margin:12px 0 0;padding:10px 12px;border-radius:11px;border:1px solid var(--accent-line);background:var(--accent-soft);font-size:12.8px;line-height:1.6;color:var(--text);word-break:keep-all}
+.dev .rsub b{color:var(--accent-ink);font-weight:750}
+.dev .rsub .why{display:block;margin-top:3px;color:var(--muted);font-size:12.2px}
+.dev .qbox{margin-top:18px;padding:18px 16px 16px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.dev .qtext{margin:0;font-size:19px;line-height:1.68;letter-spacing:-.022em;font-weight:500;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.dev .qmeta{margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.dev .qacts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.dev .qacts .btn{height:40px;min-height:0;font-size:13.5px;font-weight:650;border-radius:10px;padding:0 12px;white-space:nowrap;gap:5px}
+.dev .savebtn{color:var(--text)}
+.dev .savebtn.on{background:#FDECEF;border-color:#E8B4BE;color:#B4324A;font-weight:750}
+html[data-dev-theme="dark"] .dev .savebtn.on{background:rgba(214,76,102,.16);border-color:rgba(214,76,102,.45);color:#F5A6B5}
+.dev .luckblock{margin-top:14px}
+.dev .luck-h{margin:0 0 8px;font-size:12.5px;font-weight:750;letter-spacing:.01em;color:var(--accent-ink)}
+.dev .luckgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dev .lk{border:1px solid var(--line);border-radius:12px;padding:10px 8px;background:var(--card2);min-width:0}
+.dev .lk-k{display:block;font-size:11.5px;color:var(--muted)}
+.dev .lk-v{display:block;margin-top:4px;font-size:14.5px;font-weight:650;color:var(--text);line-height:1.4;word-break:keep-all}
+.dev .resimgacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dev .resimgacts .btn{flex:1 1 140px;justify-content:center;min-height:44px;height:48px;border-radius:12px;font-size:14.5px}
+.dev details.more{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.dev details.more summary{list-style:none;cursor:pointer;padding:16px;font-size:15px;font-weight:650;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dev details.more summary::-webkit-details-marker{display:none}
+.dev details.more summary .arw{color:var(--muted);font-size:12px}
+.dev .mbody{padding:0 16px 16px;font-size:13.5px;line-height:1.72;color:var(--muted);word-break:keep-all}
+.dev .mbody p{margin:0 0 8px}
+.dev .mbody p:last-child{margin-bottom:0}
+.dev .mbody b{color:var(--text);font-weight:650}
+.dev .row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dev .row:last-child{border-bottom:0}
+.dev .row .k{flex:0 0 62px;font-size:12.5px;color:var(--muted);padding-top:2px}
+.dev .row .v{flex:1 1 auto;min-width:0;font-size:13.5px;line-height:1.6;color:var(--text)}
+.dev .row .v b{font-weight:650}
+.dev .rescard>.srcnote{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.dev .a2line{margin:14px 0 0;font-size:15px;line-height:1.6;font-weight:650;letter-spacing:-.02em;color:var(--text);word-break:keep-all}
+.dev .a2line + .a2line{margin-top:6px}
+.dev .disclaim{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.dev .fineprint{margin:14px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.dev .wrotewrap{margin-top:10px}
+.dev .wrote-note{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.dev .otherway{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.dev .ow-h{margin:0 0 8px;font-size:12.5px;font-weight:750;color:var(--muted);letter-spacing:.01em}
+.dev .ow-chips{display:flex;gap:8px;flex-wrap:wrap}
+.dev .ow-chip{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);font-size:14.5px;font-weight:700}
+.dev .ow-chip:hover{background:rgba(0,32,91,.14)}
+
+/* SEO 페이지 (/c/ · /t/) 하단 (4번 화면) */
+.dev .seo-main{padding:22px 0 8px}
+.dev .crumb{margin:0 0 18px;font-size:12.5px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.dev .crumb .sep{opacity:.5}
+.dev .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin:0 0 10px}
+.dev .seo-main h1{margin:0 0 12px;font-size:27px;line-height:1.3;letter-spacing:-.035em;font-weight:700;word-break:keep-all}
+.dev .lead{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.72;max-width:38em;word-break:keep-all}
+.dev .lead strong{display:block;color:var(--text);font-weight:600;letter-spacing:-.015em}
+.dev .seo-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.dev .seo-meta span{font-size:12.5px;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--pill)}
+.dev .seo-meta b{color:var(--accent-ink);font-weight:600}
+.dev .seo-sec{margin-top:30px}
+.dev .sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:18px;letter-spacing:-.025em;font-weight:700}
+.dev .sec-h small{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.dev .faq-list{border-top:1px solid var(--line-strong)}
+.dev .faq-i{padding:15px 0;border-bottom:1px solid var(--line)}
+.dev .faq-i h3{margin:0 0 7px;font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.5;word-break:keep-all}
+.dev .faq-i p{margin:0;font-size:14.5px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.dev .guide-row{margin-top:18px}
+.dev .guide-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:14px 16px;border:1px solid var(--accent-line);border-radius:12px;background:var(--accent-soft);font-size:14.5px;font-weight:700}
+.dev .guide-bar a{color:var(--accent-ink)}
+.dev .guide-bar a:hover{text-decoration:underline;text-underline-offset:3px}
+.dev .guide-bar .gp{color:var(--accent-line)}
+.dev .rel-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.dev .rel-card{display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:var(--shadow)}
+.dev .rel-k{width:100%;font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink);font-weight:600}
+.dev .rel-card strong{font-size:14.5px;line-height:1.42;letter-spacing:-.015em;word-break:keep-all}
+.dev .rel-d{font-size:12.5px;color:var(--muted)}
+.dev .search-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 16px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;font-size:14px;font-weight:600}
+.dev footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 32px;color:var(--muted);font-size:12.5px}
+.dev .foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.dev .foot-note{line-height:1.8;max-width:620px;margin:0}
+@container (min-width:640px){
+  .dev .seo-main{padding:36px 0 10px}
+  .dev .seo-main h1{font-size:36px;line-height:1.24}
+  .dev .lead{font-size:15.5px}
+  .dev .sec-h{font-size:20px}
+  .dev .rel-grid{grid-template-columns:repeat(3,1fr)}
+  .dev .rel-card{flex-direction:column;align-items:flex-start;gap:5px;padding:16px}
+  .dev .rel-k{width:auto}
+  .dev .rel-card strong{font-size:15px}
+}
+
+/* ============================================================
+   9:16 저장 이미지 미리보기 (.poster) — 라이브 resultCanvas(1080×1920) 축소
+   ============================================================ */
+.poster-stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+.poster{container-type:inline-size;position:relative;width:min(100%,340px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#F6F8FA 0%,#EDF0F3 100%);
+  box-shadow:0 2px 4px rgba(25,31,40,.08),0 24px 44px -30px rgba(25,31,40,.45);
+  --u:calc(100cqw / 1080)}
+html[data-mode="compare"] .poster{width:min(100%,320px)}
+.poster .pcard{position:absolute;inset:calc(26*var(--u));background:#FFFFFF;border:1px solid #E5E8EB;border-radius:calc(48*var(--u));
+  padding:calc(44*var(--u)) calc(58*var(--u));display:flex;flex-direction:column;overflow:hidden}
+.poster .ph{display:flex;align-items:baseline;justify-content:space-between;gap:calc(12*var(--u))}
+.poster .pbrand{font-size:calc(30*var(--u));font-weight:500;color:#00205B;letter-spacing:-.01em;white-space:nowrap}
+.poster .pdate{font-size:calc(26*var(--u));font-weight:400;color:#6B7684;white-space:nowrap}
+.poster .ptitle{margin-top:calc(14*var(--u));font-size:calc(44*var(--u));font-weight:400;color:#191F28;letter-spacing:-.02em;line-height:1.2}
+.poster .pquote{margin-top:calc(28*var(--u));background:#F2F4F6;border:1px solid #E5E8EB;border-radius:calc(32*var(--u));padding:calc(22*var(--u)) calc(36*var(--u)) calc(24*var(--u))}
+.poster .ppill{align-self:flex-start;display:inline-flex;align-items:center;border-radius:999px;background:rgba(0,32,91,.08);color:#00205B;font-size:calc(30*var(--u));font-weight:700;padding:calc(8*var(--u)) calc(26*var(--u));line-height:1.2}
+.poster .ptext{margin:calc(34*var(--u)) 0 0;font-size:calc(62*var(--u));line-height:1.26;font-weight:400;letter-spacing:-.02em;color:#191F28;word-break:keep-all}
+.poster .pauthrow{margin-top:calc(18*var(--u));display:flex;align-items:baseline;justify-content:space-between;gap:calc(12*var(--u));font-size:calc(30*var(--u));font-weight:500;color:#6B7684}
+.poster .pnum{font-size:calc(28*var(--u));font-weight:600}
+.poster .pdiv{margin:calc(28*var(--u)) 0;border-top:1px solid #E5E8EB}
+.poster .presult{margin-top:calc(24*var(--u));display:flex;align-items:center;gap:calc(32*var(--u))}
+.poster .picon{flex:0 0 auto;width:calc(168*var(--u));height:calc(168*var(--u));border-radius:calc(32*var(--u));background:#F2F4F6;border:1px solid #E5E8EB;display:flex;align-items:center;justify-content:center}
+.poster .picon img{width:78%;height:78%;object-fit:contain;display:block}
+.poster .pname{font-size:calc(48*var(--u));font-weight:800;letter-spacing:-.025em;color:#191F28;line-height:1.25;word-break:keep-all}
+.poster .psub{margin-top:calc(10*var(--u));font-size:calc(30*var(--u));font-weight:500;color:#6B7684}
+.poster .phero{margin:calc(24*var(--u)) 0 0;font-size:calc(42*var(--u));line-height:1.38;font-weight:700;letter-spacing:-.02em;color:#191F28;word-break:keep-all}
+.poster .prows{margin-top:calc(16*var(--u))}
+.poster .prow{display:flex;align-items:flex-start;padding:calc(12*var(--u)) 0;border-bottom:1px solid #E5E8EB}
+.poster .prow:last-child{border-bottom:0}
+.poster .pk{flex:0 0 calc(150*var(--u));font-size:calc(28*var(--u));font-weight:600;color:#6B7684}
+.poster .pv{flex:1 1 auto;font-size:calc(38*var(--u));font-weight:600;color:#191F28;line-height:1.35;word-break:keep-all}
+.poster .pluck{margin-top:calc(20*var(--u));display:grid;grid-template-columns:repeat(3,1fr);gap:calc(16*var(--u))}
+.poster .plk{border:1px solid #E5E8EB;border-radius:calc(24*var(--u));background:#F2F4F6;padding:calc(18*var(--u)) calc(22*var(--u));min-height:calc(132*var(--u))}
+.poster .plk-k{display:block;font-size:calc(26*var(--u));font-weight:600;color:#6B7684;line-height:1.25}
+.poster .plk-v{display:block;margin-top:calc(12*var(--u));font-size:calc(36*var(--u));font-weight:700;color:#191F28;line-height:1.25;word-break:keep-all}
+.poster .ptag{position:absolute;left:0;right:0;bottom:calc(70*var(--u));text-align:center;font-size:calc(27*var(--u));font-weight:500;letter-spacing:.01em;color:#6B7684;line-height:1.3}
+.poster .ptag .ins{font-size:11px;padding:3px 8px;background:#fff}
+.poster-cap{font-size:13px;color:var(--pv-muted);line-height:1.55;text-align:center;max-width:420px;word-break:keep-all}
+.poster-cap b{color:var(--pv-text);font-weight:700}
+
+/* 하단 변경 요약표 */
+.pv-summary{max-width:1360px;margin:26px auto 0;padding:0 18px 20px}
+.pv-summary-card{background:var(--pv-surface);border:1px solid var(--pv-line);border-radius:16px;padding:18px 18px 14px;box-shadow:var(--pv-shadow)}
+.pv-summary h2{margin:0 0 4px;font-size:20px;font-weight:750;letter-spacing:-.03em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pv-summary h2 small{font-size:13px;font-weight:600;color:var(--pv-muted);letter-spacing:0}
+.pv-sum-note{margin:0 0 12px;font-size:14px;line-height:1.6;color:var(--pv-muted);word-break:keep-all}
+.sum-head,.sum-row{display:grid;grid-template-columns:52px minmax(0,1fr) 52px 68px;gap:10px;align-items:center}
+.sum-head{padding:0 2px 6px;border-bottom:1px solid var(--pv-line-2,var(--pv-line2));font-size:12.5px;font-weight:700;color:var(--pv-muted);letter-spacing:.02em}
+.sum-row{padding:11px 2px;border-bottom:1px solid var(--pv-line2)}
+.sum-row:last-child{border-bottom:0}
+.sum-code{display:inline-flex;align-items:center;justify-content:center;height:30px;border-radius:8px;background:var(--pv-surface2);border:1px solid var(--pv-line);font-size:13.5px;font-weight:750;color:var(--pv-accent-ink)}
+.sum-main{min-width:0}
+.sum-main b{display:block;font-size:15px;font-weight:700;letter-spacing:-.015em;line-height:1.4;word-break:keep-all}
+.sum-main span{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:var(--pv-muted);word-break:keep-all}
+.sum-diff{font-size:13px;font-weight:700;color:var(--pv-muted);text-align:center}
+.sum-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--pv-text);cursor:pointer;justify-content:flex-start;white-space:nowrap}
+.sum-chk input{width:20px;height:20px;accent-color:#2F7A57}
+.sum-row.off .sum-main b,.sum-row.off .sum-code{opacity:.45}
+.sum-row.off .sum-chk span{color:var(--pv-muted)}
+.pv-foot{margin:14px 2px 0;font-size:12.5px;line-height:1.65;color:var(--pv-muted);word-break:keep-all}
+
+/* B2 기기 저장 드로어 · 토스트 */
+.devsheet-back{position:fixed;inset:0;background:rgba(10,14,18,.5);z-index:60}
+.devsheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(430px,100% - 20px);z-index:70;
+  background:#FFFFFF;color:#191F28;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.28);padding:18px 18px 26px}
+.devsht-in{font-family:var(--font)}
+.dsh-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dsh-head b{font-size:18px;font-weight:750;letter-spacing:-.02em}
+.dsh-close{width:40px;height:40px;border:1px solid #E5E8EB;border-radius:10px;background:#fff;color:#6B7684;font-size:15px;cursor:pointer}
+.dsh-note{margin:6px 0 12px;font-size:13px;line-height:1.55;color:#6B7684;word-break:keep-all}
+.dsh-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dsh-list li{border:1px solid #E5E8EB;border-radius:12px;background:#F4F6F8;padding:11px 13px}
+.dsh-when{display:block;font-size:12px;font-weight:750;color:#00205B}
+.dsh-q{display:block;margin-top:3px;font-size:14.5px;font-weight:600;line-height:1.5;color:#191F28;word-break:keep-all}
+.dsh-sub{display:block;margin-top:3px;font-size:12.5px;color:#6B7684;line-height:1.5}
+.dsh-foot{margin:12px 0 0;font-size:12px;line-height:1.55;color:#6B7684}
+.devtoast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:90;background:#191F28;color:#fff;font-size:14px;font-weight:600;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s;max-width:calc(100% - 32px);white-space:nowrap}
+.devtoast.on{opacity:1}
+
+/* 반응형 (프리뷰 프레임) */
+@media (max-width:900px){
+  html[data-mode="compare"] .pv-stage{grid-template-columns:minmax(0,1fr)}
+  html[data-mode="compare"] .poster{width:min(100%,300px)}
+}
+@media (max-width:760px){
+  .pv-head{position:static}
+  .pv-head-in{padding:10px 14px 8px;gap:10px}
+  .pv-title{font-size:17px}
+  .pv-ctrls{width:100%}
+  .pv-seg{display:grid;grid-template-columns:repeat(3,1fr);flex:1 1 100%}
+  .pv-seg button{padding:0 6px;font-size:14px;height:46px}
+  .pv-seg-sm{display:inline-flex;flex:0 1 auto}
+  .pv-seg-sm button{padding:0 12px;height:42px}
+  .pv-toggle,.pv-theme{flex:1 1 auto;justify-content:center;height:46px}
+  .pv-tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 14px 10px}
+  .pv-tabs button{height:46px;font-size:14.5px}
+  .pv-main{padding:14px 12px 6px}
+  .pv-screen-head h2{font-size:18px}
+  .pv-hint{font-size:14px}
+  .pv-summary{padding:0 12px 20px}
+  .pv-summary-card{padding:15px 14px 10px}
+  .sum-head{display:none}
+  .sum-row{grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"code main diff" ". chk chk";row-gap:6px}
+  .sum-code{grid-area:code}
+  .sum-main{grid-area:main}
+  .sum-diff{grid-area:diff}
+  .sum-chk{grid-area:chk;justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <div class="pv-head-in">
+    <div class="pv-brand">
+      <div class="pv-title">글반장 B안 시각 미리보기</div>
+      <div class="pv-desc">sajuhi 3인 통합안 · A1~A6 + B1~B6 · 라이브 적용 전 비교용 (검토용 페이지)</div>
+    </div>
+    <div class="pv-ctrls">
+      <div class="pv-seg pv-seg-mode" role="group" aria-label="비교 방식">
+        <button type="button" data-mode="after" aria-pressed="true">변경 후 (B안)</button>
+        <button type="button" data-mode="before" aria-pressed="false">변경 전 (현재)</button>
+        <button type="button" data-mode="compare" aria-pressed="false">나란히 비교</button>
+      </div>
+      <button type="button" class="pv-toggle" id="hlToggle" aria-pressed="true">변경 지점 강조 <span class="pv-tgl-state">ON</span></button>
+      <button type="button" class="pv-theme" id="themeToggle" aria-pressed="false">다크 모드</button>
+    </div>
+  </div>
+  <nav class="pv-tabs" role="tablist" aria-label="미리보기 화면">
+    <button type="button" role="tab" data-screen="home" aria-selected="true">1. 홈 + 운세 바</button>
+    <button type="button" role="tab" data-screen="result" aria-selected="false">2. 운세 결과 카드</button>
+    <button type="button" role="tab" data-screen="image" aria-selected="false">3. 9:16 저장 이미지</button>
+    <button type="button" role="tab" data-screen="seo" aria-selected="false">4. 검색 페이지 하단</button>
+  </nav>
+</header>
+
+<main class="pv-main">
+
+<section class="pv-screen" data-screen="home" aria-label="화면 1 · 홈 + <code>#gbf</code> 운세 바">
+  <div class="pv-screen-head">
+    <h2>화면 1 · 홈 + <code>#gbf</code> 운세 바</h2>
+    <p class="pv-hint"><b>사주 탭</b>을 열어 둔 상태입니다. 탭 버튼으로 타로·띠·별자리를 눌러 A3 입구 부제가 바뀌는 것을 볼 수 있습니다. B2 ‘최근에 뽑은 문장’ 줄을 누르면 기기 저장 드로어가 열립니다.</p>
+        <div class="pv-extra pv-only-after">
+      <span class="pv-extra-lb">B2 최근 문장</span>
+      <div class="pv-seg pv-seg-sm" role="group" aria-label="B2 최근 문장 상태">
+        <button type="button" data-b2="on" aria-pressed="true">기록 있음</button>
+        <button type="button" data-b2="off" aria-pressed="false">기록 없음(숨김)</button>
+      </div>
+    </div>
+  </div>
+  <div class="pv-stage">
+    <div class="pane pane-after">
+      <div class="pane-label"><i></i><span>변경 후 · B안</span></div>
+      
+<div class="dev">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#">내가 좋아하는 문장</a>
+      <a href="https://newrangx.github.io/banjang/fortune-guide.html" target="_blank" rel="noopener">운세 이용 안내</a>
+      <a href="#">문장 제보하기</a>
+      <a href="https://newrangx.github.io/banjang/faq.html" target="_blank" rel="noopener">자주 묻는 질문</a>
+    </nav>
+    <div class="top-acts">
+      <span class="icbtn" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.6"/><path d="M13.3 13.3 17 17"/></svg></span>
+      <span class="icbtn" aria-hidden="true"><svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg><svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap b2line">
+  <span class="bdg">B2 · 최근에 뽑은 문장 (기록 있을 때만 표시)</span>
+  <button class="b2btn" type="button" data-b2open>
+    <span class="b2-k">최근에 뽑은 문장</span>
+    <span class="b2-q">지혜로운 사람은 본 것을 이야기하지만, 어리석은 사람은…</span>
+    <span class="b2-go" aria-hidden="true">→</span>
+  </button>
+</div>
+
+<section class="gbf-bar" aria-label="오늘의 운세">
+  <div class="wrap">
+    <button class="gbf-toggle" type="button" aria-expanded="true">
+      <span class="gbf-txt"><b>오늘의 운세 × 문장</b><span>타로 · 사주 · 띠 · 별자리로 오늘의 문장 뽑기</span></span>
+      <span class="gbf-more" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></span>
+    </button>
+  </div>
+</section>
+
+<section class="gb-fortune" aria-label="오늘의 운세 × 문장">
+  <div class="gbf-in">
+    
+    <div class="gbf-guide">
+      <span class="bdg">A4 · 처음 읽는 분께(읽는 법) 링크</span>
+      <a href="https://newrangx.github.io/banjang/fortune-guide.html" target="_blank" rel="noopener">처음 읽는 분께(읽는 법) →</a>
+    </div>
+    <div class="tabbar" role="tablist" aria-label="운세 방식 선택">
+      <button class="tab" type="button" role="tab" data-tab="tarot" aria-selected="false">타로</button>
+      <button class="tab" type="button" role="tab" data-tab="saju" aria-selected="true">사주</button>
+      <button class="tab" type="button" role="tab" data-tab="tti" aria-selected="false">띠</button>
+      <button class="tab" type="button" role="tab" data-tab="zod" aria-selected="false">별자리</button>
+    </div>
+    <p class="tab-sub" data-tabsub>태어난 해·달·날·시로 오늘의 결을 봅니다.</p>
+
+    <section class="panel" data-panel="tarot" hidden>
+      <div class="tsegs">
+        <div class="tseg" role="group" aria-label="타로 카드 선택 방식">
+          <button type="button" aria-pressed="true">1장 선택하기</button>
+          <button type="button" aria-pressed="false">3장 선택하기</button>
+        </div>
+        <span class="tcount"><b>0</b>/1 선택</span>
+      </div>
+      <p class="pick">총 78장의 타로 카드 중 원하는 카드를 고르세요<span>원하는 카드를 고르면 타로카드 해석과 관련된 오늘의 문장을 추천해 드립니다.</span></p>
+      <div class="dock" aria-hidden="true">
+      <span class="tcard"><em>✦</em><b>1</b></span>
+      <span class="tcard"><em>✦</em><b>2</b></span>
+      <span class="tcard center"><em>✦</em><b>3</b></span>
+      <span class="tcard"><em>✦</em><b>4</b></span>
+      <span class="tcard"><em>✦</em><b>5</b></span>
+      <span class="tcard"><em>✦</em><b>6</b></span>
+      </div>
+      <div class="dockhint"><span>1 – 78</span><span>좌우로 넘겨 고르세요</span></div>
+    </section>
+
+    <section class="panel" data-panel="saju">
+      <div class="form">
+        <div class="seg" role="group" aria-label="양력 음력 선택">
+          <button type="button" aria-pressed="true">양력</button>
+          <button type="button" aria-pressed="false">음력</button>
+        </div>
+        <div class="fields">
+          <div class="field"><label>태어난 해</label><select class="fsel" aria-label="태어난 해"><option>1980년</option></select></div>
+          <div class="field"><label>월</label><select class="fsel" aria-label="월"><option>6월</option></select></div>
+          <div class="field"><label>일</label><select class="fsel" aria-label="일"><option>4일</option></select></div>
+        </div>
+        <div class="fields two">
+          <div class="field"><label>태어난 시간 (모르면 그대로)</label><select class="fsel" aria-label="태어난 시간"><option>모름</option></select></div>
+          <div class="field"><div class="leapwrap"><input type="checkbox" id="leap-a-after"><label for="leap-a-after" style="margin:0">윤달</label></div></div>
+        </div>
+      <div class="a6wrap">
+        <span class="bdg">A6 · 달력·윤달 주의 1줄</span>
+        <p class="form-note">음력 생일이고 그해에 윤달이 있었다면 ‘윤달’에 체크하세요. 양력 생일이면 그대로 두면 됩니다.</p>
+      </div>
+        <div class="sitblock">
+          <p class="slabel"><b>오늘 걸리는 곳이 있나요</b><span>하나만 골라도 됩니다</span></p>
+          <div class="sitgrid" role="group" aria-label="상황 선택">
+            <button class="sbtn" type="button" aria-pressed="true">전체</button>
+            <button class="sbtn" type="button" aria-pressed="false">일</button>
+            <button class="sbtn" type="button" aria-pressed="false">돈</button>
+            <button class="sbtn" type="button" aria-pressed="false">관계</button>
+            <button class="sbtn" type="button" aria-pressed="false">마음</button>
+          </div>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary block big" type="button">오늘의 운세 보기</button>
+        </div>
+        <p class="privacy">입력한 생년월일은 서버로 보내지 않습니다. 이 브라우저에만 남고, 문장이 겹치지 않게 하는 데만 씁니다. 만 14세 미만은 이용하지 않습니다.</p>
+        <p class="srcnote">해석 근거 · 만세력 오행·십신, 절기 시각 기준 사주 원국</p>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="tti" hidden>
+      <p class="steplab"><b>1단계</b>띠를 고르세요<span>생년월일 없이 띠부터 고릅니다</span></p>
+      <div class="grid12" role="group" aria-label="띠 선택">
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-00-rat.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>쥐띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-01-ox.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>소띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-02-tiger.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>범띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-03-rabbit.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>토끼띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-04-dragon.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>용띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-05-snake.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>뱀띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-06-horse.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>말띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-07-sheep.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>양띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-08-monkey.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>원숭이띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-09-rooster.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>닭띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-10-dog.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>개띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-11-pig.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>돼지띠</span>
+      </div>
+      <p class="srcnote">해석 근거 · 12지지 · 60갑자 간지와 오행, 오늘 일진의 상생상충</p>
+    </section>
+
+    <section class="panel" data-panel="zod" hidden>
+      <p class="pick">내 별자리를 하나 고르세요<span>태어난 달의 자리로 오늘을 읽습니다. 다른 별자리도 얼마든지 다시 볼 수 있습니다.</span></p>
+      <div class="grid12" role="group" aria-label="별자리 선택">
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-00-aquarius.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>물병자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-01-pisces.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>물고기자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-02-aries.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>양자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-03-taurus.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>황소자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-04-gemini.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>쌍둥이자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-05-cancer.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>게자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-06-leo.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>사자자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-07-virgo.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>처녀자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-08-libra.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>천칭자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-09-scorpio.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>전갈자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-10-sagittarius.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>사수자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-11-capricorn.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>염소자리</span>
+      </div>
+      <p class="srcnote">해석 근거 · 황도 12궁 · 4원소(불·흙·공기·물)</p>
+    </section>
+    <div class="entry">
+      <span class="bdg">B1 · 질문형 진입 카드 3개</span>
+      <p class="entry-h">지금 걸리는 주제를 먼저 고르세요 <span>마음 · 일·돈 · 관계</span></p>
+      <div class="entry-list">
+        <a class="entry-card" href="https://newrangx.github.io/banjang/t/crossroad.html" target="_blank" rel="noopener"><b>결정을 앞두고 있다면<i>→</i></b><small>선택기로의 문장 30선</small></a>
+        <a class="entry-card" href="https://newrangx.github.io/banjang/t/fatigue.html" target="_blank" rel="noopener"><b>사람에 지쳤다면<i>→</i></b><small>인간관계 피로할 때 명언 30선</small></a>
+        <a class="entry-card" href="https://newrangx.github.io/banjang/t/action.html" target="_blank" rel="noopener"><b>다시 시작하고 싶다면<i>→</i></b><small>미루지 않고 실행하는 명언 30선</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="home-main">
+  <div class="wrap">
+    <div class="meta-h"><h2>문장 모음</h2><span class="sortpill">무작위 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></span></div>
+    <div class="pin-grid">
+      <div class="qcard">
+        <div class="thumb">인간이 언제 위로받는 줄 알아?<br>재도 나처럼 힘들구나!<br>바로 비극의 보편성을 느낄 때야</div>
+        <div class="txt"><p>인간이 언제 위로받는 줄 알아? 재도 나처럼 힘들구나! 바로 비극의 보편성을 느낄 때야</p><small>— 백영옥, &lt;빨강머리 앤이 하는 말&gt;</small></div>
+      </div>
+      <div class="qcard">
+        <div class="thumb t2">높이 오르면 나는 언제나 외톨이가 된다<br>고독의 찬 바람에 몸을 떨게 된다</div>
+        <div class="txt"><p>높이 오르면 나는 언제나 외톨이가 된다. 고독의 찬 바람에 몸을 떨게 된다.</p><small>— 프리드리히 니체, 철학자</small></div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+    </div>
+    <div class="pane pane-before">
+      <div class="pane-label"><i></i><span>변경 전 · 현재(라이브)</span></div>
+      
+<div class="dev">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#">내가 좋아하는 문장</a>
+      <a href="https://newrangx.github.io/banjang/fortune-guide.html" target="_blank" rel="noopener">운세 이용 안내</a>
+      <a href="#">문장 제보하기</a>
+      <a href="https://newrangx.github.io/banjang/faq.html" target="_blank" rel="noopener">자주 묻는 질문</a>
+    </nav>
+    <div class="top-acts">
+      <span class="icbtn" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.6"/><path d="M13.3 13.3 17 17"/></svg></span>
+      <span class="icbtn" aria-hidden="true"><svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg><svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap insrow"><span class="ins">B2 “최근에 뽑은 문장 →” 한 줄 들어갈 자리 (기록 없으면 숨김)</span></div>
+
+<section class="gbf-bar" aria-label="오늘의 운세">
+  <div class="wrap">
+    <button class="gbf-toggle" type="button" aria-expanded="true">
+      <span class="gbf-txt"><b>오늘의 운세 × 문장</b><span>타로 · 사주 · 띠 · 별자리로 오늘의 문장 뽑기</span></span>
+      <span class="gbf-more" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></span>
+    </button>
+  </div>
+</section>
+
+<section class="gb-fortune" aria-label="오늘의 운세 × 문장">
+  <div class="gbf-in">
+    
+    <div class="gbf-guide insrow">
+      <span class="ins">A4 “처음 읽는 분께(읽는 법)” 링크 자리</span>
+    </div>
+    <div class="tabbar" role="tablist" aria-label="운세 방식 선택">
+      <button class="tab" type="button" role="tab" data-tab="tarot" aria-selected="false">타로</button>
+      <button class="tab" type="button" role="tab" data-tab="saju" aria-selected="true">사주</button>
+      <button class="tab" type="button" role="tab" data-tab="tti" aria-selected="false">띠</button>
+      <button class="tab" type="button" role="tab" data-tab="zod" aria-selected="false">별자리</button>
+    </div>
+
+    <section class="panel" data-panel="tarot" hidden>
+      <div class="tsegs">
+        <div class="tseg" role="group" aria-label="타로 카드 선택 방식">
+          <button type="button" aria-pressed="true">1장 선택하기</button>
+          <button type="button" aria-pressed="false">3장 선택하기</button>
+        </div>
+        <span class="tcount"><b>0</b>/1 선택</span>
+      </div>
+      <p class="pick">총 78장의 타로 카드 중 원하는 카드를 고르세요<span>원하는 카드를 고르면 타로카드 해석과 관련된 오늘의 문장을 추천해 드립니다.</span></p>
+      <div class="dock" aria-hidden="true">
+      <span class="tcard"><em>✦</em><b>1</b></span>
+      <span class="tcard"><em>✦</em><b>2</b></span>
+      <span class="tcard center"><em>✦</em><b>3</b></span>
+      <span class="tcard"><em>✦</em><b>4</b></span>
+      <span class="tcard"><em>✦</em><b>5</b></span>
+      <span class="tcard"><em>✦</em><b>6</b></span>
+      </div>
+      <div class="dockhint"><span>1 – 78</span><span>좌우로 넘겨 고르세요</span></div>
+    </section>
+
+    <section class="panel" data-panel="saju">
+      <div class="form">
+        <div class="seg" role="group" aria-label="양력 음력 선택">
+          <button type="button" aria-pressed="true">양력</button>
+          <button type="button" aria-pressed="false">음력</button>
+        </div>
+        <div class="fields">
+          <div class="field"><label>태어난 해</label><select class="fsel" aria-label="태어난 해"><option>1980년</option></select></div>
+          <div class="field"><label>월</label><select class="fsel" aria-label="월"><option>6월</option></select></div>
+          <div class="field"><label>일</label><select class="fsel" aria-label="일"><option>4일</option></select></div>
+        </div>
+        <div class="fields two">
+          <div class="field"><label>태어난 시간 (모르면 그대로)</label><select class="fsel" aria-label="태어난 시간"><option>모름</option></select></div>
+          <div class="field"><div class="leapwrap"><input type="checkbox" id="leap-a-before"><label for="leap-a-before" style="margin:0">윤달</label></div></div>
+        </div>
+      <div class="a6wrap"><span class="ins">A6 달력·윤달 주의 1줄 자리 (윤달 체크 아래)</span></div>
+        <div class="sitblock">
+          <p class="slabel"><b>오늘 걸리는 곳이 있나요</b><span>하나만 골라도 됩니다</span></p>
+          <div class="sitgrid" role="group" aria-label="상황 선택">
+            <button class="sbtn" type="button" aria-pressed="true">전체</button>
+            <button class="sbtn" type="button" aria-pressed="false">일</button>
+            <button class="sbtn" type="button" aria-pressed="false">돈</button>
+            <button class="sbtn" type="button" aria-pressed="false">관계</button>
+            <button class="sbtn" type="button" aria-pressed="false">마음</button>
+          </div>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary block big" type="button">오늘의 운세 보기</button>
+        </div>
+        <p class="privacy">입력한 생년월일은 서버로 보내지 않습니다. 이 브라우저에만 남고, 문장이 겹치지 않게 하는 데만 씁니다. 만 14세 미만은 이용하지 않습니다.</p>
+        <p class="srcnote">해석 근거 · 만세력 오행·십신, 절기 시각 기준 사주 원국</p>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="tti" hidden>
+      <p class="steplab"><b>1단계</b>띠를 고르세요<span>생년월일 없이 띠부터 고릅니다</span></p>
+      <div class="grid12" role="group" aria-label="띠 선택">
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-00-rat.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>쥐띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-01-ox.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>소띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-02-tiger.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>범띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-03-rabbit.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>토끼띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-04-dragon.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>용띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-05-snake.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>뱀띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-06-horse.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>말띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-07-sheep.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>양띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-08-monkey.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>원숭이띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-09-rooster.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>닭띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-10-dog.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>개띠</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-11-pig.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>돼지띠</span>
+      </div>
+      <p class="srcnote">해석 근거 · 12지지 · 60갑자 간지와 오행, 오늘 일진의 상생상충</p>
+    </section>
+
+    <section class="panel" data-panel="zod" hidden>
+      <p class="pick">내 별자리를 하나 고르세요<span>태어난 달의 자리로 오늘을 읽습니다. 다른 별자리도 얼마든지 다시 볼 수 있습니다.</span></p>
+      <div class="grid12" role="group" aria-label="별자리 선택">
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-00-aquarius.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>물병자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-01-pisces.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>물고기자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-02-aries.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>양자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-03-taurus.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>황소자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-04-gemini.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>쌍둥이자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-05-cancer.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>게자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-06-leo.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>사자자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-07-virgo.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>처녀자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-08-libra.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>천칭자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-09-scorpio.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>전갈자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-10-sagittarius.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>사수자리</span>
+      <span class="pickbtn"><span class="em"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/zod-11-capricorn.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>염소자리</span>
+      </div>
+      <p class="srcnote">해석 근거 · 황도 12궁 · 4원소(불·흙·공기·물)</p>
+    </section>
+    <div class="entry insrow"><span class="ins">B1 질문형 진입 카드 3개 자리 (결정을 앞두고 있다면 · 사람에 지쳤다면 · 다시 시작하고 싶다면)</span></div>
+  </div>
+</section>
+
+<main class="home-main">
+  <div class="wrap">
+    <div class="meta-h"><h2>문장 모음</h2><span class="sortpill">무작위 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></span></div>
+    <div class="pin-grid">
+      <div class="qcard">
+        <div class="thumb">인간이 언제 위로받는 줄 알아?<br>재도 나처럼 힘들구나!<br>바로 비극의 보편성을 느낄 때야</div>
+        <div class="txt"><p>인간이 언제 위로받는 줄 알아? 재도 나처럼 힘들구나! 바로 비극의 보편성을 느낄 때야</p><small>— 백영옥, &lt;빨강머리 앤이 하는 말&gt;</small></div>
+      </div>
+      <div class="qcard">
+        <div class="thumb t2">높이 오르면 나는 언제나 외톨이가 된다<br>고독의 찬 바람에 몸을 떨게 된다</div>
+        <div class="txt"><p>높이 오르면 나는 언제나 외톨이가 된다. 고독의 찬 바람에 몸을 떨게 된다.</p><small>— 프리드리히 니체, 철학자</small></div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="pv-screen" data-screen="result" aria-label="화면 2 · 운세 결과 카드">
+  <div class="pv-screen-head">
+    <h2>화면 2 · 운세 결과 카드</h2>
+    <p class="pv-hint">오늘(12월 25일) 실제 띠 결과 카드의 구조·토큰을 그대로 재현했습니다. <b>♡ 저장(A5)</b>은 눌러서 저장/해제를 토글해 볼 수 있습니다. A2 마무리 문구는 위 스위치로 바꿔 봅니다.</p>
+        <div class="pv-extra pv-only-after">
+      <span class="pv-extra-lb">A2 마무리 1줄</span>
+      <div class="pv-seg pv-seg-sm" role="group" aria-label="A2 마무리 문구">
+        <button type="button" data-a2="question" aria-pressed="true">회고 질문</button>
+        <button type="button" data-a2="close" aria-pressed="false">닫기 문장</button>
+        <button type="button" data-a2="both" aria-pressed="false">둘 다</button>
+      </div>
+    </div>
+  </div>
+  <div class="pv-stage">
+    <div class="pane pane-after">
+      <div class="pane-label"><i></i><span>변경 후 · B안</span></div>
+      
+<div class="dev resdev">
+<div class="reswrap">
+  <div class="res">
+    <div class="rescard">
+      <div class="rtop">
+        <span class="rtag">띠 · 원숭이띠 · 80년생</span>
+        <span class="rdate">12월 25일 (금)</span>
+        <span class="sharepill" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M5 4.6 8 1.8l3 2.8M3 8.5v4.2h10V8.5"/></svg>공유</span>
+      </div>
+      <p class="headline">오늘은 말을 아끼는 쪽이 낫습니다. 대답을 미루는 것도 답입니다.</p>
+      <p class="rsub"><b>원숭이띠 (申) · 금 기운 · 1980 경신년생 금 기운</b><span class="why">이 문장을 고른 이유: 원숭이띠의 기질(재주로 푸는 쪽)과 경신년생의 금 기운이 만나는 오늘의 축에서 골랐습니다.</span></p>
+
+      <div class="qbox">
+        <p class="qtext">지혜로운 사람은 본 것을 이야기하지만, 어리석은 사람은 들은 것을 이야기합니다.</p>
+        <p class="qmeta">— 탈무드 · No.2247</p>
+        <span class="bdg">A5 · 문장 박스 ♥ 저장 버튼</span>
+        <div class="qacts">
+          <button class="btn" type="button">문장 복사</button>
+          <a class="btn" href="https://newrangx.github.io/banjang/#s=2247" target="_blank" rel="noopener">글반장에서 더 보기</a>
+          <button class="btn savebtn" type="button" data-save aria-pressed="false">♡ 저장</button>
+          <button class="btn" type="button">공유</button>
+        </div>
+      </div>
+
+      <div class="luckblock">
+        <p class="luck-h">오늘의 행운</p>
+        <div class="luckgrid">
+          <div class="lk"><span class="lk-k">행운 키워드</span><span class="lk-v">책상 정리</span></div>
+          <div class="lk"><span class="lk-k">오늘의 태도</span><span class="lk-v">한 걸음 물러서는 쪽</span></div>
+          <div class="lk"><span class="lk-k">행운의 숫자</span><span class="lk-v">7</span></div>
+        </div>
+      </div>
+
+      <div class="resimgacts">
+        <button class="btn primary" type="button">결과 이미지 저장</button>
+        <button class="btn" type="button">이미지 공유</button>
+      </div>
+
+      <details class="more">
+        <summary>자세히 보기 · 오늘의 풀이<span class="arw" aria-hidden="true">▾</span></summary>
+        <div class="mbody">
+          <div class="row"><div class="k">출생연도</div><div class="v"><b>1980 경신년(庚申)</b> · 금(金) 기운</div></div>
+          <div class="row"><div class="k">띠</div><div class="v"><b>원숭이띠 (申)</b> · 금 기운</div></div>
+          <div class="row"><div class="k">기질</div><div class="v">재주로 푸는 쪽입니다. 여러 길을 아는 대신 하나를 끝내는 힘이 약해질 수 있습니다.</div></div>
+          <div class="row"><div class="k">오늘</div><div class="v">오늘 일진과 내 띠는 크게 부딪히지 않습니다. 평소 속도대로 가면 됩니다.</div></div>
+        </div>
+      </details>
+      <details class="more">
+        <summary>반대편 문장<span class="arw" aria-hidden="true">▾</span></summary>
+        <div class="mbody">
+          <p>삶에서 우리를 힘들게 하는 것은 원하는 어떤 것을 이루지 못하기 때문이 아니라, 원하는 그 마음을 내려놓을 수 없기 때문이다.</p>
+          <p>— 아잔 브라흐마, &lt;술 취한 코끼리 길들이기&gt; · No.383</p>
+        </div>
+      </details>
+
+      <span class="bdg">B6 · 계산→해석→문장 순서로 정리</span>
+      <p class="srcnote block">해석 근거 · 계산(만세력 음양력·절기·일주) → 해석(오행·십신) → 오늘의 문장</p>
+
+      <div class="a2wrap">
+        <span class="bdg">A2 · 마무리 1줄 (위 스위치로 전환)</span>
+        <p class="a2line a2-q">이 문장이 오늘의 일·관계 중 어디에 닿아 있나요?</p>
+        <p class="a2line a2-c">여기까지 읽고 닫아도 괜찮아요. 오늘은 이 문장 하나로 충분합니다.</p>
+      </div>
+
+      <div class="discwrap">
+        <span class="bdg">A1 · 면책 1줄</span>
+        <p class="disclaim">운세는 앞날을 단정하지 않습니다. 오늘의 태도를 점검하는 참고 문장으로만 읽어주세요.</p>
+      </div>
+      <p class="fineprint">공유 문구에는 생년월일·사주 용어를 넣지 않습니다. 문장과 출처만 나갑니다.</p>
+
+      <div class="wrotewrap">
+        <span class="bdg">B2 · 기기 저장 안내 1줄</span>
+        <p class="wrote-note">이 기기에 최근 7일 저장됩니다. 서버로 보내지 않습니다.</p>
+      </div>
+
+      <div class="otherway">
+        <span class="bdg">B3 · 다른 입구로 보기 3칩 (현재 입구 ‘띠’ 제외)</span>
+        <p class="ow-h">다른 입구로 보기</p>
+        <div class="ow-chips">
+          <a class="ow-chip" href="https://newrangx.github.io/banjang/#gbf" target="_blank" rel="noopener">타로</a>
+          <a class="ow-chip" href="https://newrangx.github.io/banjang/#gbf" target="_blank" rel="noopener">사주</a>
+          <a class="ow-chip" href="https://newrangx.github.io/banjang/#gbf" target="_blank" rel="noopener">별자리</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+    </div>
+    <div class="pane pane-before">
+      <div class="pane-label"><i></i><span>변경 전 · 현재(라이브)</span></div>
+      
+<div class="dev resdev">
+<div class="reswrap">
+  <div class="res">
+    <div class="rescard">
+      <div class="rtop">
+        <span class="rtag">띠 · 원숭이띠 · 80년생</span>
+        <span class="rdate">12월 25일 (금)</span>
+        <span class="sharepill" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M5 4.6 8 1.8l3 2.8M3 8.5v4.2h10V8.5"/></svg>공유</span>
+      </div>
+      <p class="headline">오늘은 말을 아끼는 쪽이 낫습니다. 대답을 미루는 것도 답입니다.</p>
+      <p class="rsub"><b>원숭이띠 (申) · 금 기운 · 1980 경신년생 금 기운</b><span class="why">이 문장을 고른 이유: 원숭이띠의 기질(재주로 푸는 쪽)과 경신년생의 금 기운이 만나는 오늘의 축에서 골랐습니다.</span></p>
+
+      <div class="qbox">
+        <p class="qtext">지혜로운 사람은 본 것을 이야기하지만, 어리석은 사람은 들은 것을 이야기합니다.</p>
+        <p class="qmeta">— 탈무드 · No.2247</p>
+        <span class="ins">A5 ♥ 저장 버튼 자리 (문장 복사 · 더 보기 · 공유 옆)</span>
+        <div class="qacts">
+          <button class="btn" type="button">문장 복사</button>
+          <a class="btn" href="https://newrangx.github.io/banjang/#s=2247" target="_blank" rel="noopener">글반장에서 더 보기</a>
+          <button class="btn" type="button">공유</button>
+        </div>
+      </div>
+
+      <div class="luckblock">
+        <p class="luck-h">오늘의 행운</p>
+        <div class="luckgrid">
+          <div class="lk"><span class="lk-k">행운 키워드</span><span class="lk-v">책상 정리</span></div>
+          <div class="lk"><span class="lk-k">오늘의 태도</span><span class="lk-v">한 걸음 물러서는 쪽</span></div>
+          <div class="lk"><span class="lk-k">행운의 숫자</span><span class="lk-v">7</span></div>
+        </div>
+      </div>
+
+      <div class="resimgacts">
+        <button class="btn primary" type="button">결과 이미지 저장</button>
+        <button class="btn" type="button">이미지 공유</button>
+      </div>
+
+      <details class="more">
+        <summary>자세히 보기 · 오늘의 풀이<span class="arw" aria-hidden="true">▾</span></summary>
+        <div class="mbody">
+          <div class="row"><div class="k">출생연도</div><div class="v"><b>1980 경신년(庚申)</b> · 금(金) 기운</div></div>
+          <div class="row"><div class="k">띠</div><div class="v"><b>원숭이띠 (申)</b> · 금 기운</div></div>
+          <div class="row"><div class="k">기질</div><div class="v">재주로 푸는 쪽입니다. 여러 길을 아는 대신 하나를 끝내는 힘이 약해질 수 있습니다.</div></div>
+          <div class="row"><div class="k">오늘</div><div class="v">오늘 일진과 내 띠는 크게 부딪히지 않습니다. 평소 속도대로 가면 됩니다.</div></div>
+        </div>
+      </details>
+      <details class="more">
+        <summary>반대편 문장<span class="arw" aria-hidden="true">▾</span></summary>
+        <div class="mbody">
+          <p>삶에서 우리를 힘들게 하는 것은 원하는 어떤 것을 이루지 못하기 때문이 아니라, 원하는 그 마음을 내려놓을 수 없기 때문이다.</p>
+          <p>— 아잔 브라흐마, &lt;술 취한 코끼리 길들이기&gt; · No.383</p>
+        </div>
+      </details>
+
+      <span class="ins">B6 srcnote 순서 정리 자리</span>
+      <p class="srcnote block">해석 근거 · 12지지와 60갑자, 오늘 일진의 상생·상충 · 1980년 경신년 간지와 오행</p>
+
+      <div class="a2wrap"><span class="ins">A2 마무리 1줄 자리 (회고 질문 또는 닫기 문장)</span></div>
+
+      <div class="discwrap"><span class="ins">A1 면책 1줄 자리 (fineprint 위)</span></div>
+      <p class="fineprint">공유 문구에는 생년월일·사주 용어를 넣지 않습니다. 문장과 출처만 나갑니다.</p>
+
+
+      <div class="otherway insrow"><span class="ins">B3 “다른 입구로 보기” 3칩 자리</span></div>
+    </div>
+  </div>
+</div>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="pv-screen" data-screen="image" aria-label="화면 3 · 9:16 저장 이미지 미리보기">
+  <div class="pv-screen-head">
+    <h2>화면 3 · 9:16 저장 이미지 미리보기</h2>
+    <p class="pv-hint">실제 저장 이미지(1080×1920)를 9:16 비율 그대로 축소했습니다. 저장 이미지는 테마와 관계없이 흰 카드로 나옵니다.</p>
+    <p class="pv-note">※ 라이브 실측(2026-12-24): 9:16 결과 이미지 하단의 기존 ‘글반장 문장 수집 · URL’ 푸터가 이미 제거되었습니다. 그래서 B5는 “기존 브랜드 줄 아래”가 아니라 <b>카드 하단 중앙에 작은 태그 1줄만 단독</b>으로 넣는 시안입니다. (하단 브랜드 줄을 되살릴지 여부는 별도 결정 사항)</p>
+    
+  </div>
+  <div class="pv-stage">
+    <div class="pane pane-after">
+      <div class="pane-label"><i></i><span>변경 후 · B안</span></div>
+      
+<div class="poster-stage">
+  <div class="poster" role="img" aria-label="글반장 오늘의 운세 저장 이미지 9:16 축소 미리보기">
+    <div class="pcard">
+      <div class="ph"><span class="pbrand">글반장 문장 수집</span><span class="pdate">12월 25일 (금)</span></div>
+      <div class="ptitle">오늘의 운세 × 문장</div>
+      <div class="pquote">
+        <span class="ppill">오늘의 문장</span>
+        <p class="ptext">지혜로운 사람은 본 것을 이야기하지만, 어리석은 사람은 들은 것을 이야기합니다.</p>
+        <div class="pauthrow"><span>— 탈무드</span><span class="pnum">No.2247</span></div>
+      </div>
+      <div class="pdiv"></div>
+      <span class="ppill plabel">띠 · 오늘의 결</span>
+      <div class="presult">
+        <span class="picon"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-08-monkey.webp" alt="" loading="lazy" decoding="async"></span>
+        <div><div class="pname">원숭이띠 · 1980 경신년생</div><div class="psub">금 기운 · 금 기운</div></div>
+      </div>
+      <p class="phero">오늘은 말을 아끼는 쪽이 낫습니다. 대답을 미루는 것도 답입니다.</p>
+      <div class="prows">
+        <div class="prow"><span class="pk">기질</span><span class="pv">재주로 푸는 쪽</span></div>
+        <div class="prow"><span class="pk">띠</span><span class="pv">원숭이띠 (申) · 금 기운</span></div>
+        <div class="prow"><span class="pk">출생연도</span><span class="pv">1980 경신년(庚申) · 금 기운</span></div>
+      </div>
+      <div class="pluck">
+        <div class="plk"><span class="plk-k">행운의 키워드</span><span class="plk-v">책상 정리</span></div>
+        <div class="plk"><span class="plk-k">오늘의 태도</span><span class="plk-v">한 걸음 물러서는 쪽</span></div>
+        <div class="plk"><span class="plk-k">행운의 숫자</span><span class="plk-v">7</span></div>
+      </div>
+      <div class="ptag">나를 점검하는 오늘의 문장</div>
+    </div>
+  </div>
+  <p class="poster-cap"><b>변경 후(B안)</b> · 카드 하단 중앙에 작은 태그 1줄 “나를 점검하는 오늘의 문장” · 1080×1920(9:16) 축소</p>
+</div>
+    </div>
+    <div class="pane pane-before">
+      <div class="pane-label"><i></i><span>변경 전 · 현재(라이브)</span></div>
+      
+<div class="poster-stage">
+  <div class="poster" role="img" aria-label="글반장 오늘의 운세 저장 이미지 9:16 축소 미리보기">
+    <div class="pcard">
+      <div class="ph"><span class="pbrand">글반장 문장 수집</span><span class="pdate">12월 25일 (금)</span></div>
+      <div class="ptitle">오늘의 운세 × 문장</div>
+      <div class="pquote">
+        <span class="ppill">오늘의 문장</span>
+        <p class="ptext">지혜로운 사람은 본 것을 이야기하지만, 어리석은 사람은 들은 것을 이야기합니다.</p>
+        <div class="pauthrow"><span>— 탈무드</span><span class="pnum">No.2247</span></div>
+      </div>
+      <div class="pdiv"></div>
+      <span class="ppill plabel">띠 · 오늘의 결</span>
+      <div class="presult">
+        <span class="picon"><img src="https://newrangx.github.io/banjang/assets/fortune-icons/tti-08-monkey.webp" alt="" loading="lazy" decoding="async"></span>
+        <div><div class="pname">원숭이띠 · 1980 경신년생</div><div class="psub">금 기운 · 금 기운</div></div>
+      </div>
+      <p class="phero">오늘은 말을 아끼는 쪽이 낫습니다. 대답을 미루는 것도 답입니다.</p>
+      <div class="prows">
+        <div class="prow"><span class="pk">기질</span><span class="pv">재주로 푸는 쪽</span></div>
+        <div class="prow"><span class="pk">띠</span><span class="pv">원숭이띠 (申) · 금 기운</span></div>
+        <div class="prow"><span class="pk">출생연도</span><span class="pv">1980 경신년(庚申) · 금 기운</span></div>
+      </div>
+      <div class="pluck">
+        <div class="plk"><span class="plk-k">행운의 키워드</span><span class="plk-v">책상 정리</span></div>
+        <div class="plk"><span class="plk-k">오늘의 태도</span><span class="plk-v">한 걸음 물러서는 쪽</span></div>
+        <div class="plk"><span class="plk-k">행운의 숫자</span><span class="plk-v">7</span></div>
+      </div>
+      <div class="ptag"><span class="ins">B5 태그 자리 (하단 중앙)</span></div>
+    </div>
+  </div>
+  <p class="poster-cap"><b>변경 전(현재)</b> · 2026-12-24 라이브에서 하단 ‘글반장 문장 수집 · URL’ 줄이 이미 제거되어 하단이 비어 있음</p>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="pv-screen" data-screen="seo" aria-label="화면 4 · 검색 페이지 하단(/c/ · /t/)">
+  <div class="pv-screen-head">
+    <h2>화면 4 · 검색 페이지 하단(/c/ · /t/)</h2>
+    <p class="pv-hint"><code>/t/crossroad.html</code> 실제 하단 구성을 그대로 옮겼습니다. FAQ 3문항은 그대로 두고, FAQ 아래에 내부 링크 1줄(B4)만 추가합니다. (18페이지 공통 적용 대상)</p>
+    
+  </div>
+  <div class="pv-stage">
+    <div class="pane pane-after">
+      <div class="pane-label"><i></i><span>변경 후 · B안</span></div>
+      
+<div class="dev seo">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <div class="top-r">
+      <span>문장 수집</span>
+      <span>자주 묻는 질문</span>
+      <span class="icbtn" aria-hidden="true"><svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg><svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></span>
+    </div>
+  </div>
+</header>
+<main class="seo-main">
+  <div class="wrap">
+    <nav class="crumb" aria-label="위치"><span>글반장</span><span class="sep">/</span><span>상황별 키워드</span><span class="sep">/</span><span>선택의 기로에서 읽는 글귀</span></nav>
+    <p class="eyebrow">상황별 문장 모음</p>
+    <h1>선택의 기로에서 읽는 글귀</h1>
+    <p class="lead"><strong>2016년부터 모은 2,898문장 중 선택의 기로에서 읽는 글귀 대표 30선</strong>‘선택기로’ 키워드가 붙은 204문장 가운데 인기 점수 상위 30문장을 골라 저자·출처와 함께 실었습니다.</p>
+    <div class="seo-meta"><span>키워드 <b>선택기로</b></span><span>전체 <b>204문장</b></span><span>수록 <b>30선</b></span></div>
+
+    <section class="seo-sec">
+      <h2 class="sec-h">자주 묻는 질문</h2>
+      <div class="faq-list">
+        <div class="faq-i"><h3>선택의 기로에서 읽는 글귀에는 어떤 문장이 담겨 있나요?</h3><p>‘선택기로’ 키워드가 붙은 204문장 가운데 인기 점수 상위 30문장을 골라 담았습니다. 각 문장에 저자와 출처를 함께 표기했습니다.</p></div>
+        <div class="faq-i"><h3>선택의 기로에서 읽는 글귀 문장은 어떻게 골랐나요?</h3><p>2016년부터 모은 2,898문장에서 ‘선택기로’ 키워드로 분류된 204문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다.</p></div>
+        <div class="faq-i"><h3>선택기로 관련 문장을 더 찾으려면 어떻게 하나요?</h3><p>글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘선택’을 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다.</p></div>
+      </div>
+      <div class="guide-row">
+        <span class="bdg">B4 · 하단 내부 링크 1줄 (FAQ 3문항은 그대로)</span>
+        <div class="guide-bar">
+          <a href="https://newrangx.github.io/banjang/fortune-guide.html" target="_blank" rel="noopener">운세 이용 안내</a>
+          <span class="gp" aria-hidden="true">·</span>
+          <a href="https://newrangx.github.io/banjang/#gbf" target="_blank" rel="noopener">오늘의 운세 바로 가기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-sec">
+      <h2 class="sec-h">관련 주제 <small>이어서 읽기</small></h2>
+      <div class="rel-grid">
+        <a class="rel-card" href="https://newrangx.github.io/banjang/c/time-choice.html" target="_blank" rel="noopener"><span class="rel-k">카테고리</span><strong>시간과 선택 명언 모음</strong><span class="rel-d">시간과 선택 359문장 중 인기 30선</span></a>
+        <a class="rel-card" href="https://newrangx.github.io/banjang/t/fear.html" target="_blank" rel="noopener"><span class="rel-k">상황별</span><strong>두려움을 넘기는 문장</strong><span class="rel-d">두려움 키워드 234문장 중 인기 30선</span></a>
+        <a class="rel-card" href="https://newrangx.github.io/banjang/t/failure.html" target="_blank" rel="noopener"><span class="rel-k">상황별</span><strong>실패 후 다시 보는 명언</strong><span class="rel-d">실패직면 키워드 198문장 중 인기 30선</span></a>
+      </div>
+      <a class="search-link" href="https://newrangx.github.io/banjang/?q=%EC%84%A0%ED%83%9D" target="_blank" rel="noopener">글반장에서 ‘선택’ 검색하기 →</a>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://newrangx.github.io/banjang/" target="_blank" rel="noopener">문장 수집</a>
+      <a href="https://newrangx.github.io/banjang/about.html" target="_blank" rel="noopener">글반장 소개</a>
+      <a href="https://newrangx.github.io/banjang/faq.html" target="_blank" rel="noopener">자주 묻는 질문</a>
+      <a href="https://newrangx.github.io/banjang/notices.html" target="_blank" rel="noopener">공지사항</a>
+      <a href="https://t.me/banjang9" target="_blank" rel="noopener">텔레그램 @banjang9</a>
+      <a href="mailto:hi@newr.kr">hi@newr.kr</a>
+    </div>
+    <p class="foot-note">글반장은 2016년부터 하루 한 문장씩 모아 온 문장 수집 서비스입니다. 문장의 저작권은 각 저자와 출처에 있습니다.</p>
+  </div>
+</footer>
+</div>
+    </div>
+    <div class="pane pane-before">
+      <div class="pane-label"><i></i><span>변경 전 · 현재(라이브)</span></div>
+      
+<div class="dev seo">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" aria-label="글반장"><svg class="logo" viewBox="0 0 76.3 28" role="img" aria-hidden="true" focusable="false"><path d="M27.8,13.2c-.7-.1-1.4-.1-2.3-.1-3.8,0-7.2,0-9.4.2-.9,0-1.5.2-1.8.4-.1,0-.3,0-.3,0s-.2,0-.4,0c-.6-.1-1.2-.4-1.8-.8-.2-.2-.3-.3-.3-.4s.1-.2.4-.1c.8.1,1.7.2,2.8.2,2.6,0,5.7,0,8.6-.2.2-.7.3-1.6.5-2.8,0-.5,0-1.5.1-2.4-1.4,0-3.3,0-5.5.1-.8.1-1.4.2-1.8.5-.1,0-.2,0-.3,0s-.2,0-.4,0c-.6-.2-1.1-.5-1.6-.8-.2,0-.3-.2-.3-.3,0-.2.1-.2.4-.2.8.2,1.6.2,2.4.2,2.3,0,4.7,0,6.6-.2.3,0,.4,0,.5,0,.2-.2.4-.2.5-.2.2,0,.6,0,1.1.1.2.1.3.2.3.4s-.1.2-.4.4c0,.6-.2,1.5-.5,2.4-.2,1-.5,1.9-.9,2.8.9,0,1.4-.1,1.8-.3.2-.1.5-.2.6-.2.7,0,1.3,0,1.8.2.4.1.5.3.5.5C28.7,13,28.4,13.2,27.8,13.2ZM25.2,22.1c-2.2.1-6.1.1-8,.1-.5,0-.9,0-1.1-.2-.3-.3-.4-.6-.4-1.2v-1.5c-.3-.3-.7-.5-1.2-.6-.2,0-.3-.1-.3-.2q0-.2.5-.2c.5,0,1.1,0,1.8,0,.1,0,.2,0,.4.1,0,.1.2.1.4.1,2.1,0,4.2,0,5.8-.1.1,0,.2,0,.3-.2,0-.4,0-1.7,0-2.1-1.9,0-3.7,0-5,.2-.7,0-1.2,0-1.4.2-.2,0-.3.1-.4.1s-.3,0-.4,0c-.6-.2-1.1-.5-1.6-.8,0,0-.1-.1-.1-.2,0-.1.1-.2.3-.2.7.2,1.4.2,2.1.2,2,0,4.1,0,6.1-.1.2,0,.3-.1.5-.2s.2,0,.4,0c.2,0,.6,0,1.1.1.2,0,.3.2.3.2s-.1.3-.3.4c0,0-.1.1-.2.3,0,.4-.3,1.4-.4,2,.4,0,.7.1.7.4s-.2.3-.5.3c-3.3,0-6,0-7.6.2,0,.1,0,.2,0,.3v1.6c0,.3.1.5.4.5,1.2,0,2.8,0,4.2,0,.9-.1,1.5-.2,1.7-.4.3-.1.5-.2.7-.2.7,0,1.2,0,1.6.1.2,0,.4.2.4.5S25.7,22.1,25.2,22.1Z"/><path d="M38.9,7.8c0,.2,0,.4,0,.7v5c0,.3-.1.7-.2,1.2-.2.7-.4,1-.7,1s-.4-.3-.4-.9h-5.1c-.2.9-.4,1.4-.8,1.4s-.3-.4-.4-1.1v-6.2c-.2-.3-.7-.5-1.5-.7-.2,0-.3-.1-.3-.2s.3-.4.6-.4c.6,0,1.4,0,2,.2.4.1.5.3.5.5s0,.2,0,.3c0,.2,0,.3,0,.5v1.2s5,0,5,0v-2.3c-.3-.3-.8-.7-1.4-.9-.2,0-.3,0-.3-.2,0-.1.3-.3.6-.3.7,0,1.5.2,2.2.4.2,0,.3.2.3.4S39,7.7,38.9,7.8ZM37.6,10.9h-5c0,.1,0,3.3,0,3.3h5V10.9ZM43.8,22c-2.6,0-5,0-7,0-1.5,0-2-.4-2-1.6v-2.1c-.1-.3-.7-.5-1.7-.7-.2,0-.3-.1-.3-.2s.4-.4.7-.4c1,0,1.8,0,2.3.2.2,0,.3.2.3.6,0,.2,0,.4,0,.8v2.2c0,.4.1.6.5.6,1,0,2.1,0,3.4,0,.9,0,1.5-.2,1.8-.3.3-.2.5-.2.7-.2.7,0,1.2,0,1.6,0,.4,0,.5.2.5.5C44.6,21.8,44.4,22,43.8,22ZM46,12.4c-.2,0-1.2,0-2.8,0v1.8c0,.9,0,1.8-.2,2.5-.1,1.1-.3,1.6-.6,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1.1-.8-1.9-1-.2,0-.3-.1-.3-.2,0-.2.2-.3.7-.3.7,0,1.5,0,2.4.4.2,0,.4.2.4.5s-.1.9-.1,1.1v4.6c.4,0,.7,0,1-.3.2,0,.4-.2.5-.2.6-.2,1.2-.2,1.7,0,.3,0,.4.2.4.5C46.8,12.2,46.6,12.4,46,12.4Z"/><path d="M56.7,7.9c0,0-.2.2-.3.3-.5,1-1.2,2.1-2,3l.9.7c.4.3.7.5,1,.5.4.1.6.2.7.3.5.4.8.9,1,1.3s.1.2.1.4c0,.2,0,.3-.3.4-.2,0-.4-.1-.6-.3l-3.3-2.7c-1.6,1.6-3.5,3.1-5.8,4.3-.1,0-.2,0-.3,0s-.2,0-.2-.2.1-.1.2-.2c2.9-1.9,5.9-5,7.2-7.7-.8,0-2.7,0-3.6.2-.3,0-.6,0-.9.2-.1,0-.3.1-.3.1-.1,0-.2,0-.3,0-.6-.2-1-.4-1.5-.7-.1-.1-.2-.2-.2-.3s0-.2.3-.2c.6.1,1.2.2,1.9.2,1.5,0,3.2,0,4.3-.2.2,0,.4,0,.5,0,.2-.2.3-.2.5-.2.2,0,.6,0,.9.2.2,0,.3.1.3.3S56.8,7.8,56.7,7.9ZM57,16.5c0-.1,0-.2,0-.2,0-.2-.4-.5-.4-.6s.2-.2.4-.2.6,0,1,.3c0,0,.2.2.2.3s-.1.2-.3.4c1.9.3,3.1,1.5,3.1,3.2s-1.5,3.1-3.9,3.1-3.9-1.3-3.9-3.1S54.7,16.5,57,16.5ZM57.1,17.3c-1.6,0-2.7,1-2.7,2.3s1.1,2.3,2.7,2.3,2.8-1,2.8-2.3S58.8,17.3,57.1,17.3ZM61.1,7.2v4.2c.5,0,.8,0,1.1-.3.2-.1.4-.2.5-.3.6-.1,1.2-.1,1.7,0,.3.1.4.3.4.5,0,.4-.2.6-.8.6s-1.2,0-2.9,0v1.1c0,.7,0,1.4-.1,2.1-.1,1.1-.4,1.6-.7,1.6s-.4-.5-.4-1.6V6.7c-.4-.4-1-.8-1.9-1-.2,0-.2-.1-.2-.2,0-.2.2-.3.6-.3.8,0,1.6,0,2.4.4.3,0,.4.2.4.5S61.1,7,61.1,7.2Z"/><path d="M62.3.5c7.5,0,13.5,6.1,13.5,13.5s-6,13.5-13.5,13.5H14c-7.4,0-13.5-6.1-13.5-13.5S6.6.5,14,.5H62.3ZM62.3,0H14C6.3,0,0,6.3,0,14h0c0,7.7,6.3,14,14,14h48.3c7.7,0,14-6.3,14-14h0C76.3,6.3,70,0,62.3,0H62.3Z"/></svg></a>
+    <div class="top-r">
+      <span>문장 수집</span>
+      <span>자주 묻는 질문</span>
+      <span class="icbtn" aria-hidden="true"><svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"/></svg><svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></span>
+    </div>
+  </div>
+</header>
+<main class="seo-main">
+  <div class="wrap">
+    <nav class="crumb" aria-label="위치"><span>글반장</span><span class="sep">/</span><span>상황별 키워드</span><span class="sep">/</span><span>선택의 기로에서 읽는 글귀</span></nav>
+    <p class="eyebrow">상황별 문장 모음</p>
+    <h1>선택의 기로에서 읽는 글귀</h1>
+    <p class="lead"><strong>2016년부터 모은 2,898문장 중 선택의 기로에서 읽는 글귀 대표 30선</strong>‘선택기로’ 키워드가 붙은 204문장 가운데 인기 점수 상위 30문장을 골라 저자·출처와 함께 실었습니다.</p>
+    <div class="seo-meta"><span>키워드 <b>선택기로</b></span><span>전체 <b>204문장</b></span><span>수록 <b>30선</b></span></div>
+
+    <section class="seo-sec">
+      <h2 class="sec-h">자주 묻는 질문</h2>
+      <div class="faq-list">
+        <div class="faq-i"><h3>선택의 기로에서 읽는 글귀에는 어떤 문장이 담겨 있나요?</h3><p>‘선택기로’ 키워드가 붙은 204문장 가운데 인기 점수 상위 30문장을 골라 담았습니다. 각 문장에 저자와 출처를 함께 표기했습니다.</p></div>
+        <div class="faq-i"><h3>선택의 기로에서 읽는 글귀 문장은 어떻게 골랐나요?</h3><p>2016년부터 모은 2,898문장에서 ‘선택기로’ 키워드로 분류된 204문장을 인기 점수(조회·반응)가 높은 순으로 정렬하되, 한 화면에서 읽기 좋은 300자 이내 문장으로 30선을 골랐습니다.</p></div>
+        <div class="faq-i"><h3>선택기로 관련 문장을 더 찾으려면 어떻게 하나요?</h3><p>글반장 첫 화면(https://newrangx.github.io/banjang/)에서 ‘선택’을 검색하거나 이 페이지 아래의 관련 주제 페이지에서 이어서 볼 수 있습니다.</p></div>
+      </div>
+      <div class="insrow"><span class="ins">B4 “운세 이용 안내 · 오늘의 운세 바로 가기” 링크 1줄 자리 (FAQ 아래)</span></div>
+    </section>
+
+    <section class="seo-sec">
+      <h2 class="sec-h">관련 주제 <small>이어서 읽기</small></h2>
+      <div class="rel-grid">
+        <a class="rel-card" href="https://newrangx.github.io/banjang/c/time-choice.html" target="_blank" rel="noopener"><span class="rel-k">카테고리</span><strong>시간과 선택 명언 모음</strong><span class="rel-d">시간과 선택 359문장 중 인기 30선</span></a>
+        <a class="rel-card" href="https://newrangx.github.io/banjang/t/fear.html" target="_blank" rel="noopener"><span class="rel-k">상황별</span><strong>두려움을 넘기는 문장</strong><span class="rel-d">두려움 키워드 234문장 중 인기 30선</span></a>
+        <a class="rel-card" href="https://newrangx.github.io/banjang/t/failure.html" target="_blank" rel="noopener"><span class="rel-k">상황별</span><strong>실패 후 다시 보는 명언</strong><span class="rel-d">실패직면 키워드 198문장 중 인기 30선</span></a>
+      </div>
+      <a class="search-link" href="https://newrangx.github.io/banjang/?q=%EC%84%A0%ED%83%9D" target="_blank" rel="noopener">글반장에서 ‘선택’ 검색하기 →</a>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://newrangx.github.io/banjang/" target="_blank" rel="noopener">문장 수집</a>
+      <a href="https://newrangx.github.io/banjang/about.html" target="_blank" rel="noopener">글반장 소개</a>
+      <a href="https://newrangx.github.io/banjang/faq.html" target="_blank" rel="noopener">자주 묻는 질문</a>
+      <a href="https://newrangx.github.io/banjang/notices.html" target="_blank" rel="noopener">공지사항</a>
+      <a href="https://t.me/banjang9" target="_blank" rel="noopener">텔레그램 @banjang9</a>
+      <a href="mailto:hi@newr.kr">hi@newr.kr</a>
+    </div>
+    <p class="foot-note">글반장은 2016년부터 하루 한 문장씩 모아 온 문장 수집 서비스입니다. 문장의 저작권은 각 저자와 출처에 있습니다.</p>
+  </div>
+</footer>
+</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="pv-summary" id="summary" aria-label="변경 요약표">
+  <div class="pv-summary-card">
+    <h2>변경 요약표 <small>A1~A6 + B1~B6 · 12항목</small></h2>
+    <p class="pv-sum-note">빼고 싶은 항목은 체크를 해제해 두거나 “B3 빼기”처럼 말해 주세요. 체크 상태는 이 브라우저에만 저장됩니다.</p>
+    <div class="sum-head"><span>번호</span><span>항목 · 위치</span><span>난이도</span><span>적용</span></div>
+    <div class="sum-list">
+    <div class="sum-row">
+      <div class="sum-code">A1</div>
+      <div class="sum-main"><b>면책 1줄</b><span>결과 카드 fineprint 위 · “운세는 앞날을 단정하지 않습니다. 오늘의 태도를 점검하는 참고 문장으로만 읽어주세요.”</span></div>
+      <div class="sum-diff">하</div>
+      <label class="sum-chk"><input type="checkbox" data-code="A1" checked><span>적용</span></label>
+    </div>
+    <div class="sum-row">
+      <div class="sum-code">A2</div>
+      <div class="sum-main"><b>마무리 1줄 (회고 질문 / 닫기 문장)</b><span>결과 카드 하단 · 화면 2 상단 스위치로 3가지 비교 (기본: 회고 질문)</span></div>
+      <div class="sum-diff">하</div>
+      <label class="sum-chk"><input type="checkbox" data-code="A2" checked><span>적용</span></label>
+    </div>
+    <div class="sum-row">
+      <div class="sum-code">A3</div>
+      <div class="sum-main"><b>탭 4개 입구 부제</b><span>#gbf 탭 아래 · 타로/사주/띠/별자리 4개 문구 (탭을 누르면 바뀜)</span></div>
+      <div class="sum-diff">하</div>
+      <label class="sum-chk"><input type="checkbox" data-code="A3" checked><span>적용</span></label>
+    </div>
+    <div class="sum-row">
+      <div class="sum-code">A4</div>
+      <div class="sum-main"><b>처음 읽는 분께(읽는 법) 링크</b><span>#gbf 상단 안 · fortune-guide.html로 이동 (헤더 메뉴와 별개로 운세 바 안에)</span></div>
+      <div class="sum-diff">하</div>
+      <label class="sum-chk"><input type="checkbox" data-code="A4" checked><span>적용</span></label>
+    </div>
+    <div class="sum-row">
+      <div class="sum-code">A5</div>
+      <div class="sum-main"><b>문장 박스 ♥ 저장 버튼</b><span>결과 카드 문장 박스(qbox) 버튼 줄 · 누르면 저장/해제 토글</span></div>
+      <div class="sum-diff">하</div>
+      <label class="sum-chk"><input type="checkbox" data-code="A5" checked><span>적용</span></label>
+    </div>
+    <div class="sum-row">
+      <div class="sum-code">A6</div>
+      <div class="sum-main"><b>달력·윤달 주의 1줄</b><span>사주 입력 폼 · 윤달 체크 아래 (태어난 시간 모름 라벨은 기존 유지)</span></div>
+      <div class="sum-diff">하</div>
+      <label class="sum-chk"><input type="checkbox" data-code="A6" checked><span>적용</span></label>
+    </div>
+    <div class="sum-row">
+      <div class="sum-code">B1</div>
+      <div class="sum-main"><b>질문형 진입 카드 3개</b><span>#gbf 펼친 화면 하단 · 결정(crossroad) · 사람에 지침(fatigue) · 다시 시작(action)</span></div>
+      <div class="sum-diff">하</div>
+      <label class="sum-chk"><input type="checkbox" data-code="B1" checked><span>적용</span></label>
+    </div>
+    <div class="sum-row">
+      <div class="sum-code">B2</div>
+      <div class="sum-main"><b>최근에 뽑은 문장 (기기 7일)</b><span>홈 상단 한 줄(기록 없으면 숨김) + 결과 카드 안내 1줄 · 기기 저장, 서버 미전송</span></div>
+      <div class="sum-diff">낮~중</div>
+      <label class="sum-chk"><input type="checkbox" data-code="B2" checked><span>적용</span></label>
+    </div>
+    <div class="sum-row">
+      <div class="sum-code">B3</div>
+      <div class="sum-main"><b>다른 입구로 보기 3칩</b><span>결과 카드 하단 · 현재 입구(띠) 제외 → 타로 · 사주 · 별자리</span></div>
+      <div class="sum-diff">하</div>
+      <label class="sum-chk"><input type="checkbox" data-code="B3" checked><span>적용</span></label>
+    </div>
+    <div class="sum-row">
+      <div class="sum-code">B4</div>
+      <div class="sum-main"><b>운세 이용 안내 + 오늘의 운세 링크 1줄</b><span>/c/·/t/ 18페이지 FAQ 아래 · FAQ 3문항·스키마는 유지</span></div>
+      <div class="sum-diff">하</div>
+      <label class="sum-chk"><input type="checkbox" data-code="B4" checked><span>적용</span></label>
+    </div>
+    <div class="sum-row">
+      <div class="sum-code">B5</div>
+      <div class="sum-main"><b>9:16 저장 이미지 하단 태그 1줄</b><span>저장 이미지 하단 중앙 · “나를 점검하는 오늘의 문장”</span></div>
+      <div class="sum-diff">하</div>
+      <label class="sum-chk"><input type="checkbox" data-code="B5" checked><span>적용</span></label>
+    </div>
+    <div class="sum-row">
+      <div class="sum-code">B6</div>
+      <div class="sum-main"><b>계산→해석→문장 순서로 근거 정리</b><span>결과 카드 srcnote</span></div>
+      <div class="sum-diff">하</div>
+      <label class="sum-chk"><input type="checkbox" data-code="B6" checked><span>적용</span></label>
+    </div>
+    </div>
+    <p class="pv-foot">근거: research/AI팀_2026-12-24_sajuhi_글반장_통합제안.md · 라이브 실측 2026-12-25 KST (newrangx.github.io/banjang/ · fortune-guide.html · /t/crossroad.html) · 토큰: 운세 바 #0C644B(다크 #094D3A) · 운세 패널 포인트 #00205B(다크 #3F6BBF) · /c/·/t/ 포인트 #0C644B(다크 #107F5F) · 배경 #F4F6F8(다크 #0B0F14) · 검토용 페이지(noindex, nofollow)</p>
+  </div>
+</section>
+
+<div class="devsheet-back" id="b2sheetBack" data-sheetback hidden></div>
+<aside class="devsheet" id="b2sheet" role="dialog" aria-modal="true" aria-label="최근에 뽑은 문장" hidden>
+  <div class="devsht-in">
+    <div class="dsh-head"><b>최근에 뽑은 문장</b><button type="button" class="dsh-close" data-sheetclose aria-label="닫기">✕</button></div>
+    <p class="dsh-note">이 기기에 최근 7일 저장됩니다. 서버로 보내지 않습니다.</p>
+    <ul class="dsh-list">
+      <li><span class="dsh-when">오늘 · 띠</span><span class="dsh-q">지혜로운 사람은 본 것을 이야기하지만, 어리석은 사람은…</span><span class="dsh-sub">탈무드 · No.2247 · 띠 · 원숭이띠 · 80년생</span></li>
+      <li><span class="dsh-when">12월 23일 · 타로</span><span class="dsh-q">후회는 두렵다. 나중의 내가 견뎌내야 하니까.</span><span class="dsh-sub">하상욱 · No.2473 · 타로 · 3장</span></li>
+      <li><span class="dsh-when">12월 22일 · 사주</span><span class="dsh-q">무엇을 하지 않을지를 결정하는 것은, 무엇을 할지를 정하는 것만큼이나 중요하다.</span><span class="dsh-sub">스티브 잡스 · No.2701 · 사주 · 1980-06-04</span></li>
+    </ul>
+    <p class="dsh-foot">기록이 7일을 넘으면 이 기기에서 자동으로 지워집니다. (예시 화면 — 실제로는 기기 저장소에만 기록)</p>
+  </div>
+</aside>
+<div class="devtoast" id="devToast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var root=document.documentElement, body=document.body;
+
+  /* 1) 변경 후 / 변경 전 / 나란히 비교 */
+  var modeBtns=[].slice.call(document.querySelectorAll('[data-mode]'));
+  modeBtns.forEach(function(b){ b.addEventListener('click', function(){
+    root.setAttribute('data-mode', b.getAttribute('data-mode'));
+    modeBtns.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+  }); });
+
+  /* 2) 변경 지점 강조 ON/OFF */
+  var hlBtn=document.getElementById('hlToggle');
+  hlBtn.addEventListener('click', function(){
+    var on = hlBtn.getAttribute('aria-pressed')!=='true';
+    hlBtn.setAttribute('aria-pressed', on?'true':'false');
+    root.setAttribute('data-hl', on?'on':'off');
+    var st=hlBtn.querySelector('.pv-tgl-state'); if(st) st.textContent = on?'ON':'OFF';
+  });
+
+  /* 3) 라이트(기본) / 다크 */
+  var thBtn=document.getElementById('themeToggle');
+  function setTheme(t){
+    root.setAttribute('data-pv-theme', t); root.setAttribute('data-dev-theme', t);
+    thBtn.textContent = (t==='dark') ? '라이트 모드' : '다크 모드';
+    thBtn.setAttribute('aria-pressed', t==='dark'?'true':'false');
+  }
+  thBtn.addEventListener('click', function(){
+    var t = root.getAttribute('data-pv-theme')==='dark' ? 'light':'dark';
+    setTheme(t); try{ localStorage.setItem('gbp_theme', t); }catch(e){}
+  });
+  try{ var st=localStorage.getItem('gbp_theme'); if(st==='dark'||st==='light') setTheme(st); }catch(e){}
+
+  /* 4) 화면 4개 탭 */
+  var tabs=[].slice.call(document.querySelectorAll('.pv-tabs [data-screen]'));
+  var panels=[].slice.call(document.querySelectorAll('.pv-screen'));
+  function showScreen(k){
+    panels.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-screen')===k); });
+    tabs.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-screen')===k?'true':'false'); });
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ showScreen(b.getAttribute('data-screen')); window.scrollTo(0,0); }); });
+  var init='home', h=(location.hash||'').replace('#','');
+  if(['home','result','image','seo'].indexOf(h)>=0) init=h;
+  showScreen(init);
+
+  /* 5) B2 기록 있음 / 기록 없음(숨김) */
+  var b2Btns=[].slice.call(document.querySelectorAll('[data-b2]'));
+  b2Btns.forEach(function(b){ b.addEventListener('click', function(){
+    root.setAttribute('data-b2', b.getAttribute('data-b2'));
+    b2Btns.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+  }); });
+
+  /* 6) A2 마무리 1줄 스위치 */
+  var a2Btns=[].slice.call(document.querySelectorAll('[data-a2]'));
+  function applyA2(){
+    var m = root.getAttribute('data-a2')||'question';
+    [].forEach.call(document.querySelectorAll('.a2line'), function(p){
+      var k = p.classList.contains('a2-q') ? 'question' : 'close';
+      p.hidden = !(m==='both' || m===k);
+    });
+  }
+  a2Btns.forEach(function(b){ b.addEventListener('click', function(){
+    root.setAttribute('data-a2', b.getAttribute('data-a2'));
+    a2Btns.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+    applyA2();
+  }); });
+  applyA2();
+
+  /* 7) 미리보기 속 글반장 탭 (타로·사주·띠·별자리) 전환 + A3 부제 */
+  var TABSUB={
+    tarot:'78장 중 한 장을 고르면 오늘의 문장이 나옵니다.',
+    saju:'태어난 해·달·날·시로 오늘의 결을 봅니다.',
+    tti:'띠와 출생연도, 60갑자로 봅니다.',
+    zod:'달의 자리, 네 원소로 봅니다.'
+  };
+  var toastEl=document.getElementById('devToast'), toastTimer=null;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('on'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ toastEl.classList.remove('on'); }, 1800); }
+  var sheet=document.getElementById('b2sheet'), back=document.getElementById('b2sheetBack');
+  function openSheet(on){ sheet.hidden=!on; back.hidden=!on; body.style.overflow = on?'hidden':''; }
+
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target : null;
+    if(!el) return;
+
+    var t = el.closest('.tab');
+    if(t && t.closest('.dev')){
+      var dev=t.closest('.dev'), tab=t.getAttribute('data-tab');
+      [].forEach.call(dev.querySelectorAll('.tab'), function(b){ b.setAttribute('aria-selected', b===t?'true':'false'); });
+      [].forEach.call(dev.querySelectorAll('.panel'), function(p){ p.hidden = p.getAttribute('data-panel')!==tab; });
+      var sub=dev.querySelector('[data-tabsub]'); if(sub) sub.textContent=TABSUB[tab]||'';
+    }
+
+    var sv = el.closest('[data-save]');
+    if(sv){
+      var on = sv.getAttribute('aria-pressed')!=='true';
+      sv.setAttribute('aria-pressed', on?'true':'false');
+      sv.classList.toggle('on', on);
+      sv.textContent = on ? '♥ 저장됨' : '♡ 저장';
+      toast(on ? '내가 좋아하는 문장에 저장했습니다' : '저장을 해제했습니다');
+    }
+
+    if(el.closest('[data-b2open]')) openSheet(true);
+    else if(el.closest('[data-sheetclose]') || el.closest('[data-sheetback]')) openSheet(false);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') openSheet(false); });
+
+  /* 8) 요약표 체크박스 (이 브라우저에만 저장) */
+  try{
+    [].forEach.call(document.querySelectorAll('.sum-chk input'), function(cb){
+      var k='gbp_sum_'+cb.getAttribute('data-code');
+      if(localStorage.getItem(k)==='0'){ cb.checked=false; var r=cb.closest('.sum-row'); if(r) r.classList.add('off'); }
+      cb.addEventListener('change', function(){
+        var row=cb.closest('.sum-row'); if(row) row.classList.toggle('off', !cb.checked);
+        try{ localStorage.setItem(k, cb.checked?'1':'0'); }catch(e2){}
+      });
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
