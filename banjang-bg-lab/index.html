@@ -361,7 +361,7 @@ body.ovon .shot .gline{display:block}
       <button id="qClear" class="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
     </div>
     <span class="rescount" id="resCount"></span>
-    <button id="filterBtn" class="chip" type="button" aria-expanded="true" aria-controls="panel">필터 <span class="cnt" id="activeCount" hidden>0</span></button>
+    <button id="filterBtn" class="chip" type="button" aria-expanded="false" aria-controls="panel">필터 <span class="cnt" id="activeCount" hidden>0</span></button>
     <button id="ovBtn" class="chip toggle" type="button" aria-pressed="false" title="상단 35%에 명언 텍스트를 얹어 여백 적합성 확인">텍스트 오버레이</button>
     <button id="resetBtn" class="chip ghost" type="button" hidden>초기화</button>
   </div>
@@ -685,8 +685,7 @@ if(DS){
 }
 
 /* ───────────────────────── 3. 필터 상태 ───────────────────────── */
-var isNarrow = window.matchMedia && window.matchMedia('(max-width: 859px)').matches;
-var ui = { q:'', tags:[], mode:'and', ai:'all', round:'all', status:'all', ov:false, guide:true, zoom:null, panelOpen: !isNarrow, showCat:{} };
+var ui = { q:'', tags:[], mode:'and', ai:'all', round:'all', status:'all', ov:false, guide:true, zoom:null, panelOpen: false, showCat:{} };
 
 function cstate(id){
   var c = state.cards[id] || {};
