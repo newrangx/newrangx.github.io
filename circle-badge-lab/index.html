@@ -164,12 +164,12 @@ a{color:inherit}
 .mmemo:focus{outline:none; border-color:var(--accent); background:var(--surface)}
 
 .team{display:grid; gap:0}
-.trow{display:grid; grid-template-columns:120px 150px minmax(0,1fr); gap:10px; align-items:start; padding:12px 0; border-bottom:1px solid var(--line)}
+.trow{display:grid; grid-template-columns:120px 168px minmax(0,1fr); gap:10px; align-items:start; padding:12px 0; border-bottom:1px solid var(--line)}
 .trow.head{font-size:11.5px; color:var(--ink-3); font-weight:700; padding:4px 0 8px; border-bottom:1px solid var(--line-strong)}
 .who{display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:800}
 .who .av{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:11.5px; font-weight:800; flex:0 0 26px; background:var(--accent-soft); color:var(--accent-strong)}
 .who small{display:block; font-size:10.5px; color:var(--ink-3); font-weight:500}
-.st{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px; background:var(--surface-3); color:var(--ink-2); white-space:nowrap}
+.st{display:inline-flex; align-items:center; justify-content:center; gap:5px; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--surface-3); color:var(--ink-2); line-height:1.3; text-align:center}
 .st.ok{background:var(--ok-soft); color:var(--ok)}
 .st.warn{background:var(--warn-soft); color:var(--warn)}
 .st.idle{background:var(--surface-3); color:var(--ink-3)}
@@ -371,7 +371,7 @@ var TEAM = [
    main:'원형배지 6주제 v2 — 6주제 × 5종 = 30종 기획안(Gemini Canvas) 작성. 피클이 그 영문 프롬프트로 이미지 30장을 렌더링해 갤러리에 반영하고, md 원문을 드라이브 폴더에 이관.',
    link:'https://drive.google.com/file/d/1V8-Ucjd1Z8avkK82evfCA7Z_SKV2MMPv/view', linkLabel:'드라이브 파일 지과장_2026-12-24_원형배지_6주제_v2.md',
    sub:'Gemini 채팅: https://gemini.google.com/app/a0d7c2d14b018869 · 21:09 응답 완료(Canvas .md 내보내기 39.8KB) → 21:12 피클 검수·이관 → 21:19 이미지 30장 렌더링'},
-  {who:'뮤대리', role:'Muse · newrx@naver.com', av:'뮤', state:'warn', stateLabel:'응답 도착 · 템플릿 수준(반영 보류)',
+  {who:'뮤대리', role:'Muse · newrx@naver.com', av:'뮤', state:'warn', stateLabel:'응답 도착 · 반영 보류',
    main:'뮤대리_2026-12-24_원형배지_6주제_v2.md (16.6KB · 30건 제출) — 30건 모두 같은 팔레트(#203446…#F1F1EF)·같은 문장 틀·한국어 프롬프트라 시각 시안으로 변환하지 않고 보류. 완성 시안으로 2차 보완 요청 필요.',
    link:'https://drive.google.com/file/d/1EOTYX59cjIWwiRAEcDB9meNzwUyJldhT/view', linkLabel:'드라이브 파일 뮤대리_2026-12-24_원형배지_6주제_v2.md',
    sub:'2026-12-24 20:50 요청 → 20:50 저장 확인'}
