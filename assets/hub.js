@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v45 (12-24: 정상석·등산 굿즈 조사(/mountain-goods/) 카드 추가) */
+/* 메인 허브 · hub.js · v46 (12-24: 원형 배지 랩 6주제 48종 리뉴얼 v2 반영) */
 (() => {
   'use strict';
 
@@ -216,7 +216,7 @@
       id: 'badgelab',
       name: '원형 배지 랩',
       url: 'https://newrangx.github.io/circle-badge-lab/',
-      desc: '원형 배지 44·58mm 신규 시안 30종 · 기차역 스탬프 12곳 · AI 팀 진행 보드·메모',
+      desc: '원형 배지 44·58mm 6주제 48종 리뉴얼 v2 · 산·캠핑·유치원·초·대학·동아리 · 선택·메모·PDF 내보내기',
       locked: false
     },
     {
@@ -664,7 +664,7 @@
     'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00',
     'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:47+09:00',
     'https://newrangx.github.io/ad-dashboard/': '2026-12-24T01:30:00+09:00',
-    'https://newrangx.github.io/circle-badge-lab/': '2026-12-24T02:32:00+09:00',
+    'https://newrangx.github.io/circle-badge-lab/': '2026-12-24T21:08:00+09:00',
     'https://newrangx.github.io/link-bio/': '2026-12-24T02:34:00+09:00',
     'https://newrangx.github.io/banjang-bg-lab/': '2026-12-24T02:52:00+09:00',
     'https://newrangx.github.io/mountain-goods/': '2026-12-24T02:55:00+09:00',
