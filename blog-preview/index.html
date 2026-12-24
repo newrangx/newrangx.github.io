@@ -365,15 +365,17 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
       h += '<div class="cmp-sum"><div class="cmp-sum-h">3인 v1 비교 핵심</div><ul class="cmp-rev">' +
         s.v1Review.map(function (x) { return '<li>' + escText(x) + '</li>'; }).join('') + '</ul>';
     }
-    if (s.changes && s.changes.rows) {
-      h += '<div class="cmp-sum-h">v1 → v2 변경점</div><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
-        s.changes.head.map(function (c) { return '<th>' + escText(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        s.changes.rows.map(function (r) {
+    const sections = Array.isArray(s.changes) ? s.changes : (s.changes && s.changes.rows ? [{ title: 'v1 → v2 변경점', head: s.changes.head, rows: s.changes.rows }] : []);
+    sections.forEach(function (sec) {
+      if (!sec || !sec.rows) return;
+      h += '<div class="cmp-sum-h">' + escText(sec.title || 'v1 → v2 변경점') + '</div><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+        sec.head.map(function (c) { return '<th>' + escText(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        sec.rows.map(function (r) {
           return '<tr>' + r.map(function (c, ci) {
             return ci === 0 ? '<th>' + escText(c) + '</th>' : '<td>' + escText(c) + '</td>';
           }).join('') + '</tr>';
         }).join('') + '</tbody></table></div>';
-    }
+    });
     if (s.waitNote) h += '<p class="cmp-wait">' + escText(s.waitNote) + '</p>';
     if (h && !s.v1Review) h = '<div class="cmp-sum">' + h + '</div>';
     else if (h) h += '</div>';
