@@ -217,15 +217,32 @@ body.ovon .shot .gline{display:block}
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 
 /* 확대 보기 */
-.modal{position:fixed; inset:0; background:rgba(12,14,17,.72); z-index:70; display:flex; align-items:center; justify-content:center; padding:16px}
-.modal-card{width:min(480px, 100%); max-height:100%; overflow:auto; background:var(--surface); border-radius:16px; border:1px solid var(--line); box-shadow:0 18px 50px rgba(0,0,0,.35); padding:12px}
-.modal-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px}
-.modal-head h3{margin:0; font-size:14px; font-weight:800; letter-spacing:-.02em}
-.mshot{border-radius:10px}
+.modal{position:fixed; inset:0; background:rgba(12,14,17,.72); z-index:70; display:flex; align-items:center; justify-content:center; padding:16px; overscroll-behavior:contain}
+.modal-card{width:min(480px, 100%); max-height:100%; overflow:auto; background:var(--surface); border-radius:16px; border:1px solid var(--line); box-shadow:0 18px 50px rgba(0,0,0,.35); padding:12px; display:flex; flex-direction:column}
+.modal-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px}
+.modal-head h3{margin:0; min-width:0; font-size:14px; font-weight:800; letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.mhead-r{display:flex; align-items:center; gap:8px; flex:0 0 auto}
+.mcount{display:inline-flex; align-items:center; height:28px; padding:0 11px; border-radius:999px; background:var(--accent-soft); color:var(--accent-strong); font-size:13px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:0; white-space:nowrap}
+.mstage{position:relative; width:min(100%, calc((100vh - 170px) * 2 / 3)); width:min(100%, calc((100dvh - 170px) * 2 / 3)); margin:0 auto; border-radius:10px; overflow:hidden; background:#111; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab}
+.mstage.dragging{cursor:grabbing}
+.mshot{border-radius:0; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; will-change:transform}
+.mshot img{pointer-events:none; -webkit-user-drag:none; user-select:none}
 .mshot.hide-ov .ov{display:none!important}
 .mshot.hide-guide .gline{display:none!important}
+.mnav{position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.42); background:rgba(15,17,20,.56); color:#fff; display:grid; place-items:center; z-index:5; padding:0; box-shadow:0 2px 10px rgba(0,0,0,.3); -webkit-tap-highlight-color:transparent; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); transition:background .15s, border-color .15s}
+.mnav svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; pointer-events:none}
+.mnav:hover, .mnav:focus-visible{background:rgba(15,17,20,.85); border-color:#fff; outline:none}
+.mprev{left:10px}
+.mnext{right:10px}
+.mhint{margin:9px 0 0; text-align:center; font-size:11.5px; color:var(--ink-3); line-height:1.5}
+.mhint kbd{font-family:inherit; font-size:10.5px; font-weight:700; padding:1px 5px; border:1px solid var(--line-strong); border-radius:4px; background:var(--surface-2); color:var(--ink-2)}
 .modal-foot{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center}
 .modal-foot .spacer{flex:1}
+@media (max-width:420px){
+  .mnav{width:44px; height:44px}
+  .mprev{left:6px}
+  .mnext{right:6px}
+}
 
 @media (min-width:900px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
@@ -372,7 +389,7 @@ body.ovon .shot .gline{display:block}
       </div>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note">이미지를 누르면 크게 볼 수 있습니다. 점선은 상단 35% 텍스트 여백 기준선, 오버레이 문장은 실제 글반장 문장(빅터 프랭클)으로 얹은 미리보기입니다. 원본 PNG(1080×1620)는 드라이브 <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">20 AI 에이전트 &gt; 글반장_배경이미지</a>에 있습니다.</p>
+    <p class="note">이미지를 누르면 크게 볼 수 있고, 크게 본 상태에서 좌우 스와이프·← → 키·화면 양옆 화살표로 다음 이미지를 이어서 넘겨 볼 수 있습니다. 점선은 상단 35% 텍스트 여백 기준선, 오버레이 문장은 실제 글반장 문장(빅터 프랭클)으로 얹은 미리보기입니다. 원본 PNG(1080×1620)는 드라이브 <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">20 AI 에이전트 &gt; 글반장_배경이미지</a>에 있습니다.</p>
   </section>
 
   <!-- 3. AI 팀 진행 보드 -->
@@ -411,12 +428,19 @@ body.ovon .shot .gline{display:block}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
-  <div class="modal-card">
+  <div class="modal-card" id="mCard">
     <div class="modal-head">
       <h3 id="mTitle"></h3>
-      <button type="button" id="mClose" class="icon-btn" aria-label="닫기">✕</button>
+      <div class="mhead-r">
+        <span id="mCount" class="mcount" aria-live="polite" aria-label="현재 위치">1 / 10</span>
+        <button type="button" id="mClose" class="icon-btn" aria-label="닫기">✕</button>
+      </div>
     </div>
-    <div class="shot mshot" id="mShot"></div>
+    <div class="mstage" id="mStage">
+      <div class="shot mshot" id="mShot"></div>
+      <button type="button" id="mPrev" class="mnav mprev" aria-label="이전 이미지" title="이전 이미지 (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="mNext" class="mnav mnext" aria-label="다음 이미지" title="다음 이미지 (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
     <div class="modal-foot">
       <button type="button" id="mOv" class="chip toggle">텍스트 오버레이</button>
       <button type="button" id="mGuide" class="chip toggle">35% 기준선</button>
@@ -424,6 +448,7 @@ body.ovon .shot .gline{display:block}
       <span class="spacer"></span>
       <span id="mMeta" class="bcount"></span>
     </div>
+    <p class="mhint">좌우로 밀거나 <kbd>←</kbd> <kbd>→</kbd> 키로 넘겨 보기 · <kbd>Esc</kbd> 또는 아래로 밀어 닫기</p>
   </div>
 </div>
 
@@ -584,6 +609,7 @@ if(DS){
 
 /* ───────────────────────── 4. 렌더 ───────────────────────── */
 var ui = { group:'all', ov:true, zoom:null };
+function visibleList(){ return ITEMS.filter(function(it){ return ui.group === 'all' || it.group === ui.group; }); }
 
 function cstate(id){
   var c = state.cards[id] || {};
@@ -676,7 +702,7 @@ function cardHTML(it){
 }
 
 function renderCards(){
-  var list = ITEMS.filter(function(it){ return ui.group === 'all' || it.group === ui.group; });
+  var list = visibleList();
   $('gCount').textContent = '표시 '+list.length+' / 전체 '+ITEMS.length+'장 · 2026-12-24 · AI 피클 · 2:3';
   $('grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="empty">조건에 맞는 이미지가 없습니다.</p>';
   // 메모 대상 select
@@ -787,20 +813,55 @@ $('noteList').addEventListener('click', function(e){
   saveLocal(); pushKey('notes'); renderNotes(); renderStats(); toast('메모 삭제');
 });
 
-/* 확대 보기 */
-function openModal(id){
-  var it = itemById[id]; if(!it) return;
-  ui.zoom = id;
+/* 확대 보기 — 현재 필터의 이미지를 버튼·키보드·좌우 스와이프로 이어서 넘겨 보기 */
+var mList = [], mIdx = 0, mBusy = false, mGen = 0, mDrag = null;
+var SWIPE_PX = 48;
+function idxIn(list, id){
+  for(var i = 0; i < list.length; i++) if(list[i].id === id) return i;
+  return -1;
+}
+function preloadNeighbors(){
+  if(mList.length < 2) return;
+  [mIdx - 1, mIdx + 1].forEach(function(i){
+    var it = mList[(i + mList.length) % mList.length];
+    if(it && !it._pre){ it._pre = new Image(); it._pre.src = 'img/bg_' + it.no + '.webp'; }
+  });
+}
+function applyModalItem(it){
+  ui.zoom = it.id;
   $('mTitle').textContent = it.no + ' · ' + it.title;
-  var ms = $('mShot'); ms.innerHTML = shotHTML(it);
+  $('mShot').innerHTML = shotHTML(it);
   $('mDrive').href = 'https://drive.google.com/file/d/' + it.driveId + '/view';
   $('mMeta').textContent = '상단 35% 평균 ' + it.topHex + ' · ' + (it.textColor === 'dark' ? '짙은 글자' : '흰 글자');
+  $('mCount').textContent = (mIdx + 1) + ' / ' + mList.length;
+  $('modal').setAttribute('aria-label', '이미지 크게 보기 ' + (mIdx + 1) + ' / ' + mList.length + ' — ' + it.no + ' ' + it.title);
   syncModal();
+  preloadNeighbors();
+}
+function openModal(id){
+  var it = itemById[id]; if(!it) return;
+  mList = visibleList();
+  mIdx = idxIn(mList, id);
+  if(mIdx < 0){ mList = ITEMS.slice(); mIdx = idxIn(mList, id); }
+  if(mIdx < 0) mIdx = 0;
+  mGen++; mBusy = false; mDrag = null;
+  var ms = $('mShot'), card = $('mCard');
+  ms.style.transition = ''; ms.style.transform = ''; ms.style.opacity = '';
+  card.style.transition = ''; card.style.transform = ''; card.style.opacity = '';
+  $('mStage').classList.remove('dragging');
+  applyModalItem(mList[mIdx]);
   $('modal').hidden = false;
   document.body.style.overflow = 'hidden';
   $('mClose').focus();
 }
-function closeModal(){ $('modal').hidden = true; ui.zoom = null; document.body.style.overflow = ''; }
+function closeModal(){
+  mGen++; mBusy = false; mDrag = null;
+  var ms = $('mShot'), card = $('mCard');
+  ms.style.transition = ''; ms.style.transform = ''; ms.style.opacity = '';
+  card.style.transition = ''; card.style.transform = ''; card.style.opacity = '';
+  $('mStage').classList.remove('dragging');
+  $('modal').hidden = true; ui.zoom = null; document.body.style.overflow = '';
+}
 function syncModal(){
   var ms = $('mShot');
   ms.classList.toggle('hide-ov', !ui.ov);
@@ -810,11 +871,130 @@ function syncModal(){
   $('mOv').setAttribute('aria-pressed', ui.ov ? 'true' : 'false');
   $('mGuide').setAttribute('aria-pressed', (ui.guide !== false) ? 'true' : 'false');
 }
+function modalStep(dir){
+  if($('modal').hidden || mBusy) return;
+  if(mList.length < 2) return;
+  var ms = $('mShot');
+  var gen = mGen;
+  mBusy = true;
+  var nextIdx = (mIdx + dir + mList.length) % mList.length;
+  // 현재 이미지가 밀려 나가고
+  ms.style.transition = 'transform .16s ease-in, opacity .16s ease-in';
+  ms.style.transform = 'translateX(' + (-dir * 100) + '%)';
+  ms.style.opacity = '.4';
+  setTimeout(function(){
+    if(gen !== mGen) return;
+    // 다음 이미지를 반대쪽에서 들여온다
+    mIdx = nextIdx;
+    applyModalItem(mList[mIdx]);
+    ms.style.transition = 'none';
+    ms.style.transform = 'translateX(' + (dir * 100) + '%)';
+    ms.style.opacity = '.4';
+    void ms.offsetWidth;
+    ms.style.transition = 'transform .19s ease-out, opacity .19s ease-out';
+    ms.style.transform = 'translateX(0)';
+    ms.style.opacity = '1';
+    setTimeout(function(){
+      if(gen !== mGen) return;
+      ms.style.transition = ''; ms.style.transform = ''; ms.style.opacity = '';
+      mBusy = false;
+    }, 200);
+  }, 165);
+}
+
+/* 좌우 스와이프로 넘기기 · 아래로 밀어 닫기 (세로 스크롤과 방향 분리) */
+function onDragStart(e){
+  if(e.target && e.target.closest && e.target.closest('.mnav')) return;
+  if(e.pointerType === 'mouse' && e.button !== 0) return;
+  if($('modal').hidden || mBusy || mDrag) return;
+  mDrag = { id:e.pointerId, x0:e.clientX, y0:e.clientY, axis:null, pull:0, scrollTop:$('mCard').scrollTop, gen:mGen };
+  try{ $('mStage').setPointerCapture(e.pointerId); }catch(err){}
+  $('mStage').classList.add('dragging');
+}
+function onDragMove(e){
+  var d = mDrag; if(!d || e.pointerId !== d.id || d.gen !== mGen) return;
+  var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+  if(!d.axis){
+    if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    d.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+  }
+  if(d.axis === 'x'){
+    if(mList.length < 2) dx = dx * 0.25; // 한 장뿐이면 저항만
+    var ms = $('mShot'), W = $('mStage').clientWidth || 320;
+    ms.style.transition = 'none';
+    ms.style.transform = 'translateX(' + dx + 'px)';
+    ms.style.opacity = (1 - Math.min(Math.abs(dx) / (W * 1.6), 0.4)).toFixed(3);
+  } else {
+    var card = $('mCard');
+    var canScroll = card.scrollHeight > card.clientHeight + 2;
+    if(canScroll && !(d.scrollTop <= 0 && dy > 0)){
+      card.scrollTop = d.scrollTop - dy;
+      d.pull = 0;
+    } else if(dy > 0){
+      d.pull = Math.min(dy * 0.55, 240);
+      card.style.transition = 'none';
+      card.style.transform = 'translateY(' + d.pull + 'px)';
+      card.style.opacity = (1 - Math.min(d.pull / 560, 0.35)).toFixed(3);
+    }
+  }
+}
+function endDrag(e, cancelled){
+  var d = mDrag; if(!d || e.pointerId !== d.id) return;
+  mDrag = null;
+  try{ $('mStage').releasePointerCapture(e.pointerId); }catch(err){}
+  $('mStage').classList.remove('dragging');
+  if(d.gen !== mGen) return;
+  var ms = $('mShot'), card = $('mCard');
+  if(d.axis === 'x'){
+    var dx = e.clientX - d.x0;
+    var W = $('mStage').clientWidth || 320;
+    var thr = Math.max(SWIPE_PX, Math.min(88, W * 0.16));
+    if(!cancelled && Math.abs(dx) >= thr && mList.length > 1){
+      modalStep(dx < 0 ? 1 : -1);
+    } else {
+      ms.style.transition = 'transform .2s ease-out, opacity .2s ease-out';
+      ms.style.transform = 'translateX(0)';
+      ms.style.opacity = '1';
+      setTimeout(function(){
+        ms.style.transition = ''; ms.style.transform = ''; ms.style.opacity = '';
+      }, 210);
+    }
+  } else if(d.axis === 'y' && d.pull){
+    if(!cancelled && d.pull >= 90){
+      var gen = mGen;
+      card.style.transition = 'transform .16s ease-out, opacity .16s ease-out';
+      card.style.transform = 'translateY(110%)';
+      card.style.opacity = '0';
+      setTimeout(function(){ if(gen === mGen) closeModal(); }, 150);
+    } else {
+      card.style.transition = 'transform .2s ease-out, opacity .2s ease-out';
+      card.style.transform = 'translateY(0)';
+      card.style.opacity = '1';
+      setTimeout(function(){
+        card.style.transition = ''; card.style.transform = ''; card.style.opacity = '';
+      }, 210);
+    }
+  }
+}
+$('mStage').addEventListener('pointerdown', onDragStart);
+$('mStage').addEventListener('pointermove', onDragMove);
+$('mStage').addEventListener('pointerup', function(e){ endDrag(e, false); });
+$('mStage').addEventListener('pointercancel', function(e){ endDrag(e, true); });
+$('mPrev').addEventListener('click', function(){ modalStep(-1); });
+$('mNext').addEventListener('click', function(){ modalStep(1); });
 $('mClose').addEventListener('click', closeModal);
 $('modal').addEventListener('click', function(e){ if(e.target === $('modal')) closeModal(); });
 $('mOv').addEventListener('click', function(){ ui.ov = !ui.ov; renderFilters(); syncModal(); });
 $('mGuide').addEventListener('click', function(){ ui.guide = (ui.guide === false) ? true : false; syncModal(); });
-document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('modal').hidden) closeModal(); });
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && !$('modal').hidden){ closeModal(); return; }
+  if($('modal').hidden) return;
+  if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  var t = e.target;
+  if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+  e.preventDefault();
+  modalStep(e.key === 'ArrowRight' ? 1 : -1);
+});
 
 /* 테마 */
 function applyTheme(t){
