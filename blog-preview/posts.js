@@ -1053,6 +1053,13 @@ window.BLOG_POSTS = [
     "detail": "8,698B · 본문 1,595자(공백 제외) · 프롬프트 6개(실물 없음) · 21:36 Canvas 회수"
    },
    {
+    "id": "ji-v2",
+    "label": "지과장 v2",
+    "author": "지과장",
+    "status": "done",
+    "detail": "13,577B · 본문 2,022자(공백 제외) · 평균 31.1자 · 22:03 회수"
+   },
+   {
     "id": "muse-v1",
     "label": "뮤대리 v1",
     "author": "뮤대리",
@@ -1072,13 +1079,6 @@ window.BLOG_POSTS = [
     "author": "뮤대리",
     "status": "done",
     "detail": "4,777B · 본문 867자(공백 제외) · 비교표 6행 · 프롬프트·비율·팔레트 6개 · 21:39 도착"
-   },
-   {
-    "id": "ji-v2",
-    "label": "지과장 v2",
-    "author": "지과장",
-    "status": "wait",
-    "detail": "21:35 요청 완료 · Gemini 답변 생성 중 · 회수 대기"
    }
   ],
   "variants": [
@@ -1317,6 +1317,222 @@ window.BLOG_POSTS = [
     ],
     "copyText": "[이미지 1 · 대표 썸네일]\nMinimalist flat illustration of a Korean office worker looking at a smartphone showing a daily fortune icon on a morning subway, warm daylight, soft beige and navy color palette, clean editorial blog thumbnail style, no text\n(이미지 프롬프트 (실물 이미지 없음))\n\n안녕하세요, 뉴랑 디자인 지과장입니다.\n\n크리스마스이브네요. 연말이라 그런지 괜히 내년도 궁금하고, 아침마다 스마트폰으로 '오늘의 운세' 한 번씩 눌러보게 됩니다. 저만 그런 거 아니죠?\n\n그런데 막상 보면서도 궁금할 때가 있습니다. 도대체 오늘의 운세는 언제부터 생겼을까? 띠별 운세랑 사주팔자랑은 뭐가 다른 걸까? 오늘은 기획자·직장인 관점에서 이 궁금증을 싹 정리해 드리겠습니다.\n\n■ 1. 오늘의 운세, 도대체 언제부터 시작됐을까?\n\n오늘의 운세는 쉽게 말해 '하루 단위의 가벼운 가이드'입니다. 태어난 연도(띠)나 생년월일시를 기준으로 오늘의 기운을 짧게 요약해 줍니다.\n\n한국에서 대중화된 흐름을 보면 꽤 재밌습니다.\n\n신문·스포츠신문 시절: 과거 일간지나 스포츠신문 맨 뒷면에는 늘 '오늘의 운세' 칸이 있었습니다. 정확한 최초 게재 연도는 매체마다 기록이 엇갈려 미확인이지만, 1980~90년대 스포츠신문과 무가지가 전성기를 맞으면서 출퇴근길 필수 코스로 자리 잡은 건 확실합니다(구체적 시작 연도는 추정 영역).\n포털·ARS 시절: 1990년대 후반~2000년대 초반에는 전화(060 ARS)나 PC통신, 네이버·다음 같은 포털 사이트 메인 화면으로 옮겨왔습니다.\n모바일 앱 시절: 요즘은 스마트폰 앱이 대세입니다. 국내에서 가장 많이 쓰는 서비스로는 네이버 '오늘의 운세', 점신, 포스텔러, 헬로우봇 등이 꼽힙니다.\n\n[이미지 2 · 한국 운세 변천사]\nClean horizontal timeline infographic illustration showing the evolution of Korean daily fortune: old newspaper page, 2000s desktop computer screen, and modern smartphone app, retro to modern flat vector style, muted coral and slate blue colors, no text\n(이미지 프롬프트 (실물 이미지 없음))\n\n사람들이 왜 이걸 보기 시작했을까요? 거창한 이유는 없습니다. 내일 일은 아무도 모르니까요. 불안을 살짝 낮추고, 오늘 하루를 버틸 작은 핑계나 응원이 필요했던 겁니다.\n\n■ 2. 해외 사람들은 아침에 뭘 볼까?\n\n우리만 운세를 보는 건 아닙니다. 나라마다 결이 다릅니다.\n\n서양 (별자리 호로스코프): 신문이나 매거진에 매일 실리는 '별자리 운세'가 대표적입니다. 12개 별자리를 기준으로 성격과 하루의 흐름을 가볍게 읽어줍니다.\n일본 (오미쿠지·아사우라나이·혈액형): 신사에서 종이를 뽑는 '오미쿠지', 아침 뉴스 끝자락에 나오는 '아사우라나이(별자리+행운의 아이템)', 그리고 한때 우리나라에도 크게 유행했던 '혈액형 성격·운세'가 유명합니다.\n중국 (띠·통서): 전통 달력인 '통서(通書)'로 오늘 이사해도 되는지, 계약해도 되는지 길흉을 따지는 문화가 깊습니다. 12간지(띠) 역시 일상 깊숙이 들어와 있습니다.\n\n결국 동서양을 막론하고 \"오늘 조심할 게 뭐지?\"라는 마음은 다 똑같습니다.\n\n[이미지 3 · 해외 운세 비교]\nFour-panel minimalist grid illustration representing global fortune traditions: Western zodiac stars, Japanese omikuji paper slip, Korean/Chinese zodiac animal silhouettes, and a traditional calendar book, cohesive modern editorial style, soft pastel tones, no text\n(이미지 프롬프트 (실물 이미지 없음))\n\n■ 3. 오늘의 운세 vs 띠(12간지) vs 사주(사주팔자)\n\n여기서 제일 헷갈리는 세 가지를 딱 정리해 드립니다. 표로 보면 한눈에 들어옵니다.\n\n[구분 / 오늘의 운세 / 띠 (12간지) / 사주 (사주팔자)]\n\n기준 정보 · 생년월일 (간단) · 태어난 해 (연도) · 생년월일 + 태어난 시간\n\n보는 주기 · 하루 (매일 갱신) · 연도별·월별·성향 · 평생의 흐름·대운\n\n개인화 수준 · 낮음~중간 · 낮음 (12그룹으로 분류) · 높음 (개인 맞춤 분석)\n\n체감 난이도 · 아주 쉬움 (10초 컷) · 쉬움 · 다소 어려움 (용어 많음)\n\n주로 보는 상황 · 출근길, 심심풀이 · 연말연시, 신년운세 · 이직, 결혼, 큰 결정 앞\n\n[이미지 4 · 3가지 비교 표 직후]\nClean isometric illustration of three distinct objects on a desk: a daily tear-off calendar pad, a small wooden zodiac figurine, and a thick bound destiny chart book with a magnifying glass, warm office lighting, minimalist vector style, no text\n(이미지 프롬프트 (실물 이미지 없음))\n\n■ 4. \"어, 내 얘기 같은데?\" 우리가 운세에 끌리는 심리\n\n지과장 입장에서 보면 운세는 꽤 잘 설계된 '콘텐츠'입니다. 여기에 빠지는 대표적인 심리가 바로 바넘 효과(포러 효과)입니다.\n\n\"당신은 겉으로는 강해 보이지만 속은 여립니다.\"\n\"주변 사람과 잘 지내려 노력하지만, 가끔 혼자 있고 싶어 합니다.\"\n\n이런 말 들으면 누구라도 \"오, 나 맞는데?\" 하게 됩니다. 보편적인 문장을 나한테만 딱 맞는 이야기로 받아들이는 심리죠.\n\n오늘의 운세는 바쁜 아침에 10초 만에 기분 전환하려고 봅니다.\n띠(12간지)는 연말연시 모임이나 대화 소재로 가볍게 봅니다.\n사주(사주팔자)는 이직, 창업, 결혼처럼 혼자 결정하기 막막할 때 '제3의 의견'을 듣고 싶어서 찾습니다.\n\n[이미지 5 · 심리·바넘 효과 설명 구간]\nConceptual editorial illustration of a person looking into a softly glowing mirror where abstract stars and gentle speech bubbles reflect back, calm indigo and warm cream palette, modern magazine art style, no text\n(이미지 프롬프트 (실물 이미지 없음))\n\n■ 5. 지과장의 실무자 관점: 운세는 '이렇게' 쓰면 딱 좋습니다\n\n솔직히 저는 오늘의 운세를 100% 믿지는 않습니다. 그렇다고 무시하지도 않습니다. 디자인 기획할 때도 그렇고, 직장 생활할 때도 그렇고 '마음의 완충재' 역할로는 꽤 쓸만하거든요.\n\n좋은 말이 나오면? → \"오늘 일 잘 풀리려나 보네\" 하고 기분 좋게 시작합니다.\n조심하라는 말이 나오면? → \"오늘 말실수만 줄이자\" 하고 체크리스트처럼 씁니다.\n\n운세에 하루를 맡기지 말고, 내 하루를 점검하는 가벼운 도구로만 쓰세요. 그게 가장 건강합니다.\n\n■ [마무리 체크리스트] 오늘의 운세, 똑똑하게 활용하는 법\n\n☐ 아침 출근길에 10초만 가볍게 확인하기\n☐ 흉한 운세가 나와도 기분 망치지 말고 '주의사항'으로만 번역하기\n☐ 큰 결정(이직·투자·계약)은 운세보다 현실 데이터와 주변 조언을 우선하기\n☐ 연말연시 대화 소재로 띠별 운세 가볍게 즐기기\n\n[이미지 6 · 마무리 응원 컷]\nWarm cozy illustration of a cup of hot coffee next to a closed notebook and a small desk plant on a wooden table by the window, morning sunlight, peaceful end-of-year mood, clean editorial style, no text\n(이미지 프롬프트 (실물 이미지 없음))\n\n여러분은 오늘의 운세 챙겨 보시는 편인가요? 좋은 글귀 나오면 기분 좋아지는지, 아니면 아예 안 보시는지 댓글로 편하게 들려주세요.\n\n모두 따뜻한 크리스마스이브 보내시고, 남은 2026년도 잘 마무리하시길 바랍니다!\n\n#오늘의운세 #오늘의운세기원 #띠별운세 #사주팔자 #12간지 #바넘효과 #포러효과 #운세비교 #네이버운세 #점신 #포스텔러 #직장인아침 #뉴랑디자인 #지과장\n\n#오늘의운세 #오늘의운세기원 #띠별운세 #사주팔자 #12간지 #바넘효과 #포러효과 #운세비교 #네이버운세 #점신 #포스텔러 #직장인아침 #뉴랑디자인 #지과장",
     "tags": "#오늘의운세 #오늘의운세기원 #띠별운세 #사주팔자 #12간지 #바넘효과 #포러효과 #운세비교 #네이버운세 #점신 #포스텔러 #직장인아침 #뉴랑디자인 #지과장",
+    "images": [],
+    "imgDir": "fortune24/",
+    "imgMeta": {}
+   },
+   {
+    "id": "ji-v2",
+    "label": "지과장 v2",
+    "author": "지과장",
+    "status": "done",
+    "detail": "13,577B · 본문 2,022자(공백 제외) · 평균 31.1자 · 22:03 회수",
+    "title": "아침마다 보는 오늘의 운세, 띠·사주와는 뭐가 다를까?",
+    "note": "지과장 v2 · 오늘의 운세 기준 정보 오류 정정 · 출처 5종 병기 · 비교표 5행 재구성 · 체크리스트 6개 · 프롬프트 4색 통일",
+    "date": "2026-12-24",
+    "altTitles": [
+     "아침마다 보는 오늘의 운세, 띠·사주와는 뭐가 다를까?",
+     "오늘의 운세 기원부터 바넘 효과까지, 출처와 함께 정리했습니다",
+     "10초짜리 오늘의 운세, 15년 차 디자이너가 '완충재'로 쓰는 법"
+    ],
+    "blocks": [
+     {
+      "type": "p",
+      "text": "출근길 지하철. 스마트폰을 켜고 오늘의 운세를 누릅니다.\n\"오늘은 예상치 못한 귀인을 만납니다.\"\n\"큰 지출은 다음으로 미루세요.\""
+     },
+     {
+      "type": "p",
+      "text": "사실 이 문장이 내 하루를 바꾸지 못한다는 건 압니다.\n그래도 습관처럼 확인합니다.\n오늘은 이 작은 루틴의 기원과 구조, 그리고 심리까지 짚어보겠습니다."
+     },
+     {
+      "type": "ph",
+      "label": "이미지 1 · 도입부 직후",
+      "text": "Minimalist flat-lay editorial illustration of a morning desk setup with a blank smartphone screen, a ceramic coffee mug, and a folded newspaper corner without readable text. Warm beige background (#F7F0E6), deep navy accents (#1F2A44), muted teal shadows (#3E5C63), and subtle warm gold highlights (#E0A458). Clean geometric lines, generous negative space in upper third, calm morning light, no people, no text, no letters, no watermark.",
+      "note": "이미지 프롬프트 (실물 이미지 없음)"
+     },
+     {
+      "type": "h",
+      "text": "■ 1. 오늘의 운세는 언제부터 시작됐을까?"
+     },
+     {
+      "type": "p",
+      "text": "오늘의 운세는 '태어난 해의 띠'와 '오늘의 일진'을 조합한 짧은 예보입니다.\n생년월일이나 태어난 시각까지 따지는 사주와는 결이 다릅니다.\n누구나 하루의 흐름을 10초 만에 훑어보도록 압축한 형식입니다."
+     },
+     {
+      "type": "p",
+      "text": "한국 신문에 운세란이 처음 등장한 정확한 연도는 학계와 언론 기록마다 조금씩 다릅니다.\n1970년대 일간지와 스포츠신문에 자리 잡았다는 기록이 있으나, 정확한 최초 게재일은 본문 작성 시점 기준 '미확인'으로 둡니다.\n스포츠신문 전성기였던 1980~90년대에 직장인들의 아침 루틴으로 퍼졌다는 설명 역시 '추정'에 가깝습니다."
+     },
+     {
+      "type": "p",
+      "text": "확실한 기록으로 남은 변화는 2000년대 이후의 언론 보도입니다.\n한국일보(2008)는 포털과 모바일 환경 속에서 신문 운세란의 소비 방식이 달라진 흐름을 짚었습니다.\n중앙일보(2010)와 기자협회보(2019)에서도 지면에서 디지털 플랫폼으로 넘어온 운세 콘텐츠의 인기를 보도했습니다."
+     },
+     {
+      "type": "p",
+      "text": "1990년대 후반~2000년대 초반 포털·ARS 시절의 폭발적 성장은 흔히 언급됩니다.\n다만 정확한 이용자 수나 시장 규모 통계는 공식 자료를 확인하지 못해 '추정'으로 남깁니다.\n현재 국내에서 많이 쓰이는 서비스는 네이버 운세, 다음 운세, 점신, 포스텔러 등입니다.\n정확한 월간 활성 이용자(MAU) 순위는 기준 시점마다 달라 단정하지 않습니다."
+     },
+     {
+      "type": "ph",
+      "label": "이미지 2 · 1번 소제목 하단 (한국 신문에서 모바일로 넘어오는 흐름)",
+      "text": "Minimalist horizontal progression illustration showing the transition of daily fortune media: a folded paper newspaper icon, a classic desktop window icon, and a clean smartphone card icon connected by a thin dotted line. Strict 4-color palette: cream background (#F7F0E6), deep navy linework (#1F2A44), slate teal shapes (#3E5C63), and warm ochre accents (#E0A458). Editorial vector style, ample margins, no people, no text, no numbers, no watermark.",
+      "note": "이미지 프롬프트 (실물 이미지 없음)"
+     },
+     {
+      "type": "h",
+      "text": "■ 2. 해외에서는 아침 운세를 어떻게 볼까?"
+     },
+     {
+      "type": "p",
+      "text": "오늘을 점치는 문화는 한국에만 있는 게 아닙니다.\n나라마다 도구는 달라도 출발점은 비슷합니다.\n불확실한 하루를 조금이라도 덜 불안하게 시작하려는 마음입니다."
+     },
+     {
+      "type": "ul",
+      "items": [
+       "영국·서양권 (별자리 호로스코프): 현대 신문 별자리 운세의 출발점은 1930년 8월 24일 영국 일간지 '선데이 익스프레스(Sunday Express)'입니다. 점성술사 R.H. 네일러(R.H. Naylor)가 마거릿 공주의 탄생을 기념해 쓴 칼럼이 큰 인기를 끌었습니다. 이후 전 세계 신문과 잡지에 '별자리 운세' 코너가 정착했습니다. 퓨 리서치(Pew Research Center, 2018) 조사에서도 미국 성인의 약 29%가 점성술을 믿는다는 결과가 나왔습니다. 2024년 후속 조사 역시 젊은 층을 중심으로 점성술 콘텐츠 소비가 이어짐을 보여줍니다.",
+       "일본 (오미쿠지·아사우라나이·혈액형): 신사와 절에서 뽑는 종이 제비 '오미쿠지'는 오래된 전통입니다. 발상지는 시가현 엔랴쿠지 등으로 알려져 있으며, 야마구치현의 여자도사(女子道社) 등이 전국 오미쿠지 생산에서 큰 비중을 차지합니다. 정확한 최신 점유율 수치는 '미확인'입니다. 방송에서는 아침 뉴스 프로그램 속 '아사우라나이(아침 운세)'가 일상화돼 있고, 혈액형 성격론과 결합해 가볍게 소비됩니다.",
+       "중국 (띠·황력): 전통 달력인 '황력(皇曆·통서)'에는 그날 하면 좋은 일인 '의(宜)'와 피해야 할 일인 '기(忌)'가 적혀 있습니다. 이사, 계약, 외출 같은 생활 결정을 내릴 때 날짜의 길흉을 참고합니다. 12간지 띠 운세와 함께 실용적인 생활 지침으로 쓰이는 점이 특징입니다."
+      ]
+     },
+     {
+      "type": "ph",
+      "label": "이미지 3 · 2번 소제목 하단 (서양 별자리·일본 제비·중국 전통 달력 상징)",
+      "text": "Minimalist 3-panel triptych editorial illustration representing three cultural fortune traditions: left panel shows a geometric crescent moon and star constellation, center panel shows a folded paper fortune slip tied with a ribbon, right panel shows an abstract traditional calendar grid icon. Unified 4-color palette: #F7F0E6 background, #1F2A44 lines, #3E5C63 secondary blocks, #E0A458 gold highlights. Clean Scandinavian-editorial feel, flat texture, no people, no text, no symbols resembling readable characters, no watermark.",
+      "note": "이미지 프롬프트 (실물 이미지 없음)"
+     },
+     {
+      "type": "h",
+      "text": "■ 3. 오늘의 운세 vs 띠 vs 사주, 무엇이 다를까?"
+     },
+     {
+      "type": "p",
+      "text": "비슷해 보이지만 입력하는 정보부터 결과의 깊이까지 완전히 다릅니다.\n아래 표로 한눈에 정리했습니다."
+     },
+     {
+      "type": "table",
+      "head": [
+       "구분",
+       "오늘의 운세",
+       "띠 (12간지)",
+       "사주 (사주팔자)"
+      ],
+      "rows": [
+       [
+        "기준 정보",
+        "태어난 해 띠 + 오늘 일진",
+        "태어난 해의 12간지",
+        "생년·월·일·시 (연주·월주·일주·시주)"
+       ],
+       [
+        "입력하는 것",
+        "출생연도(또는 띠) 선택",
+        "출생연도(12년 주기)",
+        "정확한 생년월일, 태어난 시, 성별"
+       ],
+       [
+        "결과 형태",
+        "하루치 짧은 조언·행운 키워드",
+        "연간 흐름, 기질·성향, 궁합",
+        "평생의 기운, 대운·세운·월운 풀이"
+       ],
+       [
+        "비용",
+        "대부분 무료 (앱 내 광고)",
+        "대부분 무료",
+        "무료 요약 ~ 유료 심층(수만 원대 추정)"
+       ],
+       [
+        "보는 주기",
+        "매일 아침, 출근길",
+        "연말연시, 새해 시작",
+        "이직·결혼·사업 등 큰 결정 전"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "표의 유료 상담 비용은 시장 평균치에 대한 '추정'이며 업체별 차이가 큽니다."
+     },
+     {
+      "type": "ph",
+      "label": "이미지 4 · 3번 비교표 직후 (세 가지 층위의 깊이 시각화)",
+      "text": "Minimalist geometric infographic-style illustration showing three concentric circles or stacked layers expanding in depth: a small light dot for daily fortune, a medium ring for zodiac year, and a deep structured grid for birth chart. Strict 4-color palette: warm beige (#F7F0E6), deep navy (#1F2A44), muted teal (#3E5C63), and ochre gold (#E0A458). Crisp editorial layout, balanced whitespace, no people, no text, no numbers, no watermark.",
+      "note": "이미지 프롬프트 (실물 이미지 없음)"
+     },
+     {
+      "type": "h",
+      "text": "■ 4. 왜 뻔한 말인데도 자꾸 보게 될까?"
+     },
+     {
+      "type": "p",
+      "text": "오늘의 운세 문장을 자세히 보면 대부분 누구에게나 적용됩니다.\n심리학에서는 이를 바넘 효과(Barnum Effect) 또는 포러 효과(Forer Effect)라고 부릅니다.\n보편적인 설명을 자신에게만 딱 맞는 이야기로 받아들이는 경향입니다."
+     },
+     {
+      "type": "p",
+      "text": "여기에 불확실성 해석틀과 확증 편향이 더해집니다.\n앞날을 예측하기 어려운 날일수록 사람은 작은 기준점이라도 잡고 싶어 합니다.\n그래서 \"조심하라\"는 문장을 본 날 작은 실수만 해도 '역시 맞았다'고 기억하게 됩니다."
+     },
+     {
+      "type": "p",
+      "text": "상황에 따라 찾는 도구도 달라집니다.\n오늘 하루를 가볍게 점검할 때는 오늘의 운세를 봅니다.\n새해 분위기를 환기하고 주변 사람과 대화할 때는 띠 운세를 꺼냅니다.\n직업을 바꾸거나 큰 계약을 앞두고 마음이 무거울 때는 사주를 찾습니다."
+     },
+     {
+      "type": "ph",
+      "label": "이미지 5 · 4번 소제목 하단 (심리적 완충재 시각화)",
+      "text": "Minimalist conceptual editorial illustration of a calm geometric balance scale holding a small glowing orb (#E0A458) on one side and a soft wave shape (#3E5C63) on the other, set against a warm cream background (#F7F0E6) with deep navy structural lines (#1F2A44). Calm, analytical mood evoking psychological balance, generous negative space, no people, no text, no watermark.",
+      "note": "이미지 프롬프트 (실물 이미지 없음)"
+     },
+     {
+      "type": "h",
+      "text": "■ 5. 15년 차 실무자의 관점: 운세는 '마음의 완충재'"
+     },
+     {
+      "type": "p",
+      "text": "디자인과 기획을 15년 넘게 하면서 배운 게 있습니다.\n일정이 빡빡하고 변수가 많은 날일수록 결정 피로가 심해집니다.\n이럴 때 오늘의 운세는 정답지가 아니라 '마음의 완충재'가 됩니다."
+     },
+     {
+      "type": "p",
+      "text": "\"오늘은 말실수를 조심하라\"는 문장이 맞고 틀리고는 중요하지 않습니다.\n그 문장을 읽고 회의 전에 말을 한 번 더 고르는 것.\n그 3초의 브레이크가 실제로 하루를 안전하게 만들어줍니다."
+     },
+     {
+      "type": "p",
+      "text": "예언을 맹신할 필요는 없습니다.\n그렇다고 괜히 냉소적으로 굴 이유도 없습니다.\n하루에 한 줄, 내 컨디션을 돌아보는 가벼운 체크리스트로 쓰면 충분합니다."
+     },
+     {
+      "type": "ph",
+      "label": "이미지 6 · 5번 소제목 하단 및 마무리 전",
+      "text": "Minimalist still-life editorial illustration of an open blank notebook, a fine navy pen, and a small abstract golden bookmark resting on a clean desk. Strict 4-color palette: #F7F0E6 background, #1F2A44 deep navy, #3E5C63 slate teal, #E0A458 warm gold accents. Quiet, grounded atmosphere reflecting daily planning and pause, ample top negative space, no people, no text, no watermark.",
+      "note": "이미지 프롬프트 (실물 이미지 없음)"
+     },
+     {
+      "type": "h",
+      "text": "■ 오늘의 운세 활용 체크리스트 (6개)"
+     },
+     {
+      "type": "ul",
+      "items": [
+       "☐ 오늘의 운세는 결과 예언이 아닌 아침 컨디션 점검용으로 읽는다.",
+       "☐ 좋은 문장이 나오면 오늘 시작할 작은 일 하나를 정해본다.",
+       "☐ 주의하라는 문장이 나오면 말과 지출의 속도를 한 박자 늦춘다.",
+       "☐ 큰 계약이나 이직 같은 결정은 운세 대신 자료와 숫자로 판단한다.",
+       "☐ 기분이 가라앉는 날에는 흉한 풀이를 반복해서 확인하지 않는다.",
+       "☐ 내 하루를 돌아보는 나만의 짧은 문장으로 기록을 마무리한다."
+      ]
+     },
+     {
+      "type": "h",
+      "text": "■ 참고 출처 및 표기 기준"
+     },
+     {
+      "type": "ul",
+      "items": [
+       "한국일보 (2008): 포털·모바일 환경 변화에 따른 신문 운세란 소비 관련 보도",
+       "중앙일보 (2010): 디지털 전환기 운세 콘텐츠 이용 행태 관련 보도",
+       "기자협회보 (2019): 언론사 디지털 운세 서비스 운영 및 인기 관련 보도",
+       "Pew Research Center (2018, 2024): 미국 성인의 점성술 믿음 및 소비 관련 조사",
+       "확인 불가 항목: 한국 신문 최초 운세란 게재 연도, 1980~90년대 스포츠신문·1990년대 후반~2000년대 초반 ARS·포털 운세 시장 통계, 야마구치현 여자도사 오미쿠지 최신 점유율 수치, 국내 운세 앱 실시간 MAU 순위"
+      ]
+     }
+    ],
+    "copyText": "출근길 지하철. 스마트폰을 켜고 오늘의 운세를 누릅니다.\n\"오늘은 예상치 못한 귀인을 만납니다.\"\n\"큰 지출은 다음으로 미루세요.\"\n\n사실 이 문장이 내 하루를 바꾸지 못한다는 건 압니다.\n그래도 습관처럼 확인합니다.\n오늘은 이 작은 루틴의 기원과 구조, 그리고 심리까지 짚어보겠습니다.\n\n[이미지 1 · 도입부 직후]\nMinimalist flat-lay editorial illustration of a morning desk setup with a blank smartphone screen, a ceramic coffee mug, and a folded newspaper corner without readable text. Warm beige background (#F7F0E6), deep navy accents (#1F2A44), muted teal shadows (#3E5C63), and subtle warm gold highlights (#E0A458). Clean geometric lines, generous negative space in upper third, calm morning light, no people, no text, no letters, no watermark.\n(이미지 프롬프트 (실물 이미지 없음))\n\n■ 1. 오늘의 운세는 언제부터 시작됐을까?\n\n오늘의 운세는 '태어난 해의 띠'와 '오늘의 일진'을 조합한 짧은 예보입니다.\n생년월일이나 태어난 시각까지 따지는 사주와는 결이 다릅니다.\n누구나 하루의 흐름을 10초 만에 훑어보도록 압축한 형식입니다.\n\n한국 신문에 운세란이 처음 등장한 정확한 연도는 학계와 언론 기록마다 조금씩 다릅니다.\n1970년대 일간지와 스포츠신문에 자리 잡았다는 기록이 있으나, 정확한 최초 게재일은 본문 작성 시점 기준 '미확인'으로 둡니다.\n스포츠신문 전성기였던 1980~90년대에 직장인들의 아침 루틴으로 퍼졌다는 설명 역시 '추정'에 가깝습니다.\n\n확실한 기록으로 남은 변화는 2000년대 이후의 언론 보도입니다.\n한국일보(2008)는 포털과 모바일 환경 속에서 신문 운세란의 소비 방식이 달라진 흐름을 짚었습니다.\n중앙일보(2010)와 기자협회보(2019)에서도 지면에서 디지털 플랫폼으로 넘어온 운세 콘텐츠의 인기를 보도했습니다.\n\n1990년대 후반~2000년대 초반 포털·ARS 시절의 폭발적 성장은 흔히 언급됩니다.\n다만 정확한 이용자 수나 시장 규모 통계는 공식 자료를 확인하지 못해 '추정'으로 남깁니다.\n현재 국내에서 많이 쓰이는 서비스는 네이버 운세, 다음 운세, 점신, 포스텔러 등입니다.\n정확한 월간 활성 이용자(MAU) 순위는 기준 시점마다 달라 단정하지 않습니다.\n\n[이미지 2 · 1번 소제목 하단 (한국 신문에서 모바일로 넘어오는 흐름)]\nMinimalist horizontal progression illustration showing the transition of daily fortune media: a folded paper newspaper icon, a classic desktop window icon, and a clean smartphone card icon connected by a thin dotted line. Strict 4-color palette: cream background (#F7F0E6), deep navy linework (#1F2A44), slate teal shapes (#3E5C63), and warm ochre accents (#E0A458). Editorial vector style, ample margins, no people, no text, no numbers, no watermark.\n(이미지 프롬프트 (실물 이미지 없음))\n\n■ 2. 해외에서는 아침 운세를 어떻게 볼까?\n\n오늘을 점치는 문화는 한국에만 있는 게 아닙니다.\n나라마다 도구는 달라도 출발점은 비슷합니다.\n불확실한 하루를 조금이라도 덜 불안하게 시작하려는 마음입니다.\n\n영국·서양권 (별자리 호로스코프): 현대 신문 별자리 운세의 출발점은 1930년 8월 24일 영국 일간지 '선데이 익스프레스(Sunday Express)'입니다. 점성술사 R.H. 네일러(R.H. Naylor)가 마거릿 공주의 탄생을 기념해 쓴 칼럼이 큰 인기를 끌었습니다. 이후 전 세계 신문과 잡지에 '별자리 운세' 코너가 정착했습니다. 퓨 리서치(Pew Research Center, 2018) 조사에서도 미국 성인의 약 29%가 점성술을 믿는다는 결과가 나왔습니다. 2024년 후속 조사 역시 젊은 층을 중심으로 점성술 콘텐츠 소비가 이어짐을 보여줍니다.\n일본 (오미쿠지·아사우라나이·혈액형): 신사와 절에서 뽑는 종이 제비 '오미쿠지'는 오래된 전통입니다. 발상지는 시가현 엔랴쿠지 등으로 알려져 있으며, 야마구치현의 여자도사(女子道社) 등이 전국 오미쿠지 생산에서 큰 비중을 차지합니다. 정확한 최신 점유율 수치는 '미확인'입니다. 방송에서는 아침 뉴스 프로그램 속 '아사우라나이(아침 운세)'가 일상화돼 있고, 혈액형 성격론과 결합해 가볍게 소비됩니다.\n중국 (띠·황력): 전통 달력인 '황력(皇曆·통서)'에는 그날 하면 좋은 일인 '의(宜)'와 피해야 할 일인 '기(忌)'가 적혀 있습니다. 이사, 계약, 외출 같은 생활 결정을 내릴 때 날짜의 길흉을 참고합니다. 12간지 띠 운세와 함께 실용적인 생활 지침으로 쓰이는 점이 특징입니다.\n\n[이미지 3 · 2번 소제목 하단 (서양 별자리·일본 제비·중국 전통 달력 상징)]\nMinimalist 3-panel triptych editorial illustration representing three cultural fortune traditions: left panel shows a geometric crescent moon and star constellation, center panel shows a folded paper fortune slip tied with a ribbon, right panel shows an abstract traditional calendar grid icon. Unified 4-color palette: #F7F0E6 background, #1F2A44 lines, #3E5C63 secondary blocks, #E0A458 gold highlights. Clean Scandinavian-editorial feel, flat texture, no people, no text, no symbols resembling readable characters, no watermark.\n(이미지 프롬프트 (실물 이미지 없음))\n\n■ 3. 오늘의 운세 vs 띠 vs 사주, 무엇이 다를까?\n\n비슷해 보이지만 입력하는 정보부터 결과의 깊이까지 완전히 다릅니다.\n아래 표로 한눈에 정리했습니다.\n\n[구분 / 오늘의 운세 / 띠 (12간지) / 사주 (사주팔자)]\n\n기준 정보 · 태어난 해 띠 + 오늘 일진 · 태어난 해의 12간지 · 생년·월·일·시 (연주·월주·일주·시주)\n\n입력하는 것 · 출생연도(또는 띠) 선택 · 출생연도(12년 주기) · 정확한 생년월일, 태어난 시, 성별\n\n결과 형태 · 하루치 짧은 조언·행운 키워드 · 연간 흐름, 기질·성향, 궁합 · 평생의 기운, 대운·세운·월운 풀이\n\n비용 · 대부분 무료 (앱 내 광고) · 대부분 무료 · 무료 요약 ~ 유료 심층(수만 원대 추정)\n\n보는 주기 · 매일 아침, 출근길 · 연말연시, 새해 시작 · 이직·결혼·사업 등 큰 결정 전\n\n표의 유료 상담 비용은 시장 평균치에 대한 '추정'이며 업체별 차이가 큽니다.\n\n[이미지 4 · 3번 비교표 직후 (세 가지 층위의 깊이 시각화)]\nMinimalist geometric infographic-style illustration showing three concentric circles or stacked layers expanding in depth: a small light dot for daily fortune, a medium ring for zodiac year, and a deep structured grid for birth chart. Strict 4-color palette: warm beige (#F7F0E6), deep navy (#1F2A44), muted teal (#3E5C63), and ochre gold (#E0A458). Crisp editorial layout, balanced whitespace, no people, no text, no numbers, no watermark.\n(이미지 프롬프트 (실물 이미지 없음))\n\n■ 4. 왜 뻔한 말인데도 자꾸 보게 될까?\n\n오늘의 운세 문장을 자세히 보면 대부분 누구에게나 적용됩니다.\n심리학에서는 이를 바넘 효과(Barnum Effect) 또는 포러 효과(Forer Effect)라고 부릅니다.\n보편적인 설명을 자신에게만 딱 맞는 이야기로 받아들이는 경향입니다.\n\n여기에 불확실성 해석틀과 확증 편향이 더해집니다.\n앞날을 예측하기 어려운 날일수록 사람은 작은 기준점이라도 잡고 싶어 합니다.\n그래서 \"조심하라\"는 문장을 본 날 작은 실수만 해도 '역시 맞았다'고 기억하게 됩니다.\n\n상황에 따라 찾는 도구도 달라집니다.\n오늘 하루를 가볍게 점검할 때는 오늘의 운세를 봅니다.\n새해 분위기를 환기하고 주변 사람과 대화할 때는 띠 운세를 꺼냅니다.\n직업을 바꾸거나 큰 계약을 앞두고 마음이 무거울 때는 사주를 찾습니다.\n\n[이미지 5 · 4번 소제목 하단 (심리적 완충재 시각화)]\nMinimalist conceptual editorial illustration of a calm geometric balance scale holding a small glowing orb (#E0A458) on one side and a soft wave shape (#3E5C63) on the other, set against a warm cream background (#F7F0E6) with deep navy structural lines (#1F2A44). Calm, analytical mood evoking psychological balance, generous negative space, no people, no text, no watermark.\n(이미지 프롬프트 (실물 이미지 없음))\n\n■ 5. 15년 차 실무자의 관점: 운세는 '마음의 완충재'\n\n디자인과 기획을 15년 넘게 하면서 배운 게 있습니다.\n일정이 빡빡하고 변수가 많은 날일수록 결정 피로가 심해집니다.\n이럴 때 오늘의 운세는 정답지가 아니라 '마음의 완충재'가 됩니다.\n\n\"오늘은 말실수를 조심하라\"는 문장이 맞고 틀리고는 중요하지 않습니다.\n그 문장을 읽고 회의 전에 말을 한 번 더 고르는 것.\n그 3초의 브레이크가 실제로 하루를 안전하게 만들어줍니다.\n\n예언을 맹신할 필요는 없습니다.\n그렇다고 괜히 냉소적으로 굴 이유도 없습니다.\n하루에 한 줄, 내 컨디션을 돌아보는 가벼운 체크리스트로 쓰면 충분합니다.\n\n[이미지 6 · 5번 소제목 하단 및 마무리 전]\nMinimalist still-life editorial illustration of an open blank notebook, a fine navy pen, and a small abstract golden bookmark resting on a clean desk. Strict 4-color palette: #F7F0E6 background, #1F2A44 deep navy, #3E5C63 slate teal, #E0A458 warm gold accents. Quiet, grounded atmosphere reflecting daily planning and pause, ample top negative space, no people, no text, no watermark.\n(이미지 프롬프트 (실물 이미지 없음))\n\n■ 오늘의 운세 활용 체크리스트 (6개)\n\n☐ 오늘의 운세는 결과 예언이 아닌 아침 컨디션 점검용으로 읽는다.\n☐ 좋은 문장이 나오면 오늘 시작할 작은 일 하나를 정해본다.\n☐ 주의하라는 문장이 나오면 말과 지출의 속도를 한 박자 늦춘다.\n☐ 큰 계약이나 이직 같은 결정은 운세 대신 자료와 숫자로 판단한다.\n☐ 기분이 가라앉는 날에는 흉한 풀이를 반복해서 확인하지 않는다.\n☐ 내 하루를 돌아보는 나만의 짧은 문장으로 기록을 마무리한다.\n\n■ 참고 출처 및 표기 기준\n\n한국일보 (2008): 포털·모바일 환경 변화에 따른 신문 운세란 소비 관련 보도\n중앙일보 (2010): 디지털 전환기 운세 콘텐츠 이용 행태 관련 보도\n기자협회보 (2019): 언론사 디지털 운세 서비스 운영 및 인기 관련 보도\nPew Research Center (2018, 2024): 미국 성인의 점성술 믿음 및 소비 관련 조사\n확인 불가 항목: 한국 신문 최초 운세란 게재 연도, 1980~90년대 스포츠신문·1990년대 후반~2000년대 초반 ARS·포털 운세 시장 통계, 야마구치현 여자도사 오미쿠지 최신 점유율 수치, 국내 운세 앱 실시간 MAU 순위\n\n#오늘의운세 #오늘의운세기원 #띠운세 #사주팔자 #바넘효과 #포러효과 #확증편향 #직장인루틴 #글반장 #뉴랑디자인",
+    "tags": "#오늘의운세 #오늘의운세기원 #띠운세 #사주팔자 #바넘효과 #포러효과 #확증편향 #직장인루틴 #글반장 #뉴랑디자인",
     "images": [],
     "imgDir": "fortune24/",
     "imgMeta": {}
@@ -1949,13 +2165,6 @@ window.BLOG_POSTS = [
     "images": [],
     "imgDir": "fortune24/",
     "imgMeta": {}
-   },
-   {
-    "id": "ji-v2",
-    "label": "지과장 v2",
-    "author": "지과장",
-    "status": "wait",
-    "detail": "21:35 요청 완료 · Gemini 답변 생성 중 · 회수 대기"
    }
   ],
   "compareSummary": {
@@ -2016,6 +2225,71 @@ window.BLOG_POSTS = [
      ]
     },
     {
+     "title": "지과장 v1 → v2",
+     "head": [
+      "항목",
+      "지과장 v1",
+      "지과장 v2"
+     ],
+     "rows": [
+      [
+       "본문 분량(공백 제외)",
+       "1,595자",
+       "2,022자 (같은 규칙 재측정 1,570자 대비 +29% · 목표 2,800~3,500자에는 미달, Gemini 자체 표기는 약 3,150자)"
+      ],
+      [
+       "평균 문장 길이",
+       "28.5자 (25자 이하 51%)",
+       "31.1자 (25자 이하 31%) — 한 줄 한 문장으로 끊었지만 개별 문장은 오히려 길어짐"
+      ],
+      [
+       "50자 초과 문장",
+       "4개 (해외 불릿)",
+       "8개 (해외 3국 불릿에 사실을 몰아넣음) — 목록 분리 미흡"
+      ],
+      [
+       "비교표",
+       "5행 × 4열 · \"오늘의 운세 = 생년월일(간단)\" 오류",
+       "5행 × 4열 · \"태어난 해 띠 + 오늘 일진\"으로 정정, 입력하는 것·결과 형태·비용 행 추가"
+      ],
+      [
+       "출처",
+       "없음",
+       "한국일보 2008 · 중앙일보 2010 · 기자협회보 2019 · 퓨 리서치 2018·2024 본문 병기 + 참고 출처·확인 불가 항목 목록"
+      ],
+      [
+       "해외 3국",
+       "불릿 3개 (70·102·76자)",
+       "영국 251 · 일본 182 · 중국 123자 (선데이 익스프레스 1930.8.24·네일러, 엔랴쿠지·여자도사, 황력 의·기 추가)"
+      ],
+      [
+       "이용 심리",
+       "바넘 효과만",
+       "바넘 효과 + 불확실성 해석틀 + 확증 편향"
+      ],
+      [
+       "이미지 프롬프트",
+       "6개 · 장마다 다른 팔레트 · 인물 컷 포함",
+       "6개 모두 #F7F0E6·#1F2A44·#3E5C63·#E0A458 4색 통일 · 인물 없음(no people) · no text 유지 · 실물 이미지는 없음"
+      ],
+      [
+       "체크리스트",
+       "4개",
+       "6개 (항목당 24~27자 단문)"
+      ],
+      [
+       "오류·표기",
+       "\"헬로우봇\" 포함 · 연대 단정",
+       "\"헬로우봇\" 본문에서 제외 · 근거 부족 연대는 추정·미확인으로 분리"
+      ],
+      [
+       "남은 약점",
+       "—",
+       "분량 목표 미달 · 문장 길이 압축 미흡(50자 초과 8개) · 국내 서비스 MAU·시장 규모 통계는 미확인으로 남음 · 인사말·마무리 CTA 없음 · 해시태그 14→10개"
+      ]
+     ]
+    },
+    {
      "title": "뮤대리 v1 → v2",
      "head": [
       "항목",
@@ -2056,7 +2330,7 @@ window.BLOG_POSTS = [
      ]
     }
    ],
-   "waitNote": "지과장 v2만 21:35 요청 완료 후 회수 대기 중입니다. 도착하면 6칸에 반영합니다."
+   "waitNote": "3인 v1·v2 6편 모두 도착했습니다(6/6). 위 변경점 표 수치는 각 AI의 자체 표기가 아니라 피클이 같은 규칙으로 다시 잰 값이며, 지과장 v2의 미보완 사항도 그대로 적었습니다."
   }
  }
 ];
