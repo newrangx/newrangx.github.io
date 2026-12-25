@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>프롬프트 리버스 스튜디오 — 레퍼런스 이미지 스타일 DNA · 스타일 전이 프롬프트</title>
-<meta name="description" content="레퍼런스 이미지를 올리면 실제 색상·명도·대비·톤을 분석하고, 피사체를 제외한 순수 스타일 DNA와 새 주제 스타일 전이 프롬프트를 만들어 줍니다.">
+<title>프롬프트 분석 — 레퍼런스 이미지 스타일 DNA · 프롬프트 생성</title>
+<meta name="description" content="레퍼런스 이미지를 올리면 실제 대표 색상과 피사체를 제외한 순수 스타일 DNA를 분석해 레퍼런스 프롬프트·새 주제 스타일 프롬프트를 만들어 줍니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23334155'/%3E%3Ccircle cx='11' cy='13' r='4' fill='%23f3f4f6'/%3E%3Ccircle cx='21' cy='11' r='3' fill='%23cbd5e1'/%3E%3Ccircle cx='19' cy='21' r='4.5' fill='%2394a3b8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -158,20 +158,6 @@ button.chip:hover{background:var(--soft-hover); color:var(--text)}
 .sw span{display:flex; align-items:center; justify-content:center; width:100%; padding:5px 2px; font-family:var(--mono); font-size:10.5px; letter-spacing:-.03em; color:var(--muted); line-height:1.2; white-space:nowrap}
 .sw-placeholder{border:1px dashed var(--line2); border-radius:10px; height:84px; background:var(--surface2)}
 
-.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px}
-.stat{border:1px solid var(--line); border-radius:10px; padding:9px 6px; background:var(--surface2); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; text-align:center; min-width:0}
-.stat b{font-size:17px; font-weight:700; line-height:1.2; letter-spacing:-.02em}
-.stat small{font-size:11px; color:var(--muted); line-height:1.25}
-.stat em{font-style:normal; font-size:11px; font-weight:600; color:var(--muted); line-height:1.25}
-@media (max-width:460px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
-
-.tone-line{margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:6px}
-.tone-line .k{font-size:12px; font-weight:700; color:var(--muted); margin-right:2px}
-.histo{display:flex; align-items:flex-end; gap:2px; height:30px; margin-top:10px}
-.histo i{flex:1 1 0; min-width:0; display:block; background:var(--line2); border-radius:2px 2px 0 0; min-height:2px}
-html[data-theme="dark"] .histo i{background:#3b4250}
-.histo-cap{margin-top:4px; font-size:11px; color:var(--faint); text-align:center}
-
 /* fields */
 .field{display:flex; flex-direction:column; gap:6px; min-width:0}
 .field > label{font-size:12px; font-weight:700; color:var(--muted); line-height:1.3}
@@ -219,6 +205,10 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
 .box-head b{font-size:12.5px; font-weight:700; color:var(--muted); display:flex; align-items:center; gap:6px; line-height:1.3}
 .box-head .ic{width:14px; height:14px}
 .code{margin:0; font-family:var(--mono); font-size:12.5px; line-height:1.62; white-space:pre-wrap; word-break:break-word; color:var(--text)}
+/* inline #HEX swatch preview (display only — copy/share stays plain text) */
+.hextok{display:inline-flex; align-items:center; gap:4px; white-space:nowrap; vertical-align:baseline}
+.hexcode{background:var(--soft); color:var(--text); border-radius:5px; padding:0 5px; font-weight:600; letter-spacing:-.02em}
+.hexsw{display:inline-block; width:12px; height:12px; border-radius:3px; border:1px solid rgba(127,127,127,.42); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); vertical-align:middle; flex:none}
 .code.placeholder{font-family:'Pretendard Variable',Pretendard,sans-serif; font-size:13px; color:var(--muted); line-height:1.6}
 
 .prompt-box{border:1px solid var(--line); border-radius:12px; background:var(--code-bg); padding:13px 13px 11px; display:flex; flex-direction:column; gap:9px}
@@ -236,7 +226,12 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
 .topic-row{display:flex; gap:8px}
 .topic-row .input{flex:1 1 auto; min-width:0}
 .topic-row .btn{flex:none}
-.topic-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.field-row{display:grid; grid-template-columns:minmax(0,1fr) 170px; gap:10px; margin-top:10px}
+@media (max-width:520px){ .field-row{grid-template-columns:minmax(0,1fr)} }
+.field-gap{margin-top:10px}
+.field > label.lbl-strong{color:var(--text); font-weight:800; font-size:12.5px}
+.ar-detected{margin-left:2px}
+.prompt-actions .btn.share{flex:none}
 
 /* modal */
 .modal-back{position:fixed; inset:0; z-index:60; background:rgba(9,11,14,.5); display:flex; align-items:center; justify-content:center; padding:16px}
@@ -278,8 +273,8 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2.1-.8 2.1-1.8 0-.8-.4-1.3-.4-2 0-.9.7-1.5 1.7-1.5H17a4 4 0 0 0 4-4c0-4.5-4-8.7-9-8.7Z"/><circle cx="7.8" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.6" cy="7.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.9" r="1.1" fill="currentColor" stroke="none"/></svg>
       </span>
       <div>
-        <h1>프롬프트 리버스 스튜디오</h1>
-        <p>레퍼런스 이미지 → 스타일 DNA 추출 · 스타일 전이 프롬프트</p>
+        <h1>프롬프트 분석</h1>
+        <p>레퍼런스 이미지 → 스타일 DNA 추출 · 프롬프트 생성</p>
       </div>
     </div>
     <div class="top-actions">
@@ -335,13 +330,9 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity=".0"/><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><circle cx="8" cy="16" r="3.2"/><circle cx="16" cy="16" r="3.2"/></svg>
             2. 색상 · 톤 분석
           </h2>
-          <span class="card-sub">캔버스 실측</span>
+          <span class="card-sub">캔버스 실측 · 대표 컬러</span>
         </div>
         <div class="palette" id="paletteRow"></div>
-        <div class="stats" id="statsRow"></div>
-        <div class="tone-line" id="toneLine"></div>
-        <div class="histo" id="histoRow" aria-hidden="true"></div>
-        <div class="histo-cap">명도 분포 (어두움 → 밝음)</div>
       </section>
 
       <!-- 3. 분석 모드 -->
@@ -355,8 +346,8 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
         </div>
         <div class="ai-row">
           <div class="ai-info">
-            <b>Gemini Vision 정밀 분석</b>
-            <span id="aiStatusText">Gemini API 키를 연결하면 화풍·브러시·질감·구도까지 정밀 분석합니다.</span>
+            <b>Gemini 이미지 정밀 분석</b>
+            <span id="aiStatusText">Gemini API 키를 연결하면 화풍·선·레터링·질감·톤앤매너까지 정밀 분석합니다.</span>
           </div>
           <button id="aiRunBtn" class="btn primary sm" type="button" disabled>AI 키 연결</button>
         </div>
@@ -427,16 +418,38 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
         <div class="field">
           <label for="topicInput">새 주제 (선택 · 비워 둬도 복사 가능)</label>
           <div class="topic-row">
-            <input id="topicInput" class="input" type="text" placeholder="예: 서울 한옥마을, 해질녘 — 비워 두면 [원하는 주제] 자리로 완성됩니다" autocomplete="off" maxlength="200">
+            <input id="topicInput" class="input" type="text" name="prs-topic-free" placeholder="예: 서울 한옥마을, 해질녘 — 비워 두면 [원하는 주제] 자리로 완성됩니다" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-form-type="other" maxlength="200">
           </div>
-          <div class="topic-chips" id="topicChips"></div>
+        </div>
+
+        <div class="field field-gap" id="subjectField">
+          <label for="subjectInput" class="lbl-strong">피사체 (Subject)</label>
+          <input id="subjectInput" class="input" type="text" name="prs-subject-free" placeholder="분석을 마치면 피사체가 자동으로 채워집니다 · 직접 수정하면 바로 반영됩니다" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-form-type="other" maxlength="300">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="textInput">넣을 문구 (텍스트 · 선택)</label>
+            <input id="textInput" class="input" type="text" name="prs-text-free" placeholder="예: HAVE THE BEST DAY — 비워 두면 문구를 넣지 않습니다" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-form-type="other" maxlength="160">
+          </div>
+          <div class="field">
+            <label for="textPosSelect">텍스트 위치</label>
+            <select id="textPosSelect" class="select" name="prs-textpos">
+              <option value="none">없음</option>
+              <option value="top_arch">위 아치</option>
+              <option value="bottom_arch">아래 아치</option>
+              <option value="top_bottom_arch">위·아래 아치</option>
+              <option value="center">중앙</option>
+              <option value="bottom_banner">하단 배너</option>
+            </select>
+          </div>
         </div>
 
         <div class="divider"></div>
 
         <div class="tabs" role="tablist" aria-label="프롬프트 모드" id="modeTabs">
-          <button class="tab" role="tab" type="button" data-mode="repro" aria-selected="false">① 레퍼런스 재현 프롬프트</button>
-          <button class="tab" role="tab" type="button" data-mode="transfer" aria-selected="true">② 새 주제 스타일 전이 프롬프트</button>
+          <button class="tab" role="tab" type="button" data-mode="repro" aria-selected="false">① 레퍼런스 프롬프트</button>
+          <button class="tab" role="tab" type="button" data-mode="transfer" aria-selected="true">② 새 주제 스타일 프롬프트</button>
         </div>
 
         <div class="section-label" style="margin-top:12px">
@@ -459,6 +472,7 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
               <option value="4:5">4:5</option>
               <option value="9:16">9:16</option>
             </select>
+            <span class="badge ar-detected" id="arDetected" hidden title="이미지에서 감지한 원본 비율"></span>
           </div>
         </div>
 
@@ -468,6 +482,10 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
             <button id="copyPromptBtn" class="btn primary" type="button" data-copy-target="promptCode">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg>
               프롬프트 복사
+            </button>
+            <button id="sharePromptBtn" class="btn share" type="button">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg>
+              공유
             </button>
             <span class="note" id="promptNote"></span>
           </div>
@@ -504,7 +522,7 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
       </h2>
       <button id="keyCloseBtn" class="btn ghost sm" type="button" aria-label="닫기">닫기</button>
     </div>
-    <p>Google AI Studio에서 무료로 발급받은 <b>Gemini API 키</b>를 붙여넣으면, Gemini Vision으로 이미지의 화풍·매체·브러시 질감·조명·구도를 정밀 분석합니다.</p>
+    <p>Google AI Studio에서 무료로 발급받은 <b>Gemini API 키</b>를 붙여넣으면, Gemini 이미지 분석으로 레퍼런스의 화풍·선·레터링·톤앤매너·질감·구도를 정밀 분석합니다.</p>
     <p>키는 <b>이 브라우저의 localStorage</b>에만 저장됩니다. 키를 입력하지 않아도 색상·톤 분석과 규칙 기반 프롬프트는 그대로 동작합니다.</p>
     <div class="field">
       <label for="apiKeyInput">API 키</label>
@@ -528,7 +546,7 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
 'use strict';
 
 /* ============================================================
-   프롬프트 리버스 스튜디오 — 단일 파일 앱
+   프롬프트 분석 — 단일 파일 앱
    ============================================================ */
 
 const $ = (sel, root) => (root || document).querySelector(sel);
@@ -748,10 +766,16 @@ const S = {
   aiNote: '',
   hint: 'auto',
   topic: '',
+  subject: '',
+  subjectEdited: false,
+  text: '',
+  textPos: 'none',
   mode: 'transfer',
   model: 'pickle',
   lang: 'en',
   ar: '16:9',
+  arEdited: false,
+  promptPlain: '',
   busy: false,
   apiKey: ''
 };
@@ -960,36 +984,68 @@ function buildLocalDNA(stats, hintKey, image) {
     negative: { en: NEG_BASE_EN + h.negEn, ko: NEG_BASE_KO + h.negKo },
     excluded: [],
     tips: [clone(LOCAL_TIP)],
-    suggested: { en: '', ko: '' }
+    suggested: { en: '', ko: '' },
+    // 신규 10키 스키마 기본값(로컬 분석은 미측정 → 조립 시 생략)
+    hand_drawn_level: 0,
+    line_wobble_level: 0,
+    line_wobble: { en: '', ko: '' },
+    line_weight: { en: '', ko: '' },
+    line_quality: { en: '', ko: '' },
+    has_text_as_style: false,
+    typography_style: { en: '', ko: '' },
+    text_placement: { en: '', ko: '' },
+    tone_and_manner: { en: '', ko: '' },
+    ring_or_frame_ratio: { en: '', ko: '' },
+    surface_and_print: { en: '', ko: '' },
+    detectedAr: ''
   };
 }
 
 /* ============================================================
-   AI (Gemini Vision) 정밀 분석
+   AI (Gemini 이미지 정밀 분석)
    ============================================================ */
-const AI_PROMPT = [
-  'You are a senior visual style analyst for an image-prompt tool.',
-  'Analyze the attached image and extract ONLY subject-agnostic STYLE DNA that can be reused to generate a completely different new topic in the same style.',
-  'CRITICAL RULES:',
-  '1. Never name any specific subject (person, animal, object, place, brand, character) inside the style fields: medium_*, texture_*, palette_*, lighting_*, composition_*, finish_*.',
-  '2. Put any recognizable subjects ONLY in excluded_subjects and subject_summary_*.',
-  '3. Descriptions must be concrete, prompt-ready, and free of praise words (no "beautiful", "stunning", "amazing").',
-  '4. Output STRICT JSON only, no markdown, no commentary, using exactly these keys:',
-  '{"medium_en":"","medium_ko":"","texture_en":"","texture_ko":"","palette_en":"","palette_ko":"","lighting_en":"","lighting_ko":"","composition_en":"","composition_ko":"","finish_en":"","finish_ko":"","subject_summary_en":"","subject_summary_ko":"","negative_en":"","negative_ko":"","tips_en":"","tips_ko":"","excluded_subjects":[""],"suggested_topic_en":"","suggested_topic_ko":"","aspect_ratio":"16:9"}',
-  'Field guide:',
-  '- medium: medium + art style / genre of rendering (e.g. analog film photography, matte gouache illustration, ink line drawing, 3D render, vector).',
-  '- texture: brush / line / paper / film grain / surface qualities.',
-  '- palette: color mood, temperature and contrast level. Do NOT list hex codes; the app adds measured hex codes.',
-  '- lighting: light quality, direction, shadow behavior and atmosphere.',
-  '- composition: framing, viewpoint, depth of field, negative space, crop feel — without naming any subject.',
-  '- finish: rendering finish, era / print aesthetic, post-processing.',
-  '- subject_summary: used ONLY for the original-reproduction prompt; concise description of what the reference image depicts (this is the only place subjects are allowed).',
-  '- negative: generic things to avoid to keep this style clean (no subject names).',
-  '- tips: one short practical tip for transferring this style to a new topic.',
-  '- excluded_subjects: up to 5 concrete subjects found in the image that must NOT be copied into a new image.',
-  '- suggested_topic: one fresh topic idea that would suit this style.',
-  '- Keep every style field under 20 words.'
-].join('\n');
+const AI_PROMPT = `You are a senior visual style analyst and print-production director for an image-prompt reverse-engineering tool.
+Inspect the attached image step by step, and extract concrete, subject-agnostic STYLE DNA so a completely different new topic can be generated in the exact same craft, line quality, lettering feel, and tone.
+
+INSPECTION ORDER (do this silently before writing JSON):
+1. Medium & finish: Is it truly crisp vector, or hand-drawn, inked, risograph, gouache, matte retro sticker, analog photo? NEVER default to "flat 2D vector" if any organic wobble, uneven edge, ink bleed, or print grain exists.
+2. Hand-drawn level & line craft: Rate hand-drawn authenticity (1=precise geometric, 5=raw sketch) and line wobble (1=straight ruler, 5=heavily shaky). Note outer vs inner line weight ratio, cap/join shape (rounded vs sharp), and ink behavior.
+3. Typography & lettering: Check if text/lettering is part of the visual style. If yes, set has_text_as_style to true and describe letterform wobble, baseline unevenness, thickness, arch/curve path, and placement—WITHOUT quoting the literal words inside style fields.
+4. Tone, palette & lighting: Name specific era/aesthetic mood (e.g. 1970s retro badge, warm nostalgic print, kitsch craft) and color mood/contrast. Do NOT list hex codes (measured externally). For flat graphics, state flat/even lighting plainly.
+5. Composition & frame ratios: Measure visible border, concentric ring, or die-cut margin proportions as rough percentages or ratios, without naming subjects.
+6. Subjects & text separation: Put concrete recognizable objects/characters ONLY in subject_summary_* and excluded_subjects. Do NOT put lettering, typography, or decorative border/ring shapes into excluded_subjects.
+
+CRITICAL RULES:
+1. Never name any specific subject (person, animal, object, place, brand, character, literal text words) inside style fields: medium_*, texture_*, palette_*, lighting_*, composition_*, finish_*, line_*, typography_*, text_placement_*, tone_and_manner_*, ring_or_frame_ratio_*, surface_and_print_*.
+2. No praise words ("beautiful", "stunning", "amazing", "masterpiece"). Use concrete craft vocabulary.
+3. Keep each legacy style field under 20 words, and each new craft field under 16 words.
+4. Output STRICT JSON only, no markdown fences, no commentary, using exactly these keys:
+{"medium_en":"","medium_ko":"","texture_en":"","texture_ko":"","palette_en":"","palette_ko":"","lighting_en":"","lighting_ko":"","composition_en":"","composition_ko":"","finish_en":"","finish_ko":"","hand_drawn_level":3,"line_wobble_level":3,"line_wobble_en":"","line_wobble_ko":"","line_weight_en":"","line_weight_ko":"","line_quality_en":"","line_quality_ko":"","has_text_as_style":false,"typography_style_en":"","typography_style_ko":"","text_placement_en":"","text_placement_ko":"","tone_and_manner_en":"","tone_and_manner_ko":"","ring_or_frame_ratio_en":"","ring_or_frame_ratio_ko":"","surface_and_print_en":"","surface_and_print_ko":"","subject_summary_en":"","subject_summary_ko":"","negative_en":"","negative_ko":"","tips_en":"","tips_ko":"","excluded_subjects":[""],"suggested_topic_en":"","suggested_topic_ko":"","aspect_ratio":"1:1"}
+
+FIELD GUIDE:
+- medium: exact medium & rendering craft (e.g. hand-drawn retro sticker illustration, matte gouache, analog 35mm film, risograph print). Avoid "vector" unless lines are strictly geometric.
+- texture: paper grain, brush drag, ink texture, surface patina.
+- palette: color mood, warmth/coolness, saturation, contrast level. No hex codes.
+- lighting: light quality, direction, shadow behavior (for flat print/sticker, say "flat even ambient lighting, no cast shadow").
+- composition: framing, viewpoint, symmetry, negative space, crop feel.
+- finish: post-processing, print aesthetic, era finish.
+- hand_drawn_level: integer 1 (geometric digital vector) to 5 (raw loose sketch).
+- line_wobble_level: integer 1 (ruler-straight/exact circle) to 5 (strongly shaky hand-traced contours).
+- line_wobble: describe how contours, curves, and baselines wobble or vary organically.
+- line_weight: weight class (hairline/thin/medium/bold/heavy bold) + outer vs inner line thickness ratio.
+- line_quality: monoline vs tapered, rounded caps/joins, ink bleed, dry brush, double-traced stroke, hand-cut die-cut edge.
+- has_text_as_style: true if lettering/typography is a core stylistic element of the image; otherwise false.
+- typography_style: empty string if no text. Otherwise describe wobble, baseline, bubble/chunky/sharp shape, weight, case style, spacing (never quote literal words).
+- text_placement: empty string if no text. Otherwise describe path/placement (e.g. upper curved arch, circular ring, centered stacked badge).
+- tone_and_manner: specific era, mood, and aesthetic keywords (e.g. 1970s retro holiday badge, muted nostalgic kitsch, editorial minimalist).
+- ring_or_frame_ratio: border/concentric ring thickness relative to canvas width, margin, die-cut padding.
+- surface_and_print: substrate and printing feel (e.g. matte uncoated sticker, slight ink spread, risograph grain, offset halftone).
+- subject_summary: ONLY place concrete subjects are allowed (used solely for original reproduction mode).
+- negative: style defects to avoid ONLY (e.g. sterile geometric vector, glossy 3D render, neon saturation). NEVER add "text" or "글자" when has_text_as_style is true.
+- tips: one short practical tip for transferring this style to a new topic.
+- excluded_subjects: up to 5 concrete foreground objects/characters from the image that must NOT appear in a new topic. NEVER include text, letters, frames, or concentric rings.
+- suggested_topic: one fresh topic idea suited to this exact style.
+- aspect_ratio: detected ratio string (e.g. "1:1", "4:5", "3:4", "16:9").`;
 
 function imagePayload(src) {
   return loadImage(src).then((im) => {
@@ -1211,11 +1267,41 @@ async function geminiVision(key, mime, b64) {
 }
 
 function s(v, fallback) { return (typeof v === 'string' && v.trim()) ? v.trim() : (fallback || ''); }
+function clampLevel(v) {
+  if (v === null || v === undefined || v === '') return 0;
+  const n = Number(v);
+  if (!isFinite(n)) return 0;
+  const r = Math.round(n);
+  return (r >= 1 && r <= 5) ? r : 0;
+}
+function normalizeRatio(v) {
+  const t = typeof v === 'string' ? v.trim() : '';
+  return /^\d+(?:\.\d+)?\s*:\s*\d+(?:\.\d+)?$/.test(t) ? t.replace(/\s+/g, '') : '';
+}
+function pairOf(o, base) {
+  return { en: s(o[base + '_en']), ko: s(o[base + '_ko']) };
+}
+// excluded_subjects에서 문구·타이포·테두리·원형 링 같은 "스타일 요소"를 걸러낸다 (지과장 규칙 2)
+const EXCLUDED_NOISE_EN = /\b(text|texts|letter|letters|lettering|letterforms?|typography|word|words|caption|caption text|slogan|ring|rings|circle|circles|border|borders|frame|frames|outline|outlines)\b/i;
+const EXCLUDED_NOISE_KO = /(글자|글씨|문구|텍스트|레터링|타이포|동심원|링|테두리|프레임|원형|여백|배경)/;
+function cleanExcluded(list) {
+  return (Array.isArray(list) ? list : [])
+    .filter((x) => typeof x === 'string' && x.trim())
+    .map((x) => x.trim())
+    .filter((x) => !(EXCLUDED_NOISE_EN.test(x) || EXCLUDED_NOISE_KO.test(x)))
+    .slice(0, 5);
+}
 function normalizeAiDna(o, stats, fallback) {
+  o = o || {};
   const f = fallback || buildLocalDNA(stats, S.hint, S.image);
-  const ex = Array.isArray(o.excluded_subjects) ? o.excluded_subjects.filter((x) => typeof x === 'string' && x.trim()).slice(0, 6) : [];
+  const ex = cleanExcluded(o.excluded_subjects);
   const tips = [];
   if (s(o.tips_ko) || s(o.tips_en)) tips.push({ ko: s(o.tips_ko, s(o.tips_en)), en: s(o.tips_en, s(o.tips_ko)) });
+  const typography = pairOf(o, 'typography_style');
+  let hasText;
+  if (o.has_text_as_style === true || o.has_text_as_style === 'true') hasText = true;
+  else if (o.has_text_as_style === false || o.has_text_as_style === 'false') hasText = false;
+  else hasText = !!(typography.en || typography.ko); // 누락 폴백: 타이포 설명이 있으면 true
   return {
     medium: { en: s(o.medium_en, f.medium.en), ko: s(o.medium_ko, f.medium.ko) },
     texture: { en: s(o.texture_en, f.texture.en), ko: s(o.texture_ko, f.texture.ko) },
@@ -1227,7 +1313,20 @@ function normalizeAiDna(o, stats, fallback) {
     negative: { en: s(o.negative_en, f.negative.en), ko: s(o.negative_ko, f.negative.ko) },
     excluded: ex,
     tips: tips.length ? tips : f.tips,
-    suggested: { en: s(o.suggested_topic_en), ko: s(o.suggested_topic_ko) }
+    suggested: { en: s(o.suggested_topic_en), ko: s(o.suggested_topic_ko) },
+    // 신규 10키 스키마 (누락 시 빈 값·0으로 초기화 → 조립 시 자동 생략)
+    hand_drawn_level: clampLevel(o.hand_drawn_level),
+    line_wobble_level: clampLevel(o.line_wobble_level),
+    line_wobble: pairOf(o, 'line_wobble'),
+    line_weight: pairOf(o, 'line_weight'),
+    line_quality: pairOf(o, 'line_quality'),
+    has_text_as_style: hasText,
+    typography_style: typography,
+    text_placement: pairOf(o, 'text_placement'),
+    tone_and_manner: pairOf(o, 'tone_and_manner'),
+    ring_or_frame_ratio: pairOf(o, 'ring_or_frame_ratio'),
+    surface_and_print: pairOf(o, 'surface_and_print'),
+    detectedAr: normalizeRatio(o.aspect_ratio)
   };
 }
 
@@ -1244,6 +1343,9 @@ async function runAiAnalysis() {
     S.dnaSource = 'ai';
     S.aiModel = out.__model || 'gemini';
     S.aiNote = '';
+    S.subjectEdited = false;
+    S.subject = '';
+    if (S.dna.detectedAr && !S.arEdited) applyDetectedAr(S.dna.detectedAr);
     toast('AI 정밀 분석을 반영했습니다.');
   } catch (e) {
     S.aiNote = (e && e.message) ? e.message : 'AI 분석에 실패했습니다.';
@@ -1255,8 +1357,49 @@ async function runAiAnalysis() {
 }
 
 /* ============================================================
-   프롬프트 조합
+   프롬프트 조합 (지과장 Section C·D + 뮤대리 한국어 어휘 통합)
    ============================================================ */
+const HAND_LEVELS = {
+  en: {
+    1: 'crisp geometric digital vector, mathematically precise',
+    2: 'clean stylized illustration with subtle organic curves',
+    3: 'balanced hand-drawn feel, visibly human-rendered shapes',
+    4: 'prominent hand-drawn imperfection, organic uneven contours, analog charm',
+    5: 'raw sketchy hand-drawn art, loose expressive strokes, unpolished edge'
+  },
+  ko: {
+    1: '정밀한 기하학적 디지털 벡터',
+    2: '미세한 곡선감이 있는 깔끔한 일러스트',
+    3: '사람이 직접 그린 느낌이 드러나는 핸드드로잉',
+    4: '불규칙한 윤곽과 수작업 결이 살아있는 핸드드로잉',
+    5: '거칠고 자유로운 필치의 수작업 스케치'
+  }
+};
+const WOBBLE_LEVELS = {
+  en: {
+    1: 'perfectly straight and symmetrical lines',
+    2: 'mostly steady lines with minimal natural variation',
+    3: 'moderately wobbly hand-inked lines, gentle irregularity',
+    4: 'distinctly wobbly uneven outlines, fluctuating curves and baseline',
+    5: 'heavily shaky jittered contours, erratic hand-traced strokes'
+  },
+  ko: {
+    1: '완전히 반듯하고 대칭적인 선',
+    2: '대체로 일정하나 미세한 흔들림이 있는 선',
+    3: '적당히 삐뚤빼뚤하고 자연스럽게 흔들리는 손그림 선',
+    4: '외곽선과 기준선이 뚜렷하게 삐뚤빼뚤한 손그림 선',
+    5: '심하게 흔들리고 거칠게 덧그린 듯한 외곽선'
+  }
+};
+const TEXT_POS = {
+  none: { en: '', ko: '' },
+  top_arch: { en: 'arranged in an upper curved arch above the subject', ko: '피사체 위쪽에 아치형으로 배치' },
+  bottom_arch: { en: 'arranged in a lower curved arch below the subject', ko: '피사체 아래쪽에 아치형으로 배치' },
+  top_bottom_arch: { en: 'arranged in upper and lower curved arches framing the subject', ko: '위·아래 아치형으로 피사체를 감싸며 배치' },
+  center: { en: 'centered on the subject', ko: '중앙에 배치' },
+  bottom_banner: { en: 'placed on a bottom banner', ko: '하단 배너에 배치' }
+};
+
 function hexes() {
   return S.stats && S.stats.palette ? S.stats.palette.map((p) => p.hex).join(', ') : '';
 }
@@ -1266,214 +1409,366 @@ function palettePhrase(lang) {
   if (lang === 'en') return hx ? 'color palette of ' + hx + ' — ' + d.palette.en : d.palette.en;
   return hx ? '색상 팔레트 ' + hx + ' — ' + d.palette.ko : d.palette.ko;
 }
-function pureStyle(lang) {
+function pv(pair, lang) {
+  if (!pair) return '';
+  const v = pair[lang];
+  return (typeof v === 'string' && v.trim()) ? v.trim() : '';
+}
+function pvFb(pair, lang) {
+  return pv(pair, lang) || pv(pair, lang === 'en' ? 'ko' : 'en');
+}
+function hasPair(pair) { return !!(pair && (pv(pair, 'en') || pv(pair, 'ko'))); }
+function toneOf(lang) { return pvFb(S.dna.tone_and_manner, lang); }
+function surfaceOf(lang) { return pvFb(S.dna.surface_and_print, lang); }
+function ringOf(lang) { return pvFb(S.dna.ring_or_frame_ratio, lang); }
+
+function userText() { return (S.text || '').trim(); }
+function topicSuggestsText() {
   const d = S.dna;
-  if (!d) return '';
-  if (lang === 'en') {
-    return [d.medium.en, d.texture.en, palettePhrase('en'), d.lighting.en, d.composition.en, d.finish.en, 'consistent artistic style, no specific subject'].join(', ');
-  }
-  return d.medium.ko + ' 스타일. ' + d.texture.ko + '. ' + palettePhrase('ko') + '. ' + d.lighting.ko + '. ' + d.composition.ko + '. ' + d.finish.ko + '. 일관된 화풍, 특정 피사체 없음.';
+  const t = [(S.topic || ''), (S.subject || ''), d ? pvFb(d.subject, S.lang) : ''].join(' ').toLowerCase();
+  if (!t.trim()) return false;
+  if (/["'“”‘’「」『』]/.test(t)) return true;
+  return /(sticker|badge|logo|label|emblem|seal|typography|lettering|hand-lettered|스티커|배지|로고|라벨|엠블럼|레터링|타이포|문구)/.test(t);
+}
+// 문구 입력 또는 has_text_as_style=true 또는 주제에 따옴표/스티커/배지/로고 → '글자 금지' 해제
+function textStyleOn() {
+  const d = S.dna;
+  if (userText()) return true;
+  if (d && d.has_text_as_style) return true;
+  return topicSuggestsText();
+}
+
+const NEG_TEXT_EN = /\b(text|texts|logo|logos|letter|letters|lettering|letterform|letterforms|typography|typographic|word|words|caption|slogan|font|fonts)\b/i;
+const NEG_TEXT_KO = /(글자|글씨|로고|텍스트|레터링|타이포|문구|타이틀|폰트)/;
+function negativeList(lang) {
+  const d = S.dna; if (!d) return [];
+  const raw = (d.negative && d.negative[lang]) || '';
+  let tokens = raw.split(/\s*,\s*/).map((t) => t.trim()).filter(Boolean);
+  if (textStyleOn()) tokens = tokens.filter((t) => lang === 'ko' ? !NEG_TEXT_KO.test(t) : !NEG_TEXT_EN.test(t));
+  const seen = new Set(); const out = [];
+  tokens.forEach((t) => { const k = t.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(t); } });
+  return out;
+}
+function negativeText(lang) { return negativeList(lang).join(', '); }
+
+function trimDot(t) { return String(t || '').replace(/[\s.]+$/, ''); }
+function subjectText(lang) {
+  const d = S.dna;
+  const typed = (S.subject || '').trim();
+  if (typed) return typed;
+  const auto = d ? pvFb(d.subject, lang) : '';
+  return auto || (lang === 'en' ? '[subject]' : '[피사체]');
 }
 function topicText(lang) {
   const t = (S.topic || '').trim();
   if (t) return t;
   return lang === 'en' ? '[your topic]' : '[원하는 주제]';
 }
-function reproPrompt(model, lang) {
-  const d = S.dna; if (!d) return '';
-  const excl = d.excluded && d.excluded.length ? d.excluded : null;
-  if (model === 'pickle') {
-    if (lang === 'en') {
-      return 'Create an image that matches the scene and composition of the reference image.\n' +
-        'Subject: ' + d.subject.en + '\n' +
-        'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
-        'Color: ' + palettePhrase('en') + '\n' +
-        'Lighting: ' + d.lighting.en + '\n' +
-        'Composition: ' + d.composition.en + '\n' +
-        'Finish: ' + d.finish.en + '\n' +
-        'Aspect ratio: ' + S.ar + ' · Background: keep the reference texture and negative space\n' +
-        'Avoid: ' + d.negative.en;
-    }
-    return '레퍼런스 이미지와 같은 장면·구도를 이미지로 만들어 줘.\n' +
-      '피사체: ' + d.subject.ko + '\n' +
-      'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
-      'Color: ' + palettePhrase('en') + '\n' +
-      'Lighting: ' + d.lighting.en + '\n' +
-      'Composition: ' + d.composition.en + '\n' +
-      'Finish: ' + d.finish.en + '\n' +
-      '비율: ' + S.ar + ' · 배경: 레퍼런스의 질감과 여백 유지\n' +
-      '피할 것: ' + d.negative.ko +
-      (excl ? '\n제외할 피사체: ' + excl.join(', ') : '');
-  }
-  if (model === 'gemini') {
-    if (lang === 'en') {
-      return 'Create an image that recreates the scene and composition of the reference image: ' + d.subject.en + '.\n' +
-        'Visual style: ' + d.medium.en + ', ' + d.texture.en + '.\n' +
-        cap(palettePhrase('en')) + '.\n' +
-        'Lighting: ' + d.lighting.en + '.\n' +
-        'Composition: ' + d.composition.en + '.\n' +
-        'Finish: ' + d.finish.en + '.\n' +
-        'Aspect ratio: ' + S.ar + '.\n' +
-        'No ' + d.negative.en + '.' +
-        (excl ? '\nWithout these subjects from the reference: ' + excl.join(', ') + '.' : '');
-    }
-    return '레퍼런스 이미지의 장면과 구도를 재현해 주세요: ' + d.subject.ko + '.\n' +
-      '화풍·매체: ' + d.medium.ko + ', ' + d.texture.ko + '.\n' +
-      palettePhrase('ko') + '.\n' +
-      '조명: ' + d.lighting.ko + '.\n' +
-      '구도: ' + d.composition.ko + '.\n' +
-      '마감: ' + d.finish.ko + '.\n' +
-      '비율: ' + S.ar + '.\n' +
-      d.negative.ko + ' 없이.' +
-      (excl ? '\n레퍼런스의 피사체(' + excl.join(', ') + ')는 넣지 마세요.' : '');
-  }
-  if (model === 'chatgpt') {
-    if (lang === 'en') {
-      return 'Create an image with the following brief.\n\n' +
-        'Purpose: Recreate the scene, subject and composition of the reference image in the same visual style.\n' +
-        'Subject: ' + d.subject.en + '\n' +
-        'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
-        'Color: ' + palettePhrase('en') + '\n' +
-        'Lighting: ' + d.lighting.en + '\n' +
-        'Composition: ' + d.composition.en + '\n' +
-        'Finish: ' + d.finish.en + '\n' +
-        'Aspect ratio: ' + S.ar + '\n' +
-        'Do not include: ' + d.negative.en;
-    }
-    return '아래 기준으로 이미지를 만들어 줘.\n\n' +
-      '목적: 레퍼런스 이미지의 장면·피사체·구도를 같은 화풍으로 재현.\n' +
-      '피사체: ' + d.subject.ko + '\n' +
-      '스타일: ' + d.medium.ko + ', ' + d.texture.ko + '\n' +
-      '컬러: ' + palettePhrase('ko') + '\n' +
-      '조명: ' + d.lighting.ko + '\n' +
-      '구도: ' + d.composition.ko + '\n' +
-      '마감: ' + d.finish.ko + '\n' +
-      '비율: ' + S.ar + '\n' +
-      '금지 사항: ' + d.negative.ko;
-  }
-  // muse
-  if (lang === 'en') {
-    return 'Subject: ' + d.subject.en + '\n' +
-      'Style keywords: ' + d.medium.en + ', ' + d.texture.en + '\n' +
-      'Color: ' + palettePhrase('en') + '\n' +
-      'Lighting: ' + d.lighting.en + '\n' +
-      'Composition: ' + d.composition.en + '\n' +
-      'Finish: ' + d.finish.en + '\n' +
-      'Aspect ratio: ' + S.ar + '\n' +
-      'Avoid: ' + d.negative.en;
-  }
-  return '피사체: ' + d.subject.ko + '\n' +
-    '스타일 키워드: ' + d.medium.ko + ', ' + d.texture.ko + '\n' +
-    '색감: ' + palettePhrase('ko') + '\n' +
-    '조명: ' + d.lighting.ko + '\n' +
-    '구도: ' + d.composition.ko + '\n' +
-    '마감: ' + d.finish.ko + '\n' +
-    '비율: ' + S.ar + '\n' +
-    '피할 것: ' + d.negative.ko;
-}
-function transferPrompt(model, lang) {
-  const d = S.dna; if (!d) return '';
-  const t = topicText(lang);
-  const excl = d.excluded && d.excluded.length ? d.excluded : null;
 
-  if (model === 'pickle') {
-    if (lang === 'en') {
-      return 'Create an image of ' + t + '.\n' +
-        'Apply ONLY the visual style of the reference image; do not copy its subject, objects or setting.\n' +
-        'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
-        'Color: ' + palettePhrase('en') + '\n' +
-        'Lighting: ' + d.lighting.en + '\n' +
-        'Composition: ' + d.composition.en + '\n' +
-        'Finish: ' + d.finish.en + '\n' +
-        'Aspect ratio: ' + S.ar + ' · Background: keep the reference texture and negative space\n' +
-        (excl ? 'Exclude reference subjects: ' + excl.join(', ') + '\n' : '') +
-        'Avoid: ' + d.negative.en;
-    }
-    return t + ' 이미지를 만들어 줘.\n' +
-      '레퍼런스 이미지의 화풍만 적용하고, 피사체·사물·배경은 따라 하지 마.\n' +
-      'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
-      'Color: ' + palettePhrase('en') + '\n' +
-      'Lighting: ' + d.lighting.en + '\n' +
-      'Composition: ' + d.composition.en + '\n' +
-      'Finish: ' + d.finish.en + '\n' +
-      '비율: ' + S.ar + ' · 배경: 레퍼런스의 질감과 여백 유지\n' +
-      (excl ? '제외할 레퍼런스 피사체: ' + excl.join(', ') + '\n' : '') +
-      '피할 것: ' + d.negative.ko;
+function lineAvailable() {
+  const d = S.dna; if (!d) return false;
+  if (S.hint === 'photo' || d.hintKey === 'photo') return false; // 사진 모드에서는 line_* 섹션 비활성
+  return (d.hand_drawn_level || 0) >= 2 || hasPair(d.line_wobble) || hasPair(d.line_weight) || hasPair(d.line_quality);
+}
+function lineSection(lang) {
+  const d = S.dna;
+  const hd = d.hand_drawn_level || 0;
+  const wl = d.line_wobble_level || 0;
+  const parts = [];
+  if (hd >= 2 && HAND_LEVELS[lang][hd]) {
+    parts.push(lang === 'en'
+      ? HAND_LEVELS.en[hd] + ' (hand-drawn level ' + hd + '/5)'
+      : HAND_LEVELS.ko[hd] + ' (손그림 ' + hd + '/5)');
   }
-  if (model === 'gemini') {
-    if (lang === 'en') {
-      return 'Create an image of ' + t + '.\n' +
-        'Apply ONLY the visual style below; do not copy the subject, objects or setting of the reference image.\n' +
-        'Style: ' + d.medium.en + ', ' + d.texture.en + '.\n' +
-        cap(palettePhrase('en')) + '.\n' +
-        'Lighting: ' + d.lighting.en + '.\n' +
-        'Composition: ' + d.composition.en + '.\n' +
-        'Finish: ' + d.finish.en + '.\n' +
-        'Aspect ratio: ' + S.ar + '.\n' +
-        (excl ? 'Without these subjects from the reference: ' + excl.join(', ') + '.\n' : '') +
-        'No ' + d.negative.en + '.';
-    }
-    return t + ' 이미지를 만들어 주세요.\n' +
-      '아래 화풍만 적용하고 레퍼런스 이미지의 피사체·사물·배경은 따라 하지 마세요.\n' +
-      '화풍·매체: ' + d.medium.ko + ', ' + d.texture.ko + '.\n' +
-      palettePhrase('ko') + '.\n' +
-      '조명: ' + d.lighting.ko + '.\n' +
-      '구도: ' + d.composition.ko + '.\n' +
-      '마감: ' + d.finish.ko + '.\n' +
-      '비율: ' + S.ar + '.\n' +
-      (excl ? '레퍼런스의 피사체(' + excl.join(', ') + ')는 넣지 마세요.\n' : '') +
-      d.negative.ko + ' 없이.';
+  let wob = '';
+  const wtxt = pvFb(d.line_wobble, lang);
+  if (wl >= 2 && hd >= 2) { // hand_drawn_level 0·1이면 과장 어휘 생략
+    const lvlTag = lang === 'en' ? ' (wobble level ' + wl + '/5)' : ' (선 떨림 ' + wl + '/5)';
+    wob = wtxt ? wtxt + lvlTag : WOBBLE_LEVELS[lang][wl] + lvlTag;
+  } else if (wtxt) {
+    wob = wtxt;
   }
-  if (model === 'chatgpt') {
-    if (lang === 'en') {
-      return 'Create an image with the following brief.\n\n' +
-        'Purpose: Transfer the visual style of the reference image to a brand-new subject (style only — do not copy the reference subject).\n' +
-        'Subject: ' + t + '\n' +
-        'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
-        'Color: ' + palettePhrase('en') + '\n' +
-        'Lighting: ' + d.lighting.en + '\n' +
-        'Composition: ' + d.composition.en + '\n' +
-        'Finish: ' + d.finish.en + '\n' +
-        'Aspect ratio: ' + S.ar + '\n' +
-        'Do not include: ' + (excl ? excl.join(', ') + '; ' : '') + d.negative.en;
-    }
-    return '아래 기준으로 이미지를 만들어 줘.\n\n' +
-      '목적: 레퍼런스 이미지의 화풍만 새 주제에 적용 (피사체·사물·배경은 복사하지 않음).\n' +
-      '피사체: ' + t + '\n' +
-      '스타일: ' + d.medium.ko + ', ' + d.texture.ko + '\n' +
-      '컬러: ' + palettePhrase('ko') + '\n' +
-      '조명: ' + d.lighting.ko + '\n' +
-      '구도: ' + d.composition.ko + '\n' +
-      '마감: ' + d.finish.ko + '\n' +
-      '비율: ' + S.ar + '\n' +
-      '금지 사항: ' + (excl ? excl.join(', ') + ', ' : '') + d.negative.ko;
+  const lw = pvFb(d.line_weight, lang);
+  const lq = pvFb(d.line_quality, lang);
+  return [parts.join(', '), wob, lw, lq].filter(Boolean).join(', ');
+}
+function letteringParts(lang) {
+  const d = S.dna;
+  const text = userText();
+  const type = pvFb(d.typography_style, lang);
+  const dnaPlace = pvFb(d.text_placement, lang);
+  const userPlace = TEXT_POS[S.textPos] ? TEXT_POS[S.textPos][lang] : '';
+  const placement = userPlace || dnaPlace;
+  if (!text && !textStyleOn()) return null;
+  if (!text && !type && !placement) return null;
+  return { text: text, type: type, placement: placement };
+}
+function letteringEN() {
+  const p = letteringParts('en'); if (!p) return '';
+  if (p.text) {
+    let out = 'the phrase "' + p.text + '"';
+    if (p.type) out += ' in ' + p.type;
+    if (p.placement) out += ', ' + p.placement;
+    return out;
   }
-  // muse
+  return [p.type, p.placement].filter(Boolean).join(', ');
+}
+function letteringKO() {
+  const p = letteringParts('ko'); if (!p) return '';
+  if (p.text) {
+    let out = '"' + p.text + '" 문구';
+    if (p.type) out += ': ' + p.type;
+    if (p.placement) out += (p.type ? ', ' : ' — ') + p.placement;
+    return out;
+  }
+  return [p.type, p.placement].filter(Boolean).join(', ');
+}
+function letteringText(lang) { return lang === 'en' ? letteringEN() : letteringKO(); }
+
+// 제미나이: No ... 연쇄 부정문 대신 긍정형 스타일 보존 문장
+function geminiPreserve(lang) {
+  const d = S.dna;
+  const parts = [];
+  const hd = d.hand_drawn_level || 0;
+  const hasLine = lineAvailable();
+  if (hasLine && hd >= 3) {
+    parts.push(lang === 'en'
+      ? 'Preserve authentic hand-drawn wobble, thick organic strokes, and matte print grain.'
+      : '삐뚤빼뚤한 손그림 선과 유기적인 불규칙 윤곽, 무광 인쇄 질감을 그대로 살려 주세요.');
+  } else if (hasLine) {
+    parts.push(lang === 'en'
+      ? 'Preserve the organic line quality and print texture of the reference style.'
+      : '레퍼런스 화풍의 유기적인 선 질감과 인쇄감을 그대로 살려 주세요.');
+  }
+  if (letteringParts(lang)) {
+    parts.push(lang === 'en'
+      ? 'Keep the lettering intact — do not smooth out, clean up, or straighten the letterforms.'
+      : '레터링은 매끈하게 다듬거나 반듯하게 펴지 말고 그 형태 그대로 유지해 주세요.');
+  }
+  if (!parts.length) {
+    parts.push(lang === 'en'
+      ? 'Preserve the exact visual style of the reference faithfully.'
+      : '레퍼런스 화풍을 그대로 충실히 살려 주세요.');
+  }
+  return parts.join(' ');
+}
+
+function pureStyle(lang) {
+  const d = S.dna;
+  if (!d) return '';
+  const line = lineAvailable() ? lineSection(lang) : '';
+  const type = pvFb(d.typography_style, lang);
+  const place = pvFb(d.text_placement, lang);
+  const letter = [type, place].filter(Boolean).join(', ');
+  const ring = ringOf(lang), surf = surfaceOf(lang), tone = toneOf(lang);
   if (lang === 'en') {
-    return t + '\n' +
-      'Style keywords: ' + d.medium.en + ', ' + d.texture.en + '\n' +
-      'Color: ' + palettePhrase('en') + '\n' +
-      'Lighting: ' + d.lighting.en + '\n' +
-      'Composition: ' + d.composition.en + '\n' +
-      'Finish: ' + d.finish.en + '\n' +
-      'Aspect ratio: ' + S.ar + '\n' +
-      'Keep only the new subject and leave out the reference subjects' + (excl ? ' (' + excl.join(', ') + ')' : '') + '.\n' +
-      'Avoid: ' + d.negative.en;
+    return [d.medium.en, tone, d.texture.en, line, letter ? 'lettering: ' + letter : '', palettePhrase('en'), d.lighting.en,
+      [d.composition.en, ring].filter(Boolean).join(', '), [surf, d.finish.en].filter(Boolean).join(', '),
+      'consistent artistic style, no specific subject'].filter(Boolean).join(', ');
   }
-  return t + '\n' +
-    '스타일 키워드: ' + d.medium.ko + ', ' + d.texture.ko + '\n' +
-    '색감: ' + palettePhrase('ko') + '\n' +
-    '조명: ' + d.lighting.ko + '\n' +
-    '구도: ' + d.composition.ko + '\n' +
-    '마감: ' + d.finish.ko + '\n' +
-    '비율: ' + S.ar + '\n' +
-    '새 주제만 그리고 레퍼런스 피사체' + (excl ? '(' + excl.join(', ') + ')' : '') + '는 빼줘.\n' +
-    '피할 것: ' + d.negative.ko;
+  return [d.medium.ko + ' 스타일', tone, d.texture.ko, line, letter ? '레터링: ' + letter : '', palettePhrase('ko'), d.lighting.ko,
+    [d.composition.ko, ring].filter(Boolean).join(', '), [surf, d.finish.ko].filter(Boolean).join(', '),
+    '일관된 화풍, 특정 피사체 없음'].filter(Boolean).join('. ') + '.';
 }
-function negativeText(lang) {
+
+function applyDetectedAr(ratio) {
+  const sel = $('#arSelect');
+  if (!sel || !ratio) return;
+  let opt = Array.from(sel.options).find((o) => o.value === ratio);
+  if (!opt) {
+    opt = document.createElement('option');
+    opt.value = ratio; opt.textContent = ratio;
+    sel.appendChild(opt);
+  }
+  sel.value = ratio;
+  S.ar = ratio;
+}
+
+/* ---------- 대상 AI 4종 조립 (지과장 Section D.2) ---------- */
+function promptPickle(mode, lang) {
+  const d = S.dna, isRepro = mode === 'repro';
+  const lineEN = lineAvailable() ? lineSection('en') : '';
+  const letterEN = letteringParts('en') ? letteringEN() : '';
+  const toneEn = toneOf('en'), surfEn = surfaceOf('en'), ringEn = ringOf('en');
+  const negEn = negativeList('en'), negKo = negativeList('ko');
+  const excl = d.excluded && d.excluded.length ? d.excluded : null;
+  const out = [];
+  if (lang === 'en') {
+    if (isRepro) out.push('Create an image that matches the scene and composition of the reference image.');
+    else {
+      out.push('Create an image of ' + topicText('en') + '.');
+      out.push('Apply ONLY the visual style of the reference image; do not copy its subject, objects or setting.');
+    }
+    if (isRepro) out.push('Subject: ' + subjectText('en'));
+    out.push('Style & Tone: ' + [d.medium.en, toneEn, d.texture.en].filter(Boolean).join(', '));
+    if (lineEN) out.push('Line & Hand-drawn: ' + lineEN);
+    if (letterEN) out.push('Lettering: ' + letterEN);
+    out.push('Color: ' + palettePhrase('en'));
+    out.push('Lighting: ' + d.lighting.en);
+    out.push('Composition: ' + [d.composition.en, ringEn].filter(Boolean).join(', '));
+    out.push('Finish: ' + [surfEn, d.finish.en].filter(Boolean).join(', '));
+    out.push('Aspect ratio: ' + S.ar + ' · Background: keep the reference texture and negative space');
+    if (!isRepro && excl) out.push('Exclude reference subjects: ' + excl.join(', '));
+    if (negEn.length) out.push('Avoid: ' + negEn.join(', '));
+    return out.join('\n');
+  }
+  if (isRepro) out.push('레퍼런스 이미지와 같은 장면·구도를 이미지로 만들어 줘.');
+  else {
+    out.push(topicText('ko') + ' 이미지를 만들어 줘.');
+    out.push('레퍼런스 이미지의 화풍만 적용하고, 피사체·사물·배경은 따라 하지 마.');
+  }
+  if (isRepro) out.push('피사체: ' + subjectText('ko'));
+  out.push('Style: ' + [d.medium.en, toneEn, d.texture.en].filter(Boolean).join(', '));
+  if (lineEN) out.push('Line & Hand-drawn: ' + lineEN);
+  if (letterEN) out.push('Lettering: ' + letterEN);
+  out.push('Color: ' + palettePhrase('en'));
+  out.push('Lighting: ' + d.lighting.en);
+  out.push('Composition: ' + [d.composition.en, ringEn].filter(Boolean).join(', '));
+  out.push('Finish: ' + [surfEn, d.finish.en].filter(Boolean).join(', '));
+  out.push('비율: ' + S.ar + ' · 배경: 레퍼런스의 질감과 여백 유지');
+  if (!isRepro && excl) out.push('제외할 레퍼런스 피사체: ' + excl.join(', '));
+  if (negKo.length) out.push('피할 것: ' + negKo.join(', '));
+  return out.join('\n');
+}
+
+function promptGemini(mode, lang) {
+  const d = S.dna, isRepro = mode === 'repro';
+  const hx = hexes();
+  const excl = d.excluded && d.excluded.length ? d.excluded : null;
+  const out = [];
+  if (lang === 'en') {
+    const line = lineAvailable() ? lineSection('en') : '';
+    const letter = letteringParts('en') ? letteringEN() : '';
+    const neg = negativeList('en').slice(0, 5);
+    if (isRepro) out.push('Create an image that recreates the scene, subject, and composition of the reference image: ' + trimDot(subjectText('en')) + '.');
+    else {
+      out.push('Create an image of ' + topicText('en') + '.');
+      out.push('Apply ONLY the visual style below; do not copy the subject, objects or setting of the reference image.');
+    }
+    out.push('Style & Tone: ' + [d.medium.en, toneOf('en'), surfaceOf('en')].filter(Boolean).join(', ') + '.');
+    if (line) out.push('Line & Hand-drawn: ' + line + '.');
+    if (letter) out.push('Lettering: ' + letter + '.');
+    out.push('Palette & Lighting: ' + (hx ? 'color palette of ' + hx + ' — ' + d.palette.en : d.palette.en) + '; ' + d.lighting.en + '.');
+    out.push('Composition & Ratios: ' + [d.composition.en, ringOf('en')].filter(Boolean).join(', ') + '.');
+    out.push('Finish: ' + d.finish.en + '.');
+    out.push('Aspect ratio: ' + S.ar + '.');
+    if (!isRepro && excl) out.push('Without these subjects from the reference: ' + excl.join(', ') + '.');
+    out.push(geminiPreserve('en'));
+    if (neg.length) out.push('Avoid: ' + neg.join(', ') + '.');
+    return out.join('\n');
+  }
+  const line = lineAvailable() ? lineSection('ko') : '';
+  const letter = letteringParts('ko') ? letteringKO() : '';
+  const neg = negativeList('ko').slice(0, 5);
+  if (isRepro) out.push('레퍼런스 이미지의 장면·피사체·구도를 그대로 재현해 주세요: ' + trimDot(subjectText('ko')) + '.');
+  else {
+    out.push(topicText('ko') + ' 이미지를 만들어 주세요.');
+    out.push('아래 화풍만 적용하고 레퍼런스 이미지의 피사체·사물·배경은 따라 하지 마세요.');
+  }
+  out.push('스타일·톤: ' + [d.medium.ko, toneOf('ko'), surfaceOf('ko')].filter(Boolean).join(', ') + '.');
+  if (line) out.push('손그림·선: ' + line + '.');
+  if (letter) out.push('레터링: ' + letter + '.');
+  out.push('팔레트·조명: ' + palettePhrase('ko') + '; ' + d.lighting.ko + '.');
+  out.push('구도·비율: ' + [d.composition.ko, ringOf('ko')].filter(Boolean).join(', ') + '.');
+  out.push('마감: ' + d.finish.ko + '.');
+  out.push('비율: ' + S.ar + '.');
+  if (!isRepro && excl) out.push('레퍼런스의 피사체(' + excl.join(', ') + ')는 넣지 마세요.');
+  out.push(geminiPreserve('ko'));
+  if (neg.length) out.push('피할 것: ' + neg.join(', ') + '.');
+  return out.join('\n');
+}
+
+function promptChatgpt(mode, lang) {
+  const d = S.dna, isRepro = mode === 'repro';
+  const excl = d.excluded && d.excluded.length ? d.excluded : null;
+  if (lang === 'en') {
+    const line = lineAvailable() ? lineSection('en') : '';
+    const letter = letteringParts('en') ? letteringEN() : '';
+    const neg = negativeList('en');
+    const out = ['Create an image with the following brief.', ''];
+    out.push('Purpose: ' + (isRepro
+      ? 'Recreate the scene, subject and composition of the reference image in the same visual style.'
+      : 'Transfer the visual style of the reference image to a brand-new subject (style only — do not copy the reference subject).'));
+    out.push('Subject: ' + (isRepro ? subjectText('en') : topicText('en')));
+    out.push('Style & Tone: ' + [d.medium.en, toneOf('en'), d.texture.en].filter(Boolean).join(', '));
+    if (line) out.push('Line Craft: ' + line);
+    if (letter) out.push('Lettering: ' + letter);
+    out.push('Color: ' + palettePhrase('en'));
+    out.push('Lighting: ' + d.lighting.en);
+    out.push('Composition & Ratios: ' + [d.composition.en, ringOf('en')].filter(Boolean).join(', '));
+    out.push('Surface & Finish: ' + [surfaceOf('en'), d.finish.en].filter(Boolean).join(', '));
+    out.push('Aspect ratio: ' + S.ar);
+    const dont = [(excl && !isRepro ? excl.join(', ') : ''), neg.join(', ')].filter(Boolean).join('; ');
+    if (dont) out.push('Do not include: ' + dont);
+    return out.join('\n');
+  }
+  const line = lineAvailable() ? lineSection('ko') : '';
+  const letter = letteringParts('ko') ? letteringKO() : '';
+  const neg = negativeList('ko');
+  const out = ['아래 기준으로 이미지를 만들어 줘.', ''];
+  out.push('목적: ' + (isRepro ? '레퍼런스 이미지의 장면·피사체·구도를 같은 화풍으로 재현.' : '레퍼런스 이미지의 화풍만 새 주제에 적용 (피사체·사물·배경은 복사하지 않음).'));
+  out.push('피사체: ' + (isRepro ? subjectText('ko') : topicText('ko')));
+  out.push('스타일·톤: ' + [d.medium.ko, toneOf('ko'), d.texture.ko].filter(Boolean).join(', '));
+  if (line) out.push('손그림·선: ' + line);
+  if (letter) out.push('레터링: ' + letter);
+  out.push('컬러: ' + palettePhrase('ko'));
+  out.push('조명: ' + d.lighting.ko);
+  out.push('구도·비율: ' + [d.composition.ko, ringOf('ko')].filter(Boolean).join(', '));
+  out.push('표면·마감: ' + [surfaceOf('ko'), d.finish.ko].filter(Boolean).join(', '));
+  out.push('비율: ' + S.ar);
+  const banned = [(excl && !isRepro ? excl.join(', ') : ''), neg.join(', ')].filter(Boolean).join(', ');
+  if (banned) out.push('금지 사항: ' + banned);
+  return out.join('\n');
+}
+
+function promptMuse(mode, lang) {
+  const d = S.dna, isRepro = mode === 'repro';
+  const excl = d.excluded && d.excluded.length ? d.excluded : null;
+  if (lang === 'en') {
+    const line = lineAvailable() ? lineSection('en') : '';
+    const letter = letteringParts('en') ? letteringEN() : '';
+    const neg = negativeList('en');
+    const out = [];
+    out.push(isRepro ? 'Subject: ' + subjectText('en') : topicText('en'));
+    out.push('Style keywords: ' + [d.medium.en, toneOf('en'), d.texture.en].filter(Boolean).join(', '));
+    if (line) out.push('Line & Hand-drawn: ' + line);
+    if (letter) out.push('Lettering: ' + letter);
+    out.push('Color: ' + palettePhrase('en'));
+    out.push('Lighting: ' + d.lighting.en);
+    out.push('Composition: ' + [d.composition.en, ringOf('en')].filter(Boolean).join(', '));
+    out.push('Finish: ' + [surfaceOf('en'), d.finish.en].filter(Boolean).join(', '));
+    out.push('Aspect ratio: ' + S.ar);
+    if (!isRepro) out.push('Keep only the new subject and leave out the reference subjects' + (excl ? ' (' + excl.join(', ') + ')' : '') + '.');
+    if (neg.length) out.push('Avoid: ' + neg.join(', '));
+    return out.join('\n');
+  }
+  const line = lineAvailable() ? lineSection('ko') : '';
+  const letter = letteringParts('ko') ? letteringKO() : '';
+  const neg = negativeList('ko');
+  const out = [];
+  out.push(isRepro ? '피사체: ' + subjectText('ko') : topicText('ko'));
+  out.push('스타일 키워드: ' + [d.medium.ko, toneOf('ko'), d.texture.ko].filter(Boolean).join(', '));
+  if (line) out.push('손그림·선: ' + line);
+  if (letter) out.push('레터링: ' + letter);
+  out.push('색감: ' + palettePhrase('ko'));
+  out.push('조명: ' + d.lighting.ko);
+  out.push('구도·비율: ' + [d.composition.ko, ringOf('ko')].filter(Boolean).join(', '));
+  out.push('마감: ' + [surfaceOf('ko'), d.finish.ko].filter(Boolean).join(', '));
+  out.push('비율: ' + S.ar);
+  if (!isRepro) out.push('새 주제만 그리고 레퍼런스 피사체' + (excl ? '(' + excl.join(', ') + ')' : '') + '는 빼줘.');
+  if (neg.length) out.push('피할 것: ' + neg.join(', '));
+  return out.join('\n');
+}
+
+function buildPrompt(mode, model, lang) {
   if (!S.dna) return '';
-  return lang === 'en' ? S.dna.negative.en : S.dna.negative.ko;
+  if (model === 'gemini') return promptGemini(mode, lang);
+  if (model === 'chatgpt') return promptChatgpt(mode, lang);
+  if (model === 'muse') return promptMuse(mode, lang);
+  return promptPickle(mode, lang);
 }
+function reproPrompt(model, lang) { return buildPrompt('repro', model, lang); }
+function transferPrompt(model, lang) { return buildPrompt('transfer', model, lang); }
 function tipsList() {
   const out = [];
   out.push(MODEL_TIPS[S.model][S.lang]);
@@ -1499,13 +1794,11 @@ function renderAll() {
   renderHeader();
   renderImageArea();
   renderPalette();
-  renderStats();
   renderHintSelect();
   renderAI();
   renderModeBadges();
   renderDNA();
   renderPure();
-  renderTopicChips();
   renderPrompts();
 }
 
@@ -1558,37 +1851,7 @@ function renderPalette() {
   $$('.sw', row).forEach((b) => b.addEventListener('click', () => copyText(b.dataset.hex, null)));
 }
 
-function brightLabel(v) { return v < 36 ? '어두움' : v > 66 ? '밝음' : '중간'; }
-function contrastLabel(v) { return v < 35 ? '부드러움' : v > 65 ? '강함' : '중간'; }
-function satLabel(v) { return v < 20 ? '뮤트' : v < 46 ? '자연스러움' : v < 70 ? '선명함' : '매우 선명'; }
-function tempInfo(w) { return w > 0.035 ? { label: '난색', arrow: '따뜻함' } : w < -0.035 ? { label: '한색', arrow: '차가움' } : { label: '중성', arrow: '중립' }; }
-
-function renderStats() {
-  const st = S.stats;
-  const statsRow = $('#statsRow');
-  if (!st) {
-    statsRow.innerHTML = ['명도', '대비', '채도', '색온도'].map((k) => '<div class="stat"><b>—</b><small>' + k + '</small><em>&nbsp;</em></div>').join('');
-    $('#toneLine').innerHTML = '';
-    $('#histoRow').innerHTML = '';
-    return;
-  }
-  const t = tempInfo(st.warmth);
-  statsRow.innerHTML =
-    '<div class="stat"><b>' + st.brightness + '</b><small>명도 · 0–100</small><em>' + brightLabel(st.brightness) + '</em></div>' +
-    '<div class="stat"><b>' + st.contrast + '</b><small>대비 · 0–100</small><em>' + contrastLabel(st.contrast) + '</em></div>' +
-    '<div class="stat"><b>' + st.saturation + '</b><small>채도 · 0–100</small><em>' + satLabel(st.saturation) + '</em></div>' +
-    '<div class="stat"><b>' + Math.round(Math.abs(st.warmth) * 100) + '</b><small>색온도 · ' + t.label + '</small><em>' + t.arrow + '</em></div>';
-
-  const mood = paletteMood(st);
-  const keyLabel = st.brightness < 36 ? '로우키' : st.brightness > 66 ? '하이키' : '미드키';
-  const tempLabel = t.label;
-  const satWord = st.saturation < 20 ? '뮤트' : st.saturation < 46 ? '자연스러움' : st.saturation < 70 ? '선명함' : '매우 선명';
-  const conWord = contrastLabel(st.contrast) + ' 대비';
-  $('#toneLine').innerHTML = '<span class="k">톤 요약</span>' +
-    '<span class="chip">' + satWord + '</span><span class="chip">' + tempLabel + '</span><span class="chip">' + keyLabel + '</span><span class="chip">' + conWord + '</span>';
-
-  $('#histoRow').innerHTML = st.histo.map((v) => '<i style="height:' + Math.max(5, Math.round(v * 100)) + '%"></i>').join('');
-}
+/* 색상·톤 지표 박스·톤 요약·명도 히스토그램은 UI에서 제외. 내부 지표(S.stats)는 buildLocalDNA용으로 그대로 계산된다. */
 
 function renderHintSelect() {
   const sel = $('#hintSelect');
@@ -1610,11 +1873,11 @@ function renderAI() {
   const btn = $('#aiRunBtn');
   const status = $('#aiStatusText');
   if (S.busy) {
-    status.textContent = 'Gemini Vision으로 분석 중…';
+    status.textContent = 'Gemini 이미지 분석 중…';
     btn.textContent = '분석 중…';
     btn.disabled = true;
   } else if (!hasKey) {
-    status.textContent = 'Gemini API 키를 연결하면 화풍·브러시·질감·구도까지 정밀 분석합니다.';
+    status.textContent = 'Gemini API 키를 연결하면 화풍·선·레터링·질감·톤앤매너까지 정밀 분석합니다.';
     btn.textContent = 'AI 키 연결';
     btn.disabled = !S.image;
   } else if (!S.image) {
@@ -1632,6 +1895,14 @@ function renderAI() {
   }
   const note = $('#aiNote');
   if (S.aiNote) { note.hidden = false; note.textContent = S.aiNote; } else { note.hidden = true; note.textContent = ''; }
+}
+
+function dnaRow(label, p, sec) {
+  sec = sec || '';
+  return '<div class="dna-row"><div class="dna-k">' + label + '</div><div class="dna-v">' +
+    '<div class="pri">' + esc(p) + '</div>' +
+    (sec && sec !== p ? '<div class="sec">' + esc(sec) + '</div>' : '') +
+    '</div></div>';
 }
 
 function renderDNA() {
@@ -1652,11 +1923,31 @@ function renderDNA() {
     ['구도', 'composition'],
     ['마감', 'finish']
   ];
-  block.innerHTML = rows.map(([label, key]) =>
-    '<div class="dna-row"><div class="dna-k">' + label + '</div><div class="dna-v">' +
-    '<div class="pri">' + esc(d[key][pri]) + '</div>' +
-    '<div class="sec">' + esc(d[key][sec]) + '</div></div></div>'
-  ).join('');
+  const html = rows.map(([label, key]) => dnaRow(label, d[key][pri] || '', d[key][sec] || ''));
+
+  // 신규 10키 스키마 — 값이 있을 때만 조건부로 표시
+  const hd = d.hand_drawn_level || 0, wl = d.line_wobble_level || 0;
+  const lvlBits = [];
+  if (hd) lvlBits.push('손그림 ' + hd + '/5');
+  if (wl) lvlBits.push('선 떨림 ' + wl + '/5');
+  const wobPri = pv(d.line_wobble, pri), wobSec = pv(d.line_wobble, sec);
+  if (lvlBits.length || wobPri || wobSec) {
+    html.push(dnaRow('손그림·선', [lvlBits.join(' · '), wobPri].filter(Boolean).join(' · '), wobSec));
+  }
+  if (hasPair(d.line_weight) || hasPair(d.line_quality)) {
+    html.push(dnaRow('선 굵기·질감',
+      [pvFb(d.line_weight, pri), pvFb(d.line_quality, pri)].filter(Boolean).join(' · '),
+      [pv(d.line_weight, sec), pv(d.line_quality, sec)].filter(Boolean).join(' · ')));
+  }
+  const typPri = pv(d.typography_style, pri), typSec = pv(d.typography_style, sec);
+  const tpPri = pv(d.text_placement, pri), tpSec = pv(d.text_placement, sec);
+  if (typPri || typSec || tpPri || tpSec) {
+    html.push(dnaRow('레터링', [typPri, tpPri].filter(Boolean).join(' · '), [typSec, tpSec].filter(Boolean).join(' · ')));
+  }
+  if (hasPair(d.tone_and_manner)) html.push(dnaRow('톤앤매너', pvFb(d.tone_and_manner, pri), pv(d.tone_and_manner, sec)));
+  if (hasPair(d.ring_or_frame_ratio)) html.push(dnaRow('테두리 비율', pvFb(d.ring_or_frame_ratio, pri), pv(d.ring_or_frame_ratio, sec)));
+  if (hasPair(d.surface_and_print)) html.push(dnaRow('인쇄 질감', pvFb(d.surface_and_print, pri), pv(d.surface_and_print, sec)));
+  block.innerHTML = html.join('');
 
   let exHtml = '<span class="k">원본 피사체 제외</span>';
   if (d.excluded && d.excluded.length) {
@@ -1683,21 +1974,29 @@ function renderPure() {
   $('#copyPureBtn').disabled = false;
 }
 
-function renderTopicChips() {
-  const wrap = $('#topicChips');
-  const suggestions = [];
-  if (S.dna && S.dna.suggested && S.dna.suggested.ko) suggestions.push(S.dna.suggested.ko);
-  ['서울 한옥마을, 해질녘', '비 오는 날 카페 창가', '작은 등대가 있는 바다', '도자기 찻잔이 놓인 나무 테이블'].forEach((t) => { if (!suggestions.includes(t)) suggestions.push(t); });
-  const list = suggestions.slice(0, 5);
-  wrap.innerHTML = '<button type="button" class="chip" data-topic="">+ 새 주제 직접 입력</button>' +
-    list.map((t) => '<button type="button" class="chip" data-topic="' + esc(t) + '">' + esc(t) + '</button>').join('');
-  $$('button.chip', wrap).forEach((b) => b.addEventListener('click', () => {
-    S.topic = b.dataset.topic;
-    $('#topicInput').value = S.topic;
-    renderPrompts();
-    renderTopicChips();
-    if (S.topic) $('#topicInput').focus();
-  }));
+function renderPromptHTML(el, text) {
+  // 표시용: #HEX 옆에 작은 컬러 스와치 칩. DOM 노드(textContent)로만 구성해 XSS 없음.
+  // 스와치 span에는 텍스트가 없으므로 el.textContent는 평문 그대로 유지된다.
+  el.textContent = '';
+  const re = /#[0-9A-Fa-f]{6}(?![0-9A-Fa-f])|#[0-9A-Fa-f]{3}(?![0-9A-Fa-f])/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+    const tok = document.createElement('span');
+    tok.className = 'hextok';
+    const code = document.createElement('span');
+    code.className = 'hexcode';
+    code.textContent = m[0];
+    const sw = document.createElement('span');
+    sw.className = 'hexsw';
+    sw.style.backgroundColor = m[0];
+    sw.setAttribute('aria-hidden', 'true');
+    tok.appendChild(code);
+    tok.appendChild(sw);
+    el.appendChild(tok);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
 }
 
 function renderPrompts() {
@@ -1713,9 +2012,29 @@ function renderPrompts() {
   const noteEl = $('#promptNote');
   const negWrap = $('#negativeWrap');
   const tipsWrap = $('#tipsWrap');
-  let text = '';
+  const d = S.dna;
 
-  if (!S.dna) {
+  // 화면비 감지 배지
+  const arBadge = $('#arDetected');
+  if (arBadge) {
+    const da = d && d.detectedAr;
+    if (da) { arBadge.hidden = false; arBadge.textContent = '감지 ' + da; }
+    else { arBadge.hidden = true; arBadge.textContent = ''; }
+  }
+  // 피사체 입력칸: 레퍼런스 프롬프트 모드에서만 노출 (새 주제 모드에서는 '새 주제'가 피사체)
+  const subjField = $('#subjectField');
+  if (subjField) subjField.hidden = S.mode !== 'repro';
+  // 피사체 입력칸 동기화 (사용자가 수정하지 않았을 때만 자동값으로 채움)
+  const subjEl = $('#subjectInput');
+  if (subjEl && !S.subjectEdited) {
+    const auto = d ? pvFb(d.subject, S.lang) : '';
+    if (subjEl.value !== auto) subjEl.value = auto;
+  }
+  if (subjEl && d) subjEl.placeholder = '비워 두면 자동 값 사용 · 직접 수정하면 바로 반영됩니다';
+
+  let text = '';
+  if (!d) {
+    S.promptPlain = '';
     codeEl.textContent = '레퍼런스 이미지를 올리면 프롬프트가 생성됩니다.';
     codeEl.classList.add('placeholder');
     copyBtn.disabled = true;
@@ -1723,11 +2042,8 @@ function renderPrompts() {
     negWrap.hidden = true; tipsWrap.hidden = true;
     return;
   }
-  if (S.mode === 'repro') {
-    text = reproPrompt(S.model, S.lang);
-  } else {
-    text = transferPrompt(S.model, S.lang);
-  }
+  text = S.mode === 'repro' ? reproPrompt(S.model, S.lang) : transferPrompt(S.model, S.lang);
+  S.promptPlain = text || '';
 
   if (!text) {
     codeEl.textContent = '레퍼런스 이미지를 올리면 프롬프트가 생성됩니다.';
@@ -1735,7 +2051,7 @@ function renderPrompts() {
     copyBtn.disabled = true;
     noteEl.textContent = '';
   } else {
-    codeEl.textContent = text;
+    renderPromptHTML(codeEl, text);
     codeEl.classList.remove('placeholder');
     copyBtn.disabled = false;
     noteEl.textContent = (S.mode === 'transfer' && !(S.topic || '').trim())
@@ -1747,10 +2063,7 @@ function renderPrompts() {
     negWrap.hidden = false;
     tipsWrap.hidden = false;
     $('#negCode').textContent = negativeText(S.lang);
-    $('#tipsList').innerHTML = tipsList().map((t) => {
-      if (S.lang === 'en') return '<li>' + esc(t) + '</li>';
-      return '<li>' + esc(t) + '</li>';
-    }).join('');
+    $('#tipsList').innerHTML = tipsList().map((t) => '<li>' + esc(t) + '</li>').join('');
   } else {
     negWrap.hidden = true;
     tipsWrap.hidden = true;
@@ -1777,6 +2090,9 @@ async function applyImage(src, name, bytes) {
   S.aiModel = '';
   S.hint = 'auto';
   S.dnaSource = 'local';
+  S.subject = '';
+  S.subjectEdited = false;
+  S.arEdited = false;
   S.dna = buildLocalDNA(stats, S.hint, S.image);
   render();
 }
@@ -1866,6 +2182,32 @@ function clearKey() {
   render();
 }
 
+/* ---------------- share (#37714) ---------------- */
+async function copyPlain(text) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; }
+  } catch (e) { ok = false; }
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
+    } catch (e) { ok = false; }
+  }
+  return ok;
+}
+async function sharePrompt() {
+  const text = S.promptPlain || '';
+  if (!text) { toast('공유할 프롬프트가 없습니다.'); return; }
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try { await navigator.share({ title: '프롬프트 분석', text: text }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const ok = await copyPlain(text);
+  toast(ok ? '복사했습니다 (공유 미지원 브라우저)' : '공유·복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+}
+
 /* ============================================================
    이벤트 바인딩
    ============================================================ */
@@ -1898,6 +2240,10 @@ function bindEvents() {
   $('#clearBtn').addEventListener('click', () => {
     S.image = null; S.stats = null; S.dna = null; S.dnaSource = 'none'; S.aiNote = ''; S.aiModel = '';
     S.topic = ''; $('#topicInput').value = '';
+    S.subject = ''; S.subjectEdited = false; $('#subjectInput').value = '';
+    S.text = ''; $('#textInput').value = '';
+    S.textPos = 'none'; $('#textPosSelect').value = 'none';
+    S.arEdited = false; S.promptPlain = '';
     render();
   });
   ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.add('drag'); }));
@@ -1944,6 +2290,19 @@ function bindEvents() {
   topicInput.addEventListener('input', () => { S.topic = topicInput.value; renderPrompts(); });
   topicInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { S.topic = topicInput.value; renderPrompts(); topicInput.blur(); } });
 
+  // 피사체 (Subject) — 직접 수정하면 실시간 반영
+  const subjectInput = $('#subjectInput');
+  subjectInput.addEventListener('input', () => {
+    S.subject = subjectInput.value;
+    S.subjectEdited = true;
+    renderPrompts();
+  });
+  // 넣을 문구 (텍스트 · 선택) + 텍스트 위치
+  const textInput = $('#textInput');
+  textInput.addEventListener('input', () => { S.text = textInput.value; renderPrompts(); });
+  textInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { S.text = textInput.value; renderPrompts(); textInput.blur(); } });
+  $('#textPosSelect').addEventListener('change', (e) => { S.textPos = e.target.value; renderPrompts(); });
+
   // mode tabs
   $('#modeTabs').addEventListener('click', (e) => {
     const b = e.target.closest('.tab'); if (!b) return;
@@ -1958,14 +2317,20 @@ function bindEvents() {
   $('#langEn').addEventListener('click', () => { if (S.lang !== 'en') { S.lang = 'en'; renderAll(); } });
   $('#langKo').addEventListener('click', () => { if (S.lang !== 'ko') { S.lang = 'ko'; renderAll(); } });
   // ar
-  $('#arSelect').addEventListener('change', (e) => { S.ar = e.target.value; renderPrompts(); });
+  $('#arSelect').addEventListener('change', (e) => { S.ar = e.target.value; S.arEdited = true; renderPrompts(); });
 
-  // copy buttons (data-copy-target)
+  // share
+  $('#sharePromptBtn').addEventListener('click', sharePrompt);
+
+  // copy buttons (data-copy-target) — 프롬프트는 인라인 스와치 DOM과 무관한 순수 평문(S.promptPlain)을 복사
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-copy-target]');
     if (!b) return;
     const target = document.getElementById(b.dataset.copyTarget);
-    if (target) copyText(target.textContent || '', b);
+    if (!target) return;
+    let txt = target.textContent || '';
+    if (b.dataset.copyTarget === 'promptCode' && typeof S.promptPlain === 'string' && S.promptPlain) txt = S.promptPlain;
+    copyText(txt, b);
   });
 }
 
@@ -1980,7 +2345,8 @@ function init() {
 init();
 
 // expose for automated checks
-window.__prs = { S, computeStats, buildLocalDNA, pureStyle, reproPrompt, transferPrompt, geminiVision, listGeminiModels, rankGeminiModels, checkKeyConnection, GEMINI_FALLBACK_MODELS, applyImage };
+window.__prs = { S, computeStats, buildLocalDNA, pureStyle, reproPrompt, transferPrompt, geminiVision, listGeminiModels, rankGeminiModels, checkKeyConnection, GEMINI_FALLBACK_MODELS, applyImage, normalizeAiDna, negativeList, negativeText, textStyleOn, hasTextStyle, renderPromptHTML, lineSection, letteringParts, sharePrompt };
+function hasTextStyle() { return textStyleOn(); }
 </script>
 </body>
 </html>
