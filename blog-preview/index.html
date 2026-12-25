@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="light" data-hl="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -227,6 +227,170 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
 .foot-inner{border-top:1px solid var(--line); padding-top:18px; display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; justify-content:space-between}
 .foot a{color:var(--text); font-weight:600; text-decoration:none; border-bottom:1px solid var(--line2)}
 .foot a:hover{border-bottom-color:var(--accent)}
+
+/* ===== 나란히 비교 · 상단 고정 시안 바 · 핵심 차이 배지 · 스테이지 ===== */
+:root{
+  --badge-bg:#FFF3D4; --badge-line:#DFB150; --badge-ink:#77540E;
+  --badge-tag-bg:#77540E; --badge-tag-ink:#FFF3D4;
+  --sticky-shadow:0 8px 18px -14px rgba(22,27,34,.45);
+}
+html[data-theme="dark"]{
+  --badge-bg:rgba(223,177,80,.16); --badge-line:rgba(223,177,80,.48); --badge-ink:#EBCF8F;
+  --badge-tag-bg:#EBCF8F; --badge-tag-ink:#241B08;
+  --sticky-shadow:0 10px 20px -14px rgba(0,0,0,.9);
+}
+html[data-view="compare"] .wrap{max-width:1380px}
+html[data-view="compare"] .foot{max-width:1380px}
+
+/* 시안 선택·비교 컨트롤 바 (상단 고정) */
+.cmp-bar{
+  position:sticky; top:var(--top-h,0px); z-index:28;
+  margin:0 0 12px; padding:8px 10px;
+  background:var(--bg); border:1px solid var(--line2); border-radius:14px;
+  box-shadow:var(--sticky-shadow);
+}
+.cmp-bar-in{display:flex; align-items:center; gap:8px; min-width:0; flex-wrap:wrap}
+.cmp-seg{display:inline-flex; flex:none; padding:3px; border-radius:11px; background:var(--soft); border:1px solid var(--line); gap:2px}
+.cmp-seg button{
+  display:inline-flex; align-items:center; justify-content:center; height:36px; padding:0 13px;
+  border:0; border-radius:8px; background:transparent; color:var(--muted);
+  font-size:14px; font-weight:650; white-space:nowrap; transition:background .15s,color .15s;
+}
+.cmp-seg button:hover{color:var(--text)}
+.cmp-seg button[aria-pressed="true"]{background:var(--surface); color:var(--text); font-weight:750; box-shadow:0 1px 2px rgba(22,27,34,.12)}
+html[data-theme="dark"] .cmp-seg button[aria-pressed="true"]{box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.cmp-seg .seg-short{display:none}
+.cmp-chips{display:flex; align-items:center; gap:5px; flex:1 1 auto; min-width:0; overflow-x:auto; scrollbar-width:none; padding:2px 1px}
+.cmp-chips::-webkit-scrollbar{display:none}
+.chip{
+  display:inline-flex; align-items:center; gap:4px; flex:none; height:36px; padding:0 11px;
+  border:1px solid var(--line2); border-radius:999px; background:var(--surface); color:var(--text);
+  font-size:13.5px; font-weight:650; white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.chip:hover{background:var(--soft)}
+.chip .ck{display:none; width:14px; height:14px; flex:none}
+html[data-view="compare"] .chip .ck{display:block}
+.chip.on{background:var(--strong); border-color:var(--accent); color:var(--text); font-weight:750}
+html[data-view="compare"] .chip{color:var(--muted)}
+html[data-view="compare"] .chip[aria-pressed="false"] .ck{opacity:.22}
+html[data-view="compare"] .chip.on{color:var(--text)}
+.chip.active{box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--accent)}
+.cmp-hl{
+  display:none; align-items:center; gap:6px; flex:none; height:36px; padding:0 9px 0 12px;
+  border:1px solid var(--line2); border-radius:11px; background:var(--surface); color:var(--text);
+  font-size:13.5px; font-weight:650; white-space:nowrap;
+}
+html[data-view="compare"] .cmp-hl{display:inline-flex}
+.cmp-hl:hover{background:var(--soft)}
+.cmp-hl .tgl-state{
+  display:inline-flex; align-items:center; justify-content:center; min-width:38px; height:22px; padding:0 6px;
+  border-radius:999px; font-size:11.5px; font-weight:750; background:var(--soft); color:var(--muted); border:1px solid var(--line);
+}
+.cmp-hl[aria-pressed="true"]{border-color:var(--badge-line); background:var(--badge-bg); color:var(--badge-ink)}
+.cmp-hl[aria-pressed="true"] .tgl-state{background:transparent; border-color:var(--badge-line); color:var(--badge-ink)}
+.cmp-hl .hl-short{display:none}
+
+/* 나란히 비교 스테이지 */
+.cmp-stage{max-width:1360px; margin:0 auto}
+.cmp-ptabs{display:none}
+.cmp-panes{display:grid; gap:16px; align-items:start}
+.cmp-panes[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp-panes[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cmp-pane{min-width:0; padding:14px 16px 22px; border:1px solid var(--line); border-radius:16px; background:var(--surface); scroll-margin-top:180px}
+.pane-head{padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--line)}
+.pane-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:8px}
+.pane-name{display:inline-flex; align-items:center; gap:7px; font-size:15px; font-weight:800; letter-spacing:-.01em; color:var(--text)}
+.pane-name i{width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block; flex:none}
+.pane-author{font-size:12.5px; font-weight:650; color:var(--muted); padding:2px 8px; border-radius:999px; background:var(--soft)}
+.pane-open{margin-left:auto; height:32px; padding:0 10px; border:1px solid var(--line2); border-radius:9px; background:var(--surface); font-size:12.5px; font-weight:650; color:var(--text); white-space:nowrap; transition:background .15s}
+.pane-open:hover{background:var(--soft)}
+.pane-title{margin:0; font-size:18px; font-weight:800; line-height:1.4; letter-spacing:-.015em; word-break:keep-all; overflow-wrap:anywhere}
+.pane-hints{margin-top:10px; display:flex; flex-direction:column; gap:6px}
+.pane-line{margin:0; padding:8px 10px; border:1px solid var(--badge-line); border-radius:10px; background:var(--badge-bg); color:var(--badge-ink); font-size:13px; font-weight:650; line-height:1.5; word-break:keep-all}
+.pane-line-tag{display:inline-block; margin-right:6px; padding:1px 6px; border-radius:6px; background:var(--badge-tag-bg); color:var(--badge-tag-ink); font-size:11px; font-weight:750; vertical-align:1px}
+.pane-bdgs{display:flex; flex-wrap:wrap; gap:5px; margin:0; padding:0; list-style:none}
+.bdg{display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; border:1px solid var(--badge-line); background:var(--badge-bg); color:var(--badge-ink); font-size:12px; font-weight:700; line-height:1.4; white-space:nowrap}
+.bdg.warn{border-style:dashed}
+.pane-bdgrow{display:flex; flex-wrap:wrap; align-items:center; gap:5px}
+.bdg-lb{min-width:26px; font-size:11.5px; font-weight:750; color:var(--muted)}
+.pane-detail{margin:2px 0 0; font-size:12px; color:var(--faint); line-height:1.5; word-break:keep-all}
+html[data-hl="off"] .pane-hints{display:none}
+
+/* 스테이지 안 본문 (좁은 열) */
+.cmp-pane .cmp-article{max-width:none; margin:0; padding-top:0}
+.cmp-pane .cmp-article > :first-child{margin-top:0}
+.cmp-pane .cmp-article p{font-size:15.5px; line-height:1.82; margin-bottom:16px}
+.cmp-pane .cmp-article h2{font-size:17px; margin:26px 0 12px; padding-top:16px}
+.cmp-pane .cmp-article ul.blist{font-size:15px; line-height:1.78; margin-bottom:16px; padding-left:20px}
+.cmp-pane .figph{padding:10px 12px; margin:16px 0 20px}
+.cmp-pane .figph .ph-h{font-size:13.5px}
+.cmp-pane .figph .ph-p{font-size:12.5px}
+.cmp-pane .fig{margin:16px 0 22px}
+.cmp-pane .fig-cap{font-size:13.5px}
+.cmp-pane .fig-head .btn{display:none}
+.cmp-pane .fig-file{display:none}
+.cmp-pane .tbl-wrap{margin:10px 0 20px; overflow-x:visible}
+.cmp-pane .tbl{min-width:0; width:100%; table-layout:fixed; font-size:12.5px; line-height:1.5}
+.cmp-pane .tbl th, .cmp-pane .tbl td{padding:6px 6px; font-size:12.5px; overflow-wrap:anywhere; word-break:break-word}
+.cmp-pane .tbl thead th{font-size:12px}
+.cmp-pane .tbl tbody th{white-space:normal; font-size:12px; color:var(--muted)}
+.cmp-pane .tbl th:first-child, .cmp-pane .tbl td:first-child{width:21%}
+
+/* 접힌 변경점 표 */
+.cmp-more{margin-top:14px; border:1px solid var(--line); border-radius:12px; background:var(--surface)}
+.cmp-more > summary{display:flex; align-items:center; gap:8px; padding:11px 14px; cursor:pointer; font-size:14px; font-weight:700; color:var(--text); list-style:none; -webkit-tap-highlight-color:transparent}
+.cmp-more > summary::-webkit-details-marker{display:none}
+.cmp-more > summary::before{content:""; width:7px; height:7px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(-45deg); transition:transform .15s; flex:none; margin-left:2px}
+.cmp-more[open] > summary::before{transform:rotate(45deg)}
+.cmp-more > summary span{margin-left:auto; font-size:12.5px; font-weight:600; color:var(--muted)}
+.cmp-more-body{padding:2px 14px 14px}
+.cmp-more-body .cmp-sum{margin-top:0; padding-top:0; border-top:0}
+.cmp-more-stage{margin-top:18px}
+
+/* 토스트 */
+.cmp-toast{
+  position:fixed; left:50%; bottom:22px; transform:translate(-50%,12px); max-width:calc(100vw - 32px);
+  padding:10px 16px; border-radius:12px; background:var(--text); color:var(--bg);
+  font-size:14px; font-weight:650; line-height:1.4; text-align:center;
+  opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:60;
+}
+.cmp-toast.on{opacity:1; transform:translate(-50%,0)}
+
+@media (min-width:761px) and (max-width:1099px){
+  .cmp-panes[data-cols="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  html.has-cmpbar .top{position:static}
+  .cmp-bar{top:0; margin:0 0 10px; padding:5px 8px; border-radius:12px}
+  .cmp-bar-in{flex-wrap:nowrap; gap:6px}
+  .cmp-seg{padding:2px}
+  .cmp-seg button{height:32px; padding:0 9px; font-size:12.5px}
+  .cmp-seg .seg-full{display:none}
+  .cmp-seg .seg-short{display:inline}
+  .cmp-chips{gap:4px; padding:1px}
+  .chip{height:32px; padding:0 9px; font-size:12.5px; gap:3px}
+  .chip .ck{width:12px; height:12px}
+  .cmp-hl{height:32px; padding:0 6px 0 8px; font-size:12px; gap:4px}
+  .cmp-hl .hl-full{display:none}
+  .cmp-hl .hl-short{display:inline}
+  .cmp-hl .tgl-state{min-width:30px; height:20px; padding:0 4px; font-size:10.5px}
+  .cmp-stage{max-width:none}
+  .cmp-ptabs{display:flex; position:sticky; top:var(--bar-h,48px); z-index:26; gap:4px; margin:0 0 8px; padding:5px 2px; background:var(--bg); border-bottom:1px solid var(--line)}
+  .cmp-ptab{flex:1 1 0; min-width:0; height:36px; padding:0 6px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--muted); font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .cmp-ptab.on{background:var(--strong); color:var(--text); border-color:var(--accent); font-weight:750}
+  .cmp-panes, .cmp-panes[data-cols="2"], .cmp-panes[data-cols="3"]{grid-template-columns:minmax(0,1fr); gap:0; touch-action:pan-y}
+  .cmp-pane{display:none; border:0; border-radius:0; background:transparent; padding:2px 0 24px}
+  .cmp-pane.on{display:block}
+  .cmp-pane .cmp-article p{font-size:16.5px; line-height:1.86}
+  .cmp-pane .cmp-article h2{font-size:19px; margin-top:28px; padding-top:18px}
+  .cmp-pane .cmp-article ul.blist{font-size:16px}
+  .cmp-pane .tbl{font-size:13px}
+  .cmp-pane .tbl th, .cmp-pane .tbl td{font-size:13px; padding:7px 6px}
+  .cmp-more-stage{margin-top:4px}
+  html[data-view="compare"] .wrap{padding-left:12px; padding-right:12px}
+  .pane-title{font-size:17.5px}
+}
 </style>
 </head>
 <body>
@@ -253,7 +417,8 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
 </header>
 
 <main class="wrap">
-  <p class="hint">글을 고르고 [본문 텍스트 복사]를 누른 뒤 네이버 스마트에디터에 붙여넣습니다. 글 안에 표시된 순서대로 [이미지 저장]을 눌러 받은 이미지를 넣습니다.</p>
+  <div class="cmp-bar" id="cmpBar" hidden></div>
+  <p class="hint" id="hintNote">글을 고르고 [본문 텍스트 복사]를 누른 뒤 네이버 스마트에디터에 붙여넣습니다. 글 안에 표시된 순서대로 [이미지 저장]을 눌러 받은 이미지를 넣습니다.</p>
 
   <section aria-labelledby="postTitle">
     <div class="post-head">
@@ -274,6 +439,7 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
       <p class="status" id="copyStatus" role="status" aria-live="polite"></p>
     </div>
 
+    <div class="cmp-stage" id="cmpStage" hidden></div>
     <article class="article" id="postBody" aria-label="포스팅 본문"></article>
   </section>
 </main>
@@ -285,19 +451,21 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
   </div>
 </footer>
 
+<div class="cmp-toast" id="cmpToast" role="status" aria-live="polite"></div>
+
 <script src="posts.js"></script>
-<script>
-(() => {
+<script>(() => {
   'use strict';
   const POSTS = Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
-  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $ = (sel, rootEl) => (rootEl || document).querySelector(sel);
   const pad2 = (n) => String(n).padStart(2, '0');
+  const rootEl = document.documentElement;
 
   /* ---------- 테마: 라이트 기본 + 다크 토글 ---------- */
   const THEME_KEY = 'blog-preview-theme';
   const themeBtn = $('#themeBtn'), themeLabel = $('#themeLabel');
   function applyTheme(t) {
-    document.documentElement.dataset.theme = t;
+    rootEl.dataset.theme = t;
     const dark = t === 'dark';
     themeLabel.textContent = dark ? '라이트' : '다크';
     themeBtn.setAttribute('aria-label', dark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
@@ -312,7 +480,51 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
   });
 
-  /* ---------- 탭 ---------- */
+  /* ---------- 시안별 핵심 차이 힌트 (나란히 비교 · 핵심 차이 강조 배지) ----------
+     출처: posts.js의 compareSummary(3인 v1 비교 핵심 + v1→v2 변경점 표)에서 뽑은 값.
+     힌트가 없는 시안은 variant.detail을 ' · '로 나눠 배지로 대신 표시한다. */
+  const VARIANT_HINTS = {
+    fortune3: {
+      'pickle-v1': {
+        line: '사실·출처 밀도와 실물 이미지 6장은 최상 — 다만 문장이 길고 수치 오류 3건',
+        stats: ['본문 4,547자', '평균 28.8자', '50자 초과 19개', '실물 이미지 6장'],
+        pros: ['사실·출처 밀도 최상', '실물 이미지 6장'],
+        cons: ['50자 초과 19개', '수치 오류 3건']
+      },
+      'ji-v1': {
+        line: "번호 소제목 5개와 '마음의 완충재' 실무자 관점이 가장 읽힘 — 출처·해외 사례는 얇음",
+        stats: ['본문 1,595자', '평균 28.5자', '50자 초과 4개', '프롬프트 6개(실물 없음)'],
+        pros: ['번호 소제목 5개', '실무자 관점'],
+        cons: ["비교표 '오늘의 운세=생년월일' 오류", '사실·출처·해외 사례 얇음']
+      },
+      'ji-v2': {
+        line: '출처 5종 병기 · 비교표 오류 정정 · 해외 3국 확장 — 분량과 문장 길이는 미달',
+        stats: ['본문 2,022자', '평균 31.1자', '50자 초과 8개', '프롬프트 6개(실물 없음)'],
+        pros: ['출처 5종 병기', '비교표 오류 정정', '해외 3국 확장'],
+        cons: ['목표 분량 미달', '50자 초과 8개', '실물 이미지 없음']
+      },
+      'muse-v1': {
+        line: '문장 리듬 최고(평균 14.9자·25자 이하 92%) — 567자로 가장 얇고 이미지 프롬프트 없음',
+        stats: ['본문 567자', '평균 14.9자', '25자 이하 92%', '프롬프트 없음'],
+        pros: ['문장 리듬 최고(25자 이하 92%)'],
+        cons: ['분량 567자로 가장 얇음', '이미지 프롬프트 없음']
+      },
+      'pickle-v2': {
+        line: '3줄 요약 리드 · 수치 오류 3건 정정 · 50자 초과 0개 — 실물 이미지 6장 재활용',
+        stats: ['본문 2,852자', '평균 21.3자', '50자 초과 0개', '실물 이미지 6장'],
+        pros: ['3줄 요약 리드', '수치 오류 3건 정정', '출처 본문 병기', '50자 초과 0개'],
+        cons: ['이미지 6장은 v1 재활용']
+      },
+      'muse-v2': {
+        line: '문장 리듬 유지(평균 14.9자·25자 이하 95%) · 비교표 3→6행 · 체크리스트 5개 — 867자로 여전히 얇음',
+        stats: ['본문 867자', '평균 14.9자', '25자 이하 95%', '프롬프트 6개(실물 없음)'],
+        pros: ['문장 리듬 유지(25자 이하 95%)', '비교표 3→6행', '활용 체크리스트 5개'],
+        cons: ['분량 867자로 가장 얇음', '실물 이미지 없음']
+      }
+    }
+  };
+
+  /* ---------- 상태 ---------- */
   const tabsEl = $('#tabs');
   const bodyEl = $('#postBody');
   const titleEl = $('#postTitle');
@@ -322,11 +534,106 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
   const altsEl = $('#postAlts');
   const cmpEl = $('#postCompare');
   const statusEl = $('#copyStatus');
+  const barEl = $('#cmpBar');
+  const stageEl = $('#cmpStage');
+  const hintEl = $('#hintNote');
+  const postHeadEl = $('.post-head');
+  const toastEl = $('#cmpToast');
+
   let current = 0;
   let currentView = null;
   let activeVariant = null;
   let statusTimer = null;
+  let toastTimer = null;
 
+  let viewMode = 'single';   // 'single' 시안별 보기 | 'compare' 나란히 비교
+  let compareIds = [];       // 나란히 비교에 고른 시안 id (선택 순서, 2~3개)
+  let cmpActive = null;      // 모바일 1열 비교에서 보고 있는 시안 id
+  let hlOn = true;           // 핵심 차이 강조
+
+  /* ---------- 공통 도우미 ---------- */
+  function escText(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function currentPost() { return POSTS[current]; }
+  function variantsOf(post) { return (post && Array.isArray(post.variants) && post.variants.length) ? post.variants : null; }
+  function mainVariantId(post) {
+    const vs = variantsOf(post); if (!vs) return null;
+    const m = vs.find(function (v) { return v.useMain; }) || vs[0];
+    return m ? m.id : null;
+  }
+  function currentActiveId(post) {
+    const vs = variantsOf(post); if (!vs) return null;
+    if (activeVariant && vs.some(function (v) { return v.id === activeVariant && v.status === 'done'; })) return activeVariant;
+    return mainVariantId(post);
+  }
+  function defaultCompareIds(post) {
+    const vs = variantsOf(post) || [];
+    const byAuthor = new Map();
+    vs.forEach(function (v) { if (v.status === 'done') byAuthor.set(v.author, v.id); }); // 작가별 최신본
+    return Array.from(byAuthor.values()).slice(0, 3);
+  }
+  function selectedCompare(post) {
+    const vs = variantsOf(post) || [];
+    const authorOrder = [];
+    vs.forEach(function (v) { if (authorOrder.indexOf(v.author) < 0) authorOrder.push(v.author); });
+    return vs.filter(function (v) { return v.status === 'done' && compareIds.indexOf(v.id) >= 0; })
+      .sort(function (a, b) {
+        const d = authorOrder.indexOf(a.author) - authorOrder.indexOf(b.author);
+        if (d !== 0) return d;
+        return vs.indexOf(a) - vs.indexOf(b);
+      });
+  }
+  function viewOfVariant(post, v) {
+    return (v.useMain || !(v.blocks && v.blocks.length)) ? post : v;
+  }
+  function detailOf(post, v) {
+    if (v.detail) return v.detail;
+    const s = (post.compareSlots || []).find(function (x) { return x.id === v.id; });
+    return s ? (s.detail || '') : '';
+  }
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2400);
+  }
+
+  /* ---------- 상단 고정 바 측정 · 스크롤 ---------- */
+  function measureSticky() {
+    try {
+      const topEl = $('.top');
+      rootEl.style.setProperty('--top-h', ((topEl ? topEl.offsetHeight : 0)) + 'px');
+      if (barEl && !barEl.hidden) rootEl.style.setProperty('--bar-h', barEl.offsetHeight + 'px');
+    } catch (e) {}
+  }
+  function stickyStackHeight() {
+    let h = 0;
+    const els = [$('.top'), barEl, stageEl ? stageEl.querySelector('.cmp-ptabs') : null];
+    els.forEach(function (el) {
+      if (!el || el.hidden) return;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.position !== 'sticky') return;
+      h += el.offsetHeight;
+    });
+    return h;
+  }
+  function smoothToEl(el, extra) {
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - stickyStackHeight() - (extra == null ? 10 : extra);
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+  function smoothToBodyStart() {
+    if (viewMode === 'compare') {
+      const sel = selectedCompare(currentPost());
+      const id = cmpActive || (sel[0] && sel[0].id);
+      const el = (id && stageEl) ? stageEl.querySelector('.cmp-pane[data-id="' + id + '"] .cmp-article') : null;
+      smoothToEl(el || stageEl, 8);
+    } else {
+      smoothToEl(bodyEl, 8);
+    }
+  }
+
+  /* ---------- 탭 (포스팅) ---------- */
   const tabBtns = POSTS.map((p, i) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -353,10 +660,7 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
     return b;
   });
 
-  function esc(s) { return String(s); }
-
-  function escText(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
-
+  /* ---------- 비교 요약(접힌 표) ---------- */
   function compareSummaryHtml(post) {
     const s = post.compareSummary;
     if (!s) return '';
@@ -382,77 +686,158 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
     return h;
   }
 
-  function renderPost(post) {
-    const variants = (post.variants && post.variants.length) ? post.variants : null;
-    let variant = null;
-    if (variants) {
-      if (activeVariant) variant = variants.find(function (v) { return v.id === activeVariant && v.status === 'done'; }) || null;
-      if (!variant) variant = variants.find(function (v) { return v.useMain; }) || null;
+  /* ---------- 상단 고정 바 (시안 선택 · 비교 모드 · 핵심 차이 강조) ---------- */
+  const ICON_CHECK = '<svg class="ck" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.2 8.4 3.2 3.2 6.4-7"/></svg>';
+
+  function buildBar(post) {
+    if (!barEl) return;
+    const vs = variantsOf(post);
+    if (!vs) {
+      barEl.hidden = true;
+      barEl.innerHTML = '';
+      rootEl.classList.remove('has-cmpbar');
+      return;
     }
-    const view = (variant && !variant.useMain) ? variant : post;
-    currentView = view;
-    titleEl.textContent = view.title || post.title;
-    noteEl.textContent = view.note || '';
-    const imgCount = (view.images || []).length;
+    rootEl.classList.add('has-cmpbar');
+    barEl.hidden = false;
+    barEl.innerHTML =
+      '<div class="cmp-bar-in">' +
+        '<div class="cmp-seg" role="group" aria-label="보기 방식">' +
+          '<button type="button" data-view="single" aria-pressed="false"><span class="seg-full">시안별 보기</span><span class="seg-short">시안별</span></button>' +
+          '<button type="button" data-view="compare" aria-pressed="false"><span class="seg-full">나란히 비교</span><span class="seg-short">나란히</span></button>' +
+        '</div>' +
+        '<div class="cmp-chips" role="group" aria-label="시안 선택">' +
+          vs.map(function (v) {
+            const off = v.status !== 'done';
+            return '<button type="button" class="chip" data-id="' + escText(v.id) + '" aria-pressed="false"' + (off ? ' disabled' : '') + '>' +
+              ICON_CHECK + '<span>' + escText(v.label) + '</span></button>';
+          }).join('') +
+        '</div>' +
+        '<button type="button" class="cmp-hl" id="hlToggleBar" aria-pressed="' + (hlOn ? 'true' : 'false') + '" title="시안마다 다른 핵심 포인트·분량·장단점 배지 표시">' +
+          '<span class="hl-full">핵심 차이 강조</span><span class="hl-short">차이 강조</span><span class="tgl-state">' + (hlOn ? 'ON' : 'OFF') + '</span>' +
+        '</button>' +
+      '</div>';
+    Array.prototype.forEach.call(barEl.querySelectorAll('.cmp-seg button'), function (b) {
+      b.addEventListener('click', function () { setViewMode(post, b.getAttribute('data-view')); });
+    });
+    Array.prototype.forEach.call(barEl.querySelectorAll('.chip'), function (b) {
+      b.addEventListener('click', function () { onChipClick(post, b.getAttribute('data-id')); });
+    });
+    const hb = barEl.querySelector('#hlToggleBar');
+    if (hb) hb.addEventListener('click', toggleHl);
+    updateBarState(post);
+  }
+
+  function updateBarState(post) {
+    const vs = variantsOf(post);
+    if (!vs || !barEl || barEl.hidden) return;
+    Array.prototype.forEach.call(barEl.querySelectorAll('.cmp-seg button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-view') === viewMode ? 'true' : 'false');
+    });
+    const activeId = currentActiveId(post);
+    let activeChip = null;
+    Array.prototype.forEach.call(barEl.querySelectorAll('.chip'), function (b) {
+      const id = b.getAttribute('data-id');
+      let on = false, isActive = false;
+      if (viewMode === 'compare') {
+        on = compareIds.indexOf(id) >= 0;
+        isActive = on && id === cmpActive;
+      } else {
+        on = id === activeId;
+        isActive = on;
+      }
+      b.classList.toggle('on', on);
+      b.classList.toggle('active', isActive && viewMode === 'compare');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (isActive) activeChip = b;
+    });
+    const hb = barEl.querySelector('#hlToggleBar');
+    if (hb) {
+      hb.setAttribute('aria-pressed', hlOn ? 'true' : 'false');
+      const st = hb.querySelector('.tgl-state');
+      if (st) st.textContent = hlOn ? 'ON' : 'OFF';
+    }
+    // 좁은 화면: 활성 칩이 칩 줄 안에 보이게
+    const strip = barEl.querySelector('.cmp-chips');
+    if (strip && activeChip) {
+      const sRect = strip.getBoundingClientRect();
+      const aRect = activeChip.getBoundingClientRect();
+      if (strip.scrollWidth > strip.clientWidth + 1) {
+        const delta = (aRect.left + aRect.width / 2) - (sRect.left + sRect.width / 2);
+        strip.scrollLeft += delta;
+      }
+    }
+    measureSticky();
+  }
+
+  function toggleHl() {
+    hlOn = !hlOn;
+    rootEl.setAttribute('data-hl', hlOn ? 'on' : 'off');
+    const post = currentPost();
+    if (post) updateBarState(post);
+  }
+
+  function setViewMode(post, mode) {
+    if (mode !== 'compare' && mode !== 'single') return;
+    if (viewMode === mode) return;
+    viewMode = mode;
+    if (mode === 'compare') {
+      if (!compareIds.length) compareIds = defaultCompareIds(post);
+      if (!cmpActive || compareIds.indexOf(cmpActive) < 0) cmpActive = null;
+      rootEl.setAttribute('data-view', 'compare');
+    } else {
+      rootEl.removeAttribute('data-view');
+    }
+    renderPost(post);
+    requestAnimationFrame(function () {
+      measureSticky();
+      if (mode === 'compare') smoothToEl(stageEl, 6);
+      else smoothToEl(postHeadEl, 6);
+    });
+  }
+
+  function onChipClick(post, id) {
+    const vs = variantsOf(post); if (!vs) return;
+    const v = vs.find(function (x) { return x.id === id; });
+    if (!v || v.status !== 'done') return;
+
+    if (viewMode === 'single') {
+      if (currentActiveId(post) === id) return;
+      activeVariant = id;
+      renderPost(post);
+      smoothToBodyStart();
+      return;
+    }
+
+    const idx = compareIds.indexOf(id);
+    if (idx >= 0) {
+      if (compareIds.length <= 2) {
+        toast('나란히 비교는 시안을 2개 이상 골라야 합니다.');
+        return;
+      }
+      compareIds.splice(idx, 1);
+      if (cmpActive === id) cmpActive = null;
+      renderCompareStage(post);
+      updateBarState(post);
+    } else {
+      let replaced = null;
+      if (compareIds.length >= 3) replaced = compareIds.shift();
+      compareIds.push(id);
+      if (!cmpActive) cmpActive = id;
+      renderCompareStage(post);
+      updateBarState(post);
+      if (replaced) {
+        const rv = vs.find(function (x) { return x.id === replaced; });
+        toast('최대 3개까지 비교합니다 · ' + (rv ? rv.label : replaced) + ' 대신 ' + v.label + ' 넣음');
+      }
+    }
+  }
+
+  /* ---------- 본문 블록 렌더 ---------- */
+  function renderBlocks(rootNode, view, post) {
+    rootNode.textContent = '';
     const META = view.imgMeta || post.imgMeta || window.BLOG_IMG_META || {};
     const fileOf = (n) => (view.filePrefix || post.filePrefix || '글반장_블로그_예시이미지_') + n + '.png';
-    const lead = (view.cat || post.cat ? '카테고리 ' + (view.cat || post.cat) + ' · ' : '') + (view.author || post.author ? '작성자 ' + (view.author || post.author) + ' · ' : '');
-    const viewDate = view.date || post.date || '2026-12-19';
-    metaEl.textContent = lead + viewDate + ' 작성 · 본문 ' + (view.copyText || '').length.toLocaleString() + '자 · 이미지 ' + imgCount + '장' +
-      (variant ? ' · ' + variant.label : '');
-
-    if (bannerEl) {
-      const parts = [];
-      if (variant) parts.push('지금 보는 글 — ' + variant.label + ' (' + variant.author + ') · ' + (variant.detail || ''));
-      if (post.status) parts.push(post.status);
-      bannerEl.hidden = !parts.length;
-      bannerEl.textContent = parts.join(' / ');
-    }
-    if (altsEl) {
-      const alts = view.altTitles || post.altTitles;
-      if (alts && alts.length) {
-        altsEl.hidden = false;
-        altsEl.innerHTML = '<span class="alts-h">제목 후보 ' + alts.length + '개 (하나를 골라 제목 칸에 넣습니다)</span><ol>' +
-          alts.map(function (t) { return '<li>' + String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('') + '</ol>';
-      } else {
-        altsEl.hidden = true;
-        altsEl.innerHTML = '';
-      }
-    }
-
-    if (cmpEl) {
-      if (variants || (post.compareSlots && post.compareSlots.length)) {
-        const slots = variants || post.compareSlots;
-        const done = slots.filter(function (s) { return s.status === 'done'; }).length;
-        cmpEl.hidden = false;
-        cmpEl.innerHTML = '<div class="cmp-h">AI팀 3인 비교 · ' + done + '/' + slots.length + ' 도착 — 도착한 칸을 누르면 그 글이 본문에 열립니다</div><div class="cmp-grid">' +
-          slots.map(function (s) {
-            const isOn = !!(variant && s.status === 'done' && variant.id === s.id);
-            const cls = 'cmp-slot ' + (s.status === 'done' ? 'done' : 'wait') + (isOn ? ' active' : '');
-            const tag = s.status === 'done' ? (isOn ? '보는 중' : '도착') : '대기';
-            const inner = '<span class="cmp-name">' + escText(s.label) +
-              '<span class="cmp-tag">' + tag + '</span></span><span class="cmp-detail">' +
-              (s.status === 'done' ? '' : escText(s.author) + ' · ') + escText(s.detail || '') + '</span>';
-            if (s.status === 'done') {
-              return '<button type="button" class="' + cls + '" data-vid="' + escText(s.id) + '" aria-pressed="' + (isOn ? 'true' : 'false') + '">' + inner + '</button>';
-            }
-            return '<div class="' + cls + '" aria-disabled="true">' + inner + '</div>';
-          }).join('') + '</div>' + compareSummaryHtml(post);
-        Array.prototype.forEach.call(cmpEl.querySelectorAll('button.cmp-slot'), function (btn) {
-          btn.addEventListener('click', function () {
-            const id = btn.getAttribute('data-vid');
-            if (id === activeVariant) return;
-            activeVariant = id;
-            renderPost(post);
-          });
-        });
-      } else {
-        cmpEl.hidden = true;
-        cmpEl.innerHTML = '';
-      }
-    }
-
-    bodyEl.textContent = '';
     const frag = document.createDocumentFragment();
     (view.blocks || []).forEach((b) => {
       if (b.type === 'h') {
@@ -546,9 +931,228 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
         frag.appendChild(fig);
       }
     });
-    bodyEl.appendChild(frag);
+    rootNode.appendChild(frag);
   }
 
+  /* ---------- 나란히 비교 스테이지 ---------- */
+  function hintHtml(hint, detail) {
+    if (!hint) return '';
+    let s = '<div class="pane-hints">';
+    if (hint.line) s += '<p class="pane-line"><span class="pane-line-tag">핵심</span>' + escText(hint.line) + '</p>';
+    if (hint.stats && hint.stats.length) {
+      s += '<ul class="pane-bdgs" aria-label="분량·특징">' + hint.stats.map(function (x) { return '<li class="bdg">' + escText(x) + '</li>'; }).join('') + '</ul>';
+    }
+    if (hint.pros && hint.pros.length) {
+      s += '<div class="pane-bdgrow"><span class="bdg-lb">강점</span>' + hint.pros.map(function (x) { return '<span class="bdg">' + escText(x) + '</span>'; }).join('') + '</div>';
+    }
+    if (hint.cons && hint.cons.length) {
+      s += '<div class="pane-bdgrow"><span class="bdg-lb">약점</span>' + hint.cons.map(function (x) { return '<span class="bdg warn">' + escText(x) + '</span>'; }).join('') + '</div>';
+    }
+    if (detail) s += '<p class="pane-detail">' + escText(detail) + '</p>';
+    return s + '</div>';
+  }
+  function hintOf(post, v) {
+    const hints = VARIANT_HINTS[post.slug] || {};
+    if (hints[v.id]) return hints[v.id];
+    const d = detailOf(post, v);
+    return { line: (v.note || '').replace(/^[^·]+·\s*/, ''), stats: d ? d.split(' · ').filter(Boolean) : [], pros: [], cons: [] };
+  }
+
+  function renderCompareStage(post) {
+    const vs = variantsOf(post);
+    if (!vs || !stageEl) return;
+    const selected = selectedCompare(post);
+    if (selected.length < 2) { stageEl.innerHTML = ''; return; }
+    if (!cmpActive || !selected.some(function (v) { return v.id === cmpActive; })) cmpActive = selected[0].id;
+
+    let h = '<div class="cmp-ptabs" role="tablist" aria-label="비교 시안 전환">' +
+      selected.map(function (v) {
+        const on = v.id === cmpActive;
+        return '<button type="button" role="tab" class="cmp-ptab' + (on ? ' on' : '') + '" data-ptab="' + escText(v.id) + '" aria-selected="' + (on ? 'true' : 'false') + '">' + escText(v.label) + '</button>';
+      }).join('') + '</div>';
+
+    h += '<div class="cmp-panes" id="cmpPanes" data-cols="' + selected.length + '" data-active="' + escText(cmpActive) + '">';
+    selected.forEach(function (v) {
+      const view = viewOfVariant(post, v);
+      const hint = hintOf(post, v);
+      const detail = detailOf(post, v);
+      h += '<section class="cmp-pane' + (v.id === cmpActive ? ' on' : '') + '" data-id="' + escText(v.id) + '" role="tabpanel" aria-label="' + escText(v.label) + ' 시안">' +
+        '<header class="pane-head">' +
+          '<div class="pane-top">' +
+            '<span class="pane-name"><i aria-hidden="true"></i>' + escText(v.label) + '</span>' +
+            '<span class="pane-author">' + escText(v.author || '') + '</span>' +
+            '<button type="button" class="pane-open" data-open="' + escText(v.id) + '">이 시안만 보기</button>' +
+          '</div>' +
+          '<h3 class="pane-title">' + escText(view.title || post.title || '') + '</h3>' +
+          hintHtml(hint, detail) +
+        '</header>' +
+        '<article class="article cmp-article" aria-label="' + escText(v.label) + ' 본문"></article>' +
+      '</section>';
+    });
+    h += '</div>';
+
+    if (post.compareSummary) {
+      h += '<details class="cmp-more cmp-more-stage"><summary>3인 v1 비교 핵심 · v1 → v2 변경점 표<span>표로 자세히 보기</span></summary><div class="cmp-more-body">' + compareSummaryHtml(post) + '</div></details>';
+    }
+    stageEl.innerHTML = h;
+
+    selected.forEach(function (v) {
+      const art = stageEl.querySelector('.cmp-pane[data-id="' + v.id + '"] .cmp-article');
+      if (art) renderBlocks(art, viewOfVariant(post, v), post);
+    });
+
+    Array.prototype.forEach.call(stageEl.querySelectorAll('.cmp-ptab'), function (b) {
+      b.addEventListener('click', function () { setActivePane(post, b.getAttribute('data-ptab'), true); });
+    });
+    Array.prototype.forEach.call(stageEl.querySelectorAll('.pane-open'), function (b) {
+      b.addEventListener('click', function () {
+        activeVariant = b.getAttribute('data-open');
+        setViewMode(post, 'single');
+      });
+    });
+
+    // 모바일 1열 스와이프 비교 (가로 스크롤 없이 좌우 스와이프로 시안 전환)
+    const panes = stageEl.querySelector('#cmpPanes');
+    if (panes) {
+      let sx = 0, sy = 0, st = 0, tracking = false;
+      panes.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) { tracking = false; return; }
+        tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+      }, { passive: true });
+      panes.addEventListener('touchend', function (e) {
+        if (!tracking) return; tracking = false;
+        if (window.innerWidth > 760) return;
+        const t = e.changedTouches && e.changedTouches[0]; if (!t) return;
+        const dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.4 || Date.now() - st > 700) return;
+        const postNow = currentPost();
+        const sel = selectedCompare(postNow); if (sel.length < 2) return;
+        let k = sel.findIndex(function (v) { return v.id === cmpActive; });
+        if (k < 0) k = 0;
+        const next = dx < 0 ? Math.min(sel.length - 1, k + 1) : Math.max(0, k - 1);
+        if (next !== k) setActivePane(postNow, sel[next].id, true);
+      }, { passive: true });
+    }
+  }
+
+  function setActivePane(post, id, doScroll) {
+    const selected = selectedCompare(post);
+    if (!selected.some(function (v) { return v.id === id; })) return;
+    if (cmpActive === id) return;
+    cmpActive = id;
+    const panes = stageEl.querySelector('.cmp-panes');
+    if (panes) {
+      panes.dataset.active = id;
+      Array.prototype.forEach.call(panes.querySelectorAll('.cmp-pane'), function (p) {
+        p.classList.toggle('on', p.getAttribute('data-id') === id);
+      });
+    }
+    Array.prototype.forEach.call(stageEl.querySelectorAll('.cmp-ptab'), function (b) {
+      const on = b.getAttribute('data-ptab') === id;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    updateBarState(post);
+    if (doScroll) {
+      const art = stageEl.querySelector('.cmp-pane[data-id="' + id + '"] .cmp-article');
+      smoothToEl(art || stageEl, 8);
+    }
+  }
+
+  /* ---------- 포스트 렌더 ---------- */
+  function renderPost(post) {
+    const variants = variantsOf(post);
+    let variant = null;
+    if (variants) {
+      if (activeVariant) variant = variants.find(function (v) { return v.id === activeVariant && v.status === 'done'; }) || null;
+      if (!variant) variant = variants.find(function (v) { return v.useMain; }) || null;
+    }
+    const view = (variant && !variant.useMain) ? variant : post;
+    currentView = view;
+    const isCompare = !!(variants && viewMode === 'compare');
+
+    titleEl.textContent = view.title || post.title;
+    noteEl.textContent = view.note || '';
+    const imgCount = (view.images || []).length;
+    const lead = (view.cat || post.cat ? '카테고리 ' + (view.cat || post.cat) + ' · ' : '') + (view.author || post.author ? '작성자 ' + (view.author || post.author) + ' · ' : '');
+    const viewDate = view.date || post.date || '2026-12-19';
+    metaEl.textContent = lead + viewDate + ' 작성 · 본문 ' + (view.copyText || '').length.toLocaleString() + '자 · 이미지 ' + imgCount + '장' +
+      (variant ? ' · ' + variant.label : '');
+
+    if (bannerEl) {
+      const parts = [];
+      if (variant) parts.push('지금 보는 글 — ' + variant.label + ' (' + variant.author + ') · ' + (variant.detail || '') + (variant.detail ? '' : detailOf(post, variant)));
+      if (post.status) parts.push(post.status);
+      bannerEl.hidden = !parts.length;
+      bannerEl.textContent = parts.join(' / ');
+    }
+    if (altsEl) {
+      const alts = view.altTitles || post.altTitles;
+      if (alts && alts.length) {
+        altsEl.hidden = false;
+        altsEl.innerHTML = '<span class="alts-h">제목 후보 ' + alts.length + '개 (하나를 골라 제목 칸에 넣습니다)</span><ol>' +
+          alts.map(function (t) { return '<li>' + String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('') + '</ol>';
+      } else {
+        altsEl.hidden = true;
+        altsEl.innerHTML = '';
+      }
+    }
+
+    buildBar(post);
+    if (postHeadEl) postHeadEl.hidden = isCompare;
+    if (hintEl) hintEl.hidden = isCompare;
+
+    if (cmpEl) {
+      const slots = variants || post.compareSlots;
+      if (!isCompare && slots && slots.length) {
+        const done = slots.filter(function (s) { return s.status === 'done'; }).length;
+        cmpEl.hidden = false;
+        cmpEl.innerHTML = '<div class="cmp-h">AI팀 3인 비교 · ' + done + '/' + slots.length + ' 도착 — 도착한 칸을 누르면 그 글이 본문에 열립니다</div><div class="cmp-grid">' +
+          slots.map(function (s) {
+            const cur = currentActiveId(post);
+            const isOn = !!(s.status === 'done' && cur === s.id);
+            const cls = 'cmp-slot ' + (s.status === 'done' ? 'done' : 'wait') + (isOn ? ' active' : '');
+            const tag = s.status === 'done' ? (isOn ? '보는 중' : '도착') : '대기';
+            const inner = '<span class="cmp-name">' + escText(s.label) +
+              '<span class="cmp-tag">' + tag + '</span></span><span class="cmp-detail">' +
+              (s.status === 'done' ? '' : escText(s.author) + ' · ') + escText(s.detail || '') + '</span>';
+            if (s.status === 'done') {
+              return '<button type="button" class="' + cls + '" data-vid="' + escText(s.id) + '" aria-pressed="' + (isOn ? 'true' : 'false') + '">' + inner + '</button>';
+            }
+            return '<div class="' + cls + '" aria-disabled="true">' + inner + '</div>';
+          }).join('') + '</div>' +
+          (post.compareSummary ? '<details class="cmp-more"><summary>3인 v1 비교 핵심 · v1 → v2 변경점 표<span>표로 자세히 보기</span></summary><div class="cmp-more-body">' + compareSummaryHtml(post) + '</div></details>' : '');
+        Array.prototype.forEach.call(cmpEl.querySelectorAll('button.cmp-slot'), function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-vid');
+            if (id === currentActiveId(post)) return;
+            activeVariant = id;
+            renderPost(post);
+            smoothToBodyStart();
+          });
+        });
+      } else {
+        cmpEl.hidden = true;
+        cmpEl.innerHTML = '';
+      }
+    }
+
+    if (isCompare) {
+      bodyEl.hidden = true;
+      bodyEl.textContent = '';
+      stageEl.hidden = false;
+      renderCompareStage(post);
+    } else {
+      stageEl.hidden = true;
+      stageEl.innerHTML = '';
+      bodyEl.hidden = false;
+      renderBlocks(bodyEl, view, post);
+    }
+    updateBarState(post);
+    measureSticky();
+  }
+
+  /* ---------- 포스팅 전환 ---------- */
   function select(i, scroll) {
     if (!POSTS.length) return;
     current = (i + POSTS.length) % POSTS.length;
@@ -566,12 +1170,17 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
       }
     } catch (e) {}
     activeVariant = null;
+    viewMode = 'single';
+    compareIds = [];
+    cmpActive = null;
+    rootEl.removeAttribute('data-view');
     statusEl.textContent = '';
     statusEl.classList.remove('err');
     renderPost(post);
     try { history.replaceState(null, '', '#' + post.slug); } catch (e) {}
     document.title = post.title + ' — 블로그 포스팅 프리뷰';
     if (scroll) window.scrollTo(0, 0);
+    measureSticky();
   }
 
   /* ---------- 복사 ---------- */
@@ -635,6 +1244,7 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
   });
 
   /* ---------- 시작 ---------- */
+  rootEl.setAttribute('data-hl', hlOn ? 'on' : 'off');
   if (!POSTS.length) {
     titleEl.textContent = '포스팅 데이터를 불러오지 못했습니다.';
   } else {
@@ -646,6 +1256,10 @@ button.cmp-slot:hover{border-color:var(--line2); background:var(--soft)}
       const k = POSTS.findIndex((p) => p.slug === s);
       if (k >= 0 && k !== current) select(k, false);
     });
+  }
+  window.addEventListener('resize', function () { measureSticky(); });
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(function () { measureSticky(); }).catch(function () {});
   }
 })();
 </script>
