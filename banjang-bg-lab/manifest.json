@@ -1,12 +1,16 @@
 {
   "name": "글반장 배경 이미지",
   "short_name": "배경 이미지",
-  "description": "글반장 문장 수집 2:3 배경 이미지 누적 아카이브 · 핀터레스트형 스크롤 갤러리 · 태그·설명 검색 · 상단 35% 텍스트 여백 미리보기",
+  "description": "글반장 문장 수집 2:3 배경 이미지 누적 아카이브 · 실사 35mm 필름 DNA · 4버튼 평가와 선호 학습 알고리즘·개선 프롬프트",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F4F6F8",
   "theme_color": "#F4F6F8",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

@@ -1,9 +1,9 @@
 {
- "schema": 2,
+ "schema": 3,
  "title": "글반장 배경 이미지",
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "ratio": "2:3",
- "size": "1080×1620",
+ "size": "720×1080 WebP (원본 지과장 832×1248 · 뮤대리 1280×1920)",
  "webSize": "720×1080 WebP",
  "driveFolder": "https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis",
  "tagGroups": [
@@ -45,11 +45,105 @@
   "illustration": "일러스트·수채화",
   "still": "미니멀 정물"
  },
+ "batches": [
+  {
+   "key": "photo30",
+   "label": "실사대량 30",
+   "round": "실사30"
+  },
+  {
+   "key": "photo9",
+   "label": "실사판 9",
+   "round": "실사9"
+  },
+  {
+   "key": "muse_photo4",
+   "label": "뮤대리 실사 4",
+   "round": "실사4"
+  },
+  {
+   "key": "round5",
+   "label": "5차 DNA 5",
+   "round": "5차"
+  },
+  {
+   "key": "round4",
+   "label": "4차 미니멀 10",
+   "round": "4차"
+  },
+  {
+   "key": "round3",
+   "label": "3차 12",
+   "round": "3차"
+  },
+  {
+   "key": "legacy",
+   "label": "기존 1~2차 22",
+   "round": ""
+  }
+ ],
+ "newPhotoBatches": [
+  "photo30",
+  "photo9",
+  "muse_photo4"
+ ],
+ "pillars": [
+  {
+   "key": "1_dusk_silhouette",
+   "label": "황혼·노을 & 인간 실루엣"
+  },
+  {
+   "key": "2_dark_interior",
+   "label": "어두운 터널·야경·저조도"
+  },
+  {
+   "key": "3_nature_journey",
+   "label": "거친 자연·여정·산 능선"
+  },
+  {
+   "key": "4_bw_drama",
+   "label": "강렬한 흑백 드라마"
+  },
+  {
+   "key": "5_object_metaphor",
+   "label": "문장 은유·일상 오브제"
+  },
+  {
+   "key": "6_illustration",
+   "label": "펜화·수채화 일러스트"
+  }
+ ],
+ "reasonCodes": [
+  {
+   "code": "ai_illust",
+   "label": "AI 티/일러스트"
+  },
+  {
+   "code": "too_sterile_beige",
+   "label": "너무 밋밋·베이지"
+  },
+  {
+   "code": "lacks_emotion_story",
+   "label": "서사/감정 부족"
+  },
+  {
+   "code": "no_color_depth",
+   "label": "색감·명암 부족"
+  },
+  {
+   "code": "busy_top_readability",
+   "label": "상단 여백·가독성"
+  },
+  {
+   "code": "awkward_person_comp",
+   "label": "인물·구도 어색함"
+  }
+ ],
  "howto": [
-  "1) 원본(1080×1620)을 드라이브 20 AI 에이전트 > 글반장_배경이미지에 업로드 — 파일명 피클_3차_NN_슬러그.jpg (지과장·뮤대리는 AI명_3차_NN_슬러그.jpg)",
-  "2) 사이트용 img/bg_NN.webp (720×1080, WebP) 추가",
-  "3) 이 파일(images.json) images 배열 끝에 항목 하나 추가 — id·no·ai·round·group·title·desc·tags·img·file·driveId·prompt·topHex·textColor·std·edge·added",
-  "4) 커밋·푸시하면 갤러리·검색·태그 필터·누적 현황이 자동 반영됨 (코드 수정 불필요)"
+  "1) 원본 2:3 이미지를 드라이브 20 AI 에이전트 > 글반장_배경이미지에 업로드 — 지과장_YYYY-MM-DD_글반장배경N차_NN.png / 뮤대리_..._NN.webp",
+  "2) 지과장 PNG 우하단 ✦ 워터마크(가로 82~89% · 세로 88~92%)는 국소 재터치로 제거하고 720×1080 WebP(q80) → img/bg_NN.webp 로 저장 (뮤대리 WebP는 워터마크 없음)",
+  "3) images.json 의 images 배열 끝에 항목 추가 — id·no·ai·round·batch·group·title·desc·tags·img·file·driveId·prompt·measured_full_lum·measured_top35_hex·measured_top35_lum·textColor·measured_sat_p90·color_temp·tone_bucket·is_photo·has_human_silhouette·story_pillar·added",
+  "4) 커밋·푸시하면 갤러리·배치 필터·검색·태그·4버튼 평가·추천순·개선 프롬프트가 자동 반영됨 (코드 수정 불필요)"
  ],
  "images": [
   {
@@ -98,7 +192,21 @@
    "std": 22.4,
    "edge": 2.1,
    "added": "2026-12-24",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.2892,
+   "measured_top35_hex": "#939FA8",
+   "measured_top35_lum": 0.3477,
+   "textHex": "#111111",
+   "wcag_contrast": 7.15,
+   "measured_sat_p90": 0.34,
+   "measured_top35_std": 21.5,
+   "rb_diff": 6.0,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg02",
@@ -146,7 +254,21 @@
    "std": 12.6,
    "edge": 4.28,
    "added": "2026-12-24",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.3482,
+   "measured_top35_hex": "#C3CDC4",
+   "measured_top35_lum": 0.5948,
+   "textHex": "#111111",
+   "wcag_contrast": 11.6,
+   "measured_sat_p90": 0.298,
+   "measured_top35_std": 12.8,
+   "rb_diff": 4.4,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg03",
@@ -196,7 +318,21 @@
    "std": 22.7,
    "edge": 3.27,
    "added": "2026-12-24",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.459,
+   "measured_top35_hex": "#D6D8DA",
+   "measured_top35_lum": 0.6931,
+   "textHex": "#111111",
+   "wcag_contrast": 13.36,
+   "measured_sat_p90": 0.553,
+   "measured_top35_std": 23.0,
+   "rb_diff": 13.9,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg04",
@@ -241,7 +377,21 @@
    "std": 12.6,
    "edge": 3.01,
    "added": "2026-12-24",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.6299,
+   "measured_top35_hex": "#D7D4CB",
+   "measured_top35_lum": 0.6646,
+   "textHex": "#111111",
+   "wcag_contrast": 12.85,
+   "measured_sat_p90": 0.104,
+   "measured_top35_std": 12.9,
+   "rb_diff": 16.0,
+   "color_temp": "warm",
+   "tone_bucket": "bright_clean"
   },
   {
    "id": "bg05",
@@ -288,7 +438,21 @@
    "std": 6.9,
    "edge": 1.62,
    "added": "2026-12-24",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.1553,
+   "measured_top35_hex": "#839DB4",
+   "measured_top35_lum": 0.322,
+   "textHex": "#111111",
+   "wcag_contrast": 6.69,
+   "measured_sat_p90": 0.303,
+   "measured_top35_std": 7.0,
+   "rb_diff": -21.9,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
   },
   {
    "id": "bg06",
@@ -334,7 +498,21 @@
    "std": 11.9,
    "edge": 3.69,
    "added": "2026-12-24",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4197,
+   "measured_top35_hex": "#AFAFAA",
+   "measured_top35_lum": 0.4281,
+   "textHex": "#111111",
+   "wcag_contrast": 8.6,
+   "measured_sat_p90": 0.076,
+   "measured_top35_std": 12.0,
+   "rb_diff": 7.5,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg07",
@@ -383,7 +561,21 @@
    "std": 4.0,
    "edge": 2.34,
    "added": "2026-12-24",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.5702,
+   "measured_top35_hex": "#DBDCE4",
+   "measured_top35_lum": 0.719,
+   "textHex": "#111111",
+   "wcag_contrast": 13.83,
+   "measured_sat_p90": 0.09,
+   "measured_top35_std": 3.5,
+   "rb_diff": -5.1,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "bright_clean"
   },
   {
    "id": "bg08",
@@ -429,7 +621,21 @@
    "std": 57.1,
    "edge": 2.47,
    "added": "2026-12-24",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.1598,
+   "measured_top35_hex": "#525B6C",
+   "measured_top35_lum": 0.1553,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 5.12,
+   "measured_sat_p90": 0.615,
+   "measured_top35_std": 59.3,
+   "rb_diff": -6.0,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
   },
   {
    "id": "bg09",
@@ -475,7 +681,21 @@
    "std": 3.1,
    "edge": 5.88,
    "added": "2026-12-24",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": false,
+   "has_human_silhouette": true,
+   "story_pillar": "6_illustration",
+   "measured_full_lum": 0.814,
+   "measured_top35_hex": "#F4F4F1",
+   "measured_top35_lum": 0.9034,
+   "textHex": "#111111",
+   "wcag_contrast": 17.15,
+   "measured_sat_p90": 0.068,
+   "measured_top35_std": 3.1,
+   "rb_diff": 5.3,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "bright_clean"
   },
   {
    "id": "bg10",
@@ -519,11 +739,25 @@
    "driveId": "1Cidyc3itE33XtJOE5EYd2EAnhYT9m20-",
    "prompt": "Minimal still life: a clear glass vase holding a single dried branch standing on a pale linen-covered table near a window, in the lower half; soft window light casts a long gentle shadow. Upper 40% is a clean pale warm-grey wall as negative space. Muted sand, cream and sage palette, calm editorial feel. 35mm film photograph, natural available light, fine film grain, soft matte contrast, no HDR, no neon, no glossy sheen. Vertical 2:3 portrait. Upper 35-40% clean, uncluttered. No text, no letters, no logos, no watermarks.",
    "topHex": "#8E8776",
-   "textColor": "light",
+   "textColor": "dark",
    "std": 17.9,
    "edge": 2.01,
    "added": "2026-12-24",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.3276,
+   "measured_top35_hex": "#8C8674",
+   "measured_top35_lum": 0.2441,
+   "textHex": "#111111",
+   "wcag_contrast": 5.29,
+   "measured_sat_p90": 0.228,
+   "measured_top35_std": 18.2,
+   "rb_diff": 22.4,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg11",
@@ -573,7 +807,21 @@
    "std": 22.6,
    "edge": 5.28,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4141,
+   "measured_top35_hex": "#D2D2D1",
+   "measured_top35_lum": 0.657,
+   "textHex": "#111111",
+   "wcag_contrast": 12.71,
+   "measured_sat_p90": 0.545,
+   "measured_top35_std": 23.8,
+   "rb_diff": 14.0,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg12",
@@ -623,7 +871,21 @@
    "std": 41.8,
    "edge": 7.03,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.1205,
+   "measured_top35_hex": "#5D6770",
+   "measured_top35_lum": 0.1614,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 4.97,
+   "measured_sat_p90": 0.457,
+   "measured_top35_std": 44.0,
+   "rb_diff": -0.1,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
   },
   {
    "id": "bg13",
@@ -672,7 +934,21 @@
    "std": 6.3,
    "edge": 5.63,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.3589,
+   "measured_top35_hex": "#C5D3D3",
+   "measured_top35_lum": 0.6318,
+   "textHex": "#111111",
+   "wcag_contrast": 12.26,
+   "measured_sat_p90": 0.169,
+   "measured_top35_std": 6.0,
+   "rb_diff": -4.3,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg14",
@@ -721,7 +997,21 @@
    "std": 9.6,
    "edge": 4.87,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4117,
+   "measured_top35_hex": "#E3E3E9",
+   "measured_top35_lum": 0.7742,
+   "textHex": "#111111",
+   "wcag_contrast": 14.82,
+   "measured_sat_p90": 0.456,
+   "measured_top35_std": 9.4,
+   "rb_diff": 6.2,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg15",
@@ -769,7 +1059,21 @@
    "std": 21.6,
    "edge": 5.9,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0825,
+   "measured_top35_hex": "#3E382A",
+   "measured_top35_lum": 0.0459,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 10.95,
+   "measured_sat_p90": 0.667,
+   "measured_top35_std": 21.4,
+   "rb_diff": 28.8,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
   },
   {
    "id": "bg16",
@@ -815,7 +1119,21 @@
    "std": 25.5,
    "edge": 5.75,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.2176,
+   "measured_top35_hex": "#A6A59D",
+   "measured_top35_lum": 0.3859,
+   "textHex": "#111111",
+   "wcag_contrast": 7.84,
+   "measured_sat_p90": 0.694,
+   "measured_top35_std": 25.4,
+   "rb_diff": 27.7,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
   },
   {
    "id": "bg17",
@@ -863,7 +1181,21 @@
    "std": 20.6,
    "edge": 4.73,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.2299,
+   "measured_top35_hex": "#9CA0A9",
+   "measured_top35_lum": 0.3572,
+   "textHex": "#111111",
+   "wcag_contrast": 7.32,
+   "measured_sat_p90": 0.38,
+   "measured_top35_std": 19.3,
+   "rb_diff": 9.4,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg18",
@@ -910,7 +1242,21 @@
    "std": 34.1,
    "edge": 8.0,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.3544,
+   "measured_top35_hex": "#958D7D",
+   "measured_top35_lum": 0.2902,
+   "textHex": "#111111",
+   "wcag_contrast": 6.12,
+   "measured_sat_p90": 0.379,
+   "measured_top35_std": 34.8,
+   "rb_diff": 28.0,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg19",
@@ -956,7 +1302,21 @@
    "std": 15.4,
    "edge": 6.24,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4385,
+   "measured_top35_hex": "#A8AAAF",
+   "measured_top35_lum": 0.4075,
+   "textHex": "#111111",
+   "wcag_contrast": 8.23,
+   "measured_sat_p90": 0.161,
+   "measured_top35_std": 14.5,
+   "rb_diff": 5.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg20",
@@ -1002,7 +1362,21 @@
    "std": 22.4,
    "edge": 5.66,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.2797,
+   "measured_top35_hex": "#928B7C",
+   "measured_top35_lum": 0.2689,
+   "textHex": "#111111",
+   "wcag_contrast": 5.73,
+   "measured_sat_p90": 0.575,
+   "measured_top35_std": 22.7,
+   "rb_diff": 31.5,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg21",
@@ -1051,7 +1425,21 @@
    "std": 8.4,
    "edge": 5.22,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4785,
+   "measured_top35_hex": "#E3E5E9",
+   "measured_top35_lum": 0.7826,
+   "textHex": "#111111",
+   "wcag_contrast": 14.97,
+   "measured_sat_p90": 0.219,
+   "measured_top35_std": 7.8,
+   "rb_diff": 0.4,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
   },
   {
    "id": "bg22",
@@ -1099,7 +1487,4275 @@
    "std": 4.2,
    "edge": 7.94,
    "added": "2026-12-25",
-   "size": "1080×1620"
+   "size": "1080×1620",
+   "batch": "legacy",
+   "is_photo": false,
+   "has_human_silhouette": true,
+   "story_pillar": "6_illustration",
+   "measured_full_lum": 0.7264,
+   "measured_top35_hex": "#F5F4F0",
+   "measured_top35_lum": 0.9066,
+   "textHex": "#111111",
+   "wcag_contrast": 17.2,
+   "measured_sat_p90": 0.092,
+   "measured_top35_std": 3.7,
+   "rb_diff": 5.0,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg23",
+   "no": 23,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "nature",
+   "title": "별이 드문 밤 산 능선과 뒷모습",
+   "desc": "별이 드문 짙은 남색 밤하늘 아래, 산 능선에 홀로 선 작은 뒷모습. 상단은 깊은 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "산",
+     "능선"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "별",
+     "밤하늘"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_23.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_01.png",
+   "driveId": "1gR-bivNVqWxIRjL3kaGCmsBV-nRn7n2r",
+   "prompt": "Cinematic 35mm film vertical 2:3 photograph. A lone traveler seen from behind stands small on a dark mountain ridge under a sparse starry deep-navy night sky; the upper 60% is open quiet night sky for white quote text. Natural low light, fine film grain, muted cool palette. No text, no logos, no watermark.",
+   "topHex": "#11151B",
+   "textColor": "light",
+   "std": 4.6,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0125,
+   "measured_top35_hex": "#11151B",
+   "measured_top35_lum": 0.0074,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 18.29,
+   "measured_sat_p90": 0.571,
+   "measured_top35_std": 4.6,
+   "rb_diff": -7.9,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg24",
+   "no": 24,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "city",
+   "title": "늦은 밤 지하철 승강장 뒷모습",
+   "desc": "늦은 밤 텅 빈 지하철 승강장, 형광등 아래 홀로 서 있는 뒷모습. 상단은 낮은 천장의 어두운 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "뉴트럴",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "지하철"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_24.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_02.png",
+   "driveId": "1siRNCrPu0dCWUzllvo3itWudLD23GL7U",
+   "prompt": "Cinematic 35mm film vertical 2:3 photograph. A lone commuter seen from behind waits on a late-night empty subway platform under dim fluorescent lights; upper 45% is dark, quiet station ceiling for white quote text. Muted neutral tones, film grain, moody low-key light. No text, no logos, no watermark.",
+   "topHex": "#0F0F0A",
+   "textColor": "light",
+   "std": 5.5,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0592,
+   "measured_top35_hex": "#0F0F0A",
+   "measured_top35_lum": 0.0051,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 19.06,
+   "measured_sat_p90": 0.455,
+   "measured_top35_std": 5.5,
+   "rb_diff": 11.4,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg25",
+   "no": 25,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "season",
+   "title": "해 질 녘 방파제와 붉은 등대 뒷모습",
+   "desc": "해 질 녘 방파제 끝 붉은 등대, 그 앞에 선 작은 뒷모습. 상단은 짙게 물든 남색 황혼 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "웜톤"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "방파제",
+     "바다"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "등대",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_25.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_03.png",
+   "driveId": "1_J2Rkoq9NDsh3mU_PI-m-n0S8_WxtsC-",
+   "prompt": "Cinematic 35mm film vertical 2:3 photograph at dusk. A lone figure seen from behind walks along a breakwater toward a small red lighthouse, the upper 50% a deep indigo-to-amber dusk sky for white quote text. Subtle film grain, natural low light, calm cool palette. No text, no logos, no watermark.",
+   "topHex": "#36465A",
+   "textColor": "light",
+   "std": 12.6,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.0626,
+   "measured_top35_hex": "#36465A",
+   "measured_top35_lum": 0.0619,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 9.38,
+   "measured_sat_p90": 0.494,
+   "measured_top35_std": 12.6,
+   "rb_diff": -10.9,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg26",
+   "no": 26,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "nature",
+   "title": "흑백 비 갠 뒤 빈 벤치와 안개 강변",
+   "desc": "비 갠 뒤 안개 낀 강변, 젖은 빈 벤치가 놓인 흑백 풍경. 상단 55%는 밝은 안개 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "흑백"
+    ],
+    "time": [
+     "흐린날"
+    ],
+    "place": [
+     "강가"
+    ],
+    "subject": [
+     "벤치",
+     "안개"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_26.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_04.png",
+   "driveId": "1Jq9mBFdv9oAvTN5_vbvbT_Z1Jgq1Ggnj",
+   "prompt": "Poetic black-and-white 35mm film vertical 2:3 photograph. After rain, a wet empty bench sits on a misty riverside; the upper 55% is soft silver-grey fog and pale sky for dark quote text. Fine grain, timeless monochrome, quiet and spare. No text, no logos, no watermark.",
+   "topHex": "#D4D4D4",
+   "textColor": "dark",
+   "std": 11.4,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "4_bw_drama",
+   "measured_full_lum": 0.4649,
+   "measured_top35_hex": "#D4D4D4",
+   "measured_top35_lum": 0.6597,
+   "textHex": "#111111",
+   "wcag_contrast": 12.76,
+   "measured_sat_p90": 0.012,
+   "measured_top35_std": 11.4,
+   "rb_diff": 0.2,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg27",
+   "no": 27,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "window",
+   "title": "밤 창틀 너머 도시 불빛 보케",
+   "desc": "어두운 창틀 사이로 번지는 밤 도시 불빛 보케. 상단은 깊은 어둠의 실내 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "창가",
+     "도시"
+    ],
+    "subject": [
+     "창문",
+     "불빛",
+     "보케"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_27.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_05.png",
+   "driveId": "1wQvILFZQTY-oIloMWcYWDVJMKV47Y7nt",
+   "prompt": "Moody low-key vertical 2:3 film photograph from a dark room: blurred warm city lights bokeh seen through an old window frame; the upper 40% fades into deep shadow for white quote text. Soft grain, quiet night mood. No text, no logos, no watermark.",
+   "topHex": "#0E0D0D",
+   "textColor": "light",
+   "std": 9.0,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0185,
+   "measured_top35_hex": "#0E0D0D",
+   "measured_top35_lum": 0.0049,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 19.11,
+   "measured_sat_p90": 0.667,
+   "measured_top35_std": 9.0,
+   "rb_diff": 9.2,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg28",
+   "no": 28,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "season",
+   "title": "새벽 갯벌 위 작은 어선",
+   "desc": "푸른 새벽 갯벌에 홀로 놓인 작은 어선. 상단은 옅은 푸른 새벽 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "차분한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "새벽"
+    ],
+    "place": [
+     "갯벌",
+     "바다"
+    ],
+    "subject": [
+     "배",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_28.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_06.png",
+   "driveId": "1iLQEkzSBqVkDDDfSGFegsq0yqYnhKLvQ",
+   "prompt": "Atmospheric 35mm film vertical 2:3 photograph. A small weathered fishing boat rests on a quiet tidal flat at blue dawn; the upper 55% is a soft pale blue-grey dawn sky for dark quote text. Muted cool palette, fine grain, calm stillness. No text, no logos, no watermark.",
+   "topHex": "#6D8CB4",
+   "textColor": "dark",
+   "std": 15.8,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.1725,
+   "measured_top35_hex": "#6D8CB4",
+   "measured_top35_lum": 0.259,
+   "textHex": "#111111",
+   "wcag_contrast": 5.56,
+   "measured_sat_p90": 0.44,
+   "measured_top35_std": 15.8,
+   "rb_diff": -47.9,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg29",
+   "no": 29,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "city",
+   "title": "흑백 가로수길을 걷는 뒷모습",
+   "desc": "안개 낀 흑백 가로수길, 길 끝을 걷는 작은 뒷모습. 상단은 밝은 흑백 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "흑백"
+    ],
+    "time": [
+     "흐린날"
+    ],
+    "place": [
+     "가로수길",
+     "도시"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "나뭇가지"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_29.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_07.png",
+   "driveId": "1-FTgZ91QFC-z3CD0Wmyq7KfDPGLxrHRM",
+   "prompt": "Cinematic black-and-white 35mm film vertical 2:3 photograph. A lone figure seen from behind walks down a tree-lined avenue into soft fog; the upper 55% is pale luminous monochrome sky for dark quote text. High emotional contrast, fine grain. No text, no logos, no watermark.",
+   "topHex": "#6A6A6A",
+   "textColor": "light",
+   "std": 41.6,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "4_bw_drama",
+   "measured_full_lum": 0.1458,
+   "measured_top35_hex": "#6A6A6A",
+   "measured_top35_lum": 0.1745,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 4.68,
+   "measured_sat_p90": 0.032,
+   "measured_top35_std": 41.6,
+   "rb_diff": 0.1,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg30",
+   "no": 30,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "city",
+   "title": "밤 시골 버스정류장과 가로등",
+   "desc": "깊은 밤 시골길 버스정류장과 가로등의 온기. 상단은 짙은 남색 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "쿨톤"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "정류장",
+     "시골길"
+    ],
+    "subject": [
+     "가로등",
+     "벤치"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_30.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_08.png",
+   "driveId": "1BONgRE-k4ewito6AKMC3r5e3IytwH2hq",
+   "prompt": "Low-key vertical 2:3 film photograph of a small rural bus stop at night, a single warm streetlamp glowing against a deep blue night sky; the upper 50% is open dark sky for white quote text. Soft grain, quiet loneliness. No text, no logos, no watermark.",
+   "topHex": "#081621",
+   "textColor": "light",
+   "std": 5.0,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0283,
+   "measured_top35_hex": "#081621",
+   "measured_top35_lum": 0.0075,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 18.25,
+   "measured_sat_p90": 0.846,
+   "measured_top35_std": 5.0,
+   "rb_diff": 3.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg31",
+   "no": 31,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "season",
+   "title": "먹구름 바다 절벽 위 실루엣",
+   "desc": "먹구름이 몰려온 거친 바다, 절벽 끝에 선 작은 실루엣. 상단은 무거운 회청색 구름 여백.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "드라마틱한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "낮",
+     "흐린날"
+    ],
+    "place": [
+     "바다",
+     "절벽"
+    ],
+    "subject": [
+     "실루엣",
+     "파도",
+     "구름"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_31.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_09.png",
+   "driveId": "11h35ypyNOuQ8qPMeFYFXTTJy4CWebdN4",
+   "prompt": "Dramatic 35mm film vertical 2:3 photograph. A small silhouette of a lone person stands on a sea cliff beneath heavy dark clouds and churning waves; the upper 50% is brooding slate-grey storm sky for white quote text. Rich natural contrast, fine grain. No text, no logos, no watermark.",
+   "topHex": "#586470",
+   "textColor": "light",
+   "std": 21.2,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.1266,
+   "measured_top35_hex": "#586470",
+   "measured_top35_lum": 0.1308,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 5.81,
+   "measured_sat_p90": 0.348,
+   "measured_top35_std": 21.2,
+   "rb_diff": -16.7,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg32",
+   "no": 32,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "city",
+   "title": "저녁 다리 위 강 야경과 뒷모습",
+   "desc": "저녁 다리 위에서 바라본 강변 야경과 등을 보인 사람. 상단은 짙은 남색 저녁 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "저녁",
+     "밤"
+    ],
+    "place": [
+     "다리",
+     "강가",
+     "도시"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "야경"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_32.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_10.png",
+   "driveId": "1iVxvpPjOMM0hMJ5Vdg838H_YLBwd2H9B",
+   "prompt": "Moody 35mm film vertical 2:3 photograph at blue hour. A person seen from behind leans on a city bridge railing overlooking a river and glowing city lights; the upper 45% is deep blue evening sky for white quote text. Film grain, natural low light. No text, no logos, no watermark.",
+   "topHex": "#223B58",
+   "textColor": "light",
+   "std": 16.6,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0383,
+   "measured_top35_hex": "#223B58",
+   "measured_top35_lum": 0.046,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 10.94,
+   "measured_sat_p90": 0.702,
+   "measured_top35_std": 16.6,
+   "rb_diff": -20.0,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg33",
+   "no": 33,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "window",
+   "title": "저녁 기차 창밖 노을 들판",
+   "desc": "달리는 기차 창밖으로 펼쳐진 노을 들판과 전선. 상단은 주황빛 노을 하늘 여백.",
+   "tags": {
+    "mood": [
+     "서정적인",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘",
+     "저녁"
+    ],
+    "place": [
+     "기차",
+     "들판"
+    ],
+    "subject": [
+     "창문",
+     "노을"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_33.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_11.png",
+   "driveId": "1lnq99tiJiNbMPzPNh__BAFhRk3sfpQ7N",
+   "prompt": "Nostalgic vertical 2:3 film photograph looking out a train window at dusk: a golden-amber sunset over open fields framed by the dark window edge; the upper 50% is warm gradient sky for white quote text. Subtle grain, analog warmth. No text, no logos, no watermark.",
+   "topHex": "#494345",
+   "textColor": "light",
+   "std": 60.9,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.1002,
+   "measured_top35_hex": "#494345",
+   "measured_top35_lum": 0.1085,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 6.62,
+   "measured_sat_p90": 0.545,
+   "measured_top35_std": 60.9,
+   "rb_diff": 18.8,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg34",
+   "no": 34,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "city",
+   "title": "비 오는 횡단보도와 우산 쓴 뒷모습",
+   "desc": "비 내리는 밤 횡단보도, 우산을 쓴 사람의 뒷모습과 젖은 아스팔트의 반사광. 상단은 푸른 비구름 하늘 여백.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "차분한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤",
+     "흐린날"
+    ],
+    "place": [
+     "횡단보도",
+     "도시"
+    ],
+    "subject": [
+     "뒷모습",
+     "우산",
+     "빗방울"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_34.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_12.png",
+   "driveId": "1PpRyDkivpzNZ1fTbj0gaX2Ib6hSTAshk",
+   "prompt": "Cinematic 35mm film vertical 2:3 photograph of a rainy night crosswalk. A lone person with an umbrella seen from behind crosses the wet street, reflections shimmering on the asphalt; the upper 50% is deep blue rain-cloud sky for white quote text. Natural street light, film grain. No text, no logos, no watermark.",
+   "topHex": "#425F7B",
+   "textColor": "light",
+   "std": 16.8,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.0906,
+   "measured_top35_hex": "#425F7B",
+   "measured_top35_lum": 0.1118,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 6.49,
+   "measured_sat_p90": 0.565,
+   "measured_top35_std": 16.8,
+   "rb_diff": -18.3,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg35",
+   "no": 35,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "nature",
+   "title": "안개 낀 새벽 숲 햇살 줄기",
+   "desc": "안개 낀 새벽 숲 사이로 쏟아지는 햇살 줄기. 상단은 밝은 안개와 나뭇잎 여백.",
+   "tags": {
+    "mood": [
+     "몽환적",
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "새벽",
+     "아침"
+    ],
+    "place": [
+     "숲"
+    ],
+    "subject": [
+     "햇살",
+     "안개",
+     "나뭇가지"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_35.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_13.png",
+   "driveId": "122s9VzAodcIEu0SEkZQZh3vNWaoeqMGJ",
+   "prompt": "Ethereal vertical 2:3 film photograph of morning sunbeams streaming through misty forest trees; the upper 50% is soft luminous fog and foliage for dark quote text. Muted greens and warm light rays, natural grain, dreamy calm. No text, no logos, no watermark.",
+   "topHex": "#BEBAB1",
+   "textColor": "dark",
+   "std": 49.4,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.2665,
+   "measured_top35_hex": "#BEBAB1",
+   "measured_top35_lum": 0.5417,
+   "textHex": "#111111",
+   "wcag_contrast": 10.64,
+   "measured_sat_p90": 0.481,
+   "measured_top35_std": 49.4,
+   "rb_diff": 14.2,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg36",
+   "no": 36,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "nature",
+   "title": "노을 억새밭 속 작은 뒷모습",
+   "desc": "노을빛 억새밭 사이로 걸어가는 작은 뒷모습. 상단은 은은한 노을 하늘 여백.",
+   "tags": {
+    "mood": [
+     "서정적인",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "억새밭",
+     "들판"
+    ],
+    "subject": [
+     "뒷모습",
+     "억새",
+     "실루엣"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_36.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_14.png",
+   "driveId": "1QP_HTvtK5eOKMJmu5Xf9Q3EP3kefwAVF",
+   "prompt": "Warm 35mm film vertical 2:3 photograph at golden hour. A small figure seen from behind walks through a swaying silver-grass field; the upper 50% is a soft hazy amber sky for dark or light quote text. Muted warm palette, fine grain. No text, no logos, no watermark.",
+   "topHex": "#948C8A",
+   "textColor": "dark",
+   "std": 21.8,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.2115,
+   "measured_top35_hex": "#948C8A",
+   "measured_top35_lum": 0.2783,
+   "textHex": "#111111",
+   "wcag_contrast": 5.9,
+   "measured_sat_p90": 0.843,
+   "measured_top35_std": 21.8,
+   "rb_diff": 36.5,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg37",
+   "no": 37,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "window",
+   "title": "오래된 목조 서재 창가와 빈 의자",
+   "desc": "오래된 목조 서재 창가, 밖을 향한 빈 나무 의자. 상단은 어두운 목조 천장과 벽면 여백.",
+   "tags": {
+    "mood": [
+     "사색적인",
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "서재",
+     "실내"
+    ],
+    "subject": [
+     "의자",
+     "창문",
+     "책상"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_37.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_15.png",
+   "driveId": "1I27IuYjgxFF0xCdB7UXjjtCoFs_-XkHU",
+   "prompt": "Moody vertical 2:3 film photograph inside an old wooden study: an empty wooden chair faces a sunlit window, dust in the light; the upper 45% is dark timber wall and ceiling for white quote text. Warm low-key tones, authentic grain. No text, no logos, no watermark.",
+   "topHex": "#312716",
+   "textColor": "light",
+   "std": 19.8,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.1143,
+   "measured_top35_hex": "#312716",
+   "measured_top35_lum": 0.0271,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 13.61,
+   "measured_sat_p90": 0.667,
+   "measured_top35_std": 19.8,
+   "rb_diff": 30.6,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg38",
+   "no": 38,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "city",
+   "title": "비 갠 뒤 웅덩이에 비친 노을 하늘",
+   "desc": "비 갠 도시 거리, 웅덩이에 비친 노을 하늘과 지나는 사람들. 상단은 옅은 보랏빛 노을 하늘 여백.",
+   "tags": {
+    "mood": [
+     "서정적인",
+     "차분한"
+    ],
+    "color": [
+     "웜톤",
+     "쿨톤"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "도시",
+     "골목"
+    ],
+    "subject": [
+     "웅덩이",
+     "노을",
+     "거리"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_38.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_16.png",
+   "driveId": "1X_oRXG-nV9d6XaTpJDdvD_1kh47AEYTv",
+   "prompt": "Atmospheric 35mm film vertical 2:3 photograph after rain: a city street puddle mirrors a soft violet-and-peach sunset sky while distant pedestrians walk home; the upper 45% is open pastel dusk sky for dark quote text. Natural grain, muted film tones. No text, no logos, no watermark.",
+   "topHex": "#A0979E",
+   "textColor": "dark",
+   "std": 32.9,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.2134,
+   "measured_top35_hex": "#A0979E",
+   "measured_top35_lum": 0.3428,
+   "textHex": "#111111",
+   "wcag_contrast": 7.06,
+   "measured_sat_p90": 0.422,
+   "measured_top35_std": 32.9,
+   "rb_diff": 15.0,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg39",
+   "no": 39,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "people",
+   "title": "저녁 시골 버스 창가의 승객 실루엣",
+   "desc": "저녁 시골 버스 창가에 기대 앉은 승객의 실루엣. 상단은 차창 너머 저녁 하늘 여백.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "고요한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "저녁"
+    ],
+    "place": [
+     "버스",
+     "시골길"
+    ],
+    "subject": [
+     "실루엣",
+     "창문"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_39.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_17.png",
+   "driveId": "1RMUb5gqN9yqEJSr6zRgjDMNYDe_jIbPC",
+   "prompt": "Cinematic 35mm film vertical 2:3 photograph inside a country bus at dusk: the dark silhouette of a passenger by the window against a fading blue-hour landscape; the upper 45% is soft evening sky seen through glass for white quote text. Grain, quiet melancholy. No text, no logos, no watermark.",
+   "topHex": "#58626C",
+   "textColor": "dark",
+   "std": 75.7,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.1165,
+   "measured_top35_hex": "#58626C",
+   "measured_top35_lum": 0.206,
+   "textHex": "#111111",
+   "wcag_contrast": 4.6,
+   "measured_sat_p90": 0.545,
+   "measured_top35_std": 75.7,
+   "rb_diff": -3.6,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg40",
+   "no": 40,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "season",
+   "title": "해 질 녘 바다 위 긴 다리",
+   "desc": "해 질 녘 잔잔한 바다 위로 길게 뻗은 다리. 상단은 연보랏빛 노을 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "서정적인"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "바다",
+     "다리"
+    ],
+    "subject": [
+     "물결",
+     "다리"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_40.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_18.png",
+   "driveId": "1-8Xf5qpT9a3Rs48ud9lvRAK9FtW9IMCG",
+   "prompt": "Serene 35mm film vertical 2:3 photograph at dusk: a long bridge stretches across a calm sea under a muted lavender-peach sky; the upper 55% is smooth twilight gradient for dark quote text. Fine grain, quiet mood. No text, no logos, no watermark.",
+   "topHex": "#74737F",
+   "textColor": "light",
+   "std": 18.6,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.197,
+   "measured_top35_hex": "#74737F",
+   "measured_top35_lum": 0.1808,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 4.55,
+   "measured_sat_p90": 0.286,
+   "measured_top35_std": 18.6,
+   "rb_diff": 9.5,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg41",
+   "no": 41,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "nature",
+   "title": "가을 단풍 돌담길을 걷는 두 사람",
+   "desc": "가을 단풍이 든 돌담길을 나란히 걷는 두 사람의 뒷모습. 상단은 밝은 가을 하늘 여백.",
+   "tags": {
+    "mood": [
+     "따뜻한",
+     "차분한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "돌담길",
+     "골목"
+    ],
+    "subject": [
+     "뒷모습",
+     "단풍",
+     "돌담"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_41.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_19.png",
+   "driveId": "1iUo5W43tl9xMlR-HEp0Vm9xLI9_EEBBL",
+   "prompt": "Warm 35mm film vertical 2:3 photograph in autumn: two people seen from behind walk along an old stone wall lined with red-orange maple leaves; the upper 45% is soft pale autumn sky for dark quote text. Natural golden light, fine grain. No text, no logos, no watermark.",
+   "topHex": "#E3D4C0",
+   "textColor": "dark",
+   "std": 15.4,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.3689,
+   "measured_top35_hex": "#E3D4C0",
+   "measured_top35_lum": 0.6779,
+   "textHex": "#111111",
+   "wcag_contrast": 13.09,
+   "measured_sat_p90": 0.8,
+   "measured_top35_std": 15.4,
+   "rb_diff": 49.3,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg42",
+   "no": 42,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "city",
+   "title": "어스름한 저녁 골목 카페 테라스",
+   "desc": "어스름한 저녁, 한옥 골목 카페의 따뜻한 불빛과 빈 테라스. 상단은 푸른 저녁 하늘 여백.",
+   "tags": {
+    "mood": [
+     "따뜻한",
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "쿨톤"
+    ],
+    "time": [
+     "저녁"
+    ],
+    "place": [
+     "카페",
+     "골목",
+     "한옥"
+    ],
+    "subject": [
+     "불빛",
+     "의자"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_42.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_20.png",
+   "driveId": "1C5C3782d6cGRJSgJcrlOTX3x_0ocgj6K",
+   "prompt": "Moody 35mm film vertical 2:3 photograph at dusk: a small wooden cafe on a quiet alley glows with warm window light beside empty terrace chairs; the upper 50% is deep blue evening sky for white quote text. Natural low light, fine grain. No text, no logos, no watermark.",
+   "topHex": "#536785",
+   "textColor": "light",
+   "std": 10.2,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.0969,
+   "measured_top35_hex": "#536785",
+   "measured_top35_lum": 0.1339,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 5.71,
+   "measured_sat_p90": 0.765,
+   "measured_top35_std": 10.2,
+   "rb_diff": 5.4,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg43",
+   "no": 43,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "people",
+   "title": "아침 공원 산책로 부모와 아이 뒷모습",
+   "desc": "아침 햇살이 드는 공원 산책로, 나란히 걷는 부모와 아이의 뒷모습. 상단은 초록 나뭇잎과 밝은 하늘 여백.",
+   "tags": {
+    "mood": [
+     "따뜻한",
+     "편안한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "공원"
+    ],
+    "subject": [
+     "뒷모습",
+     "부모와 아이",
+     "나뭇잎"
+    ],
+    "season": [
+     "봄",
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_43.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_21.png",
+   "driveId": "1ezX7B3hQO9nG_t5oKGeSNsMKV5ib1vve",
+   "prompt": "Warm 35mm film vertical 2:3 photograph in a morning park: parents and a small child seen from behind walk hand in hand down a sunlit path under fresh green leaves; the upper 45% is bright foliage and soft sky for dark quote text. Natural light, gentle grain. No text, no logos, no watermark.",
+   "topHex": "#99A092",
+   "textColor": "dark",
+   "std": 76.1,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.3047,
+   "measured_top35_hex": "#99A092",
+   "measured_top35_lum": 0.4374,
+   "textHex": "#111111",
+   "wcag_contrast": 8.77,
+   "measured_sat_p90": 0.745,
+   "measured_top35_std": 76.1,
+   "rb_diff": 30.0,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg44",
+   "no": 44,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "season",
+   "title": "맑은 해변 맨발 산책 뒷모습",
+   "desc": "맑은 아침 해변을 맨발로 걷는 사람의 뒷모습과 잔잔한 파도. 상단은 밝은 하늘과 푸른 바다 여백.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "고요한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "해변",
+     "바다"
+    ],
+    "subject": [
+     "뒷모습",
+     "파도",
+     "맨발"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_44.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_22.png",
+   "driveId": "1oDx1kbRYWWxXmWHGeOZtVvDsjD3vo_cP",
+   "prompt": "Bright 35mm film vertical 2:3 photograph of a barefoot person seen from behind walking along a quiet sandy beach at morning; the upper 50% is pale blue sky and calm sea for dark quote text. Soft natural light, muted colors, fine grain. No text, no logos, no watermark.",
+   "topHex": "#B2C7D9",
+   "textColor": "dark",
+   "std": 20.6,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.5722,
+   "measured_top35_hex": "#B2C7D9",
+   "measured_top35_lum": 0.5638,
+   "textHex": "#111111",
+   "wcag_contrast": 11.04,
+   "measured_sat_p90": 0.298,
+   "measured_top35_std": 20.6,
+   "rb_diff": -4.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg45",
+   "no": 45,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "nature",
+   "title": "파란 하늘과 초록 들판 오솔길",
+   "desc": "파란 하늘 아래 초록 들판을 가르는 흙길 오솔길. 상단 55%는 맑은 하늘과 구름 여백.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "차분한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "들판"
+    ],
+    "subject": [
+     "오솔길",
+     "구름"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_45.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_23.png",
+   "driveId": "1apIAio3fqGolxNMi-lJU6kFue-AfPjua",
+   "prompt": "Fresh 35mm film vertical 2:3 photograph: a narrow dirt path winds through a green meadow under a bright blue sky with soft clouds; the upper 55% is open clear sky for dark quote text. Natural daylight, muted greens, fine grain. No text, no logos, no watermark.",
+   "topHex": "#B2CADF",
+   "textColor": "dark",
+   "std": 19.0,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4444,
+   "measured_top35_hex": "#B2CADF",
+   "measured_top35_lum": 0.579,
+   "textHex": "#111111",
+   "wcag_contrast": 11.31,
+   "measured_sat_p90": 0.649,
+   "measured_top35_std": 19.0,
+   "rb_diff": 10.9,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg46",
+   "no": 46,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "nature",
+   "title": "봄 벚꽃 시골길과 밝은 하늘",
+   "desc": "봄볕 아래 만개한 벚꽃이 늘어선 시골길. 상단은 밝고 옅은 봄 하늘 여백.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "서정적인"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "시골길"
+    ],
+    "subject": [
+     "벚꽃",
+     "나뭇가지"
+    ],
+    "season": [
+     "봄"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_46.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_24.png",
+   "driveId": "1mxn7lhyugQzgVIHGQwIq0Wh2tT4vDCGb",
+   "prompt": "Soft 35mm film vertical 2:3 photograph in spring: a rural lane lined with blooming cherry trees in pale pink blossom under a bright hazy sky; the upper 50% is light pale sky for dark quote text. Natural light, pastel tones, fine grain. No text, no logos, no watermark.",
+   "topHex": "#E7E8EC",
+   "textColor": "dark",
+   "std": 9.1,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.5584,
+   "measured_top35_hex": "#E7E8EC",
+   "measured_top35_lum": 0.8118,
+   "textHex": "#111111",
+   "wcag_contrast": 15.5,
+   "measured_sat_p90": 0.395,
+   "measured_top35_std": 9.1,
+   "rb_diff": 17.3,
+   "color_temp": "warm",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg47",
+   "no": 47,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "nature",
+   "title": "맑은 호수 위 작은 나룻배",
+   "desc": "맑은 호수 위에 떠 있는 작은 나룻배와 산 그림자. 상단은 밝은 하늘과 먼 산 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "편안한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "호수"
+    ],
+    "subject": [
+     "배",
+     "물결",
+     "산"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_47.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_25.png",
+   "driveId": "15P2ulPLg14dDp6xRRLGMpJaUwUIkoKy6",
+   "prompt": "Calm 35mm film vertical 2:3 photograph of a small wooden boat floating on a clear quiet lake with misty hills behind; the upper 55% is pale morning sky for dark quote text. Natural light, muted cool tones, fine grain. No text, no logos, no watermark.",
+   "topHex": "#C8D3DF",
+   "textColor": "dark",
+   "std": 14.4,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4649,
+   "measured_top35_hex": "#C8D3DF",
+   "measured_top35_lum": 0.6472,
+   "textHex": "#111111",
+   "wcag_contrast": 12.54,
+   "measured_sat_p90": 0.258,
+   "measured_top35_std": 14.4,
+   "rb_diff": -6.9,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg48",
+   "no": 48,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "still",
+   "title": "아침 햇살 한옥 툇마루와 빈 찻잔",
+   "desc": "아침 햇살이 비스듬히 드는 한옥 툇마루와 작은 찻잔 하나. 상단은 밝은 흰 회벽 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "따뜻한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "한옥"
+    ],
+    "subject": [
+     "찻잔",
+     "툇마루",
+     "햇살"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_48.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_26.png",
+   "driveId": "1k833AYcOGyX3qqP15fs82vWiw1Ws6m6f",
+   "prompt": "Quiet 35mm film vertical 2:3 photograph of a sunlit hanok wooden porch with a single small ceramic tea bowl; the upper 50% is a clean pale plaster wall with soft morning light for dark quote text. Warm muted tones, fine grain. No text, no logos, no watermark.",
+   "topHex": "#7A6B5A",
+   "textColor": "dark",
+   "std": 75.7,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.3198,
+   "measured_top35_hex": "#7A6B5A",
+   "measured_top35_lum": 0.2528,
+   "textHex": "#111111",
+   "wcag_contrast": 5.45,
+   "measured_sat_p90": 0.643,
+   "measured_top35_std": 75.7,
+   "rb_diff": 39.3,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg49",
+   "no": 49,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "season",
+   "title": "겨울 눈밭 위 발자국과 뒷모습",
+   "desc": "눈 덮인 들판을 가로질러 걷는 작은 뒷모습과 발자국. 상단은 밝은 회백색 겨울 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "낮",
+     "흐린날"
+    ],
+    "place": [
+     "눈밭",
+     "들판"
+    ],
+    "subject": [
+     "뒷모습",
+     "발자국",
+     "눈"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_49.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_27.png",
+   "driveId": "1Pn7yZ7w6782s701qxlSKkHSwfWh7CDb_",
+   "prompt": "Minimal 35mm film vertical 2:3 photograph in winter: a lone figure seen from behind walks across a wide snowfield leaving footprints; the upper 55% is pale overcast winter sky for dark quote text. Muted cool tones, fine grain. No text, no logos, no watermark.",
+   "topHex": "#ABB8C8",
+   "textColor": "dark",
+   "std": 22.1,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.5654,
+   "measured_top35_hex": "#ABB8C8",
+   "measured_top35_lum": 0.4831,
+   "textHex": "#111111",
+   "wcag_contrast": 9.59,
+   "measured_sat_p90": 0.19,
+   "measured_top35_std": 22.1,
+   "rb_diff": -15.9,
+   "color_temp": "cool",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg50",
+   "no": 50,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "nature",
+   "title": "가을 코스모스 들판과 실루엣",
+   "desc": "가을 코스모스가 흐드러진 들판을 걷는 사람의 실루엣. 상단은 맑고 옅은 가을 하늘 여백.",
+   "tags": {
+    "mood": [
+     "서정적인",
+     "편안한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "들판"
+    ],
+    "subject": [
+     "뒷모습",
+     "코스모스",
+     "실루엣"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_50.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_28.png",
+   "driveId": "1xaeEaNx-yHTtT1dzsWB-JSHVmZ-RJ2Ld",
+   "prompt": "Gentle 35mm film vertical 2:3 photograph in autumn: a lone figure walks through a field of pale pink cosmos flowers under a soft light-blue sky; the upper 50% is open sky for dark quote text. Natural light, muted tones, fine grain. No text, no logos, no watermark.",
+   "topHex": "#9AB9D3",
+   "textColor": "dark",
+   "std": 17.0,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.448,
+   "measured_top35_hex": "#9AB9D3",
+   "measured_top35_lum": 0.4683,
+   "textHex": "#111111",
+   "wcag_contrast": 9.32,
+   "measured_sat_p90": 0.589,
+   "measured_top35_std": 17.0,
+   "rb_diff": -8.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg51",
+   "no": 51,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "nature",
+   "title": "햇살 강변 자전거길 뒷모습",
+   "desc": "햇살 좋은 강변 자전거길을 걷는 사람의 뒷모습과 물길. 상단은 밝은 하늘과 강 여백.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "따뜻한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "강가",
+     "자전거길"
+    ],
+    "subject": [
+     "뒷모습",
+     "자전거"
+    ],
+    "season": [
+     "봄",
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_51.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_29.png",
+   "driveId": "1w0EcdhFOD4SObPFG67Icv1Fvkk9OlxGy",
+   "prompt": "Warm 35mm film vertical 2:3 photograph of a riverside bicycle path in golden afternoon light: a person seen from behind walks beside the water; the upper 50% is soft bright sky and river for dark quote text. Natural warm light, fine grain. No text, no logos, no watermark.",
+   "topHex": "#C4D3E3",
+   "textColor": "dark",
+   "std": 15.0,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4895,
+   "measured_top35_hex": "#C4D3E3",
+   "measured_top35_lum": 0.6458,
+   "textHex": "#111111",
+   "wcag_contrast": 12.51,
+   "measured_sat_p90": 0.729,
+   "measured_top35_std": 15.0,
+   "rb_diff": 16.5,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg52",
+   "no": 52,
+   "ai": "지과장",
+   "round": "실사30",
+   "batch": "photo30",
+   "group": "city",
+   "title": "오후 시골 기차역 플랫폼과 빈 벤치",
+   "desc": "오후 햇살이 내려앉은 시골 기차역 플랫폼과 빈 벤치. 상단은 밝은 하늘과 먼 산 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "기차역"
+    ],
+    "subject": [
+     "벤치",
+     "기차",
+     "플랫폼"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_52.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사대량_30.png",
+   "driveId": "1JCjru-TntgCyDcA8ndhosxhQGUVsDtr_",
+   "prompt": "Nostalgic 35mm film vertical 2:3 photograph of a quiet rural train platform with a small empty wooden bench beside the tracks; the upper 55% is pale afternoon sky and distant hills for dark quote text. Warm natural light, fine grain. No text, no logos, no watermark.",
+   "topHex": "#C7CCCF",
+   "textColor": "dark",
+   "std": 19.5,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4224,
+   "measured_top35_hex": "#C7CCCF",
+   "measured_top35_lum": 0.6086,
+   "textHex": "#111111",
+   "wcag_contrast": 11.84,
+   "measured_sat_p90": 0.624,
+   "measured_top35_std": 19.5,
+   "rb_diff": 24.1,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg53",
+   "no": 53,
+   "ai": "지과장",
+   "round": "실사9",
+   "batch": "photo9",
+   "group": "season",
+   "title": "해 질 녘 바다 앞 뒷모습",
+   "desc": "노을 지는 바다를 바라보고 선 사람의 뒷모습과 잔잔한 파도. 상단은 어두운 황혼 하늘 여백.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "고요한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "바다"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "파도"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_53.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사판_01.png",
+   "driveId": "1VTfZKD3lV0VTruu9KnXh8Xln5mg9ntpI",
+   "prompt": "Cinematic 35mm film vertical 2:3 photograph at dusk: a lone person seen from behind stands facing a dark calm sea under a fading indigo-amber sky; upper 50% is deep dusk sky for white quote text. Grain, moody low light. No text, no logos, no watermark.",
+   "topHex": "#34445D",
+   "textColor": "light",
+   "std": 13.5,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.0585,
+   "measured_top35_hex": "#34445D",
+   "measured_top35_lum": 0.0591,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 9.62,
+   "measured_sat_p90": 0.518,
+   "measured_top35_std": 13.5,
+   "rb_diff": -16.7,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg54",
+   "no": 54,
+   "ai": "지과장",
+   "round": "실사9",
+   "batch": "photo9",
+   "group": "nature",
+   "title": "황금빛 능선을 걷는 등산객",
+   "desc": "황금빛 억새 능선을 한 걸음씩 걷는 등산객의 뒷모습. 상단은 앰버빛 구름 하늘 여백.",
+   "tags": {
+    "mood": [
+     "서정적인",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "능선",
+     "산"
+    ],
+    "subject": [
+     "뒷모습",
+     "등산객",
+     "억새"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "역광"
+    ]
+   },
+   "img": "img/bg_54.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사판_02.png",
+   "driveId": "1T85p1v6d2oES1XYt_IFnyqF9K4JsfKYh",
+   "prompt": "Golden-hour 35mm film vertical 2:3 photograph: a lone hiker seen from behind walks along an amber-lit mountain ridge under soft glowing clouds; the upper 50% is warm dramatic sky for white quote text. Natural backlight, fine grain. No text, no logos, no watermark.",
+   "topHex": "#786E66",
+   "textColor": "light",
+   "std": 16.6,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.1541,
+   "measured_top35_hex": "#786E66",
+   "measured_top35_lum": 0.1666,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 4.85,
+   "measured_sat_p90": 0.842,
+   "measured_top35_std": 16.6,
+   "rb_diff": 37.4,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg55",
+   "no": 55,
+   "ai": "지과장",
+   "round": "실사9",
+   "batch": "photo9",
+   "group": "city",
+   "title": "어두운 터널 끝의 푸른 바다",
+   "desc": "어두운 돌 터널 끝, 눈부신 푸른 바다를 향해 걸어가는 사람. 상단은 깊은 터널 어둠 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "드라마틱한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "터널",
+     "바다"
+    ],
+    "subject": [
+     "실루엣",
+     "터널",
+     "바다"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_55.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사판_03.png",
+   "driveId": "1RoXf9nyThT-70LoJnuNJddPM36sK7XF6",
+   "prompt": "Moody low-key vertical 2:3 analog photograph: inside a shadowed stone tunnel a lone traveler seen from behind walks toward a vivid cobalt-blue sea and sunlit sky framed by the tunnel opening; upper 45% fades into deep charcoal for white quote text. Fine grain, emotional metaphor. No text, no logos, no watermark.",
+   "topHex": "#080804",
+   "textColor": "light",
+   "std": 3.2,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0803,
+   "measured_top35_hex": "#080804",
+   "measured_top35_lum": 0.0023,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 20.09,
+   "measured_sat_p90": 0.714,
+   "measured_top35_std": 3.2,
+   "rb_diff": 6.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg56",
+   "no": 56,
+   "ai": "지과장",
+   "round": "실사9",
+   "batch": "photo9",
+   "group": "season",
+   "title": "흑백 파도 위의 조각배",
+   "desc": "거친 흑백 파도 위를 가르는 작은 조각배. 상단은 밝은 회백 하늘 여백.",
+   "tags": {
+    "mood": [
+     "드라마틱한",
+     "고요한"
+    ],
+    "color": [
+     "흑백"
+    ],
+    "time": [
+     "흐린날"
+    ],
+    "place": [
+     "바다"
+    ],
+    "subject": [
+     "배",
+     "파도"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_56.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사판_04.png",
+   "driveId": "1XsPkTAAAWRe42-60viLxsnM_ZIW0s3H3",
+   "prompt": "Stark, poetic black-and-white 35mm film vertical 2:3 photograph: a small weathered wooden boat cuts across dramatic textured ocean waves under billowing sea mist; upper 50% is soft luminous silver-grey overcast sky for dark quote text. High emotional contrast, timeless monochrome. No text, no logos, no watermark.",
+   "topHex": "#D3D3D2",
+   "textColor": "dark",
+   "std": 9.1,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "4_bw_drama",
+   "measured_full_lum": 0.372,
+   "measured_top35_hex": "#D3D3D2",
+   "measured_top35_lum": 0.6512,
+   "textHex": "#111111",
+   "wcag_contrast": 12.61,
+   "measured_sat_p90": 0.015,
+   "measured_top35_std": 9.1,
+   "rb_diff": 0.2,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg57",
+   "no": 57,
+   "ai": "지과장",
+   "round": "실사9",
+   "batch": "photo9",
+   "group": "city",
+   "title": "비 오는 골목과 우산 쓴 두 사람",
+   "desc": "비 내리는 저녁 골목, 우산을 함께 쓴 두 사람의 뒷모습과 가로등 불빛. 상단은 짙은 남색 비구름 하늘 여백.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "서정적인"
+    ],
+    "color": [
+     "웜톤",
+     "쿨톤"
+    ],
+    "time": [
+     "밤",
+     "흐린날"
+    ],
+    "place": [
+     "골목",
+     "도시"
+    ],
+    "subject": [
+     "뒷모습",
+     "우산",
+     "빗방울"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_57.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사판_05.png",
+   "driveId": "1B3zEyeH1d4JqIyL8Es0aGiCceZwkpUFl",
+   "prompt": "Cinematic 35mm film vertical 2:3 photograph of a rainy alley at dusk: two people sharing an umbrella walk away toward a warm streetlamp, wet paving reflecting light; upper 45% is dark blue rain sky for white quote text. Natural low light, fine grain. No text, no logos, no watermark.",
+   "topHex": "#496B8F",
+   "textColor": "light",
+   "std": 15.6,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.102,
+   "measured_top35_hex": "#496B8F",
+   "measured_top35_lum": 0.143,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 5.44,
+   "measured_sat_p90": 0.841,
+   "measured_top35_std": 15.6,
+   "rb_diff": -10.8,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg58",
+   "no": 58,
+   "ai": "지과장",
+   "round": "실사9",
+   "batch": "photo9",
+   "group": "people",
+   "title": "나무 그늘 아래 쉬어가는 뒷모습",
+   "desc": "큰 나무 그늘 아래 벤치에 앉아 쉬는 사람의 뒷모습과 햇살 드는 잔디밭. 상단은 밝고 푸른 하늘 여백.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "공원"
+    ],
+    "subject": [
+     "뒷모습",
+     "벤치",
+     "나무"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_58.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사판_06.png",
+   "driveId": "1P9mDOC9I-SV68NUx0TOICdq_BuNWH4ym",
+   "prompt": "Warm 35mm film vertical 2:3 photograph: a person seen from behind rests on a bench beneath a large shady tree beside a sunlit lawn; the upper 45% is soft bright sky and foliage for dark quote text. Natural light, gentle grain. No text, no logos, no watermark.",
+   "topHex": "#B2C3D4",
+   "textColor": "dark",
+   "std": 15.4,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4647,
+   "measured_top35_hex": "#B2C3D4",
+   "measured_top35_lum": 0.5358,
+   "textHex": "#111111",
+   "wcag_contrast": 10.53,
+   "measured_sat_p90": 0.616,
+   "measured_top35_std": 15.4,
+   "rb_diff": 2.4,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg59",
+   "no": 59,
+   "ai": "지과장",
+   "round": "실사9",
+   "batch": "photo9",
+   "group": "nature",
+   "title": "아침 한강 둔치 벤치와 윤슬",
+   "desc": "아침 햇살이 반짝이는 한강 둔치의 빈 벤치와 잔물결. 상단은 밝은 아침 하늘과 도시 실루엣 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "편안한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "강가",
+     "벤치"
+    ],
+    "subject": [
+     "벤치",
+     "윤슬",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_59.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사판_07.png",
+   "driveId": "1iIiX-5cJQYQEWscu00BoKTRgVYCZUQvx",
+   "prompt": "Bright 35mm film vertical 2:3 photograph of an empty bench on a riverside embankment overlooking sparkling morning water and a hazy city skyline; the upper 50% is pale morning sky for dark quote text. Natural light, fine grain. No text, no logos, no watermark.",
+   "topHex": "#D7DCE3",
+   "textColor": "dark",
+   "std": 12.1,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4943,
+   "measured_top35_hex": "#D7DCE3",
+   "measured_top35_lum": 0.7144,
+   "textHex": "#111111",
+   "wcag_contrast": 13.75,
+   "measured_sat_p90": 0.522,
+   "measured_top35_std": 12.1,
+   "rb_diff": 5.4,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg60",
+   "no": 60,
+   "ai": "지과장",
+   "round": "실사9",
+   "batch": "photo9",
+   "group": "nature",
+   "title": "오후 빛이 비치는 들길",
+   "desc": "오후 햇살이 비스듬히 드는 풀밭 사이 흙길. 상단은 밝은 하늘과 먼 산 여백.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "차분한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "들길",
+     "들판"
+    ],
+    "subject": [
+     "오솔길",
+     "풀"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_60.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사판_08.png",
+   "driveId": "1czNa3I7ufp-geOAUcAzbu9mUj5Y1awIS",
+   "prompt": "Gentle 35mm film vertical 2:3 photograph of a dirt footpath winding through tall grass in warm afternoon light; the upper 50% is pale bright sky and distant hills for dark quote text. Natural light, fine grain. No text, no logos, no watermark.",
+   "topHex": "#D3D5D8",
+   "textColor": "dark",
+   "std": 15.1,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4247,
+   "measured_top35_hex": "#D3D5D8",
+   "measured_top35_lum": 0.6726,
+   "textHex": "#111111",
+   "wcag_contrast": 13.0,
+   "measured_sat_p90": 0.759,
+   "measured_top35_std": 15.1,
+   "rb_diff": 28.6,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg61",
+   "no": 61,
+   "ai": "지과장",
+   "round": "실사9",
+   "batch": "photo9",
+   "group": "season",
+   "title": "노을빛 호숫가 부두의 두 사람",
+   "desc": "노을빛 호숫가 부두 끝에 나란히 앉은 두 사람의 뒷모습. 상단은 잔잔한 노을 하늘 여백.",
+   "tags": {
+    "mood": [
+     "따뜻한",
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "호수",
+     "부두"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "호수"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_61.webp",
+   "file": "지과장_2026-12-26_글반장배경_실사판_09.png",
+   "driveId": "1QbaWVgSj4PeKz7hUfzIdRcOm9oncQfCI",
+   "prompt": "Warm 35mm film vertical 2:3 photograph at sunset: two people seen from behind sit together at the end of a wooden lakeside pier, soft amber light on calm water; the upper 50% is pastel dusk sky for dark or light quote text. Natural light, fine grain. No text, no logos, no watermark.",
+   "topHex": "#5D616D",
+   "textColor": "light",
+   "std": 23.7,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.2071,
+   "measured_top35_hex": "#5D616D",
+   "measured_top35_lum": 0.1302,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 5.83,
+   "measured_sat_p90": 0.397,
+   "measured_top35_std": 23.7,
+   "rb_diff": 15.9,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg62",
+   "no": 62,
+   "ai": "뮤대리",
+   "round": "실사4",
+   "batch": "muse_photo4",
+   "group": "season",
+   "title": "바다 앞 혼자인 사람",
+   "desc": "노을 지는 바다를 마주 보고 홀로 앉은 사람의 뒷모습. 상단은 차분한 황혼 하늘 여백.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "쿨톤"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "바다"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_62.webp",
+   "file": "뮤대리_2026-12-26_글반장배경_실사_01.webp",
+   "driveId": "1rVfKzejIJhYkd6TF3c_dpmrCWsCDTas-",
+   "prompt": "Lone person seen from behind sitting on a rocky shore facing a calm sea at dusk, 35mm film vertical 2:3, muted twilight palette, fine grain, upper half calm sky for quote text. No text, no logos, no watermark.",
+   "topHex": "#6B6D74",
+   "textColor": "light",
+   "std": 22.3,
+   "added": "2026-12-26",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.1319,
+   "measured_top35_hex": "#6B6D74",
+   "measured_top35_lum": 0.1614,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 4.97,
+   "measured_sat_p90": 0.25,
+   "measured_top35_std": 22.3,
+   "rb_diff": 3.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg63",
+   "no": 63,
+   "ai": "뮤대리",
+   "round": "실사4",
+   "batch": "muse_photo4",
+   "group": "nature",
+   "title": "능선 등산객",
+   "desc": "안개 낀 능선을 홀로 걸어가는 등산객의 실루엣. 상단은 밝은 안개 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "몽환적"
+    ],
+    "color": [
+     "뉴트럴",
+     "저채도"
+    ],
+    "time": [
+     "아침",
+     "흐린날"
+    ],
+    "place": [
+     "능선",
+     "산"
+    ],
+    "subject": [
+     "실루엣",
+     "안개",
+     "등산객"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_63.webp",
+   "file": "뮤대리_2026-12-26_글반장배경_실사_02.webp",
+   "driveId": "1TJUZeoGeOFyCp9d8eVFrPHROg9DLbpp4",
+   "prompt": "Hiker silhouette walking a misty mountain ridge, 35mm film vertical 2:3, soft pale fog sky filling the upper half, muted tones, fine grain. No text, no logos, no watermark.",
+   "topHex": "#DCD2CA",
+   "textColor": "dark",
+   "std": 6.8,
+   "added": "2026-12-26",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4111,
+   "measured_top35_hex": "#DCD2CA",
+   "measured_top35_lum": 0.6547,
+   "textHex": "#111111",
+   "wcag_contrast": 12.67,
+   "measured_sat_p90": 0.442,
+   "measured_top35_std": 6.8,
+   "rb_diff": 13.5,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg64",
+   "no": 64,
+   "ai": "뮤대리",
+   "round": "실사4",
+   "batch": "muse_photo4",
+   "group": "city",
+   "title": "우산 쓴 두 사람",
+   "desc": "비 오는 밤길, 우산을 함께 쓴 두 사람의 뒷모습과 젖은 거리의 가로등 불빛. 상단은 짙은 비구름 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "서정적인"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤",
+     "흐린날"
+    ],
+    "place": [
+     "골목",
+     "도시"
+    ],
+    "subject": [
+     "뒷모습",
+     "우산",
+     "빗방울"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_64.webp",
+   "file": "뮤대리_2026-12-26_글반장배경_실사_03.webp",
+   "driveId": "1-ofHVtUZkD2MzECxKA38um9x6JQ2Wyhf",
+   "prompt": "Two people sharing an umbrella seen from behind on a rainy night street, 35mm film vertical 2:3, warm streetlamp glow on wet pavement, dark stormy sky in the upper half. No text, no logos, no watermark.",
+   "topHex": "#38424A",
+   "textColor": "light",
+   "std": 10.8,
+   "added": "2026-12-26",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.0417,
+   "measured_top35_hex": "#38424A",
+   "measured_top35_lum": 0.0536,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 10.13,
+   "measured_sat_p90": 0.423,
+   "measured_top35_std": 10.8,
+   "rb_diff": -3.5,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg65",
+   "no": 65,
+   "ai": "뮤대리",
+   "round": "실사4",
+   "batch": "muse_photo4",
+   "group": "people",
+   "title": "나무 그늘 휴식",
+   "desc": "햇살 좋은 공원, 큰 나무 그늘의 벤치에 기대 쉬는 사람과 초록 잔디. 상단은 밝은 초록 나뭇잎과 하늘 여백.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "따뜻한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "공원"
+    ],
+    "subject": [
+     "뒷모습",
+     "벤치",
+     "나무"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_65.webp",
+   "file": "뮤대리_2026-12-26_글반장배경_실사_04.webp",
+   "driveId": "1pzHTbNu3OALLUPrAnEtzqaHzw4eqpmOX",
+   "prompt": "Resting under tree shade in a sunny park, person relaxing on a bench seen from behind, 35mm film vertical 2:3, bright leaves and sky in the upper half, fine grain. No text, no logos, no watermark.",
+   "topHex": "#80866E",
+   "textColor": "dark",
+   "std": 63.8,
+   "added": "2026-12-26",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.2659,
+   "measured_top35_hex": "#80866E",
+   "measured_top35_lum": 0.2965,
+   "textHex": "#111111",
+   "wcag_contrast": 6.23,
+   "measured_sat_p90": 0.745,
+   "measured_top35_std": 63.8,
+   "rb_diff": 32.1,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg66",
+   "no": 66,
+   "ai": "지과장",
+   "round": "5차",
+   "batch": "round5",
+   "group": "season",
+   "title": "초승달 아래 남색 밤바다",
+   "desc": "짙은 남색 밤하늘과 수평선 위로 작은 초승달이 떠오른 고요한 밤바다. 상단 55%는 깊은 남색 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "바다"
+    ],
+    "subject": [
+     "달",
+     "수평선",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_66.webp",
+   "file": "지과장_2026-12-26_글반장배경5차_01.png",
+   "driveId": "1Jk6f82RTb6vKe867EV8ZO4NLdHVZ95jt",
+   "prompt": "Quiet deep-navy night sea under a tiny crescent moon, 35mm film vertical 2:3, smooth dark sky filling the upper 55% for white quote text, subtle film grain. No text, no logos, no watermark.",
+   "topHex": "#293A53",
+   "textColor": "light",
+   "std": 9.5,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0422,
+   "measured_top35_hex": "#293A53",
+   "measured_top35_lum": 0.042,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 11.41,
+   "measured_sat_p90": 0.571,
+   "measured_top35_std": 9.5,
+   "rb_diff": -30.9,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg67",
+   "no": 67,
+   "ai": "지과장",
+   "round": "5차",
+   "batch": "round5",
+   "group": "window",
+   "title": "어두운 빈 방과 바닥의 한 줄기 빛",
+   "desc": "어두운 회벽의 빈 방, 바닥에 스며든 가느다란 한 줄기 빛. 상단은 깊은 그림자 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "사색적인"
+    ],
+    "color": [
+     "뉴트럴",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "실내"
+    ],
+    "subject": [
+     "그림자",
+     "빛"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "미니멀",
+     "자연광",
+     "에디토리얼"
+    ]
+   },
+   "img": "img/bg_67.webp",
+   "file": "지과장_2026-12-26_글반장배경5차_02.png",
+   "driveId": "12RY6ekiPaOMH786jEUPkpGiE0LbqKuy4",
+   "prompt": "Dark minimal empty room with a single thin shaft of light across the floor, 35mm film vertical 2:3, deep shadow filling the upper half for white quote text, quiet grain. No text, no logos, no watermark.",
+   "topHex": "#282C2B",
+   "textColor": "light",
+   "std": 16.1,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0323,
+   "measured_top35_hex": "#282C2B",
+   "measured_top35_lum": 0.0279,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 13.47,
+   "measured_sat_p90": 0.185,
+   "measured_top35_std": 16.1,
+   "rb_diff": -4.5,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg68",
+   "no": 68,
+   "ai": "지과장",
+   "round": "5차",
+   "batch": "round5",
+   "group": "city",
+   "title": "한옥 기와 처마와 흐린 하늘",
+   "desc": "흐린 하늘을 배경으로 곡선을 그리는 한옥 기와 처마. 상단 55%는 밝은 회백 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "차분한"
+    ],
+    "color": [
+     "뉴트럴",
+     "저채도"
+    ],
+    "time": [
+     "흐린날",
+     "낮"
+    ],
+    "place": [
+     "한옥"
+    ],
+    "subject": [
+     "기와",
+     "처마"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_68.webp",
+   "file": "지과장_2026-12-26_글반장배경5차_03.png",
+   "driveId": "1AAxflK_rs1M1eFABJS4sAO1TVoovXtLU",
+   "prompt": "Curved traditional Korean hanok roof tiles and eaves against a pale overcast sky, 35mm film vertical 2:3, clean bright sky filling the upper 55% for dark quote text, fine grain. No text, no logos, no watermark.",
+   "topHex": "#DEE0E6",
+   "textColor": "dark",
+   "std": 5.6,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.5754,
+   "measured_top35_hex": "#DEE0E6",
+   "measured_top35_lum": 0.7471,
+   "textHex": "#111111",
+   "wcag_contrast": 14.33,
+   "measured_sat_p90": 0.25,
+   "measured_top35_std": 5.6,
+   "rb_diff": -3.9,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg69",
+   "no": 69,
+   "ai": "지과장",
+   "round": "5차",
+   "batch": "round5",
+   "group": "window",
+   "title": "한지 창호 문살과 따뜻한 벽",
+   "desc": "따뜻한 베이지 벽면 아래 한지 창호의 기하학적 문살. 상단은 담백한 벽면 여백.",
+   "tags": {
+    "mood": [
+     "따뜻한",
+     "차분한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "한옥",
+     "실내"
+    ],
+    "subject": [
+     "창문",
+     "문살",
+     "한지"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "미니멀",
+     "자연광",
+     "에디토리얼"
+    ]
+   },
+   "img": "img/bg_69.webp",
+   "file": "지과장_2026-12-26_글반장배경5차_04.png",
+   "driveId": "1MxZkMk_EqhjeUj8vESTj6FSbiYTYGQ6H",
+   "prompt": "Warm hanji paper lattice window beneath a clean beige plaster wall, 35mm film vertical 2:3, plain warm wall filling the upper half for dark quote text, soft natural light. No text, no logos, no watermark.",
+   "topHex": "#CEC2B1",
+   "textColor": "dark",
+   "std": 30.6,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.5295,
+   "measured_top35_hex": "#CEC2B1",
+   "measured_top35_lum": 0.5688,
+   "textHex": "#111111",
+   "wcag_contrast": 11.13,
+   "measured_sat_p90": 0.529,
+   "measured_top35_std": 30.6,
+   "rb_diff": 41.6,
+   "color_temp": "warm",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg70",
+   "no": 70,
+   "ai": "지과장",
+   "round": "5차",
+   "batch": "round5",
+   "group": "nature",
+   "title": "안개 속 대나무 잎",
+   "desc": "안개 낀 새벽, 흐릿한 회백 하늘 앞으로 드리운 대나무 잎. 상단 55%는 밝은 안개 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "차분한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "새벽",
+     "흐린날"
+    ],
+    "place": [
+     "대나무",
+     "정원"
+    ],
+    "subject": [
+     "대나무",
+     "안개"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "미니멀",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_70.webp",
+   "file": "지과장_2026-12-26_글반장배경5차_05.png",
+   "driveId": "1foIBraSrH-GeoVIT7IvTv2Va2ewoANLd",
+   "prompt": "Bamboo leaves emerging from soft mist against a pale grey background, 35mm film vertical 2:3, airy bright mist filling the upper 55% for dark quote text, fine grain. No text, no logos, no watermark.",
+   "topHex": "#ECEBEC",
+   "textColor": "dark",
+   "std": 2.4,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.5779,
+   "measured_top35_hex": "#ECEBEC",
+   "measured_top35_lum": 0.8342,
+   "textHex": "#111111",
+   "wcag_contrast": 15.9,
+   "measured_sat_p90": 0.303,
+   "measured_top35_std": 2.4,
+   "rb_diff": 8.5,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg71",
+   "no": 71,
+   "ai": "지과장",
+   "round": "4차",
+   "batch": "round4",
+   "group": "nature",
+   "title": "안개 낀 고요한 호숫가",
+   "desc": "이른 아침 안개가 낮게 깔린 한국의 고요한 호숫가를 담담한 블루그레이와 은백색 톤으로 담은 에디토리얼 미니멀 사진입니다. 상단 40%를 매끄럽고 부드러운 안개 낀 하늘 여백으로 비워두어 문장을 깔끔하게 얹을 수 있습니다. 하단의 잔잔한 물결과 희미한 먼 산 능선이 고요한 아침의 정취를 전합니다.",
+   "tags": {
+    "mood": [
+     "고요한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "호수"
+    ],
+    "subject": [
+     "안개",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "에디토리얼",
+     "미니멀",
+     "35mm 필름"
+    ]
+   },
+   "img": "img/bg_71.webp",
+   "file": "지과장_2026-12-26_글반장배경4차_01.png",
+   "driveId": "1Grp7iIADF_niJ_bTDTSkhLzO6dPACuyJ",
+   "prompt": "Editorial minimalist photograph of a calm misty lake in Korea at early morning, serene pale blue-grey and soft silver-white tones. The upper 40% is clean, smooth misty pale sky negative space for text overlay. Gentle water ripples and a faint distant shoreline appear in the lower 55%. Natural diffused light, muted low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#D1D8E0",
+   "textColor": "dark",
+   "std": 13.5,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.503,
+   "measured_top35_hex": "#D1D8E0",
+   "measured_top35_lum": 0.684,
+   "textHex": "#111111",
+   "wcag_contrast": 13.2,
+   "measured_sat_p90": 0.159,
+   "measured_top35_std": 13.5,
+   "rb_diff": -8.4,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg72",
+   "no": 72,
+   "ai": "지과장",
+   "round": "4차",
+   "batch": "round4",
+   "group": "still",
+   "title": "오후 햇살이 머무는 카페 모퉁이",
+   "desc": "늦은 오후의 부드러운 햇살이 스며드는 조용한 카페 모퉁이의 밝은 원목 테이블과 무광 세라믹 컵을 담은 사진입니다. 상단 40%는 장식 없는 따뜻한 오프화이트 플라스터 벽면 여백으로 구성해 텍스트 가독성을 높였습니다. 창틀 사이로 내려앉은 은은한 그림자와 저채도 어스 톤이 아늑한 여운을 줍니다.",
+   "tags": {
+    "mood": [
+     "따뜻한",
+     "포근한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "카페",
+     "실내"
+    ],
+    "subject": [
+     "머그컵",
+     "책상",
+     "그림자"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "에디토리얼",
+     "미니멀",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_72.webp",
+   "file": "지과장_2026-12-26_글반장배경4차_02.png",
+   "driveId": "1QYnkvt5kuU-fqsg7dLL0ccA9HfxTuBg6",
+   "prompt": "Editorial minimalist interior photograph of a quiet cafe corner in soft late afternoon sunlight, featuring the edge of a warm pale wood table and a simple matte ceramic cup. The upper 40% is clean, unadorned warm off-white plaster wall negative space for text overlay. Soft window shadows fall gently across the lower 55%. Natural light, muted warm earthy tones, low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#B0A89B",
+   "textColor": "dark",
+   "std": 17.8,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.415,
+   "measured_top35_hex": "#B0A89B",
+   "measured_top35_lum": 0.402,
+   "textHex": "#111111",
+   "wcag_contrast": 8.13,
+   "measured_sat_p90": 0.429,
+   "measured_top35_std": 17.8,
+   "rb_diff": 27.8,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg73",
+   "no": 73,
+   "ai": "지과장",
+   "round": "4차",
+   "batch": "round4",
+   "group": "still",
+   "title": "코튼 종이 위의 말린 유칼립투스",
+   "desc": "따뜻한 아이보리빛 텍스처 코튼 린넨 종이 위에 놓인 섬세한 말린 유칼립투스 한 가지를 담은 미니멀 정물 사진입니다. 상단 40%는 종이 질감만 남긴 맑고 넓은 여백으로 비워두어 어떤 글귀도 정갈하게 어우러집니다. 부드러운 확산광 아래 식물 줄기와 은은한 그림자가 차분한 에디토리얼 무드를 완성합니다.",
+   "tags": {
+    "mood": [
+     "차분한",
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "뉴트럴",
+     "저채도"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "실내"
+    ],
+    "subject": [
+     "유칼립투스",
+     "종이"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "미니멀",
+     "에디토리얼",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_73.webp",
+   "file": "지과장_2026-12-26_글반장배경4차_03.png",
+   "driveId": "12Rn4-jhg6g61YfLSdC58L86THF1jx3ud",
+   "prompt": "Editorial minimalist still life photograph of a single delicate dried eucalyptus stem resting softly on warm ivory textured cotton linen paper. The upper 40% is completely clean, airy pale ivory paper negative space for text overlay. The botanical stem and its faint natural shadow sit gently in the lower 55%. Soft diffused natural daylight, muted sage and cream palette, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#E9E6DF",
+   "textColor": "dark",
+   "std": 4.1,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.705,
+   "measured_top35_hex": "#E9E6DF",
+   "measured_top35_lum": 0.7917,
+   "textHex": "#111111",
+   "wcag_contrast": 15.14,
+   "measured_sat_p90": 0.121,
+   "measured_top35_std": 4.1,
+   "rb_diff": 15.3,
+   "color_temp": "warm",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg74",
+   "no": 74,
+   "ai": "지과장",
+   "round": "4차",
+   "batch": "round4",
+   "group": "season",
+   "title": "해 질 녘 파스텔 하늘",
+   "desc": "지평선 부근의 더스티 피치에서 상단의 연한 라벤더 블루로 부드럽게 이어지는 서울의 해 질 녘 하늘을 담았습니다. 상단 40%가 매끄러운 파스텔 황혼 그라데이션 여백으로 확보되어 텍스트 배치에 이상적입니다. 하단 끝에 아주 낮고 희미한 도시 능선 실루엣만 남겨 고요한 여운을 더합니다.",
+   "tags": {
+    "mood": [
+     "서정적인",
+     "고요한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "도시",
+     "하늘"
+    ],
+    "subject": [
+     "노을",
+     "구름"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "미니멀",
+     "35mm 필름"
+    ]
+   },
+   "img": "img/bg_74.webp",
+   "file": "지과장_2026-12-26_글반장배경4차_04.png",
+   "driveId": "1nAoaRoX8dK2gcpUsUq1tbp2KdIXbFYSK",
+   "prompt": "Editorial minimalist photograph of a quiet dusk sky in Seoul, smooth pastel gradient transitioning softly from muted dusty peach near the horizon to pale lavender-blue above. The upper 40% is clean, serene, smooth pastel twilight sky negative space for text overlay. Only a minimal faint low horizon silhouette sits in the very bottom 20%. Natural twilight light, muted low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#8B91A2",
+   "textColor": "dark",
+   "std": 18.7,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.4051,
+   "measured_top35_hex": "#8B91A2",
+   "measured_top35_lum": 0.2889,
+   "textHex": "#111111",
+   "wcag_contrast": 6.09,
+   "measured_sat_p90": 0.263,
+   "measured_top35_std": 18.7,
+   "rb_diff": 3.9,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg75",
+   "no": 75,
+   "ai": "지과장",
+   "round": "4차",
+   "batch": "round4",
+   "group": "window",
+   "title": "비 오는 날 창문과 물방울",
+   "desc": "흐린 날 깨끗한 유리창에 맺힌 부드러운 빗방울과 쿨 그레이블루 배경을 담은 에디토리얼 미니멀 사진입니다. 상단 40%는 창밖의 흐린 하늘이 매끄럽게 번진 밝은 여백으로 구성되어 문장을 편안하게 읽을 수 있습니다. 하단에 모인 가느다란 물줄기와 빗방울이 차분한 비 오는 날의 감성을 전합니다.",
+   "tags": {
+    "mood": [
+     "차분한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "흐린날"
+    ],
+    "place": [
+     "창가"
+    ],
+    "subject": [
+     "빗방울",
+     "창문"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "에디토리얼",
+     "미니멀",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_75.webp",
+   "file": "지과장_2026-12-26_글반장배경4차_05.png",
+   "driveId": "1BOACCYH9F0SyWLarFK1RO3tUbOyWscKr",
+   "prompt": "Editorial minimalist photograph of soft raindrops on a clean window pane on an overcast day, pale cool grey-blue blurred background. The upper 40% is smooth, soft overcast sky behind glass with light negative space for text overlay. Delicate rain streaks and droplets sit mostly in the lower half. Natural diffused light, muted low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#CDDBE2",
+   "textColor": "dark",
+   "std": 3.4,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.522,
+   "measured_top35_hex": "#CDDBE2",
+   "measured_top35_lum": 0.6934,
+   "textHex": "#111111",
+   "wcag_contrast": 13.37,
+   "measured_sat_p90": 0.133,
+   "measured_top35_std": 3.4,
+   "rb_diff": -19.2,
+   "color_temp": "cool",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg76",
+   "no": 76,
+   "ai": "지과장",
+   "round": "4차",
+   "batch": "round4",
+   "group": "season",
+   "title": "새벽 바다 수평선",
+   "desc": "안개 낀 크림빛 하늘과 연한 블루그레이 바다가 맞닿은 새벽 수평선을 파스텔 톤으로 담은 풍경 사진입니다. 상단 40%는 매끄럽고 담백한 새벽 하늘 여백으로 비워두어 가독성이 뛰어납니다. 하단의 잔잔한 파도와 부드러운 물빛이 평온하고 깊은 여백미를 만들어 줍니다.",
+   "tags": {
+    "mood": [
+     "고요한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "새벽"
+    ],
+    "place": [
+     "바다"
+    ],
+    "subject": [
+     "수평선",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "에디토리얼",
+     "미니멀",
+     "35mm 필름"
+    ]
+   },
+   "img": "img/bg_76.webp",
+   "file": "지과장_2026-12-26_글반장배경4차_06.png",
+   "driveId": "1SHvtuS4xHkCWrcmE2Y_he8Ni88wDjJW2",
+   "prompt": "Editorial minimalist photograph of a quiet ocean horizon at dawn in soft pastel tones, serene pale blue-grey sea meeting a misty cream sky. The upper 40% is clean, smooth misty pale sky negative space for text overlay. Gentle small waves and soft shoreline light sit in the lower 50%. Natural light, muted low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#E5E4E2",
+   "textColor": "dark",
+   "std": 8.4,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.5945,
+   "measured_top35_hex": "#E5E4E2",
+   "measured_top35_lum": 0.7785,
+   "textHex": "#111111",
+   "wcag_contrast": 14.9,
+   "measured_sat_p90": 0.108,
+   "measured_top35_std": 8.4,
+   "rb_diff": 9.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg77",
+   "no": 77,
+   "ai": "지과장",
+   "round": "4차",
+   "batch": "round4",
+   "group": "window",
+   "title": "흰 벽면에 비친 나뭇잎 그림자",
+   "desc": "아침 햇살이 매끄러운 웜 화이트 플라스터 벽면에 드리운 부드러운 나뭇잎 그림자를 담은 사진입니다. 상단 40%는 깨끗하고 고요한 오프화이트 벽면 여백으로 처리되어 텍스트가 자연스럽게 돋보입니다. 하단에 겹쳐진 유기적인 잎사귀 그림자와 따뜻한 크림 톤이 담백한 아침 분위기를 완성합니다.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "따뜻한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "실내",
+     "창가"
+    ],
+    "subject": [
+     "그림자",
+     "나뭇잎"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "미니멀",
+     "자연광",
+     "에디토리얼"
+    ]
+   },
+   "img": "img/bg_77.webp",
+   "file": "지과장_2026-12-26_글반장배경4차_07.png",
+   "driveId": "1BUBLpSRDt2ukrG6K4cJ_8yhZ--2ewqj9",
+   "prompt": "Editorial minimalist photograph of soft dappled tree leaf shadows cast by morning sunlight across a smooth warm white plaster wall. The upper 40% is clean, quiet pale off-white wall negative space for text overlay. Delicate organic foliage shadows appear gently in the lower 55%. Natural diffused sunlight, muted warm cream tones, low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#E8E0D6",
+   "textColor": "dark",
+   "std": 3.5,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.6564,
+   "measured_top35_hex": "#E8E0D6",
+   "measured_top35_lum": 0.7536,
+   "textHex": "#111111",
+   "wcag_contrast": 14.45,
+   "measured_sat_p90": 0.1,
+   "measured_top35_std": 3.5,
+   "rb_diff": 18.3,
+   "color_temp": "warm",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg78",
+   "no": 78,
+   "ai": "지과장",
+   "round": "4차",
+   "batch": "round4",
+   "group": "still",
+   "title": "부드럽게 접힌 베이지 리넨",
+   "desc": "부드러운 측면 창가 빛을 받은 내추럴 오트밀 베이지 리넨 원단의 자연스러운 주름을 담은 정물 사진입니다. 상단 40%는 은은하게 빛이 퍼진 평평한 원단 표면으로 넓은 텍스트 여백을 제공합니다. 하단의 섬세한 천 결감과 부드러운 음영이 포근하고 정갈한 인상을 전합니다.",
+   "tags": {
+    "mood": [
+     "포근한"
+    ],
+    "color": [
+     "웜톤",
+     "뉴트럴",
+     "저채도"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "실내"
+    ],
+    "subject": [
+     "리넨"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "미니멀",
+     "자연광",
+     "에디토리얼"
+    ]
+   },
+   "img": "img/bg_78.webp",
+   "file": "지과장_2026-12-26_글반장배경4차_08.png",
+   "driveId": "1Z-cl_4sAtTzu2pRUrPCup8xgwB4Tq-bH",
+   "prompt": "Editorial minimalist still life photograph of softly draped natural oatmeal beige linen fabric bathed in gentle side window light. The upper 40% is smooth, softly lit flat linen surface providing clean negative space for text overlay. Subtle organic fabric folds and soft shadows appear in the lower 55%. Natural diffused light, muted neutral earthy palette, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#B3ACA0",
+   "textColor": "dark",
+   "std": 11.6,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.3695,
+   "measured_top35_hex": "#B3ACA0",
+   "measured_top35_lum": 0.4175,
+   "textHex": "#111111",
+   "wcag_contrast": 8.41,
+   "measured_sat_p90": 0.246,
+   "measured_top35_std": 11.6,
+   "rb_diff": 22.1,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg79",
+   "no": 79,
+   "ai": "지과장",
+   "round": "4차",
+   "batch": "round4",
+   "group": "nature",
+   "title": "햇살과 이끼가 있는 돌계단",
+   "desc": "부드럽게 걸러진 오후 햇살 아래 세월의 결이 묻어나는 돌계단과 가장자리의 옅은 이끼를 담은 사진입니다. 상단 40%는 초점이 부드럽게 날아간 밝은 플라스터 벽면과 은은한 그늘 여백으로 구성되어 문장을 얹기 좋습니다. 차분한 회색빛 돌과 세이지 이끼 톤이 고즈넉한 에디토리얼 무드를 전합니다.",
+   "tags": {
+    "mood": [
+     "사색적인",
+     "고요한"
+    ],
+    "color": [
+     "뉴트럴",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "돌계단"
+    ],
+    "subject": [
+     "이끼",
+     "돌계단"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "자연광",
+     "에디토리얼"
+    ]
+   },
+   "img": "img/bg_79.webp",
+   "file": "지과장_2026-12-26_글반장배경4차_09.png",
+   "driveId": "1OK-XUev8rqT711-Ehs9DAiaS601U_T1w",
+   "prompt": "Editorial minimalist photograph of quiet worn stone steps with tiny patches of muted green moss along the edge in soft filtered afternoon sunlight. The upper 40% is clean, out-of-focus soft light plaster wall and hazy shade negative space for text overlay. The textured stone edge sits gently in the lower 55%. Natural diffused daylight, muted earthy grey and sage tones, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#CEC5BE",
+   "textColor": "dark",
+   "std": 18.5,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.3702,
+   "measured_top35_hex": "#CEC5BE",
+   "measured_top35_lum": 0.5745,
+   "textHex": "#111111",
+   "wcag_contrast": 11.23,
+   "measured_sat_p90": 0.402,
+   "measured_top35_std": 18.5,
+   "rb_diff": 22.9,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg80",
+   "no": 80,
+   "ai": "지과장",
+   "round": "4차",
+   "batch": "round4",
+   "group": "illustration",
+   "title": "그레이·블루 수채화 구름 추상",
+   "desc": "코튼 수채화지 위에 부드러운 웜 그레이와 연한 더스티 블루 안료가 구름처럼 번진 미니멀 수채화 추상 일러스트입니다. 상단 40%는 종이 질감만 남긴 맑고 공기감 있는 오프화이트 여백으로 어떤 문장도 깔끔하게 어울립니다. 하단의 안개 같은 물감 그라데이션이 평온하고 고요한 감성을 전해 줍니다.",
+   "tags": {
+    "mood": [
+     "차분한",
+     "고요한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "추상"
+    ],
+    "subject": [
+     "수채화",
+     "구름"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "수채화",
+     "일러스트",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_80.webp",
+   "file": "지과장_2026-12-26_글반장배경4차_10.png",
+   "driveId": "1sIDCiqZXiwgGZH36g0wvPtUNRTYziyQ2",
+   "prompt": "Minimalist abstract watercolor wash painting on textured cold-press cotton paper in soft warm grey and pale dusty blue tones. The upper 40% is clean, airy off-white paper negative space for text overlay. Soft organic mist-like watercolor gradients settle gently in the lower 55%. Subtle natural paper grain, calm serene editorial aesthetic. No text, no numbers, no logos, no watermarks.",
+   "topHex": "#F8F8F4",
+   "textColor": "dark",
+   "std": 2.1,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": false,
+   "has_human_silhouette": false,
+   "story_pillar": "6_illustration",
+   "measured_full_lum": 0.8116,
+   "measured_top35_hex": "#F8F8F4",
+   "measured_top35_lum": 0.9369,
+   "textHex": "#111111",
+   "wcag_contrast": 17.75,
+   "measured_sat_p90": 0.046,
+   "measured_top35_std": 2.1,
+   "rb_diff": 3.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg81",
+   "no": 81,
+   "ai": "지과장",
+   "round": "3차",
+   "batch": "round3",
+   "group": "window",
+   "title": "새벽 창가 커튼빛",
+   "desc": "반투명한 린넨 커튼 사이로 부드러운 파스텔 톤의 새벽빛이 스며드는 에디토리얼 미니멀 실내 사진입니다. 상단 40%를 차분한 벽면과 천장의 은은한 색면으로 비워두어 명언 문장을 깔끔하게 배치할 수 있습니다. 하단의 자연스러운 커튼 주름과 미세한 필름 그레인이 고요한 아침 분위기를 더합니다.",
+   "tags": {
+    "mood": [
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "새벽"
+    ],
+    "place": [
+     "창가",
+     "실내"
+    ],
+    "subject": [
+     "커튼",
+     "창문"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "에디토리얼",
+     "미니멀",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_81.webp",
+   "file": "지과장_2026-12-25_글반장배경3차_01.png",
+   "driveId": "1EauUFidixVWaeoORXVZfS6L1QEaPXiwI",
+   "prompt": "Editorial minimalist photograph of sheer translucent linen curtains billowing softly by a window at dawn with pastel morning light streaming through. The upper 40% is clean, soft, smooth pale pastel wall and diffused light negative space for text overlay. Gentle folds and soft shadows in the lower half. Natural light, muted low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#B8AD9A",
+   "textColor": "dark",
+   "std": 24.4,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4965,
+   "measured_top35_hex": "#B8AD9A",
+   "measured_top35_lum": 0.4347,
+   "textHex": "#111111",
+   "wcag_contrast": 8.72,
+   "measured_sat_p90": 0.245,
+   "measured_top35_std": 24.4,
+   "rb_diff": 25.4,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg82",
+   "no": 82,
+   "ai": "지과장",
+   "round": "3차",
+   "batch": "round3",
+   "group": "nature",
+   "title": "비 온 뒤 젖은 돌담과 잎",
+   "desc": "비가 그친 직후 물기를 머금은 돌담과 싱그러운 초록 잎사귀를 담은 차분한 사진입니다. 상단 40%는 흐린 회백색 하늘 여백으로 구성해 텍스트 가독성을 높였습니다. 자연 확산광 아래 빗방울의 은은한 윤기와 저채도 색감이 담백한 여운을 줍니다.",
+   "tags": {
+    "mood": [
+     "차분한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "흐린날"
+    ],
+    "place": [
+     "돌담",
+     "정원"
+    ],
+    "subject": [
+     "돌담",
+     "잎",
+     "빗방울"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "자연광",
+     "미니멀",
+     "35mm 필름"
+    ]
+   },
+   "img": "img/bg_82.webp",
+   "file": "지과장_2026-12-25_글반장배경3차_02.png",
+   "driveId": "17jV-sc2N8q4T8RwVDJ3pByVIgXA9bgjm",
+   "prompt": "Editorial minimalist photograph of a wet stone wall and fresh green leaves glistening with raindrops after rain in Korea. The upper 40% is clean, smooth overcast pale grey sky negative space for text overlay. The wet stone texture and glossy green foliage are composed in the lower 55% of the frame. Natural diffused daylight, muted low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#E1E6EA",
+   "textColor": "dark",
+   "std": 5.4,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.3652,
+   "measured_top35_hex": "#E1E6EA",
+   "measured_top35_lum": 0.7842,
+   "textHex": "#111111",
+   "wcag_contrast": 15.0,
+   "measured_sat_p90": 0.754,
+   "measured_top35_std": 5.4,
+   "rb_diff": 8.3,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg83",
+   "no": 83,
+   "ai": "지과장",
+   "round": "3차",
+   "batch": "round3",
+   "group": "still",
+   "title": "미니멀 도자기·따뜻한 햇살 그림자",
+   "desc": "질감이 느껴지는 베이지색 플라스터 벽면 앞에 놓인 수제 도자기 화병과 사선으로 드리운 따뜻한 오후 햇살 그림자를 담았습니다. 상단 영역은 장식 없는 부드러운 벽면 여백으로 넉넉히 확보되어 글귀가 돋보입니다. 따뜻한 어스 톤과 정갈한 구도가 에디토리얼 무드를 완성합니다.",
+   "tags": {
+    "mood": [
+     "따뜻한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "실내"
+    ],
+    "subject": [
+     "도자기",
+     "화병",
+     "그림자"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "에디토리얼",
+     "미니멀",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_83.webp",
+   "file": "지과장_2026-12-25_글반장배경3차_03.png",
+   "driveId": "1AO-qB-BAekJs3JAum0x-GSBEaxwuNMti",
+   "prompt": "Editorial minimalist still life photograph of a handmade matte ceramic vase casting warm afternoon sunlight shadows across a textured plaster wall. The upper 40% is clean, unadorned warm beige-cream textured wall negative space for text overlay. The ceramic vase and diagonal light shadows sit in the lower 55%. Natural light, muted earthy low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#938370",
+   "textColor": "dark",
+   "std": 12.4,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.3527,
+   "measured_top35_hex": "#938370",
+   "measured_top35_lum": 0.2385,
+   "textHex": "#111111",
+   "wcag_contrast": 5.19,
+   "measured_sat_p90": 0.281,
+   "measured_top35_std": 12.4,
+   "rb_diff": 37.1,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg84",
+   "no": 84,
+   "ai": "지과장",
+   "round": "3차",
+   "batch": "round3",
+   "group": "nature",
+   "title": "가을 갈대밭 역광 보케",
+   "desc": "부드러운 해 질 녘 역광을 받아 빛나는 가을 갈대 실루엣과 몽글한 저채도 보케가 어우러진 풍경입니다. 상단 40%는 맑고 담백한 연미색 하늘로 비워두어 문장을 얹기에 이상적입니다. 바람에 흔들리는 갈대의 질감과 은은한 필름 그레인이 계절감을 전합니다.",
+   "tags": {
+    "mood": [
+     "서정적인"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "갈대밭"
+    ],
+    "subject": [
+     "갈대",
+     "역광"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "자연광",
+     "미니멀",
+     "35mm 필름"
+    ]
+   },
+   "img": "img/bg_84.webp",
+   "file": "지과장_2026-12-25_글반장배경3차_04.png",
+   "driveId": "1_ul1h8I4Bt7aLqnPJY-1vgLIxkDdk1yf",
+   "prompt": "Editorial minimalist photograph of an autumn reed field backlit by soft golden hour sun, featuring delicate reed silhouettes and gentle muted bokeh. The upper 40% is clean, smooth pale warm sky negative space for text overlay. The swaying reeds sit in the lower 55% of the frame. Natural backlit light, muted low saturation, subtle film grain, no harsh HDR. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#E0D2C9",
+   "textColor": "dark",
+   "std": 14.3,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.4626,
+   "measured_top35_hex": "#E0D2C9",
+   "measured_top35_lum": 0.6647,
+   "textHex": "#111111",
+   "wcag_contrast": 12.85,
+   "measured_sat_p90": 0.609,
+   "measured_top35_std": 14.3,
+   "rb_diff": 37.5,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg85",
+   "no": 85,
+   "ai": "지과장",
+   "round": "3차",
+   "batch": "round3",
+   "group": "illustration",
+   "title": "수채화 번짐 크림·세이지 톤",
+   "desc": "코튼 수채화지 위에 크림색과 차분한 세이지 그린 안료가 자연스럽게 번진 추상 워시 일러스트입니다. 상단은 종이 질감만 남긴 넓은 여백으로 처리하여 어떤 문장도 깔끔하게 어울립니다. 유기적인 물감 번짐과 맑은 색감이 편안하고 정갈한 인상을 줍니다.",
+   "tags": {
+    "mood": [
+     "차분한"
+    ],
+    "color": [
+     "뉴트럴",
+     "저채도"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "추상"
+    ],
+    "subject": [
+     "수채화"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "수채화",
+     "일러스트",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_85.webp",
+   "file": "지과장_2026-12-25_글반장배경3차_05.png",
+   "driveId": "1tppHTVypDjwhl68iGggjlz4Z6U2LGKE2",
+   "prompt": "Minimalist abstract watercolor wash painting on textured cold-press cotton paper in soft cream and muted sage green tones. The upper 40% is clean, airy pale cream paper negative space for text overlay. Delicate organic sage green and cream watercolor blooms settle softly in the lower 55%. Subtle natural paper grain, calm editorial aesthetic. No text, no numbers, no logos, no watermarks.",
+   "topHex": "#F8F4EA",
+   "textColor": "dark",
+   "std": 3.7,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": false,
+   "has_human_silhouette": false,
+   "story_pillar": "6_illustration",
+   "measured_full_lum": 0.7383,
+   "measured_top35_hex": "#F8F4EA",
+   "measured_top35_lum": 0.9077,
+   "textHex": "#111111",
+   "wcag_contrast": 17.22,
+   "measured_sat_p90": 0.16,
+   "measured_top35_std": 3.7,
+   "rb_diff": 21.1,
+   "color_temp": "warm",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg86",
+   "no": 86,
+   "ai": "지과장",
+   "round": "3차",
+   "batch": "round3",
+   "group": "nature",
+   "title": "눈 덮인 조용한 소나무 숲",
+   "desc": "포근한 눈이 쌓인 소나무 숲과 안개 낀 겨울 아침의 고요한 파스텔 블루그레이 풍경입니다. 상단 40%는 매끄럽고 흐린 겨울 하늘 여백으로 구성되어 시각적 피로도가 낮습니다. 소담하게 내려앉은 눈과 차분한 색온도가 정적인 겨울 감성을 전달합니다.",
+   "tags": {
+    "mood": [
+     "고요한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "아침",
+     "흐린날"
+    ],
+    "place": [
+     "소나무숲"
+    ],
+    "subject": [
+     "눈",
+     "소나무"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "에디토리얼",
+     "미니멀",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_86.webp",
+   "file": "지과장_2026-12-25_글반장배경3차_06.png",
+   "driveId": "1NHqkUpSxWXUHKc3cWy_UTuiy3WAOIxLr",
+   "prompt": "Editorial minimalist photograph of a quiet snow-covered pine forest in winter morning light, serene pastel blue-grey and soft white tones. The upper 40% is clean, smooth misty pale pastel winter sky negative space for text overlay. Snow-laden pine trees appear in the lower 55%. Natural diffused light, muted low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#BFC9D6",
+   "textColor": "dark",
+   "std": 10.8,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4453,
+   "measured_top35_hex": "#BFC9D6",
+   "measured_top35_lum": 0.5802,
+   "textHex": "#111111",
+   "wcag_contrast": 11.33,
+   "measured_sat_p90": 0.153,
+   "measured_top35_std": 10.8,
+   "rb_diff": -15.9,
+   "color_temp": "cool",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg87",
+   "no": 87,
+   "ai": "지과장",
+   "round": "3차",
+   "batch": "round3",
+   "group": "window",
+   "title": "오래된 나무 책상과 햇빛 줄무늬",
+   "desc": "창가 블라인드 사이로 들어온 부드러운 햇빛 줄무늬가 빈 원목 책상과 벽면에 드리운 미니멀 공간 사진입니다. 상단 벽면의 넓은 여백에 문장을 배치하면 고요한 사색의 분위기가 살아납니다. 불필요한 소품을 배제하고 나무결과 빛의 결만 남겼습니다.",
+   "tags": {
+    "mood": [
+     "사색적인"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "실내",
+     "창가"
+    ],
+    "subject": [
+     "책상",
+     "햇살"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "미니멀",
+     "자연광",
+     "에디토리얼"
+    ]
+   },
+   "img": "img/bg_87.webp",
+   "file": "지과장_2026-12-25_글반장배경3차_07.png",
+   "driveId": "1mqIfjHYwFMWyMzs4cHz_yLGr9hvTFrFt",
+   "prompt": "Editorial minimalist photograph of an empty vintage wooden desk beside a window with soft diagonal sunlight stripes cast through blinds onto the desk and wall. The upper 40% is clean, smooth warm muted wall negative space for text overlay. The empty wood desk surface with minimal light play occupies the lower 55%. Natural light, muted low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#AAA192",
+   "textColor": "dark",
+   "std": 23.8,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.3375,
+   "measured_top35_hex": "#AAA192",
+   "measured_top35_lum": 0.371,
+   "textHex": "#111111",
+   "wcag_contrast": 7.57,
+   "measured_sat_p90": 0.5,
+   "measured_top35_std": 23.8,
+   "rb_diff": 34.9,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg88",
+   "no": 88,
+   "ai": "지과장",
+   "round": "3차",
+   "batch": "round3",
+   "group": "season",
+   "title": "겨울 해변 잔잔한 물결 파스텔",
+   "desc": "연분홍빛과 라벤더빛이 감도는 해 질 녘 하늘 아래 잔잔하게 밀려오는 겨울 바다의 물결을 담았습니다. 상단 40%가 부드러운 그라데이션 하늘 여백으로 이어져 문장 가독성이 뛰어납니다. 저채도의 파스텔 톤과 미세한 필름 그레인이 차분한 위로를 전합니다.",
+   "tags": {
+    "mood": [
+     "포근한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "해변",
+     "바다"
+    ],
+    "subject": [
+     "물결",
+     "파도"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "에디토리얼",
+     "미니멀",
+     "35mm 필름"
+    ]
+   },
+   "img": "img/bg_88.webp",
+   "file": "지과장_2026-12-25_글반장배경3차_08.png",
+   "driveId": "1xKbHrfkT3oQTcanGYAW_a7USPe9F9Po2",
+   "prompt": "Editorial minimalist photograph of a calm winter beach with gentle pastel waves at dusk under a soft blush pink and muted lavender sky. The upper 40% is clean, smooth gradient pastel pink sky negative space for text overlay. The calm sea ripples and quiet shoreline sit in the lower 55%. Natural light, muted low saturation, subtle film grain. No text, no numbers, no logos, no watermarks, no people.",
+   "topHex": "#CFCDD5",
+   "textColor": "dark",
+   "std": 9.5,
+   "added": "2026-12-26",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4771,
+   "measured_top35_hex": "#CFCDD5",
+   "measured_top35_lum": 0.6195,
+   "textHex": "#111111",
+   "wcag_contrast": 12.04,
+   "measured_sat_p90": 0.096,
+   "measured_top35_std": 9.5,
+   "rb_diff": 4.1,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg89",
+   "no": 89,
+   "ai": "뮤대리",
+   "round": "3차",
+   "batch": "round3",
+   "group": "still",
+   "title": "리넨 천 주름 아침 빛",
+   "desc": "아침 빛을 받은 베이지 린넨 천의 부드러운 주름. 상단은 밝은 천 표면 여백.",
+   "tags": {
+    "mood": [
+     "차분한",
+     "포근한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "실내"
+    ],
+    "subject": [
+     "리넨"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "미니멀",
+     "자연광",
+     "에디토리얼"
+    ]
+   },
+   "img": "img/bg_89.webp",
+   "file": "뮤대리_2026-12-25_글반장배경3차_01.webp",
+   "driveId": "1pnNd4Ol3i2MD55iPF3UZcWLHi8a3NcPM",
+   "prompt": "Linen folds in soft morning light, vertical 2:3, pale beige fabric filling the upper half as clean negative space for quote text, fine grain. No text, no logos, no watermark.",
+   "topHex": "#DED6CD",
+   "textColor": "dark",
+   "std": 16.9,
+   "added": "2026-12-26",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.5651,
+   "measured_top35_hex": "#DED6CD",
+   "measured_top35_lum": 0.6841,
+   "textHex": "#111111",
+   "wcag_contrast": 13.2,
+   "measured_sat_p90": 0.282,
+   "measured_top35_std": 16.9,
+   "rb_diff": 26.1,
+   "color_temp": "warm",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg90",
+   "no": 90,
+   "ai": "뮤대리",
+   "round": "3차",
+   "batch": "round3",
+   "group": "still",
+   "title": "유리병 한 송이",
+   "desc": "베이지 벽 앞 유리병에 꽂힌 하얀 한 송이 꽃. 상단은 담백한 벽면 여백.",
+   "tags": {
+    "mood": [
+     "차분한",
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "낮"
+    ],
+    "place": [
+     "실내"
+    ],
+    "subject": [
+     "꽃",
+     "유리병"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "미니멀",
+     "자연광",
+     "에디토리얼"
+    ]
+   },
+   "img": "img/bg_90.webp",
+   "file": "뮤대리_2026-12-25_글반장배경3차_02.webp",
+   "driveId": "1-kke84IRXQen_9Bp9DIODHC7LLF-pBa1",
+   "prompt": "One white flower in a clear glass bottle on a table against a warm beige wall, vertical 2:3, plain wall filling the upper half for quote text, soft natural light. No text, no logos, no watermark.",
+   "topHex": "#BEAB95",
+   "textColor": "dark",
+   "std": 4.8,
+   "added": "2026-12-26",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4057,
+   "measured_top35_hex": "#BEAB95",
+   "measured_top35_lum": 0.4214,
+   "textHex": "#111111",
+   "wcag_contrast": 8.48,
+   "measured_sat_p90": 0.28,
+   "measured_top35_std": 4.8,
+   "rb_diff": 42.2,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg91",
+   "no": 91,
+   "ai": "뮤대리",
+   "round": "3차",
+   "batch": "round3",
+   "group": "season",
+   "title": "남색 밤하늘",
+   "desc": "짙은 남색 밤하늘과 옅은 구름. 화면 전체가 깊은 남색 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "하늘"
+    ],
+    "subject": [
+     "밤하늘",
+     "구름"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "미니멀",
+     "35mm 필름"
+    ]
+   },
+   "img": "img/bg_91.webp",
+   "file": "뮤대리_2026-12-25_글반장배경3차_03.webp",
+   "driveId": "1hwYw-lj_T3K9zo-uAe6BBA6dlPYhmqok",
+   "prompt": "Deep navy night sky with soft drifting clouds, vertical 2:3, smooth dark sky as clean negative space for white quote text, subtle grain. No text, no logos, no watermark.",
+   "topHex": "#0A1731",
+   "textColor": "light",
+   "std": 4.9,
+   "added": "2026-12-26",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0268,
+   "measured_top35_hex": "#0A1731",
+   "measured_top35_lum": 0.0094,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 17.67,
+   "measured_sat_p90": 0.829,
+   "measured_top35_std": 4.9,
+   "rb_diff": -37.1,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg92",
+   "no": 92,
+   "ai": "뮤대리",
+   "round": "3차",
+   "batch": "round3",
+   "group": "nature",
+   "title": "안개 호수 데크",
+   "desc": "안개 낀 새벽 호수로 뻗은 나무 데크와 고요한 수면. 상단은 밝은 안개 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "몽환적"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "새벽"
+    ],
+    "place": [
+     "호수",
+     "데크"
+    ],
+    "subject": [
+     "안개",
+     "호수"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "미니멀",
+     "자연광",
+     "35mm 필름"
+    ]
+   },
+   "img": "img/bg_92.webp",
+   "file": "뮤대리_2026-12-25_글반장배경3차_04.webp",
+   "driveId": "1C427RklKiAYs6hi50lG0HNV3Nti-XB0z",
+   "prompt": "Foggy dawn lake with a wooden deck and distant silhouette, vertical 2:3, soft pale mist filling the upper half for quote text, muted tones, fine grain. No text, no logos, no watermark.",
+   "topHex": "#CFD0CE",
+   "textColor": "dark",
+   "std": 8.4,
+   "added": "2026-12-26",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.3865,
+   "measured_top35_hex": "#CFD0CE",
+   "measured_top35_lum": 0.6278,
+   "textHex": "#111111",
+   "wcag_contrast": 12.19,
+   "measured_sat_p90": 0.121,
+   "measured_top35_std": 8.4,
+   "rb_diff": -1.8,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
   }
  ]
 }
