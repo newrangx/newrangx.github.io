@@ -149,18 +149,6 @@ button.chip:hover{background:var(--soft-hover); color:var(--text)}
 .section-label b{font-size:12.5px; font-weight:700; color:var(--muted)}
 .section-label span{font-size:12px; color:var(--faint)}
 
-.preset-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
-.preset{
-  display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px;
-  padding:5px 5px 8px; border-radius:10px; border:1px solid var(--line); background:var(--surface);
-  text-align:center; min-width:0; transition:border-color .15s, background .15s;
-}
-.preset img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:7px; display:block; background:var(--soft)}
-.preset span{font-size:11.5px; font-weight:600; line-height:1.25; color:var(--text); word-break:keep-all; text-align:center}
-.preset:hover{background:var(--soft); border-color:var(--line2)}
-.preset[aria-pressed="true"]{border-color:var(--accent); background:var(--soft)}
-@media (max-width:460px){ .preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
-
 /* palette */
 .palette{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px}
 .sw{display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--surface); min-width:0; cursor:pointer}
@@ -204,12 +192,11 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
 .ai-info{min-width:0; flex:1 1 200px; display:flex; flex-direction:column; gap:2px}
 .ai-info b{font-size:13.5px; font-weight:700; line-height:1.3; display:flex; align-items:center; gap:6px}
 .ai-info span{font-size:12px; color:var(--muted); line-height:1.45; word-break:break-word}
-.ai-note{margin-top:8px; font-size:12px; color:var(--muted); line-height:1.45}
+.ai-note{margin-top:8px; font-size:12px; color:var(--err); line-height:1.45; word-break:break-word}
 
 /* DNA */
 .badge{display:inline-flex; align-items:center; justify-content:center; min-height:24px; padding:0 9px; border-radius:999px; background:var(--soft); color:var(--muted); font-size:11.5px; font-weight:700; line-height:1.2; white-space:nowrap}
 .badge.ai{background:var(--ok-bg); color:var(--ok)}
-.badge.preset{background:var(--soft); color:var(--text)}
 
 .dna{display:flex; flex-direction:column}
 .dna-row{display:grid; grid-template-columns:88px minmax(0,1fr); gap:10px; align-items:start; padding:9px 0; border-top:1px solid var(--line)}
@@ -268,6 +255,7 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
 .modal-actions{display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap}
 .modal-status{font-size:12px; color:var(--muted); min-height:18px}
 .modal-status.on{color:var(--ok)}
+.modal-status.err{color:var(--err)}
 
 /* toast */
 .toast{position:fixed; left:50%; bottom:22px; z-index:80; transform:translateX(-50%) translateY(10px); opacity:0; pointer-events:none;
@@ -337,11 +325,6 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
             <button id="clearBtn" class="btn sm ghost" type="button" hidden>빼기</button>
           </span>
         </div>
-
-        <div class="section-label">
-          <b>예시 레퍼런스 4종</b><span>키 없이 바로 테스트</span>
-        </div>
-        <div class="preset-grid" id="presetGrid"></div>
       </section>
 
       <!-- 2. 색상·톤 분석 -->
@@ -441,10 +424,9 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
         </div>
 
         <div class="field">
-          <label for="topicInput">새 주제 (스타일 전이 대상)</label>
+          <label for="topicInput">새 주제 (선택 · 비워 둬도 복사 가능)</label>
           <div class="topic-row">
-            <input id="topicInput" class="input" type="text" placeholder="예: 서울 한옥마을, 해질녘" autocomplete="off" maxlength="200">
-            <button id="topicApplyBtn" class="btn soft" type="button">적용</button>
+            <input id="topicInput" class="input" type="text" placeholder="예: 서울 한옥마을, 해질녘 — 비워 두면 [원하는 주제] 자리로 완성됩니다" autocomplete="off" maxlength="200">
           </div>
           <div class="topic-chips" id="topicChips"></div>
         </div>
@@ -457,14 +439,15 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
         </div>
 
         <div class="section-label" style="margin-top:12px">
-          <b>모델별 버전</b>
-          <span id="modelHint">Midjourney는 영문 키워드형이 안정적입니다.</span>
+          <b>대상 AI별 프롬프트</b>
+          <span id="modelHint">피클에 이미지 요청으로 바로 붙여넣는 지시문입니다.</span>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-          <div class="seg" role="tablist" aria-label="생성 모델" id="modelTabs">
-            <button type="button" role="tab" data-model="mj" aria-selected="true">Midjourney</button>
-            <button type="button" role="tab" data-model="gemini" aria-selected="false">Gemini · Imagen · Flow</button>
-            <button type="button" role="tab" data-model="flux" aria-selected="false">Flux</button>
+          <div class="seg" role="tablist" aria-label="프롬프트 대상 AI" id="modelTabs">
+            <button type="button" role="tab" data-model="pickle" aria-selected="true">피클</button>
+            <button type="button" role="tab" data-model="gemini" aria-selected="false">제미나이</button>
+            <button type="button" role="tab" data-model="chatgpt" aria-selected="false">챗GPT</button>
+            <button type="button" role="tab" data-model="muse" aria-selected="false">뮤즈</button>
           </div>
           <div id="arWrap" style="display:flex;align-items:center;gap:6px">
             <label for="arSelect" style="font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap">화면비</label>
@@ -479,7 +462,7 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
         </div>
 
         <div class="prompt-box" style="margin-top:12px">
-          <pre class="code placeholder" id="promptCode">레퍼런스 이미지를 올리거나 예시 프리셋을 선택하면 프롬프트가 생성됩니다.</pre>
+          <pre class="code placeholder" id="promptCode">레퍼런스 이미지를 올리면 프롬프트가 생성됩니다.</pre>
           <div class="prompt-actions">
             <button id="copyPromptBtn" class="btn primary" type="button" data-copy-target="promptCode">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg>
@@ -531,6 +514,7 @@ html[data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg 
     </div>
     <div class="modal-status" id="keyModalStatus"></div>
     <div class="modal-actions">
+      <button id="keyCheckBtn" class="btn ghost" type="button" style="margin-right:auto">연결 확인</button>
       <button id="keyClearBtn" class="btn ghost" type="button">키 삭제</button>
       <button id="keySaveBtn" class="btn primary" type="button">저장</button>
     </div>
@@ -711,222 +695,45 @@ const LOCAL_TIP = {
   ko: '기본(규칙) 분석은 색상·톤 통계로 만든 추정입니다. Gemini API 키를 연결하면 화풍·붓질·질감·조명을 정밀 분석합니다.'
 };
 const GENERAL_TIP = {
-  en: 'If the reference subject bleeds into the result, lower the style weight (Midjourney --sw 100–150) or remove subject nouns from the prompt.',
-  ko: '원본 피사체가 결과에 따라오면 Midjourney --sw 를 100~150으로 낮추거나, 프롬프트에서 피사체 명사를 지우세요.'
+  en: 'If the reference subject bleeds into the result, remove subject nouns from the prompt and keep only the style sentences.',
+  ko: '원본 피사체가 결과에 따라오면 프롬프트에서 피사체 명사를 지우고 스타일 문장만 남기세요.'
 };
 const MODEL_TIPS = {
-  mj: {
-    en: 'Put the reference image URL in --sref. Upload the image to Midjourney first to get a link; --sw controls style strength (higher = closer to the reference).',
-    ko: '--sref 에는 레퍼런스 이미지 URL을 넣습니다. Midjourney에 이미지를 먼저 올려 링크를 받으세요. --sw 는 스타일 강도(높을수록 원본에 가까움)입니다.'
+  pickle: {
+    en: 'In Pickle, attach the reference image when the image tool accepts one; otherwise the English style keywords alone carry the look.',
+    ko: '피클에서 레퍼런스 이미지를 함께 줄 수 있으면 첨부하고, 아니면 영어 스타일 키워드만으로 화풍이 전달됩니다.'
   },
   gemini: {
-    en: 'In Gemini, Imagen or Flow, attach the reference image as well and keep the "style only / do not copy the subject" sentence for stronger stylistic match.',
-    ko: 'Gemini·Imagen·Flow에서는 레퍼런스 이미지를 함께 첨부하고 "화풍만 적용 · 피사체는 따라 하지 말 것" 문장을 그대로 두면 일치도가 올라갑니다.'
+    en: 'In Gemini (Nano Banana / Imagen), attach the reference image as well and keep the "style only / do not copy the subject" sentence for a stronger stylistic match.',
+    ko: '제미나이(Nano Banana·Imagen)에서는 레퍼런스 이미지를 함께 첨부하고 "화풍만 적용 · 피사체는 따라 하지 말 것" 문장을 그대로 두면 일치도가 올라갑니다.'
   },
-  flux: {
-    en: 'Flux often ignores negative prompts. Treat the negative list as things to keep out of the positive prompt instead.',
-    ko: 'Flux는 네거티브 프롬프트를 무시하는 경우가 있어, 아래 네거티브 목록을 참고해 긍정문에서 피하고 싶은 요소를 뺍니다.'
+  chatgpt: {
+    en: 'ChatGPT follows labeled sections well — keep the brief structure when you edit it.',
+    ko: '챗GPT는 항목별 지시를 잘 따라갑니다. 수정할 때도 이 구조를 유지하세요.'
+  },
+  muse: {
+    en: 'Muse works best with a short, direct Korean request — edit the subject line first.',
+    ko: '뮤즈는 짧고 직관적인 한국어 요청이 잘 통합니다. 피사체 문장부터 바꿔 보세요.'
   }
 };
 const MODEL_NOTES = {
-  mj: {
-    en: 'Replace <REFERENCE_IMAGE_URL> with the uploaded image link on Midjourney. --ar sets the aspect ratio. English topics (e.g. "a rainy-day cafe window in Jongno") work best.',
-    ko: 'Midjourney는 영문 프롬프트를 권장합니다. <REFERENCE_IMAGE_URL> 자리에 Midjourney에 올린 이미지 링크를 넣고, --ar 로 화면비를 정합니다. 주제도 영문이 더 안정적입니다(예: a rainy-day cafe window in Jongno).'
+  pickle: {
+    en: 'Image request for Pickle: Korean instructions + English style keywords, with aspect ratio, background and exclusions included.',
+    ko: '피클에 이미지 요청으로 바로 붙여넣는 지시문입니다. 한국어 지시 + 핵심 스타일 영어 키워드, 비율·배경·제외 요소를 포함합니다.'
   },
   gemini: {
-    en: 'Natural-language prompt. Attach the reference image with it for a closer style match.',
-    ko: '자연어 서술형 프롬프트입니다. 레퍼런스 이미지를 함께 첨부하면 화풍 일치도가 높아집니다.'
+    en: 'Natural-language prompt for Gemini / Nano Banana / Imagen. Attach the reference image with it for a closer style match.',
+    ko: '제미나이(Nano Banana·Imagen)용 자연어 프롬프트입니다. 레퍼런스 이미지를 함께 첨부하면 화풍 일치도가 높아집니다.'
   },
-  flux: {
-    en: 'Descriptive sentences work best. Flux does not rely on negative prompts.',
-    ko: '구체적 서술형일수록 잘 동작합니다. Flux는 네거티브 프롬프트를 잘 쓰지 않습니다.'
+  chatgpt: {
+    en: 'Structured brief for ChatGPT image generation. Paste it as-is.',
+    ko: '챗GPT 이미지 생성에 맞춘 구조화 프롬프트입니다. 그대로 붙여넣으면 됩니다.'
+  },
+  muse: {
+    en: 'Concise Korean-first prompt with style keywords for Muse.',
+    ko: '뮤즈에 맞춘 간결한 한국어 중심 + 스타일 키워드 프롬프트입니다.'
   }
 };
-
-/* ============================================================
-   내장 프리셋 샘플 4종 (SVG 레퍼런스 이미지 + 스타일 DNA)
-   ============================================================ */
-function svgFilm() {
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
-  '<defs>' +
-    '<linearGradient id="f-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8cdb9"/><stop offset=".5" stop-color="#b2a68e"/><stop offset="1" stop-color="#585a4c"/></linearGradient>' +
-    '<radialGradient id="f-glow" cx=".68" cy=".34" r=".55"><stop offset="0" stop-color="#f8ecd8" stop-opacity=".9"/><stop offset="1" stop-color="#f8ecd8" stop-opacity="0"/></radialGradient>' +
-    '<filter id="f-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .18"/></feComponentTransfer></filter>' +
-  '</defs>' +
-  '<rect width="800" height="600" fill="url(#f-bg)"/>' +
-  '<rect width="800" height="600" fill="url(#f-glow)"/>' +
-  '<rect x="64" y="58" width="392" height="442" fill="#c9cfcb" opacity=".62"/>' +
-  '<rect x="64" y="58" width="392" height="442" fill="none" stroke="#3a362f" stroke-width="16"/>' +
-  '<rect x="252" y="58" width="12" height="442" fill="#3a362f"/>' +
-  '<rect x="64" y="272" width="392" height="12" fill="#3a362f"/>' +
-  '<g stroke="#edf0ee" stroke-width="3" stroke-linecap="round" opacity=".5"><line x1="118" y1="84" x2="96" y2="250"/><line x1="190" y1="110" x2="170" y2="286"/><line x1="318" y1="86" x2="298" y2="240"/><line x1="392" y1="140" x2="372" y2="312"/><line x1="142" y1="310" x2="124" y2="462"/><line x1="336" y1="330" x2="316" y2="478"/></g>' +
-  '<circle cx="590" cy="176" r="52" fill="#f4d6a2" opacity=".5"/><circle cx="676" cy="288" r="30" fill="#f0c98e" opacity=".45"/><circle cx="704" cy="150" r="17" fill="#f7e3bb" opacity=".5"/><circle cx="540" cy="330" r="22" fill="#e9c494" opacity=".4"/>' +
-  '<rect x="0" y="486" width="800" height="114" fill="#453c32"/>' +
-  '<ellipse cx="612" cy="476" rx="122" ry="18" fill="#2c2620" opacity=".5"/>' +
-  '<rect x="566" y="398" width="92" height="74" rx="14" fill="#e6dccb"/>' +
-  '<path d="M658 418c34 0 34 46 0 46" fill="none" stroke="#e6dccb" stroke-width="10"/>' +
-  '<ellipse cx="612" cy="398" rx="46" ry="11" fill="#b99a76"/>' +
-  '<path d="M598 350c8-12 18-12 26 0" fill="none" stroke="#efe6d6" stroke-width="4" stroke-linecap="round" opacity=".6"/>' +
-  '<rect width="800" height="600" filter="url(#f-grain)" opacity=".75"/>' +
-  '<rect width="800" height="600" fill="#3a2f22" opacity=".08"/>' +
-  '</svg>';
-}
-function svgGouache() {
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
-  '<defs>' +
-    '<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e2bd"/><stop offset=".55" stop-color="#e3a86a"/><stop offset=".8" stop-color="#a9764f"/></linearGradient>' +
-    '<filter id="g-grain"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer></filter>' +
-  '</defs>' +
-  '<rect width="800" height="600" fill="url(#g-sky)"/>' +
-  '<circle cx="588" cy="218" r="58" fill="#f6cf8d" opacity=".9"/>' +
-  '<path d="M0 330c90-56 150-70 230-38 70 28 120 4 190-24 80-32 170-18 380 42v90H0z" fill="#5b6d55" opacity=".85"/>' +
-  '<path d="M0 372c120-30 220-26 330 4 120 32 250 18 470-22v72H0z" fill="#405244" opacity=".9"/>' +
-  '<g fill="#2b3a33">' +
-    '<path d="M84 430c40-34 120-34 168 0l-16 8H100z"/><rect x="118" y="436" width="104" height="46" fill="#3c4b41"/>' +
-    '<path d="M300 452c56-48 168-48 226 0l-22 10H322z"/><rect x="340" y="460" width="146" height="70" fill="#33423a"/>' +
-    '<path d="M540 470c44-38 128-38 170 0l-16 8H558z"/><rect x="574" y="476" width="102" height="62" fill="#2f3d36"/>' +
-  '</g>' +
-  '<rect x="0" y="512" width="800" height="88" fill="#3d4a3c"/>' +
-  '<path d="M0 512c120 12 220-6 360 4 160 12 300-8 440 4v10H0z" fill="#50604b" opacity=".8"/>' +
-  '<g opacity=".35" fill="#d39a63"><ellipse cx="150" cy="560" rx="90" ry="10"/><ellipse cx="520" cy="546" rx="120" ry="9"/><ellipse cx="700" cy="574" rx="70" ry="8"/></g>' +
-  '<rect width="800" height="600" filter="url(#g-grain)" opacity=".7"/>' +
-  '</svg>';
-}
-function svgInk() {
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
-  '<defs><filter id="i-grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .1"/></feComponentTransfer></filter></defs>' +
-  '<rect width="800" height="600" fill="#f3eee3"/>' +
-  '<ellipse cx="520" cy="230" rx="210" ry="150" fill="#9fb0b9" opacity=".38"/>' +
-  '<ellipse cx="250" cy="300" rx="150" ry="70" fill="#b7c3c6" opacity=".3"/>' +
-  '<path d="M0 420h800v180H0z" fill="#dfe3df" opacity=".55"/>' +
-  '<g stroke="#2a2b2c" stroke-width="2.2" fill="none" stroke-linecap="round">' +
-    '<path d="M40 420c120-6 240 4 360-2 130-6 250 4 360 0" opacity=".8"/>' +
-    '<path d="M90 448c90-5 180 3 270-1" opacity=".5"/>' +
-    '<path d="M430 462c100-4 200 4 300-2" opacity=".5"/>' +
-    '<path d="M60 500c140-6 280 4 420-2 90-4 180 2 270 0" opacity=".45"/>' +
-  '</g>' +
-  '<path d="M250 420c26-30 80-34 116-10l22 14z" fill="#3a3f42" opacity=".85"/>' +
-  '<g stroke="#232527" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
-    '<path d="M352 416l14-104h26l14 104"/><path d="M360 368h38M363 340h32" opacity=".7"/>' +
-    '<rect x="360" y="288" width="40" height="24" rx="3" fill="#f3eee3"/>' +
-    '<path d="M356 288l24-22 24 22"/><path d="M354 288h52"/>' +
-    '<circle cx="380" cy="300" r="5" fill="#e8b866" stroke="none"/>' +
-  '</g>' +
-  '<g stroke="#c9a25e" stroke-width="2" opacity=".7" stroke-linecap="round"><path d="M404 292l74-16"/><path d="M404 300l80 0"/><path d="M404 308l72 18"/></g>' +
-  '<g stroke="#4a4f52" stroke-width="2" fill="none" opacity=".65" stroke-linecap="round"><path d="M470 170c20-14 44-10 54 2 16-8 36-2 40 12H462"/><path d="M180 150c14-10 30-8 38 2 12-6 26-2 30 8h-74"/></g>' +
-  '<rect width="800" height="600" filter="url(#i-grain)" opacity=".6"/>' +
-  '</svg>';
-}
-function svgLowkey() {
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
-  '<defs>' +
-    '<radialGradient id="l-bg" cx=".52" cy=".46" r=".72"><stop offset="0" stop-color="#2c251d"/><stop offset=".55" stop-color="#15161a"/><stop offset="1" stop-color="#0b0c0f"/></radialGradient>' +
-    '<radialGradient id="l-rim" cx=".62" cy=".42" r=".34"><stop offset="0" stop-color="#d79a5c" stop-opacity=".85"/><stop offset=".55" stop-color="#a56636" stop-opacity=".35"/><stop offset="1" stop-color="#a56636" stop-opacity="0"/></radialGradient>' +
-    '<linearGradient id="l-cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3129"/><stop offset=".55" stop-color="#6b5644"/><stop offset=".86" stop-color="#e3b782"/><stop offset="1" stop-color="#f6ddb4"/></linearGradient>' +
-    '<filter id="l-grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .1"/></feComponentTransfer></filter>' +
-  '</defs>' +
-  '<rect width="800" height="600" fill="url(#l-bg)"/>' +
-  '<rect width="800" height="600" fill="url(#l-rim)"/>' +
-  '<ellipse cx="450" cy="470" rx="250" ry="36" fill="#0a0a0c" opacity=".8"/>' +
-  '<rect x="0" y="486" width="800" height="114" fill="#1b1713"/>' +
-  '<path d="M0 486h800v10H0z" fill="#3a2f26" opacity=".7"/>' +
-  '<path d="M318 330c0-30 30-52 104-52 70 0 106 20 106 52l-18 108c-6 36-44 52-90 52s-80-16-86-52z" fill="url(#l-cup)"/>' +
-  '<ellipse cx="424" cy="328" rx="106" ry="26" fill="#241d17"/>' +
-  '<ellipse cx="424" cy="328" rx="94" ry="20" fill="#5c4530"/>' +
-  '<path d="M510 368c52-2 74 22 66 50-8 28-38 38-72 30" fill="none" stroke="#c08c5a" stroke-width="14" opacity=".9"/>' +
-  '<path d="M392 250c-12-22 12-30 4-52" fill="none" stroke="#d7b48a" stroke-width="4" stroke-linecap="round" opacity=".45"/>' +
-  '<path d="M446 244c-10-20 10-28 4-46" fill="none" stroke="#d7b48a" stroke-width="4" stroke-linecap="round" opacity=".4"/>' +
-  '<path d="M230 492h380" stroke="#6d5038" stroke-width="4" stroke-linecap="round" opacity=".7"/>' +
-  '<rect width="800" height="600" filter="url(#l-grain)" opacity=".7"/>' +
-  '<rect width="800" height="600" fill="#000" opacity=".12"/>' +
-  '</svg>';
-}
-
-const PRESETS = {
-  film: {
-    id: 'film', name: '아날로그 35mm 필름', svg: svgFilm,
-    topic: { ko: '비 오는 날 종로 카페 창가', en: 'a rainy-day cafe window in Jongno, Seoul' },
-    dna: {
-      medium: { en: 'analog 35mm film photography, candid editorial style', ko: '아날로그 35mm 필름 사진, 캔디드 에디토리얼 스타일' },
-      texture: { en: 'fine film grain, subtle halation, natural lens softness, gentle blur at the edges', ko: '고운 필름 그레인, 은은한 할레이션, 자연스러운 렌즈 소프트함, 가장자리의 옅은 흐림' },
-      palette: { en: 'muted warm earthy palette with soft contrast and gentle golden highlights against cool olive shadows', ko: '뮤트한 따뜻한 어스 톤, 부드러운 대비, 올리브 그림자 위로 은은한 골든 하이라이트' },
-      lighting: { en: 'soft diffused overcast daylight with a warm interior glow and delicate shadows', ko: '흐린 날의 부드러운 확산 일광, 따뜻한 실내 잔광, 섬세한 그림자' },
-      composition: { en: 'intimate candid framing, off-center placement, shallow depth of field with soft bokeh', ko: '근접한 캔디드 프레이밍, 비대칭 배치, 얕은 심도와 부드러운 보케' },
-      finish: { en: 'authentic analog print finish with gentle highlight roll-off and slightly faded blacks', ko: '하이라이트가 부드럽게 넘어가고 검정이 살짝 바랜 아날로그 인화 마감' },
-      subject: { en: 'a quiet corner cafe table beside a rain-streaked window, a cup resting on a wooden tabletop, soft bokeh lights beyond the glass', ko: '비가 내리는 창가 옆 카페 테이블, 나무 테이블 위에 놓인 컵, 유리 너머의 부드러운 보케 불빛' },
-      negative: { en: 'low quality, blurry, watermark, text, logo, signature, deformed geometry, oversaturated colors, cluttered composition, digital sharpness, HDR halo, illustration, cartoon, anime, 3d render', ko: '저품질, 흐릿함, 워터마크, 글자, 로고, 서명, 뒤틀린 형태, 과한 채도, 복잡한 구도, 과도한 디지털 선예도, HDR 번짐, 일러스트, 만화, 애니메이션, 3D 렌더' },
-      excluded: ['커피잔', '비 오는 창가', '나무 테이블'],
-      tips: [
-        { en: 'Adjust Midjourney --sw around 150 so the reference subject does not bleed in.', ko: 'Midjourney --sw 를 150 전후로 조절하면 원본 피사체의 실루엣이 따라오지 않습니다.' },
-        { en: 'Attach the reference image as well for a closer film-texture match.', ko: '레퍼런스 이미지를 함께 첨부하면 필름 질감 일치도가 올라갑니다.' }
-      ]
-    }
-  },
-  gouache: {
-    id: 'gouache', name: '매트 디지털 과슈', svg: svgGouache,
-    topic: { ko: '해질녘 서울 한옥마을 골목', en: 'a Seoul hanok village alley at dusk' },
-    dna: {
-      medium: { en: 'matte digital gouache illustration, storybook editorial style', ko: '매트한 디지털 과슈 일러스트레이션, 그림책 에디토리얼 스타일' },
-      texture: { en: 'visible dry-brush strokes, rough cold-press watercolor paper grain, slightly uneven paint edges', ko: '눈에 보이는 마른 붓 터치, 거친 콜드프레스 종이 결, 살짝 거친 물감 경계' },
-      palette: { en: 'muted earthy palette of terracotta, olive green, cream and deep ink green with soft contrast', ko: '테라코타·올리브 그린·크림·짙은 먹색 그린의 뮤트한 어스 팔레트, 부드러운 대비' },
-      lighting: { en: 'soft diffused dusk light with a warm sunset glow on the horizon and long gentle shadows', ko: '해질녘의 부드러운 확산광, 지평선의 따뜻한 노을, 길고 은은한 그림자' },
-      composition: { en: 'layered atmospheric landscape with a low horizon, plenty of calm sky and minimalist negative space', ko: '낮은 지평선과 넓은 하늘, 여백이 살아 있는 겹겹의 풍경 구도' },
-      finish: { en: 'matte editorial print finish with hand-painted imperfections', ko: '손으로 그린 듯한 불규칙함이 남은 매트한 인쇄 마감' },
-      subject: { en: 'a quiet hanok village alley at dusk, curved tiled roofs and distant hills under a warm sunset sky', ko: '해질녘 조용한 한옥마을 골목, 굽은 기와지붕과 저녁 하늘 아래 멀리 보이는 언덕' },
-      negative: { en: 'low quality, blurry, watermark, text, logo, signature, deformed geometry, oversaturated colors, cluttered composition, photorealistic, photograph, 3d render, CGI, glossy plastic, harsh digital sharpness', ko: '저품질, 흐릿함, 워터마크, 글자, 로고, 서명, 뒤틀린 형태, 과한 채도, 복잡한 구도, 실사 사진, 3D 렌더, CGI, 광택 나는 플라스틱, 과도한 디지털 선예도' },
-      excluded: ['한옥 기와지붕', '골목', '언덕'],
-      tips: [
-        { en: 'Keep the paint-stroke and paper-grain words even when changing the topic — they carry the style.', ko: '주제를 바꿔도 붓 터치·종이 결 단어는 그대로 두면 과슈 화풍이 유지됩니다.' },
-        { en: 'For a calmer image, keep the low-horizon and negative-space phrasing.', ko: '차분한 결과를 원하면 낮은 지평선·여백 문장을 그대로 유지하세요.' }
-      ]
-    }
-  },
-  ink: {
-    id: 'ink', name: '미니멀 잉크·수채', svg: svgInk,
-    topic: { ko: '바다를 바라보는 작은 등대', en: 'a small lighthouse overlooking the sea' },
-    dna: {
-      medium: { en: 'minimalist ink line drawing with a light watercolor wash, editorial illustration', ko: '가벼운 수채 담채가 곁들여진 미니멀 잉크 선 드로잉, 에디토리얼 일러스트' },
-      texture: { en: 'expressive fountain-pen contours, delicate translucent pigment bleeds, visible off-white paper tooth', ko: '표현력 있는 만년필 윤곽선, 섬세한 반투명 번짐, 살아 있는 미색 종이 결' },
-      palette: { en: 'almost monochrome ink black and warm off-white with a restrained dusty blue-grey wash', ko: '먹색과 따뜻한 미색 종이의 거의 모노톤, 절제된 더스티 블루그레이 담채' },
-      lighting: { en: 'even airy daylight with almost no shadow, flat soft illumination', ko: '그림자가 거의 없는 고른 자연광, 평평하고 부드러운 조명' },
-      composition: { en: 'generous blank paper space, tiny off-center focal point, quiet horizontal horizon line', ko: '넉넉한 종이 여백, 작게 비켜 놓인 초점, 잔잔한 수평 지평선' },
-      finish: { en: 'airy matte paper finish with crisp ink edges and soft wash gradients', ko: '선명한 잉크 경계와 부드러운 담채 그라데이션이 남는 산뜻한 매트 종이 마감' },
-      subject: { en: 'a small lighthouse standing on a low rocky shore overlooking a calm sea, sparse clouds, vast empty sky', ko: '잔잔한 바다를 내려다보는 낮은 바위 해안 위의 작은 등대, 드문 구름, 넓고 빈 하늘' },
-      negative: { en: 'low quality, blurry, watermark, text, logo, signature, deformed geometry, oversaturated colors, cluttered composition, photorealistic, photograph, 3d render, heavy textures, dense clutter', ko: '저품질, 흐릿함, 워터마크, 글자, 로고, 서명, 뒤틀린 형태, 과한 채도, 복잡한 구도, 실사 사진, 3D 렌더, 무거운 질감, 빽빽한 요소' },
-      excluded: ['등대', '바다', '구름'],
-      tips: [
-        { en: 'Keeping "generous blank space" in the prompt is what makes the style read as this reference.', ko: '"넉넉한 여백" 문장을 유지해야 이 레퍼런스 특유의 인상이 살아납니다.' },
-        { en: 'Avoid adding extra colors; the restrained dusty blue-grey wash is the accent.', ko: '색을 더하지 말고 절제된 더스티 블루그레이 담채를 포인트로 두세요.' }
-      ]
-    }
-  },
-  lowkey: {
-    id: 'lowkey', name: '로우키 시네마틱', svg: svgLowkey,
-    topic: { ko: '나무 테이블 위의 도자기 찻잔', en: 'a ceramic teacup on a wooden table' },
-    dna: {
-      medium: { en: 'low-key cinematic studio photography, editorial still life', ko: '로우키 시네마틱 스튜디오 사진, 에디토리얼 정물' },
-      texture: { en: 'rich matte shadows, subtle fine grain, smooth ceramic surface sheen, soft falloff into darkness', ko: '깊은 매트 그림자, 은은한 고운 그레인, 매끄러운 도자기 표면 광택, 어둠으로 부드럽게 사라지는 빛' },
-      palette: { en: 'deep charcoal and black with a warm amber rim light and soft cream highlights', ko: '짙은 차콜·블랙에 따뜻한 앰버 림라이트, 부드러운 크림빛 하이라이트' },
-      lighting: { en: 'dramatic chiaroscuro with a single warm rim light from the side, deep soft shadows', ko: '측면의 단일 따뜻한 림라이트, 깊고 부드러운 그림자의 드라마틱한 키아로스쿠로' },
-      composition: { en: 'tight centered still-life framing, dark negative space around the focal object, shallow depth of field', ko: '중앙 집중형 정물 프레이밍, 어두운 여백, 얕은 심도' },
-      finish: { en: 'cinematic color grade with soft highlight bloom and velvety blacks', ko: '부드러운 하이라이트 번짐과 벨벳 같은 블랙의 시네마틱 컬러 그레이딩' },
-      subject: { en: 'a ceramic teacup resting on a dark wooden table, lit by a warm side rim light against a deep dark backdrop', ko: '어두운 나무 테이블 위에 놓인 도자기 찻잔, 깊은 어둠을 배경으로 측면의 따뜻한 빛' },
-      negative: { en: 'low quality, blurry, watermark, text, logo, signature, deformed geometry, oversaturated colors, cluttered composition, bright flat lighting, high-key, cluttered background, illustration, cartoon, anime', ko: '저품질, 흐릿함, 워터마크, 글자, 로고, 서명, 뒤틀린 형태, 과한 채도, 복잡한 구도, 밝고 평평한 조명, 하이키, 복잡한 배경, 일러스트, 만화, 애니메이션' },
-      excluded: ['도자기 찻잔', '나무 테이블', '컵'],
-      tips: [
-        { en: 'If the result gets too bright, add "low-key, deep shadows" again at the front of the prompt.', ko: '결과가 너무 밝게 나오면 프롬프트 앞쪽에 "low-key, deep shadows"를 다시 넣어 보세요.' },
-        { en: 'One light source is the key: keep a single warm rim light and do not add extra lighting.', ko: '광원은 하나가 핵심입니다. 따뜻한 림라이트 하나만 유지하고 조명을 더하지 마세요.' }
-      ]
-    }
-  }
-};
-const PRESET_ORDER = ['film', 'gouache', 'ink', 'lowkey'];
-const PRESET_IMG = {};
-(function initPresetImages() {
-  PRESET_ORDER.forEach((id) => {
-    PRESET_IMG[id] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(PRESETS[id].svg());
-  });
-})();
 
 /* ============================================================
    상태
@@ -941,7 +748,7 @@ const S = {
   hint: 'auto',
   topic: '',
   mode: 'transfer',
-  model: 'mj',
+  model: 'pickle',
   lang: 'en',
   ar: '16:9',
   busy: false,
@@ -1200,17 +1007,13 @@ function imagePayload(src) {
   });
 }
 
-function apiErrorText(status, data) {
-  const msg = (data && data.error && data.error.message) || '';
-  if (status === 400) {
-    if (/api key/i.test(msg) || /API_KEY_INVALID/i.test(msg)) return 'API 키가 올바르지 않습니다. Google AI Studio에서 발급한 키인지 확인해 주세요.';
-    return '요청이 올바르지 않습니다. (400) ' + msg.slice(0, 80);
+function redactKey(text, key) {
+  let t = String(text == null ? '' : text);
+  if (key) {
+    t = t.split(String(key)).join('[KEY]');
+    try { t = t.split(encodeURIComponent(key)).join('[KEY]'); } catch (e) {}
   }
-  if (status === 401) return 'API 키가 올바르지 않습니다. 키를 다시 확인해 주세요.';
-  if (status === 403) return '이 API 키로는 Gemini API를 사용할 수 없습니다. AI Studio에서 API 사용 설정을 확인해 주세요.';
-  if (status === 429) return '요청 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.';
-  if (status >= 500) return 'Gemini 서버 오류입니다. 잠시 후 다시 시도해 주세요.';
-  return 'AI 분석에 실패했습니다. (' + status + ') ' + msg.slice(0, 80);
+  return t.replace(/([?&]key=)[^&\s"']+/gi, '$1[KEY]');
 }
 
 function parseJsonLoose(text) {
@@ -1222,37 +1025,188 @@ function parseJsonLoose(text) {
   try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { return null; }
 }
 
-async function geminiVision(key, mime, b64) {
-  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
-  let lastErr = '';
-  for (let i = 0; i < models.length; i++) {
-    const model = models[i];
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(key);
+/* ============================================================
+   Gemini 모델 자동 선택 (ListModels → 우선순위 → generateContent)
+   ============================================================ */
+const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+// 2026-12 공식 문서(ai.google.dev/gemini-api/docs/models) 기준 활성 멀티모달(이미지 입력) 모델.
+// ListModels 자체가 실패(403·429·CORS·네트워크 등)할 때만 이 순서로 시도한다. 무료 티어 모델 우선.
+const GEMINI_FALLBACK_MODELS = [
+  'gemini-helium',
+  'gemini-4-hydrogen',
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-3-flash-preview',
+  'gemini-3.1-pro-preview',
+  'gemini-2.5-flash-lite'
+];
+const GEMINI_EXCLUDE_RE = /(embedding|imagen|veo|tts|audio|live|aqa|robotics|computer-use|nano-banana|image|omni|genie|lyria|transcribe|deep-research|antigravity|decision|realtime)/i;
+
+function geminiModelVersion(id) {
+  const n = String(id || '').toLowerCase();
+  const m = /^gemini-(\d+(?:\.\d+)?)/.exec(n);
+  if (m) return parseFloat(m[1]);
+  if (/^gemini-(helium|hydrogen|carbon|neon)/.test(n)) return 4;
+  return 0;
+}
+function geminiFamilyRank(id) {
+  const n = String(id || '').toLowerCase();
+  if (/helium/.test(n)) return 1;      // Gemini 4 세대 Flash급(속도·효율)
+  if (/hydrogen/.test(n)) return 2;    // Gemini 4 세대 경량
+  if (/neon/.test(n)) return 4;        // Gemini 4 세대 고속(유료 티어)
+  if (/carbon/.test(n)) return 5;      // Gemini 4 세대 최상위 추론(유료 티어)
+  const preview = /(preview|exp|experimental)/.test(n);
+  const lite = /lite/.test(n);
+  if (/-flash/.test(n) || /^gemini-flash/.test(n)) return preview ? 3 : (lite ? 1 : 0);
+  if (/-pro/.test(n) || /^gemini-pro/.test(n)) return preview ? 6 : 5;
+  return preview ? 7 : 6;
+}
+function isGeminiVisionCandidate(id) {
+  return /^gemini-/.test(id) && !GEMINI_EXCLUDE_RE.test(id);
+}
+// 최신 버전 우선 → 안정 flash 우선(lite·preview보다 위) → pro·기타 차순위
+function rankGeminiModels(ids) {
+  const uniq = Array.from(new Set((ids || []).filter((x) => typeof x === 'string' && isGeminiVisionCandidate(x))));
+  return uniq.sort((a, b) => {
+    const dv = geminiModelVersion(b) - geminiModelVersion(a);
+    if (dv) return dv;
+    const df = geminiFamilyRank(a) - geminiFamilyRank(b);
+    if (df) return df;
+    const da = (/(preview|exp|experimental)/.test(a) ? 1 : 0) - (/(preview|exp|experimental)/.test(b) ? 1 : 0);
+    if (da) return da;
+    return a.localeCompare(b);
+  });
+}
+
+function geminiErrorText(status, data, key) {
+  const raw = redactKey((data && data.error && data.error.message) || (data && data.message) || '', key).replace(/\s+/g, ' ').trim();
+  const short = raw.length > 130 ? raw.slice(0, 130) + '…' : raw;
+  if (status === 400) {
+    if (/api[\s_-]?key/i.test(raw) || /API_KEY_INVALID/i.test(raw)) return 'API 키가 올바르지 않습니다. Google AI Studio에서 발급한 키인지 확인해 주세요.';
+    return '요청이 올바르지 않습니다(400)' + (short ? ': ' + short : '');
+  }
+  if (status === 401) return 'API 키가 올바르지 않습니다. 키를 다시 확인해 주세요. (401)';
+  if (status === 403) return '이 API 키로는 Gemini API를 사용할 수 없습니다(403). AI Studio에서 API 사용 설정을 확인해 주세요.' + (short ? ' · ' + short : '');
+  if (status === 404) return '모델을 찾을 수 없습니다(404)' + (short ? ' · ' + short : '');
+  if (status === 429) return '요청 한도를 초과했습니다(429). 잠시 후 다시 시도해 주세요.' + (short ? ' · ' + short : '');
+  if (status >= 500) return 'Gemini 서버 오류입니다(' + status + '). 잠시 후 다시 시도해 주세요.';
+  return 'AI 분석에 실패했습니다(' + status + ')' + (short ? ': ' + short : '');
+}
+
+async function listGeminiModels(key) {
+  const out = [];
+  let pageToken = '';
+  for (let page = 0; page < 5; page++) {
+    const url = GEMINI_API_BASE + '/models?pageSize=100&key=' + encodeURIComponent(key) + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '');
     let res;
     try {
-      res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ inline_data: { mime_type: mime, data: b64 } }, { text: AI_PROMPT }] }],
-          generationConfig: { temperature: 0.35, responseMimeType: 'application/json' }
-        })
-      });
+      res = await fetch(url, { method: 'GET' });
     } catch (e) {
-      throw new Error('네트워크에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.');
+      const ne = new Error('네트워크에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.');
+      ne.network = true;
+      throw ne;
     }
     let data = null;
     try { data = await res.json(); } catch (e) {}
-    if (res.status === 404) { lastErr = '사용할 수 있는 Gemini 모델을 찾지 못했습니다.'; continue; }
-    if (!res.ok) throw new Error(apiErrorText(res.status, data));
-    const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-    const text = Array.isArray(parts) ? parts.map((p) => p.text || '').join('') : '';
-    const obj = parseJsonLoose(text);
-    if (!obj) throw new Error('응답을 해석하지 못했습니다. 다시 시도해 주세요.');
-    obj.__model = model;
-    return obj;
+    if (!res.ok) {
+      const err = new Error(geminiErrorText(res.status, data, key));
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    const list = (data && Array.isArray(data.models)) ? data.models : [];
+    list.forEach((m) => {
+      const name = String((m && m.name) || '').replace(/^models\//, '');
+      const methods = (m && m.supportedGenerationMethods) || [];
+      if (name && methods.indexOf('generateContent') !== -1) out.push(name);
+    });
+    pageToken = (data && data.nextPageToken) || '';
+    if (!pageToken) break;
   }
-  throw new Error(lastErr || 'AI 분석에 실패했습니다.');
+  return rankGeminiModels(out);
+}
+
+async function callGeminiModel(key, model, mime, b64, jsonMode) {
+  const url = GEMINI_API_BASE + '/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+  const generationConfig = { temperature: 0.35 };
+  if (jsonMode) generationConfig.responseMimeType = 'application/json';
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ inline_data: { mime_type: mime, data: b64 } }, { text: AI_PROMPT }] }],
+        generationConfig
+      })
+    });
+  } catch (e) {
+    throw new Error('네트워크에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.');
+  }
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  return { res, data };
+}
+
+function geminiErrorMessage(tried, detail, key, listErr) {
+  const list = (tried || []).slice(0, 4).join(', ') + (tried && tried.length > 4 ? ' 외 ' + (tried.length - 4) + '개' : '');
+  let msg = 'Gemini 호출에 실패했습니다.';
+  if (list) msg += ' 시도 모델: ' + list + '.';
+  if (detail) msg += ' 원인: ' + detail;
+  if (listErr) msg += ' (모델 목록 조회 실패: ' + redactKey(listErr, key).slice(0, 110) + ')';
+  return msg.slice(0, 460);
+}
+
+async function geminiVision(key, mime, b64) {
+  let listed = [];
+  let listErr = null;
+  try {
+    listed = await listGeminiModels(key);
+  } catch (e) {
+    listErr = (e && e.message) ? e.message : '모델 목록 조회 실패';
+    // 잘못된 키(400·401)는 폴백 시도 없이 바로 안내
+    if (e && (e.status === 400 || e.status === 401)) throw new Error(redactKey(e.message, key));
+    // 403·429·CORS·네트워크 등 ListModels 실패 → 문서 기준 폴백 모델로 계속 시도
+  }
+  const candidates = listed.slice(0, 6);
+  GEMINI_FALLBACK_MODELS.forEach((m) => {
+    if (candidates.indexOf(m) === -1 && candidates.length < 10) candidates.push(m);
+  });
+
+  const tried = [];
+  const failures = [];
+  for (let i = 0; i < candidates.length; i++) {
+    const model = candidates[i];
+    tried.push(model);
+    let out = await callGeminiModel(key, model, mime, b64, true);
+    if (out.res.status === 400) {
+      const m400 = redactKey(((out.data && out.data.error && out.data.error.message) || ''), key);
+      // responseMimeType 미지원 모델이면 일반 텍스트 모드로 1회 재시도
+      if (/responseMimeType|response_mime_type|generationConfig|JSON/i.test(m400)) {
+        out = await callGeminiModel(key, model, mime, b64, false);
+      }
+    }
+    if (out.res.ok) {
+      const parts = out.data && out.data.candidates && out.data.candidates[0] && out.data.candidates[0].content && out.data.candidates[0].content.parts;
+      const text = Array.isArray(parts) ? parts.map((p) => p.text || '').join('') : '';
+      const obj = parseJsonLoose(text);
+      if (obj) { obj.__model = model; return obj; }
+      failures.push(model + ' — 응답을 해석하지 못했습니다');
+      continue;
+    }
+    const status = out.res.status;
+    const raw = redactKey((out.data && out.data.error && out.data.error.message) || '', key).replace(/\s+/g, ' ').trim();
+    const brief = raw.length > 110 ? raw.slice(0, 110) + '…' : raw;
+    failures.push(model + (brief ? ' — ' + brief : ''));
+    if (status === 401) throw new Error(geminiErrorMessage(tried, 'API 키가 올바르지 않습니다. 키를 다시 확인해 주세요. (401)', key, null));
+    if (status === 400 && (/api[\s_-]?key/i.test(raw) || /API_KEY_INVALID/i.test(raw))) {
+      throw new Error(geminiErrorMessage(tried, 'API 키가 올바르지 않습니다. Google AI Studio에서 발급한 키인지 확인해 주세요.', key, null));
+    }
+    // 404(없는 모델)·403(모델별 접근 제한 가능)·429(모델별 한도)·그 밖의 400/5xx → 다음 후보 모델 시도
+  }
+  throw new Error(geminiErrorMessage(tried, failures[0] || '', key, listErr));
 }
 
 function s(v, fallback) { return (typeof v === 'string' && v.trim()) ? v.trim() : (fallback || ''); }
@@ -1319,13 +1273,36 @@ function pureStyle(lang) {
   }
   return d.medium.ko + ' 스타일. ' + d.texture.ko + '. ' + palettePhrase('ko') + '. ' + d.lighting.ko + '. ' + d.composition.ko + '. ' + d.finish.ko + '. 일관된 화풍, 특정 피사체 없음.';
 }
+function topicText(lang) {
+  const t = (S.topic || '').trim();
+  if (t) return t;
+  return lang === 'en' ? '[your topic]' : '[원하는 주제]';
+}
 function reproPrompt(model, lang) {
   const d = S.dna; if (!d) return '';
-  if (model === 'mj') {
-    const core = lang === 'en'
-      ? [d.subject.en, d.medium.en, d.texture.en, palettePhrase('en'), d.lighting.en, d.composition.en, d.finish.en].join(', ')
-      : [d.subject.ko, d.medium.ko, d.texture.ko, palettePhrase('ko'), d.lighting.ko, d.composition.ko, d.finish.ko].join(', ');
-    return core + ' --sref <REFERENCE_IMAGE_URL> --sw 200 --stylize 250 --ar ' + S.ar + ' --no ' + d.negative.en;
+  const excl = d.excluded && d.excluded.length ? d.excluded : null;
+  if (model === 'pickle') {
+    if (lang === 'en') {
+      return 'Create an image that matches the scene and composition of the reference image.\n' +
+        'Subject: ' + d.subject.en + '\n' +
+        'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
+        'Color: ' + palettePhrase('en') + '\n' +
+        'Lighting: ' + d.lighting.en + '\n' +
+        'Composition: ' + d.composition.en + '\n' +
+        'Finish: ' + d.finish.en + '\n' +
+        'Aspect ratio: ' + S.ar + ' · Background: keep the reference texture and negative space\n' +
+        'Avoid: ' + d.negative.en;
+    }
+    return '레퍼런스 이미지와 같은 장면·구도를 이미지로 만들어 줘.\n' +
+      '피사체: ' + d.subject.ko + '\n' +
+      'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
+      'Color: ' + palettePhrase('en') + '\n' +
+      'Lighting: ' + d.lighting.en + '\n' +
+      'Composition: ' + d.composition.en + '\n' +
+      'Finish: ' + d.finish.en + '\n' +
+      '비율: ' + S.ar + ' · 배경: 레퍼런스의 질감과 여백 유지\n' +
+      '피할 것: ' + d.negative.ko +
+      (excl ? '\n제외할 피사체: ' + excl.join(', ') : '');
   }
   if (model === 'gemini') {
     if (lang === 'en') {
@@ -1334,58 +1311,163 @@ function reproPrompt(model, lang) {
         cap(palettePhrase('en')) + '.\n' +
         'Lighting: ' + d.lighting.en + '.\n' +
         'Composition: ' + d.composition.en + '.\n' +
-        'Finish: ' + d.finish.en + '.';
+        'Finish: ' + d.finish.en + '.\n' +
+        'Aspect ratio: ' + S.ar + '.\n' +
+        'No ' + d.negative.en + '.' +
+        (excl ? '\nWithout these subjects from the reference: ' + excl.join(', ') + '.' : '');
     }
     return '레퍼런스 이미지의 장면과 구도를 재현해 주세요: ' + d.subject.ko + '.\n' +
       '화풍·매체: ' + d.medium.ko + ', ' + d.texture.ko + '.\n' +
       palettePhrase('ko') + '.\n' +
       '조명: ' + d.lighting.ko + '.\n' +
       '구도: ' + d.composition.ko + '.\n' +
-      '마감: ' + d.finish.ko + '.';
+      '마감: ' + d.finish.ko + '.\n' +
+      '비율: ' + S.ar + '.\n' +
+      d.negative.ko + ' 없이.' +
+      (excl ? '\n레퍼런스의 피사체(' + excl.join(', ') + ')는 넣지 마세요.' : '');
   }
-  // flux
+  if (model === 'chatgpt') {
+    if (lang === 'en') {
+      return 'Create an image with the following brief.\n\n' +
+        'Purpose: Recreate the scene, subject and composition of the reference image in the same visual style.\n' +
+        'Subject: ' + d.subject.en + '\n' +
+        'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
+        'Color: ' + palettePhrase('en') + '\n' +
+        'Lighting: ' + d.lighting.en + '\n' +
+        'Composition: ' + d.composition.en + '\n' +
+        'Finish: ' + d.finish.en + '\n' +
+        'Aspect ratio: ' + S.ar + '\n' +
+        'Do not include: ' + d.negative.en;
+    }
+    return '아래 기준으로 이미지를 만들어 줘.\n\n' +
+      '목적: 레퍼런스 이미지의 장면·피사체·구도를 같은 화풍으로 재현.\n' +
+      '피사체: ' + d.subject.ko + '\n' +
+      '스타일: ' + d.medium.ko + ', ' + d.texture.ko + '\n' +
+      '컬러: ' + palettePhrase('ko') + '\n' +
+      '조명: ' + d.lighting.ko + '\n' +
+      '구도: ' + d.composition.ko + '\n' +
+      '마감: ' + d.finish.ko + '\n' +
+      '비율: ' + S.ar + '\n' +
+      '금지 사항: ' + d.negative.ko;
+  }
+  // muse
   if (lang === 'en') {
-    return d.subject.en + '. ' + cap(d.medium.en) + '. ' + cap(d.texture.en) + '. ' + cap(palettePhrase('en')) + '. ' + cap(d.lighting.en) + '. ' + cap(d.composition.en) + '. ' + cap(d.finish.en) + '.';
+    return 'Subject: ' + d.subject.en + '\n' +
+      'Style keywords: ' + d.medium.en + ', ' + d.texture.en + '\n' +
+      'Color: ' + palettePhrase('en') + '\n' +
+      'Lighting: ' + d.lighting.en + '\n' +
+      'Composition: ' + d.composition.en + '\n' +
+      'Finish: ' + d.finish.en + '\n' +
+      'Aspect ratio: ' + S.ar + '\n' +
+      'Avoid: ' + d.negative.en;
   }
-  return d.subject.ko + '. ' + d.medium.ko + '. ' + d.texture.ko + '. ' + palettePhrase('ko') + '. ' + d.lighting.ko + '. ' + d.composition.ko + '. ' + d.finish.ko + '.';
+  return '피사체: ' + d.subject.ko + '\n' +
+    '스타일 키워드: ' + d.medium.ko + ', ' + d.texture.ko + '\n' +
+    '색감: ' + palettePhrase('ko') + '\n' +
+    '조명: ' + d.lighting.ko + '\n' +
+    '구도: ' + d.composition.ko + '\n' +
+    '마감: ' + d.finish.ko + '\n' +
+    '비율: ' + S.ar + '\n' +
+    '피할 것: ' + d.negative.ko;
 }
 function transferPrompt(model, lang) {
-  const t = (S.topic || '').trim(); if (!t || !S.dna) return '';
-  const d = S.dna;
+  const d = S.dna; if (!d) return '';
+  const t = topicText(lang);
   const excl = d.excluded && d.excluded.length ? d.excluded : null;
-  if (model === 'mj') {
-    const body = lang === 'en'
-      ? [t, d.medium.en, d.texture.en, palettePhrase('en'), d.lighting.en, d.composition.en, d.finish.en].join(', ')
-      : [t, d.medium.ko, d.texture.ko, palettePhrase('ko'), d.lighting.ko, d.composition.ko, d.finish.ko].join(', ');
-    return body + ' --sref <REFERENCE_IMAGE_URL> --sw 150 --stylize 250 --ar ' + S.ar + ' --no ' + d.negative.en;
+
+  if (model === 'pickle') {
+    if (lang === 'en') {
+      return 'Create an image of ' + t + '.\n' +
+        'Apply ONLY the visual style of the reference image; do not copy its subject, objects or setting.\n' +
+        'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
+        'Color: ' + palettePhrase('en') + '\n' +
+        'Lighting: ' + d.lighting.en + '\n' +
+        'Composition: ' + d.composition.en + '\n' +
+        'Finish: ' + d.finish.en + '\n' +
+        'Aspect ratio: ' + S.ar + ' · Background: keep the reference texture and negative space\n' +
+        (excl ? 'Exclude reference subjects: ' + excl.join(', ') + '\n' : '') +
+        'Avoid: ' + d.negative.en;
+    }
+    return t + ' 이미지를 만들어 줘.\n' +
+      '레퍼런스 이미지의 화풍만 적용하고, 피사체·사물·배경은 따라 하지 마.\n' +
+      'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
+      'Color: ' + palettePhrase('en') + '\n' +
+      'Lighting: ' + d.lighting.en + '\n' +
+      'Composition: ' + d.composition.en + '\n' +
+      'Finish: ' + d.finish.en + '\n' +
+      '비율: ' + S.ar + ' · 배경: 레퍼런스의 질감과 여백 유지\n' +
+      (excl ? '제외할 레퍼런스 피사체: ' + excl.join(', ') + '\n' : '') +
+      '피할 것: ' + d.negative.ko;
   }
   if (model === 'gemini') {
     if (lang === 'en') {
-      const ex = excl ? ' Do not include the reference image\'s subjects: ' + excl.join(', ') + '.' : '';
       return 'Create an image of ' + t + '.\n' +
         'Apply ONLY the visual style below; do not copy the subject, objects or setting of the reference image.\n' +
         'Style: ' + d.medium.en + ', ' + d.texture.en + '.\n' +
         cap(palettePhrase('en')) + '.\n' +
         'Lighting: ' + d.lighting.en + '.\n' +
         'Composition: ' + d.composition.en + '.\n' +
-        'Finish: ' + d.finish.en + '.' + ex;
+        'Finish: ' + d.finish.en + '.\n' +
+        'Aspect ratio: ' + S.ar + '.\n' +
+        (excl ? 'Without these subjects from the reference: ' + excl.join(', ') + '.\n' : '') +
+        'No ' + d.negative.en + '.';
     }
-    const ex = excl ? ' 레퍼런스 이미지의 피사체(' + excl.join(', ') + ')는 넣지 마세요.' : '';
     return t + ' 이미지를 만들어 주세요.\n' +
       '아래 화풍만 적용하고 레퍼런스 이미지의 피사체·사물·배경은 따라 하지 마세요.\n' +
       '화풍·매체: ' + d.medium.ko + ', ' + d.texture.ko + '.\n' +
       palettePhrase('ko') + '.\n' +
       '조명: ' + d.lighting.ko + '.\n' +
       '구도: ' + d.composition.ko + '.\n' +
-      '마감: ' + d.finish.ko + '.' + ex;
+      '마감: ' + d.finish.ko + '.\n' +
+      '비율: ' + S.ar + '.\n' +
+      (excl ? '레퍼런스의 피사체(' + excl.join(', ') + ')는 넣지 마세요.\n' : '') +
+      d.negative.ko + ' 없이.';
   }
-  // flux
+  if (model === 'chatgpt') {
+    if (lang === 'en') {
+      return 'Create an image with the following brief.\n\n' +
+        'Purpose: Transfer the visual style of the reference image to a brand-new subject (style only — do not copy the reference subject).\n' +
+        'Subject: ' + t + '\n' +
+        'Style: ' + d.medium.en + ', ' + d.texture.en + '\n' +
+        'Color: ' + palettePhrase('en') + '\n' +
+        'Lighting: ' + d.lighting.en + '\n' +
+        'Composition: ' + d.composition.en + '\n' +
+        'Finish: ' + d.finish.en + '\n' +
+        'Aspect ratio: ' + S.ar + '\n' +
+        'Do not include: ' + (excl ? excl.join(', ') + '; ' : '') + d.negative.en;
+    }
+    return '아래 기준으로 이미지를 만들어 줘.\n\n' +
+      '목적: 레퍼런스 이미지의 화풍만 새 주제에 적용 (피사체·사물·배경은 복사하지 않음).\n' +
+      '피사체: ' + t + '\n' +
+      '스타일: ' + d.medium.ko + ', ' + d.texture.ko + '\n' +
+      '컬러: ' + palettePhrase('ko') + '\n' +
+      '조명: ' + d.lighting.ko + '\n' +
+      '구도: ' + d.composition.ko + '\n' +
+      '마감: ' + d.finish.ko + '\n' +
+      '비율: ' + S.ar + '\n' +
+      '금지 사항: ' + (excl ? excl.join(', ') + ', ' : '') + d.negative.ko;
+  }
+  // muse
   if (lang === 'en') {
-    const ex = excl ? ' Keep the new subject only and leave out the reference subjects (' + excl.join(', ') + ').' : '';
-    return t + '. ' + cap(d.medium.en) + '. ' + cap(d.texture.en) + '. ' + cap(palettePhrase('en')) + '. ' + cap(d.lighting.en) + '. ' + cap(d.composition.en) + '. ' + cap(d.finish.en) + '. Style transfer only — keep the new subject, do not copy the reference image\'s objects.' + ex;
+    return t + '\n' +
+      'Style keywords: ' + d.medium.en + ', ' + d.texture.en + '\n' +
+      'Color: ' + palettePhrase('en') + '\n' +
+      'Lighting: ' + d.lighting.en + '\n' +
+      'Composition: ' + d.composition.en + '\n' +
+      'Finish: ' + d.finish.en + '\n' +
+      'Aspect ratio: ' + S.ar + '\n' +
+      'Keep only the new subject and leave out the reference subjects' + (excl ? ' (' + excl.join(', ') + ')' : '') + '.\n' +
+      'Avoid: ' + d.negative.en;
   }
-  const ex = excl ? ' 새 주제만 그리고 레퍼런스의 피사체(' + excl.join(', ') + ')는 넣지 않습니다.' : '';
-  return t + '. ' + d.medium.ko + '. ' + d.texture.ko + '. ' + palettePhrase('ko') + '. ' + d.lighting.ko + '. ' + d.composition.ko + '. ' + d.finish.ko + '. 화풍만 전이하고 레퍼런스의 사물은 따라 하지 않습니다.' + ex;
+  return t + '\n' +
+    '스타일 키워드: ' + d.medium.ko + ', ' + d.texture.ko + '\n' +
+    '색감: ' + palettePhrase('ko') + '\n' +
+    '조명: ' + d.lighting.ko + '\n' +
+    '구도: ' + d.composition.ko + '\n' +
+    '마감: ' + d.finish.ko + '\n' +
+    '비율: ' + S.ar + '\n' +
+    '새 주제만 그리고 레퍼런스 피사체' + (excl ? '(' + excl.join(', ') + ')' : '') + '는 빼줘.\n' +
+    '피할 것: ' + d.negative.ko;
 }
 function negativeText(lang) {
   if (!S.dna) return '';
@@ -1415,7 +1497,6 @@ function render() {
 function renderAll() {
   renderHeader();
   renderImageArea();
-  renderPresets();
   renderPalette();
   renderStats();
   renderHintSelect();
@@ -1446,7 +1527,7 @@ function renderImageArea() {
     if (img.getAttribute('src') !== S.image.src) img.src = S.image.src;
     img.alt = S.image.name + ' 미리보기';
     const w = S.image.w || 0, h = S.image.h || 0;
-    $('#imgMeta').textContent = w + '×' + h + (S.image.presetId ? ' · 예시 프리셋' : '');
+    $('#imgMeta').textContent = w + '×' + h;
     $('#fileMeta').textContent = S.image.name + ' · ' + w + '×' + h + (S.image.bytes ? ' · ' + fmtBytes(S.image.bytes) : '');
     $('#clearBtn').hidden = false;
     $('#pickBtn').textContent = '다른 이미지';
@@ -1457,19 +1538,6 @@ function renderImageArea() {
     $('#clearBtn').hidden = true;
     $('#pickBtn').textContent = '이미지 선택';
   }
-}
-
-function renderPresets() {
-  const grid = $('#presetGrid');
-  const activeId = S.image && S.image.presetId && S.dnaSource === 'preset' ? S.image.presetId : '';
-  if (!grid.children.length) {
-    grid.innerHTML = PRESET_ORDER.map((id) =>
-      '<button type="button" class="preset" data-preset="' + id + '" aria-pressed="false">' +
-      '<img src="' + PRESET_IMG[id] + '" alt="' + esc(PRESETS[id].name) + ' 예시 이미지">' +
-      '<span>' + esc(PRESETS[id].name) + '</span></button>'
-    ).join('');
-  }
-  $$('.preset', grid).forEach((b) => b.setAttribute('aria-pressed', b.dataset.preset === activeId ? 'true' : 'false'));
 }
 
 function renderPalette() {
@@ -1532,7 +1600,6 @@ function renderModeBadges() {
   const topBadge = $('#dnaBadge');
   let txt = '대기', cls = 'badge';
   if (src === 'ai') { txt = 'AI 정밀 분석' + (S.aiModel ? ' · ' + S.aiModel : ''); cls = 'badge ai'; }
-  else if (src === 'preset') { txt = '프리셋 예시'; cls = 'badge preset'; }
   else if (src === 'local') { txt = '규칙 기반 분석'; cls = 'badge'; }
   [badge, topBadge].forEach((b) => { b.textContent = txt; b.className = cls; });
 }
@@ -1550,7 +1617,7 @@ function renderAI() {
     btn.textContent = 'AI 키 연결';
     btn.disabled = !S.image;
   } else if (!S.image) {
-    status.textContent = '키 연결됨 (' + S.apiKey.slice(-4) + ') · 이미지를 올린 뒤 분석을 실행하세요.';
+    status.textContent = '키 연결됨 (' + S.apiKey.slice(-4) + ')' + (S.aiModel ? ' · 선택 모델: ' + S.aiModel : '') + ' · 이미지를 올린 뒤 분석을 실행하세요.';
     btn.textContent = 'AI 정밀 분석';
     btn.disabled = true;
   } else if (S.dnaSource === 'ai') {
@@ -1558,7 +1625,7 @@ function renderAI() {
     btn.textContent = '다시 분석';
     btn.disabled = false;
   } else {
-    status.textContent = '키 연결됨 (' + S.apiKey.slice(-4) + ') · 이미지를 올렸습니다. AI 정밀 분석을 실행해 보세요.';
+    status.textContent = '키 연결됨 (' + S.apiKey.slice(-4) + ')' + (S.aiModel ? ' · 선택 모델: ' + S.aiModel : '') + ' · 이미지를 올렸습니다. AI 정밀 분석을 실행해 보세요.';
     btn.textContent = 'AI 정밀 분석';
     btn.disabled = false;
   }
@@ -1571,7 +1638,7 @@ function renderDNA() {
   const d = S.dna;
   const exRow = $('#excludedRow');
   if (!d) {
-    block.innerHTML = '<div class="excluded-note">레퍼런스 이미지를 올리거나 예시 프리셋을 선택하면 스타일 DNA가 추출됩니다.</div>';
+    block.innerHTML = '<div class="excluded-note">레퍼런스 이미지를 올리면 스타일 DNA가 추출됩니다.</div>';
     exRow.innerHTML = '';
     return;
   }
@@ -1619,7 +1686,6 @@ function renderTopicChips() {
   const wrap = $('#topicChips');
   const suggestions = [];
   if (S.dna && S.dna.suggested && S.dna.suggested.ko) suggestions.push(S.dna.suggested.ko);
-  PRESET_ORDER.forEach((id) => { const t = PRESETS[id].topic.ko; if (!suggestions.includes(t)) suggestions.push(t); });
   ['서울 한옥마을, 해질녘', '비 오는 날 카페 창가', '작은 등대가 있는 바다', '도자기 찻잔이 놓인 나무 테이블'].forEach((t) => { if (!suggestions.includes(t)) suggestions.push(t); });
   const list = suggestions.slice(0, 5);
   wrap.innerHTML = '<button type="button" class="chip" data-topic="">+ 새 주제 직접 입력</button>' +
@@ -1639,7 +1705,6 @@ function renderPrompts() {
   $$('#modelTabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.model === S.model ? 'true' : 'false'));
   $('#langEn').setAttribute('aria-pressed', S.lang === 'en' ? 'true' : 'false');
   $('#langKo').setAttribute('aria-pressed', S.lang === 'ko' ? 'true' : 'false');
-  $('#arWrap').style.display = S.model === 'mj' ? 'flex' : 'none';
   $('#modelHint').textContent = MODEL_NOTES[S.model][S.lang];
 
   const codeEl = $('#promptCode');
@@ -1650,7 +1715,7 @@ function renderPrompts() {
   let text = '';
 
   if (!S.dna) {
-    codeEl.textContent = '레퍼런스 이미지를 올리거나 예시 프리셋을 선택하면 프롬프트가 생성됩니다.';
+    codeEl.textContent = '레퍼런스 이미지를 올리면 프롬프트가 생성됩니다.';
     codeEl.classList.add('placeholder');
     copyBtn.disabled = true;
     noteEl.textContent = '';
@@ -1664,15 +1729,17 @@ function renderPrompts() {
   }
 
   if (!text) {
-    codeEl.textContent = '새 주제를 입력하면 스타일 전이 프롬프트가 완성됩니다.\n\n예: 서울 한옥마을, 해질녘 · 비 오는 날 카페 창가 · 작은 등대가 있는 바다';
+    codeEl.textContent = '레퍼런스 이미지를 올리면 프롬프트가 생성됩니다.';
     codeEl.classList.add('placeholder');
     copyBtn.disabled = true;
-    noteEl.textContent = '위 “새 주제” 칸에 원하는 주제를 적거나 추천 칩을 누르세요.';
+    noteEl.textContent = '';
   } else {
     codeEl.textContent = text;
     codeEl.classList.remove('placeholder');
     copyBtn.disabled = false;
-    noteEl.textContent = MODEL_NOTES[S.model][S.lang];
+    noteEl.textContent = (S.mode === 'transfer' && !(S.topic || '').trim())
+      ? (S.lang === 'en' ? 'Topic is optional — replace [your topic] or type one above.' : '새 주제는 선택입니다. [원하는 주제] 자리를 바꿔 쓰거나 위 칸에 입력하면 바로 갱신됩니다.')
+      : MODEL_NOTES[S.model][S.lang];
   }
 
   if (S.mode === 'transfer') {
@@ -1690,9 +1757,9 @@ function renderPrompts() {
 }
 
 /* ============================================================
-   이미지 적용 · 프리셋 로드
+   이미지 적용
    ============================================================ */
-async function applyImage(src, name, presetId, bytes) {
+async function applyImage(src, name, bytes) {
   let im;
   try { im = await loadImage(src); }
   catch (e) { toast('이미지를 불러오지 못했습니다.'); return; }
@@ -1703,29 +1770,14 @@ async function applyImage(src, name, presetId, bytes) {
   try { stats = computeStats(im); }
   catch (e) { toast(e.message || '이미지 분석에 실패했습니다.'); return; }
 
-  S.image = { src, name, w, h, bytes: bytes || 0, presetId: presetId || '' };
+  S.image = { src, name, w, h, bytes: bytes || 0 };
   S.stats = stats;
   S.aiNote = '';
   S.aiModel = '';
-  if (presetId && PRESETS[presetId]) {
-    S.dna = clone(PRESETS[presetId].dna);
-    S.dnaSource = 'preset';
-    S.hint = 'auto';
-    S.topic = PRESETS[presetId].topic.ko;
-    $('#topicInput').value = S.topic;
-  } else {
-    S.hint = 'auto';
-    S.dnaSource = 'local';
-    S.dna = buildLocalDNA(stats, S.hint, S.image);
-    if (PRESET_ORDER.some((id) => PRESETS[id].topic.ko === S.topic)) { S.topic = ''; $('#topicInput').value = ''; }
-  }
+  S.hint = 'auto';
+  S.dnaSource = 'local';
+  S.dna = buildLocalDNA(stats, S.hint, S.image);
   render();
-}
-
-function loadPreset(id) {
-  const p = PRESETS[id];
-  if (!p) return;
-  applyImage(PRESET_IMG[id], p.name + ' (예시)', id, 0);
 }
 
 async function handleFile(file) {
@@ -1733,7 +1785,7 @@ async function handleFile(file) {
   if (!/^image\//.test(file.type || '')) { toast('이미지 파일만 올릴 수 있습니다.'); return; }
   if (file.size > 25 * 1024 * 1024) { toast('이미지가 너무 큽니다. 25MB 이하로 올려 주세요.'); return; }
   const reader = new FileReader();
-  reader.onload = () => applyImage(String(reader.result), file.name || '이미지', '', file.size);
+  reader.onload = () => applyImage(String(reader.result), file.name || '이미지', file.size);
   reader.onerror = () => toast('파일을 읽지 못했습니다.');
   reader.readAsDataURL(file);
 }
@@ -1745,27 +1797,67 @@ function openKeyModal() {
   $('#keyModal').hidden = false;
   $('#apiKeyInput').value = '';
   updateKeyModalStatus();
+  if (S.apiKey && !S.aiModel) checkKeyConnection(true);
   setTimeout(() => { try { $('#apiKeyInput').focus(); } catch (e) {} }, 30);
 }
 function closeKeyModal() { $('#keyModal').hidden = true; }
 function updateKeyModalStatus() {
   const el = $('#keyModalStatus');
-  if (S.apiKey) { el.textContent = '현재 연결됨 · 끝자리 ' + S.apiKey.slice(-4); el.classList.add('on'); }
-  else { el.textContent = '현재 연결 안 됨 · 입력하지 않아도 기본 분석은 동작합니다.'; el.classList.remove('on'); }
+  el.classList.remove('err');
+  if (S.apiKey) {
+    const tail = S.apiKey.length >= 4 ? ' · 끝자리 ' + S.apiKey.slice(-4) : '';
+    const model = S.aiModel ? ' · 선택 모델: ' + S.aiModel : '';
+    el.textContent = '현재 연결됨' + tail + model;
+    el.classList.add('on');
+  } else {
+    el.textContent = '현재 연결 안 됨 · 입력하지 않아도 기본 분석은 동작합니다.';
+    el.classList.remove('on');
+  }
+}
+async function checkKeyConnection(silent) {
+  if (!S.apiKey) { updateKeyModalStatus(); return; }
+  const el = $('#keyModalStatus');
+  const key = S.apiKey;
+  el.classList.remove('on', 'err');
+  el.textContent = '연결 확인 중…';
+  try {
+    const models = await listGeminiModels(key);
+    if (S.apiKey !== key) return;
+    S.aiModel = models[0] || '';
+    updateKeyModalStatus();
+    if (!S.aiModel) {
+      el.textContent = '연결됨 · 사용할 수 있는 Gemini 모델이 없습니다.';
+      el.classList.remove('on');
+      el.classList.add('err');
+    } else if (!silent) {
+      toast('연결 확인됨 · ' + S.aiModel);
+    }
+  } catch (e) {
+    if (S.apiKey !== key) return;
+    S.aiModel = '';
+    el.classList.remove('on');
+    el.classList.add('err');
+    el.textContent = '연결 확인 실패 · ' + redactKey((e && e.message) ? e.message : '', key) + ' · 분석 실행 시 다른 모델을 자동으로 시도합니다.';
+    if (!silent) toast('연결 확인에 실패했습니다.');
+  }
+  render();
 }
 function saveKey() {
   const v = ($('#apiKeyInput').value || '').trim();
   if (!v) { toast('API 키를 입력해 주세요.'); return; }
   S.apiKey = v;
+  S.aiModel = '';
   try { localStorage.setItem(KEY_API, v); } catch (e) {}
   S.aiNote = '';
   updateKeyModalStatus();
   closeKeyModal();
   toast('API 키를 저장했습니다.');
   render();
+  checkKeyConnection(true);
 }
 function clearKey() {
   S.apiKey = '';
+  S.aiModel = '';
   try { localStorage.removeItem(KEY_API); } catch (e) {}
   S.aiNote = '';
   updateKeyModalStatus();
@@ -1790,6 +1882,7 @@ function bindEvents() {
   $('#keyCloseBtn').addEventListener('click', closeKeyModal);
   $('#keySaveBtn').addEventListener('click', saveKey);
   $('#keyClearBtn').addEventListener('click', clearKey);
+  $('#keyCheckBtn').addEventListener('click', () => checkKeyConnection(false));
   $('#keyModal').addEventListener('click', (e) => { if (e.target === $('#keyModal')) closeKeyModal(); });
   $('#apiKeyInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveKey(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#keyModal').hidden) closeKeyModal(); });
@@ -1827,12 +1920,6 @@ function bindEvents() {
   });
   drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
 
-  // presets
-  $('#presetGrid').addEventListener('click', (e) => {
-    const b = e.target.closest('.preset');
-    if (b) loadPreset(b.dataset.preset);
-  });
-
   // hint select
   $('#hintSelect').addEventListener('change', (e) => {
     S.hint = e.target.value;
@@ -1855,7 +1942,6 @@ function bindEvents() {
   const topicInput = $('#topicInput');
   topicInput.addEventListener('input', () => { S.topic = topicInput.value; renderPrompts(); });
   topicInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { S.topic = topicInput.value; renderPrompts(); topicInput.blur(); } });
-  $('#topicApplyBtn').addEventListener('click', () => { S.topic = topicInput.value; renderPrompts(); renderTopicChips(); });
 
   // mode tabs
   $('#modeTabs').addEventListener('click', (e) => {
@@ -1888,14 +1974,12 @@ function bindEvents() {
 function init() {
   initTheme();
   bindEvents();
-  // preload first preset so the tool is testable immediately
-  loadPreset('film');
   renderAll();
 }
 init();
 
 // expose for automated checks
-window.__prs = { S, computeStats, buildLocalDNA, pureStyle, reproPrompt, transferPrompt, PRESETS, loadPreset, applyImage };
+window.__prs = { S, computeStats, buildLocalDNA, pureStyle, reproPrompt, transferPrompt, geminiVision, listGeminiModels, rankGeminiModels, checkKeyConnection, GEMINI_FALLBACK_MODELS, applyImage };
 </script>
 </body>
 </html>
