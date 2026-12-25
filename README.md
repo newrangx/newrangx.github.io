@@ -32,7 +32,6 @@
 | Study (묶음 카드) | https://newrangx.github.io/photoshop-lab/ · https://newrangx.github.io/illustrator-lab/ · https://newrangx.github.io/procreate-lab/ · https://newrangx.github.io/english-kids/ · https://newrangx.github.io/english-adult/ |
 | 프롬프트 리버스 스튜디오 | https://newrangx.github.io/prompt-reverse-studio/ |
 | 미니 상장 시안 생성기 | https://newrangx.github.io/mini-cert-studio/ |
-| 도장 만들기 | https://newrangx.github.io/stamp-studio/ |
 | 배지·상장 레퍼런스 갤러리 | https://newrangx.github.io/badge-insight-web/ |
 | 원형 배지 랩 | https://newrangx.github.io/circle-badge-lab/ |
 | 글반장 배경 랩 | https://newrangx.github.io/banjang-bg-lab/ |

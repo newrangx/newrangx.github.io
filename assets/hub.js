@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v48 (12-25: 글반장 배경 이미지·핀 배지 스튜디오 개명·설명, 오늘의 인사이트 SNS 인기글 24건, 전국 완주·인증 상장·뱃지 사례 신규 등록) */
+/* 메인 허브 · hub.js · v49 (12-25: 도장 만들기(stamp-studio) 카드 내림, 미니 상장 시안 생성기 설명 갱신) */
 (() => {
   'use strict';
 
@@ -14,7 +14,9 @@
     'https://newrangx.github.io/projects/sns-ai-benchmark-board/',
     'https://newrangx.github.io/sns-ai-benchmark-board/',
     /* 오늘의 인사이트 허브 하단으로 통합 — 단독 카드 제거 */
-    'https://newrangx.github.io/ai-playbook-hub/'
+    'https://newrangx.github.io/ai-playbook-hub/',
+    /* 도장 만들기 서비스 종료 — 허브에서 내림 */
+    'https://newrangx.github.io/stamp-studio/'
   ];
   /* 이름이 바뀐 사이트 — 저장본의 옛 이름만 새 이름으로 바꾼다(사용자가 직접 고친 이름은 둔다). */
   const RENAMED = [
@@ -60,15 +62,12 @@
     { url: 'https://newrangx.github.io/math4/',
       from: '3·4·5학년 수학 놀이 · 개념 실험실 5곳·게이미피케이션',
       to: '3·4·5학년 수학 놀이 · 개념 실험실 5곳 · 폰·태블릿 풀이 동기화' },
-    { url: 'https://newrangx.github.io/stamp-studio/',
-      from: '굵고 둥근 손도장 직인 · 글자 수 자동 격자 · 투명 PNG/SVG',
-      to: '표준 15mm 직인 · 사각형·동그라미 · 5가지 스타일 · 투명 PNG/SVG' },
     { url: 'https://newrangx.github.io/hanwha-interview.html',
       from: '배경 지식 · 강점·약점 전략 · 예상 Q&A 20 · 모의 연습',
       to: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 방산 제안서 실무 가이드' },
-    { url: 'https://newrangx.github.io/stamp-studio/',
-      from: '표준 15mm 직인 · 사각형·동그라미 · 5가지 스타일 · 투명 PNG/SVG',
-      to: '한글 도장 14가지 시안(음각·양각) · 사각형·동그라미 · 표준 15mm · PNG/SVG' },
+    { url: 'https://newrangx.github.io/mini-cert-studio/',
+      from: '54×78mm 미니 상장 시안 · 실물 pt 기준 · 고해상도 PNG 저장',
+      to: '54×78mm 미니 상장 시안 · 기본 직인 고정 · 실물 pt 기준 · 고해상도 PNG 저장' },
     { url: 'https://newrangx.github.io/hanwha-interview.html',
       from: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 방산 제안서 실무 가이드',
       to: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 제출 이력서 예상질문 26 · 방산 제안서 실무 가이드' },
@@ -196,14 +195,7 @@
       id: 'minicert',
       name: '미니 상장 시안 생성기',
       url: 'https://newrangx.github.io/mini-cert-studio/',
-      desc: '54×78mm 미니 상장 시안 · 실물 pt 기준 · 고해상도 PNG 저장',
-      locked: false
-    },
-    {
-      id: 'stampstudio',
-      name: '도장 만들기',
-      url: 'https://newrangx.github.io/stamp-studio/',
-      desc: '한글 도장 14가지 시안(음각·양각) · 사각형·동그라미 · 표준 15mm · PNG/SVG',
+      desc: '54×78mm 미니 상장 시안 · 기본 직인 고정 · 실물 pt 기준 · 고해상도 PNG 저장',
       locked: false
     },
     {
@@ -594,7 +586,6 @@
     ,promptreverse: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 2-.7 2-1.7 0-.7-.4-1.2-.4-1.9 0-.8.7-1.4 1.6-1.4h1.7a3.8 3.8 0 0 0 3.8-3.8c0-4.3-3.9-8.2-8.7-8.2Z"/><circle cx="8.3" cy="12.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10.8" cy="8.8" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="9.3" r=".9" fill="currentColor" stroke="none"/>'
     ,aicollab: '<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/>'
     ,minicert: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 11.5h6M9 15h3"/><circle cx="15.4" cy="16.2" r="1.6"/>'
-    ,stampstudio: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8.6 8.6h6.8M8.6 12h4.6M8.6 15.4h3"/>'
     ,badgeinsight: '<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.6v2.4M12 18v2.4M3.6 12H6M18 12h2.4"/>'
     ,morningbrief: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/>'
     ,blogpreview: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"/>'
@@ -618,7 +609,7 @@
     insight: 'sky', bookmark: 'rose', gbhome: 'sage', homes: 'sand', routine: 'mist',
     newr: 'sand', drivehub: 'sky', quotecurator: 'lilac',
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
-    minicert: 'sage', stampstudio: 'rose', badgeinsight: 'sky',
+    minicert: 'sage', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
     illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage'
   };
@@ -648,7 +639,6 @@
     'https://newrangx.github.io/math4/': ['newrangx/newrangx.github.io', 'math4'],
     'https://newrangx.github.io/prompt-reverse-studio/': ['newrangx/newrangx.github.io', 'prompt-reverse-studio'],
     'https://newrangx.github.io/mini-cert-studio/': ['newrangx/mini-cert-studio', ''],
-    'https://newrangx.github.io/stamp-studio/': ['newrangx/stamp-studio', ''],
     'https://newrangx.github.io/badge-insight-web/': ['newrangx/badge-insight-web', ''],
     'https://newrangx.github.io/blog-preview/': ['newrangx/newrangx.github.io', 'blog-preview'],
     'https://newrangx.github.io/photoshop-lab/': ['newrangx/newrangx.github.io', 'photoshop-lab'],
@@ -683,8 +673,7 @@
     'https://newrangx.github.io/newr-redesign/': '2026-12-19T01:20:03+09:00',
     'https://newrangx.github.io/math4/': '2026-12-20T22:19:22+09:00',
     'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-19T22:47:35+09:00',
-    'https://newrangx.github.io/mini-cert-studio/': '2026-12-21T00:49:59+09:00',
-    'https://newrangx.github.io/stamp-studio/': '2026-12-21T01:00:01+09:00',
+    'https://newrangx.github.io/mini-cert-studio/': '2026-12-25T20:35:39+09:00',
     'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00',
     'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:47+09:00',
     'https://newrangx.github.io/ad-dashboard/': '2026-12-24T01:30:00+09:00',
