@@ -125,7 +125,7 @@
       id: 'insight',
       name: '오늘의 인사이트',
       url: 'https://newrangx.github.io/insight-hub/',
-      desc: 'AI·디자인·마케팅·국내 소식 23건 · SNS 인기글 24건 · AI 활용법·GitHub 추천 통합',
+      desc: 'AI·디자인·마케팅·국내 소식 23건 · SNS 인기글 33건 · AI 활용법·GitHub 추천 통합',
       locked: false
     },
     {
@@ -663,7 +663,7 @@
     'https://newrangx.github.io/job-agent-dashboard/': '2026-12-22T09:10:29+09:00',
     'https://newrangx.github.io/hanwha-interview.html': '2026-12-21T11:27:23+09:00',
     'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-19T23:03:53+09:00',
-    'https://newrangx.github.io/insight-hub/': '2026-12-25T03:42:00+09:00',
+    'https://newrangx.github.io/insight-hub/': '2026-12-25T21:15:55+09:00',
     'https://newrangx.github.io/morning-briefing-dashboard/': '2026-12-18T22:34:14+09:00',
     'https://newrangx.github.io/bookmark-dashboard/': '2026-12-16T23:27:53+09:00',
     'https://newrangx.github.io/geulbanjang-home/': '2026-12-12T22:50:44+09:00',
