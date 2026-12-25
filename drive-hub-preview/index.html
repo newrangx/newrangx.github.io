@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-mode="compare" data-hl="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#E8ECF0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23314B63'/%3E%3Ctext x='32' y='44' font-size='30' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%EB%93%9C%3C/text%3E%3C/svg%3E">
+<title>구글 드라이브 대시보드 개편 시안 미리보기 (검토용)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ============================================================
+   미리보기 프레임 (저채도 슬레이트 톤 · 라이트 기본 + 다크 토글)
+   ============================================================ */
+*{box-sizing:border-box}
+html{margin:0;padding:0}
+body{margin:0;padding:0;background:var(--pv-bg);color:var(--pv-text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:50px}
+:root{
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --pv-bg:#E8ECF0; --pv-surface:#FFFFFF; --pv-surface2:#F2F5F8; --pv-text:#1A2330; --pv-muted:#5B6A79;
+  --pv-line:#D3DAE1; --pv-line2:#E3E8EC; --pv-accent:#314B63; --pv-accent-ink:#2A445E;
+  --pv-accent-soft:rgba(49,75,99,.08); --pv-accent-line:rgba(49,75,99,.30);
+  --pv-shadow:0 1px 2px rgba(26,35,48,.06), 0 14px 34px -26px rgba(26,35,48,.45);
+  --pv-badge-bg:#FFF3D4; --pv-badge-line:#DFB150; --pv-badge-ink:#77540E;
+  --pv-ok:#2F6B4F; --pv-ok-soft:rgba(47,107,79,.10); --pv-ok-line:rgba(47,107,79,.32);
+}
+html[data-theme="dark"]{
+  --pv-bg:#0E1319; --pv-surface:#151B23; --pv-surface2:#1A222B; --pv-text:#E6EAEE; --pv-muted:#93A0AE;
+  --pv-line:#2A3440; --pv-line2:#212A34; --pv-accent:#9DBAD6; --pv-accent-ink:#C6D8E9;
+  --pv-accent-soft:rgba(157,186,214,.12); --pv-accent-line:rgba(157,186,214,.36);
+  --pv-shadow:0 1px 2px rgba(0,0,0,.4);
+  --pv-badge-bg:rgba(223,177,80,.16); --pv-badge-line:rgba(223,177,80,.48); --pv-badge-ink:#EBCF8F;
+  --pv-ok:#8FC7A6; --pv-ok-soft:rgba(143,199,166,.12); --pv-ok-line:rgba(143,199,166,.36);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pv-accent);outline-offset:2px}
+
+.pv-head{position:sticky;top:0;z-index:60;background:var(--pv-bg);border-bottom:1px solid var(--pv-line)}
+.pv-head-in{max-width:1440px;margin:0 auto;padding:12px 18px 10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pv-brand{min-width:0;flex:1 1 300px}
+.pv-title{font-size:19px;font-weight:750;letter-spacing:-.03em;line-height:1.3}
+.pv-desc{margin-top:2px;font-size:13px;color:var(--pv-muted);line-height:1.45;word-break:keep-all}
+.pv-ctrls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pv-seg{display:inline-flex;background:var(--pv-surface2);border:1px solid var(--pv-line);border-radius:12px;padding:3px;gap:2px}
+.pv-seg button{height:44px;padding:0 15px;border:0;border-radius:9px;background:transparent;color:var(--pv-muted);font:inherit;font-size:15px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.pv-seg button[aria-pressed="true"]{background:var(--pv-surface);color:var(--pv-text);box-shadow:var(--pv-shadow);font-weight:750}
+.pv-toggle,.pv-theme{height:44px;padding:0 14px;border:1px solid var(--pv-line);border-radius:11px;background:var(--pv-surface);color:var(--pv-text);font:inherit;font-size:15px;font-weight:650;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pv-toggle .pv-tgl-state{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 8px;border-radius:999px;font-size:12.5px;font-weight:750;background:var(--pv-surface2);color:var(--pv-muted);border:1px solid var(--pv-line)}
+.pv-toggle[aria-pressed="true"]{border-color:var(--pv-badge-line);background:var(--pv-badge-bg);color:var(--pv-badge-ink)}
+.pv-toggle[aria-pressed="true"] .pv-tgl-state{background:transparent;border-color:var(--pv-badge-line);color:var(--pv-badge-ink)}
+
+.pv-main{max-width:1440px;margin:0 auto;padding:16px 18px 8px}
+.pv-screen-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pv-screen-head h2{margin:0;font-size:17px;font-weight:750;letter-spacing:-.02em}
+.pv-hint{margin:0;font-size:13px;color:var(--pv-muted);line-height:1.5;word-break:keep-all;max-width:820px}
+.pv-hint b{color:var(--pv-text);font-weight:700}
+
+/* 전·후 비교 스테이지 */
+.pv-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+html[data-mode="after"] .pv-stage,html[data-mode="before"] .pv-stage{grid-template-columns:minmax(0,940px);justify-content:center}
+html[data-mode="after"] .pane-before,html[data-mode="before"] .pane-after{display:none}
+.pane{min-width:0;background:var(--pv-surface);border:1px solid var(--pv-line);border-radius:14px;overflow:hidden;box-shadow:var(--pv-shadow)}
+.pane-label{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13.5px;font-weight:750;letter-spacing:-.01em;color:var(--pv-muted);border-bottom:1px solid var(--pv-line);background:var(--pv-surface2);flex-wrap:wrap}
+.pane-label i{width:8px;height:8px;border-radius:50%;background:#98A3AF;flex-shrink:0}
+.pane-label small{font-weight:600;font-size:12px;color:var(--pv-muted);margin-left:auto}
+.pane-after .pane-label{color:var(--pv-ok)}
+.pane-after .pane-label i{background:#2F7A57}
+.pane-after .pane-label a{color:var(--pv-ok);text-decoration:underline;text-underline-offset:3px}
+
+/* 변경 강조 배지 (노란색) — ON일 때만 표시 */
+.hl{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--pv-badge-bg);border:1px solid var(--pv-badge-line);color:var(--pv-badge-ink);font-size:11.5px;font-weight:750;line-height:1.5;letter-spacing:-.01em;white-space:normal;text-align:left;vertical-align:middle}
+html[data-hl="off"] .hl{display:none}
+html[data-hl="on"] .bdev .will-remove{outline:2px dashed var(--pv-badge-line);outline-offset:-2px}
+html[data-hl="on"] .adev .is-new{box-shadow:0 0 0 2px var(--pv-badge-line),0 0 0 5px rgba(223,177,80,.20)}
+.hl-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+html[data-hl="off"] .hl-line{display:none}
+
+/* ============================================================
+   공통 앱 토큰 (드라이브 대시보드 · 현행/개편안 공용)
+   ============================================================ */
+.app-root{
+  --font-sans:var(--font);
+  --bg-canvas:#F4F6F8; --bg-surface:#FFFFFF; --bg-subtle:#EEF1F4; --bg-hover:#F7F9FA;
+  --border:#E3E7EB; --border-strong:#CFD7DE;
+  --text-primary:#191F28; --text-secondary:#454F5B; --text-muted:#6B7684;
+  --accent:#314B63; --accent-hover:#24394D; --accent-soft:rgba(49,75,99,.08); --btn-ink:#FFFFFF;
+  --ok-text:#166534; --ok-bg:#ECFDF3; --ok-border:#BBF7D0;
+  --warn-text:#B42318; --warn-bg:#FEF3F2; --warn-border:#FECDCA;
+  --grade-a-bg:#2563EB; --grade-a-text:#FFFFFF; --grade-b-bg:#EEF1F4; --grade-b-text:#18181B; --grade-c-bg:#F7F9FA; --grade-c-text:#52525B;
+  --radius:10px; --radius-sm:6px;
+  font-family:var(--font);font-size:16px;line-height:1.55;background:var(--bg-canvas);color:var(--text-primary);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-align:left;
+}
+html[data-theme="dark"] .app-root{
+  --bg-canvas:#121315; --bg-surface:#1B1D21; --bg-subtle:#24272D; --bg-hover:#282C33;
+  --border:#2E323A; --border-strong:#434955;
+  --text-primary:#ECEEF0; --text-secondary:#A9AFB9; --text-muted:#848B96;
+  --accent:#9DBAD6; --accent-hover:#C6D8E9; --accent-soft:rgba(157,186,214,.12); --btn-ink:#0F161D;
+  --ok-text:#86EFAC; --ok-bg:#14291E; --ok-border:#1F4430;
+  --warn-text:#FF9B9B; --warn-bg:#2D1719; --warn-border:#52262A;
+  --grade-a-bg:#DCE9FB; --grade-a-text:#1D4ED8; --grade-b-bg:#2E323A; --grade-b-text:#ECEEF0; --grade-c-bg:#22252B; --grade-c-text:#A9AFB9;
+}
+.app-root button,.app-root input,.app-root select{font:inherit;color:inherit}
+.app-root table{border-collapse:collapse}
+.bdev,.adev{container-type:inline-size;width:100%;min-width:0}
+.bdev{--accent:#2563EB;--accent-hover:#1D4ED8;--accent-soft:#EFF4FF;--btn-ink:#FFFFFF}
+html[data-theme="dark"] .bdev{--accent:#60A5FA;--accent-hover:#93C5FD;--accent-soft:#1E293B;--btn-ink:#0F161D}
+
+/* ============================================================
+   현행 (변경 전) — 라이브 repo/projects/drive-hub/index.html 재현
+   ============================================================ */
+.b-top{border-bottom:1px solid var(--border);background:var(--bg-surface)}
+.b-top-in{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.b-brand h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.b-meta{font-size:13.5px;color:var(--text-muted)}
+.b-controls{display:flex;align-items:center;gap:8px;flex:1 1 280px;justify-content:flex-end;flex-wrap:wrap}
+.b-search{flex:1 1 190px;max-width:420px;min-height:44px;padding:0 12px;background:var(--bg-canvas);border:1px solid var(--border-strong);border-radius:var(--radius-sm);font-size:15px}
+.b-search::placeholder{color:var(--text-muted)}
+.b-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--bg-surface);color:var(--text-primary);font-size:14.5px;font-weight:600;white-space:nowrap}
+.b-main{padding:16px;display:flex;flex-direction:column;gap:22px}
+.b-fold{border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-surface);overflow:hidden}
+.b-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;flex-wrap:wrap}
+.b-fold>summary::-webkit-details-marker{display:none}
+.b-fold-title{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.b-fold-sum{flex:1;min-width:0;font-size:13px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b-fold-hint{font-size:12.5px;font-weight:800;white-space:nowrap}
+.b-fold[open]>summary{border-bottom:1px solid var(--border)}
+.b-fold-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.b-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.b-kpi{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--bg-surface);display:flex;flex-direction:column;gap:3px}
+.b-kpi .k{font-size:12.5px;color:var(--text-secondary);font-weight:600}
+.b-kpi .v{font-size:23px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.b-kpi .n{font-size:12px;color:var(--text-muted);line-height:1.4}
+.b-kpi .v.danger{color:var(--warn-text)}
+.b-strip{border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.b-storage-bar{height:10px;border-radius:5px;background:var(--bg-subtle);overflow:hidden;display:flex;gap:2px}
+.b-storage-bar i{display:block;height:100%}
+.b-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--text-secondary)}
+.b-legend span{display:inline-flex;align-items:center;gap:5px}
+.b-legend b{width:9px;height:9px;border-radius:2px;display:inline-block;flex-shrink:0}
+.b-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.b-sec-title{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.b-sec-sub{font-size:13px;color:var(--text-muted)}
+.b-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.b-filters{display:flex;gap:6px;flex-wrap:wrap}
+.b-filter{min-height:40px;padding:0 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-surface);color:var(--text-secondary);font-size:13.5px;font-weight:600}
+.b-filter.active{background:var(--text-primary);color:var(--bg-surface);border-color:var(--text-primary)}
+.b-sort{min-height:40px;padding:0 10px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--bg-surface);font-size:13.5px}
+.b-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.b-card{border:1px solid var(--border);border-radius:var(--radius);padding:15px 16px;background:var(--bg-surface);display:flex;flex-direction:column;gap:11px;cursor:pointer}
+.b-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.b-card-name{margin:0;font-size:18px;font-weight:700;line-height:1.35;word-break:keep-all}
+.b-card-target{font-size:12.5px;color:var(--text-muted);margin-top:2px;line-height:1.4}
+.b-grade{flex-shrink:0;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-grade-A{background:var(--grade-a-bg);color:var(--grade-a-text)}
+.b-grade-B{background:var(--grade-b-bg);color:var(--grade-b-text)}
+.b-grade-C{background:var(--grade-c-bg);color:var(--grade-c-text)}
+.b-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.b-metrics>div{display:flex;flex-direction:column;gap:1px}
+.b-mk{font-size:12px;color:var(--text-muted)}
+.b-mv{font-size:14px;font-weight:700}
+.b-sizebar{display:flex;align-items:center;gap:8px}
+.b-sizebar-track{flex:1;height:8px;border-radius:99px;background:var(--bg-hover);overflow:hidden}
+.b-sizebar-track i{display:block;height:100%;border-radius:99px;background:var(--text-primary);min-width:3px}
+.b-sizebar-label{font-size:11.5px;color:var(--text-muted);white-space:nowrap}
+.b-subfolders{margin:0;font-size:13.5px;color:var(--text-secondary);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b-card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.b-open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--accent);font-size:14.5px;font-weight:700;flex:1}
+.b-detail{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--bg-surface);font-size:14.5px;font-weight:700}
+.b-split{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.b-panel{border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-surface);padding:14px 16px;min-width:0}
+.b-table-wrap{overflow-x:auto}
+.b-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.b-table th{font-size:12.5px;font-weight:700;color:var(--text-muted);text-align:left;padding:6px 6px;border-bottom:1px solid var(--border-strong)}
+.b-table td{padding:9px 6px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.b-table tr:last-child td{border-bottom:0}
+.b-urow{cursor:pointer}
+.b-urow:hover td{background:var(--bg-hover)}
+.b-udate{white-space:nowrap;color:var(--text-secondary)}
+.b-w120{width:84px}.b-w110{width:120px}
+.b-status-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.b-status-item{display:flex;gap:10px;align-items:flex-start}
+.b-status-badge{flex-shrink:0;min-width:38px;padding:2px 6px;border-radius:4px;font-size:11.5px;font-weight:750;text-align:center;border:1px solid transparent}
+.b-st-O{background:var(--ok-bg);color:var(--ok-text);border-color:var(--ok-border)}
+.b-st-warn{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border)}
+.b-st-X{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border)}
+.b-status-title{font-size:13.5px;font-weight:700}
+.b-status-desc{font-size:12.5px;color:var(--text-muted);line-height:1.45}
+.b-checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.b-check-row{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45}
+.b-check-row input{margin-top:3px;flex-shrink:0}
+.b-check-cycle{display:block;font-size:11.5px;font-weight:750;color:var(--text-muted)}
+.b-check-label{display:block;color:var(--text-secondary)}
+.b-check-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-muted)}
+.b-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:10px;flex-wrap:wrap}
+.b-tab{min-height:38px;padding:0 10px;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;background:transparent;color:var(--text-muted);font-size:12.5px;font-weight:700}
+.b-tab.active{background:var(--bg-surface);border-color:var(--border);color:var(--text-primary)}
+.b-tab-panel{display:none}
+.b-tab-panel.active{display:block}
+.b-rulebox{font-size:12.5px;line-height:1.65;color:var(--text-secondary);background:var(--bg-canvas);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px;word-break:keep-all;overflow-wrap:anywhere}
+.b-rulebox b{color:var(--text-primary)}
+.b-kv{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:var(--bg-subtle);border-radius:3px;padding:1px 4px}
+.b-empty{padding:20px 8px;text-align:center;color:var(--text-muted);font-size:13px}
+
+@container (max-width: 600px){
+  .b-grid{grid-template-columns:minmax(0,1fr)}
+  .b-kpis{grid-template-columns:minmax(0,1fr)}
+  .b-controls{flex:1 1 100%}
+  .b-search{max-width:none;flex:1 1 100%}
+  .b-main{padding:14px 12px;gap:20px}
+  .b-top-in{padding:12px}
+}
+@container (max-width: 420px){
+  .b-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .b-card-name{font-size:17px}
+  .b-filter{font-size:12.5px;padding:0 10px}
+}
+
+/* ============================================================
+   개편안 (변경 후) — 좌측 정렬 표 + 행 아코디언
+   ============================================================ */
+.a-top{border-bottom:1px solid var(--border);background:var(--bg-surface);padding:12px 18px 12px;display:flex;flex-direction:column;gap:10px}
+.a-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.a-brand{min-width:0}
+.a-brand h1{margin:0;font-size:20px;font-weight:750;letter-spacing:-.02em;line-height:1.3}
+.a-meta{margin-top:2px;font-size:13px;color:var(--text-muted);line-height:1.45;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.a-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 auto;justify-content:flex-end}
+.a-search{position:relative;flex:1 1 220px;max-width:400px;min-width:0}
+.a-search input{width:100%;min-height:44px;padding:0 48px 0 12px;background:var(--bg-canvas);border:1px solid var(--border-strong);border-radius:8px;font-size:15px;color:var(--text-primary)}
+.a-search input::placeholder{color:var(--text-muted)}
+.a-clear{position:absolute;right:2px;top:50%;transform:translateY(-50%);min-width:40px;min-height:40px;border:0;background:transparent;color:var(--text-secondary);font-size:13px;font-weight:700;display:none;align-items:center;justify-content:center;border-radius:6px}
+.a-clear.on{display:inline-flex}
+.a-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-surface);color:var(--text-primary);font-size:14.5px;font-weight:650;white-space:nowrap}
+.a-btn:hover{background:var(--bg-hover)}
+.app-root .a-btn-primary{background:var(--accent);border-color:var(--accent);color:var(--btn-ink);font-weight:750}
+.app-root .a-btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.a-main{padding:4px 18px 30px;display:flex;flex-direction:column}
+
+.a-fold{border-bottom:1px solid var(--border)}
+.a-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 0;flex-wrap:wrap}
+.a-fold>summary::-webkit-details-marker{display:none}
+.a-fold-title{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.a-fold-sum{flex:1;min-width:0;font-size:13px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a-fold-hint{font-size:12.5px;font-weight:750;color:var(--accent);white-space:nowrap}
+.a-fold[open]>summary{border-bottom:1px solid var(--border)}
+.a-fold-body{padding:14px 0 18px;display:flex;flex-direction:column;gap:12px}
+.a-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.a-kpi{padding:12px 14px 12px 0;display:flex;flex-direction:column;gap:2px}
+.a-kpi+.a-kpi{padding-left:14px;border-left:1px solid var(--border)}
+.a-kpi .k{font-size:12.5px;color:var(--text-secondary);font-weight:650}
+.a-kpi .v{font-size:24px;font-weight:750;line-height:1.2;letter-spacing:-.02em}
+.a-kpi .n{font-size:12px;color:var(--text-muted);line-height:1.4}
+.a-storage{display:flex;flex-direction:column;gap:8px}
+.a-storage-bar{height:10px;border-radius:5px;background:var(--bg-subtle);overflow:hidden;display:flex;gap:2px}
+.a-storage-bar i{display:block;height:100%}
+.a-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--text-secondary)}
+.a-legend span{display:inline-flex;align-items:center;gap:5px}
+.a-legend b{width:9px;height:9px;border-radius:2px;display:inline-block;flex-shrink:0}
+
+.a-sec{border-top:1px solid var(--border);padding:14px 0 4px}
+.a-sec-head{display:flex;align-items:baseline;gap:8px 10px;flex-wrap:wrap;margin-bottom:8px}
+.a-sec-title{margin:0;font-size:18px;font-weight:750;letter-spacing:-.01em}
+.a-sec-sub{font-size:13px;color:var(--text-muted)}
+.a-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.a-sort{min-height:40px;padding:0 10px;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-surface);font-size:13.5px;color:var(--text-primary)}
+.a-toggleall{border:0;background:transparent;color:var(--accent);font-size:13px;font-weight:700;padding:6px 4px;border-radius:6px;text-decoration:underline;text-underline-offset:3px}
+.a-toggleall:disabled{color:var(--text-muted);text-decoration:none;cursor:default}
+
+.a-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.a-table th{font-size:12.5px;font-weight:750;color:var(--text-muted);text-align:left;padding:8px 8px 7px 8px;border-bottom:1px solid var(--border-strong);letter-spacing:0;white-space:nowrap}
+.a-table td{padding:11px 8px;border-bottom:1px solid var(--border);vertical-align:middle;text-align:left}
+.a-table th:first-child,.a-table td:first-child{padding-left:2px}
+.a-table .col-files{width:84px}
+.a-table .col-size{width:88px}
+.a-table .col-date{width:104px}
+.a-table .col-toggle{width:34px;text-align:right;padding-right:2px}
+.a-row{cursor:pointer}
+.a-row:hover td{background:var(--bg-hover)}
+.a-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.a-row.open td{background:var(--bg-subtle);border-bottom-color:transparent}
+.a-fname{font-size:16px;font-weight:750;letter-spacing:-.01em;color:var(--text-primary);word-break:keep-all;overflow-wrap:anywhere}
+.a-mobile-sub{display:none;margin-top:2px;font-size:12.5px;color:var(--text-muted)}
+.a-num{font-variant-numeric:tabular-nums;font-size:14.5px;color:var(--text-secondary);white-space:nowrap}
+.a-chev{display:inline-block;font-size:13px;color:var(--text-muted);transition:transform .15s ease;line-height:1}
+.a-row.open .a-chev{transform:rotate(90deg);color:var(--accent)}
+.a-row.flash td{animation:aflash 1.6s ease}
+@keyframes aflash{0%{background:rgba(223,177,80,.42)}100%{background:var(--bg-subtle)}}
+
+.a-detail td{padding:0;background:var(--bg-subtle);border-bottom:1px solid var(--border-strong)}
+.a-detail-in{margin:0 0 0 4px;padding:12px 6px 16px 14px;border-left:2px solid var(--accent)}
+.a-dnote{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;font-size:13.5px;color:var(--text-secondary);margin-bottom:10px}
+.a-dk{flex-shrink:0;font-size:11.5px;font-weight:750;color:var(--text-muted);border:1px solid var(--border-strong);border-radius:4px;padding:1px 6px;background:var(--bg-surface)}
+.a-dgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px 22px}
+.a-dh{margin:0 0 6px;font-size:12.5px;font-weight:750;color:var(--text-muted);display:flex;align-items:baseline;gap:6px}
+.a-dh span{font-weight:650;font-size:12px;color:var(--text-muted)}
+.a-tree{list-style:none;margin:0;padding:0 0 0 10px;border-left:1px solid var(--border-strong)}
+.a-tree li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:4px 0}
+.a-tname{font-size:14px;color:var(--text-primary);word-break:keep-all;overflow-wrap:anywhere}
+.a-tcnt{font-size:12px;color:var(--text-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.a-recent{list-style:none;margin:0;padding:0}
+.a-recent li{font-size:14px;color:var(--text-secondary);padding:4px 0;border-bottom:1px dashed var(--border);word-break:keep-all;overflow-wrap:anywhere}
+.a-recent li:last-child{border-bottom:0}
+.a-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.a-drive{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 11px;border:1px solid var(--border-strong);border-radius:6px;background:var(--bg-surface);color:var(--accent);font-size:13.5px;font-weight:750;white-space:nowrap}
+.a-drive:hover{background:var(--bg-hover)}
+
+.a-upd .col-u-date{width:96px}
+.a-upd .col-u-folder{width:132px}
+.a-urow{cursor:pointer}
+.a-urow:hover td{background:var(--bg-hover)}
+.a-urow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.a-urow td{font-size:14px}
+.a-udate{white-space:nowrap;color:var(--text-secondary)}
+.a-ufolder{color:var(--text-secondary);word-break:keep-all}
+.a-ufile{color:var(--text-primary);font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.a-urow:hover .a-ufile{text-decoration:underline;text-underline-offset:3px}
+.a-empty{padding:22px 8px;text-align:center;color:var(--text-muted);font-size:14px}
+.a-removed-note{margin:14px 0 0;padding:9px 12px;border:1px dashed var(--pv-badge-line);border-radius:8px;background:var(--pv-badge-bg);color:var(--pv-badge-ink);font-size:12.5px;line-height:1.55;font-weight:650}
+
+@container (max-width: 620px){
+  .a-top{padding:12px 14px}
+  .a-main{padding:2px 14px 26px}
+  .a-brand h1{font-size:19px}
+  .a-controls{flex:1 1 100%;justify-content:flex-start}
+  .a-search{flex:1 1 100%;max-width:none}
+  .a-dgrid{grid-template-columns:minmax(0,1fr)}
+  .a-kpi .v{font-size:21px}
+}
+@container (max-width: 560px){
+  .a-table{table-layout:auto}
+  .a-btn{min-height:40px;padding:0 11px;font-size:13px}
+  .a-search input{min-height:42px;font-size:14.5px}
+  .a-table th{font-size:11.5px;padding:7px 5px}
+  .a-table td{padding:10px 5px}
+  .a-table .col-files,.a-table .col-date{display:none}
+  .a-table .col-size{width:74px}
+  .a-table .col-toggle{width:26px}
+  .a-fname{font-size:15.5px}
+  .a-num{font-size:13.5px}
+  .a-mobile-sub{display:block}
+  .a-table th:first-child,.a-table td:first-child{padding-left:0}
+  .a-kpis{grid-template-columns:minmax(0,1fr)}
+  .a-kpi+.a-kpi{padding-left:0;border-left:0;border-top:1px solid var(--border)}
+  .a-detail-in{padding:10px 4px 14px 12px}
+  .a-drive{height:32px;font-size:13px;padding:0 10px}
+  .a-tree li{padding:3px 0}
+  .a-tname,.a-recent li,.a-urow td{font-size:13.5px}
+  .a-upd .col-u-date{width:82px}
+  .a-upd .col-u-folder{display:none}
+  .a-sec-title{font-size:17px}
+}
+
+/* 업데이트 요청 모달 · 토스트 (개편안 스코프) */
+.a-modal-host{position:relative;z-index:0}
+.a-modal-back{position:fixed;inset:0;z-index:140;background:rgba(15,20,26,.5);display:none;align-items:center;justify-content:center;padding:16px}
+.a-modal-back.open{display:flex}
+.a-modal{width:min(500px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 28px 70px -24px rgba(0,0,0,.55);padding:18px;display:flex;flex-direction:column;gap:12px}
+.a-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.a-modal-head h3{margin:0;font-size:18px;font-weight:750;letter-spacing:-.01em}
+.a-modal-x{width:40px;height:40px;border:1px solid var(--border);border-radius:8px;background:var(--bg-surface);font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.a-modal-status{border:1px solid var(--border);border-radius:8px;background:var(--bg-canvas);padding:10px 12px;font-size:13.5px;line-height:1.55;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px}
+.a-modal-status b{color:var(--text-primary);font-weight:750}
+.a-req-text{width:100%;min-height:158px;resize:vertical;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-surface);color:var(--text-primary);padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.a-modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.a-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);z-index:160;background:#1B2530;color:#FFFFFF;padding:11px 16px;border-radius:10px;font-size:13.5px;font-weight:650;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;max-width:calc(100vw - 24px);text-align:center}
+.a-toast.on{opacity:1;transform:translate(-50%,0)}
+html[data-theme="dark"] .a-toast{background:#E6EAEE;color:#121315}
+
+.pv-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);z-index:160;background:#1B2530;color:#fff;padding:10px 15px;border-radius:10px;font-size:13px;font-weight:650;opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;max-width:calc(100vw - 24px);text-align:center}
+.pv-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 변경 요약 · AI팀 포인트 (프레임 영역) */
+.pv-extra{max-width:1440px;margin:18px auto 0;padding:0 18px}
+.pv-card{background:var(--pv-surface);border:1px solid var(--pv-line);border-radius:14px;padding:16px 18px;box-shadow:var(--pv-shadow)}
+.pv-card+.pv-card{margin-top:14px}
+.pv-h3{margin:0 0 10px;font-size:16px;font-weight:750;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pv-h3 small{font-size:12.5px;font-weight:600;color:var(--pv-muted)}
+.pv-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.pv-table th{font-size:12.5px;color:var(--pv-muted);text-align:left;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--pv-line)}
+.pv-table td{font-size:13.5px;line-height:1.55;padding:9px 8px;border-bottom:1px solid var(--pv-line2);vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.pv-table tr:last-child td{border-bottom:0}
+.pv-table .c-no{width:92px;font-weight:750;color:var(--pv-accent-ink)}
+.pv-table .c-b{color:var(--pv-muted)}
+.pv-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pv-team{border:1px solid var(--pv-line);border-radius:12px;padding:14px 16px;background:var(--pv-surface2)}
+.pv-team h4{margin:0 0 2px;font-size:15px;font-weight:750}
+.pv-team .src{font-size:12px;color:var(--pv-muted);margin-bottom:8px;word-break:break-all}
+.pv-team .src a{color:var(--pv-accent-ink);text-decoration:underline;text-underline-offset:3px}
+.pv-team ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--pv-text)}
+.pv-team li{margin-bottom:4px}
+.pv-team li b{font-weight:750}
+.pv-not{margin-top:12px;font-size:13px;line-height:1.6;color:var(--pv-muted);border-top:1px solid var(--pv-line);padding-top:10px}
+.pv-foot{max-width:1440px;margin:16px auto 0;padding:0 18px;font-size:12px;line-height:1.6;color:var(--pv-muted);word-break:keep-all}
+.pv-foot code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
+
+@media (max-width: 1023px){
+  html[data-mode="compare"] .pv-stage{grid-template-columns:minmax(0,1fr)}
+  .pv-seg button[data-mode="compare"]{display:none}
+  .pv-two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 760px){
+  body{font-size:15px}
+  .pv-head{position:static}
+  .pv-head-in{padding:10px 12px 8px;gap:8px}
+  .pv-title{font-size:17px}
+  .pv-desc{display:none}
+  .pv-ctrls{width:100%;gap:6px}
+  .pv-seg{flex:1 1 auto}
+  .pv-seg button{flex:1 1 0;padding:0 8px;font-size:14px;height:42px}
+  .pv-toggle,.pv-theme{flex:1 1 auto;justify-content:center;height:42px;font-size:14px;padding:0 10px}
+  .pv-main{padding:12px 10px 4px}
+  .pv-screen-head h2{font-size:16px}
+  .pane-label{padding:8px 10px;font-size:12.5px}
+  .pane-label small{display:none}
+  .pv-extra{padding:0 10px}
+  .pv-card{padding:14px 12px}
+  .pv-table .c-no{width:70px}
+  .pv-table thead{display:none}
+  .pv-table,.pv-table tbody,.pv-table tr,.pv-table td{display:block;width:100%}
+  .pv-table td{border-bottom:0;padding:3px 0}
+  .pv-table tr{display:block;padding:10px 0;border-bottom:1px solid var(--pv-line2)}
+  .pv-table .c-no{font-size:12.5px}
+  .pv-table td[data-th]::before{content:attr(data-th) " · ";color:var(--pv-muted);font-weight:700}
+}
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <div class="pv-head-in">
+    <div class="pv-brand">
+      <div class="pv-title">구글 드라이브 대시보드 개편 시안 미리보기</div>
+      <div class="pv-desc">현행 vs 수정안 · 요청 4건(#37442·#37451·#37477·#37486) + AI팀(지과장·뮤대리) 반영 · 라이브 파일 미수정 · 검토용</div>
+    </div>
+    <div class="pv-ctrls">
+      <div class="pv-seg" role="group" aria-label="비교 방식">
+        <button type="button" data-mode="after" aria-pressed="false">변경 후 (수정안)</button>
+        <button type="button" data-mode="before" aria-pressed="false">변경 전 (현재)</button>
+        <button type="button" data-mode="compare" aria-pressed="true">나란히 비교</button>
+      </div>
+      <button type="button" class="pv-toggle" id="hlToggle" aria-pressed="true">변경 강조 <span class="pv-tgl-state">ON</span></button>
+      <button type="button" class="pv-theme" id="themeToggle" aria-pressed="false">다크 모드</button>
+    </div>
+  </div>
+</header>
+
+<main class="pv-main">
+  <div class="pv-screen-head">
+    <h2>구글 드라이브 대시보드 · 현행(카드) → 개편안(표·아코디언)</h2>
+    <p class="pv-hint"><b>노란 배지 = 변경 지점</b> (<b>변경 강조</b>를 끄면 완성 화면만 보입니다). 수정안에서 폴더 행을 눌러 펼치고, 상단 <b>최신 업데이트 요청</b> 버튼으로 요청 문구 복사를 확인하세요. 좁은 화면에서는 전환 탭으로 바뀝니다.</p>
+  </div>
+
+  <div class="pv-stage">
+    <!-- 변경 전 (현행) -->
+    <div class="pane pane-before">
+      <div class="pane-label"><i></i><span>변경 전 · 현행 (2026-12-12 스냅샷)</span><small><a href="https://newrangx.github.io/projects/drive-hub/" target="_blank" rel="noopener noreferrer">라이브 원본 ↗</a></small></div>
+      <div class="app-root bdev">
+        <header class="b-top">
+          <div class="b-top-in">
+            <div class="b-brand">
+              <h1>구글 드라이브 대시보드</h1>
+              <div class="b-meta">기준일시 2026-12-12 00:50 · 루트 비공개 파일 13건 화면 미노출</div>
+            </div>
+            <div class="b-controls">
+              <input type="search" id="bSearch" class="b-search" placeholder="폴더명, 하위 폴더, 최근 작업 검색" aria-label="폴더 및 최근 파일 검색">
+              <button type="button" class="b-btn" id="bTheme">다크 모드</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="b-main">
+          <details class="b-fold">
+            <summary>
+              <span class="b-fold-title">요약</span>
+              <span class="b-fold-sum">폴더 11곳 · 265GB · 최근 7일 1,271건 · A등급 3중 0%</span>
+              <span class="b-fold-hint">펼치기</span>
+            </summary>
+            <div class="b-fold-body">
+              <div class="b-kpis">
+                <article class="b-kpi"><div class="k">관리 대상 폴더</div><div class="v">11개</div><div class="n">내 드라이브 루트 기준 · 비공개 루트 파일 제외</div></article>
+                <article class="b-kpi"><div class="k">확인 용량</div><div class="v">265GB</div><div class="n">11개 폴더 합 · Eagle 라이브러리 미집계</div></article>
+                <article class="b-kpi"><div class="k">최근 7일 변경 파일 (12-05~12-12)</div><div class="v">1,271건</div><div class="n">드라이브 전체 수정 파일 수 · 동기화 갱신 포함</div></article>
+                <article class="b-kpi will-remove"><div class="k">백업 등급 A 3중 커버리지</div><div class="v danger">0%</div><div class="n">GitHub·드라이브 보유 중 / 외장하드 2차 사본 없음 <span class="hl">삭제 · 등급 의존 KPI (지과장 1.2)</span></div></article>
+              </div>
+              <div class="b-strip">
+                <div class="b-storage-bar" role="img" aria-label="확인 용량 265GB 중 글반장 69.8%, 뉴랑 디자인 14.5%, 기타 7.3%, 만화·아트북 6.8%, 나머지 1.4%">
+                  <i style="width:69.8%;background:#3F3F46"></i><i style="width:14.5%;background:#1D4ED8"></i><i style="width:7.3%;background:#71717A"></i><i style="width:6.8%;background:#0E8C6B"></i><i style="width:1.4%;background:#A1A1AA"></i>
+                </div>
+                <div class="b-legend">
+                  <span><b style="background:#3F3F46"></b>99 글반장 184.7GB (69.8%)</span>
+                  <span><b style="background:#1D4ED8"></b>01 뉴랑 디자인 38.3GB (14.5%)</span>
+                  <span><b style="background:#71717A"></b>기타 19.4GB (7.3%)</span>
+                  <span><b style="background:#0E8C6B"></b>만화 15.7GB · 아트북 2.5GB (6.8%)</span>
+                  <span><b style="background:#A1A1AA"></b>뉴랑마켓·리포트·옵시디언·임시·공유 4.1GB (1.4%)</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <section aria-label="폴더 목록(현행)">
+            <div class="b-sec-head">
+              <h2 class="b-sec-title">폴더 인벤토리 (<span id="bCount">11</span>)</h2>
+              <span class="b-sec-sub">카드 클릭 시 상세 드로어 열림 · 스와이프·바깥 클릭·ESC로 닫힘</span>
+            </div>
+            <div style="margin-bottom:8px"><span class="hl">현행: 카드 박스 그리드 + 카드마다 큰 버튼 2개(드라이브 열기·상세) → 좌측 정렬 표·아코디언으로 (#37486, #37442)</span></div>
+            <div class="b-toolbar">
+              <div class="b-filters" role="group" aria-label="백업 등급 필터(현행)">
+                <button type="button" class="b-filter active" data-bfilter>전체 11</button>
+                <button type="button" class="b-filter" data-bfilter>등급 A (핵심)</button>
+                <button type="button" class="b-filter" data-bfilter>등급 B (작업·공유)</button>
+                <button type="button" class="b-filter" data-bfilter>등급 C (아카이브)</button>
+                <button type="button" class="b-filter" data-bfilter>개편·정리 대상</button>
+                <span class="hl">등급·개편 필터 → 삭제 (지과장 1.1)</span>
+              </div>
+              <select class="b-sort" id="bSort" aria-label="폴더 정렬(현행)">
+                <option>정렬: 기본 순서</option>
+              </select>
+            </div>
+            <div class="b-grid" id="bCards"></div>
+          </section>
+
+          <section class="b-split">
+            <div class="b-panel">
+              <div class="b-sec-head">
+                <h2 class="b-sec-title">최근 업데이트 (<span id="bUpdateCount">10</span>건)</h2>
+                <span class="b-sec-sub">행 클릭 시 소속 폴더 상세 열림 <span class="hl">개편안: 클릭 시 표 행 펼침 (지과장)</span></span>
+              </div>
+              <div class="b-table-wrap">
+                <table class="b-table">
+                  <thead><tr><th class="b-w120">날짜</th><th class="b-w110">폴더</th><th>작업 / 파일명</th></tr></thead>
+                  <tbody id="bUpdates"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="b-panel will-remove">
+              <div class="b-sec-head">
+                <h2 class="b-sec-title">백업 상태 점검</h2>
+                <span class="b-sec-sub">O 2 · 주의 2 · X 2 <span class="hl">삭제 (#37451)</span></span>
+              </div>
+              <ul class="b-status-list" id="bBackup"></ul>
+            </div>
+
+            <div class="b-panel will-remove">
+              <div class="b-sec-head">
+                <h2 class="b-sec-title">백업 정기 체크리스트</h2>
+                <span class="b-sec-sub">브라우저에 체크 상태 저장 <span class="hl">삭제 (#37451)</span></span>
+              </div>
+              <ul class="b-checklist" id="bChecklist"></ul>
+              <div class="b-check-foot"><span>완료 0 / 5</span><span class="b-btn" style="min-height:36px;font-size:12.5px">체크 초기화</span></div>
+            </div>
+
+            <div class="b-panel will-remove">
+              <div class="b-sec-head">
+                <h2 class="b-sec-title">폴더 개편·네이밍·등급 규칙</h2>
+                <span class="b-sec-sub">단일 기준표 <span class="hl">삭제 (#37451)</span></span>
+              </div>
+              <div class="b-tabs" role="tablist">
+                <button type="button" class="b-tab active" data-btab="naming" role="tab" aria-selected="true">네이밍·구조</button>
+                <button type="button" class="b-tab" data-btab="domains" role="tab" aria-selected="false">도메인 00~99</button>
+                <button type="button" class="b-tab" data-btab="grades" role="tab" aria-selected="false">백업 등급 A/B/C</button>
+              </div>
+              <div class="b-tab-panel active" data-bpanel="naming">
+                <div class="b-rulebox">
+                  <b>폴더명:</b> <span class="b-kv">NN 도메인</span> (앞 2자리 숫자로 업무 영역 고정)<br>
+                  <b>문서명:</b> <span class="b-kv">YYYY-MM-DD_주제_버전</span> (예: <span class="b-kv">2026-12-12_제안서_v2</span>)<br>
+                  <b>납품본:</b> 프로젝트 폴더 내 <span class="b-kv">_납품</span> 하위로 분리하여 최종본만 고정<br>
+                  <b>비공개 분리:</b> 민감 서류는 전용 비공개 하위로 격리, 공개 목록·대시보드 제외<br>
+                  <b>삭제 유예:</b> 정리 대상은 <span class="b-kv">99 아카이브/삭제유예</span>로 이동 후 90일 미열람 시 삭제
+                </div>
+                <div class="b-table-wrap">
+                  <table class="b-table">
+                    <thead><tr><th style="width:34%">즉시 정비 항목</th><th style="width:30%">현재 문제</th><th>조치 방향</th></tr></thead>
+                    <tbody>
+                      <tr><td><b>PC 백업 누락</b></td><td>Eagle 라이브러리만 동기화</td><td>작업 폴더·옵시디언 백업 대상 추가</td></tr>
+                      <tr><td><b>2차 사본 부재</b></td><td>드라이브 단일 의존</td><td>주 1회 외장하드 등급 A 미러링</td></tr>
+                      <tr><td><b>임시저장 체류</b></td><td>진행 파일이 루트 임시에 혼재</td><td>00 인박스 전환 후 주간 분류</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="b-tab-panel" data-bpanel="domains">
+                <div class="b-table-wrap">
+                  <table class="b-table">
+                    <thead><tr><th style="width:16%">코드</th><th style="width:26%">개편 도메인</th><th>현재 매핑</th><th style="width:18%">기본 등급</th></tr></thead>
+                    <tbody>
+                      <tr><td>00</td><td>인박스</td><td>임시저장 이관</td><td>B</td></tr>
+                      <tr><td>01</td><td>뉴랑 디자인</td><td>01 뉴랑 디자인_PPT 외주</td><td>A</td></tr>
+                      <tr><td>02</td><td>뉴랑마켓</td><td>02 뉴랑마켓</td><td>A/B</td></tr>
+                      <tr><td>03</td><td>글반장</td><td>99 글반장 (번호 상향)</td><td>A</td></tr>
+                      <tr><td>04</td><td>구직·이력서</td><td>신설 (옵시디언·외부 산재 통합)</td><td>A</td></tr>
+                      <tr><td>20</td><td>Ai 에이전트</td><td>20 Ai 에이전트 유지</td><td>B</td></tr>
+                      <tr><td>30</td><td>원본·자산</td><td>폰트·Eagle 라이브러리 등 통합</td><td>A/B</td></tr>
+                      <tr><td>40</td><td>학습</td><td>옵시디언 AI 스터디 연계</td><td>B</td></tr>
+                      <tr><td>90</td><td>공유</td><td>90 공유폴더 유지</td><td>B</td></tr>
+                      <tr><td>99</td><td>아카이브</td><td>기타·외장하드 모음·만화·아트북</td><td>C</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="b-tab-panel" data-bpanel="grades">
+                <div class="b-table-wrap">
+                  <table class="b-table">
+                    <thead><tr><th style="width:20%">등급</th><th style="width:28%">대상 자산</th><th>보관·백업 기준</th><th style="width:16%">주기</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="b-grade b-grade-A">등급 A</span></td><td>코드·옵시디언 볼트·이력서·납품본</td><td>GitHub + 드라이브 + 외장하드 (3중)</td><td>주 1회</td></tr>
+                      <tr><td><span class="b-grade b-grade-B">등급 B</span></td><td>리포트·시안·진행 중 작업·공유</td><td>드라이브 날짜 폴더 유지 → 90일 후 아카이브</td><td>월 1회</td></tr>
+                      <tr><td><span class="b-grade b-grade-C">등급 C</span></td><td>만화·아트북·장기 미사용 개인 파일</td><td>드라이브 단일 보관 (외장하드 제외)</td><td>분기 점검</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- 변경 후 (개편안) -->
+    <div class="pane pane-after">
+      <div class="pane-label"><i></i><span>변경 후 · 개편안 (적용 시안)</span><small>실제 폴더 11곳 · 최근 업데이트 10건 기준</small></div>
+      <div class="app-root adev" id="adev">
+        <header class="a-top">
+          <div class="a-top-row">
+            <div class="a-brand">
+              <h1>구글 드라이브 대시보드</h1>
+              <div class="a-meta">
+                <span>기준일시 2026-12-12 00:50 · 정적 스냅샷 · 루트 비공개 파일 13건 미노출</span>
+                <span class="hl">정적 스냅샷임을 상단에 명시 (뮤대리)</span>
+              </div>
+            </div>
+            <div class="a-controls">
+              <div class="a-search">
+                <input type="search" id="aSearch" placeholder="폴더명, 하위 폴더, 최근 작업 검색" aria-label="폴더 및 최근 파일 검색">
+                <button type="button" class="a-clear" id="aClear" aria-label="검색어 지우기">지움</button>
+              </div>
+              <button type="button" class="a-btn a-btn-primary is-new" id="aReqBtn" aria-haspopup="dialog">최신 업데이트 요청</button>
+              <button type="button" class="a-btn js-apptheme" id="aTheme">다크 모드</button>
+            </div>
+          </div>
+          <div class="a-meta hl-line"><span class="hl">추가 · 상단 최신 업데이트 요청 버튼 — 클릭 시 요청 문구 복사 (#37477 · 뮤대리 · 지과장 2.3)</span></div>
+        </header>
+
+        <main class="a-main">
+          <details class="a-fold" id="aSummary">
+            <summary>
+              <span class="a-fold-title">요약</span>
+              <span class="a-fold-sum">폴더 11곳 · 265GB · 최근 7일 1,271건 (12-05~12-12)</span>
+              <span class="a-fold-hint">펼치기</span>
+            </summary>
+            <div class="a-fold-body">
+              <div class="a-kpis">
+                <article class="a-kpi"><div class="k">관리 대상 폴더</div><div class="v">11개</div><div class="n">내 드라이브 루트 기준 · 비공개 루트 파일 제외</div></article>
+                <article class="a-kpi"><div class="k">확인 용량</div><div class="v">265GB</div><div class="n">11개 폴더 합 · Eagle 라이브러리 미집계</div></article>
+                <article class="a-kpi"><div class="k">최근 7일 변경 파일 (12-05~12-12)</div><div class="v">1,271건</div><div class="n">드라이브 전체 수정 파일 수 · 동기화 갱신 포함 <span class="hl">KPI 4 → 3 · 백업 등급 KPI 삭제 (지과장 1.2)</span></div></article>
+              </div>
+              <div class="a-storage">
+                <div class="a-storage-bar" role="img" aria-label="확인 용량 265GB 중 글반장 69.8%, 뉴랑 디자인 14.5%, 기타 7.3%, 만화·아트북 6.8%, 나머지 1.4%">
+                  <i style="width:69.8%;background:#3F3F46"></i><i style="width:14.5%;background:#1D4ED8"></i><i style="width:7.3%;background:#71717A"></i><i style="width:6.8%;background:#0E8C6B"></i><i style="width:1.4%;background:#A1A1AA"></i>
+                </div>
+                <div class="a-legend">
+                  <span><b style="background:#3F3F46"></b>99 글반장 184.7GB (69.8%)</span>
+                  <span><b style="background:#1D4ED8"></b>01 뉴랑 디자인 38.3GB (14.5%)</span>
+                  <span><b style="background:#71717A"></b>기타 19.4GB (7.3%)</span>
+                  <span><b style="background:#0E8C6B"></b>만화 15.7GB · 아트북 2.5GB (6.8%)</span>
+                  <span><b style="background:#A1A1AA"></b>뉴랑마켓·리포트·옵시디언·임시·공유 4.1GB (1.4%)</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <section class="a-sec" aria-label="폴더 목록(개편안)">
+            <div class="a-sec-head">
+              <h2 class="a-sec-title">폴더 인벤토리 (<span id="aCount">11</span>)</h2>
+              <span class="a-sec-sub">행을 누르면 하위 폴더·최근 항목이 펼쳐집니다</span>
+              <span class="hl">변경 · 카드 박스 → 좌측 정렬 표 + 행 아코디언 (#37486) · 등급 필터 삭제 (지과장 1.1)</span>
+            </div>
+            <div class="a-toolbar">
+              <select class="a-sort" id="aSort" aria-label="폴더 정렬">
+                <option value="default">정렬: 기본 순서</option>
+                <option value="size">정렬: 용량 큰 순</option>
+                <option value="recent">정렬: 최근 수정 순</option>
+                <option value="files">정렬: 파일 많은 순</option>
+              </select>
+              <button type="button" class="a-toggleall" id="aToggleAll">전체 펼치기</button>
+            </div>
+            <div class="a-table-wrap">
+              <table class="a-table" id="aFoldersTable">
+                <thead>
+                  <tr>
+                    <th class="col-name">폴더명</th>
+                    <th class="col-files">파일 수</th>
+                    <th class="col-size">용량</th>
+                    <th class="col-date">최근 수정</th>
+                    <th class="col-toggle"><span aria-hidden="true">▸</span><span style="position:absolute;left:-9999px">펼치기</span></th>
+                  </tr>
+                </thead>
+                <tbody id="aFolders"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="a-sec" aria-label="최근 업데이트(개편안)">
+            <div class="a-sec-head">
+              <h2 class="a-sec-title">최근 업데이트 (<span id="aUpdCount">10</span>건)</h2>
+              <span class="a-sec-sub">행을 누르면 위 인벤토리의 해당 폴더가 펼쳐집니다</span>
+              <span class="hl">연동 · 행 클릭 → 표 행 자동 펼침 + 스크롤 (지과장 1.1)</span>
+            </div>
+            <div class="a-table-wrap">
+              <table class="a-table a-upd">
+                <thead><tr><th class="col-u-date">날짜</th><th class="col-u-folder">폴더</th><th>작업 / 파일명</th></tr></thead>
+                <tbody id="aUpdates"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <p class="hl hl-only a-removed-note">제거한 섹션 · 백업 상태 점검 · 백업 정기 체크리스트 · 폴더 개편·네이밍·등급 규칙 (#37451) — 등급 배지·등급 필터·4번째 KPI도 함께 정리 (지과장 1.2)</p>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- 변경 요약 -->
+  <section class="pv-extra">
+    <div class="pv-card">
+      <h3 class="pv-h3">요청 4건 반영 요약 <small>2026-12-25 저녁 사용자 구술 원문 기준 · 라이브 `repo/projects/drive-hub/index.html`(12-16 수정, 데이터 12-12 00:50) 실제 데이터</small></h3>
+      <table class="pv-table">
+        <thead><tr><th class="c-no">요청</th><th style="width:28%">사용자 요청</th><th style="width:26%">현행 (변경 전)</th><th>개편안 (변경 후)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="c-no">#37442</td>
+            <td>폴더 인벤토리 버튼이 모바일에서 너무 큼 — 작게 하거나 접었다 펼치기</td>
+            <td class="c-b">카드마다 큰 버튼 2개(`드라이브 열기`·`상세`)가 상시 노출, 카드 클릭 시 드로어</td>
+            <td>카드 버튼 제거. 행을 펼쳤을 때만 작은 <b>드라이브에서 열기 ↗</b> 링크 1개(높이 32px). 기본은 모두 접힘</td>
+          </tr>
+          <tr>
+            <td class="c-no">#37451</td>
+            <td>백업 상태 점검 · 백업 정기 체크리스트 · 폴더 개편 네이밍/등급 규칙 삭제</td>
+            <td class="c-b">패널 3개 + 탭 3개(네이밍·도메인·등급). 이에 의존하는 등급 배지·등급 필터·A등급 KPI도 남아 있음</td>
+            <td>패널 3개 완전 삭제. 등급 배지·등급 필터·4번째 KPI·상세의 백업 기준도 함께 정리(지과장 1.2). 정렬만 유지</td>
+          </tr>
+          <tr>
+            <td class="c-no">#37477</td>
+            <td>상단에 최신 업데이트 요청 버튼 추가</td>
+            <td class="c-b">없음. 12-12 00:50 정적 스냅샷(자동 동기화 없음)인데 갱신 요청 동선이 없음</td>
+            <td>헤더에 <b>최신 업데이트 요청</b> 버튼 → “정적 스냅샷·자동 동기화 없음” 안내 모달 → <b>요청 문구 복사</b> + 하단 토스트(3초). 허위 ‘업데이트됨’ 표시 없음</td>
+          </tr>
+          <tr>
+            <td class="c-no">#37486</td>
+            <td>폴더 박스 → 표 형태, 좌측 정렬, 항목별 접기/펼치기</td>
+            <td class="c-b">카드 박스 그리드(2~3열) + 오른쪽 슬라이드 상세 드로어</td>
+            <td><b>좌측 정렬 표</b>(폴더명·파일 수·용량·최근 수정) + <b>행 아코디언</b>. 펼치면 하위 폴더 트리·최근 확인 항목·개편 메모·드라이브 링크. 드로어 제거</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pv-card">
+      <h3 class="pv-h3">AI팀 답변 반영 포인트 <small>타당한 UX·정보구조 항목만 출처 표기해 반영</small></h3>
+      <div class="pv-two">
+        <div class="pv-team">
+          <h4>지과장 (Gemini)</h4>
+          <div class="src">원문: research/지과장_2026-12-25_구글드라이브_대시보드_개편안.md · <a href="https://docs.google.com/document/d/1Ti2HCMbppo6UrQA1WbLZzbb3kansAR0h/edit" target="_blank" rel="noopener noreferrer">드라이브 문서 ↗</a> (채팅 5c1877615f7bb0ad · 12-25 22:43 회수)</div>
+          <ul>
+            <li><b>수정안 채택 추천</b>: 3개 패널 제거 + 좌측 정렬 아코디언 표 + 상단 업데이트 요청 복사 [1.3]</li>
+            <li><b>KPI 4 → 3</b>: ‘백업 등급 A 3중 커버리지 0%’는 등급 체계 삭제 시 근거 없는 지표라 제거 [1.1·1.2]</li>
+            <li><b>등급 필터·등급 배지 제거</b>, 정렬 셀렉트만 유지. ‘개편 대상 도메인’ 문구는 펼친 행 1줄 비고로 이동 [1.1·1.2]</li>
+            <li><b>상세 드로어 → 표 확장 행</b>으로 대체. 최근 업데이트 행 클릭 시 인벤토리 해당 행 자동 펼침 + 스크롤 [1.1]</li>
+            <li><b>업데이트 요청</b>: 클립보드 복사 + 3초 토스트, textarea 폴백, 자동 동기화·허위 ‘업데이트됨’ 금지 [2.3]</li>
+            <li><b>리스크</b>: 백업 상태·체크리스트 상시 가시성 소실 → 옵시디언 노트·캘린더 분기 알림으로 점검 주기 이관 검토 [4]</li>
+          </ul>
+        </div>
+        <div class="pv-team">
+          <h4>뮤대리 (Muse)</h4>
+          <div class="src">원문: research/뮤대리_2026-12-25_구글드라이브_대시보드_개편안.md · <a href="https://docs.google.com/document/d/1xRCU9x2og9Ou12M44O5XssBaYzKMN9Wr/edit" target="_blank" rel="noopener noreferrer">드라이브 문서 ↗</a> (muse.ai 기본 채팅 · 드라이브 도착 12-25 21:09)</div>
+          <ul>
+            <li><b>수정안 추천</b>: 실제로 보는 것은 폴더 목록과 최근 업데이트이므로 안 보는 패널 제거 [결론]</li>
+            <li><b>표 열</b>: 폴더명·파일수·용량·최근 수정(·등급) — 등급 열은 #37451과 충돌해 제외 [레이아웃]</li>
+            <li><b>모바일</b>: 폴더명·용량을 먼저 보이고, 행을 누르면 하위 폴더·드라이브 열기가 펼쳐짐 [레이아웃]</li>
+            <li><b>640px 이하 버튼 작게</b> [구현 명세]</li>
+            <li><b>업데이트 요청</b>은 피클에게 보낼 문구를 클립보드에 복사. 자동 동기화·허위 업데이트 표시 금지 [구현 명세]</li>
+            <li><b>라이트 기본·다크 토글·Pretendard 유지</b>. 백업 점검은 별도 문서로 남기는 편이 안전 [구현 명세·얻는 것/잃는 것]</li>
+          </ul>
+        </div>
+      </div>
+      <p class="pv-not"><b>조정·미채택</b> · 지과장 시안의 축약 샘플 데이터와 다른 색 팔레트(#0f172a)는 쓰지 않고 라이브 실제 데이터(폴더 11곳·최근 업데이트 10건)와 기존 저채도 슬레이트 토큰을 그대로 사용했습니다. · 뮤대리 안의 ‘등급’ 열은 등급 규칙 삭제(#37451)와 충돌해 뺐습니다. · 뮤대리 ‘모바일에서 폴더명·용량만’은 파일수·최근 수정을 이름 아래 보조 줄로 남겨 정보 손실 없이 1줄로 유지했습니다(지과장 모바일 와이어프레임과 동일). · 백업 점검·체크리스트의 대체 관리 위치(옵시디언 노트 또는 캘린더 분기 알림)는 아직 미정 — 채택 시 결정 필요.</p>
+    </div>
+  </section>
+
+  <p class="pv-foot">근거: research/지과장_2026-12-25_구글드라이브_대시보드_개편안.md · research/뮤대리_2026-12-25_구글드라이브_대시보드_개편안.md · 라이브 원본 newrangx.github.io/projects/drive-hub/ (repo/projects/drive-hub/index.html, 2026-12-16 23:24 수정 · 데이터 2026-12-12 00:50) · 검토용 페이지(noindex, nofollow) · 라이브 파일·assets/hub.js는 수정하지 않았습니다.</p>
+</main>
+
+<!-- 개편안 업데이트 요청 모달 · 토스트 (앱 토큰 스코프, 컨테이너 밖) -->
+<div class="app-root a-modal-host">
+  <div class="a-modal-back" id="aReqBack" aria-hidden="true">
+    <div class="a-modal" role="dialog" aria-modal="true" aria-labelledby="aReqTitle">
+      <div class="a-modal-head">
+        <h3 id="aReqTitle">최신 업데이트 요청</h3>
+        <button type="button" class="a-modal-x" id="aReqClose" aria-label="닫기">✕</button>
+      </div>
+      <div class="a-modal-status">
+        <span>이 대시보드는 <b>2026-12-12 00:50</b> 기준 <b>정적 스냅샷</b>입니다. 자동 동기화되지 않으며, 피클이 드라이브를 다시 조회해야 최신으로 바뀝니다. (2026-12-25 기준 13일 지난 데이터)</span>
+        <span class="hl">정적 스냅샷 솔직 표시 · 자동 동기화·허위 ‘업데이트됨’ 없음 (뮤대리 구현 명세)</span>
+      </div>
+      <textarea class="a-req-text" id="aReqText" readonly aria-label="업데이트 요청 문구"></textarea>
+      <div class="a-modal-status" style="border-style:dashed">
+        <span><b>사용 방법</b> · <b>요청 문구 복사</b>를 누른 뒤 피클 채팅에 붙여넣으면, 피클이 11개 폴더의 최신 파일수·용량·최근 수정일·최근 업데이트를 다시 조회해 갱신합니다.</span>
+        <span class="hl">클립보드 복사 → 피클 채팅에 붙여넣기 (뮤대리 구현 명세 · 지과장 2.3)</span>
+      </div>
+      <div class="a-modal-actions">
+        <button type="button" class="a-btn" id="aReqClose2">닫기</button>
+        <button type="button" class="a-btn a-btn-primary" id="aReqCopy">요청 문구 복사</button>
+      </div>
+    </div>
+  </div>
+  <div class="a-toast" id="aToast" role="status" aria-live="polite"></div>
+</div>
+<div class="pv-toast" id="pvToast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var DATA = {"FOLDERS": [{"id": "1TxpiFKzaAoyIGm_Vj8QH7533Fg7LwMEB", "name": "01 뉴랑 디자인_PPT 외주", "targetDomain": "01 뉴랑 디자인 (유지)", "needsMigration": false, "files": 4700, "filesLabel": "4,700", "subCount": "287폴더", "sizeGB": 38.3, "sizeLabel": "38.3GB", "modified": "2026-12-10", "modifiedSort": "2026-12-10", "grade": "A", "gradeReason": "외주 납품본·견적·포트폴리오 포함 — GitHub/드라이브/외장하드 3중 대상", "subfolders": ["견적서 모음 (38)", "폰트 (34)", "2026 디자인·PPT 외주 (22폴더)", "포트폴리오 편집 이미지 (9)", "크몽 상세페이지", "문의 PPT 참고자료"], "recentFiles": ["최근 수정 확인: 2026-12-10 (개별 파일 목록 미집계)"]}, {"id": "1VzpNDQXOIW6oTgb8gDZW3XKbvy5NIyGa", "name": "02 뉴랑마켓", "targetDomain": "02 뉴랑마켓 (유지)", "needsMigration": false, "files": 441, "filesLabel": "441", "subCount": "15폴더", "sizeGB": 3.3, "sizeLabel": "3.3GB", "modified": "2026-10-12", "modifiedSort": "2026-10-12", "grade": "B", "gradeReason": "상품 원본·제작 파일은 등급 A 편입 검토, 일반 촬영·운영본은 등급 B", "subfolders": ["2025 미니 자석상장 (71)", "상품 촬영 사진", "핀뱃지 제작", "비공개 하위 폴더 (대시보드 미노출)"], "recentFiles": ["최근 수정 확인: 2026-10-12 (개별 파일 목록 미집계)"]}, {"id": "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", "name": "20 Ai 에이전트", "targetDomain": "20 Ai 에이전트 (유지 · 90일 아카이브 적용)", "needsMigration": false, "files": 514, "filesLabel": "514", "subCount": "30폴더", "sizeGB": 0.57, "sizeLabel": "570MB", "modified": "2026-12-11", "modifiedSort": "2026-12-11", "grade": "B", "gradeReason": "날짜별 작업 폴더 17개 수동 적재 — 90일 경과분 아카이브 이관 규칙 필요", "subfolders": ["날짜별 작업 폴더 17개", "2026-12-12_야간_리서치 (2종)", "2026-12-11_문장큐레이션_3안비교", "2026-12-11_취업에이전트_3안비교", "2026-12-11_피클요청진행_3안비교", "2026-12-11_뉴랑_메인_허브", "2026-12-10_인사이트허브", "2026-12-09_경원_카드뉴스2_5차", "2026-12-05_NYPI_발표PPT"], "recentFiles": ["2026-12-12_야간_리서치 (2종)", "2026-12-11_문장큐레이션_3안비교", "2026-12-11_취업에이전트_3안비교", "2026-12-11_피클요청진행_3안비교", "2026-12-11_뉴랑_메인_허브", "2026-12-10_인사이트허브", "2026-12-09_경원_카드뉴스2_5차", "2026-12-05_NYPI_발표PPT"]}, {"id": "19Mx317Q6UhHmE3YKRv9zxQq1gqF7qekl", "name": "99 글반장", "targetDomain": "개편안 → 03 글반장 (핵심 도메인 승격)", "needsMigration": true, "files": 11953, "filesLabel": "11,953", "subCount": "156폴더", "sizeGB": 184.7, "sizeLabel": "184.7GB", "modified": "2026-12-04", "modifiedSort": "2026-12-04", "grade": "A", "gradeReason": "전체 확인 용량의 75% 점유 — PSD 원본·디자인 소스 외장하드 분리 백업 시급", "subfolders": ["1. 글반장 jpg (30)", "2. 글반장 PSD (30폴더)", "3. 인스타그램 jpg (30)", "4. 인스타그램 PSD (30)", "5. 글반장 디자인 소스 (161MB)", "글반장 토스 업데이트", "9. 글반장 베타"], "recentFiles": ["최근 수정 확인: 2026-12-04 (개별 파일 목록 미집계)"]}, {"id": "1JTzbSm0yMTZ8pdzP4GqyTaFbKboss-F_", "name": "99 옵시디언", "targetDomain": "볼트 유지 · 구직 노트는 04 구직·이력서 연계", "needsMigration": true, "files": 1169, "filesLabel": "1,169", "subCount": "59폴더", "sizeGB": 0.096, "sizeLabel": "96MB", "modified": "2026-12-06", "modifiedSort": "2026-12-06", "grade": "A", "gradeReason": "DriveSync 양방향 동기화 중 — 동기화 오삭제 대비 주 1회 외장하드 스냅샷 필요", "subfolders": ["10 일상의 기록 (2007~2026 일기·노트)", "20 업무", "30 백과사전", "40 AI 스터디", "98 첨부파일 (48)", "취업 정보", "Clippings", "99 템플릿", ".obsidian"], "recentFiles": ["최근 수정 확인: 2026-12-06 (DriveSync 양방향)"]}, {"id": "18Wm9fkQk8AMkgGrIk3HJYvf3mg5EBlrE", "name": "기타", "targetDomain": "개편안 → 99 아카이브 통합 및 정리", "needsMigration": true, "files": 60, "filesLabel": "60", "subCount": "12폴더", "sizeGB": 19.4, "sizeLabel": "19.4GB", "modified": "2026-11-24", "modifiedSort": "2026-11-24", "grade": "C", "gradeReason": "개인 작업(2027년 삭제 예정)·포맷 설정 포함 — 비공개 하위 분리 유지", "subfolders": ["개인 디자인 작업 (2027년까지 미열람 시 삭제 예정)", "2026-08-27 컴퓨터 포맷 설정", "비공개 하위 폴더 (대시보드 미노출)"], "recentFiles": ["최근 수정 확인: 2026-11-24 (개별 파일 목록 미집계)"]}, {"id": "18ysI5jTseujn6A4Uy_Hf9H3ROHg6rh7E", "name": "임시저장", "targetDomain": "개편안 → 00 인박스 전환", "needsMigration": true, "files": 17, "filesLabel": "17", "subCount": "2폴더", "sizeGB": 0.041, "sizeLabel": "41MB", "modified": "2026-12-10", "modifiedSort": "2026-12-10", "grade": "B", "gradeReason": "단기 작업 대기 공간 — 주 1회 01/20 등 정규 도메인으로 비우기", "subfolders": ["경원사회복지회 카드뉴스", "GD 파트너 세션 PPTX/PDF"], "recentFiles": ["경원사회복지회 카드뉴스 (2026-12-10)", "GD 파트너 세션 PPTX/PDF (2026-12-10)"]}, {"id": "10DKsyYJPpmDqSBl7ny8Fyhcf9ZwZ17ff", "name": "90 공유폴더", "targetDomain": "90 공유 (유지)", "needsMigration": false, "files": 1, "filesLabel": "1", "subCount": "1폴더", "sizeGB": 0.002, "sizeLabel": "2MB", "modified": "2026-10-08", "modifiedSort": "2026-10-08", "grade": "B", "gradeReason": "외부 공유 전용 — 권한 만료 점검 대상", "subfolders": ["캘린더"], "recentFiles": ["캘린더 (2026-10-08)"]}, {"id": "1wnfZUrW9S_Mjof9fR8PefVDFUJs7gwdX", "name": "외장하드_파일 모음", "targetDomain": "개편안 → 99 아카이브 통합", "needsMigration": true, "files": 18, "filesLabel": "18", "subCount": "13", "sizeGB": 0.0002, "sizeLabel": "183KB", "modified": "2026-08-30", "modifiedSort": "2026-08-30", "grade": "C", "gradeReason": "개인 아카이브 — 분기 인벤토리 대조 시 중복·용량 확인 필요", "subfolders": ["개인 아카이브 (하위 상세 미집계)"], "recentFiles": ["2026-08~10 이후 변경 없음"]}, {"id": "1TECguyVA3s_x7rlXTmSaEO0MHdsImf_W", "name": "만화", "targetDomain": "개편안 → 99 아카이브 통합", "needsMigration": true, "files": 355, "filesLabel": "355", "subCount": "11", "sizeGB": 15.7, "sizeLabel": "15.7GB", "modified": "2026-08~10 이후 무변경", "modifiedSort": "2026-09-01", "grade": "C", "gradeReason": "드라이브 단일 보관 대상 (외장하드 백업 제외)", "subfolders": ["개인 아카이브 (하위 상세 미집계)"], "recentFiles": ["2026-08~10 이후 변경 없음"]}, {"id": "1gvTOvHKLQ7aH26zcCj-5wHRA5aMYCq5w", "name": "아트북 자료", "targetDomain": "개편안 → 99 아카이브 통합", "needsMigration": true, "files": 256, "filesLabel": "256", "subCount": "4", "sizeGB": 2.5, "sizeLabel": "2.5GB", "modified": "2026-08~10 이후 무변경", "modifiedSort": "2026-09-01", "grade": "C", "gradeReason": "드라이브 단일 보관 대상 (외장하드 백업 제외)", "subfolders": ["개인 아카이브 (하위 상세 미집계)"], "recentFiles": ["2026-08~10 이후 변경 없음"]}], "RECENT_UPDATES": [{"date": "2026-12-12", "folderId": "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", "folderName": "20 Ai 에이전트", "file": "2026-12-12_야간_리서치 (2종)"}, {"date": "2026-12-11", "folderId": "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", "folderName": "20 Ai 에이전트", "file": "2026-12-11_문장큐레이션_3안비교"}, {"date": "2026-12-11", "folderId": "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", "folderName": "20 Ai 에이전트", "file": "2026-12-11_취업에이전트_3안비교"}, {"date": "2026-12-11", "folderId": "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", "folderName": "20 Ai 에이전트", "file": "2026-12-11_피클요청진행_3안비교"}, {"date": "2026-12-11", "folderId": "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", "folderName": "20 Ai 에이전트", "file": "2026-12-11_뉴랑_메인_허브"}, {"date": "2026-12-10", "folderId": "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", "folderName": "20 Ai 에이전트", "file": "2026-12-10_인사이트허브"}, {"date": "2026-12-10", "folderId": "18ysI5jTseujn6A4Uy_Hf9H3ROHg6rh7E", "folderName": "임시저장", "file": "경원사회복지회 카드뉴스"}, {"date": "2026-12-10", "folderId": "18ysI5jTseujn6A4Uy_Hf9H3ROHg6rh7E", "folderName": "임시저장", "file": "GD 파트너 세션 PPTX/PDF"}, {"date": "2026-12-09", "folderId": "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", "folderName": "20 Ai 에이전트", "file": "2026-12-09_경원_카드뉴스2_5차"}, {"date": "2026-12-05", "folderId": "1xVMkZa2Zs7Vic_3lbjiHxDe5PleJ0aYC", "folderName": "20 Ai 에이전트", "file": "2026-12-05_NYPI_발표PPT"}], "BACKUP_STATUS": [{"state": "O", "label": "O", "title": "GitHub 공개 리포 8개", "desc": "Pages 사이트 코드 및 커밋 이력 버전 관리 정상 동작."}, {"state": "O", "label": "O", "title": "옵시디언 DriveSync", "desc": "PC·모바일 ↔ /99 옵시디언 양방향 오토싱크 동작 중."}, {"state": "warn", "label": "주의", "title": "20 Ai 에이전트 적재", "desc": "날짜별 폴더 17개 수동 적재 중. 90일 경과 아카이브 규칙 미적용."}, {"state": "warn", "label": "주의", "title": "PC 백업 (내 컴퓨터)", "desc": "Eagle 라이브러리(이미지 폴더 약 6,950개)만 동기화. 옵시디언·작업 폴더 누락."}, {"state": "X", "label": "X", "title": "외장하드 2차 사본", "desc": "구글 드라이브 밖 물리 사본 없음. 계정·동기화 오류 시 단일 장애점."}, {"state": "X", "label": "X", "title": "복원 테스트·인벤토리 대조", "desc": "월간 복원 검증, 분기 인벤토리 대조, 삭제 유예 규칙 모두 미실시."}], "CHECKLIST_ITEMS": [{"id": "wk_a", "cycle": "주간 (매주 일요일)", "text": "등급 A(코드·옵시디언·이력서·납품본) 외장하드 증분 복사"}, {"id": "wk_inbox", "cycle": "주간 (매주 일요일)", "text": "임시저장(00 인박스) 체류 파일을 정규 도메인 폴더로 분류"}, {"id": "mo_restore", "cycle": "월간 (매월 1일)", "text": "외장하드·드라이브 무작위 파일 3건 실제 열기 복원 테스트"}, {"id": "mo_archive", "cycle": "월간 (매월 1일)", "text": "20 Ai 에이전트 90일 경과 폴더를 99 아카이브로 이관"}, {"id": "qt_inventory", "cycle": "분기 (3·6·9·12월)", "text": "폴더 인벤토리·용량 대조 및 삭제 유예(90일 미열람) 항목 정리"}]};
+  var FOLDERS = DATA.FOLDERS, UPDATES = DATA.RECENT_UPDATES, BACKUP = DATA.BACKUP_STATUS, CHECKLIST = DATA.CHECKLIST_ITEMS;
+
+  var root = document.documentElement;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function driveUrl(id) { return 'https://drive.google.com/drive/folders/' + encodeURIComponent(id); }
+  var TOTAL_GB = 265;
+  function barPct(gb) {
+    var v = Number(gb) || 0; if (!v) return 0;
+    var p = (v / TOTAL_GB) * 100;
+    return p < 0.1 ? 0.1 : Math.round(p * 10) / 10;
+  }
+  function modShort(m) { return String(m).replace('2026-', '').replace(' 이후 무변경', ''); }
+  function modFull(m) { return String(m).replace(' 이후 무변경', ''); }
+  function parseSub(sf) {
+    var m = String(sf).match(/^(.*?)\s*\(([^)]*)\)$/);
+    if (!m) return { name: sf, meta: '' };
+    var inner = m[2].trim();
+    if (/^\d+(\s*(폴더|개|종|MB|GB|KB))?$/.test(inner)) return { name: m[1], meta: inner };
+    return { name: sf, meta: '' };
+  }
+
+  /* ────────── 1) 미리보기 프레임: 모드 · 변경 강조 · 테마 ────────── */
+  var modeBtns = [].slice.call(document.querySelectorAll('[data-mode]'));
+  function setMode(m) {
+    root.setAttribute('data-mode', m);
+    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
+  }
+  modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+  setMode(window.innerWidth < 1024 ? 'after' : 'compare');
+
+  var hlBtn = document.getElementById('hlToggle');
+  hlBtn.addEventListener('click', function () {
+    var on = hlBtn.getAttribute('aria-pressed') !== 'true';
+    hlBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    root.setAttribute('data-hl', on ? 'on' : 'off');
+    hlBtn.querySelector('.pv-tgl-state').textContent = on ? 'ON' : 'OFF';
+  });
+
+  var themeBtn = document.getElementById('themeToggle');
+  function setTheme(t) {
+    var dark = t === 'dark';
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    themeBtn.textContent = dark ? '라이트 모드' : '다크 모드';
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    [].forEach.call(document.querySelectorAll('.js-apptheme'), function (b) { b.textContent = dark ? '라이트 모드' : '다크 모드'; });
+    try { localStorage.setItem('dhp_theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  function toggleTheme() { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
+  themeBtn.addEventListener('click', toggleTheme);
+  [].forEach.call(document.querySelectorAll('.js-apptheme'), function (b) { b.addEventListener('click', toggleTheme); });
+  try { var st = localStorage.getItem('dhp_theme'); if (st === 'dark') setTheme('dark'); else setTheme('light'); } catch (e) { setTheme('light'); }
+
+  function showPvToast(msg) {
+    var t = document.getElementById('pvToast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  }
+
+  /* ────────── 2) 현행(변경 전) 재현 ────────── */
+  function renderBefore() {
+    var cards = FOLDERS.map(function (f) {
+      var pct = barPct(f.sizeGB);
+      var subPreview = f.subfolders.slice(0, 3).join(' · ');
+      var hay = [f.name, f.targetDomain, f.modified, f.subfolders.join(' '), f.recentFiles.join(' ')].join(' ').toLowerCase();
+      return '<article class="b-card" data-bfolder="' + esc(f.id) + '" data-hay="' + esc(hay) + '" tabindex="0" role="button" aria-label="' + esc(f.name) + ' 상세 열기">' +
+        '<div class="b-card-top"><div><h3 class="b-card-name">' + esc(f.name) + '</h3><div class="b-card-target">' + esc(f.targetDomain) + '</div></div>' +
+        '<span class="b-grade b-grade-' + esc(f.grade) + '">등급 ' + esc(f.grade) + '</span></div>' +
+        '<div class="b-metrics"><div><span class="b-mk">파일</span><span class="b-mv">' + esc(f.filesLabel) + '</span></div><div><span class="b-mk">용량</span><span class="b-mv">' + esc(f.sizeLabel) + '</span></div><div><span class="b-mk">최근 수정</span><span class="b-mv">' + esc(modShort(f.modified)) + '</span></div></div>' +
+        '<div class="b-sizebar"><div class="b-sizebar-track"><i style="width:' + pct + '%"></i></div><span class="b-sizebar-label">' + (pct >= 1 ? '전체의 ' + pct + '%' : '전체의 1% 미만') + '</span></div>' +
+        '<p class="b-subfolders">' + esc(subPreview) + '</p>' +
+        '<div class="b-card-actions"><a class="b-open" href="' + driveUrl(f.id) + '" target="_blank" rel="noopener noreferrer">드라이브 열기</a><button type="button" class="b-detail" data-bdetail="' + esc(f.id) + '">상세</button></div>' +
+      '</article>';
+    }).join('');
+    document.getElementById('bCards').innerHTML = cards;
+
+    document.getElementById('bUpdates').innerHTML = UPDATES.map(function (u) {
+      return '<tr class="b-urow" data-buid="' + esc(u.folderId) + '" tabindex="0"><td class="b-udate">' + esc(u.date) + '</td><td>' + esc(u.folderName) + '</td><td>' + esc(u.file) + '</td></tr>';
+    }).join('');
+    document.getElementById('bUpdateCount').textContent = String(UPDATES.length);
+
+    document.getElementById('bBackup').innerHTML = BACKUP.map(function (i) {
+      return '<li class="b-status-item"><span class="b-status-badge b-st-' + esc(i.state) + '">' + esc(i.label) + '</span><div><div class="b-status-title">' + esc(i.title) + '</div><div class="b-status-desc">' + esc(i.desc) + '</div></div></li>';
+    }).join('');
+
+    document.getElementById('bChecklist').innerHTML = CHECKLIST.map(function (i) {
+      return '<li><label class="b-check-row"><input type="checkbox" disabled><span><span class="b-check-cycle">' + esc(i.cycle) + '</span><span class="b-check-label">' + esc(i.text) + '</span></span></label></li>';
+    }).join('');
+
+    document.getElementById('bSearch').addEventListener('input', function (e) {
+      var q = e.target.value.trim().toLowerCase();
+      var shown = 0;
+      [].forEach.call(document.querySelectorAll('#bCards .b-card'), function (c) {
+        var hit = !q || c.getAttribute('data-hay').indexOf(q) !== -1;
+        c.style.display = hit ? '' : 'none';
+        if (hit) shown += 1;
+      });
+      document.getElementById('bCount').textContent = String(shown);
+    });
+  }
+
+  /* 현행: 카드·최근 업데이트 클릭 → 드로어 안내 토스트 / 필터·규칙 탭 */
+  document.getElementById('bCards').addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    if (e.target.closest('.b-card')) showPvToast('현행: 카드 클릭 시 오른쪽 상세 드로어가 열립니다 (이 미리보기에서는 생략)');
+  });
+  document.getElementById('bCards').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('a, button')) return;
+    var card = e.target.closest('.b-card');
+    if (card) { e.preventDefault(); showPvToast('현행: 카드 클릭 시 오른쪽 상세 드로어가 열립니다 (이 미리보기에서는 생략)'); }
+  });
+  document.getElementById('bUpdates').addEventListener('click', function (e) {
+    if (e.target.closest('.b-urow')) showPvToast('현행: 최근 업데이트 행 클릭 시 소속 폴더 상세 드로어가 열립니다 (미리보기 생략)');
+  });
+  [].forEach.call(document.querySelectorAll('[data-bfilter]'), function (b) {
+    b.addEventListener('click', function () { showPvToast('현행: 등급·개편 필터 — 개편안에서는 제거됩니다 (#37451 · 지과장 1.1)'); });
+  });
+  [].forEach.call(document.querySelectorAll('[data-btab]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-btab');
+      [].forEach.call(document.querySelectorAll('[data-btab]'), function (b) {
+        var on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      [].forEach.call(document.querySelectorAll('[data-bpanel]'), function (p) { p.classList.toggle('active', p.getAttribute('data-bpanel') === k); });
+    });
+  });
+
+  /* ────────── 3) 개편안(변경 후) ────────── */
+  var aState = { search: '', sort: 'default', open: {} };
+
+  function aFiltered() {
+    var q = aState.search.trim().toLowerCase();
+    var list = FOLDERS.filter(function (f) {
+      if (!q) return true;
+      var hay = [f.name, f.targetDomain, f.modified, f.subfolders.join(' '), f.recentFiles.join(' ')].join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    if (aState.sort === 'size') list = list.slice().sort(function (a, b) { return b.sizeGB - a.sizeGB; });
+    else if (aState.sort === 'recent') list = list.slice().sort(function (a, b) { return b.modifiedSort.localeCompare(a.modifiedSort); });
+    else if (aState.sort === 'files') list = list.slice().sort(function (a, b) { return b.files - a.files; });
+    return list;
+  }
+
+  function aDetailHTML(f) {
+    var subs = f.subfolders.map(parseSub);
+    return '<div class="a-dnote"><span class="a-dk">개편 메모</span><span>' + esc(f.targetDomain) + '</span>' +
+        '<span class="hl">카드의 개편 대상 문구 → 펼침 행 1줄 비고로 이동 (지과장 1.2)</span></div>' +
+      '<div class="a-dgrid">' +
+        '<div><h3 class="a-dh">하위 폴더 <span>' + esc(f.subCount) + '</span></h3><ul class="a-tree">' +
+          subs.map(function (s) { return '<li><span class="a-tname">' + esc(s.name) + '</span>' + (s.meta ? '<span class="a-tcnt">' + esc(s.meta) + '</span>' : '') + '</li>'; }).join('') +
+        '</ul></div>' +
+        '<div><h3 class="a-dh">최근 확인 파일·항목</h3><ul class="a-recent">' +
+          f.recentFiles.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') +
+        '</ul>' +
+        '<div class="a-actions"><a class="a-drive" href="' + driveUrl(f.id) + '" target="_blank" rel="noopener noreferrer">드라이브에서 열기 ↗</a>' +
+        '<span class="hl">큰 버튼 2개 → 펼침 안 소형 링크 1개 (#37442 · 뮤대리)</span></div></div>' +
+      '</div>';
+  }
+
+  function renderAFolders() {
+    var list = aFiltered();
+    var body = document.getElementById('aFolders');
+    document.getElementById('aCount').textContent = String(list.length);
+    updateToggleAll(list);
+    if (!list.length) {
+      body.innerHTML = '<tr><td colspan="5" class="a-empty">조건에 맞는 폴더가 없습니다. 검색어를 지우거나 다른 검색어를 입력하세요.</td></tr>';
+      return;
+    }
+    var html = '';
+    list.forEach(function (f) {
+      var open = !!aState.open[f.id];
+      html += '<tr class="a-row' + (open ? ' open' : '') + '" data-id="' + esc(f.id) + '" tabindex="0" role="button" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<td class="col-name"><span class="a-fname">' + esc(f.name) + '</span><span class="a-mobile-sub">' + esc(f.filesLabel) + '개 · ' + esc(modFull(f.modified)) + '</span></td>' +
+        '<td class="col-files a-num">' + esc(f.filesLabel) + '</td>' +
+        '<td class="col-size a-num">' + esc(f.sizeLabel) + '</td>' +
+        '<td class="col-date a-num">' + esc(modFull(f.modified)) + '</td>' +
+        '<td class="col-toggle"><span class="a-chev" aria-hidden="true">▸</span></td>' +
+      '</tr>';
+      if (open) {
+        html += '<tr class="a-detail" data-detail="' + esc(f.id) + '"><td colspan="5"><div class="a-detail-in">' + aDetailHTML(f) + '</div></td></tr>';
+      }
+    });
+    body.innerHTML = html;
+  }
+
+  function renderAUpdates() {
+    var q = aState.search.trim().toLowerCase();
+    var rows = UPDATES.filter(function (u) {
+      if (!q) return true;
+      return (u.date + ' ' + u.folderName + ' ' + u.file).toLowerCase().indexOf(q) !== -1;
+    });
+    document.getElementById('aUpdCount').textContent = String(rows.length);
+    var body = document.getElementById('aUpdates');
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="3" class="a-empty">검색 조건에 맞는 최근 업데이트가 없습니다.</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(function (u) {
+      return '<tr class="a-urow" data-uid="' + esc(u.folderId) + '" tabindex="0">' +
+        '<td class="a-udate">' + esc(u.date) + '</td>' +
+        '<td class="a-ufolder">' + esc(u.folderName) + '</td>' +
+        '<td class="a-ufile">' + esc(u.file) + '</td></tr>';
+    }).join('');
+  }
+
+  function updateToggleAll(list) {
+    var btn = document.getElementById('aToggleAll');
+    list = list || aFiltered();
+    var allOpen = list.length > 0 && list.every(function (f) { return !!aState.open[f.id]; });
+    btn.textContent = allOpen ? '전체 접기' : '전체 펼치기';
+    btn.disabled = list.length === 0;
+  }
+
+  function toggleA(id) {
+    if (aState.open[id]) delete aState.open[id]; else aState.open[id] = true;
+    renderAFolders();
+  }
+
+  function aJump(id) {
+    if (!FOLDERS.some(function (f) { return f.id === id; })) return;
+    if (!aFiltered().some(function (f) { return f.id === id; })) {
+      aState.search = '';
+      document.getElementById('aSearch').value = '';
+      syncAClear();
+    }
+    aState.open[id] = true;
+    renderAFolders();
+    renderAUpdates();
+    requestAnimationFrame(function () {
+      var rows = document.querySelectorAll('#aFolders .a-row');
+      var row = null;
+      for (var i = 0; i < rows.length; i++) { if (rows[i].getAttribute('data-id') === id) { row = rows[i]; break; } }
+      if (!row) return;
+      try { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { row.scrollIntoView(); }
+      row.classList.add('flash');
+      setTimeout(function () { row.classList.remove('flash'); }, 1700);
+    });
+  }
+
+  var aSearch = document.getElementById('aSearch');
+  var aClear = document.getElementById('aClear');
+  function syncAClear() { aClear.classList.toggle('on', aSearch.value.length > 0); }
+  aSearch.addEventListener('input', function () {
+    aState.search = aSearch.value; syncAClear(); renderAFolders(); renderAUpdates();
+  });
+  aClear.addEventListener('click', function () {
+    aSearch.value = ''; aState.search = ''; syncAClear(); renderAFolders(); renderAUpdates(); aSearch.focus();
+  });
+  document.getElementById('aSort').addEventListener('change', function (e) { aState.sort = e.target.value; renderAFolders(); });
+  document.getElementById('aToggleAll').addEventListener('click', function () {
+    var list = aFiltered();
+    var allOpen = list.length > 0 && list.every(function (f) { return !!aState.open[f.id]; });
+    list.forEach(function (f) { if (allOpen) delete aState.open[f.id]; else aState.open[f.id] = true; });
+    renderAFolders();
+  });
+
+  document.getElementById('aFolders').addEventListener('click', function (e) {
+    var row = e.target.closest ? e.target.closest('.a-row') : null;
+    if (row) toggleA(row.getAttribute('data-id'));
+  });
+  document.getElementById('aFolders').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var row = e.target.closest ? e.target.closest('.a-row') : null;
+    if (row) { e.preventDefault(); toggleA(row.getAttribute('data-id')); }
+  });
+  document.getElementById('aUpdates').addEventListener('click', function (e) {
+    var r = e.target.closest ? e.target.closest('.a-urow') : null;
+    if (r) aJump(r.getAttribute('data-uid'));
+  });
+  document.getElementById('aUpdates').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var r = e.target.closest ? e.target.closest('.a-urow') : null;
+    if (r) { e.preventDefault(); aJump(r.getAttribute('data-uid')); }
+  });
+
+  /* 최신 업데이트 요청 모달 */
+  var REQ_MSG = '[구글 드라이브 대시보드 업데이트 요청]\n' +
+    '대상: https://newrangx.github.io/projects/drive-hub/\n' +
+    '현재 기준일시: 2026-12-12 00:50 (정적 스냅샷)\n' +
+    '요청 내용: 구글 드라이브 11개 폴더의 최신 파일수, 하위 폴더수, 용량, 최근 수정일, 최근 업데이트 10건을 재조회해 JSON/HTML 데이터를 갱신해 주세요.';
+  document.getElementById('aReqText').value = REQ_MSG;
+
+  var reqBack = document.getElementById('aReqBack');
+  function openReq() {
+    reqBack.classList.add('open'); reqBack.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('aReqCopy').focus();
+  }
+  function closeReq() {
+    reqBack.classList.remove('open'); reqBack.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  function showAToast(msg) {
+    var t = document.getElementById('aToast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove('on'); }, 3200);
+  }
+  document.getElementById('aReqBtn').addEventListener('click', openReq);
+  document.getElementById('aReqClose').addEventListener('click', closeReq);
+  document.getElementById('aReqClose2').addEventListener('click', closeReq);
+  reqBack.addEventListener('click', function (e) { if (e.target === reqBack) closeReq(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && reqBack.classList.contains('open')) closeReq(); });
+
+  document.getElementById('aReqCopy').addEventListener('click', function () {
+    var btn = document.getElementById('aReqCopy');
+    var ta = document.getElementById('aReqText');
+    function done(ok) {
+      if (ok) {
+        btn.textContent = '복사됨 ✓';
+        showAToast('요청 문구를 복사했습니다. 피클 채팅에 붙여넣으세요.');
+        setTimeout(function () { btn.textContent = '요청 문구 복사'; }, 2200);
+      } else {
+        btn.textContent = '아래 문구를 직접 복사';
+        showAToast('클립보드 복사가 막혀 있습니다. 아래 문구를 길게 눌러 복사하세요.');
+        try { ta.focus(); ta.select(); } catch (e) {}
+      }
+    }
+    function fallback() {
+      var ok = false;
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, REQ_MSG.length); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(REQ_MSG).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  });
+
+  /* ────────── 4) 초기 렌더 ────────── */
+  renderBefore();
+  renderAFolders();
+  renderAUpdates();
+  syncAClear();
+})();
+</script>
+</body>
+</html>
