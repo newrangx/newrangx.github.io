@@ -3,7 +3,7 @@
 뉴랑마켓 네이버 검색광고(파워링크 70원 · 쇼핑검색 50원) **최저가 브랜드 노출 방어** 전용 단일 화면 대시보드.
 
 - 주소: https://newrangx.github.io/ad-dashboard/
-- 구성: `index.html` · `assets/ad.css` · `assets/ad-app.js` · `dsync.js` · `manifest.json` · `icon.svg`
+- 구성: `index.html` · `assets/search-dash.css` · `assets/search-dash.js` · `dsync.js` · `manifest.json` · `icon.svg`
 - 화면(탭 없음, 단일 스크롤)
   - 상단 요약 5칸: 현재 상태(운영 중·검토 통과·검토중·대기·일시정지·종료 중 가장 앞선 단계) · 보유 잔액 · 이번 달 광고비(월 상한 대비 %·남은 금액) · 누적 클릭/평균 CPC/노출 · 주문
   - 캠페인 진행 현황: 상태 배지, 플랫폼(네이버 파워링크 / 네이버 쇼핑검색), 키워드, 광고그룹, 소재 제목·설명, 입찰가, 일 예산, 누적 소진, 클릭, 주문, 메모, 스토어 링크 · 추가·수정·삭제

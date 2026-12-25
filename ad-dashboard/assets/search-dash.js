@@ -1,5 +1,5 @@
 /* ============================================================
-   검색 광고 대시보드 — ad-app.js
+   검색 광고 대시보드 — search-dash.js
    뉴랑마켓 네이버 검색광고 전용 (네이버 파워링크 · 네이버 쇼핑검색)
    상태: localStorage('ad-dashboard-v1') + dsync.js (app='ad-dashboard')
    ============================================================ */
@@ -439,9 +439,9 @@
         ? '<div class="camp-line"><span class="kl">광고그룹</span><p>' + esc(cp.group) + '</p></div>'
         : '';
       var adLine = (cp.adTitle || cp.adDesc)
-        ? '<div class="camp-line"><span class="kl">소재</span><p class="camp-ad">'
-          + (cp.adTitle ? '<strong class="ad-title">' + esc(cp.adTitle) + '</strong>' : '')
-          + (cp.adDesc ? '<span class="ad-desc">' + esc(cp.adDesc) + '</span>' : '')
+        ? '<div class="camp-line"><span class="kl">소재</span><p class="camp-copy">'
+          + (cp.adTitle ? '<strong class="copy-title">' + esc(cp.adTitle) + '</strong>' : '')
+          + (cp.adDesc ? '<span class="copy-desc">' + esc(cp.adDesc) + '</span>' : '')
           + '</p></div>'
         : '';
       var memoLine = cp.memo

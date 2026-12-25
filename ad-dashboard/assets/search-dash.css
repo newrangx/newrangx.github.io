@@ -1,5 +1,5 @@
 /* ============================================================
-   검색 광고 대시보드 — ad.css
+   검색 광고 대시보드 — search-dash.css
    뉴랑마켓 네이버 검색광고 전용 · 라이트 기본 · 다크 토글
    저채도 슬레이트 · 상단 얇은 헤더 1줄 + 가운데 단일 본문
    PC 1440 · 모바일 390 반응형
@@ -215,8 +215,8 @@ a { color: inherit; }
 .camp-line p { color: var(--ink); }
 .camp-line a { color: var(--a-d); font-weight: 650; text-decoration: none; }
 .camp-line a:hover { text-decoration: underline; }
-.camp-ad .ad-title { display: block; font-weight: 700; color: var(--ink); }
-.camp-ad .ad-desc { display: block; color: var(--sub); }
+.camp-copy .copy-title { display: block; font-weight: 700; color: var(--ink); }
+.camp-copy .copy-desc { display: block; color: var(--sub); }
 
 /* ---------- 일별 기록 폼 ---------- */
 .rec-form {
