@@ -138,17 +138,27 @@ body.ovon .shot .gline{display:block}
 
 .card .meta{padding:9px 11px 10px; min-width:0}
 .card h3{margin:0; font-size:14.5px; font-weight:800; letter-spacing:-.02em; line-height:1.32; word-break:keep-all}
-.card .concept{margin:3px 0 0; font-size:12px; color:var(--ink-2); line-height:1.52; word-break:keep-all}
+.card .ctitle{display:flex; align-items:flex-start; justify-content:space-between; gap:6px}
+.card .ctitle h3{flex:1 1 auto; min-width:0}
+.tag.sttag{flex:0 0 auto; margin-top:1px}
+.card .concept{margin:8px 0 0; font-size:12px; color:var(--ink-2); line-height:1.52; word-break:keep-all}
 .card .tags{display:flex; flex-wrap:wrap; gap:4px; margin:7px 0 0}
 .tag{font-size:11px; font-weight:600; padding:2px 7px; border-radius:999px; background:var(--surface-3); border:1px solid transparent; color:var(--ink-2); white-space:nowrap; line-height:1.5}
 .tag:hover{border-color:var(--line-strong)}
 .tag.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong); font-weight:700}
 .tag.st{background:var(--ok-soft); color:var(--ok)}
 .tag.stw{background:var(--warn-soft); color:var(--warn)}
-.cardacts{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; padding-top:8px; border-top:1px solid var(--line)}
+.cardacts{display:flex; gap:6px; margin-top:8px; padding-top:8px; border-top:1px solid var(--line)}
+.cardacts .mini{flex:1 1 0; justify-content:center; padding:0 6px}
 .mini{height:28px; padding:0 9px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface); font-size:11.5px; font-weight:600; color:var(--ink-2); display:inline-flex; align-items:center; gap:3px; white-space:nowrap; text-decoration:none}
-.mini:hover{border-color:var(--accent)}
-.mini.primary{background:var(--solid); border-color:var(--solid); color:var(--solid-ink)}
+.mini:hover{border-color:var(--ink-3); color:var(--ink)}
+.cinfo{margin-top:8px; padding-top:8px; border-top:1px solid var(--line)}
+.cinfo>summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--ink-3); line-height:1.4; -webkit-tap-highlight-color:transparent}
+.cinfo>summary::-webkit-details-marker{display:none}
+.cinfo>summary .cn{margin-left:auto; font-weight:600; font-variant-numeric:tabular-nums; opacity:.85}
+.cinfo>summary::after{content:""; width:6px; height:6px; flex:0 0 6px; border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .15s}
+.cinfo[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+.cinfo>summary:hover{color:var(--ink-2)}
 .empty{padding:34px 0 40px; font-size:13.5px; color:var(--ink-3); text-align:center}
 .empty .btn{margin-top:10px}
 .btn{height:36px; padding:0 14px; border-radius:10px; border:1px solid var(--line-strong); background:var(--surface); font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; text-decoration:none}
@@ -317,7 +327,9 @@ body.ovon .shot .gline{display:block}
   .card .concept{font-size:11.5px}
   .card .meta{padding:8px 9px 9px}
   .tag{font-size:10.5px; padding:2px 6px}
-  .mini{height:30px; font-size:11.5px}
+  .mini{height:30px; font-size:11.5px; padding:0 8px}
+  .cardacts .mini{padding:0 4px}
+  .cinfo>summary{font-size:11px}
   .guide-grid{grid-template-columns:1fr}
   .refshots{grid-template-columns:1fr}
   .trow{grid-template-columns:1fr 1fr; gap:6px}
@@ -372,7 +384,7 @@ body.ovon .shot .gline{display:block}
     <div class="frow"><span class="flabel">차수</span><div class="fchips" id="roundFilter"></div></div>
     <div class="frow"><span class="flabel">검토</span><div class="fchips" id="statFilter"></div></div>
     <div class="frow"><span class="flabel">태그 조건</span><div class="fchips"><span class="fmode" id="modeSeg" role="group" aria-label="태그 조건"><button type="button" data-mode="and" class="on">모두 포함 (AND)</button><button type="button" data-mode="or">하나라도 (OR)</button></span></div></div>
-    <p class="fnote">태그를 여러 개 고르면 <b>모두 포함</b>이 기본입니다(예: 창가 + 새벽, 2차 + 뒷모습). 카드 안의 태그를 눌러도 바로 걸러집니다.</p>
+    <p class="fnote">태그를 여러 개 고르면 <b>모두 포함</b>이 기본입니다(예: 창가 + 새벽, 2차 + 뒷모습). 카드의 <b>태그 · 설명</b>을 펼쳐 태그를 눌러도 바로 걸러집니다.</p>
   </section>
 
   <section id="gallerySec">
@@ -534,8 +546,7 @@ body.ovon .shot .gline{display:block}
       <div class="modal-foot">
         <button type="button" id="mOv" class="chip toggle">텍스트 오버레이</button>
         <button type="button" id="mGuide" class="chip toggle">35% 기준선</button>
-        <a id="mDrive" class="btn sm" href="#" target="_blank" rel="noopener">드라이브 원본 ↗</a>
-        <a id="mDl" class="btn sm" href="#" target="_blank" rel="noopener">원본 ↓</a>
+        <a id="mDl" class="btn sm" href="#" target="_blank" rel="noopener">원본 다운로드</a>
         <span class="spacer"></span>
         <span id="mMeta" class="bcount"></span>
       </div>
@@ -554,13 +565,9 @@ body.ovon .shot .gline{display:block}
         <textarea id="mMemo" class="mmemo" maxlength="300" placeholder="검토 메모 (예: 상단 밝기 좋음 · 11은 새벽 문장에 어울림)"></textarea>
         <div class="mmemo-row"><button type="button" id="mMemoSave" class="btn primary sm">메모 저장</button></div>
       </div>
-      <div class="minfo-sec"><h4>복사 · 재사용</h4>
-        <div class="mpivot">
-          <button type="button" id="mCopyTags" class="btn sm">태그 복사</button>
-          <button type="button" id="mCopyPrompt" class="btn sm">프롬프트 복사</button>
-        </div>
+      <div class="minfo-sec"><h4>이미지 프롬프트 (영문)</h4><p class="mprompt" id="mPrompt"></p>
+        <div class="mpivot"><button type="button" id="mCopyPrompt" class="btn sm">프롬프트 복사</button></div>
       </div>
-      <div class="minfo-sec"><h4>이미지 프롬프트 (영문)</h4><p class="mprompt" id="mPrompt"></p></div>
       <p class="mmeta-line" id="mFile"></p>
     </aside>
   </div>
@@ -760,7 +767,6 @@ function shotHTML(it){
     +   '<span class="oa">'+esc(QUOTE.a)+'</span>'
     + '</div>';
 }
-function driveView(id){ return 'https://drive.google.com/file/d/' + id + '/view'; }
 function driveDl(id){ return 'https://drive.google.com/uc?export=download&id=' + id; }
 
 function renderCum(){
@@ -850,7 +856,7 @@ function renderFilters(){
 
 function cardHTML(it){
   var c = cstate(it.id);
-  var stBadge = c.status ? '<span class="tag '+(c.status==='채택'?'st':'stw')+'">'+esc(c.status)+'</span>' : '';
+  var stBadge = c.status ? '<span class="tag sttag '+(c.status==='채택'?'st':'stw')+'">'+esc(c.status)+'</span>' : '';
   var tagHtml = it._tags.map(function(t){
     var on = ui.tags.indexOf(t) >= 0;
     return '<button type="button" class="tag'+(on?' on':'')+'" data-act="tag" data-tag="'+esc(t)+'" aria-pressed="'+(on?'true':'false')+'">#'+esc(t)+'</button>';
@@ -862,15 +868,16 @@ function cardHTML(it){
     +   '<span class="rd'+(it.round==='2차'?' r2':'')+'">'+esc(it.round)+'</span>'
     + '</figure>'
     + '<div class="meta">'
-    +   '<h3>'+esc(it.title)+'</h3>'
-    +   '<p class="concept">'+esc(it.desc)+'</p>'
-    +   '<div class="tags">'+stBadge+tagHtml+'</div>'
+    +   '<div class="ctitle"><h3>'+esc(it.title)+'</h3>'+stBadge+'</div>'
     +   '<div class="cardacts">'
-    +     '<button type="button" class="mini primary" data-act="zoom">크게 보기</button>'
-    +     '<button type="button" class="mini" data-act="copytags">태그 복사</button>'
-    +     '<a class="mini" href="'+driveView(it.driveId)+'" target="_blank" rel="noopener">드라이브 ↗</a>'
-    +     '<a class="mini" href="'+driveDl(it.driveId)+'" target="_blank" rel="noopener">원본 ↓</a>'
+    +     '<button type="button" class="mini" data-act="zoom">크게 보기</button>'
+    +     '<a class="mini" href="'+driveDl(it.driveId)+'" target="_blank" rel="noopener">원본 다운로드</a>'
     +   '</div>'
+    +   '<details class="cinfo">'
+    +     '<summary><span>태그 · 설명</span><span class="cn">태그 '+it._tags.length+'</span></summary>'
+    +     '<p class="concept">'+esc(it.desc)+'</p>'
+    +     '<div class="tags">'+tagHtml+'</div>'
+    +   '</details>'
     + '</div>'
     + '</article>';
 }
@@ -968,7 +975,6 @@ $('grid').addEventListener('click', function(e){
     if(i >= 0) ui.tags.splice(i, 1); else ui.tags.push(tg);
     renderFilters(); renderGallery(); return;
   }
-  if(act === 'copytags'){ var it = itemById[id]; if(it) copyTags(it); return; }
 });
 $('grid').addEventListener('keydown', function(e){
   if(e.key !== 'Enter' && e.key !== ' ') return;
@@ -998,11 +1004,6 @@ $('noteList').addEventListener('click', function(e){
   state.notes = state.notes.filter(function(n){ return n.id !== nid; });
   saveLocal(); pushKey('notes'); renderNotes(); toast('메모 삭제');
 });
-
-function copyTags(it){
-  var txt = it.title + '\n' + it._tags.map(function(t){ return '#' + t.replace(/\s+/g, ''); }).join(' ');
-  copyText(txt, '태그 복사됨 — ' + no2(it.no) + ' ' + it.title);
-}
 
 /* ───────────────────────── 6. 확대 보기 모달 ───────────────────────── */
 var mList = [], mIdx = 0, mBusy = false, mGen = 0, mDrag = null;
@@ -1036,7 +1037,6 @@ function applyModalItem(it){
   ui.zoom = it.id;
   $('mTitle').textContent = no2(it.no) + ' · ' + it.title;
   $('mShot').innerHTML = shotHTML(it);
-  $('mDrive').href = driveView(it.driveId);
   $('mDl').href = driveDl(it.driveId);
   $('mMeta').textContent = '상단 35% 평균 ' + it.topHex + ' · ' + (it.textColor === 'dark' ? '짙은 글자' : '흰 글자') + ' · std ' + it.std;
   $('mCount').textContent = (mIdx + 1) + ' / ' + mList.length;
@@ -1220,7 +1220,6 @@ $('mTags').addEventListener('click', function(e){
   renderFilters(); renderGallery();
   var id = ui.zoom; if(id){ mList = visibleList(); mIdx = idxIn(mList, id); if(mIdx < 0){ mList = ITEMS.slice(); mIdx = idxIn(mList, id); } applyModalItem(itemById[id]); }
 });
-$('mCopyTags').addEventListener('click', function(){ var it = itemById[ui.zoom]; if(it) copyTags(it); });
 $('mCopyPrompt').addEventListener('click', function(){ var it = itemById[ui.zoom]; if(it) copyText(it.prompt, '프롬프트 복사됨'); });
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape' && !$('modal').hidden){ closeModal(); return; }
