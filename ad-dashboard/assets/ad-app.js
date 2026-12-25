@@ -9,8 +9,8 @@
   var APP_KEY = 'ad-dashboard';
   var STORE_KEY = 'ad-dashboard-v1';
   var THEME_KEY = 'ad-dashboard-theme';
-  var SCHEMA_V = 2;
-  var STATUSES = ['준비', '검토중', '진행 중', '일시정지', '종료'];
+  var SCHEMA_V = 3;
+  var STATUSES = ['준비', '검토중', '검토 통과', '진행 중', '일시정지', '종료'];
   var PLATFORMS = ['네이버 파워링크', '네이버 쇼핑검색'];
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -45,14 +45,14 @@
   }
 
   /* ---------- 상태 ---------- */
-  // v2(2026-12-24): 실제 세팅값(비즈머니 10,000원 · 뉴랑마켓_브랜드방어 검토중)을 기본값으로
+  // v3(2026-12-25): 2026-12-24 12:43 비즈채널 PC·모바일 노출가능 승인 통과 반영(실비·클릭 수치는 미확인)
   var SEED_CAMPAIGN1 = {
-    id: 'c-brand', name: '뉴랑마켓_브랜드방어', platform: '네이버 파워링크', status: '검토중',
+    id: 'c-brand', name: '뉴랑마켓_브랜드방어', platform: '네이버 파워링크', status: '검토 통과',
     group: '뉴랑마켓', url: 'https://smartstore.naver.com/badgeters', keywords: '뉴랑마켓',
     bid: 70, daily: 500,
     adTitle: '뉴랑마켓 공식 스토어',
     adDesc: '미니 자석상장, 핀버튼, 커스텀 굿즈. 소량부터 단체 주문까지 뉴랑마켓',
-    memo: '비즈채널·소재 검토중, 영업일 1~2일 소요 · 확장검색·ADVoost Max OFF 확인 · 제외 검색어 노랑마켓/노란마켓 · 월 1~2만 원 상한 · 키워드 \'뉴랑 마켓\'은 띄어쓰기 불가로 \'뉴랑마켓\'에 통합',
+    memo: '2026-12-24 12:43 비즈채널 PC·모바일 노출가능 승인 통과 · 실비·클릭 수치는 아직 미확인 · 확장검색·ADVoost Max OFF 확인 · 제외 검색어 노랑마켓/노란마켓 · 월 1~2만 원 상한 · 키워드 \'뉴랑 마켓\'은 띄어쓰기 불가로 \'뉴랑마켓\'에 통합',
     updatedAt: 0, createdAt: 0
   };
   var SEED_BALANCE = 10000;
@@ -148,9 +148,9 @@
     return out;
   }
 
-  // v1 → v2 1회 이행: 사용자가 손대지 않은 옛 시드(updatedAt 0)만 새 실세팅 기본값으로 교체.
+  // v1 → v2 1회 이행(2026-12-24): 사용자가 손대지 않은 옛 시드(updatedAt 0)만 새 실세팅 기본값으로 교체.
   function migrateV1(s) {
-    if (!s || (s.v || 1) >= SCHEMA_V) return s;
+    if (!s || (s.v || 1) >= 2) return s;
     var st = s.settings;
     if (st && st.updatedAt === 0 && num(st.balance) === V1_BALANCE && st.balanceNote === V1_BALANCE_NOTE) {
       st.balance = SEED_BALANCE;
@@ -164,15 +164,29 @@
         c.updatedAt = 0;
       }
     });
-    s.v = SCHEMA_V;
+    s.v = 2;
     return s;
   }
+
+  // v2 → v3 1회 이행(2026-12-25): 승인 통과 사실 반영 — 사용자가 손대지 않은 시드 캠페인(updatedAt 0)만 갱신.
+  function migrateV2(s) {
+    if (!s || (s.v || 1) >= 3) return s;
+    s.campaigns.forEach(function (c) {
+      if (c.id === SEED_CAMPAIGN1.id && c.updatedAt === 0 && c.name === SEED_CAMPAIGN1.name && c.status === '검토중') {
+        c.status = SEED_CAMPAIGN1.status;
+        c.memo = SEED_CAMPAIGN1.memo;
+      }
+    });
+    s.v = 3;
+    return s;
+  }
+  function migrate(s) { return migrateV2(migrateV1(s)); }
 
   function loadLocal() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
       if (!raw) return null;
-      return migrateV1(normState(JSON.parse(raw)));
+      return migrate(normState(JSON.parse(raw)));
     } catch (e) { return null; }
   }
   var state = loadLocal() || seed();
@@ -257,8 +271,13 @@
 
   /* ---------- 테마 · 토스트 ---------- */
   function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
-    var b = $id('themeBtn'); if (b) b.textContent = theme === 'dark' ? '☀' : '☾';
+    var isDark = theme === 'dark';
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    var b = $id('themeBtn');
+    if (b) {
+      b.setAttribute('aria-label', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
+      b.title = isDark ? '라이트 모드' : '다크 모드';
+    }
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
   }
   var toastTimer = null;
@@ -319,14 +338,25 @@
   function renderKpi() {
     var el = $id('kpis'); if (!el) return;
     var c = calc();
-    var run = 0, pause = 0, ready = 0, ended = 0, review = 0;
+    var run = 0, pause = 0, ready = 0, ended = 0, review = 0, pass = 0;
     state.campaigns.forEach(function (x) {
       if (x.status === '진행 중') run++;
       else if (x.status === '일시정지') pause++;
       else if (x.status === '종료') ended++;
       else if (x.status === '검토중') review++;
+      else if (x.status === '검토 통과') pass++;
       else ready++;
     });
+    // 현재 상태 대표값 — 가장 앞선 단계(진행 중 → 검토 통과 → 검토중 → 대기 → 일시정지 → 종료)
+    var buckets = [['운영 중', run], ['검토 통과', pass], ['검토중', review], ['대기', ready], ['일시정지', pause], ['종료', ended]];
+    var head = state.campaigns.length ? buckets.filter(function (b) { return b[1] > 0; })[0] || buckets[5] : null;
+    var headHtml = head
+      ? esc(head[0]) + ' <small style="margin-left:0">' + head[1] + '</small>'
+      : '<span style="font-size:20px">캠페인 없음</span>';
+    var subItems = head ? buckets.filter(function (b) {
+      return b[0] !== head[0] && (b[1] > 0 || b[0] === '일시정지' || b[0] === '종료');
+    }) : [];
+    var subHtml = subItems.map(function (b) { return '<span class="ks">' + esc(b[0]) + ' ' + b[1] + '</span>'; }).join(' · ');
     var bal = num(state.settings.balance);
     var spent = c.cost;
     var balAfter = bal - spent;
@@ -351,8 +381,8 @@
     el.innerHTML = ''
       + '<div class="kpi">'
       +   '<span class="k-label">현재 상태</span>'
-      +   '<strong class="k-val">운영 중 <small style="margin-left:0">' + run + '</small></strong>'
-      +   '<span class="k-sub">' + (review ? '검토중 ' + review + ' · ' : '') + '대기 ' + ready + ' · 일시정지 ' + pause + ' · 종료 ' + ended + '</span>'
+      +   '<strong class="k-val">' + headHtml + '</strong>'
+      +   '<span class="k-sub">' + subHtml + '</span>'
       + '</div>'
       + '<div class="kpi">'
       +   '<span class="k-label">보유 잔액 <button class="k-edit" type="button" data-act="settings" aria-label="잔액·예산 설정" title="잔액·예산 설정">✎</button></span>'
@@ -380,6 +410,7 @@
   /* ---------- 렌더: 캠페인 ---------- */
   function statusClass(s) {
     if (s === '진행 중') return 'st-run';
+    if (s === '검토 통과') return 'st-pass';
     if (s === '검토중') return 'st-review';
     if (s === '일시정지') return 'st-pause';
     if (s === '종료') return 'st-end';
