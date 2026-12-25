@@ -29,7 +29,9 @@
     { url: 'https://newrangx.github.io/insight-hub/', from: '오늘의 인사이트 허브', to: '오늘의 인사이트' },
     { url: 'https://newrangx.github.io/quote-curation-board/', from: '글반장 문장 큐레이터', to: '글반장 SNS 인기글 큐레이터' },
     { url: 'https://newrangx.github.io/banjang-bg-lab/', from: '글반장 배경 랩', to: '글반장 배경 이미지' },
-    { url: 'https://newrangx.github.io/circle-badge-lab/', from: '원형 배지 랩', to: '핀 배지 스튜디오' }
+    { url: 'https://newrangx.github.io/circle-badge-lab/', from: '원형 배지 랩', to: '핀 배지 스튜디오' },
+    { url: 'https://newrangx.github.io/prompt-reverse-studio/', from: '프롬프트 리버스 스튜디오', to: '프롬프트 분석' },
+    { url: 'https://newrangx.github.io/badge-insight-web/', from: '배지·상장 레퍼런스 갤러리', to: '미니 상장 · 도장 레퍼런스' }
   ];
   /* 하나로 묶은 카드 — 저장본에 옛 기본 카드가 남아 있으면 묶음 카드 하나로 바꾼다. */
   const MERGED_INTO = [
@@ -82,7 +84,13 @@
       to: '글반장 2:3 배경 이미지 22장(1차 10·2차 12) · 핀터레스트형 스크롤 · 다중 태그·검색 · 상단 35% 여백' },
     { url: 'https://newrangx.github.io/circle-badge-lab/',
       from: '원형 배지 44·58mm 6주제 48종 리뉴얼 v2 · 산·캠핑·유치원·초·대학·동아리 · 선택·메모·PDF 내보내기',
-      to: '원형 배지 6주제 78종 · 정원(1:1·960px) 보정 · PSD/SVG/PNG 저장 · 좋아요 취향 학습 · 요청 큐' }
+      to: '원형 배지 6주제 78종 · 정원(1:1·960px) 보정 · PSD/SVG/PNG 저장 · 좋아요 취향 학습 · 요청 큐' },
+    { url: 'https://newrangx.github.io/badge-insight-web/',
+      from: '원형 배지 44·58mm · 미니 상장 · 도장 이미지 27장 + 규격 요약',
+      to: '미니 상장·어워드 10건 + 도장 5건 · 출처 원본 페이지 직결 · 54×78mm 규격 요약' },
+    { url: 'https://newrangx.github.io/prompt-reverse-studio/',
+      from: '레퍼런스 이미지 → 스타일 DNA · 스타일 전이 프롬프트',
+      to: '레퍼런스·새 주제 스타일 프롬프트 · 피클·제미나이·챗GPT·뮤즈 · 인라인 컬러칩 · 공유' }
   ];
 
   const DEFAULT_SITES = [
@@ -186,9 +194,9 @@
     },
     {
       id: 'promptreverse',
-      name: '프롬프트 리버스 스튜디오',
+      name: '프롬프트 분석',
       url: 'https://newrangx.github.io/prompt-reverse-studio/',
-      desc: '레퍼런스 이미지 → 스타일 DNA · 스타일 전이 프롬프트',
+      desc: '레퍼런스·새 주제 스타일 프롬프트 · 피클·제미나이·챗GPT·뮤즈 · 인라인 컬러칩 · 공유',
       locked: false
     },
     {
@@ -200,9 +208,9 @@
     },
     {
       id: 'badgeinsight',
-      name: '배지·상장 레퍼런스 갤러리',
+      name: '미니 상장 · 도장 레퍼런스',
       url: 'https://newrangx.github.io/badge-insight-web/',
-      desc: '원형 배지 44·58mm · 미니 상장 · 도장 이미지 27장 + 규격 요약',
+      desc: '미니 상장·어워드 10건 + 도장 5건 · 출처 원본 페이지 직결 · 54×78mm 규격 요약',
       locked: false
     },
     {
@@ -252,6 +260,13 @@
       name: '전국 완주·인증 상장·뱃지 사례',
       url: 'https://newrangx.github.io/completion-certs/',
       desc: '둘레길·성곽·국립공원·박물관·민간 37건 · 상장·배지·기념품 리워드 · B2B 영업 후보 필터·동기화',
+      locked: false
+    },
+    {
+      id: 'banjangbpreview',
+      name: '글반장 B안 시각 미리보기',
+      url: 'https://newrangx.github.io/banjang-b-preview/',
+      desc: '글반장 오늘의 운세 B안 전·후 비교 · 변경 강조 토글 (라이브 반영 완료)',
       locked: false
     }
   ];
@@ -601,6 +616,7 @@
     ,banjangbglab: '<rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M7.5 7.6h9M7.5 10.6h5"/><path d="M4 15l4.2-4 3.3 3.1L14.2 12l5.8 5.5"/>'
     ,mountaingoods: '<path d="M3.2 18.5 9 8.4l3.2 5.4 2.3-3.1 6.3 7.8z"/><path d="M8.2 10.6h1.8M16.2 14.1h1.6"/>'
     ,completioncerts: '<circle cx="12" cy="9" r="5.2"/><path d="M8.5 13.4 7 21l5-2.6L17 21l-1.5-7.6"/>'
+    ,banjangbpreview: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 5v14M7 9.5h2.5M14.5 9.5H17M7 13h2.5M14.5 13H17"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -611,7 +627,7 @@
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
-    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage'
+    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -652,6 +668,7 @@
     'https://newrangx.github.io/banjang-bg-lab/': ['newrangx/newrangx.github.io', 'banjang-bg-lab'],
     'https://newrangx.github.io/mountain-goods/': ['newrangx/newrangx.github.io', 'mountain-goods'],
     'https://newrangx.github.io/completion-certs/': ['newrangx/newrangx.github.io', 'completion-certs'],
+    'https://newrangx.github.io/banjang-b-preview/': ['newrangx/newrangx.github.io', 'banjang-b-preview'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -672,9 +689,9 @@
     'https://newrangx.github.io/quote-curation-board/': '2026-12-20T22:02:52+09:00',
     'https://newrangx.github.io/newr-redesign/': '2026-12-19T01:20:03+09:00',
     'https://newrangx.github.io/math4/': '2026-12-20T22:19:22+09:00',
-    'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-19T22:47:35+09:00',
-    'https://newrangx.github.io/mini-cert-studio/': '2026-12-25T20:35:39+09:00',
-    'https://newrangx.github.io/badge-insight-web/': '2026-12-19T22:49:57+09:00',
+    'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-25T22:26:54+09:00',
+    'https://newrangx.github.io/mini-cert-studio/': '2026-12-25T22:14:30+09:00',
+    'https://newrangx.github.io/badge-insight-web/': '2026-12-25T22:26:32+09:00',
     'https://newrangx.github.io/blog-preview/': '2026-12-20T22:13:47+09:00',
     'https://newrangx.github.io/ad-dashboard/': '2026-12-24T01:30:00+09:00',
     'https://newrangx.github.io/circle-badge-lab/': '2026-12-25T03:55:00+09:00',
