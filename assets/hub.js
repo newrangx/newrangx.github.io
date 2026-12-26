@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v49 (12-25: 도장 만들기(stamp-studio) 카드 내림, 미니 상장 시안 생성기 설명 갱신) */
+/* 메인 허브 · hub.js · v51 (12-26: 오늘의 인사이트(insight-hub) 카드 내림) */
 (() => {
   'use strict';
 
@@ -16,7 +16,9 @@
     /* 오늘의 인사이트 허브 하단으로 통합 — 단독 카드 제거 */
     'https://newrangx.github.io/ai-playbook-hub/',
     /* 도장 만들기 서비스 종료 — 허브에서 내림 */
-    'https://newrangx.github.io/stamp-studio/'
+    'https://newrangx.github.io/stamp-studio/',
+    /* 오늘의 인사이트(insight-hub) — 제대로 올라오는 글이 없어 허브에서 내림 (2026-12-26) */
+    'https://newrangx.github.io/insight-hub/'
   ];
   /* 이름이 바뀐 사이트 — 저장본의 옛 이름만 새 이름으로 바꾼다(사용자가 직접 고친 이름은 둔다). */
   const RENAMED = [
@@ -26,7 +28,6 @@
     { url: 'https://newrangx.github.io/newr-redesign/', from: '뉴랑 디자인 홈페이지 3안', to: '뉴랑 디자인 홈페이지' },
     { url: 'https://newrangx.github.io/english-adult/', from: '뉴랑 전화영어', to: '한성 전화영어' },
     { url: 'https://newrangx.github.io/bookmark-dashboard/', from: '북마크 보드', to: '북마크' },
-    { url: 'https://newrangx.github.io/insight-hub/', from: '오늘의 인사이트 허브', to: '오늘의 인사이트' },
     { url: 'https://newrangx.github.io/quote-curation-board/', from: '글반장 문장 큐레이터', to: '글반장 SNS 인기글 큐레이터' },
     { url: 'https://newrangx.github.io/banjang-bg-lab/', from: '글반장 배경 랩', to: '글반장 배경 이미지' },
     { url: 'https://newrangx.github.io/circle-badge-lab/', from: '원형 배지 랩', to: '핀 배지 스튜디오' },
@@ -40,12 +41,6 @@
   ];
   /* 설명이 바뀐 사이트 — 저장본의 옛 기본 설명만 새 설명으로 바꾼다(사용자가 직접 쓴 설명은 둔다). */
   const DESC_UPDATES = [
-    { url: 'https://newrangx.github.io/insight-hub/',
-      from: 'AI·디자인·마케팅·국내 소식을 주제별로 모아 읽기',
-      to: 'AI·디자인·마케팅·국내 소식 + 벤치마킹 인사이트 20건' },
-    { url: 'https://newrangx.github.io/insight-hub/',
-      from: 'AI·디자인·마케팅·국내 소식 + 벤치마킹 인사이트 20건',
-      to: 'AI·디자인·마케팅·국내 소식 · 벤치마킹 인사이트 20건 · AI 활용법·GitHub 추천 통합' },
     { url: 'https://newrangx.github.io/ai-collab-dashboard/',
       from: '피클·제미나이·뮤즈 3안 비교 · 협업 진행·PM·전파',
       to: '협업 진행·PM·전파·이어하기 · 가로 진행바' },
@@ -76,9 +71,6 @@
     { url: 'https://newrangx.github.io/blog-preview/',
       from: '글반장 네이버 블로그 3편 · 본문 복사 · 예시 이미지 12장 저장',
       to: '글반장 운세·타로 2편 + 수학 놀이터 배포판 · 본문 복사·예시 이미지 28장 저장' },
-    { url: 'https://newrangx.github.io/insight-hub/',
-      from: 'AI·디자인·마케팅·국내 소식 · 벤치마킹 인사이트 20건 · AI 활용법·GitHub 추천 통합',
-      to: 'AI·디자인·마케팅·국내 소식 23건 · SNS 인기글 24건 · AI 활용법·GitHub 추천 통합' },
     { url: 'https://newrangx.github.io/banjang-bg-lab/',
       from: '글반장 2:3 배경 이미지 자체 생성 10장 · 상단 35% 여백 · 톤 기준·AI 팀 진행 보드',
       to: '글반장 2:3 배경 이미지 22장(1차 10·2차 12) · 핀터레스트형 스크롤 · 다중 태그·검색 · 상단 35% 여백' },
@@ -127,13 +119,6 @@
       name: 'AI 협업 현황',
       url: 'https://newrangx.github.io/ai-collab-dashboard/',
       desc: '협업 진행·PM·전파·이어하기 · 가로 진행바',
-      locked: false
-    },
-    {
-      id: 'insight',
-      name: '오늘의 인사이트',
-      url: 'https://newrangx.github.io/insight-hub/',
-      desc: 'AI·디자인·마케팅·국내 소식 23건 · SNS 인기글 33건 · AI 활용법·GitHub 추천 통합',
       locked: false
     },
     {
@@ -587,7 +572,6 @@
     ops: '<path d="M4 19V11"/><path d="M10 19V6"/><path d="M16 19v-5"/><path d="M21 19H3"/>',
     marketinsight: '<path d="M4 17.5 9.5 12l3.5 3.5L20 8"/><path d="M15.5 8H20v4.5"/>',
     jobagent: '<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3.5 13h17"/>',
-    insight: '<path d="M12 3.5a5.5 5.5 0 0 0-3.2 10v1.9h6.4v-1.9A5.5 5.5 0 0 0 12 3.5Z"/><path d="M10 18.8h4"/>',
     bookmark: '<path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/>',
     gbhome: '<path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/>',
     homes: '<path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/><path d="M8 10.5h8"/>',
@@ -622,7 +606,7 @@
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
   const ICON_TONE = {
     ops: 'sand', marketinsight: 'sage', jobagent: 'mist', hanwha: 'sage', aicollab: 'lilac',
-    insight: 'sky', bookmark: 'rose', gbhome: 'sage', homes: 'sand', routine: 'mist',
+    bookmark: 'rose', gbhome: 'sage', homes: 'sand', routine: 'mist',
     newr: 'sand', drivehub: 'sky', quotecurator: 'lilac',
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', badgeinsight: 'sky',
@@ -644,7 +628,6 @@
     'https://newrangx.github.io/job-agent-dashboard/': ['newrangx/job-agent-dashboard', ''],
     'https://newrangx.github.io/hanwha-interview.html': ['newrangx/newrangx.github.io', 'hanwha-interview.html'],
     'https://newrangx.github.io/ai-collab-dashboard/': ['newrangx/ai-collab-dashboard', ''],
-    'https://newrangx.github.io/insight-hub/': ['newrangx/insight-hub', ''],
     'https://newrangx.github.io/morning-briefing-dashboard/': ['newrangx/morning-briefing-dashboard', ''],
     'https://newrangx.github.io/bookmark-dashboard/': ['newrangx/bookmark-dashboard', ''],
     'https://newrangx.github.io/geulbanjang-home/': ['newrangx/geulbanjang-home', ''],
@@ -680,7 +663,6 @@
     'https://newrangx.github.io/job-agent-dashboard/': '2026-12-22T09:10:29+09:00',
     'https://newrangx.github.io/hanwha-interview.html': '2026-12-21T11:27:23+09:00',
     'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-19T23:03:53+09:00',
-    'https://newrangx.github.io/insight-hub/': '2026-12-25T21:15:55+09:00',
     'https://newrangx.github.io/morning-briefing-dashboard/': '2026-12-18T22:34:14+09:00',
     'https://newrangx.github.io/bookmark-dashboard/': '2026-12-16T23:27:53+09:00',
     'https://newrangx.github.io/geulbanjang-home/': '2026-12-12T22:50:44+09:00',
@@ -1568,9 +1550,6 @@
     'https://newrangx.github.io/job-agent-dashboard/': [
       { label: '진행 상황', url: 'https://newrangx.github.io/job-agent-dashboard/status.html', name: '취업 에이전트 — 지원 진행상황' },
       { label: '지과장 안', url: 'https://newrangx.github.io/job-agent-dashboard/gemini.html', name: '취업 에이전트 — 지과장 안' }
-    ],
-    'https://newrangx.github.io/insight-hub/': [
-      { label: 'AI 활용법', url: 'https://newrangx.github.io/insight-hub/#aiplaybook', name: '오늘의 인사이트 허브 — AI 활용법·GitHub 추천' }
     ],
     'https://newrangx.github.io/link-bio/': [
       { label: '3안 비교', url: 'https://newrangx.github.io/link-bio/compare.html', name: '뉴랑 링크 — 3안 비교' },

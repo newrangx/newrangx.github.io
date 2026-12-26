@@ -21,7 +21,6 @@
 | 취업 에이전트 | https://newrangx.github.io/job-agent-dashboard/ |
 | 한화시스템 면접 대비 | https://newrangx.github.io/hanwha-interview.html |
 | AI 협업 현황 | https://newrangx.github.io/ai-collab-dashboard/ |
-| 오늘의 인사이트 | https://newrangx.github.io/insight-hub/ |
 | 아침 브리핑 대시보드 | https://newrangx.github.io/morning-briefing-dashboard/ |
 | 북마크 | https://newrangx.github.io/bookmark-dashboard/ |
 | 홈페이지 (묶음 카드) | https://newr.kr/ · https://newrangx.github.io/newr-redesign/ · https://newrangx.github.io/geulbanjang-home/ |
@@ -46,7 +45,7 @@
 ## 카드 이름 변경 · 묶음 카드 시트 (2026-12-24)
 - 모든 사이트 카드(일반·묶음 카드 모두)의 `⋯` → **이름 변경**으로 제목을 직접 바꿉니다. 저장하면 `localStorage`(`newrang-hub-v1`)와 `dsync` `hub/layout`에 즉시 반영되어 새로고침·다른 기기에서도 유지됩니다.
 - 빈 제목은 저장되지 않고, **기본값으로**를 누르면 `DEFAULT_SITES`의 원래 이름으로 돌아갑니다(사용자 추가 카드는 처음 이름).
-- 기본 제목 변경은 `DEFAULT_SITES`와 `RENAMED`(마이그레이션)에 함께 넣습니다: `북마크 보드` → `북마크`, `오늘의 인사이트 허브` → `오늘의 인사이트`(2026-12-24).
+- 기본 제목 변경은 `DEFAULT_SITES`와 `RENAMED`(마이그레이션)에 함께 넣습니다: `북마크 보드` → `북마크`(2026-12-24).
 
 ## 완료·접기 · 숨기기 · 삭제 (2026-12-22)
 - 일반 사이트 카드와 상단 우선 처리 항목 모두에서 `⋯` 버튼을 누르면 **항목 관리** 창이 열립니다.
