@@ -57,7 +57,6 @@ main{max-width:1100px;margin:0 auto;padding:0 0 20px}
 .card.fbcard{width:min(92vw,720px)}
 .shot{display:block;width:100%;padding:0;background:#0d1210;line-height:0;position:relative}
 .shot img{display:block;width:100%;height:auto}
-.shot .zoom{position:absolute;right:10px;top:10px;background:rgba(10,14,12,.72);color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;backdrop-filter:blur(4px)}
 .meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
 .meta .top{display:flex;align-items:center;gap:8px}
 .meta .no{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:3px 7px;flex:none}
@@ -187,7 +186,7 @@ main{max-width:1100px;margin:0 auto;padding:0 0 20px}
     var cls = 'card' + (it.grp==='story' ? ' story' : '') + (it.grp==='fb' ? ' fbcard' : '');
     return '<article class="'+cls+'">'
       + '<button class="shot" type="button" data-open="'+idx+'" aria-label="'+it.no+' '+it.title+' 크게 보기">'
-      + '<img src="'+it.img+'" alt="'+it.no+' '+it.title+'" loading="lazy" decoding="async"><span class="zoom">크게 보기</span></button>'
+      + '<img src="'+it.img+'" alt="'+it.no+' '+it.title+'" loading="lazy" decoding="async"></button>'
       + '<div class="meta"><div class="top"><span class="no">'+it.no+'</span><h2>'+it.title+'</h2></div>'
       + '<p class="cap">'+it.cap+'</p><p class="spec">'+it.spec+' · PNG</p>'
       + '<div class="acts"><a class="btn" href="'+it.img+'" download="'+it.dl+'">PNG 다운로드</a>'
