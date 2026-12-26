@@ -554,6 +554,59 @@ body.ovon .shot .gline{display:block}
   .ev svg{width:11px; height:11px; flex-basis:11px}
 }
 
+
+/* ── v5: 슬림 상단 컨트롤 바 · 접이식 안내/필터 · 정렬 확장 (이미지 우선) ── */
+.top-in{padding:9px 20px}
+.cumline{padding:4px 2px 2px}
+.tabs{margin:0}
+.ctrlbar{position:sticky; top:var(--topH); z-index:26; background:var(--bg); border-bottom:1px solid var(--line); padding:6px 0}
+.ctrl-row{display:flex; align-items:center; gap:6px; min-width:0}
+.ctrl-row .sbox{flex:1 1 220px; min-width:0}
+.ctrl-row .sbox input{height:38px; font-size:14px; border-radius:10px; padding:0 36px 0 35px}
+.ctrl-row .sbox .sicon{left:11px; font-size:16px}
+.ctrl-row .sbox .clr{width:30px; height:30px}
+.sorts{flex:0 0 auto; height:38px; max-width:168px; padding:0 26px 0 10px; border:1px solid var(--line-strong); border-radius:10px; background-color:var(--surface); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236B7684' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 9px center; background-size:10px 6px; font-size:12.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em; appearance:none; -webkit-appearance:none; cursor:pointer}
+.sorts:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.ctrl-row .chip{height:36px; padding:0 11px; font-size:12.5px}
+.ctrl-row .shuf{width:36px; padding:0; justify-content:center; font-size:16px; line-height:1; font-weight:700}
+.ctrl-row .shuf.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong)}
+.only-mob{display:none}
+.drawer{padding:2px 0 0; border-top:1px solid var(--line); margin-top:6px}
+.drawer .chiprow{padding:5px 0 1px}
+.drawer-tools{display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:7px 0 2px}
+.drawer-tools .chip{height:32px; padding:0 10px; font-size:12px}
+.drawer-tools .spacer{flex:1 1 auto}
+.drawer .panel{margin:8px 0 0}
+.infofold{padding:0 0 6px; border-top:1px solid var(--line); margin-top:6px}
+.infoeval{margin:2px 0 0; font-size:11.5px; color:var(--ink-3); line-height:1.55}
+.sortnote{margin:4px 0 0; font-size:11.5px; color:var(--ink-2); line-height:1.55}
+.sortnote b{color:var(--ink); font-weight:700}
+.infohelp{margin:5px 0 0; font-size:11px; color:var(--ink-3); line-height:1.6}
+.infohelp b{color:var(--ink-2); font-weight:700}
+.ghead{padding:9px 2px 8px}
+.ghead h2{font-size:14.5px}
+.ghead .gsub{font-size:11.5px; font-variant-numeric:tabular-nums}
+.ghead .gsub b{color:var(--ink); font-weight:800}
+@media (max-width:760px){
+  .top-in{padding:8px 13px}
+  .tabs button{height:37px; padding:0 11px; font-size:13.5px}
+  .ctrlbar{padding:5px 0}
+  .ctrl-row{gap:5px}
+  .ctrl-row .sbox{display:none}
+  .ctrlbar.search-open .ctrl-row{flex-wrap:wrap; row-gap:5px}
+  .ctrlbar.search-open .sbox{display:block; flex:1 1 100%; order:-1}
+  .only-mob{display:inline-flex}
+  .ctrl-row .chip{height:34px; padding:0 10px; font-size:12.5px}
+  .ctrl-row .shuf{width:34px; padding:0}
+  .ctrl-row .sbox input{height:38px; font-size:15px}
+  .sorts{flex:1 1 auto; min-width:0; height:34px; max-width:none; padding:0 24px 0 9px; font-size:12.5px; background-position:right 8px center}
+  .drawer .chiprow .chip{height:34px; font-size:12.5px}
+  .ghead{padding:6px 2px 5px}
+  .ghead h2{font-size:12.5px; gap:5px}
+  .ghead h2 .ic{font-size:12px}
+  .ghead .gsub{font-size:10.5px}
+}
+
 </style>
 </head>
 <body>
@@ -578,7 +631,6 @@ body.ovon .shot .gline{display:block}
 </header>
 
 <main class="wrap">
-  <div class="cumline" id="cumLine">불러오는 중…</div>
 
   <nav class="tabs" role="tablist" aria-label="화면 전환">
     <button type="button" role="tab" data-tab="gallery" class="on" aria-selected="true">갤러리 <span class="tn" id="tabCount">92</span></button>
@@ -589,43 +641,62 @@ body.ovon .shot .gline{display:block}
   <!-- ══════════ 갤러리 탭 ══════════ -->
   <section id="pane-gallery" class="tabpane" role="tabpanel" aria-label="갤러리">
 
-    <div class="searchbar" id="searchbar">
-      <div class="sbox">
-        <span class="sicon" aria-hidden="true">⌕</span>
-        <input id="q" type="search" autocomplete="off" placeholder="검색 — 밤 능선, 놀이터, 빗방울, 뒷모습, 실사대량, 5차 …" aria-label="이미지 검색">
-        <button id="qClear" class="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    <div class="ctrlbar" id="ctrlbar">
+      <div class="ctrl-row">
+        <button id="searchBtn" class="chip only-mob" type="button" aria-label="검색" aria-expanded="false" aria-controls="sbox" title="검색">⌕</button>
+        <div class="sbox" id="sbox">
+          <span class="sicon" aria-hidden="true">⌕</span>
+          <input id="q" type="search" autocomplete="off" placeholder="검색 — 밤 능선, 놀이터, 빗방울, 뒷모습, 실사대량, 5차 …" aria-label="이미지 검색">
+          <button id="qClear" class="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        </div>
+        <select id="sortSel" class="sorts" aria-label="정렬">
+          <option value="rec">추천순</option>
+          <option value="new">최신 만든 순</option>
+          <option value="old">오래된 만든 순</option>
+          <option value="no">번호순 ↑</option>
+          <option value="nod">번호순 ↓</option>
+          <option value="ai">제작 AI순</option>
+          <option value="dark">어두운 톤순</option>
+          <option value="bright">밝은 톤순</option>
+          <option value="rand">랜덤 섞기</option>
+        </select>
+        <button id="shuffleBtn" class="chip shuf" type="button" aria-label="랜덤 섞기" title="랜덤 섞기 — 누를 때마다 새로 섞기">⤮</button>
+        <button id="filterBtn" class="chip" type="button" aria-expanded="false" aria-controls="drawer">필터 <span class="cnt" id="activeCount" hidden>0</span></button>
+        <button id="infoBtn" class="chip" type="button" aria-expanded="false" aria-controls="infoFold" title="누적 현황 · 정렬 기준 · 안내">안내</button>
       </div>
-      <span class="rescount" id="resCount"></span>
-      <button id="filterBtn" class="chip" type="button" aria-expanded="false" aria-controls="panel">필터 <span class="cnt" id="activeCount" hidden>0</span></button>
-      <button id="ovBtn" class="chip toggle" type="button" aria-pressed="false" title="상단 35%에 명언 텍스트를 얹어 여백 적합성 확인">텍스트 오버레이</button>
-      <button id="resetBtn" class="chip ghost" type="button" hidden>초기화</button>
-    </div>
 
-    <div class="chiprow" id="batchChips" role="group" aria-label="배치 필터"></div>
-    <div class="chiprow evfilter" id="evChips" role="group" aria-label="상태 카테고리 필터"></div>
-    <div class="chiprow evfilter" id="rvChips" role="group" aria-label="확인 상태 교차 필터" hidden></div>
-    <div class="chiprow" style="padding-top:2px">
-      <span class="slead">정렬</span>
-      <span class="sortseg" id="sortSeg" role="group" aria-label="정렬">
-        <button type="button" data-sort="rec" class="on">추천순</button>
-        <button type="button" data-sort="no">번호순</button>
-      </span>
-      <span class="gsub" id="evalMini" style="font-size:11.5px;color:var(--ink-3);padding-left:4px"></span>
-    </div>
+      <div class="drawer" id="drawer" hidden>
+        <div class="chiprow" id="batchChips" role="group" aria-label="배치 필터"></div>
+        <div class="chiprow evfilter" id="evChips" role="group" aria-label="상태 카테고리 필터"></div>
+        <div class="chiprow evfilter" id="rvChips" role="group" aria-label="확인 상태 교차 필터" hidden></div>
+        <div class="drawer-tools">
+          <button id="panelBtn" class="chip" type="button" aria-expanded="false" aria-controls="panel">태그 · AI · 차수 상세 ▾</button>
+          <button id="ovBtn" class="chip toggle" type="button" aria-pressed="false" title="상단 35%에 명언 텍스트를 얹어 여백 적합성 확인">텍스트 오버레이</button>
+          <span class="spacer"></span>
+          <button id="resetBtn" class="chip ghost" type="button" hidden>초기화</button>
+        </div>
+        <section class="panel" id="panel" aria-label="태그·조건 필터" hidden>
+          <div id="tagFilters"></div>
+          <div class="frow"><span class="flabel">AI</span><div class="fchips" id="aiFilter"></div></div>
+          <div class="frow"><span class="flabel">차수</span><div class="fchips" id="roundFilter"></div></div>
+          <div class="frow"><span class="flabel">검토</span><div class="fchips" id="statFilter"></div></div>
+          <div class="frow"><span class="flabel">태그 조건</span><div class="fchips"><span class="fmode" id="modeSeg" role="group" aria-label="태그 조건"><button type="button" data-mode="and" class="on">모두 포함 (AND)</button><button type="button" data-mode="or">하나라도 (OR)</button></span></div></div>
+          <p class="fnote">태그를 여러 개 고르면 <b>모두 포함</b>이 기본입니다. 카드의 <b>태그 · 설명</b>을 펼쳐 태그를 눌러도 바로 걸러집니다.</p>
+        </section>
+      </div>
 
-    <section class="panel" id="panel" aria-label="태그·조건 필터" hidden>
-      <div id="tagFilters"></div>
-      <div class="frow"><span class="flabel">AI</span><div class="fchips" id="aiFilter"></div></div>
-      <div class="frow"><span class="flabel">차수</span><div class="fchips" id="roundFilter"></div></div>
-      <div class="frow"><span class="flabel">검토</span><div class="fchips" id="statFilter"></div></div>
-      <div class="frow"><span class="flabel">태그 조건</span><div class="fchips"><span class="fmode" id="modeSeg" role="group" aria-label="태그 조건"><button type="button" data-mode="and" class="on">모두 포함 (AND)</button><button type="button" data-mode="or">하나라도 (OR)</button></span></div></div>
-      <p class="fnote">태그를 여러 개 고르면 <b>모두 포함</b>이 기본입니다. 카드의 <b>태그 · 설명</b>을 펼쳐 태그를 눌러도 바로 걸러집니다.</p>
-    </section>
+      <div class="infofold" id="infoFold" hidden>
+        <div class="cumline" id="cumLine">불러오는 중…</div>
+        <p class="infoeval" id="evalMini"></p>
+        <p class="sortnote" id="sortNote"></p>
+        <p class="infohelp">카드 좌상단 <b>번호 · 제작 AI</b>(제미나이·뮤즈·피클) · 우상단 <b>차수</b> · 이미지 클릭 = 크게 보기 · 액션 <b>♥</b> 좋아요 · <b>✓</b> 확인 완료 · <b>눈사선</b> 숨기기 · <b>방향 안 맞음</b> · <b>↓</b> 원본 다운로드</p>
+      </div>
+    </div>
 
     <section id="gallerySec">
       <div class="ghead">
         <h2><span class="ic">◉</span><span id="gHeadTitle">신규 실사</span></h2>
-        <span class="gsub" id="gSub"></span>
+        <span class="gsub" id="resCount"></span>
       </div>
       <div class="grid" id="grid"></div>
       <div class="empty" id="empty" hidden>
@@ -673,7 +744,7 @@ body.ovon .shot .gline{display:block}
       <div id="noteList" class="note-list"></div>
     </section>
 
-    <p class="foot-note">글반장 배경 이미지 v3 · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브<br>평가(좋아요·숨기기·방향 안 맞음)와 확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
+    <p class="foot-note">글반장 배경 이미지 v5 · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브<br>평가(좋아요·숨기기·방향 안 맞음)와 확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
   </section>
 
   <!-- ══════════ 알고리즘 · 프롬프트 탭 ══════════ -->
@@ -1305,7 +1376,8 @@ function clearEval(id){
 
 /* ───────────────────────── 3. 필터 상태 ───────────────────────── */
 var ui = { q:'', tags:[], mode:'and', ai:'all', round:'all', status:'all', ov:false, guide:true, zoom:null, panelOpen:false, showCat:{},
-           batch:'newPhoto', cat:'unrev', rv:'all', sort:'rec', tab:'gallery' };
+           batch:'newPhoto', cat:'unrev', rv:'all', sort:'rec', tab:'gallery',
+           drawerOpen:false, infoOpen:false, searchOpen:false, randOrder:null };
 
 function cstate(id){
   var c = state.cards[id] || {};
@@ -1457,7 +1529,30 @@ function visibleList(){
 function sortedList(list){
   var W = computeWeights(); W_CUR = W;
   var arr = list.slice();
-  if(ui.sort === 'no'){ arr.sort(function(a,b){ return a.no - b.no; }); return arr; }
+  var s = ui.sort;
+  if(s === 'no'){ arr.sort(function(a,b){ return a.no - b.no; }); return arr; }
+  if(s === 'nod'){ arr.sort(function(a,b){ return b.no - a.no; }); return arr; }
+  if(s === 'new'){ arr.sort(function(a,b){ return cmpMadeAsc(b, a); }); return arr; }
+  if(s === 'old'){ arr.sort(function(a,b){ return cmpMadeAsc(a, b); }); return arr; }
+  if(s === 'ai'){
+    arr.sort(function(a,b){
+      var x = AI_SORT[a.ai], y = AI_SORT[b.ai];
+      if(x === undefined) x = 9; if(y === undefined) y = 9;
+      return (x - y) || (a.no - b.no);
+    });
+    return arr;
+  }
+  if(s === 'dark'){ arr.sort(function(a,b){ return (a.measured_full_lum - b.measured_full_lum) || (a.no - b.no); }); return arr; }
+  if(s === 'bright'){ arr.sort(function(a,b){ return (b.measured_full_lum - a.measured_full_lum) || (a.no - b.no); }); return arr; }
+  if(s === 'rand'){
+    var pos = {}; (ui.randOrder || []).forEach(function(id, i){ pos[id] = i; });
+    arr.sort(function(a,b){
+      var pa = Object.prototype.hasOwnProperty.call(pos, a.id) ? pos[a.id] : 1e6 + a.no;
+      var pb = Object.prototype.hasOwnProperty.call(pos, b.id) ? pos[b.id] : 1e6 + b.no;
+      return pa - pb;
+    });
+    return arr;
+  }
   arr.forEach(function(it){ it._score = recScore(it, W); });
   arr.sort(function(a,b){
     if(Math.abs(b._score - a._score) > 0.05) return b._score - a._score;
@@ -1467,6 +1562,115 @@ function sortedList(list){
 }
 function anyFilter(){
   return !!(ui.q.trim() || ui.tags.length || ui.ai !== 'all' || ui.round !== 'all' || ui.status !== 'all' || ui.batch !== 'newPhoto' || ui.cat !== 'unrev' || ui.rv !== 'all');
+}
+
+/* ───────────── v5: 정렬 확장 · 만들어진 날짜 · 접기(드로어/안내) 상태 ───────────── */
+var UIKEY = 'banjang-bg-lab-ui-v1';
+var SORT_LABEL = { rec:'추천순', new:'최신 만든 순', old:'오래된 만든 순', no:'번호순 ↑', nod:'번호순 ↓', ai:'제작 AI순', dark:'어두운 톤순', bright:'밝은 톤순', rand:'랜덤 섞기' };
+var AI_SORT = { '지과장':0, '뮤대리':1, '피클':2 };
+function loadPrefs(){
+  try{ var o = JSON.parse(localStorage.getItem(UIKEY) || 'null'); if(o && typeof o === 'object') return o; }catch(e){}
+  return {};
+}
+function savePrefs(){
+  try{ localStorage.setItem(UIKEY, JSON.stringify({ sort: ui.sort, rand: ui.randOrder || null, drawer: !!ui.drawerOpen, info: !!ui.infoOpen, panel: !!ui.panelOpen })); }catch(e){}
+}
+function dateOfFile(f){ var m = String(f || '').match(/(\d{4}-\d{2}-\d{2})/); return m ? m[1] : ''; }
+function madeInfo(it){
+  if(it.createdAt || it.addedAt || it.date){ return { date: String(it.createdAt || it.addedAt || it.date), src:'timestamp' }; }
+  var fd = dateOfFile(it.file);
+  if(fd) return { date: fd, src:'file' };
+  return { date: String(it.added || ''), src:'added' };
+}
+function madeStats(){
+  var c = { file:0, added:0, timestamp:0 };
+  ITEMS.forEach(function(it){ if(it._madeSrc && c[it._madeSrc] !== undefined) c[it._madeSrc]++; });
+  return c;
+}
+function cmpMadeAsc(a, b){
+  var ka = a._made || '', kb = b._made || '';
+  if(ka !== kb) return ka < kb ? -1 : 1;
+  return a.no - b.no;
+}
+function aiCountText(){
+  var by = {}; ITEMS.forEach(function(it){ by[it.ai] = (by[it.ai] || 0) + 1; });
+  return ['지과장','뮤대리','피클'].filter(function(k){ return by[k]; }).map(function(k){ return creatorLabel(k) + ' ' + by[k]; }).join(' → ');
+}
+function sortNoteText(){
+  var s = ui.sort, min = '', max = '';
+  if(ITEMS.length){
+    var lums = ITEMS.map(function(it){ return Number(it.measured_full_lum) || 0; });
+    min = Math.min.apply(null, lums).toFixed(3); max = Math.max.apply(null, lums).toFixed(3);
+  }
+  if(s === 'rec') return '추천순 — 6축 가중치(취향 학습 + 원본 DNA 사전값) 점수 높은 순 · 동점은 배치·톤 균형 순';
+  if(s === 'new' || s === 'old'){
+    var st = madeStats();
+    var ds = ITEMS.map(function(it){ return String(it._made || '').slice(0, 10); }).filter(Boolean).sort();
+    var range = ds.length ? (ds[0] + ' ~ ' + ds[ds.length - 1]) : '';
+    var how = '파일명 제작일 ' + st.file + '장' + (st.timestamp ? ' · 타임스탬프 ' + st.timestamp + '장' : '') + (st.added ? ' · 날짜 없어 추가일 ' + st.added + '장' : '');
+    return (s === 'new' ? '최신 만든 순' : '오래된 만든 순') + ' — 제작일(' + how + ') ' + (s === 'new' ? '내림차순' : '오름차순') + ' → 같은 날은 번호 ' + (s === 'new' ? '역순' : '순') + (range ? ' · ' + range : '') + ' · 시:분 생성 시각은 이미지 데이터에 없음';
+  }
+  if(s === 'no') return '번호순 ↑ — 01 → ' + no2(ITEMS.length) + ' (아카이브 번호 오름차순)';
+  if(s === 'nod') return '번호순 ↓ — ' + no2(ITEMS.length) + ' → 01 (아카이브 번호 내림차순)';
+  if(s === 'ai') return '제작 AI순 — ' + aiCountText() + ' → 같은 AI 안은 번호순';
+  if(s === 'dark') return '어두운 톤순 — 실측 평균 휘도(measured_full_lum) 낮은 순' + (min ? ' · ' + min + ' ~ ' + max : '');
+  if(s === 'bright') return '밝은 톤순 — 실측 평균 휘도(measured_full_lum) 높은 순' + (max ? ' · ' + max + ' ~ ' + min : '');
+  if(s === 'rand') return '랜덤 섞기 — ⤮ 버튼을 누를 때마다 새로 섞기 · 랜덤 순서는 이 기기에 기억';
+  return '';
+}
+function syncSortUI(){
+  var sel = $('sortSel'); if(sel && sel.value !== ui.sort) sel.value = ui.sort;
+  var sb = $('shuffleBtn'); if(sb) sb.classList.toggle('on', ui.sort === 'rand');
+  var sn = $('sortNote'); if(sn) sn.textContent = sortNoteText();
+}
+function doShuffle(){
+  if(!ITEMS.length) return;
+  var ids = ITEMS.map(function(it){ return it.id; });
+  for(var k = 0; k < 3; k++){
+    for(var i = ids.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = ids[i]; ids[i] = ids[j]; ids[j] = t;
+    }
+    if(ids.length < 2 || JSON.stringify(ids) !== JSON.stringify(ui.randOrder || [])) break;
+  }
+  ui.randOrder = ids; ui.sort = 'rand';
+  savePrefs(); syncSortUI(); renderEvalChips(); renderGallery();
+  toast('랜덤 섞기 — ' + ids.length + '장 새 순서');
+}
+function setDrawer(open, save){
+  ui.drawerOpen = !!open;
+  $('drawer').hidden = !ui.drawerOpen;
+  $('filterBtn').setAttribute('aria-expanded', ui.drawerOpen ? 'true' : 'false');
+  $('filterBtn').classList.toggle('on', ui.drawerOpen);
+  if(save !== false) savePrefs();
+}
+function setInfo(open, save){
+  ui.infoOpen = !!open;
+  $('infoFold').hidden = !ui.infoOpen;
+  $('infoBtn').setAttribute('aria-expanded', ui.infoOpen ? 'true' : 'false');
+  $('infoBtn').classList.toggle('on', ui.infoOpen);
+  if(save !== false) savePrefs();
+}
+function setPanel(open, save){
+  ui.panelOpen = !!open;
+  $('panel').hidden = !ui.panelOpen;
+  $('panelBtn').setAttribute('aria-expanded', ui.panelOpen ? 'true' : 'false');
+  $('panelBtn').classList.toggle('on', ui.panelOpen);
+  if(save !== false) savePrefs();
+}
+function setSearch(open){
+  ui.searchOpen = !!open;
+  $('ctrlbar').classList.toggle('search-open', ui.searchOpen);
+  $('searchBtn').setAttribute('aria-expanded', ui.searchOpen ? 'true' : 'false');
+  if(ui.searchOpen){ try{ $('q').focus(); }catch(e){} }
+}
+function applyPrefs(){
+  var p = loadPrefs();
+  if(p.sort && SORT_LABEL[p.sort]) ui.sort = p.sort;
+  if(Array.isArray(p.rand)) ui.randOrder = p.rand;
+  if(ui.sort === 'rand' && !ui.randOrder) ui.sort = 'rec';
+  setDrawer(!!p.drawer, false); setInfo(!!p.info, false); setPanel(!!p.panel, false);
+  syncSortUI();
 }
 
 /* ───────────────────────── 5. 렌더 ───────────────────────── */
@@ -1540,26 +1744,24 @@ function renderEvalChips(){
   } else {
     rvRow.hidden = true; rvRow.innerHTML = '';
   }
-  var seg = $('sortSeg').querySelectorAll('button');
-  for(var i=0;i<seg.length;i++) seg[i].classList.toggle('on', seg[i].getAttribute('data-sort') === ui.sort);
+  syncSortUI();
   $('evalMini').textContent = (c.total || c.reviewed)
     ? ('평가 '+c.total+'건 · 좋아요 '+c.like+' · 숨기기 '+c.hide+' · 불일치 '+c.mismatch+' · 확인 완료 '+c.done)
     : '평가 0건 — 원본 DNA 가중치로 추천';
 }
 function renderCounts(list){
-  var n = ui.tags.length + (ui.ai!=='all'?1:0) + (ui.round!=='all'?1:0) + (ui.status!=='all'?1:0);
+  var n = ui.tags.length + (ui.ai!=='all'?1:0) + (ui.round!=='all'?1:0) + (ui.status!=='all'?1:0)
+        + (ui.batch!=='newPhoto'?1:0) + (ui.cat!=='unrev'?1:0) + (ui.rv!=='all'?1:0);
   $('resCount').innerHTML = '전체 ' + ITEMS.length + '장 중 <b>' + list.length + '</b>장';
-  $('gSub').textContent = (ui.sort === 'rec' ? '추천순' : '번호순') + ' — 조건 적용 ' + list.length + '장';
   var ac = $('activeCount'); ac.hidden = !n; ac.textContent = n;
   $('resetBtn').hidden = !anyFilter();
   $('qClear').hidden = !ui.q;
-  $('filterBtn').setAttribute('aria-expanded', ui.panelOpen ? 'true' : 'false');
-  $('filterBtn').classList.toggle('on', ui.panelOpen);
+  if($('searchBtn')) $('searchBtn').classList.toggle('on', !!ui.q);
   $('ovBtn').classList.toggle('on', ui.ov);
   $('ovBtn').setAttribute('aria-pressed', ui.ov ? 'true' : 'false');
   document.body.classList.toggle('ovon', ui.ov);
-  $('panel').hidden = !ui.panelOpen;
   $('gHeadTitle').textContent = ui.batch === 'newPhoto' ? ('신규 실사 ' + list.length) : ui.batch === 'all' ? '전체 이미지' : batchLabel(ui.batch);
+  syncSortUI();
 }
 function renderFilters(){
   var counts = {};
@@ -1917,11 +2119,22 @@ $('q').addEventListener('input', function(){
   qTimer = setTimeout(function(){ ui.q = v; renderGallery(); }, 90);
 });
 $('qClear').addEventListener('click', function(){ $('q').value = ''; ui.q = ''; renderGallery(); $('q').focus(); });
-$('filterBtn').addEventListener('click', function(){ ui.panelOpen = !ui.panelOpen; renderCounts(sortedList(visibleList())); });
+$('filterBtn').addEventListener('click', function(){ setDrawer(!ui.drawerOpen); });
+$('panelBtn').addEventListener('click', function(){ setPanel(!ui.panelOpen); });
+$('infoBtn').addEventListener('click', function(){ setInfo(!ui.infoOpen); });
+$('searchBtn').addEventListener('click', function(){ setSearch(!ui.searchOpen); });
+$('sortSel').addEventListener('change', function(){
+  var v = this.value;
+  if(v === 'rand'){ doShuffle(); return; }
+  ui.sort = SORT_LABEL[v] ? v : 'rec'; savePrefs(); renderEvalChips(); renderGallery();
+  toast('정렬: ' + SORT_LABEL[ui.sort]);
+});
+$('shuffleBtn').addEventListener('click', doShuffle);
 $('ovBtn').addEventListener('click', function(){ ui.ov = !ui.ov; renderCounts(sortedList(visibleList())); syncModal(); toast(ui.ov ? '텍스트 오버레이 미리보기 켬' : '텍스트 오버레이 미리보기 끔'); });
 function resetAll(){
-  ui.q = ''; ui.tags = []; ui.ai = 'all'; ui.round = 'all'; ui.status = 'all'; ui.batch = 'newPhoto'; ui.cat = 'unrev'; ui.rv = 'all'; ui.sort = 'rec';
+  ui.q = ''; ui.tags = []; ui.ai = 'all'; ui.round = 'all'; ui.status = 'all'; ui.batch = 'newPhoto'; ui.cat = 'unrev'; ui.rv = 'all'; ui.sort = 'rec'; ui.randOrder = null;
   $('q').value = '';
+  setSearch(false); savePrefs();
   renderBatchChips(); renderFilters(); renderEvalChips(); renderGallery();
 }
 $('resetBtn').addEventListener('click', resetAll);
@@ -1939,10 +2152,6 @@ $('evChips').addEventListener('click', function(e){
 $('rvChips').addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('[data-rv]') : null; if(!b) return;
   ui.rv = b.getAttribute('data-rv'); renderEvalChips(); renderGallery();
-});
-$('sortSeg').addEventListener('click', function(e){
-  var b = e.target.closest ? e.target.closest('[data-sort]') : null; if(!b) return;
-  ui.sort = b.getAttribute('data-sort'); renderEvalChips(); renderGallery();
 });
 $('panel').addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('button') : null; if(!b) return;
@@ -2503,7 +2712,7 @@ function buildBalancedRank(){
 }
 
 function boot(){
-  setTopH(); initFocusDone(); renderTeam(); renderNotes(); updateSync();
+  setTopH(); initFocusDone(); renderTeam(); renderNotes(); updateSync(); applyPrefs();
   try{ var t = localStorage.getItem(TABKEY); if(t === 'algo' || t === 'guide' || t === 'gallery') switchTab(t, true); }catch(e){}
   fetch('images.json', { cache:'no-store' }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(data){
     META = data;
@@ -2516,6 +2725,7 @@ function boot(){
     ITEMS.forEach(function(it){
       it._tags = flattenTags(it);
       it._score = 50; it._brank = 9999;
+      var mi = madeInfo(it); it._made = mi.date; it._madeSrc = mi.src;
       itemById[it.id] = it;
     });
     buildBalancedRank();
@@ -2523,6 +2733,7 @@ function boot(){
     setTopH();
     switchTab(ui.tab, true);
   }).catch(function(err){
+    setInfo(true, false);
     $('cumLine').textContent = '이미지 목록(images.json)을 불러오지 못했습니다. ' + (err && err.message ? err.message : '');
     $('grid').innerHTML = '<p class="loadmsg">images.json 을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>';
     if(window.console) console.warn('images.json load failed', err);
