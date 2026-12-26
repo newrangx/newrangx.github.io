@@ -1,20 +1,29 @@
 /* ============================================================
-   POP 글씨 스튜디오 — app.js
-   4탭: 제작·프롬프트 빌더 / 작업 회차 내역(13회차) / 품목·단가 견적표 / 스타일·출력 가이드
+   POP 글씨 스튜디오 — app.js (v2 · 2026-12-26)
+   4탭: 제작·프롬프트 작업대 / 작업 회차(목록·칸반·썸네일 보드 + 편집 드로어) / 단가·견적표(시장 벤치마킹·패키지·전환 카피) / 스타일·출력 가이드
+   상단: 컴팩트 KPI 요약 스트립
    저장: localStorage (popStudio.*) · 폰·PC 동기화 없음
+   BYOK: Gemini API 키는 이 브라우저 localStorage(popStudio.geminiKey)에만 저장, 서버 전송 없음
    ============================================================ */
 (function () {
   'use strict';
   var D = window.POP_DATA;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var LS = { theme: 'popStudio.theme', builder: 'popStudio.builder', rounds: 'popStudio.rounds', quote: 'popStudio.quote' };
+  var LS = {
+    theme: 'popStudio.theme', builder: 'popStudio.builder', rounds: 'popStudio.rounds',
+    quote: 'popStudio.quote', view: 'popStudio.roundView', genKey: 'popStudio.geminiKey'
+  };
+  var PRS_KEY = 'prs-gemini-key'; // 프롬프트 분석 스튜디오(prompt-reverse-studio)가 쓰는 키 — 읽기 전용으로만 본다
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+  function tail4(k) { return k && k.length >= 4 ? k.slice(-4) : ''; }
+  function stamp() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()); }
+  function stampDay() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()); }
 
   /* ---------- 토스트 ---------- */
   var toastTimer = null;
@@ -23,7 +32,7 @@
     t.textContent = msg;
     t.classList.add('on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 1900);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2100);
   }
 
   /* ---------- 복사 ---------- */
@@ -37,7 +46,7 @@
     return ok;
   }
   function copyText(text, okMsg) {
-    var done = function (ok) { showToast(ok ? (okMsg || '복사됨') : '복사에 실패했어요. 프롬프트를 직접 선택해 복사하세요.'); };
+    var done = function (ok) { showToast(ok ? (okMsg || '복사됨') : '복사에 실패했어요. 내용을 직접 선택해 복사하세요.'); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
     } else { done(legacyCopy(text)); }
@@ -62,290 +71,364 @@
     ['make', 'history', 'quote', 'guide'].forEach(function (n) {
       $('#tab-' + n).hidden = n !== name;
     });
-    if (name === 'make') fitPreviewScale();
     window.scrollTo(0, 0);
   }
   $$('.tab').forEach(function (b) {
     b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
   });
 
-  /* ============================================================
-     1. 제작 · 프롬프트 빌더
-     ============================================================ */
+  /* ---------- 상태 ---------- */
   var DEFAULT_BUILDER = {
-    stage: 'board9', pos: '1행 1열', phrase: '연희김치음식백화점',
-    mods: [], customMods: [], ill: [], customIlls: [],
-    style: { pop: true, outline: true, hi: true, sparkle: true, heart: true, white: true, rings: ['yellow', 'white'], palette: 'kimchi' }
+    preset: 'yeonhui', title: '연희김치 / 음식백화점', sub: '', badge: '',
+    icons: [], customIcons: [], bg: 'white', ratio: 'a4l', paletteId: '', sparkle: true, heart: true
   };
   var state = {
     builder: (function () {
       var s = lsGet(LS.builder, null) || {};
       var b = clone(DEFAULT_BUILDER);
-      Object.keys(b).forEach(function (k) { if (s[k] !== undefined && k !== 'style') b[k] = s[k]; });
-      if (s.style) Object.keys(b.style).forEach(function (k) { if (s.style[k] !== undefined) b.style[k] = s.style[k]; });
+      Object.keys(b).forEach(function (k) { if (s[k] !== undefined && s[k] !== null) b[k] = s[k]; });
+      if (!s.title && s.phrase) b.title = s.phrase; // v1 저장값 이전
+      if (!Array.isArray(b.icons)) b.icons = [];
+      if (!Array.isArray(b.customIcons)) b.customIcons = [];
       return b;
     })(),
     ai: 'gemini',
     rounds: [],
     filter: 'all',
+    roundView: 'list',
     query: '',
     quote: null,
-    dz: null
+    dz: null,
+    draggedRow: null
+  };
+  var AI_LABEL = { gemini: '제미나이', chatgpt: '챗GPT', muse: '뮤즈', pickle: '피클' };
+  var AI_NOTE = {
+    gemini: '제미나이 채팅에 그대로 붙여넣기 · 연희김치 샘플 2장을 참고 이미지로 함께 올리면 DNA가 더 잘 붙는다',
+    chatgpt: '챗GPT 이미지 생성용 · 들어갈 글자를 정확히 고정',
+    muse: '뮤즈(영문 이미지 모델)용 · 스타일 레퍼런스를 함께 주면 좋음',
+    pickle: '피클 이미지 생성용 · 규격과 스타일을 항목으로 나눠 지정'
   };
 
   function saveBuilder() { lsSet(LS.builder, state.builder); }
-  function getLines() { return state.builder.phrase.split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
-  function getPalette() {
-    var p = D.palettes.filter(function (x) { return x.id === state.builder.style.palette; })[0];
-    return p || D.palettes[0];
+  function curPreset() {
+    return D.presets.filter(function (p) { return p.id === state.builder.preset; })[0] || D.presets[0];
   }
-  function ringHex(id) { var r = D.ringColors.filter(function (c) { return c.id === id; })[0]; return r ? r.hex : '#FFD84D'; }
-  function ringName(id) { var r = D.ringColors.filter(function (c) { return c.id === id; })[0]; return r ? r.name : id; }
-  function stageObj(id) { return D.stages.filter(function (s) { return s.id === id; })[0] || D.stages[0]; }
+  function curRatio() {
+    return D.ratios.filter(function (r) { return r.id === state.builder.ratio; })[0] || D.ratios[0];
+  }
+  function getLines() {
+    return String(state.builder.title || '').split(/[\n\/]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function getPalette() {
+    var preset = curPreset();
+    var base = preset.palette;
+    if (state.builder.paletteId) {
+      var p = D.palettes.filter(function (x) { return x.id === state.builder.paletteId; })[0];
+      if (p) return { main: p.main, sub: p.sub, hi: p.hi, ink: p.ink || base.ink, ring: base.ring, badge: base.badge, bg: base.bg };
+    }
+    return base;
+  }
+  function iconsOf() {
+    return state.builder.icons.map(function (label) {
+      var chip = D.iconChips.filter(function (c) { return c.label === label; })[0];
+      return { label: label, emoji: chip ? chip.emoji : '✏️' };
+    });
+  }
+  function charCount(s) { return String(s || '').replace(/\s+/g, '').length; }
 
-  /* ---------- 단계 카드 ---------- */
-  function renderStages() {
-    var g = $('#stageGrid');
-    g.innerHTML = D.stages.map(function (s) {
-      return '<button type="button" class="stage-card" data-stage="' + s.id + '" aria-pressed="' + (state.builder.stage === s.id) + '">' +
-        '<span class="s-no">' + s.no + '</span>' +
-        '<span class="s-name">' + esc(s.name) + '</span>' +
-        '<span class="s-desc">' + esc(s.desc) + '</span>' +
-        '<span class="s-res">실측 ' + esc(s.res) + '</span>' +
+  /* ============================================================
+     상단 KPI 요약 스트립
+     ============================================================ */
+  function updateKpi() {
+    var rs = state.rounds || [];
+    var cnt = { '시안': 0, '컨펌': 0, '완료': 0 };
+    rs.forEach(function (r) { cnt[r.status] = (cnt[r.status] || 0) + 1; });
+    $('#kpiRounds').textContent = rs.length + '회차';
+    $('#kpiRoundsSub').textContent = '상호 ' + rs.filter(function (r) { return r.kind === '상호'; }).length + ' · 품목 ' + rs.filter(function (r) { return r.kind === '품목'; }).length;
+    $('#kpiStatus').textContent = '시안 ' + cnt['시안'] + ' · 컨펌 ' + cnt['컨펌'] + ' · 완료 ' + cnt['완료'];
+    $('#kpiStatusSub').textContent = '납품 칸반에서 변경';
+
+    var q = state.quote;
+    if (!q || !Array.isArray(q.rows)) { $('#kpiPrice').textContent = '미입력'; $('#kpiPriceSub').textContent = ''; return; }
+    var filled = q.rows.filter(function (r) { return r.unitPrice !== '' && r.unitPrice != null && !isNaN(parseFloat(r.unitPrice)); });
+    if (!filled.length) {
+      $('#kpiPrice').textContent = '미입력';
+      $('#kpiPriceSub').textContent = '품목 0/' + q.rows.length + ' 단가 입력 · 금액 미확정';
+    } else {
+      var supply = 0;
+      q.rows.forEach(function (r) { var a = rowAmount(r); if (a != null) supply += a; });
+      $('#kpiPrice').textContent = '입력 ' + filled.length + '/' + q.rows.length;
+      $('#kpiPriceSub').textContent = '공급가 ' + fmt(supply) + '원 · 부가세 별도';
+    }
+  }
+
+  /* ============================================================
+     1. 제작 · 프롬프트 작업대
+     ============================================================ */
+  function renderPresets() {
+    var first = D.presets[0];
+    $('#heroDna').innerHTML = first.dna.map(function (d) {
+      return '<li><span class="dl-k">' + esc(d[0]) + '</span><span class="dl-v">' + esc(d[1]) + '</span></li>';
+    }).join('');
+    $('#presetGrid').innerHTML = D.presets.map(function (p) {
+      var on = state.builder.preset === p.id;
+      return '<button type="button" class="preset-card" data-preset="' + esc(p.id) + '" aria-pressed="' + on + '">' +
+        '<span class="pc-top"><span class="pc-no">' + p.no + '</span><b>' + esc(p.name) + '</b><span class="pc-tag' + (p.confirmed ? ' is-confirmed' : '') + '">' + esc(p.badge) + '</span></span>' +
+        '<span class="pc-dna">' + esc(p.dnaShort) + '</span>' +
         '</button>';
     }).join('');
-    var sel = $('#posSel');
-    if (!sel.options.length) sel.innerHTML = D.positions.map(function (p) { return '<option>' + p + '</option>'; }).join('');
-    sel.value = state.builder.pos;
-    $('#posRow').hidden = state.builder.stage === 'board9';
+    renderPresetDetail();
   }
-  $('#stageGrid').addEventListener('click', function (e) {
-    var b = e.target.closest('.stage-card');
-    if (!b) return;
-    state.builder.stage = b.getAttribute('data-stage');
-    saveBuilder(); renderStages(); onBuilderChange();
-  });
-  $('#posSel').addEventListener('change', function (e) {
-    state.builder.pos = e.target.value; saveBuilder(); onBuilderChange();
+  function renderPresetDetail() {
+    var p = curPreset(); var box = $('#presetDetail');
+    if (p.confirmed) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<div class="pd-head"><b>' + esc(p.name) + '</b><span class="tag">' + esc(p.badge) + '</span><span class="thin">실제 샘플 이미지 없음 — 참고용 프롬프트 레시피</span></div>' +
+      '<ul class="dna-list">' + p.dna.map(function (d) { return '<li><span class="dl-k">' + esc(d[0]) + '</span><span class="dl-v">' + esc(d[1]) + '</span></li>'; }).join('') + '</ul>';
+  }
+  $('#presetGrid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-preset]'); if (!b) return;
+    state.builder.preset = b.getAttribute('data-preset');
+    state.builder.paletteId = '';
+    saveBuilder(); renderPresets(); renderPalettes(); onBuilderChange();
   });
 
-  /* ---------- 수식어 칩 ---------- */
-  function renderMods() {
-    var all = D.modifiers.concat(state.builder.customMods.filter(function (x) { return D.modifiers.indexOf(x) < 0; }));
-    $('#modChips').innerHTML = all.map(function (m) {
-      return '<button type="button" class="chip" data-mod="' + esc(m) + '" aria-pressed="' + (state.builder.mods.indexOf(m) >= 0) + '">' + esc(m) + '</button>';
+  /* ---------- 소재 아이콘 칩 ---------- */
+  function renderIcons() {
+    var all = D.iconChips.map(function (c) { return c.label; }).concat(state.builder.customIcons.filter(function (x) {
+      return !D.iconChips.some(function (c) { return c.label === x; });
+    }));
+    $('#iconChips').innerHTML = all.map(function (label) {
+      var chip = D.iconChips.filter(function (c) { return c.label === label; })[0];
+      var emoji = chip ? chip.emoji : '✏️';
+      return '<button type="button" class="chip" data-icon="' + esc(label) + '" aria-pressed="' + (state.builder.icons.indexOf(label) >= 0) + '"><span aria-hidden="true">' + emoji + '</span>' + esc(label) + '</button>';
     }).join('');
   }
-  $('#modChips').addEventListener('click', function (e) {
+  $('#iconChips').addEventListener('click', function (e) {
     var c = e.target.closest('.chip'); if (!c) return;
-    var m = c.getAttribute('data-mod');
-    var i = state.builder.mods.indexOf(m);
-    if (i >= 0) state.builder.mods.splice(i, 1); else state.builder.mods.push(m);
-    saveBuilder(); renderMods(); onBuilderChange();
+    var v = c.getAttribute('data-icon'); var i = state.builder.icons.indexOf(v);
+    if (i >= 0) state.builder.icons.splice(i, 1); else state.builder.icons.push(v);
+    saveBuilder(); renderIcons(); onBuilderChange();
   });
-  function addCustom(kind, val) {
-    var v = (val || '').trim(); if (!v) { showToast('내용을 입력하세요'); return; }
-    if (kind === 'mod') {
-      if (state.builder.customMods.indexOf(v) < 0 && D.modifiers.indexOf(v) < 0) state.builder.customMods.push(v);
-      if (state.builder.mods.indexOf(v) < 0) state.builder.mods.push(v);
-      $('#modInput').value = ''; renderMods();
-    } else {
-      if (state.builder.customIlls.indexOf(v) < 0 && D.illustrations.indexOf(v) < 0) state.builder.customIlls.push(v);
-      if (state.builder.ill.indexOf(v) < 0) state.builder.ill.push(v);
-      $('#illInput').value = ''; renderIlls();
-    }
-    saveBuilder(); onBuilderChange();
+  function addIcon() {
+    var v = ($('#iconInput').value || '').trim();
+    if (!v) { showToast('소재 아이콘을 입력하세요'); return; }
+    if (state.builder.customIcons.indexOf(v) < 0 && !D.iconChips.some(function (c) { return c.label === v; })) state.builder.customIcons.push(v);
+    if (state.builder.icons.indexOf(v) < 0) state.builder.icons.push(v);
+    $('#iconInput').value = ''; renderIcons(); saveBuilder(); onBuilderChange();
   }
-  $('#modAdd').addEventListener('click', function () { addCustom('mod', $('#modInput').value); });
-  $('#modInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addCustom('mod', e.target.value); } });
+  $('#iconAdd').addEventListener('click', addIcon);
+  $('#iconInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addIcon(); } });
 
-  /* ---------- 겹 테두리 색 ---------- */
-  function renderRings() {
-    $('#ringChips').innerHTML = D.ringColors.map(function (c) {
-      var on = state.builder.style.rings.indexOf(c.id) >= 0;
-      return '<button type="button" class="chip" data-ring="' + c.id + '" aria-pressed="' + on + '"><i class="sw" style="background:' + c.hex + '"></i>' + c.name + '</button>';
+  /* ---------- 배경 ---------- */
+  function renderBgSeg() {
+    $('#bgSeg').innerHTML = D.backgrounds.map(function (b) {
+      return '<button type="button" data-bg="' + b.id + '" aria-pressed="' + (state.builder.bg === b.id) + '"><b>' + esc(b.name) + '</b><span>' + esc(b.sub) + '</span></button>';
     }).join('');
   }
-  $('#ringChips').addEventListener('click', function (e) {
-    var c = e.target.closest('.chip'); if (!c) return;
-    var id = c.getAttribute('data-ring'); var arr = state.builder.style.rings; var i = arr.indexOf(id);
-    if (i >= 0) { if (arr.length === 1) { showToast('겹 테두리 색은 하나 이상 남겨 둡니다'); return; } arr.splice(i, 1); }
-    else arr.push(id);
-    saveBuilder(); renderRings(); onBuilderChange();
+  $('#bgSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-bg]'); if (!b) return;
+    state.builder.bg = b.getAttribute('data-bg'); saveBuilder(); renderBgSeg(); onBuilderChange();
+  });
+
+  /* ---------- 비율 ---------- */
+  function renderRatioSeg() {
+    $('#ratioSeg').innerHTML = D.ratios.map(function (r) {
+      return '<button type="button" data-ratio="' + r.id + '" aria-pressed="' + (state.builder.ratio === r.id) + '"><b>' + esc(r.name) + '</b><span>' + esc(r.sub) + '</span></button>';
+    }).join('');
+  }
+  $('#ratioSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ratio]'); if (!b) return;
+    state.builder.ratio = b.getAttribute('data-ratio'); saveBuilder(); renderRatioSeg(); onBuilderChange();
   });
 
   /* ---------- 팔레트 ---------- */
   function renderPalettes() {
-    $('#paletteGrid').innerHTML = D.palettes.map(function (p) {
-      var on = state.builder.style.palette === p.id;
+    var items = [{ id: '', name: '프리셋 색 그대로', desc: '선택한 스타일 DNA의 주조색', main: curPreset().palette.main, sub: curPreset().palette.sub, hi: curPreset().palette.hi }].concat(D.palettes);
+    $('#paletteGrid').innerHTML = items.map(function (p) {
+      var on = state.builder.paletteId === p.id;
       return '<button type="button" class="pal" data-pal="' + p.id + '" aria-pressed="' + on + '">' +
         '<span class="dots"><i style="background:' + p.main + '"></i><i style="background:' + p.sub + '"></i><i style="background:' + p.hi + '"></i></span>' +
-        '<span><b>' + p.name + '</b><span>' + esc(p.desc) + '</span></span></button>';
+        '<span><b>' + esc(p.name) + '</b><span>' + esc(p.desc) + '</span></span></button>';
     }).join('');
   }
   $('#paletteGrid').addEventListener('click', function (e) {
     var b = e.target.closest('.pal'); if (!b) return;
-    state.builder.style.palette = b.getAttribute('data-pal');
+    state.builder.paletteId = b.getAttribute('data-pal');
     saveBuilder(); renderPalettes(); onBuilderChange();
   });
 
-  /* ---------- 삽화 ---------- */
-  function renderIlls() {
-    var all = D.illustrations.concat(state.builder.customIlls.filter(function (x) { return D.illustrations.indexOf(x) < 0; }));
-    $('#illChips').innerHTML = all.map(function (m) {
-      return '<button type="button" class="chip" data-ill="' + esc(m) + '" aria-pressed="' + (state.builder.ill.indexOf(m) >= 0) + '">' + esc(m) + '</button>';
-    }).join('');
-  }
-  $('#illChips').addEventListener('click', function (e) {
-    var c = e.target.closest('.chip'); if (!c) return;
-    var m = c.getAttribute('data-ill'); var i = state.builder.ill.indexOf(m);
-    if (i >= 0) state.builder.ill.splice(i, 1); else state.builder.ill.push(m);
-    saveBuilder(); renderIlls(); onBuilderChange();
-  });
-  $('#illAdd').addEventListener('click', function () { addCustom('ill', $('#illInput').value); });
-  $('#illInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addCustom('ill', e.target.value); } });
-
   /* ---------- 스위치 ---------- */
-  var switchMap = { togPop: 'pop', togOutline: 'outline', togHi: 'hi', togSparkle: 'sparkle', togHeart: 'heart', togWhite: 'white' };
-  function renderSwitches() {
-    Object.keys(switchMap).forEach(function (id) { $('#' + id).checked = !!state.builder.style[switchMap[id]]; });
-  }
-  Object.keys(switchMap).forEach(function (id) {
-    $('#' + id).addEventListener('change', function (e) {
-      state.builder.style[switchMap[id]] = e.target.checked;
-      saveBuilder(); onBuilderChange();
-    });
-  });
-  $('#mainPhrase').addEventListener('input', function (e) {
-    state.builder.phrase = e.target.value; saveBuilder(); onBuilderChange();
+  $('#togSparkle').checked = !!state.builder.sparkle;
+  $('#togHeart').checked = !!state.builder.heart;
+  $('#togSparkle').addEventListener('change', function (e) { state.builder.sparkle = e.target.checked; saveBuilder(); onBuilderChange(); });
+  $('#togHeart').addEventListener('change', function (e) { state.builder.heart = e.target.checked; saveBuilder(); onBuilderChange(); });
+
+  /* ---------- 텍스트 입력 ---------- */
+  ['mainTitle', 'subCopy', 'badgeText'].forEach(function (id) {
+    var map = { mainTitle: 'title', subCopy: 'sub', badgeText: 'badge' };
+    var el = $('#' + id);
+    el.value = state.builder[map[id]] || '';
+    el.addEventListener('input', function (e) { state.builder[map[id]] = e.target.value; saveBuilder(); onBuilderChange(); });
   });
 
-  /* ---------- 문구 조각 ---------- */
-  var ILL_EMOJI = { '포기김치': '🥬', '장독대': '🫙', '고추': '🌶️', '뚝배기': '🍲', '국자': '🥄', '식혜 그릇': '🥣', '들깨·기름병': '🫗', '전통 주전자': '🫖' };
-  function emojiFor(name) { return ILL_EMOJI[name] || '✏️'; }
-
-  function styleBits(st) {
-    var parts = [];
-    if (st.pop) parts.push('굵고 둥근 POP 손글씨(자·모 크기 변화 큼)');
-    else parts.push('굵은 고딕풍 입체 글씨');
-    if (st.outline) parts.push('두꺼운 검은 외곽선');
-    if (st.rings.length) parts.push('겹 테두리(' + st.rings.map(ringName).join('·') + ')');
-    if (st.hi) parts.push('흰색 하이라이트로 입체감');
-    return parts.join(', ');
+  /* ---------- 프롬프트 조립 ---------- */
+  function linesKo() {
+    var lines = getLines(); if (!lines.length) return '(메인 타이틀 미입력)';
+    if (lines.length === 1) return '"' + lines[0] + '" 한 줄';
+    return lines.map(function (l, i) {
+      return '"' + l + '"' + (i === 0 ? ' (1줄, 크게)' : i === lines.length - 1 ? ' (아래 줄, 작게)' : ' (중간 줄)');
+    }).join(' / ');
   }
-  function decorText(st) {
-    var a = [];
-    if (st.sparkle) a.push('노란 반짝이(4갈래 별)');
-    if (st.heart) a.push('하트');
+  function linesEn() {
+    var lines = getLines(); if (!lines.length) return '(empty)';
+    return lines.map(function (l, i) {
+      return '"' + l + '"' + (lines.length > 1 ? (i === 0 ? ' (line 1, large)' : i === lines.length - 1 ? ' (bottom line, smaller)' : ' (middle line)') : ' (single line)');
+    }).join(' / ');
+  }
+  function lockKo() {
+    var b = state.builder; var s = '이미지 안 한글은 다음 글자만 정확히 쓴다: ' + linesKo();
+    if (b.sub) s += ' · 서브 문구 "' + b.sub + '"';
+    if (b.badge) s += ' · 뱃지 "' + b.badge + '"';
+    s += '. 띄어쓰기·철자·오탈자 금지, 다른 글자·문장을 추가하지 않는다.';
+    return s;
+  }
+  function lockEn() {
+    var b = state.builder; var s = 'Render only this exact Korean text, spelled correctly: ' + linesEn();
+    if (b.sub) s += '; sub copy "' + b.sub + '"';
+    if (b.badge) s += '; badge "' + b.badge + '"';
+    s += '. No misspellings, no extra words or sentences.';
+    return s;
+  }
+  function bgKo() {
+    var p = curPreset();
+    return state.builder.bg === 'white' ? '순수 흰색 #FFFFFF 배경 (종이 질감·그림자 없음, 컷팅·출력용 누끼)' : '컬러 배경 — ' + p.name + ' 대표 배경색 ' + p.palette.bg;
+  }
+  function bgEn() {
+    var p = curPreset();
+    return state.builder.bg === 'white' ? 'pure white #FFFFFF background, no paper texture, no shadow, cut-ready' : 'colored flat background (' + p.palette.bg + ' tone)';
+  }
+  function boardKo() {
+    if (state.builder.ratio !== 'board9') return '';
+    return 'A4 가로 한 장을 3행 3열(3×3)로 나눠 서로 다른 9안을 한 번에. 칸마다 색·장식·일러스트만 조금씩 다르게 하고 문구는 모두 같게.';
+  }
+  function paletteKo() {
+    var b = state.builder, pal = getPalette();
+    var auto = b.paletteId ? '' : ' (프리셋 자동)';
+    return '주조색 ' + pal.main + ' · 보조 ' + pal.sub + ' · 하이라이트 ' + pal.hi + ' · 겹 테두리 ' + pal.ring + auto;
+  }
+  function paletteEn() {
+    var pal = getPalette();
+    return 'main ' + pal.main + ', secondary ' + pal.sub + ', highlight ' + pal.hi + ', ring border ' + pal.ring;
+  }
+  function dnaKo() {
+    return curPreset().dna.map(function (d) { return d[0] + ': ' + d[1]; }).join(' / ');
+  }
+  function iconsKo() { return iconsOf().map(function (i) { return i.label; }).join(', '); }
+  function iconsEn() { return iconsOf().map(function (i) { return i.label; }).join(', '); }
+  function decorKo() {
+    var a = []; if (state.builder.sparkle) a.push('노란 4갈래 반짝이'); if (state.builder.heart) a.push('작은 하트');
     return a.join(', ');
   }
-  function linesSpec(lines) {
-    if (lines.length > 1) {
-      return lines.map(function (l, i) { return "'" + l + "' " + (i === 0 ? '크게' : i === lines.length - 1 ? '아래 작게' : '중간 크기'); }).join(' / ') + ' (' + lines.length + '줄)';
-    }
-    return "'" + (lines[0] || '') + "'";
+  function decorEn() {
+    var a = []; if (state.builder.sparkle) a.push('yellow 4-point sparkles'); if (state.builder.heart) a.push('tiny hearts');
+    return a.join(', ');
   }
-  function stageSpec(stage) {
-    if (stage === 'board9') return { name: '1단계 · 3×3 시안 9안 보드', how: 'A4 가로 한 장을 3행 3열로 나눠 9안, 칸마다 서체·색·겹 테두리·삽화를 다르게', ask: 'A4 가로 사이즈, POP글씨 스타일로 시안 3x3 만들어' };
-    if (stage === 'grid4') return { name: '2단계 · 2×2 4장 분리', how: 'A4 가로 한 장을 2행 2열로 나눠 4안, 구분선 없음(컷팅용), 각 칸 독립 인쇄용', ask: '왼쪽 상단부터 1~4 이미지 각각 고화질 A4 사이즈로 흰색 배경으로만 이미지 출력해' };
-    return { name: '3단계 · 단품 A4 가로 고화질', how: 'A4 가로 단품 한 장, 흰 배경 #FFFFFF 인쇄용', ask: '' };
-  }
+  function countKo() { return state.builder.ratio === 'board9' ? '3×3 9안 보드 1장' : '1장'; }
 
-  /* ---------- AI별 프롬프트 ---------- */
   function promptGemini() {
-    var b = state.builder, st = b.style, pal = getPalette(), lines = getLines(), ss = stageSpec(b.stage);
-    var L = [];
-    if (b.stage === 'board9') L.push(lines.join(' / ') + ' POP 글씨 시안 3x3 만들어.\nA4 가로 사이즈(297×210mm), POP글씨 스타일.');
-    else if (b.stage === 'grid4') L.push('왼쪽 상단부터 1~4 이미지 각각 고화질 A4 사이즈로 흰색 배경으로만 이미지 출력해.\n(직전 3×3 시안에서 고른 4안을 2×2로 분리)');
-    else L.push('「' + (lines.join(' ') || '') + '」 ' + b.pos + ' 고화질 이미지 출력. 출력용이라 시안 그대로 만들어.' + (st.white ? ' 배경은 순수 흰색으로만.' : ''));
+    var b = state.builder, p = curPreset(), r = curRatio(); var L = [];
+    L.push('[제미나이용 POP 글씨 이미지 요청]');
+    L.push('아래 문구로 ' + r.prompt + ' POP 글씨 이미지를 ' + countKo() + ' 만들어 줘.');
     L.push('');
-    L.push('· 문구: ' + linesSpec(lines));
-    if (b.mods.length) L.push("· 수식어: '" + b.mods.join("', '") + "' — 손글씨 또는 노란 말풍선");
-    L.push('· 글씨: ' + styleBits(st));
-    L.push('· 주조색: ' + pal.name + ' (' + pal.desc + ')');
-    if (b.ill.length) L.push('· 삽화: ' + b.ill.join(', ') + ' — 귀여운 2D 손그림');
-    var dec = decorText(st); if (dec) L.push('· 장식: ' + dec);
-    L.push('· 배경: ' + (st.white ? '순수 흰색 #FFFFFF, 종이 질감·그림자 없음' : '연한 배경 허용'));
-    if (b.stage !== 'single') L.push('· 형태: ' + ss.how);
-    return L.join('\n');
-  }
-
-  function promptPickle() {
-    var b = state.builder, st = b.style, pal = getPalette(), lines = getLines(), ss = stageSpec(b.stage);
-    var L = [];
-    L.push('[요청] POP 손글씨 간판(배너) 이미지');
-    L.push('[단계] ' + ss.name + ' · A4 가로 297×210mm' + (b.stage === 'single' ? ' · ' + b.pos : ''));
-    L.push('[문구]');
-    lines.forEach(function (l, i) { L.push('  · ' + (i === 0 ? '메인' : '') + ' "' + l + '"' + (lines.length > 1 ? ' (' + (i + 1) + '줄, ' + (i === 0 ? '크게' : '작게') + ')' : '')); });
-    if (b.mods.length) L.push('  · 수식어: "' + b.mods.join('", "') + '" — 손글씨 캘리그래피 또는 노란 말풍선');
-    L.push('[스타일]');
-    L.push('  · 글씨체: ' + (st.pop ? '굵고 둥근 POP 손글씨, 자·모 크기 변화를 크게' : '굵은 고딕풍 입체 글씨'));
-    if (st.outline) L.push('  · 외곽선: 두꺼운 검은색 외곽선');
-    if (st.rings.length) L.push('  · 테두리: 겹 테두리 — ' + st.rings.map(ringName).join(', '));
-    if (st.hi) L.push('  · 입체: 흰색 하이라이트');
-    L.push('  · 색: ' + pal.name + ' (' + pal.desc + ')');
-    if (b.ill.length) L.push('  · 삽화: ' + b.ill.join(', ') + ' — 귀여운 2D 손그림');
-    var dec = decorText(st); if (dec) L.push('  · 장식: ' + dec);
-    L.push('[구성]');
-    L.push('  · ' + ss.how + (b.stage === 'board9' ? '' : b.stage === 'grid4' ? '' : ' — 단품 가운데 배치, ' + b.pos + ' 안 그대로'));
-    L.push('[출력]');
-    L.push('  · 배경 ' + (st.white ? '#FFFFFF' : '연한 배경') + ', 종이 질감·그림자 없음, 인쇄용 고화질');
-    L.push('[피할 것]');
-    L.push('  · 사진 실사, 3D 렌더, 종이 질감, 그림자, 워터마크, 배경 소품, 여분의 문장');
-    return L.join('\n');
-  }
-
-  function promptMuse() {
-    var b = state.builder, st = b.style, pal = getPalette(), lines = getLines(), ss = stageSpec(b.stage);
-    var L = [];
-    var first = lines[0] || '';
-    L.push('POP sign-painting lettering illustration, print-ready for A4 landscape (297×210 mm).');
-    L.push('');
-    L.push('Layout: ' + (b.stage === 'board9' ? '3×3 sample board with 9 different designs on one A4 landscape sheet (each tile: different lettering style, color, ring border and illustration)' : b.stage === 'grid4' ? '2×2 grid of 4 designs on one A4 landscape sheet, no divider lines, cut-ready' : 'single design, centered, ' + b.pos + ' from the board, enlarged 1:1') + '.');
-    L.push('Main lettering: "' + lines.join(' / ') + '"' + (lines.length > 1 ? ' — line 1 "' + lines[0] + '" large, line 2 "' + lines[lines.length - 1] + '" smaller below' : '') + '.');
-    if (b.mods.length) L.push('Sub copy: "' + b.mods.join('", "') + '" as small handwritten Korean lettering or a yellow speech bubble.');
-    L.push('Lettering style: ' + (st.pop ? 'very thick, round Korean POP hand-lettering with big size contrast between strokes' : 'bold block-letter sign lettering with 3D volume') + (st.outline ? ', heavy black outline' : '') + (st.rings.length ? ', layered ring border (' + st.rings.join(', ') + ')' : '') + (st.hi ? ', white glossy highlights' : '') + '.');
-    L.push('Color palette: ' + pal.name + ' — main ' + pal.main + ', secondary ' + pal.sub + ', highlight ' + pal.hi + ' (' + pal.desc + ').');
-    if (b.ill.length) L.push('Illustrations: cute flat 2D hand-drawn ' + b.ill.join(', ') + ' placed at the corners.');
-    var dec = decorText(st); if (dec) L.push('Decor: yellow 4-point sparkles, small hearts.');
-    L.push('Background: ' + (st.white ? 'pure white #FFFFFF, no paper texture, no shadow' : 'soft light background') + ', crisp edges, high resolution.');
-    L.push('Avoid: photorealism, 3D render, paper texture, drop shadow, watermark, extra props, extra sentences.');
+    L.push('· 문구(정확히 이 글자만): ' + linesKo());
+    if (b.sub) L.push('· 서브 문구: "' + b.sub + '" — 작은 손글씨 또는 노란 말풍선');
+    if (b.badge) L.push('· 가격·강조 뱃지: "' + b.badge + '" — 별/리본 뱃지에 흰 글씨');
+    L.push('· 스타일 DNA (' + p.name + '): ' + dnaKo());
+    L.push('· 색: ' + paletteKo());
+    if (iconsOf().length) L.push('· 소재 일러스트: ' + iconsKo() + ' — 작은 2D 손그림');
+    if (decorKo()) L.push('· 장식: ' + decorKo());
+    L.push('· 배경: ' + bgKo());
+    L.push('· 비율: ' + r.name + ' (' + r.sub + ')');
+    if (boardKo()) L.push('· 구성: ' + boardKo());
+    L.push('· 철자 잠금: ' + lockKo());
+    L.push('· 피할 것: ' + p.avoid + ', 여분의 문장');
     return L.join('\n');
   }
 
   function promptChatGPT() {
-    var b = state.builder, st = b.style, pal = getPalette(), lines = getLines(), ss = stageSpec(b.stage);
-    var L = [];
-    L.push('A4 가로(297×210mm) 인쇄용 POP 손글씨 이미지를 만들어 줘.');
+    var b = state.builder, p = curPreset(), r = curRatio(); var L = [];
+    L.push(r.prompt + ' POP 손글씨 이미지를 만들어 줘.');
     L.push('');
     L.push('■ 이미지 안에 들어갈 글자 (정확히 이 글자만)');
-    if (lines.length > 1) lines.forEach(function (l, i) { L.push('- ' + (i + 1) + '줄: "' + l + '"' + (i === 0 ? ' (크게)' : ' (아래 작게)')); });
-    else L.push('- "' + lines[0] + '" 한 줄');
-    if (b.mods.length) L.push('- 수식어: "' + b.mods.join('", "') + '"');
+    getLines().forEach(function (l, i) {
+      var lines = getLines();
+      L.push('- ' + (lines.length > 1 ? (i === 0 ? '1줄(크게)' : i === lines.length - 1 ? '아래 줄(작게)' : (i + 1) + '줄') : '한 줄') + ': "' + l + '"');
+    });
+    if (b.sub) L.push('- 서브 문구: "' + b.sub + '"');
+    if (b.badge) L.push('- 강조 뱃지: "' + b.badge + '"');
     L.push('');
-    L.push('■ 단계: ' + ss.name);
-    L.push('- ' + ss.how + (b.stage === 'single' ? ' (' + b.pos + ' 안 그대로)' : ''));
+    L.push('■ 글씨 스타일 DNA (' + p.name + ')');
+    L.push('- ' + dnaKo());
+    L.push('- 색: ' + paletteKo());
+    if (iconsOf().length) L.push('- 소재 일러스트: ' + iconsKo() + ' (귀여운 2D 손그림)');
+    if (decorKo()) L.push('- 장식: ' + decorKo());
     L.push('');
-    L.push('■ 글씨 스타일');
-    L.push('- 굵고 둥근 POP 손글씨' + (st.outline ? ', 두꺼운 검은 외곽선' : '') + (st.rings.length ? ', 겹 테두리 ' + st.rings.map(ringName).join('·') : '') + (st.hi ? ', 흰색 하이라이트로 입체감' : ''));
-    L.push('- 주조색: ' + pal.name + ' (' + pal.desc + ')');
-    if (b.ill.length) L.push('- 삽화: ' + b.ill.join(', ') + ' (귀여운 2D 손그림)');
-    var dec = decorText(st); if (dec) L.push('- 장식: ' + dec);
+    L.push('■ 배경·비율·출력');
+    L.push('- ' + bgKo());
+    L.push('- 비율: ' + r.name + ' (' + r.sub + ')');
+    if (boardKo()) L.push('- 구성: ' + boardKo());
     L.push('');
-    L.push('■ 배경·출력');
-    L.push('- ' + (st.white ? '순수 흰색 #FFFFFF, 종이 질감·그림자 없음' : '연한 배경 허용'));
-    L.push('- A4 가로 비율 그대로, 인쇄해도 글자가 깨지지 않게 고화질로');
+    L.push('■ 철자 잠금');
+    L.push('- ' + lockKo());
+    L.push('- 피할 것: ' + p.avoid);
     return L.join('\n');
   }
 
-  var PROMPTS = { gemini: promptGemini, pickle: promptPickle, muse: promptMuse, chatgpt: promptChatGPT };
-  var AI_NOTE = {
-    gemini: '지과장(Gemini) 채팅방에 그대로 붙여넣기 · 짧은 명령형이 잘 통함',
-    pickle: '피클 이미지 생성용 · 규격과 스타일을 항목으로 나눠 지정',
-    muse: '뮤대리(Muse)용 영문 프롬프트 · 스타일 레퍼런스를 함께 주면 좋음',
-    chatgpt: '챗GPT 이미지 생성용 · 들어갈 글자를 정확히 고정'
-  };
-  function currentPrompt() { return (PROMPTS[state.ai] || promptGemini)(); }
+  function promptMuse() {
+    var b = state.builder, p = curPreset(), r = curRatio(); var L = [];
+    L.push('Korean POP sign-painting lettering image, ' + (r.id === 'board9' ? '3×3 sample board on one A4 landscape sheet' : r.id === 'a4p' ? 'A4 portrait (210×297 mm)' : r.id === 'sq' ? 'square 1:1' : 'A4 landscape (297×210 mm)') + '.');
+    L.push('');
+    L.push('Exact Korean text (render letter-for-letter): ' + linesEn() + '.');
+    if (b.sub) L.push('Sub copy: "' + b.sub + '" as small handwritten Korean lettering or a yellow speech bubble.');
+    if (b.badge) L.push('Price / emphasis badge: "' + b.badge + '" in a starburst or ribbon badge with white lettering.');
+    L.push('Style DNA (' + p.name + '): ' + p.enDna + '.');
+    L.push('Palette: ' + paletteEn() + '.');
+    if (iconsOf().length) L.push('Small flat 2D hand-drawn accents: ' + iconsEn() + '.');
+    if (decorEn()) L.push('Decor: ' + decorEn() + '.');
+    L.push('Background: ' + bgEn() + '.');
+    if (state.builder.ratio === 'board9') L.push('Layout: one A4 landscape sheet divided into 3 rows × 3 columns, nine different variations of the same text, each tile varying only color, accents and illustration.');
+    L.push('Text lock: ' + lockEn());
+    L.push('Avoid: ' + p.avoid + '.');
+    return L.join('\n');
+  }
+
+  function promptPickle() {
+    var b = state.builder, p = curPreset(), r = curRatio(); var L = [];
+    L.push('[요청] POP 손글씨 이미지 · 스타일 DNA 프리셋 기반');
+    L.push('[프리셋] ' + p.name + ' (' + p.badge + ')');
+    L.push('[문구]');
+    getLines().forEach(function (l, i) { var lines = getLines(); L.push('  · ' + (lines.length > 1 ? (i === 0 ? '메인' : '아래') : '메인') + ' "' + l + '"' + (lines.length > 1 ? (i === 0 ? ' (크게)' : ' (작게)') : '')); });
+    if (b.sub) L.push('  · 서브 문구: "' + b.sub + '"');
+    if (b.badge) L.push('  · 강조 뱃지: "' + b.badge + '"');
+    L.push('[스타일 DNA]');
+    p.dna.forEach(function (d) { L.push('  · ' + d[0] + ': ' + d[1]); });
+    L.push('  · 색: ' + paletteKo());
+    if (iconsOf().length) L.push('  · 소재 일러스트: ' + iconsKo() + ' — 귀여운 2D 손그림');
+    if (decorKo()) L.push('  · 장식: ' + decorKo());
+    L.push('[구성·출력]');
+    L.push('  · 비율: ' + r.name + ' (' + r.sub + ') · ' + countKo());
+    if (boardKo()) L.push('  · ' + boardKo());
+    L.push('  · 배경: ' + bgKo());
+    L.push('  · 철자 잠금: ' + lockKo());
+    L.push('[피할 것]');
+    L.push('  · ' + p.avoid);
+    return L.join('\n');
+  }
+
+  var PROMPTS = { gemini: promptGemini, chatgpt: promptChatGPT, muse: promptMuse, pickle: promptPickle };
+  function promptFor(ai) { return (PROMPTS[ai] || promptGemini)(); }
+  function currentPrompt() { return promptFor(state.ai); }
 
   function renderPrompt() {
     $('#promptOut').value = currentPrompt();
@@ -358,173 +441,561 @@
       renderPrompt();
     });
   });
-  $('#copyPrompt').addEventListener('click', function () { copyText($('#promptOut').value, '프롬프트를 복사했습니다'); });
+  $('#copyPrompt').addEventListener('click', function () { copyText(currentPrompt(), AI_LABEL[state.ai] + ' 프롬프트를 복사했습니다'); });
+  $('#aiCopyRow').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy-ai]'); if (!b) return;
+    var ai = b.getAttribute('data-copy-ai');
+    copyText(promptFor(ai), AI_LABEL[ai] + ' 프롬프트를 복사했습니다');
+  });
 
-  /* ---------- 미리보기 ---------- */
-  var OUT_DIRS = [[1, 0], [0.71, 0.71], [0, 1], [-0.71, 0.71], [-1, 0], [-0.71, -0.71], [0, -1], [0.71, -0.71]];
-  var RING_COMBOS = [['yellow', 'white'], ['green', 'white'], ['pink', 'yellow'], ['yellow', 'green'], ['white', 'pink'], ['green', 'yellow']];
-  var CN = 1122, CH = 794;
+  function askSentence() {
+    var r = curRatio(), p = curPreset();
+    var tgt = r.id === 'board9' ? 'A4 가로 한 장에 3×3 9안 POP 글씨 보드 1장'
+      : r.id === 'a4p' ? 'A4 세로 POP 글씨 이미지 1장'
+      : r.id === 'sq' ? '정사각 1:1 POP 글씨 이미지 1장'
+      : 'A4 가로 POP 글씨 이미지 1장';
+    var lead = p.confirmed ? '첨부한 스타일 참고해서 ' : '';
+    return lead + '아래 문구로 ' + tgt + ' 만들어 줘.\n\n' + currentPrompt();
+  }
+  $('#copyAskBtn').addEventListener('click', function () { copyText(askSentence(), 'AI에 시키기 문장을 복사했습니다'); });
 
-  function wordShadow(px, ringsHex, hi) {
-    var out = [];
-    if (hi) out.push((-px * 0.22).toFixed(1) + 'px ' + (-px * 0.22).toFixed(1) + 'px 0 rgba(255,255,255,.92)');
-    OUT_DIRS.forEach(function (d) { out.push((d[0] * px).toFixed(1) + 'px ' + (d[1] * px).toFixed(1) + 'px 0 #1c1c1c'); });
-    ringsHex.forEach(function (hex, i) {
-      var r = px * (1.95 + i * 0.62);
-      OUT_DIRS.forEach(function (d) { out.push((d[0] * r).toFixed(1) + 'px ' + (d[1] * r).toFixed(1) + 'px 0 ' + hex); });
-    });
-    return out.join(',');
+  /* ---------- 실시간 구도·배치 미리보기 (Canvas) ---------- */
+  var liveCanvas = $('#liveCanvas');
+  var FONT_STACK = 'Pretendard, "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  var EMOJI_STACK = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function star4(ctx, cx, cy, R, color) {
+    ctx.save(); ctx.fillStyle = color; ctx.beginPath();
+    for (var i = 0; i < 8; i++) {
+      var ang = -Math.PI / 2 + i * Math.PI / 4;
+      var rad = i % 2 === 0 ? R : R * 0.32;
+      var px = cx + Math.cos(ang) * rad, py = cy + Math.sin(ang) * rad;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function dot(ctx, x, y, r, color) { ctx.save(); ctx.fillStyle = color || 'rgba(255,255,255,.92)'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+
+  function paletteVariant(idx, preset) {
+    var p = D.palettes[idx % D.palettes.length];
+    var base = preset.palette;
+    return { main: p.main, sub: p.sub, hi: p.hi, ink: '#1C1C1C', ring: base.ring, badge: base.badge, bg: base.bg };
   }
 
-  function cellHTML(o) {
-    var st = state.builder.style;
-    var lines = o.lines, pal = o.pal, w = o.w, h = o.h, single = o.mode === 'single';
+  function drawCell(ctx, x, y, w, h, o) {
+    var pal = o.pal, b = state.builder;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.fillStyle = o.bgColor; ctx.fillRect(x, y, w, h);
+    if (o.cellBorder) {
+      ctx.strokeStyle = o.cellBorder; ctx.lineWidth = Math.max(1.2, w * 0.005);
+      ctx.setLineDash([w * 0.022, w * 0.022]);
+      ctx.strokeRect(x + w * 0.014, y + w * 0.014, w - w * 0.028, h - w * 0.028);
+      ctx.setLineDash([]);
+    }
+    ctx.translate(x, y);
+    var cx = w / 2, margin = w * 0.055;
+    var hasSub = !!o.sub, hasBadge = !!o.badge;
+    var icons = o.icons || [];
+    var lines = (o.lines && o.lines.length) ? o.lines : ['문구 입력'];
+    var topBand = hasSub ? h * 0.135 : 0;
+    if (hasBadge && !hasSub) topBand = Math.max(topBand, h * 0.1);
+    if (hasSub && hasBadge) topBand = h * 0.185;
+    var bottomBand = icons.length ? h * 0.165 : 0;
+    var areaTop = margin + topBand;
+    var areaH = Math.max(10, h - areaTop - bottomBand - margin * 0.5);
     var maxLen = Math.max.apply(null, lines.map(function (l) { return Array.from(l).length; }).concat([1]));
-    var pad = single ? 54 : Math.min(w, h) * 0.07;
-    var subBlock = o.sub ? (single ? h * 0.17 : h * 0.2) : 0;
-    var availH = h - pad * 2 - subBlock;
-    var fs = Math.min(w * (single ? 0.86 : 0.84) / maxLen, availH * 0.84 / (Math.max(lines.length, 1) * 1.06));
-    fs = Math.max(12, fs);
-    var px = Math.max(2.2, fs * 0.052);
-    var ringHexes = st.outline ? o.rings.map(ringHex) : [];
-    var sh = st.outline ? wordShadow(px, ringHexes, st.hi) : (st.hi ? '-2px -2px 0 rgba(0,0,0,.08)' : 'none');
-    var gf = single ? Math.max(14, fs * 0.2) : Math.max(11, fs * 0.34);
-    var em = single ? Math.max(26, fs * 0.7) : Math.max(16, Math.min(w, h) * 0.17);
+    var fs = Math.min((w - margin * 2) / (maxLen * 0.98), areaH / (lines.length * 1.14));
+    fs = Math.max(10, fs);
 
-    var out = [];
-    out.push('<div class="pv-cell' + (single ? ' single' : '') + '" style="' + (single ? 'width:' + w + 'px;height:' + h + 'px;border:none;padding:0;' : '') + '">');
-    if (st.sparkle) {
-      out.push('<span class="pv-spark" style="right:' + (single ? '7%' : '8%') + ';top:' + (single ? '8%' : '6%') + ';font-size:' + (em * (single ? 0.95 : 0.8)).toFixed(1) + 'px">✦</span>');
-      out.push('<span class="pv-spark" style="left:' + (single ? '13%' : '10%') + ';bottom:' + (single ? '9%' : '8%') + ';font-size:' + (em * 0.5).toFixed(1) + 'px;opacity:.9">✦</span>');
+    // ── 반짝이·하트 (글자 뒤) ──
+    if (b.sparkle) {
+      star4(ctx, w - margin * 0.95, areaTop + fs * 0.75, fs * 0.19, '#FFD84D');
+      star4(ctx, margin * 0.95, h - bottomBand - fs * 0.15, fs * 0.12, '#FFC400');
+      star4(ctx, w * 0.72, margin * 0.7 + topBand * 0.2, fs * 0.085, '#FFE680');
     }
-    if (st.heart) {
-      out.push('<span class="pv-heart" style="left:' + (single ? '6%' : '7%') + ';top:' + (single ? '30%' : '22%') + ';font-size:' + (em * 0.62).toFixed(1) + 'px;color:' + (pal.main === '#E2382E' ? '#E2382E' : '#E2382E') + '">♥</span>');
+    if (b.heart) {
+      ctx.save(); ctx.fillStyle = pal.badge; ctx.font = '900 ' + (fs * 0.34).toFixed(1) + 'px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('♥', margin * 1.1, areaTop + fs * 0.1); ctx.restore();
     }
-    if (o.sub) {
-      out.push('<div class="pv-sub bubble" style="max-width:88%;font-size:' + gf.toFixed(1) + 'px;background:#FFD84D;color:#1c1c1c;margin-bottom:' + (single ? '1.6%' : '4%') + ';transform:rotate(-2deg)">' + esc(o.sub) + '</div>');
-    }
+
+    // ── 메인 타이틀: 두꺼운 입체 그림자 + 흰 2중 외곽선 + 광택 점 ──
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT_STACK;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    var lh = fs * 1.14;
+    var blockH = lh * lines.length;
+    var startCy = areaTop + areaH / 2 - blockH / 2 + lh / 2;
     lines.forEach(function (l, i) {
+      var cy = startCy + i * lh;
       var color = i === 0 ? pal.main : pal.sub;
-      out.push('<div class="pv-word" style="font-size:' + fs.toFixed(1) + 'px;color:' + color + ';text-shadow:' + sh + ';font-weight:' + (st.pop ? 900 : 800) + ';letter-spacing:' + (st.pop ? '-0.03em' : '0') + '">' + esc(l) + '</div>');
+      var ext = Math.max(2, Math.round(fs * 0.075));
+      ctx.fillStyle = pal.ink;
+      for (var k = ext; k >= 1; k--) ctx.fillText(l, cx + k * 0.52, cy + k * 0.74);
+      ctx.strokeStyle = pal.ring; ctx.lineWidth = fs * 0.25; ctx.strokeText(l, cx, cy);
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = fs * 0.16; ctx.strokeText(l, cx, cy);
+      ctx.strokeStyle = pal.ink; ctx.lineWidth = fs * 0.065; ctx.strokeText(l, cx, cy);
+      ctx.fillStyle = color; ctx.fillText(l, cx, cy);
+      var tw = Math.min(ctx.measureText(l).width, w - margin * 2);
+      dot(ctx, cx - tw * 0.33, cy - fs * 0.26, fs * 0.05);
+      dot(ctx, cx - tw * 0.25, cy - fs * 0.31, fs * 0.03);
     });
-    if (o.ills && o.ills.length) {
-      out.push('<span class="pv-ill" style="left:' + (single ? '6%' : '6%') + ';bottom:' + (single ? '5%' : '5%') + ';font-size:' + em.toFixed(1) + 'px">' + o.ills.slice(0, 3).map(emojiFor).join(' ') + '</span>');
+
+    // ── 서브 문구 말풍선 ──
+    if (hasSub) {
+      var fs2 = Math.max(10, Math.min(fs * 0.3, h * 0.058, w * 0.06));
+      ctx.save();
+      ctx.font = '800 ' + fs2.toFixed(1) + 'px ' + FONT_STACK;
+      var tw2 = ctx.measureText(o.sub).width;
+      var bw = Math.min(tw2 + fs2 * 1.3, w - margin * 2), bh = fs2 * 1.55;
+      ctx.translate(cx, margin + bh / 2); ctx.rotate(-0.035);
+      rr(ctx, -bw / 2, -bh / 2, bw, bh, bh / 2);
+      ctx.fillStyle = '#FFD84D'; ctx.fill();
+      ctx.strokeStyle = '#1C1C1C'; ctx.lineWidth = Math.max(1.5, fs2 * 0.09); ctx.stroke();
+      ctx.fillStyle = '#1C1C1C'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(o.sub, 0, fs2 * 0.05);
+      ctx.restore();
     }
-    out.push('</div>');
-    return out.join('');
+
+    // ── 가격·강조 뱃지 ──
+    if (hasBadge) {
+      var fs3 = Math.max(10, Math.min(fs * 0.27, h * 0.05, w * 0.055));
+      ctx.save();
+      ctx.font = '900 ' + fs3.toFixed(1) + 'px ' + FONT_STACK;
+      var tw3 = ctx.measureText(o.badge).width;
+      var bw3 = Math.min(tw3 + fs3 * 1.3, w - margin * 2), bh3 = fs3 * 1.55;
+      var by3 = margin + bh3 / 2 + (hasSub ? h * 0.135 : 0);
+      ctx.translate(w - margin - bw3 / 2, by3); ctx.rotate(0.07);
+      rr(ctx, -bw3 / 2, -bh3 / 2, bw3, bh3, bh3 * 0.3);
+      ctx.fillStyle = pal.badge; ctx.fill();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = Math.max(2, fs3 * 0.14); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(o.badge, 0, fs3 * 0.05);
+      ctx.restore();
+    }
+
+    // ── 소재 아이콘 (이모지 간이 표시) ──
+    if (icons.length) {
+      var fsi = Math.min(w, h) * 0.15;
+      ctx.save();
+      ctx.font = fsi.toFixed(1) + 'px ' + EMOJI_STACK;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var iy = h - margin * 0.65 - fsi * 0.55;
+      ctx.fillText(icons[0].emoji, margin * 0.55 + fsi * 0.6, iy);
+      if (icons.length > 1) ctx.fillText(icons[1].emoji, w - margin * 0.55 - fsi * 0.6, iy);
+      if (icons.length > 2) ctx.fillText(icons[2].emoji, cx, iy - fsi * 0.04);
+      ctx.restore();
+    }
+    ctx.restore();
   }
 
-  function fitPreviewScale() {
-    var f = $('#previewFrame');
-    var c = f.querySelector('.pv-canvas');
-    if (!c) return;
-    var k = f.clientWidth / CN;
-    c.style.transform = 'scale(' + k + ')';
-  }
-
-  function smartSplit(l) {
-    var chars = Array.from(l);
-    if (chars.length < 6) return [l];
-    var mid = chars.length / 2;
-    var cands = [];
-    for (var i = 2; i < chars.length - 2; i++) { if (chars[i] === ' ' && chars[i - 1] !== ' ') cands.push(i); }
-    if (!cands.length) return [chars.slice(0, Math.floor(mid)).join('').trim(), chars.slice(Math.floor(mid)).join('').trim()];
-    cands.sort(function (a, b) { return Math.abs(a - mid) - Math.abs(b - mid); });
-    var k = cands[0];
-    return [chars.slice(0, k).join('').trim(), chars.slice(k + 1).join('').trim()].filter(Boolean);
-  }
-
-  function renderPreview() {
-    var frame = $('#previewFrame');
-    var b = state.builder, st = b.style;
-    var rawLines = getLines();
-    var lines = rawLines.length ? (rawLines.length === 1 ? smartSplit(rawLines[0]) : rawLines) : [' '];
-    var pal = getPalette();
-    var rings = st.rings.slice();
-    var html = '';
-    if (b.stage === 'board9' || b.stage === 'grid4') {
-      var n = b.stage === 'board9' ? 9 : 4, cols = b.stage === 'board9' ? 3 : 2;
-      var cw = (CN - 48 - 12 * (cols - 1)) / cols, ch = (CH - 48 - 12 * (cols - 1)) / cols;
-      var cells = [];
-      for (var i = 0; i < n; i++) {
-        var pi = D.palettes.indexOf(pal);
-        var p = i === 0 ? pal : D.palettes[(pi + i) % D.palettes.length];
-        var rc = i === 0 ? rings : RING_COMBOS[i % RING_COMBOS.length];
-        var sub = b.mods.length ? b.mods[i % b.mods.length] : '';
-        var ill = i === 0 ? b.ill : (b.ill.length || i < 4 ? b.ill.slice(0, 2) : []);
-        cells.push(cellHTML({ w: cw, h: ch, lines: lines, pal: p, rings: rc, sub: sub, ills: ill, mode: 'grid' }));
+  function renderLive() {
+    if (!liveCanvas) return;
+    var b = state.builder, ratio = curRatio(), preset = curPreset(), pal = getPalette();
+    var W = ratio.w, H = ratio.h;
+    liveCanvas.width = W; liveCanvas.height = H;
+    var ctx = liveCanvas.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = b.bg === 'white' ? '#FFFFFF' : pal.bg;
+    ctx.fillRect(0, 0, W, H);
+    var icons = iconsOf();
+    var lines = getLines();
+    if (ratio.id === 'board9') {
+      var pad = W * 0.024, gap = W * 0.012;
+      var cw = (W - pad * 2 - gap * 2) / 3, ch = (H - pad * 2 - gap * 2) / 3;
+      for (var r = 0; r < 3; r++) {
+        for (var c = 0; c < 3; c++) {
+          var idx = r * 3 + c;
+          var p2 = idx === 0 ? pal : paletteVariant(idx, preset);
+          drawCell(ctx, pad + c * (cw + gap), pad + r * (ch + gap), cw, ch, {
+            lines: lines, sub: b.sub, badge: b.badge, icons: icons.slice(0, 3),
+            pal: p2, bgColor: b.bg === 'white' ? '#FFFFFF' : p2.bg, cellBorder: '#D5DCE5'
+          });
+        }
       }
-      html = '<div class="pv-grid ' + (b.stage === 'board9' ? 'g9' : 'g4') + '" style="padding:24px;gap:12px">' + cells.join('') + '</div>';
     } else {
-      html = cellHTML({ w: CN, h: CH, lines: lines, pal: pal, rings: rings, sub: b.mods.join('  '), ills: b.ill, mode: 'single' });
+      drawCell(ctx, 0, 0, W, H, {
+        lines: lines, sub: b.sub, badge: b.badge, icons: icons.slice(0, 3),
+        pal: pal, bgColor: b.bg === 'white' ? '#FFFFFF' : pal.bg
+      });
     }
-    frame.innerHTML = '<div class="pv-canvas">' + html + '</div>';
-    fitPreviewScale();
   }
 
-  function onBuilderChange() { renderPrompt(); renderPreview(); }
+  function saveDraftPng() {
+    if (!liveCanvas) return;
+    if (liveCanvas.toBlob) {
+      liveCanvas.toBlob(function (blob) {
+        if (!blob) { showToast('PNG 저장에 실패했습니다'); return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = 'POP_구도배치_초안_' + stamp() + '.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        showToast('구도·배치 초안 PNG를 저장했습니다 · AI 최종 아트 아님(배치 참고용)');
+      }, 'image/png');
+    } else {
+      var a2 = document.createElement('a');
+      a2.href = liveCanvas.toDataURL('image/png'); a2.download = 'POP_구도배치_초안_' + stamp() + '.png';
+      document.body.appendChild(a2); a2.click(); a2.remove();
+    }
+  }
+  $('#saveDraftPng').addEventListener('click', saveDraftPng);
 
-  /* ---------- 완성 이미지 드롭 / 인쇄 ---------- */
+  function onBuilderChange() {
+    renderPrompt();
+    renderLive();
+  }
+
+  /* ---------- 결과 이미지 드롭 / 인쇄 미리보기 ---------- */
+  function setDz(url, name, revoke) {
+    var img = new Image();
+    img.onload = function () {
+      $('#dzImg').src = url;
+      $('#dzMeta').textContent = name + ' · ' + img.naturalWidth + '×' + img.naturalHeight + 'px · A4 가로(297×210mm) 인쇄 미리보기';
+      $('#dzPreview').hidden = false;
+    };
+    img.onerror = function () { showToast('이미지를 열지 못했습니다'); };
+    img.src = url;
+    state.dz = { url: url, name: name, revoke: !!revoke };
+  }
   function handleFile(file) {
     if (!file) return;
     if (!/^image\//.test(file.type)) { showToast('이미지 파일만 불러옵니다'); return; }
     var url = URL.createObjectURL(file);
-    var img = new Image();
-    img.onload = function () {
-      if (state.dz && state.dz.url) URL.revokeObjectURL(state.dz.url);
-      state.dz = { url: url, name: file.name, w: img.naturalWidth, h: img.naturalHeight };
-      $('#dzImg').src = url;
-      $('#dzMeta').textContent = file.name + ' · ' + img.naturalWidth + '×' + img.naturalHeight + 'px';
-      $('#dzPreview').hidden = false;
-      fitPreviewScale();
-    };
-    img.onerror = function () { showToast('이미지를 열지 못했습니다'); };
-    img.src = url;
+    setDz(url, file.name, true);
+    setTimeout(function () {
+      var img = $('#dzImg');
+      if (img.naturalWidth) $('#dzMeta').textContent = file.name + ' · ' + img.naturalWidth + '×' + img.naturalHeight + 'px · A4 가로(297×210mm) 인쇄 미리보기';
+    }, 300);
   }
   $('#pickFile').addEventListener('click', function (e) { e.stopPropagation(); $('#fileInput').click(); });
   $('#dropzone').addEventListener('click', function (e) { if (e.target.closest('button')) return; $('#fileInput').click(); });
   $('#fileInput').addEventListener('change', function (e) { handleFile(e.target.files[0]); e.target.value = ''; });
   ['dragenter', 'dragover'].forEach(function (ev) {
     $('#dropzone').addEventListener(ev, function (e) { e.preventDefault(); $('#dropzone').classList.add('over'); });
-    $('#previewFrame').addEventListener(ev, function (e) { e.preventDefault(); });
   });
   $('#dropzone').addEventListener('dragleave', function () { $('#dropzone').classList.remove('over'); });
   $('#dropzone').addEventListener('drop', function (e) {
     e.preventDefault(); $('#dropzone').classList.remove('over');
     if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
   });
-  $('#previewFrame').addEventListener('drop', function (e) {
-    e.preventDefault();
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
-  });
   $('#dzClear').addEventListener('click', function () {
-    if (state.dz && state.dz.url) URL.revokeObjectURL(state.dz.url);
+    if (state.dz && state.dz.revoke && state.dz.url) URL.revokeObjectURL(state.dz.url);
     state.dz = null; $('#dzPreview').hidden = true; $('#dzImg').removeAttribute('src'); $('#dzMeta').textContent = '';
   });
-
   $('#printBtn').addEventListener('click', function () {
     var sheet = $('#printSheet');
     if (state.dz) {
       sheet.innerHTML = '<img class="print-img" src="' + state.dz.url + '" alt="">';
     } else {
-      var c = $('#previewFrame .pv-canvas');
-      if (!c) return;
-      var cp = c.cloneNode(true);
-      cp.style.transform = 'none';
-      sheet.innerHTML = '<div class="preview-frame">' + cp.outerHTML + '</div>';
+      if (!liveCanvas) return;
+      sheet.innerHTML = '<img class="print-img" src="' + liveCanvas.toDataURL('image/png') + '" alt="구도·배치 초안">';
     }
     window.print();
   });
 
   /* ============================================================
-     2. 작업 회차 · 내역
+     내 Gemini API 키로 바로 생성 (BYOK)
      ============================================================ */
+  var GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+  var byok = { ownKey: '', prsKey: '', models: [], busy: false, lastImage: null };
+  var FALLBACK_GUIDE = "현재 API 키에서 이미지 생성 모델이 열려 있지 않거나 한도 초과예요. 위 '구도·배치 PNG' + 완성 프롬프트를 제미나이·챗GPT·뮤즈에 붙여 넣어 주세요";
+
+  function readKeys() {
+    try { byok.ownKey = localStorage.getItem(LS.genKey) || ''; byok.prsKey = localStorage.getItem(PRS_KEY) || ''; }
+    catch (e) { byok.ownKey = ''; byok.prsKey = ''; }
+  }
+  function effectiveKey() { return byok.ownKey || byok.prsKey; }
+  function renderKeyStatus() {
+    var el = $('#keyStatus');
+    if (byok.ownKey) el.textContent = '키 저장됨 · 이 사이트 전용 (끝자리 ' + tail4(byok.ownKey) + ') — 이 브라우저 localStorage에만 저장, 서버·저장소 전송 없음';
+    else if (byok.prsKey) el.textContent = '프롬프트 분석 스튜디오에 저장된 키를 읽기 전용으로 사용 중 (끝자리 ' + tail4(byok.prsKey) + ') — 덮어쓰지 않음. 이 사이트 전용으로 바꾸려면 위에 붙여 넣고 키 저장.';
+    else el.textContent = '저장된 키 없음 — 키를 넣거나, 위 완성 프롬프트를 복사해 AI 앱에 붙여 넣으세요.';
+  }
+  function redactKey(s, key) {
+    if (!s) return '';
+    var t = String(s); if (!key) return t;
+    t = t.split(String(key)).join('[KEY]');
+    try { t = t.split(encodeURIComponent(key)).join('[KEY]'); } catch (e) {}
+    return t.replace(/([?&]key=)[^&\s"']+/gi, '$1[KEY]');
+  }
+  function apiFieldMsg(data) { return (data && data.error && data.error.message) || (data && data.message) || ''; }
+  function geminiErrorText(status, data, key) {
+    var raw = redactKey(apiFieldMsg(data), key).replace(/\s+/g, ' ').trim();
+    var short = raw.length > 130 ? raw.slice(0, 130) + '…' : raw;
+    if (!status) return '네트워크에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.';
+    if (status === 400) {
+      if (/api[\s_-]?key|API_KEY_INVALID/i.test(raw)) return 'API 키가 올바르지 않습니다. Google AI Studio에서 발급한 키인지 확인해 주세요.';
+      return '요청이 올바르지 않습니다(400)' + (short ? ': ' + short : '');
+    }
+    if (status === 401) return 'API 키가 올바르지 않습니다. 키를 다시 확인해 주세요. (401)';
+    if (status === 403) return '이 API 키로는 Gemini API를 사용할 수 없습니다(403). AI Studio에서 API 사용 설정을 확인해 주세요.' + (short ? ' · ' + short : '');
+    if (status === 404) return '모델을 찾을 수 없습니다(404). 모델 이름을 확인해 주세요.' + (short ? ' · ' + short : '');
+    if (status === 429) return '요청 한도를 초과했습니다(429). 잠시 후 다시 시도해 주세요.' + (short ? ' · ' + short : '');
+    if (status >= 500) return 'Gemini 서버 오류입니다(' + status + '). 잠시 후 다시 시도해 주세요.';
+    return 'Gemini 호출에 실패했습니다(' + status + ')' + (short ? ': ' + short : '');
+  }
+
+  function imageModelInfo(m) {
+    var name = String((m && m.name) || '').replace(/^models\//, '');
+    var methods = (m && m.supportedGenerationMethods) || [];
+    if (!name) return null;
+    if (/embedding|veo|tts|audio|live|lyria|robotics|computer-use|transcribe|aqa|deep-research|gemma/i.test(name)) return null;
+    if (/^imagen/i.test(name) && (methods.indexOf('predict') !== -1 || methods.indexOf('predictLongRunning') !== -1)) return { name: name, kind: 'predict' };
+    if (methods.indexOf('generateContent') !== -1) {
+      if (/image|nano-banana|banana/i.test(name)) return { name: name, kind: 'generateContent' };
+      var outs = (m.outputModalities || m.supportedOutputModalities || m.output_modalities || []).map(function (x) { return String(x).toUpperCase(); });
+      if (outs.indexOf('IMAGE') !== -1) return { name: name, kind: 'generateContent' };
+    }
+    return null;
+  }
+
+  function hideGenGuide() { var g = $('#genGuide'); g.hidden = true; g.innerHTML = ''; }
+  function showGenGuide(msg) {
+    var g = $('#genGuide'); g.hidden = false;
+    g.innerHTML = '<p class="gg-text">' + esc(msg).replace(/\n/g, '<br>') + '</p>' +
+      '<div class="gg-actions"><button class="btn sm primary" type="button" data-gg-copy="prompt">완성 프롬프트 복사</button>' +
+      '<button class="btn sm" type="button" data-gg-copy="ask">AI에 시키기 문장 복사</button></div>';
+  }
+  $('#genGuide').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-gg-copy]'); if (!b) return;
+    if (b.getAttribute('data-gg-copy') === 'prompt') copyText(currentPrompt(), '완성 프롬프트를 복사했습니다');
+    else copyText(askSentence(), 'AI에 시키기 문장을 복사했습니다');
+  });
+
+  async function refreshModels(silent) {
+    var key = effectiveKey(); var sel = $('#modelSelect');
+    hideGenGuide();
+    if (!key) {
+      sel.innerHTML = '<option value="">키를 넣으면 이미지 모델을 조회합니다</option>';
+      $('#genStatus').textContent = '';
+      return;
+    }
+    sel.innerHTML = '<option value="">이미지 모델 조회 중…</option>';
+    $('#genStatus').textContent = 'ListModels 조회 중…';
+    try {
+      var found = []; var pageToken = '';
+      for (var pg = 0; pg < 5; pg++) {
+        var url = GEMINI_BASE + '/models?pageSize=100&key=' + encodeURIComponent(key) + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '');
+        var res;
+        try { res = await fetch(url, { method: 'GET' }); } catch (e) { var ne = new Error('network'); ne.network = true; throw ne; }
+        var data = null; try { data = await res.json(); } catch (e) {}
+        if (!res.ok) { var er = new Error('http'); er.status = res.status; er.data = data; throw er; }
+        var list = (data && Array.isArray(data.models)) ? data.models : [];
+        list.forEach(function (m) { var c = imageModelInfo(m); if (c && !found.some(function (x) { return x.name === c.name; })) found.push(c); });
+        pageToken = (data && data.nextPageToken) || '';
+        if (!pageToken) break;
+      }
+      byok.models = found;
+      if (!found.length) {
+        sel.innerHTML = '<option value="">이미지 생성 모델 없음</option>';
+        $('#genStatus').textContent = 'ListModels 응답에 imagen/* 또는 image 출력 gemini-* 모델이 없습니다.';
+        if (!silent) showGenGuide(FALLBACK_GUIDE);
+        return;
+      }
+      found.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      sel.innerHTML = found.map(function (c) {
+        return '<option value="' + esc(c.name) + '">' + esc(c.name) + ' — ' + (c.kind === 'predict' ? 'Imagen · predict' : 'Gemini · generateContent (IMAGE)') + '</option>';
+      }).join('');
+      sel.value = found[0].name;
+      $('#genStatus').textContent = 'ListModels에서 이미지 생성 모델 ' + found.length + '개를 찾았습니다.';
+    } catch (err) {
+      sel.innerHTML = '<option value="">목록 조회 실패 — 아래에 모델 이름 직접 입력</option>';
+      var msg;
+      if (err && err.network) msg = '네트워크에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.';
+      else if (err && (err.status === 400 || err.status === 401)) msg = 'API 키가 올바르지 않습니다. Google AI Studio에서 발급한 키인지 확인해 주세요.';
+      else msg = geminiErrorText(err && err.status, err && err.data, key);
+      $('#genStatus').textContent = '모델 목록 조회 실패: ' + msg;
+    }
+  }
+
+  function blobToBase64(blob) {
+    return new Promise(function (resolve, reject) {
+      var rd = new FileReader();
+      rd.onload = function () { var s = String(rd.result || ''); resolve(s.slice(s.indexOf(',') + 1)); };
+      rd.onerror = function () { reject(new Error('파일을 읽지 못했습니다')); };
+      rd.readAsDataURL(blob);
+    });
+  }
+  function extractGeminiImage(data) {
+    var cand = data && data.candidates && data.candidates[0];
+    var parts = (cand && cand.content && cand.content.parts) || [];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i] || {};
+      var idata = p.inlineData || p.inline_data;
+      if (idata && idata.data) return { mime: idata.mimeType || idata.mime_type || 'image/png', b64: idata.data };
+    }
+    return null;
+  }
+  function extractGeminiText(data) {
+    var cand = data && data.candidates && data.candidates[0];
+    var parts = (cand && cand.content && cand.content.parts) || [];
+    return parts.map(function (p) { return (p && p.text) || ''; }).join(' ').trim();
+  }
+
+  async function callImagenPredict(key, model, prompt, ratio) {
+    var url = GEMINI_BASE + '/models/' + encodeURIComponent(model) + ':predict?key=' + encodeURIComponent(key);
+    var body = { instances: [{ prompt: prompt }], parameters: { sampleCount: 1, aspectRatio: ratio.imagen || '4:3' } };
+    var res;
+    try { res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+    catch (e) { throw new Error('네트워크에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.'); }
+    var data = null; try { data = await res.json(); } catch (e) {}
+    if (!res.ok) throw new Error(geminiErrorText(res.status, data, key));
+    var preds = (data && data.predictions) || [];
+    var p0 = preds[0] || {};
+    if (p0.raiFilteredReason) throw new Error('이미지가 안전 필터로 거부되었습니다: ' + p0.raiFilteredReason);
+    var b64 = p0.bytesBase64Encoded || (p0.image && p0.image.bytesBase64Encoded) || '';
+    if (!b64) throw new Error('응답에 이미지 데이터가 없습니다. 이 모델이 이미지 생성을 지원하지 않거나 프롬프트가 거부됐을 수 있습니다.');
+    return { mime: p0.mimeType || 'image/png', b64: b64 };
+  }
+
+  async function callGeminiImage(key, model, prompt, preset) {
+    var parts = [];
+    var refUsed = false;
+    if ($('#useRefChk').checked && preset.confirmed && preset.refs && preset.refs.length) {
+      try {
+        var rb = await fetch(preset.refs[0].src).then(function (r) { return r.blob(); });
+        var b64ref = await blobToBase64(rb);
+        parts.push({ inlineData: { mimeType: rb.type || 'image/webp', data: b64ref } });
+        refUsed = true;
+      } catch (e) { refUsed = false; }
+    }
+    var text = (refUsed ? '첨부한 이미지는 연희김치 3D 손글씨 POP 스타일 참고 샘플이다. 이 스타일 그대로 아래 문구로 새 이미지를 만들어 줘.\n\n' : '') + prompt;
+    parts.push({ text: text });
+    var url = GEMINI_BASE + '/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+    var configs = [{ responseModalities: ['TEXT', 'IMAGE'] }, { responseModalities: ['IMAGE'] }, null];
+    var lastErr = '';
+    for (var i = 0; i < configs.length; i++) {
+      var body = { contents: [{ role: 'user', parts: parts }] };
+      if (configs[i]) body.generationConfig = configs[i];
+      var res;
+      try { res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+      catch (e) { throw new Error('네트워크에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.'); }
+      var data = null; try { data = await res.json(); } catch (e) {}
+      if (res.ok) {
+        var parsed = extractGeminiImage(data);
+        if (parsed) return parsed;
+        var txt = extractGeminiText(data);
+        var fr = data && data.candidates && data.candidates[0] && data.candidates[0].finishReason;
+        throw new Error('응답에 이미지가 없습니다.' + (txt ? ' 모델 응답: ' + txt.slice(0, 140) : '') + (fr ? ' (finishReason: ' + fr + ')' : '') + ' — 모델이 이미지 출력을 지원하지 않거나 안전 필터로 차단됐을 수 있습니다.');
+      }
+      var msg400 = apiFieldMsg(data);
+      lastErr = geminiErrorText(res.status, data, key);
+      if (res.status === 400 && /responseModalities|response_modalities|modality|generationConfig|Unknown name|Invalid JSON payload/i.test(msg400)) continue;
+      break;
+    }
+    throw new Error(lastErr || 'Gemini 이미지 생성 호출에 실패했습니다.');
+  }
+
+  function showGenResult(dataUrl, model, secs, kb) {
+    var box = $('#genResult'); box.hidden = false;
+    box.innerHTML = '<div class="gr-head"><b>' + esc(model) + '</b><span class="rmeta">' + esc(secs) + '초 · ' + kb + 'KB</span></div>' +
+      '<img src="' + dataUrl + '" alt="Gemini 이미지 생성 결과">' +
+      '<div class="gg-actions"><button class="btn sm primary" type="button" data-gr="use">A4 가로 인쇄 미리보기에 다시 올리기</button>' +
+      '<button class="btn sm" type="button" data-gr="open">새 창에서 원본 열기</button></div>';
+    byok.lastImage = { url: dataUrl, model: model };
+    setDz(dataUrl, 'gemini-' + model + '.png', false);
+  }
+  $('#genResult').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-gr]'); if (!b || !byok.lastImage) return;
+    var act = b.getAttribute('data-gr');
+    if (act === 'use') { setDz(byok.lastImage.url, 'gemini-' + byok.lastImage.model + '.png', false); showToast('A4 가로 인쇄 미리보기에 올렸습니다'); }
+    else if (act === 'open') {
+      fetch(byok.lastImage.url).then(function (r) { return r.blob(); }).then(function (blob) {
+        var u = URL.createObjectURL(blob); window.open(u, '_blank', 'noopener');
+        setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      }).catch(function () { showToast('원본을 열지 못했습니다'); });
+    }
+  });
+
+  async function runGenerate() {
+    if (byok.busy) return;
+    var key = effectiveKey();
+    if (!key) {
+      showGenGuide('먼저 Gemini API 키를 넣어 주세요. 키 없이도 위 완성 프롬프트를 복사해 제미나이·챗GPT·뮤즈에 붙여 넣으면 됩니다.');
+      return;
+    }
+    var selVal = $('#modelSelect').value;
+    var manual = ($('#manualModel').value || '').trim();
+    var model = manual || selVal;
+    if (!model) { $('#genStatus').textContent = '이미지 생성 모델이 없습니다. 목록 새로고침 또는 모델 이름 직접 입력.'; showGenGuide(FALLBACK_GUIDE); return; }
+    var info = byok.models.filter(function (x) { return x.name === model; })[0];
+    var kind = info ? info.kind : (/^imagen/i.test(model) ? 'predict' : 'generateContent');
+    var preset = curPreset(), ratio = curRatio();
+    var prompt = promptGemini();
+    byok.busy = true; $('#genBtn').disabled = true; hideGenGuide();
+    var t0 = Date.now();
+    $('#genStatus').textContent = model + (kind === 'predict' ? ' · Imagen predict 호출 중…' : ' · Gemini generateContent 호출 중…');
+    try {
+      var out = kind === 'predict'
+        ? await callImagenPredict(key, model, prompt, ratio)
+        : await callGeminiImage(key, model, prompt, preset);
+      var secs = ((Date.now() - t0) / 1000).toFixed(1);
+      var kb = Math.max(1, Math.round(out.b64.length * 0.75 / 1024));
+      var dataUrl = 'data:' + out.mime + ';base64,' + out.b64;
+      showGenResult(dataUrl, model, secs, kb);
+      $('#genStatus').textContent = model + ' 생성 완료 · ' + secs + '초 · A4 가로 인쇄 미리보기로 올렸습니다';
+      showToast('이미지를 생성해 A4 가로 인쇄 미리보기에 올렸습니다');
+    } catch (err) {
+      $('#genStatus').textContent = '생성 실패';
+      showGenGuide((err && err.message ? err.message : '이미지 생성에 실패했습니다.') + '\n\n' + FALLBACK_GUIDE);
+    } finally {
+      byok.busy = false; $('#genBtn').disabled = false;
+    }
+  }
+
+  $('#keySaveBtn').addEventListener('click', function () {
+    var v = ($('#apiKeyInput').value || '').trim();
+    if (v.length < 10) { showToast('API 키를 입력해 주세요 (Google AI Studio 발급)'); $('#apiKeyInput').focus(); return; }
+    try { localStorage.setItem(LS.genKey, v); } catch (e) {}
+    byok.ownKey = v; $('#apiKeyInput').value = '';
+    renderKeyStatus(); showToast('키를 이 브라우저에 저장했습니다 · 서버 전송 없음');
+    refreshModels(false);
+  });
+  $('#apiKeyInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('#keySaveBtn').click(); } });
+  $('#keyDelBtn').addEventListener('click', function () {
+    try { localStorage.removeItem(LS.genKey); } catch (e) {}
+    byok.ownKey = ''; renderKeyStatus(); refreshModels(true);
+    showToast(byok.prsKey ? '이 사이트 전용 키를 삭제했습니다 · 프롬프트 분석 스튜디오 키로 자동 전환' : '저장된 키를 삭제했습니다');
+  });
+  $('#modelRefreshBtn').addEventListener('click', function () { refreshModels(false); });
+  $('#modelSelect').addEventListener('change', function () { hideGenGuide(); $('#manualModel').value = ''; });
+  $('#genBtn').addEventListener('click', runGenerate);
+
+  function initByok() {
+    readKeys(); renderKeyStatus();
+    if (effectiveKey()) refreshModels(true);
+  }
+
+  /* ============================================================
+     2. 작업 회차 · 내역 (목록 · 납품 칸반 · 썸네일 보드 · 편집 드로어)
+     ============================================================ */
+  var ROUND_STATUS = ['시안', '컨펌', '완료'];
+  var BOARD_COLORS = ['#FEF9C3', '#DCFCE7', '#FCE7F3', '#E0F2FE', '#FFEDD5', '#EDE9FE'];
   function defaultRounds() { return clone(D.rounds); }
+  function normalizeRound(r) {
+    if (ROUND_STATUS.indexOf(r.status) < 0) r.status = '시안';
+    return r;
+  }
   function loadRounds() {
     var arr = lsGet(LS.rounds, null);
-    if (Array.isArray(arr) && arr.length) { state.rounds = arr; }
-    else { state.rounds = defaultRounds(); }
+    if (Array.isArray(arr) && arr.length) { state.rounds = arr.map(normalizeRound); }
+    else { state.rounds = defaultRounds().map(normalizeRound); }
     state.rounds.sort(function (a, b) { return a.no - b.no; });
+    var sv = lsGet(LS.view, 'list');
+    state.roundView = ['list', 'kanban', 'board'].indexOf(sv) >= 0 ? sv : 'list';
   }
   function saveRounds() { lsSet(LS.rounds, state.rounds); }
 
@@ -541,7 +1012,7 @@
     }
     var q = state.query.trim().toLowerCase();
     if (q) {
-      var hay = [String(r.no), r.no + '회차', r.kind, r.stage, r.phrase, r.prompt, r.result, r.res].join(' ').toLowerCase();
+      var hay = [String(r.no), r.no + '회차', r.kind, r.stage, r.status, r.phrase, r.prompt, r.result, r.res].join(' ').toLowerCase();
       if (hay.indexOf(q) < 0) return false;
     }
     return true;
@@ -554,32 +1025,84 @@
       return '<button type="button" class="chip" data-filter="' + f.id + '" aria-pressed="' + (state.filter === f.id) + '">' + f.label + ' ' + countFor(f.id) + '</button>';
     }).join('');
   }
+  function stClass(s) { return s === '완료' ? 'st-done' : s === '컨펌' ? 'st-confirm' : 'st-draft'; }
+  function roundRowHtml(r) {
+    var img = r.image ? '<button type="button" class="thumb sm" data-lb="' + esc(r.image) + '" data-cap="' + esc(r.no + '회차 · ' + r.phrase) + '"><img src="' + esc(r.image) + '" alt="' + esc(r.no + '회차 ' + r.phrase) + '"></button>' : '';
+    return '<article class="round row-card" data-open-round="' + esc(r.id) + '" tabindex="0" role="button" aria-label="' + esc(r.no) + '회차 편집 드로어 열기">' +
+      '<div class="round-head">' +
+        '<span class="rno">' + esc(r.no) + '회차</span>' +
+        '<span class="tag k-' + esc(r.kind) + '">' + esc(r.kind) + '</span>' +
+        '<span class="tag">' + stageLabel(r.stage) + '</span>' +
+        '<span class="st-badge ' + stClass(r.status) + '">' + esc(r.status) + '</span>' +
+        (r.res ? '<span class="rmeta">' + esc(r.res) + '</span>' : '') +
+        '<span class="rphrase">' + esc(r.phrase) + '</span>' +
+        '<span class="rmeta row-cc">' + charCount(r.phrase) + '자</span>' +
+        '<span class="row-go">편집 ›</span>' +
+      '</div>' +
+      '<p class="rprompt">' + esc(r.prompt) + '</p>' +
+      img +
+      '</article>';
+  }
+  function kanbanHtml(list) {
+    return '<div class="kanban">' + ROUND_STATUS.map(function (st) {
+      var items = list.filter(function (r) { return r.status === st; });
+      return '<section class="lane lane-' + stClass(st) + '" aria-label="' + esc(st) + '">' +
+        '<h3 class="lane-head"><span>' + esc(st) + '</span><span class="lane-count">' + items.length + '</span></h3>' +
+        '<div class="lane-body">' +
+        items.map(function (r) {
+          return '<article class="kcard" data-open-round="' + esc(r.id) + '" tabindex="0" role="button" aria-label="' + esc(r.no) + '회차 편집 드로어 열기">' +
+            '<div class="kcard-top"><span class="rno">' + esc(r.no) + '회차</span><span class="tag k-' + esc(r.kind) + '">' + esc(r.kind) + '</span><span class="rmeta">' + stageLabel(r.stage) + '</span></div>' +
+            '<b class="kcard-phrase">' + esc(r.phrase) + '</b>' +
+            '<span class="rmeta">' + esc(r.res || '') + ' · ' + charCount(r.phrase) + '자</span>' +
+            '<select class="kcard-move" data-move-round="' + esc(r.id) + '" aria-label="' + esc(r.no) + '회차 납품 상태 변경">' +
+              ROUND_STATUS.map(function (s) { return '<option' + (s === r.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
+            '</select>' +
+            '</article>';
+        }).join('') +
+        (items.length ? '' : '<p class="lane-empty">없음</p>') +
+        '</div></section>';
+    }).join('') + '</div>';
+  }
+  function boardHtml(list) {
+    if (!list.length) return '<div class="empty">조건에 맞는 회차가 없습니다.</div>';
+    return '<div class="board-grid">' + list.map(function (r, i) {
+      var cap = r.no + '회차 · ' + r.phrase;
+      if (r.image) {
+        return '<article class="bcard has-img" data-open-round="' + esc(r.id) + '" tabindex="0" role="button">' +
+          '<button type="button" class="bcard-img" data-lb="' + esc(r.image) + '" data-cap="' + esc(cap) + '" aria-label="' + esc(cap) + ' 크게 보기"><img src="' + esc(r.image) + '" alt="' + esc(cap) + '"></button>' +
+          '<div class="bcard-meta"><span class="rno">' + esc(r.no) + '회차</span><span class="st-badge ' + stClass(r.status) + '">' + esc(r.status) + '</span></div>' +
+          '<b class="bcard-phrase">' + esc(r.phrase) + '</b><span class="rmeta">' + stageLabel(r.stage) + ' · 실제 캡처</span></article>';
+      }
+      return '<article class="bcard" data-open-round="' + esc(r.id) + '" tabindex="0" role="button" style="--bc:' + BOARD_COLORS[i % BOARD_COLORS.length] + '">' +
+        '<div class="bcard-typo"><span class="rmeta">' + esc(r.kind) + ' · ' + stageLabel(r.stage) + '</span><b>' + esc(r.phrase) + '</b><span class="rmeta">' + charCount(r.phrase) + '자</span></div>' +
+        '<div class="bcard-meta"><span class="rno">' + esc(r.no) + '회차</span><span class="st-badge ' + stClass(r.status) + '">' + esc(r.status) + '</span></div></article>';
+    }).join('') + '</div>';
+  }
   function renderRounds() {
     var list = state.rounds.filter(roundMatches);
     $('#roundCount').textContent = '전체 ' + state.rounds.length + '회차' + (list.length !== state.rounds.length ? ' · 표시 ' + list.length : '');
     var tabBtn = $('#tabBtn-history');
     tabBtn.innerHTML = tabBtn.innerHTML.replace(/작업 회차 \d+/, '작업 회차 ' + state.rounds.length);
     renderFilters();
+    $$('#roundViewToggle [data-rview]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-rview') === state.roundView ? 'true' : 'false');
+    });
     var el = $('#roundList');
-    if (!list.length) { el.innerHTML = '<div class="empty">조건에 맞는 회차가 없습니다.</div>'; return; }
-    el.innerHTML = list.map(function (r) {
-      var img = r.image ? '<button type="button" class="thumb" data-lb="' + esc(r.image) + '" data-cap="' + esc(r.no + '회차 · ' + r.phrase) + '"><img src="' + esc(r.image) + '" alt="' + esc(r.no + '회차 ' + r.phrase) + '"></button>' : '';
-      return '<article class="round" data-id="' + esc(r.id) + '">' +
-        '<div class="round-head">' +
-        '<span class="rno">' + esc(r.no) + '회차</span>' +
-        '<span class="tag k-' + esc(r.kind) + '">' + esc(r.kind) + '</span>' +
-        '<span class="tag">' + stageLabel(r.stage) + '</span>' +
-        (r.res ? '<span class="rmeta">' + esc(r.res) + '</span>' : '') +
-        '<span class="rphrase">' + esc(r.phrase) + '</span>' +
-        '<a class="rlink" href="' + esc(r.link || D.chatUrl) + '" target="_blank" rel="noopener">원본 채팅방 ↗</a>' +
-        '<span class="round-tools"><button class="btn sm ghost" type="button" data-edit="' + esc(r.id) + '">수정</button><button class="btn sm ghost danger" type="button" data-del-round="' + esc(r.id) + '">삭제</button></span>' +
-        '</div>' +
-        '<p class="rprompt">' + esc(r.prompt) + '</p>' +
-        (r.result ? '<p class="rresult">' + esc(r.result) + '</p>' : '') +
-        img +
-        '</article>';
-    }).join('');
+    el.className = 'round-list view-' + state.roundView;
+    if (state.roundView === 'kanban') el.innerHTML = kanbanHtml(list);
+    else if (state.roundView === 'board') el.innerHTML = boardHtml(list);
+    else el.innerHTML = list.length ? list.map(roundRowHtml).join('') : '<div class="empty">조건에 맞는 회차가 없습니다.</div>';
+    $('#roundHint').textContent = state.roundView === 'kanban'
+      ? '칸반 카드의 상태 셀렉트로 시안·컨펌·완료를 옮긴다. 카드를 누르면 편집 드로어가 열린다.'
+      : state.roundView === 'board'
+        ? '썸네일 보드: 실제 캡처 2장(4·13회차)과 문구 카드 11장. 이미지를 누르면 크게 보고, 카드를 누르면 편집 드로어가 열린다.'
+        : '행을 누르면 오른쪽 편집 드로어가 열린다. 기본 납품 상태는 전부 시안 — 확정한 회차만 컨펌·완료로 바꾼다.';
+    updateKpi();
   }
+  $('#roundViewToggle').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rview]'); if (!b) return;
+    state.roundView = b.getAttribute('data-rview'); lsSet(LS.view, state.roundView); renderRounds();
+  });
   $('#filterChips').addEventListener('click', function (e) {
     var c = e.target.closest('.chip'); if (!c) return;
     state.filter = c.getAttribute('data-filter'); renderRounds();
@@ -588,45 +1111,72 @@
 
   $('#roundList').addEventListener('click', function (e) {
     var lb = e.target.closest('[data-lb]');
-    if (lb) { openLightbox(lb.getAttribute('data-lb'), lb.getAttribute('data-cap')); return; }
-    var ed = e.target.closest('[data-edit]');
-    if (ed) { openRoundModal(state.rounds.filter(function (r) { return r.id === ed.getAttribute('data-edit'); })[0]); return; }
-    var del = e.target.closest('[data-del-round]');
-    if (del) {
-      var id = del.getAttribute('data-del-round');
-      state.rounds = state.rounds.filter(function (r) { return r.id !== id; });
-      saveRounds(); renderRounds(); showToast('회차를 삭제했습니다 · 기본 13회차로 되돌리기 가능');
-    }
+    if (lb) { e.stopPropagation(); openLightbox(lb.getAttribute('data-lb'), lb.getAttribute('data-cap')); return; }
+    if (e.target.closest('.kcard-move')) return;
+    var op = e.target.closest('[data-open-round]');
+    if (op) openDrawer(op.getAttribute('data-open-round'));
+  });
+  $('#roundList').addEventListener('change', function (e) {
+    var sel = e.target.closest('[data-move-round]'); if (!sel) return;
+    var r = state.rounds.filter(function (x) { return x.id === sel.getAttribute('data-move-round'); })[0];
+    if (!r) return;
+    r.status = sel.value; saveRounds(); renderRounds();
+    showToast(r.no + '회차를 ' + r.status + '(으)로 옮겼습니다');
+  });
+  $('#roundList').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('.kcard-move')) return;
+    var op = e.target.closest('[data-open-round]');
+    if (op && e.target === op) { e.preventDefault(); openDrawer(op.getAttribute('data-open-round')); }
   });
 
-  /* ---------- 회차 추가/편집 모달 ---------- */
+  /* ---------- 회차 편집 드로어 ---------- */
   function nextNo() { return state.rounds.reduce(function (m, r) { return Math.max(m, Number(r.no) || 0); }, 0) + 1; }
-  function openRoundModal(r, preset) {
-    var m = $('#roundModal');
+  function openDrawer(id, preset) {
+    var d = $('#roundDrawer');
+    var r = id ? state.rounds.filter(function (x) { return x.id === id; })[0] : null;
+    if (id && !r) return;
     if (r) {
-      $('#rmTitle').textContent = r.no + '회차 수정';
+      $('#rdTitle').textContent = r.no + '회차 편집';
+      $('#rdSub').textContent = '행 클릭으로 연 편집 드로어 · 바꾸고 저장하면 목록·칸반·썸네일 보드와 KPI가 바로 갱신된다.';
       $('#rmId').value = r.id; $('#rmNo').value = r.no; $('#rmKind').value = r.kind; $('#rmStage').value = r.stage;
+      $('#rmStatus').value = ROUND_STATUS.indexOf(r.status) >= 0 ? r.status : '시안';
       $('#rmRes').value = r.res || ''; $('#rmPhrase').value = r.phrase || ''; $('#rmPrompt').value = r.prompt || '';
       $('#rmResult').value = r.result || ''; $('#rmLink').value = r.link || D.chatUrl;
+      $('#rmDelete').hidden = false;
     } else {
       var p = preset || {};
-      $('#rmTitle').textContent = '회차 추가';
+      $('#rdTitle').textContent = '새 회차 추가';
+      $('#rdSub').textContent = '제작 탭에서 기록하면 현재 문구·프롬프트가 미리 채워진다.';
       $('#rmId').value = ''; $('#rmNo').value = p.no || nextNo(); $('#rmKind').value = p.kind || '품목'; $('#rmStage').value = p.stage || '단품';
+      $('#rmStatus').value = '시안';
       $('#rmRes').value = p.res || '1200×896'; $('#rmPhrase').value = p.phrase || ''; $('#rmPrompt').value = p.prompt || '';
       $('#rmResult').value = p.result || ''; $('#rmLink').value = p.link || D.chatUrl;
+      $('#rmDelete').hidden = true;
     }
-    m.hidden = false;
-    setTimeout(function () { $('#rmPrompt').focus(); }, 30);
+    d.classList.add('open'); $('#drawerBackdrop').classList.add('open');
+    d.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { $('#rmPhrase').focus(); } catch (e) {} }, 60);
   }
-  function closeRoundModal() { $('#roundModal').hidden = true; }
-  $('#addRoundBtn').addEventListener('click', function () { openRoundModal(null); });
-  $('#rmCancel').addEventListener('click', closeRoundModal);
-  $('#roundModal').addEventListener('click', function (e) { if (e.target === $('#roundModal')) closeRoundModal(); });
+  function closeDrawer() {
+    $('#roundDrawer').classList.remove('open'); $('#drawerBackdrop').classList.remove('open');
+    $('#roundDrawer').setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+  }
+  $('#addRoundBtn').addEventListener('click', function () { openDrawer(null); });
+  $('#rdClose').addEventListener('click', closeDrawer);
+  $('#rmCancel').addEventListener('click', closeDrawer);
+  $('#drawerBackdrop').addEventListener('click', closeDrawer);
+  $('#rmDelete').addEventListener('click', function () {
+    var id = $('#rmId').value; if (!id) return;
+    state.rounds = state.rounds.filter(function (r) { return r.id !== id; });
+    saveRounds(); renderRounds(); closeDrawer(); showToast('회차를 삭제했습니다 · 기본 13회차로 되돌리기 가능');
+  });
   $('#roundForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var id = $('#rmId').value || ('u' + Date.now().toString(36));
     var obj = {
       id: id, no: Number($('#rmNo').value) || nextNo(), kind: $('#rmKind').value, stage: $('#rmStage').value,
+      status: ROUND_STATUS.indexOf($('#rmStatus').value) >= 0 ? $('#rmStatus').value : '시안',
       phrase: $('#rmPhrase').value.trim(), prompt: $('#rmPrompt').value.trim(), result: $('#rmResult').value.trim(),
       res: $('#rmRes').value.trim(), link: $('#rmLink').value.trim() || D.chatUrl
     };
@@ -634,34 +1184,37 @@
     if (old) { if (old.image) obj.image = old.image; state.rounds = state.rounds.map(function (r) { return r.id === id ? obj : r; }); }
     else state.rounds.push(obj);
     state.rounds.sort(function (a, b) { return a.no - b.no; });
-    saveRounds(); renderRounds(); closeRoundModal(); showToast(old ? '회차를 수정했습니다' : obj.no + '회차를 추가했습니다');
+    saveRounds(); renderRounds(); closeDrawer(); showToast(old ? '회차를 수정했습니다' : obj.no + '회차를 추가했습니다');
   });
   $('#resetRounds').addEventListener('click', function () {
     try { localStorage.removeItem(LS.rounds); } catch (e) {}
-    state.rounds = defaultRounds(); state.filter = 'all'; state.query = ''; $('#roundSearch').value = '';
+    state.rounds = defaultRounds().map(normalizeRound); state.filter = 'all'; state.query = ''; $('#roundSearch').value = '';
     renderRounds(); showToast('기본 13회차로 되돌렸습니다');
   });
   $('#chatLink').href = D.chatUrl;
 
   // 제작 탭 → 작업 내역에 기록
   $('#saveRoundBtn').addEventListener('click', function () {
-    var b = state.builder, so = stageObj(b.stage);
-    var kind = /연희|음식백화점/.test(b.phrase) ? '상호' : '품목';
-    openRoundModal(null, {
+    var b = state.builder, r = curRatio(), lines = getLines();
+    var title = lines[0] || '';
+    var kind = /연희|음식백화점/.test(b.title || '') ? '상호' : '품목';
+    openDrawer(null, {
       no: nextNo(), kind: kind,
-      stage: b.stage === 'board9' ? '3×3' : b.stage === 'grid4' ? '2×2' : '단품',
-      res: so.res, phrase: getLines().join(' / '), prompt: currentPrompt(), result: '', link: D.chatUrl
+      stage: b.ratio === 'board9' ? '3×3' : '단품',
+      res: r.id === 'a4p' ? '990×1400' : r.id === 'sq' ? '1200×1200' : r.id === 'board9' ? '1232×864' : '1200×896',
+      phrase: lines.join(' / ') || title, prompt: promptGemini(), result: '', link: D.chatUrl
     });
   });
 
   /* ============================================================
      3. 품목 · 단가 견적표
      ============================================================ */
-  function charCount(s) { return String(s || '').replace(/\s+/g, '').length; }
   function defaultQuote() {
-    return { basis: 'item', rows: D.quoteDefaults.map(function (r, i) {
-      return { id: 'q' + (i + 1), item: r.item, type: r.type, round: r.round, unitPrice: '', qty: 1, status: r.status, memo: '' };
-    }) };
+    return {
+      basis: 'item', rows: D.quoteDefaults.map(function (r, i) {
+        return { id: 'q' + (i + 1), item: r.item, type: r.type, round: r.round, unitPrice: '', qty: 1, status: r.status, memo: '' };
+      })
+    };
   }
   function loadQuote() {
     var q = lsGet(LS.quote, null);
@@ -684,7 +1237,7 @@
     if (r.unitPrice === '' || r.unitPrice == null) return null;
     var p = parseFloat(r.unitPrice); if (isNaN(p)) return null;
     var q = parseFloat(r.qty); if (isNaN(q) || q < 0) q = 0;
-    if (state.quote.basis === 'char') return Math.round(p * charCount(r.item) * q);
+    if (state.quote && state.quote.basis === 'char') return Math.round(p * charCount(r.item) * q);
     return Math.round(p * q);
   }
   function options(arr, cur) { return arr.map(function (x) { return '<option' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }
@@ -721,6 +1274,7 @@
     $('#sumSupply').textContent = any ? fmt(supply) + '원' : '—';
     $('#sumVat').textContent = any ? fmt(vat) + '원' : '—';
     $('#sumTotal').textContent = any ? fmt(total) + '원' : '—';
+    updateKpi();
     return { any: any, supply: supply, vat: vat, total: total };
   }
 
@@ -785,7 +1339,6 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
   }
-  function stamp() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()); }
   function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
   function quoteCsv() {
     var t = updateQuoteNumbers();
@@ -802,11 +1355,11 @@
     return '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
   }
   $('#csvBtn').addEventListener('click', function () {
-    downloadFile('POP_견적표_' + stamp() + '.csv', quoteCsv(), 'text/csv;charset=utf-8');
+    downloadFile('POP_견적표_' + stampDay() + '.csv', quoteCsv(), 'text/csv;charset=utf-8');
     showToast('CSV 파일을 내려받았습니다');
   });
   $('#jsonBtn').addEventListener('click', function () {
-    downloadFile('POP_견적_백업_' + stamp() + '.json', JSON.stringify({ app: 'pop-studio', kind: 'quote', exportedAt: new Date().toISOString(), basis: state.quote.basis, rows: state.quote.rows }, null, 2), 'application/json');
+    downloadFile('POP_견적_백업_' + stampDay() + '.json', JSON.stringify({ app: 'pop-studio', kind: 'quote', exportedAt: new Date().toISOString(), basis: state.quote.basis, rows: state.quote.rows }, null, 2), 'application/json');
     showToast('JSON 백업을 내려받았습니다');
   });
   $('#jsonLoadBtn').addEventListener('click', function () { $('#jsonInput').click(); });
@@ -830,6 +1383,90 @@
     rd.readAsText(f); e.target.value = '';
   });
 
+  /* ---------- 시장 벤치마킹 · 추천 패키지 · 전환 카피 ---------- */
+  function renderBench() {
+    var B = D.benchmark;
+    $('#benchStats').innerHTML = [
+      { k: '크몽', v: B.counts.kmong + '건', s: '파일형 5,000원~30,000원' },
+      { k: '아이디어스', v: B.counts.idus + '건', s: '실물 코팅 3,500원~13,000원' },
+      { k: '숨고', v: '평균 ' + fmt(B.soomgo.average) + '원', s: fmt(B.soomgo.min) + '~' + fmt(B.soomgo.max) + '원 · 견적요청 ' + fmt(B.soomgo.requests) + '건' },
+      { k: '인스타그램', v: B.counts.instagram + '건', s: '판매 방식 미확인' },
+      { k: '스마트스토어 원문', v: '미확인', s: '상품 URL 확보 실패', unknown: true }
+    ].map(function (x) {
+      return '<div class="bench-stat' + (x.unknown ? ' is-unknown' : '') + '"><span class="bs-k">' + esc(x.k) + '</span><b class="bs-v">' + esc(x.v) + '</b><span class="bs-s">' + esc(x.s) + '</span></div>';
+    }).join('');
+    $('#benchNote').textContent = '작성 ' + B.author + ' · 확인일 ' + B.checkedOn + ' · ' + B.smartstoreNote;
+
+    $('#pkgGrid').innerHTML = B.packages.map(function (p) {
+      return '<article class="pkg' + (p.recommended ? ' is-rec' : '') + '">' +
+        '<div class="pkg-head"><b>' + esc(p.name) + '</b>' + (p.recommended ? '<span class="tag rec">추천</span>' : '') + '</div>' +
+        '<div class="pkg-price">' + fmt(p.price) + '원</div>' +
+        '<ul class="pkg-inc">' + p.includes.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' +
+        '<p class="ai-note">인쇄·코팅·배송 별도</p>' +
+        '<button class="btn sm' + (p.recommended ? ' primary' : '') + '" type="button" data-pkg="' + esc(p.id) + '">견적표에 불러오기</button>' +
+        '</article>';
+    }).join('');
+    $('#pkgNote').textContent = B.packageNote;
+
+    $('#benchTable').innerHTML = '<thead><tr><th>플랫폼</th><th>판매자 · 상품</th><th>기본가</th><th>옵션·구성</th><th>평점·리뷰·거래</th><th>원문</th></tr></thead><tbody>' +
+      B.entries.map(function (e) {
+        return '<tr><td data-label="플랫폼"><b>' + esc(e.platform) + '</b></td>' +
+          '<td data-label="판매자·상품">' + esc(e.seller) + ' · ' + esc(e.product) + '</td>' +
+          '<td data-label="기본가"><b>' + esc(e.price) + '</b></td>' +
+          '<td data-label="옵션·구성">' + esc(e.options) + '</td>' +
+          '<td data-label="평점·리뷰·거래">' + esc(e.stats) + '</td>' +
+          '<td data-label="원문"><a class="rlink" href="' + esc(e.url) + '" target="_blank" rel="noopener">원문 ↗</a></td></tr>';
+      }).join('') + '</tbody>';
+
+    $('#benchBands').innerHTML = '<div class="band-list">' + B.bands.map(function (b) {
+      return '<div class="band"><b>' + esc(b.name) + '</b><span>' + esc(b.range) + '</span><span class="thin">' + esc(b.note) + '</span></div>';
+    }).join('') + '</div>';
+    $('#benchSim').innerHTML = '<div class="band-list">' + B.simulation.map(function (s) {
+      return '<div class="band"><b>' + esc(s.name) + ' ' + fmt(s.price) + '원</b><span class="thin">' + esc(s.basis) + '</span> <a class="rlink" href="' + esc(s.url) + '" target="_blank" rel="noopener">근거 ↗</a></div>';
+    }).join('') + '</div>';
+
+    var C = B.copy;
+    $('#copyKeywords').innerHTML = '<div class="kw-row"><span class="kw-k">칭찬 키워드</span>' + C.praiseKeywords.map(function (k) { return '<span class="kw-chip">' + esc(k) + '</span>'; }).join('') + '</div>' +
+      '<blockquote class="kw-quote">“' + esc(C.praiseReview) + '” <span class="thin">— 숨고 후기 원문 1건</span></blockquote>' +
+      '<p class="ai-note">불만 키워드: <b>미확인</b> — ' + esc(C.complaintNote) + '</p>';
+    $('#benchUnc').textContent = '미확인 항목: ' + B.unconfirmed.join(' / ');
+  }
+  function copyTextFor(kind) {
+    var C = D.benchmark.copy;
+    if (kind === 'titles') return '[상품 제목 후보 5개]\n' + C.titles.map(function (t, i) { return (i + 1) + '. ' + t; }).join('\n');
+    if (kind === 'hooks') return '[상세페이지 상단 훅 3개]\n' + C.hooks.map(function (t, i) { return (i + 1) + '. ' + t; }).join('\n');
+    if (kind === 'points') return '[핵심 차별 포인트 3개]\n' + C.points.map(function (t, i) { return (i + 1) + '. ' + t; }).join('\n') + '\n\n[AI 사용 설명]\n' + C.aiNote;
+    if (kind === 'ai') return '[AI 사용 설명 문구]\n' + C.aiNote;
+    if (kind === 'faq') return '[자주 묻는 질문]\n' + C.faq.map(function (x) { return 'Q. ' + x[0] + '\nA. ' + x[1]; }).join('\n\n');
+    return '[POP 글씨 판매 전환 카피 템플릿]\n\n[상품 제목 후보 5개]\n' + C.titles.map(function (t, i) { return (i + 1) + '. ' + t; }).join('\n') +
+      '\n\n[상세페이지 상단 훅 3개]\n' + C.hooks.map(function (t, i) { return (i + 1) + '. ' + t; }).join('\n') +
+      '\n\n[핵심 차별 포인트 3개]\n' + C.points.map(function (t, i) { return (i + 1) + '. ' + t; }).join('\n') +
+      '\n\n[AI 사용 설명]\n' + C.aiNote +
+      '\n\n[자주 묻는 질문]\n' + C.faq.map(function (x) { return 'Q. ' + x[0] + '\nA. ' + x[1]; }).join('\n\n') +
+      '\n\n[근거 메모] 칭찬 키워드: ' + C.praiseKeywords.join(', ') + ' (숨고 후기 원문 1건). ' + C.complaintNote;
+  }
+  $('#copyActions').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy-copy]'); if (!b) return;
+    var kind = b.getAttribute('data-copy-copy');
+    var text = copyTextFor(kind);
+    $('#copyPreview').textContent = text;
+    copyText(text, b.textContent.trim() + ' 복사했습니다');
+  });
+  $('#pkgGrid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pkg]'); if (!b) return;
+    var pkg = D.benchmark.packages.filter(function (p) { return p.id === b.getAttribute('data-pkg'); })[0]; if (!pkg) return;
+    var hasTyped = state.quote.rows.some(function (r) { return String(r.unitPrice == null ? '' : r.unitPrice).trim() !== ''; });
+    if (hasTyped && !window.confirm('현재 견적표를 ' + pkg.name + ' 패키지 구성으로 교체합니다. 입력한 단가·품목이 바뀝니다. 계속할까요?')) return;
+    state.quote = {
+      basis: 'item',
+      rows: [{ id: 'pkg-' + pkg.id + '-' + Date.now().toString(36), item: pkg.rowItem, type: pkg.rowType, round: '', unitPrice: String(pkg.price), qty: 1, status: '요청', memo: pkg.memo }]
+    };
+    saveQuote(); renderQuote();
+    showToast(pkg.name + ' 패키지(' + fmt(pkg.price) + '원)를 견적표에 불러왔습니다 · 인쇄·배송 별도');
+    var top = $('#tab-quote .block');
+    if (top && top.scrollIntoView) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   /* ============================================================
      4. 라이트박스
      ============================================================ */
@@ -851,33 +1488,34 @@
     var dy = e.touches[0].clientY - lbY;
     if (dy > 80) { lbY = null; closeLightbox(); }
   }, { passive: true });
-  var mdY = null;
-  $('#roundModal').addEventListener('touchstart', function (e) { mdY = (e.target === $('#roundModal')) ? e.touches[0].clientY : null; }, { passive: true });
-  $('#roundModal').addEventListener('touchmove', function (e) {
-    if (mdY == null) return;
-    if (e.touches[0].clientY - mdY > 90) { mdY = null; closeRoundModal(); }
-  }, { passive: true });
-  $$('.sample-open').forEach(function (b) {
-    b.addEventListener('click', function () { openLightbox(b.getAttribute('data-img'), b.getAttribute('data-cap')); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.sample-open');
+    if (b) openLightbox(b.getAttribute('data-img'), b.getAttribute('data-cap'));
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (!$('#lightbox').hidden) { closeLightbox(); return; }
-    if (!$('#roundModal').hidden) closeRoundModal();
+    if ($('#roundDrawer').classList.contains('open')) closeDrawer();
   });
 
   /* ============================================================
      초기화
      ============================================================ */
-  renderStages(); renderMods(); renderRings(); renderPalettes(); renderIlls(); renderSwitches();
-  $('#mainPhrase').value = state.builder.phrase;
-  renderPrompt(); renderPreview();
+  renderPresets();
+  renderIcons();
+  renderBgSeg();
+  renderRatioSeg();
+  renderPalettes();
+  renderPrompt();
+  renderLive();
   loadRounds(); renderRounds();
   loadQuote(); renderQuote();
+  renderBench();
+  initByok();
 
-  if (window.ResizeObserver) {
-    try { new ResizeObserver(function () { fitPreviewScale(); }).observe($('#previewFrame')); } catch (e) {}
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { renderLive(); }).catch(function () {});
   }
-  window.addEventListener('resize', fitPreviewScale);
+  window.addEventListener('resize', function () { /* canvas CSS로 자동 축소 */ });
 })();

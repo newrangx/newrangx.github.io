@@ -179,3 +179,231 @@ window.POP_DATA = {
     }
   ]
 };
+
+/* ============================================================
+   v2 추가 (2026-12-26)
+   · 스타일 DNA 프리셋 6종(연희김치 확정 1 + 참고용 레시피 5)
+   · 비율·배경·소재 아이콘
+   · 시장 벤치마킹·추천 패키지·전환 카피 (뮤대리 2026-12-26 실측)
+   ============================================================ */
+Object.assign(window.POP_DATA, {
+  /* ---------- 스타일 DNA 프리셋 ----------
+     yeonhui 1종은 실제 샘플 2장(assets/sample-round4·13.webp)에서 확인한 확정 스타일.
+     나머지 5종은 실제 샘플 이미지가 없는 '참고용 프롬프트 레시피'다. */
+  presets: [
+    {
+      id: 'yeonhui', no: 1, name: '연희김치 3D 둥근 손글씨 POP', badge: '추천 · 고정',
+      confirmed: true,
+      refs: [
+        { src: 'assets/sample-round4.webp', cap: '4회차 · 연희김치음식백화점 (장독대·고추, 노란 글씨)' },
+        { src: 'assets/sample-round13.webp', cap: '13회차 · 아삭아삭 맛있는 장아찌 (연두 글씨)' }
+      ],
+      dnaShort: '굵은 둥근 매직 펜 · 흰 2중 외곽선 + 두꺼운 입체 그림자 · 광택 하이라이트 점',
+      dna: [
+        ['펜', '굵은 둥근 매직 펜 붓터치, 도톰하고 둥글둥글한 자형(자·모 크기 변화 큼)'],
+        ['외곽선', '흰 2중 외곽선 + 두꺼운 검은색 입체 그림자'],
+        ['하이라이트', '광택 하이라이트 점(흰색·연한 색 점과 줄기)'],
+        ['배경', '밝은 단색 또는 은은한 배경 (#FFFFFF 누끼 옵션)'],
+        ['포인트', '음식·소재 포인트 2D 손그림 일러스트'],
+        ['글자', '선명한 한글 정자 — 오탈자 없이 정확하게']
+      ],
+      palette: { main: '#F7B500', sub: '#3B5B2A', hi: '#FFF2A8', ink: '#1C1C1C', ring: '#A6E45A', bg: '#FFF6DA', badge: '#E2382E' },
+      enDna: 'thick round Korean POP hand-lettering drawn with a bold round magic brush pen, white double outline with a thick black 3D drop shadow, glossy white highlight dots, crisp readable Hangul jeongja lettering, bright flat or soft pastel background, small flat 2D hand-drawn food ingredient illustration accents, yellow 4-point sparkles and tiny hearts',
+      avoid: 'photorealism, 3D render, paper texture, watermark, extra text, misspelled Hangul, blurry edges'
+    },
+    {
+      id: 'sale', no: 2, name: '특가·할인 마트형', badge: '참고용 레시피',
+      confirmed: false, refs: [],
+      dnaShort: '노랑·빨강 고대비 · 별·폭발 배지 · 가격 숫자 강조',
+      dna: [
+        ['펜', '굵고 각진 마트 전단 POP 펜, 숫자는 더 크게'],
+        ['외곽선', '흰 테두리 + 빨간색 두꺼운 그림자'],
+        ['하이라이트', '노란 줄무늬 강조와 광택 점'],
+        ['배경', '밝은 노란 단색 배경'],
+        ['포인트', '노란 별·폭발(스파이크) 배지, 가격 강조 리본'],
+        ['글자', '선명한 한글 정자 — 오탈자 없이 정확하게']
+      ],
+      palette: { main: '#E60012', sub: '#1C1C1C', hi: '#FFE600', ink: '#1C1C1C', ring: '#FFD400', bg: '#FFF3A8', badge: '#FF3B00' },
+      enDna: 'high-contrast yellow and red Korean mart sale POP lettering, thick blocky sign-painter brush lettering, huge price digits, white outline with heavy red drop shadow, yellow starburst badges and explosion spikes, bright yellow flat background, crisp readable Hangul jeongja, bold promotional energy',
+      avoid: 'photorealism, 3D render, watermark, extra text, misspelled Hangul'
+    },
+    {
+      id: 'market', no: 3, name: '반찬·전통시장 정감형', badge: '참고용 레시피',
+      confirmed: false, refs: [],
+      dnaShort: '따뜻한 주황·초록 · 둥근 붓글씨 · 손맛 강조',
+      dna: [
+        ['펜', '둥근 캘리그래피 붓글씨, 손맛 나는 획 굵기 변화'],
+        ['외곽선', '진한 갈색 얇은 외곽선 + 부드러운 그림자'],
+        ['하이라이트', '옅은 크림색 하이라이트'],
+        ['배경', '따뜻한 미색·연한 주황 배경'],
+        ['포인트', '항아리·반찬 그릇·고추·마늘 손그림'],
+        ['글자', '선명한 한글 정자 — 오탈자 없이 정확하게']
+      ],
+      palette: { main: '#E86A17', sub: '#2F6B2F', hi: '#FFE3B8', ink: '#3B2413', ring: '#F6C26B', bg: '#FFF1DC', badge: '#2F6B2F' },
+      enDna: 'warm orange and green Korean traditional market hand-painted POP lettering, round brush calligraphy with friendly hand-made strokes, thin dark brown outline and soft shadow, cream highlights, warm ivory background, small hand-drawn crock jar, side-dish bowl, chili and garlic accents, crisp readable Hangul jeongja, cozy homestyle mood',
+      avoid: 'photorealism, 3D render, watermark, extra text, misspelled Hangul'
+    },
+    {
+      id: 'cafe', no: 4, name: '카페·디저트 감성형', badge: '참고용 레시피',
+      confirmed: false, refs: [],
+      dnaShort: '크림·브라운·코랄 · 부드러운 마카 · 여백 있는 미니멀',
+      dna: [
+        ['펜', '부드러운 마카펜 손글씨, 둥글고 가벼운 획'],
+        ['외곽선', '없거나 얇은 브라운 선 + 아주 옅은 그림자'],
+        ['하이라이트', '크림색 작은 광택 점'],
+        ['배경', '크림·베이지 단색 배경, 여백 넉넉히'],
+        ['포인트', '커피컵·케이크·머그·콩 등 미니 아이콘'],
+        ['글자', '선명한 한글 정자 — 오탈자 없이 정확하게']
+      ],
+      palette: { main: '#C8553D', sub: '#5B3A29', hi: '#FFE9D6', ink: '#3A281E', ring: '#E7C9A9', bg: '#F7EFE6', badge: '#D9886A' },
+      enDna: 'soft creamy Korean cafe hand-lettering with a smooth marker pen, gently rounded strokes, cream brown and coral palette, minimal layout with generous whitespace, thin brown outline or no outline, tiny glossy highlight dots, small coffee cup cake and mug icons, cream beige flat background, crisp readable Hangul jeongja, cozy bakery mood',
+      avoid: 'photorealism, 3D render, heavy black outline, watermark, extra text, misspelled Hangul'
+    },
+    {
+      id: 'notice', no: 5, name: '안내·공지 깔끔형', badge: '참고용 레시피',
+      confirmed: false, refs: [],
+      dnaShort: '네이비·민트 · 단정한 굵은 손글씨 · 장식 최소',
+      dna: [
+        ['펜', '단정하고 굵은 손글씨, 자간 반듯하게 정렬'],
+        ['외곽선', '얇은 흰 테두리만, 그림자 최소'],
+        ['하이라이트', '거의 없음(민트 포인트 선)'],
+        ['배경', '흰색 또는 아주 연한 민트 배경'],
+        ['포인트', '화살표·확인 아이콘 등 최소한만'],
+        ['글자', '선명한 한글 정자 — 오탈자 없이 정확하게']
+      ],
+      palette: { main: '#1E3A5F', sub: '#1F8A80', hi: '#CFEFEA', ink: '#172A42', ring: '#BFE3DF', bg: '#FFFFFF', badge: '#1F8A80' },
+      enDna: 'clean neat Korean notice hand-lettering, thick uniform strokes neatly aligned, navy and mint palette, very light decoration, thin white outline with minimal shadow, white or pale mint flat background, simple arrow or check icon only, crisp readable Hangul jeongja, clear practical signboard mood',
+      avoid: 'photorealism, 3D render, busy decorations, watermark, extra text, misspelled Hangul'
+    },
+    {
+      id: 'event', no: 6, name: '행사·이벤트 팝업형', badge: '참고용 레시피',
+      confirmed: false, refs: [],
+      dnaShort: '비비드 멀티컬러 · 입체 리본 배너 · 반짝이',
+      dna: [
+        ['펜', '아주 굵은 팝 손글씨, 글자마다 살짝 기울여 리듬감'],
+        ['외곽선', '흰 굵은 테두리 + 보라/핑크 두꺼운 그림자'],
+        ['하이라이트', '글로시한 흰 하이라이트 큰 점'],
+        ['배경', '비비드 핑크·시안·옐로 그라데이션'],
+        ['포인트', '입체 리본 배너, 반짝이·별·컨페티'],
+        ['글자', '선명한 한글 정자 — 오탈자 없이 정확하게']
+      ],
+      palette: { main: '#FF3D9A', sub: '#00C2D1', hi: '#FFF27A', ink: '#2B1B4A', ring: '#FFE14D', bg: '#FBE3FF', badge: '#7B3FF2' },
+      enDna: 'vivid multicolor Korean event pop-up POP lettering, very thick playful hand-lettering with slight bounce, white bold outline with purple and pink 3D drop shadow, glossy white highlight dots, pink cyan yellow gradient background, 3D ribbon banner, sparkles stars and confetti, crisp readable Hangul jeongja, festive high-energy mood',
+      avoid: 'photorealism, 3D render, watermark, extra text, misspelled Hangul'
+    }
+  ],
+
+  /* ---------- 비율 ---------- */
+  ratios: [
+    { id: 'a4l', name: 'A4 가로', sub: '1.414 : 1 · 297×210mm', w: 1400, h: 990, imagen: '4:3', prompt: 'A4 가로(297×210mm, 1.414:1) 인쇄용' },
+    { id: 'a4p', name: 'A4 세로', sub: '1 : 1.414 · 210×297mm', w: 990, h: 1400, imagen: '3:4', prompt: 'A4 세로(210×297mm) 인쇄용' },
+    { id: 'sq', name: '정사각 1:1', sub: '1080×1080 소셜·스티커', w: 1200, h: 1200, imagen: '1:1', prompt: '정사각 1:1 이미지' },
+    { id: 'board9', name: '3×3 9안 보드', sub: 'A4 가로 한 장에 9안', w: 1400, h: 990, imagen: '4:3', prompt: 'A4 가로 한 장에 3행 3열로 나눈 3×3 시안 9안 보드' }
+  ],
+
+  /* ---------- 배경 ---------- */
+  backgrounds: [
+    { id: 'white', name: '흰 배경 누끼', sub: '#FFFFFF · 컷팅·출력용' },
+    { id: 'color', name: '컬러 배경', sub: '프리셋 대표 배경색' }
+  ],
+
+  /* ---------- 소재 아이콘 칩 (이모지는 간이 미리보기 표시용) ---------- */
+  iconChips: [
+    { emoji: '🌶️', label: '고추' },
+    { emoji: '🥬', label: '포기김치' },
+    { emoji: '🏺', label: '장독대' },
+    { emoji: '🍲', label: '뚝배기' },
+    { emoji: '🥄', label: '국자' },
+    { emoji: '🥣', label: '식혜 그릇' },
+    { emoji: '🫗', label: '들기름' },
+    { emoji: '☕', label: '커피' },
+    { emoji: '🍰', label: '케이크' },
+    { emoji: '🧁', label: '디저트' },
+    { emoji: '⭐', label: '별' },
+    { emoji: '🎀', label: '리본' }
+  ],
+
+  /* ---------- 시장 벤치마킹 (뮤대리 2026-12-26 실측) ---------- */
+  benchmark: {
+    author: '뮤대리', checkedOn: '2026-12-26',
+    sourceFile: 'downloads/muse_pop_market_1226.md',
+    counts: { kmong: 7, idus: 2, soomgo: 1, instagram: 1 },
+    smartstoreNote: '네이버 스마트스토어 원문은 검색 결과에서 직접 열리는 상품 URL을 확보하지 못함 → 원문 가격·리뷰는 접속 불가/미확인. 쿠팡·미러 페이지 수치는 스마트스토어 가격으로 쓰지 않음.',
+    soomgo: { average: 35000, min: 10000, max: 100000, requests: 4100, experts: 493 },
+    bands: [
+      { name: '초보·저가 파일형', range: '5,000~15,000원', note: '시안 1개, 빠른 납기, 리뷰 적음, 원본 미제공이 많음' },
+      { name: '중급 실무형', range: '30,000~60,000원', note: 'A4/A3 인쇄용 파일, 수정 2~3회, 업종 맞춤' },
+      { name: '프리미엄·세트형', range: '80,000~120,000원 이상', note: '메뉴판·POP·배너·SNS 세트, 원본 파일, 카피 기획 포함' }
+    ],
+    entries: [
+      { seller: '윤꽁zydn1014', product: '이름pop·글씨pop', platform: '크몽', price: '5,000원', options: '한 글자 5,000원, 3글자 14,000원, 5글자 이상 50,000원. JPG·PNG·AI, 원본·상업 이용 옵션, 수정 1회, 추가 수정 1,000원', stats: '만족도 100%, 거래 1건, 리뷰 0건', url: 'https://kmong.com/gig/746673' },
+      { seller: '밤비자까', product: '매장 홍보용 POP 디자인', platform: '크몽', price: '5,000원', options: 'POP 1종, 시안 1개, 간단 수정 3회, 1~2일, PNG·JPG, 요청 시 PDF. 인쇄·배송 없음, 원본 미제공', stats: '거래 1건, 리뷰 0건', url: 'https://kmong.com/gig/825972' },
+      { seller: '시아에셋', product: '음식점 메뉴판 카페 알림판 POP 디자인', platform: '크몽', price: '30,000원', options: 'A4 단면 30,000원, 양면 또는 단면 2종 39,000원, 메뉴판+POP+SNS 55,000원. 300dpi PDF·PNG, 급행 +10,000원', stats: '미확인', url: 'https://kmong.com/gig/934224' },
+      { seller: '식당 카페', product: '메뉴판 디자인 제작 POP 배너 인쇄용', platform: '크몽', price: '30,000원', options: 'A4/A3 단면 30,000원, 메뉴판+POP/SNS 60,000원, 배너 포함 세트 120,000원. 프리미엄 PPTX 원본 포함', stats: '미확인', url: 'https://kmong.com/gig/935327' },
+      { seller: '세연디자인', product: '매장 휴무표 메뉴판 POP 리뷰QR 디자인', platform: '크몽', price: '30,000원', options: '공지 1장 30,000원, A4~A3 메뉴판/POP 60,000원, 3종 세트 100,000원. 시안 1~2개, 수정 2~3회', stats: '미확인', url: 'https://kmong.com/gig/852760' },
+      { seller: '라운더스', product: '식당 카페 메뉴판 디자인 A4 인쇄용 가격표 제작', platform: '크몽', price: '15,000원', options: 'A4 단면 15,000원, 양면+POP 30,000원, 3종 55,000원. PDF·JPG, 인쇄·코팅 없음', stats: '미확인', url: 'https://kmong.com/gig/901714' },
+      { seller: '안티포즈', product: '카페 식당 메뉴판 포스터 디자인', platform: '크몽', price: '30,000원', options: '텍스트형 30,000원, 이미지형 50,000원, 디테일형 80,000원. 수정 2회, 추가 수정 5,000원, 추가 시안 50,000원', stats: '미확인', url: 'https://kmong.com/gig/760801' },
+      { seller: '예쁜손글씨 팝핀피오피', product: '손글씨 쇼카드 주문제작', platform: '아이디어스', price: '3,500원', options: '약 7×10cm 쇼카드, 코팅 배송, 색상 조합 2종. 글자 수 많으면 제작 어려움', stats: '4.9점, 리뷰 18건', url: 'https://www.idus.com/v2/product/c75af1b8-c236-475a-9824-6e74b3c449bc' },
+      { seller: '앙키디자인', product: '눈에 띄는 입체 POP 가격표 코팅', platform: '아이디어스', price: '13,000원', options: '맞춤 제작, 코팅. 전통시장·반찬가게·김치가게·카페·식당 추천 문구', stats: '미확인', url: 'https://www.idus.com/v2/product/c4dd7764-1011-4f10-864a-efdd43863185' },
+      { seller: 'POP예쁜글씨 제작 가격 정보', product: '숨고 가격 정보', platform: '숨고', price: '평균 35,000원', options: '최저 10,000원, 최고 100,000원. 사이즈가 클수록 가격 상승. 누적 견적요청 4,100건, 활동고수 493명', stats: '플랫폼 집계', url: 'https://soomgo.com/prices/POP예쁜글씨-제작' },
+      { seller: '예쁜글씨POP 한혜선', product: '업종별 POP 주문제작', platform: '숨고', price: '13,000원', options: '선거포스터·응원도구·행사용품. 기간 2일 표기', stats: '미확인', url: 'https://soomgo.com/portfolio/detail/69083f99bc65844bee978fa0' },
+      { seller: '햇살POP예쁜글씨', product: 'POP 수업·시연작 게시물', platform: '인스타그램', price: '미확인', options: 'POP 수업·시연작 게시물. 판매 방식은 게시물만으로 미확인', stats: '팔로워 3.9K 표기, 좋아요 40, 댓글 2', url: 'https://www.instagram.com/p/DazkhAzSZ5q/' }
+    ],
+    packages: [
+      { id: 'basic', name: '베이직', price: 29000, recommended: false,
+        includes: ['POP 1종', '시안 3안', '수정 2회', 'PNG·PDF', 'A4 가로'],
+        memo: '시안 3안 · 수정 2회 · PNG·PDF · A4 가로',
+        rowItem: '베이직 패키지 · POP 1종', rowType: '단품 A4' },
+      { id: 'standard', name: '스탠다드', price: 69000, recommended: true,
+        includes: ['상호 1종+품목 5종 또는 POP 6종', '3×3 9안 보드', '수정 3회', 'PNG·PDF', '출력 가이드'],
+        memo: '3×3 9안 보드 · 수정 3회 · PNG·PDF · 출력 가이드',
+        rowItem: '스탠다드 패키지 · 상호 1종+품목 5종 (POP 6종)', rowType: '단품 A4' },
+      { id: 'premium', name: '프리미엄', price: 120000, recommended: false,
+        includes: ['POP 6종+메뉴판 또는 안내문 1종', '시안 9안', '수정 5회', '원본 파일 협의', '급행 우선', '인쇄 사양 상담'],
+        memo: '시안 9안 · 수정 5회 · 원본 파일 협의 · 급행 우선 · 인쇄 사양 상담',
+        rowItem: '프리미엄 패키지 · POP 6종+메뉴판/안내문 1종', rowType: '단품 A4' }
+    ],
+    packageNote: '실물 인쇄·코팅·배송은 별도 견적. 원가와 배송비가 확인되지 않아 미확인. 추천은 스탠다드 69,000원(중가 밴드).',
+    simulation: [
+      { name: '저가', price: 30000, basis: '밤비자까 1종 5,000원 × 6종. 단, 시안 선택권과 검수는 약함.', url: 'https://kmong.com/gig/825972' },
+      { name: '중가', price: 69000, basis: '라운더스 양면+POP 30,000원과 시아에셋 2종 39,000원 기준 6종 세트 할인 추정.', url: 'https://kmong.com/gig/901714' },
+      { name: '고가', price: 120000, basis: '메뉴판·POP·배너 세트 120,000원, 세연디자인 3종 100,000원 프리미엄 밴드.', url: 'https://kmong.com/gig/935327' }
+    ],
+    unconfirmed: [
+      '네이버 스마트스토어 원문 상품 가격·리뷰: 접속 불가/미확인',
+      '인스타그램·스레드 판매 계정의 실제 판매가와 주문 방식: 게시물만으로 미확인',
+      '실물 인쇄·코팅 원가와 배송비: 미확인',
+      '뉴랑 디자인 POP 상품의 실제 전환율과 리뷰: 아직 없음'
+    ],
+    copy: {
+      titles: [
+        '식당·반찬가게 A4 POP 글씨 제작, 출력용 파일로 드립니다',
+        '김치가게·반찬가게 품목 POP 6종 세트 제작',
+        '매장 가격표·메뉴 POP 손글씨, 9안 보고 고르세요',
+        'A4 가로 흰 배경 POP 글씨, 컷팅·출력까지 생각해 만듭니다',
+        '카페·학원·매장 안내 POP 제작, 문구만 보내 주세요'
+      ],
+      hooks: [
+        '품목은 많은데 가격표가 제각각이면, 손님 눈이 먼저 피곤해집니다.',
+        '문구만 보내 주세요. A4 가로 출력용 POP로 정리해 드립니다.',
+        '시안 9개를 보고 고르고, 최종 파일은 인쇄소에 바로 넘길 수 있게 드립니다.'
+      ],
+      points: [
+        '3×3 9안 선택권: 한 장만 받고 끝내지 않고 방향을 비교해 고른다.',
+        '흰 배경 컷팅·출력 최적화: A4 가로, #FFFFFF, 종이 질감·그림자 제거로 출력과 컷팅이 쉽다.',
+        '식당·반찬가게 실전 맞춤: 상호와 품목 문구를 한 세트로 맞춰 매장 안에서 톤이 흔들리지 않는다.'
+      ],
+      aiNote: '시안 탐색에는 AI 이미지 생성을 활용하고, 최종 문구·오탈자·크기·출력 규격은 디자이너가 직접 검수합니다. 실제 음식 사진이 아닌 그림 요소는 매장 홍보용 일러스트로 사용하며, 인쇄 전 최종 확인을 거칩니다.',
+      faq: [
+        ['인쇄까지 해 주나요?', '기본 상품은 출력용 파일 납품입니다. 인쇄·코팅·배송은 수량과 규격을 확인한 뒤 별도 견적으로 안내합니다.'],
+        ['문구만 보내면 되나요?', '상호, 품목명, 가격, 원하는 분위기, 출력 크기를 보내 주세요. 참고 이미지가 있으면 함께 보내 주세요.'],
+        ['수정은 몇 번 가능한가요?', '패키지별 수정 횟수 안에서 문구·색상·배치를 고칠 수 있습니다. 전체 방향을 바꾸는 재작업은 추가 견적이 필요합니다.'],
+        ['상업적으로 써도 되나요?', '구매한 매장의 홍보 목적으로 사용할 수 있습니다. 디자인 자체를 재판매하거나 템플릿으로 재배포하는 것은 불가합니다.'],
+        ['파일은 무엇으로 받나요?', 'PNG와 PDF를 기본으로 드립니다. 원본 파일은 프리미엄 또는 별도 옵션으로 협의합니다.']
+      ],
+      praiseKeywords: ['가격 대비 품질', '손님 반응', '재주문 의사'],
+      praiseReview: '가게 분위기를 화사하게 바꿔보고 싶어서 새로 맡긴 곳인데 저렴한 가격에 엄청난 퀄리티를 보여주셔서 깜짝 놀랐어요! 손님들도 너무 이쁘다고 만족하시고, 가게에 귀여운 마스코트까지! 진짜 만족합니다. 메뉴판 바꿀 때도 여기에 맡겨야겠어요.',
+      complaintNote: '직접 확인한 불만 리뷰 원문은 부족해 미확인. 상세페이지 FAQ에서 반복되는 인쇄 포함 여부·수정 범위·오탈자·색감 차이는 리뷰 불만이 아니라 구매 전 불안 요소로, 판매자가 미리 방어하는 항목이다.'
+    }
+  }
+});

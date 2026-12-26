@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>POP 글씨 스튜디오 — 뉴랑 디자인</title>
-<meta name="description" content="연희김치음식백화점 POP 손글씨 제작 대시보드 — 프롬프트 빌더, 13회차 작업 내역, 품목·단가 견적표, 스타일·출력 가이드">
+<meta name="description" content="연희김치 3D 손글씨 POP 스타일 DNA 프리셋으로 AI별 이미지 생성 프롬프트를 뽑는 POP 글씨 작업대 — 구도·배치 미리보기, 13회차 작업 내역, 단가·시장 벤치마킹 견적표, 스타일·출력 가이드">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1319" media="(prefers-color-scheme: dark)">
@@ -23,7 +23,7 @@
         </span>
         <div class="brand-txt">
           <h1>POP 글씨 스튜디오</h1>
-          <p class="brand-sub">연희김치음식백화점 · 지과장 13회차 작업분 기반</p>
+          <p class="brand-sub">연희김치 확정 스타일 DNA 프리셋 기반 프롬프트 작업대</p>
         </div>
       </div>
       <div class="top-actions">
@@ -48,111 +48,218 @@
 
 <main class="wrap">
 
-  <!-- ================= 1. 제작 · 프롬프트 빌더 ================= -->
+  <!-- ============ 상단 컴팩트 KPI 요약 스트립 ============ -->
+  <section class="kpi-strip" id="kpiStrip" aria-label="작업 요약">
+    <div class="kpi">
+      <span class="k">작업 회차</span>
+      <b id="kpiRounds">—</b>
+      <span class="sub" id="kpiRoundsSub"></span>
+    </div>
+    <div class="kpi">
+      <span class="k">납품 상태</span>
+      <b id="kpiStatus">—</b>
+      <span class="sub" id="kpiStatusSub"></span>
+    </div>
+    <div class="kpi">
+      <span class="k">단가 확인 상태</span>
+      <b id="kpiPrice">—</b>
+      <span class="sub" id="kpiPriceSub"></span>
+    </div>
+  </section>
+
+  <!-- ================= 1. 제작 · 프롬프트 작업대 ================= -->
   <section class="panel" id="tab-make" role="tabpanel" aria-labelledby="tabBtn-make">
+    <p class="lead-line" id="makeLead">
+      원하는 문구만 바꾸면 <b>'연희김치' 3D 손글씨 POP 스타일</b> 그대로 AI별 이미지 생성 프롬프트를 뽑아 주는 작업대 ·
+      <b>스타일 DNA 프리셋 기반 프롬프트 생성</b>
+      <span class="lead-thin">정적 페이지라 이미지 생성은 AI 앱이나 내 Gemini API 키(BYOK)로 합니다</span>
+    </p>
+
     <div class="make-grid">
       <div class="make-col">
 
-        <section class="block" id="secStage">
+        <!-- 1) 스타일 DNA 프리셋 -->
+        <section class="block" id="secPreset">
           <div class="bhead">
-            <h2><svg viewBox="0 0 24 24"><path d="M4 7h5v5H4zM15 7h5v5h-5zM9.5 17h5v4h-5z"/><path d="M6.5 12v2.5h11V12"/></svg>제작 단계</h2>
-            <span class="bhint">1 → 2 → 3 순서로 좁혀 간다</span>
+            <h2><svg viewBox="0 0 24 24"><path d="m12 3 2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>스타일 DNA 프리셋</h2>
+            <span class="bhint">기본 1번 = 연희김치 확정 스타일</span>
           </div>
-          <div class="stage-grid" id="stageGrid"></div>
-          <div class="pos-row" id="posRow" hidden>
-            <label for="posSel">시안 위치</label>
-            <select id="posSel"></select>
-            <span class="bhint" style="margin-left:0">1단계 보드에서 고른 칸</span>
+
+          <div class="preset-hero" id="presetHero">
+            <div class="ph-head">
+              <span class="ph-no">1</span>
+              <b>연희김치 3D 둥근 손글씨 POP</b>
+              <span class="tag rec">추천 · 고정</span>
+              <span class="tag confirmed">확정 스타일 DNA</span>
+            </div>
+            <div class="ph-samples">
+              <figure class="sample">
+                <button type="button" class="sample-open" data-img="assets/sample-round4.webp" data-cap="4회차 · 연희김치음식백화점 (1행 3열 안 · 1200×896)" style="display:block;width:100%">
+                  <img src="assets/sample-round4.webp" alt="4회차 연희김치 음식백화점 3D 둥근 손글씨 POP 샘플" loading="eager">
+                </button>
+                <figcaption><b>4회차 · 연희김치음식백화점</b>노란·연두 3D 글씨, 검은 입체 그림자, 장독대·고추</figcaption>
+              </figure>
+              <figure class="sample">
+                <button type="button" class="sample-open" data-img="assets/sample-round13.webp" data-cap="13회차 · 아삭아삭 맛있는 장아찌 (1행 3열 안 · 1200×896)" style="display:block;width:100%">
+                  <img src="assets/sample-round13.webp" alt="13회차 아삭아삭 맛있는 장아찌 3D 둥근 손글씨 POP 샘플" loading="eager">
+                </button>
+                <figcaption><b>13회차 · 아삭아삭 맛있는 장아찌</b>연두 3D 글씨, 흰 2중 외곽선, 광택 하이라이트</figcaption>
+              </figure>
+            </div>
+            <ul class="dna-list" id="heroDna"></ul>
+            <p class="ai-note">이 6가지는 위 실제 샘플 2장에서 확인한 확정 스타일이다. AI 모델을 학습한 것이 아니라, 이 DNA를 프롬프트 레시피로 조립한다.</p>
           </div>
+
+          <div class="preset-more">
+            <div class="pm-title">추가 POP 스타일 프리셋 <span class="thin">참고용 프롬프트 레시피 · 실제 샘플 이미지 없음</span></div>
+            <div class="preset-grid" id="presetGrid"></div>
+          </div>
+
+          <div class="preset-detail" id="presetDetail" hidden></div>
         </section>
 
+        <!-- 2) 바뀌는 내용 입력 -->
         <section class="block" id="secText">
           <div class="bhead">
-            <h2><svg viewBox="0 0 24 24"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></svg>문구와 수식어</h2>
+            <h2><svg viewBox="0 0 24 24"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></svg>바뀌는 내용 입력</h2>
+            <span class="bhint">입력하면 프롬프트·미리보기 즉시 갱신</span>
           </div>
           <div class="field">
-            <label class="field-label" for="mainPhrase">메인 문구</label>
-            <textarea id="mainPhrase" rows="2" spellcheck="false">연희김치음식백화점</textarea>
-            <p class="ai-note">두 줄 구성은 줄바꿈으로 나눈다 (예: 연희김치↵음식백화점)</p>
+            <label class="field-label" for="mainTitle">메인 타이틀</label>
+            <input type="text" id="mainTitle" spellcheck="false" placeholder="예: 연희김치 / 음식백화점">
+            <p class="ai-note">두 줄은 <b>/</b> 로 구분한다 (예: 연희김치 / 음식백화점)</p>
           </div>
           <div class="field">
-            <span class="field-label">보조 수식어 · 누르면 선택 (여러 개 가능)</span>
-            <div class="chips" id="modChips"></div>
+            <label class="field-label" for="subCopy">서브 문구 <span class="thin">(선택)</span></label>
+            <input type="text" id="subCopy" spellcheck="false" placeholder="예: 매일 신선한 · 아삭아삭 맛있는">
+          </div>
+          <div class="field">
+            <label class="field-label" for="badgeText">가격·강조 뱃지 <span class="thin">(선택)</span></label>
+            <input type="text" id="badgeText" spellcheck="false" placeholder="예: 6종 69,000원 · 오늘만 특가">
+          </div>
+          <div class="field">
+            <span class="field-label">함께 그릴 소재 아이콘 <span class="thin">(선택 · 여러 개)</span></span>
+            <div class="chips" id="iconChips"></div>
             <div class="row" style="margin-top:8px">
-              <input type="text" id="modInput" placeholder="수식어 직접 입력 (예: 손맛 가득)" aria-label="수식어 직접 입력">
-              <button class="btn sm" id="modAdd" type="button">추가</button>
+              <input type="text" id="iconInput" placeholder="직접 입력 (예: 마늘, 참기름병)" aria-label="소재 아이콘 직접 입력">
+              <button class="btn sm" id="iconAdd" type="button">추가</button>
             </div>
           </div>
         </section>
 
-        <section class="block" id="secStyle">
+        <!-- 3) 배경 · 비율 -->
+        <section class="block" id="secOption">
           <div class="bhead">
-            <h2><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-.9 2-1.9 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7h1.6a4 4 0 0 0 4-4c0-3.6-3.6-6.7-8.4-6.7Z"/><circle cx="7.8" cy="11" r="1.1"/><circle cx="10.5" cy="7.5" r="1.1"/><circle cx="14.8" cy="7.8" r="1.1"/></svg>스타일</h2>
+            <h2><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 14.5 9 10l4 3.5 3-2.5 4.5 3.5"/></svg>배경 · 비율</h2>
           </div>
-
           <div class="field">
-            <div class="switch-grid">
-              <label class="switch"><input type="checkbox" id="togPop" checked><span class="track"></span>굵고 둥근 POP 손글씨</label>
-              <label class="switch"><input type="checkbox" id="togOutline" checked><span class="track"></span>두꺼운 검은 외곽선</label>
-              <label class="switch"><input type="checkbox" id="togHi" checked><span class="track"></span>흰색 하이라이트 입체</label>
-              <label class="switch"><input type="checkbox" id="togSparkle" checked><span class="track"></span>반짝이 장식</label>
-              <label class="switch"><input type="checkbox" id="togHeart" checked><span class="track"></span>하트 장식</label>
-              <label class="switch"><input type="checkbox" id="togWhite" checked><span class="track"></span>배경 #FFFFFF 고정</label>
-            </div>
+            <span class="field-label">배경</span>
+            <div class="seg seg-wide" id="bgSeg" role="group" aria-label="배경"></div>
           </div>
-
           <div class="field">
-            <span class="field-label">겹 테두리 색 · 여러 개 가능</span>
-            <div class="chips" id="ringChips"></div>
+            <span class="field-label">비율</span>
+            <div class="ratio-grid" id="ratioSeg" role="group" aria-label="비율"></div>
           </div>
+        </section>
 
-          <div class="field">
+        <!-- 4) 세부 스타일 (접힘) -->
+        <details class="block opts-fold" id="secStyleFold">
+          <summary>세부 스타일 옵션 — 팔레트·장식 <span class="thin">(선택)</span></summary>
+          <div class="field" style="margin-top:12px">
             <span class="field-label">주조색 팔레트</span>
             <div class="palette-grid" id="paletteGrid"></div>
           </div>
-
           <div class="field">
-            <span class="field-label">2D 손그림 삽화 · 여러 개 가능</span>
-            <div class="chips" id="illChips"></div>
-            <div class="row" style="margin-top:8px">
-              <input type="text" id="illInput" placeholder="삽화 직접 입력 (예: 배추 모자)" aria-label="삽화 직접 입력">
-              <button class="btn sm" id="illAdd" type="button">추가</button>
+            <div class="switch-grid">
+              <label class="switch"><input type="checkbox" id="togSparkle" checked><span class="track"></span>반짝이 장식</label>
+              <label class="switch"><input type="checkbox" id="togHeart" checked><span class="track"></span>하트 장식</label>
             </div>
           </div>
-        </section>
+        </details>
 
       </div>
       <div class="make-col">
 
+        <!-- 5) AI별 완성 프롬프트 -->
         <section class="block" id="secPrompt">
           <div class="bhead">
-            <h2><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><path d="m17 5 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>AI별 맞춤 프롬프트</h2>
-            <span class="bhint">입력이 바뀌면 바로 갱신</span>
+            <h2><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><path d="m17 5 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>AI별 완성 프롬프트</h2>
+            <span class="bhint">한글 철자 잠금 + 스타일 DNA 자동 조립</span>
+          </div>
+          <div class="ai-copy-row" id="aiCopyRow" aria-label="AI별 프롬프트 원클릭 복사">
+            <button class="btn ai-copy" type="button" data-copy-ai="gemini">제미나이 복사</button>
+            <button class="btn ai-copy" type="button" data-copy-ai="chatgpt">챗GPT 복사</button>
+            <button class="btn ai-copy" type="button" data-copy-ai="muse">뮤즈 복사</button>
+            <button class="btn ai-copy" type="button" data-copy-ai="pickle">피클 복사</button>
           </div>
           <div class="ai-tabs" role="tablist" id="aiTabs">
-            <button class="ai-tab" role="tab" data-ai="gemini" aria-selected="true">지과장(Gemini)</button>
-            <button class="ai-tab" role="tab" data-ai="pickle" aria-selected="false">피클</button>
-            <button class="ai-tab" role="tab" data-ai="muse" aria-selected="false">뮤대리(Muse)</button>
+            <button class="ai-tab" role="tab" data-ai="gemini" aria-selected="true">제미나이</button>
             <button class="ai-tab" role="tab" data-ai="chatgpt" aria-selected="false">챗GPT</button>
+            <button class="ai-tab" role="tab" data-ai="muse" aria-selected="false">뮤즈</button>
+            <button class="ai-tab" role="tab" data-ai="pickle" aria-selected="false">피클</button>
           </div>
           <textarea id="promptOut" class="prompt-box" readonly spellcheck="false" aria-label="생성된 프롬프트"></textarea>
           <div class="prompt-foot">
             <button class="btn primary" id="copyPrompt" type="button">
-              <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>프롬프트 복사</button>
-            <span class="ai-note" id="aiNote"></span>
+              <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>현재 탭 프롬프트 복사</button>
+            <button class="btn" id="copyAskBtn" type="button">원하는 AI에 바로 시키기 복사</button>
           </div>
-          <div class="warn-line">레터링 작업이라 부정 프롬프트에 text · logo · 글자 같은 단어를 넣지 않는다. 글자가 지워진다.</div>
+          <p class="ai-note" id="aiNote"></p>
+          <div class="warn-line">레터링 작업이라 부정 프롬프트에 text · logo · 글자 같은 단어를 넣지 않는다. 글자가 지워진다. 실제 이미지 파일은 이 사이트가 아니라 복사한 프롬프트를 받은 AI 앱이 만든다.</div>
         </section>
 
-        <section class="block" id="secPreview">
+        <!-- 6) 실시간 구도·배치 미리보기 -->
+        <section class="block" id="secLive">
           <div class="bhead">
-            <h2><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 14.5 9 10l4 3.5 3-2.5 4.5 3.5"/><circle cx="9" cy="9" r="1.2"/></svg>구도·배치 참고 미리보기</h2>
+            <h2><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 14.5 9 10l4 3.5 3-2.5 4.5 3.5"/><circle cx="9" cy="9" r="1.2"/></svg>구도·배치 미리보기</h2>
+            <span class="bhint">입력하면 즉시 반영 · 배치 참고용</span>
           </div>
-          <div class="preview-frame" id="previewFrame"></div>
-          <p class="pv-notice">배치·비율 확인용 · 실제 POP 손글씨는 복사한 프롬프트로 AI 이미지 생성 권장</p>
+          <div class="live-wrap"><canvas id="liveCanvas" aria-label="구도·배치 간이 미리보기 (배치 참고용)"></canvas></div>
+          <p class="pv-notice">실시간 텍스트 레이아웃 간이 미리보기(배치 참고용) — AI 최종 아트가 아니다. 이 PNG를 첨부하고 프롬프트를 주면 같은 배치로 AI가 그린다.</p>
+          <div class="make-actions">
+            <button class="btn primary" id="saveDraftPng" type="button">구도·배치 초안 PNG 저장</button>
+            <span class="ai-note" style="margin:0">파일명 POP_구도배치_초안_날짜.png</span>
+          </div>
+        </section>
 
+        <!-- 7) 내 Gemini API 키로 바로 생성 (BYOK) -->
+        <section class="block" id="secByok">
+          <div class="bhead">
+            <h2><svg viewBox="0 0 24 24"><path d="M14.5 4.5a4.5 4.5 0 0 0-5.6 5.9L3.5 15.8V20h4.2l5.4-5.4a4.5 4.5 0 0 0 5.9-5.6l-2.6 2.6-2.5-2.5z"/></svg>내 Gemini API 키로 바로 생성</h2>
+            <span class="bhint">BYOK · 키는 이 브라우저에만 저장</span>
+          </div>
+          <p class="lead">키는 이 브라우저(localStorage)에만 저장하고 서버·저장소로 보내지 않습니다. <b>프롬프트 분석 스튜디오에 넣은 키를 그대로 붙여 넣으셔도 돼요</b>(같은 newrangx.github.io 저장소의 키를 읽기 전용으로만 확인, 덮어쓰지 않음).</p>
+          <div class="key-row">
+            <input type="password" id="apiKeyInput" placeholder="AIza..." autocomplete="off" spellcheck="false" aria-label="Gemini API 키">
+            <button class="btn sm primary" id="keySaveBtn" type="button">키 저장</button>
+            <button class="btn sm" id="keyDelBtn" type="button">키 삭제</button>
+          </div>
+          <p class="ai-note" id="keyStatus"></p>
+          <div class="model-row">
+            <label class="field-label" for="modelSelect">이미지 생성 모델 (ListModels 실제 조회)</label>
+            <div class="row">
+              <select id="modelSelect" aria-label="이미지 생성 모델"><option value="">키를 넣으면 이미지 모델을 조회합니다</option></select>
+              <button class="btn sm" id="modelRefreshBtn" type="button">목록 새로고침</button>
+            </div>
+            <input type="text" id="manualModel" class="manual-model" spellcheck="false" placeholder="목록 조회가 실패하면 모델 이름 직접 입력 (예: imagen-4.0-generate-001)" aria-label="모델 이름 직접 입력">
+          </div>
+          <label class="switch small"><input type="checkbox" id="useRefChk" checked><span class="track"></span>연희김치 샘플을 참고 이미지로 함께 전송 <span class="thin">(Gemini generateContent 모델만 · Imagen predict 미지원)</span></label>
+          <div class="gen-row">
+            <button class="btn primary" id="genBtn" type="button">이 키로 이미지 생성</button>
+            <span class="ai-note" id="genStatus"></span>
+          </div>
+          <div class="gen-result" id="genResult" hidden></div>
+          <div class="gen-guide" id="genGuide" hidden></div>
+        </section>
+
+        <!-- 8) 결과 이미지 → A4 가로 인쇄 미리보기 -->
+        <section class="block" id="secUpload">
+          <div class="bhead">
+            <h2><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>결과 이미지 → A4 가로 인쇄 미리보기</h2>
+            <span class="bhint">AI 결과 드롭/선택 · 인쇄·저장</span>
+          </div>
           <div class="dropzone" id="dropzone">
-            <div class="dz-txt"><b>완성 이미지</b>를 여기로 끌어다 놓아 흰 배경 A4 가로(297×210mm)로 확인·인쇄</div>
+            <div class="dz-txt"><b>레퍼런스·결과 이미지</b>를 여기로 끌어다 놓거나 파일을 선택해 흰 배경 A4 가로(297×210mm)로 확인·인쇄</div>
             <button class="btn sm primary" id="pickFile" type="button">파일 선택</button>
             <input type="file" id="fileInput" accept="image/*" hidden>
           </div>
@@ -160,7 +267,6 @@
             <div class="imgwrap"><img id="dzImg" alt="불러온 완성 이미지"></div>
             <div class="dz-meta"><span id="dzMeta"></span><button class="btn sm ghost" id="dzClear" type="button">이미지 빼기</button></div>
           </div>
-
           <div class="make-actions">
             <button class="btn primary" id="printBtn" type="button">
               <svg viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>인쇄 (A4 가로)</button>
@@ -180,10 +286,16 @@
         <span class="bhint" id="roundCount"></span>
         <button class="btn sm primary" id="addRoundBtn" type="button">＋ 회차 추가</button>
       </div>
+      <div class="view-toggle" id="roundViewToggle" role="group" aria-label="보기 방식">
+        <button type="button" data-rview="list" aria-pressed="true">목록</button>
+        <button type="button" data-rview="kanban" aria-pressed="false">납품 칸반</button>
+        <button type="button" data-rview="board" aria-pressed="false">썸네일 보드</button>
+      </div>
       <div class="filter-bar">
         <div class="chips" id="filterChips"></div>
         <div class="searchbox"><input type="text" id="roundSearch" placeholder="회차·문구·프롬프트 검색" aria-label="회차 검색"></div>
       </div>
+      <p class="ai-note" id="roundHint">행을 누르면 오른쪽 편집 드로어가 열린다. 기본 납품 상태는 전부 시안 — 확정한 회차만 컨펌·완료로 바꾼다.</p>
       <div class="round-list" id="roundList"></div>
       <div class="list-foot">
         <button class="btn sm ghost" id="resetRounds" type="button">기본 13회차로 되돌리기</button>
@@ -236,20 +348,58 @@
         <input type="file" id="jsonInput" accept="application/json,.json" hidden>
       </div>
     </section>
+
+    <!-- 시장 벤치마킹 · 추천 패키지 · 전환 카피 -->
+    <section class="block" id="secBench">
+      <div class="bhead">
+        <h2><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16V9M11 16V5M16 16v-4M21 16v-7"/></svg>시장 벤치마킹 참고 · 추천 패키지 · 전환 카피</h2>
+        <span class="bhint">뮤대리 실측 2026-12-26 · 가격 단위 KRW</span>
+      </div>
+      <div class="bench-stats" id="benchStats"></div>
+      <p class="ai-note" id="benchNote"></p>
+
+      <h3 class="subhead">추천 3단 패키지 <span class="thin">· 인쇄·코팅·배송 별도</span></h3>
+      <div class="pkg-grid" id="pkgGrid"></div>
+      <p class="ai-note" id="pkgNote"></p>
+
+      <details class="fold-box">
+        <summary>실측 상품 12건 원문 보기 <span class="thin">(크몽 7 · 아이디어스 2 · 숨고 1 · 인스타 1)</span></summary>
+        <div class="table-wrap"><table class="quote bench-table" id="benchTable"></table></div>
+      </details>
+
+      <details class="fold-box">
+        <summary>가격 밴드 · 6종 세트 견적 시뮬레이션</summary>
+        <div id="benchBands"></div>
+        <div id="benchSim"></div>
+      </details>
+
+      <h3 class="subhead">전환 카피 템플릿 <span class="thin">· 리뷰 칭찬 키워드 + FAQ 방어 항목 기반</span></h3>
+      <div class="keyword-row" id="copyKeywords"></div>
+      <div class="copy-actions" id="copyActions">
+        <button class="btn sm" type="button" data-copy-copy="titles">상품 제목 5개</button>
+        <button class="btn sm" type="button" data-copy-copy="hooks">상단 훅 3개</button>
+        <button class="btn sm" type="button" data-copy-copy="points">차별 포인트 3개</button>
+        <button class="btn sm" type="button" data-copy-copy="ai">AI 사용 설명</button>
+        <button class="btn sm" type="button" data-copy-copy="faq">FAQ 5문</button>
+        <button class="btn sm primary" type="button" data-copy-copy="all">전체 카피 복사</button>
+      </div>
+      <pre class="copy-preview" id="copyPreview"></pre>
+      <p class="ai-note" id="benchUnc"></p>
+    </section>
   </section>
 
   <!-- ================= 4. 스타일 · 출력 가이드 ================= -->
   <section class="panel" id="tab-guide" role="tabpanel" aria-labelledby="tabBtn-guide" hidden>
     <div class="guide-grid">
       <section class="block">
-        <div class="bhead"><h2><svg viewBox="0 0 24 24"><path d="m12 3 2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>실제 성공 공식</h2></div>
+        <div class="bhead"><h2><svg viewBox="0 0 24 24"><path d="m12 3 2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>연희김치 확정 스타일 DNA 6요소</h2></div>
         <ul class="formula">
-          <li><span class="fno">1</span><div><b>굵고 둥근 POP 손글씨</b> <span class="fd">— 자·모 크기 변화가 크고, 아주 도톰한 둥글둥글 자형</span></div></li>
-          <li><span class="fno">2</span><div><b>두꺼운 검은 외곽선</b> <span class="fd">— 글자 경계를 검정으로 두껍게 감싼다</span></div></li>
-          <li><span class="fno">3</span><div><b>겹 테두리</b> <span class="fd">— 노랑 · 연두 · 분홍 · 흰색을 한 겹 더</span></div></li>
-          <li><span class="fno">4</span><div><b>흰색 하이라이트</b> <span class="fd">— 흰색·연한 색 하이라이트로 입체감</span></div></li>
-          <li><span class="fno">5</span><div><b>2D 손그림 삽화</b> <span class="fd">— 포기김치 · 장독대 · 고추 · 뚝배기·국자 · 식혜 그릇 · 들깨·기름병 · 전통 주전자</span></div></li>
-          <li><span class="fno">6</span><div><b>수식어 손글씨</b> <span class="fd">— 맛있는 / 매일 신선한 / 밥도둑! / 아삭아삭 맛있는 / 진하고 고소한 / 엄마손 맛! / 짜지 않고 맛있는 / 직접 만들어 달지 않고 맛있습니다!</span></div></li>
+          <li><span class="fno">1</span><div><b>굵은 둥근 매직 펜</b> <span class="fd">— 도톰하고 둥글둥글한 자형, 자·모 크기 변화가 크게</span></div></li>
+          <li><span class="fno">2</span><div><b>흰 2중 외곽선 + 두꺼운 입체 그림자</b> <span class="fd">— 흰 테두리 두 겹, 검은 그림자가 오른쪽·아래로 두툼하게</span></div></li>
+          <li><span class="fno">3</span><div><b>광택 하이라이트 점</b> <span class="fd">— 흰색·연한 색 점과 줄기로 입체감</span></div></li>
+          <li><span class="fno">4</span><div><b>밝은 단색/은은한 배경</b> <span class="fd">— #FFFFFF 누끼 옵션, 종이 질감·그림자 없음</span></div></li>
+          <li><span class="fno">5</span><div><b>음식·소재 포인트 일러스트</b> <span class="fd">— 포기김치 · 장독대 · 고추 · 뚝배기·국자 · 식혜 그릇 · 들깨·기름병 · 전·주전자 2D 손그림</span></div></li>
+          <li><span class="fno">6</span><div><b>선명한 한글 정자</b> <span class="fd">— 손글씨 느낌은 살리되 철자·오탈자 없이 정확하게</span></div></li>
         </ul>
       </section>
 
@@ -272,6 +422,19 @@
         <div class="lesson" style="margin-top:14px"><b>2026-12-03 교훈</b> — 웹폰트에 테두리(stroke)를 두른 합성 3×3 시안은 "팝 글씨가 아니다"로 반려됐다. 웹폰트+테두리는 POP 손글씨가 아니다. AI 이미지 생성으로 실제 손글씨 자형을 뽑는다.</div>
       </section>
     </div>
+
+    <section class="block">
+      <div class="bhead"><h2><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg>납품 전 출력 체크리스트</h2><span class="bhint">뮤대리안 기준</span></div>
+      <ul class="checklist">
+        <li>A4 가로 방향 확인</li>
+        <li>흰 배경 #FFFFFF 확인 (컷팅·출력용)</li>
+        <li>종이 질감 제거</li>
+        <li>그림자 제거</li>
+        <li>컷팅 여백 확인</li>
+        <li>글자 오탈자 확인 (상호·품목명·가격)</li>
+        <li>단품 해상도 확인 (1200×896 → 300dpi 업스케일)</li>
+      </ul>
+    </section>
 
     <section class="block">
       <div class="bhead">
@@ -305,30 +468,37 @@
   <div class="lb-hint">아래로 밀거나 Esc 로 닫기</div>
 </div>
 
-<!-- 회차 추가/편집 모달 -->
-<div class="modal" id="roundModal" hidden role="dialog" aria-modal="true" aria-labelledby="rmTitle">
-  <div class="modal-card">
-    <h3 id="rmTitle">회차 추가</h3>
-    <p class="lead" id="rmSub" style="margin-bottom:0">지과장 채팅에서 뽑은 회차를 그대로 기록한다.</p>
-    <form id="roundForm">
-      <input type="hidden" id="rmId">
-      <div class="modal-grid">
-        <div><label class="field-label" for="rmNo">회차 번호</label><input type="number" id="rmNo" min="1" required></div>
-        <div><label class="field-label" for="rmKind">구분</label><select id="rmKind"><option>상호</option><option>품목</option></select></div>
-        <div><label class="field-label" for="rmStage">단계</label><select id="rmStage"><option>3×3</option><option>2×2</option><option>단품</option></select></div>
-        <div><label class="field-label" for="rmRes">해상도</label><input type="text" id="rmRes" value="1200×896"></div>
-        <div class="full"><label class="field-label" for="rmPhrase">문구</label><input type="text" id="rmPhrase" required placeholder="예: 장아찌"></div>
-        <div class="full"><label class="field-label" for="rmPrompt">프롬프트 원문</label><textarea id="rmPrompt" rows="3" required></textarea></div>
-        <div class="full"><label class="field-label" for="rmResult">결과 설명</label><textarea id="rmResult" rows="3"></textarea></div>
-        <div class="full"><label class="field-label" for="rmLink">원본 링크</label><input type="url" id="rmLink" placeholder="https://gemini.google.com/app/c4be5234035d1998"></div>
-      </div>
-      <div class="modal-actions">
-        <button class="btn ghost" type="button" id="rmCancel">취소</button>
-        <button class="btn primary" type="submit">저장</button>
-      </div>
-    </form>
+<!-- 회차 편집 드로어 (행 클릭으로 열림) -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="roundDrawer" role="dialog" aria-modal="true" aria-labelledby="rdTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h3 id="rdTitle">회차 편집</h3>
+      <p class="ai-note" id="rdSub">행을 누르면 열리는 편집 드로어</p>
+    </div>
+    <button class="btn sm" id="rdClose" type="button">닫기</button>
   </div>
-</div>
+  <form id="roundForm" class="drawer-body">
+    <input type="hidden" id="rmId">
+    <div class="modal-grid">
+      <div><label class="field-label" for="rmNo">회차 번호</label><input type="number" id="rmNo" min="1" required></div>
+      <div><label class="field-label" for="rmKind">구분</label><select id="rmKind"><option>상호</option><option>품목</option></select></div>
+      <div><label class="field-label" for="rmStage">단계</label><select id="rmStage"><option>3×3</option><option>2×2</option><option>단품</option></select></div>
+      <div><label class="field-label" for="rmStatus">납품 상태</label><select id="rmStatus"><option>시안</option><option>컨펌</option><option>완료</option></select></div>
+      <div><label class="field-label" for="rmRes">해상도</label><input type="text" id="rmRes" value="1200×896"></div>
+      <div class="full"><label class="field-label" for="rmPhrase">문구</label><input type="text" id="rmPhrase" required placeholder="예: 장아찌"></div>
+      <div class="full"><label class="field-label" for="rmPrompt">프롬프트 원문</label><textarea id="rmPrompt" rows="3" required></textarea></div>
+      <div class="full"><label class="field-label" for="rmResult">결과 설명</label><textarea id="rmResult" rows="3"></textarea></div>
+      <div class="full"><label class="field-label" for="rmLink">원본 링크</label><input type="url" id="rmLink" placeholder="https://gemini.google.com/app/c4be5234035d1998"></div>
+    </div>
+  </form>
+  <div class="drawer-foot">
+    <button class="btn sm danger" id="rmDelete" type="button">삭제</button>
+    <div style="flex:1"></div>
+    <button class="btn" id="rmCancel" type="button">취소</button>
+    <button class="btn primary" id="rmSave" type="submit" form="roundForm">저장</button>
+  </div>
+</aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="printSheet" aria-hidden="true"></div>
