@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#E9EBE6">
-<title>글반장 SNS 카드뉴스 미리보기 — 피클 제작분 (2026-12-27)</title>
+<title>글반장 SNS 카드뉴스 미리보기 — A안 · B안 (피클 제작분, 2026-12-27)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C644B'/%3E%3Ctext x='32' y='44' font-size='32' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%EA%B8%80%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -17,27 +17,34 @@
   --accent-soft:rgba(12,100,75,.08); --accent-line:rgba(12,100,75,.30);
   --shadow:0 1px 2px rgba(20,30,25,.06), 0 14px 34px -26px rgba(20,30,25,.45);
   --pill:#EEF1EC;
+  --b-badge-bg:#FFE9A8; --b-badge-ink:#5B4500;
 }
 html[data-theme="dark"]{
   --bg:#0F1412; --surface:#151C18; --surface2:#1A231E; --text:#E7EDE9; --muted:#93A299;
   --line:#28352E; --line2:#1F2A24; --accent:#45B894; --accent-ink:#8AD9BF;
   --accent-soft:rgba(69,184,148,.12); --accent-line:rgba(69,184,148,.36);
   --shadow:0 1px 2px rgba(0,0,0,.4); --pill:#1D2822;
+  --b-badge-bg:#4A3D12; --b-badge-ink:#FFE9A8;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:64px;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ---------- header ---------- */
 .hd{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line)}
-.hd-in{max-width:1100px;margin:0 auto;padding:14px 16px 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hd-in{max-width:1100px;margin:0 auto;padding:14px 16px 8px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .hd h1{margin:0;font-size:clamp(18px,2.4vw,22px);font-weight:800;letter-spacing:-.02em;line-height:1.3}
 .hd h1 span{color:var(--accent-ink);font-weight:700}
 .hd p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
 .theme{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--muted);min-height:40px}
+.sets{max-width:1100px;margin:0 auto;padding:4px 12px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sets::-webkit-scrollbar{display:none}
+.sets button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:800;letter-spacing:-.01em;color:var(--text);background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.sets button.on{background:var(--text);color:var(--surface);border-color:var(--text)}
 .tabs{max-width:1100px;margin:0 auto;padding:0 12px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;padding:10px 14px;border-radius:999px;font-size:14.5px;font-weight:700;color:var(--muted);background:var(--pill);border:1px solid transparent;white-space:nowrap;min-height:42px}
@@ -77,12 +84,36 @@ main{max-width:1100px;margin:0 auto;padding:0 0 20px}
 .copybtn{flex:none;border:1px solid var(--accent-line);color:var(--accent-ink);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;min-height:40px}
 .copybtn.ok{background:var(--accent);color:#fff;border-color:var(--accent)}
 .block pre{margin:0;padding:14px;font-family:var(--font);font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:var(--text)}
-.block .note{padding:0 14px 12px;font-size:12.5px;color:var(--muted);line-height:1.5;margin:0}
+
+/* compare */
+.cmpwrap{max-width:1100px;margin:0 auto;padding:8px 16px 26px;display:flex;flex-direction:column;gap:14px}
+.cmprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line2);border-radius:18px;padding:10px;box-shadow:var(--shadow)}
+.cmpcell{min-width:0;display:flex;flex-direction:column;gap:8px}
+.cmpcell .lbl{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;color:var(--text)}
+.cmpcell .lbl em{font-style:normal;color:var(--muted);font-weight:600}
+.bdg{flex:none;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;letter-spacing:.02em}
+.bdg.a{background:var(--accent-soft);color:var(--accent-ink)}
+.bdg.b{background:var(--b-badge-bg);color:var(--b-badge-ink)}
+.cmpcell .shot{border-radius:12px}
+.cmpcell.story .shot{display:flex;justify-content:center;align-items:flex-start;background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:6px}
+.cmpcell .shot img{display:block;width:100%;height:auto}
+.cmpcell.story .shot img{width:auto;max-width:100%;max-height:420px}
+.cmpmeta{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.4}
+.cmpmeta span{min-width:0}
+.cmpmeta .dl{flex:none;font-weight:800;color:var(--accent-ink);border:1px solid var(--accent-line);border-radius:8px;padding:4px 8px;font-size:12px;white-space:nowrap;min-height:28px;display:inline-flex;align-items:center}
+@media (max-width:520px){
+  .cmprow{padding:8px;gap:8px}
+  .cmpmeta{flex-direction:column;gap:6px}
+  .cmpcell .lbl{font-size:12px}
+  .cmpcell.story .shot img{max-height:300px}
+}
 
 /* foot note */
 .info{margin:6px 16px 0;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line2);font-size:13px;color:var(--muted);line-height:1.65}
 .info b{color:var(--text)}
 .info a{color:var(--accent-ink);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.info p{margin:0 0 8px}
+.info p:last-child{margin-bottom:0}
 .drive{margin:14px 16px 0;display:flex;flex-wrap:wrap;gap:8px}
 .drive a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--accent-ink)}
 
@@ -90,8 +121,8 @@ main{max-width:1100px;margin:0 auto;padding:0 0 20px}
 .lb{position:fixed;inset:0;z-index:200;background:#080C0A;display:none;flex-direction:column;touch-action:none}
 .lb.on{display:flex}
 .lb-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;color:#fff;flex:none}
-.lb-bar .cnt{font-size:14px;font-weight:700;margin-right:auto;font-variant-numeric:tabular-nums}
-.lb-btn{min-height:42px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:13.5px;font-weight:700}
+.lb-bar .cnt{font-size:14px;font-weight:700;margin-right:auto;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-btn{min-height:42px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:13.5px;font-weight:700;flex:none}
 .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 8px 14px;overflow:hidden}
 .lb-stage img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.5);will-change:transform;user-select:none;-webkit-user-drag:none}
 .lb-nav{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 8px;pointer-events:none}
@@ -109,45 +140,73 @@ main{max-width:1100px;margin:0 auto;padding:0 0 20px}
   <div class="hd-in">
     <div>
       <h1>글반장 SNS 카드뉴스 <span>피클 제작분</span></h1>
-      <p>「오늘의 운세 × 문장」 캐러셀 7장 · 스토리 2장 · 대표 이미지 1장 — 2026-12-27</p>
+      <p>「오늘의 운세 × 문장」 A안 · 차분한 에디토리얼 / B안 · 밝은 캐주얼 — 2026-12-27</p>
     </div>
     <button class="theme" id="themeBtn" type="button" aria-label="테마 바꾸기">다크</button>
   </div>
-  <nav class="tabs" id="tabs" role="tablist" aria-label="세트 선택">
-    <button type="button" data-tab="carousel" class="on" role="tab" aria-selected="true">인스타·스레드 캐러셀 7장</button>
-    <button type="button" data-tab="story" role="tab" aria-selected="false">스토리·릴스 2장</button>
-    <button type="button" data-tab="fb" role="tab" aria-selected="false">페이스북·블로그 1장</button>
-    <button type="button" data-tab="copy" role="tab" aria-selected="false">캡션 · 대본</button>
+  <nav class="sets" id="setTabs" role="tablist" aria-label="세트 선택">
+    <button type="button" data-set="A" class="on" role="tab" aria-selected="true">A안 · 차분한 에디토리얼 (10장)</button>
+    <button type="button" data-set="B" role="tab" aria-selected="false">B안 · 밝은 캐주얼 (10장)</button>
+    <button type="button" data-set="C" role="tab" aria-selected="false">A·B 나란히 비교</button>
+  </nav>
+  <nav class="tabs" id="tabsA" role="tablist" aria-label="A안 세트 선택">
+    <button type="button" data-sub="carousel" class="on" role="tab" aria-selected="true">인스타·스레드 캐러셀 7장</button>
+    <button type="button" data-sub="story" role="tab" aria-selected="false">스토리·릴스 2장</button>
+    <button type="button" data-sub="fb" role="tab" aria-selected="false">페이스북·블로그 1장</button>
+    <button type="button" data-sub="copy" role="tab" aria-selected="false">캡션 · 대본</button>
+  </nav>
+  <nav class="tabs" id="tabsB" role="tablist" aria-label="B안 세트 선택" hidden>
+    <button type="button" data-sub="carousel" class="on" role="tab" aria-selected="true">인스타·스레드 캐러셀 7장</button>
+    <button type="button" data-sub="story" role="tab" aria-selected="false">스토리·릴스 2장</button>
+    <button type="button" data-sub="fb" role="tab" aria-selected="false">페이스북·블로그 1장</button>
+    <button type="button" data-sub="copy" role="tab" aria-selected="false">B안 캡션 · 대본</button>
   </nav>
 </header>
 
 <main>
-  <!-- 캐러셀 -->
-  <section class="sec on" id="tab-carousel">
-    <p class="lead"><b>인스타그램 · 스레드 캐러셀</b> — 1080×1350 (4:5) 7장. 01→07 순서로 올립니다. 옆으로 넘기고, 이미지를 누르면 크게 봅니다.</p>
+  <!-- ===== A안 ===== -->
+  <section class="sec on" id="a-carousel">
+    <p class="lead"><b>A안 · 차분한 에디토리얼 — 인스타그램 · 스레드 캐러셀</b> — 1080×1350 (4:5) 7장. 01→07 순서로 올립니다. 옆으로 넘기고, 이미지를 누르면 크게 봅니다.</p>
     <div class="rail" id="railCarousel"></div>
   </section>
-
-  <!-- 스토리 -->
-  <section class="sec" id="tab-story">
-    <p class="lead"><b>인스타 스토리 · 릴스 커버</b> — 1080×1920 (9:16) 2장. 링크 스티커는 하단 안내 문구 위에 붙입니다. 링크: <b>newrangx.github.io/banjang</b></p>
+  <section class="sec" id="a-story">
+    <p class="lead"><b>A안 · 인스타 스토리 · 릴스 커버</b> — 1080×1920 (9:16) 2장. 링크 스티커는 하단 안내 문구 위에 붙입니다. 링크: <b>newrangx.github.io/banjang</b></p>
     <div class="rail" id="railStory"></div>
   </section>
-
-  <!-- FB/블로그 -->
-  <section class="sec" id="tab-fb">
-    <p class="lead"><b>페이스북 링크 카드 · 네이버 블로그 대표 이미지 · 카톡 OG</b> — 1200×630 (1.91:1) 1장.</p>
+  <section class="sec" id="a-fb">
+    <p class="lead"><b>A안 · 페이스북 링크 카드 · 네이버 블로그 대표 이미지 · 카톡 OG</b> — 1200×630 (1.91:1) 1장.</p>
     <div class="rail" id="railFb"></div>
   </section>
+  <section class="sec" id="a-copy">
+    <div class="copywrap" id="copyWrapA"></div>
+  </section>
 
-  <!-- 캡션 -->
-  <section class="sec" id="tab-copy">
-    <div class="copywrap" id="copyWrap"></div>
+  <!-- ===== B안 ===== -->
+  <section class="sec" id="b-carousel">
+    <p class="lead"><b>B안 · 밝은 캐주얼 — 인스타그램 · 스레드 캐러셀</b> — 1080×1350 (4:5) 7장. 파스텔 배경 · 굵은 라운드 프레임 · 스티커 태그 · 형광펜 강조. 01→07 순서로 올립니다.</p>
+    <div class="rail" id="railBCarousel"></div>
+  </section>
+  <section class="sec" id="b-story">
+    <p class="lead"><b>B안 · 인스타 스토리 · 릴스 커버</b> — 1080×1920 (9:16) 2장. 링크 스티커는 화면 하단 안내 칩 바로 위에 붙입니다. 링크: <b>newrangx.github.io/banjang</b></p>
+    <div class="rail" id="railBStory"></div>
+  </section>
+  <section class="sec" id="b-fb">
+    <p class="lead"><b>B안 · 페이스북 링크 카드 · 네이버 블로그 대표 이미지 · 카톡 OG</b> — 1200×630 (1.91:1) 1장.</p>
+    <div class="rail" id="railBFb"></div>
+  </section>
+  <section class="sec" id="b-copy">
+    <div class="copywrap" id="copyWrapB"></div>
+  </section>
+
+  <!-- ===== 비교 ===== -->
+  <section class="sec" id="cmp">
+    <p class="lead"><b>A·B 나란히 비교</b> — 같은 컷(01~07 · 스토리 2장 · 대표 1장)을 왼쪽 <b>A안</b>(차분한 에디토리얼: 종이 톤 · Hahmlet · 실사 배경)과 오른쪽 <b>B안</b>(밝은 캐주얼: 파스텔 · Pretendard · 스티커 · 형광펜)으로 나란히 놓았습니다. 이미지를 누르면 크게 보고, PNG로 바로 받을 수 있습니다.</p>
+    <div class="cmpwrap" id="cmpWrap"></div>
   </section>
 
   <div class="info">
-    <b>제작: 피클</b> · 2026-12-27 · 글반장 라이브 B안(<code>305085a</code>) 기준 — 실사 배경(<code>banjang-bg-lab</code>: bg_25 · bg_66 · bg_48) + 실제 앱 화면(<code>gb_full_miniapp_*.png</code>) + 실제 9:16 저장 이미지. 일러스트 0장, 원고에 없는 수치·후기·이벤트 없음.<br>
-    라이브: <a href="https://newrangx.github.io/banjang/" target="_blank" rel="noopener">newrangx.github.io/banjang</a>
+    <p><b>제작: 피클</b> · 2026-12-27 · 글반장 라이브 B안(<code>305085a</code>) 기준 — <b>A안</b> 차분한 에디토리얼(종이 톤 <code>#F5F3EE</code> · Hahmlet · 실사 배경 3장 <code>banjang-bg-lab</code>) / <b>B안</b> 밝은 캐주얼(파스텔 6색 · Pretendard Black/ExtraBold · 스티커·형광펜·둥근 프레임). 두 세트 모두 실제 앱 화면(<code>gb_full_miniapp_*.png</code>) + 실제 9:16 저장 이미지 + 실제 앱 문안만 사용 — 일러스트 0장, 원고에 없는 수치·후기·이벤트 없음.<br>
+    라이브: <a href="https://newrangx.github.io/banjang/" target="_blank" rel="noopener">newrangx.github.io/banjang</a></p>
   </div>
   <div class="drive">
     <a href="https://drive.google.com/drive/folders/1ThUbzTqjjWn8gtTKZWRY2T7AiuDgoK4-" target="_blank" rel="noopener">📁 드라이브 원본 폴더 (글반장_SNS_카드뉴스_2026-12-27)</a>
@@ -158,7 +217,7 @@ main{max-width:1100px;margin:0 auto;padding:0 0 20px}
 <!-- 라이트박스 -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="크게 보기">
   <div class="lb-bar">
-    <span class="cnt" id="lbCount">1 / 7</span>
+    <span class="cnt" id="lbCount">1 / 10</span>
     <a class="lb-btn" id="lbDl" href="#" download>PNG 저장</a>
     <button class="lb-btn" id="lbClose" type="button">닫기 ✕</button>
   </div>
@@ -169,7 +228,8 @@ main{max-width:1100px;margin:0 auto;padding:0 0 20px}
 
 <script>
 (function(){
-  var IMGS = [
+  /* ================= A안 데이터 ================= */
+  var A_IMGS = [
     {id:'slide01', no:'01', title:'표지 · 훅', cap:'오늘, 당신에게 어울리는 문장은?', img:'img/slide01.png', dl:'01_표지_훅_1080x1350.png', spec:'1080×1350 · 1.09 MB', grp:'carousel'},
     {id:'slide02', no:'02', title:'문제 공감', cap:'문장은 많은데, 내 문장은 없다.', img:'img/slide02.png', dl:'02_문제공감_1080x1350.png', spec:'1080×1350 · 0.64 MB', grp:'carousel'},
     {id:'slide03', no:'03', title:'오늘의 운세 — 사주 · 띠 · 별자리', cap:'태어난 날만 고르면, 오늘의 흐름이 일상어로', img:'img/slide03.png', dl:'03_오늘의운세_사주·띠·별자리_1080x1350.png', spec:'1080×1350 · 0.71 MB', grp:'carousel'},
@@ -182,29 +242,90 @@ main{max-width:1100px;margin:0 auto;padding:0 0 20px}
     {id:'fb', no:'F1', title:'대표 이미지 — 페이스북 · 블로그', cap:'오늘의 운세 × 문장', img:'img/fb_blog_1200x630.png', dl:'fb_blog_대표_1200x630.png', spec:'1200×630 · 0.50 MB', grp:'fb'}
   ];
 
-  function cardHTML(it, idx){
+  /* ================= B안 데이터 ================= */
+  var B_IMGS = [
+    {id:'b-slide01', no:'01', title:'표지 · 훅', cap:'오늘 운세, 괜히 한 번 보게 되죠?', img:'assets_b/slide01.png', dl:'B안_캐주얼_01_표지_1080x1350.png', spec:'1080×1350 · 0.17 MB', grp:'carousel'},
+    {id:'b-slide02', no:'02', title:'문제 공감', cap:'좋은 말은 넘치는데 딱 내 한 줄은 없어요', img:'assets_b/slide02.png', dl:'B안_캐주얼_02_문제공감_1080x1350.png', spec:'1080×1350 · 0.14 MB', grp:'carousel'},
+    {id:'b-slide03', no:'03', title:'오늘의 운세 — 사주 · 띠 · 별자리', cap:'태어난 날만 고르면 끝! 오늘 흐름이 일상어로', img:'assets_b/slide03.png', dl:'B안_캐주얼_03_오늘의운세_1080x1350.png', spec:'1080×1350 · 0.28 MB', grp:'carousel'},
+    {id:'b-slide04', no:'04', title:'타로 78장', cap:'타로 한 장 뽑아 볼까?', img:'assets_b/slide04.png', dl:'B안_캐주얼_04_타로78장_1080x1350.png', spec:'1080×1350 · 0.29 MB', grp:'carousel'},
+    {id:'b-slide05', no:'05', title:'비슷한 문장 · 반대 관점', cap:'비슷한 말 vs 정반대 말, 골라 보는 재미', img:'assets_b/slide05.png', dl:'B안_캐주얼_05_비슷한문장_반대관점_1080x1350.png', spec:'1080×1350 · 0.26 MB', grp:'carousel'},
+    {id:'b-slide06', no:'06', title:'9:16 저장 이미지', cap:'맘에 든 문장, 9:16 이미지로 저장!', img:'assets_b/slide06.png', dl:'B안_캐주얼_06_9x16_저장이미지_1080x1350.png', spec:'1080×1350 · 0.30 MB', grp:'carousel'},
+    {id:'b-slide07', no:'07', title:'CTA — 저장 · 프로필 링크', cap:'저장해 두고, 필요할 때 꺼내 보기', img:'assets_b/slide07.png', dl:'B안_캐주얼_07_CTA_저장_프로필링크_1080x1350.png', spec:'1080×1350 · 0.14 MB', grp:'carousel'},
+    {id:'b-story01', no:'S1', title:'스토리 01 — 오늘의 운세', cap:'오늘 운세, 괜히 한 번 보게 되죠?', img:'assets_b/story01.png', dl:'B안_캐주얼_story_01_오늘의운세_1080x1920.png', spec:'1080×1920 · 0.19 MB', grp:'story'},
+    {id:'b-story02', no:'S2', title:'스토리 02 — 타로 · 문장', cap:'타로 한 장 뽑아 볼까?', img:'assets_b/story02.png', dl:'B안_캐주얼_story_02_타로_문장_1080x1920.png', spec:'1080×1920 · 0.23 MB', grp:'story'},
+    {id:'b-fb', no:'F1', title:'대표 이미지 — 페이스북 · 블로그', cap:'오늘 운세, 괜히 한 번 보게 되죠?', img:'assets_b/fb_blog_1200x630.png', dl:'B안_캐주얼_fb_blog_대표_1200x630.png', spec:'1200×630 · 0.09 MB', grp:'fb'}
+  ];
+
+  var LISTS = {A:A_IMGS, B:B_IMGS};
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+  function cardHTML(it, listKey, idx){
     var cls = 'card' + (it.grp==='story' ? ' story' : '') + (it.grp==='fb' ? ' fbcard' : '');
     return '<article class="'+cls+'">'
-      + '<button class="shot" type="button" data-open="'+idx+'" aria-label="'+it.no+' '+it.title+' 크게 보기">'
-      + '<img src="'+it.img+'" alt="'+it.no+' '+it.title+'" loading="lazy" decoding="async"></button>'
-      + '<div class="meta"><div class="top"><span class="no">'+it.no+'</span><h2>'+it.title+'</h2></div>'
-      + '<p class="cap">'+it.cap+'</p><p class="spec">'+it.spec+' · PNG</p>'
-      + '<div class="acts"><a class="btn" href="'+it.img+'" download="'+it.dl+'">PNG 다운로드</a>'
-      + '<button class="btn ghost" type="button" data-open="'+idx+'">크게 보기</button></div></div></article>';
+      + '<button class="shot" type="button" data-list="'+listKey+'" data-idx="'+idx+'" aria-label="'+esc(it.no+' '+it.title)+' 크게 보기">'
+      + '<img src="'+it.img+'" alt="'+esc(it.no+' '+it.title)+'" loading="lazy" decoding="async"></button>'
+      + '<div class="meta"><div class="top"><span class="no">'+it.no+'</span><h2>'+esc(it.title)+'</h2></div>'
+      + '<p class="cap">'+esc(it.cap)+'</p><p class="spec">'+it.spec+' · PNG</p>'
+      + '<div class="acts"><a class="btn" href="'+it.img+'" download="'+esc(it.dl)+'">PNG 다운로드</a>'
+      + '<button class="btn ghost" type="button" data-list="'+listKey+'" data-idx="'+idx+'">크게 보기</button></div></div></article>';
   }
-  var R = {carousel:document.getElementById('railCarousel'), story:document.getElementById('railStory'), fb:document.getElementById('railFb')};
-  IMGS.forEach(function(it, idx){
-    var k = it.grp === 'carousel' ? 'carousel' : (it.grp === 'story' ? 'story' : 'fb');
-    R[k].insertAdjacentHTML('beforeend', cardHTML(it, idx));
+  var RA = {carousel:document.getElementById('railCarousel'), story:document.getElementById('railStory'), fb:document.getElementById('railFb')};
+  var RB = {carousel:document.getElementById('railBCarousel'), story:document.getElementById('railBStory'), fb:document.getElementById('railBFb')};
+  function fillRail(IMGS, R, key){
+    IMGS.forEach(function(it, idx){
+      var k = it.grp === 'carousel' ? 'carousel' : (it.grp === 'story' ? 'story' : 'fb');
+      R[k].insertAdjacentHTML('beforeend', cardHTML(it, key, idx));
+    });
+  }
+  fillRail(A_IMGS, RA, 'A');
+  fillRail(B_IMGS, RB, 'B');
+
+  /* ---------- A·B 비교 ---------- */
+  var cmpWrap = document.getElementById('cmpWrap');
+  A_IMGS.forEach(function(a, i){
+    var b = B_IMGS[i]; if(!b) return;
+    var isStory = a.grp === 'story';
+    function cell(it, key, tag, cls){
+      return '<div class="cmpcell'+(isStory?' story':'')+'">'
+        + '<div class="lbl"><span class="bdg '+cls+'">'+tag+'</span><span>'+esc(it.no+' '+it.title)+'</span></div>'
+        + '<button class="shot" type="button" data-list="'+key+'" data-idx="'+i+'" aria-label="'+tag+' '+esc(it.no+' '+it.title)+' 크게 보기"><img src="'+it.img+'" alt="'+tag+' '+esc(it.no+' '+it.title)+'" loading="lazy" decoding="async"></button>'
+        + '<div class="cmpmeta"><span>'+esc(it.cap)+'</span><a class="dl" href="'+it.img+'" download="'+esc(it.dl)+'">PNG 받기</a></div>'
+        + '</div>';
+    }
+    cmpWrap.insertAdjacentHTML('beforeend', '<div class="cmprow">' + cell(a,'A','A안','a') + cell(b,'B','B안','b') + '</div>');
   });
 
-  /* ---------- tabs ---------- */
-  var tabs = document.getElementById('tabs');
-  tabs.addEventListener('click', function(e){
-    var b = e.target.closest('button[data-tab]'); if(!b) return;
-    tabs.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); x.setAttribute('aria-selected', x===b ? 'true':'false'); });
-    document.querySelectorAll('.sec').forEach(function(s){ s.classList.toggle('on', s.id === 'tab-'+b.dataset.tab); });
+  /* ---------- 세트 · 서브 탭 ---------- */
+  var setTabs = document.getElementById('setTabs');
+  var tabsA = document.getElementById('tabsA'), tabsB = document.getElementById('tabsB');
+  var state = {set:'A', A:'carousel', B:'carousel'};
+  var SEC_IDS = ['a-carousel','a-story','a-fb','a-copy','b-carousel','b-story','b-fb','b-copy','cmp'];
+  function clearSections(){ SEC_IDS.forEach(function(id){ document.getElementById(id).classList.remove('on'); }); }
+  function showSet(s){
+    state.set = s;
+    setTabs.querySelectorAll('button[data-set]').forEach(function(b){ var on = b.dataset.set === s; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    tabsA.hidden = (s !== 'A');
+    tabsB.hidden = (s !== 'B');
+    clearSections();
+    if(s === 'C'){ document.getElementById('cmp').classList.add('on'); return; }
+    document.getElementById((s === 'A' ? 'a-' : 'b-') + state[s]).classList.add('on');
+  }
+  function chooseSub(s, sub){
+    state[s] = sub;
+    var g = (s === 'A') ? tabsA : tabsB;
+    g.querySelectorAll('button[data-sub]').forEach(function(x){ var on = x.dataset.sub === sub; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    if(state.set === s){ clearSections(); document.getElementById((s === 'A' ? 'a-' : 'b-') + sub).classList.add('on'); }
+  }
+  setTabs.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-set]'); if(!b) return;
+    showSet(b.dataset.set);
     window.scrollTo({top:0, behavior:'smooth'});
+  });
+  [tabsA, tabsB].forEach(function(g){
+    g.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-sub]'); if(!b) return;
+      chooseSub(g === tabsA ? 'A' : 'B', b.dataset.sub);
+    });
   });
 
   /* ---------- theme ---------- */
@@ -215,21 +336,21 @@ main{max-width:1100px;margin:0 auto;padding:0 0 20px}
 
   /* ---------- lightbox ---------- */
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount'), lbDl = document.getElementById('lbDl'), lbStage = document.getElementById('lbStage');
-  var cur = 0, lbOpen = false;
+  var curList = A_IMGS, cur = 0, lbOpen = false;
   function show(i){
-    cur = (i + IMGS.length) % IMGS.length;
-    var it = IMGS[cur];
+    cur = (i + curList.length) % curList.length;
+    var it = curList[cur];
     lbImg.src = it.img; lbImg.alt = it.no + ' ' + it.title;
-    lbCount.textContent = it.no + '  ·  ' + (cur+1) + ' / ' + IMGS.length + '  —  ' + it.title;
+    lbCount.textContent = it.no + '  ·  ' + (cur+1) + ' / ' + curList.length + '  —  ' + it.title;
     lbDl.href = it.img; lbDl.setAttribute('download', it.dl);
-    lbImg.style.transform = '';
+    lbImg.style.transform = ''; lbImg.style.opacity = '';
     try{ history.replaceState(null, '', '#' + it.id); }catch(e){}
   }
-  function open(i){ lbOpen = true; show(i); lb.classList.add('on'); document.body.style.overflow='hidden'; }
-  function close(){ lbOpen = false; lb.classList.remove('on'); document.body.style.overflow=''; lbImg.style.transform=''; try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+  function open(listKey, i){ curList = LISTS[listKey] || A_IMGS; lbOpen = true; show(i); lb.classList.add('on'); document.body.style.overflow='hidden'; }
+  function close(){ lbOpen = false; lb.classList.remove('on'); document.body.style.overflow=''; lbImg.style.transform=''; lbImg.style.opacity=''; try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
   document.addEventListener('click', function(e){
-    var o = e.target.closest('[data-open]');
-    if(o){ open(parseInt(o.dataset.open,10)); return; }
+    var o = e.target.closest('[data-idx]');
+    if(o){ open(o.dataset.list || 'A', parseInt(o.dataset.idx,10)); return; }
     if(e.target === lbStage || e.target === lb){ close(); }
   });
   document.getElementById('lbClose').addEventListener('click', close);
@@ -258,11 +379,20 @@ main{max-width:1100px;margin:0 auto;padding:0 0 20px}
     lbImg.style.transform = ''; lbImg.style.opacity = '';
   });
   lbStage.addEventListener('pointercancel', function(){ dragging=false; lbImg.style.transform=''; lbImg.style.opacity=''; });
+
   /* deep link */
-  if(location.hash){ var h = location.hash.slice(1); var k = IMGS.findIndex(function(it){return it.id === h;}); if(k >= 0){ var tb = h==='fb' ? 'fb' : (h.indexOf('story') === 0 ? 'story' : 'carousel'); var btn = tabs.querySelector('button[data-tab="'+tb+'"]'); if(btn) btn.click(); open(k); } }
+  if(location.hash){
+    var h = location.hash.slice(1);
+    var bIdx = B_IMGS.findIndex(function(it){ return it.id === h; });
+    if(bIdx >= 0){ chooseSub('B', B_IMGS[bIdx].grp); showSet('B'); open('B', bIdx); }
+    else {
+      var aIdx = A_IMGS.findIndex(function(it){ return it.id === h; });
+      if(aIdx >= 0){ chooseSub('A', A_IMGS[aIdx].grp); showSet('A'); open('A', aIdx); }
+    }
+  }
 
   /* ---------- copy blocks ---------- */
-  var BLOCKS = [
+  var A_BLOCKS = [
     {t:'인스타그램 · 스레드 캐러셀 캡션', sub:'01→07 순서로 업로드 · 첫 줄(125자 노출) · 해시태그 10개', body:
 `오늘, 당신에게 어울리는 문장은?
 
@@ -343,19 +473,110 @@ newrangx.github.io/banjang`},
 13.5–15.0s 프로필 링크 · 질문  |  ① 운세 ② 타로 — 번호만 남겨주세요
 말미 2초 고정 자막: 글반장 — 2016년부터 모은 2,898개의 문장`}
   ];
-  var cw = document.getElementById('copyWrap');
-  BLOCKS.forEach(function(b, i){
-    cw.insertAdjacentHTML('beforeend',
-      '<div class="block"><div class="bh"><h3>'+b.t+'<span class="sub">'+b.sub+'</span></h3><button class="copybtn" type="button" data-copy="'+i+'">복사</button></div><pre>'+ b.body.replace(/</g,'&lt;') +'</pre></div>');
-  });
-  cw.addEventListener('click', function(e){
+
+  var B_BLOCKS = [
+    {t:'인스타그램 · 스레드 캐러셀 캡션 (B안)', sub:'01→07 순서로 업로드 · 첫 줄(125자 노출) · 해시태그 10개', body:
+`오늘 운세, 괜히 한 번 보게 되죠?
+
+좋은 말은 넘치는데, 딱 내 마음에 드는 한 줄은 없어요.
+그래서 순서를 바꿨어요. 운세로 방향을 먼저 잡고, 그날의 문장을 골라요.
+
+글반장에 ‘오늘의 운세’가 붙었어요.
+사주·띠·별자리 중 하나만 고르면 오늘 흐름을 일상어로 풀어 주고,
+거기에 어울리는 문장 한 장을 데려와요.
+타로는 78장 중 한 장(또는 세 장)을 뽑으면, 카드가 오늘의 문장을 골라줘요.
+
+· 사주 · 띠 · 별자리 3탭 — 태어난 날만 고르면 끝
+· 타로 78장 — 1장 뽑기, 3장 뽑기
+· 문장을 열면 비슷한 문장 3개, 반대 관점의 문장 3개가 옆에
+· 맘에 든 문장은 9:16 이미지로 저장
+
+2016년부터 모은 2,898개의 문장.
+무료이고, 로그인도 없어요. 생년월일은 서버로 보내지 않고 기기에만 남아요.
+
+저장해 두고, 필요할 때 꺼내 보세요.
+오늘 더 끌리는 쪽은? 1 운세 / 2 타로 — 번호만 댓글로 남겨 주세요!
+
+프로필 링크 → 글반장 (newrangx.github.io/banjang)
+
+#글반장 #오늘의운세 #오늘의문장 #타로 #타로카드 #사주 #띠별운세 #별자리운세 #명언 #좋은글귀`},
+    {t:'스레드 첫 글 (복붙 금지 · 따로 쓰는 훅)', sub:'답글에 2~7컷을 이어 붙입니다', body:
+`오늘 운세, 괜히 한 번 보게 되죠? 사주·띠·별자리·타로 78장으로 고르는 오늘의 한 줄.`},
+    {t:'인스타 스토리 2장 · 링크 스티커', sub:'스토리 01 / 스토리 02 — 링크 스티커 문구와 위치', body:
+`[스토리 01] B안_캐주얼_story_01_오늘의운세_1080x1920.png
+링크 스티커 문구: 오늘의 문장 뽑기
+위치: 화면 노란 안내 칩 '↑ 링크 스티커로 오늘의 문장 뽑기' 바로 위
+링크: https://newrangx.github.io/banjang/
+
+[스토리 02] B안_캐주얼_story_02_타로_문장_1080x1920.png
+링크 스티커 문구: 오늘의 카드 뽑기
+위치: 화면 안내 칩 '↑ 링크 스티커로 오늘의 카드 뽑기' 바로 위
+링크: https://newrangx.github.io/banjang/
+
+손글씨 답장 유도: 오늘 카드 뭐 나왔는지 답장으로 알려주세요`},
+    {t:'페이스북 — 대표 이미지 + 링크', sub:'B안_캐주얼_fb_blog_대표_1200x630.png · 링크 카드', body:
+`오늘 운세, 괜히 한 번 보게 되죠?
+
+좋은 말은 넘치는데 딱 내 한 줄이 없을 때, 순서를 바꿔 봤어요.
+운세로 방향을 먼저 잡고, 그날의 문장을 고르는 글반장.
+
+사주·띠·별자리 3탭, 타로 78장(1장·3장 뽑기) 중 하나만 고르면
+오늘 흐름을 일상어로 풀어 주고, 어울리는 문장 한 장을 데려와요.
+문장을 열면 비슷한 문장 3개와 반대 관점의 문장 3개가 옆에 있고,
+맘에 든 문장은 9:16 이미지로 저장할 수 있어요.
+
+2016년부터 모은 2,898개의 문장 · 무료 · 로그인 없음.
+생년월일은 서버로 보내지 않고 기기에만 남아요.
+
+오늘 더 끌리는 쪽은 1 운세, 2 타로 — 번호만 댓글로 남겨 주세요!
+👉 https://newrangx.github.io/banjang/
+
+#글반장 #오늘의운세 #오늘의문장 #타로`},
+    {t:'네이버 블로그 — 제목안 3 · 첫 문단', sub:'대표 이미지 B안_캐주얼_fb_blog_대표_1200x630.png · 이미지 순서 01→03→04→05→06→07', body:
+`[제목안]
+1. 오늘 운세, 괜히 한 번 보게 되죠? — 사주·띠·별자리·타로 78장으로 고르는 오늘의 한 줄
+2. 좋은 말은 넘치는데 딱 내 한 줄이 없을 때 — 글반장 운세·타로·문장 기능 정리
+3. 운세로 방향 잡고 문장 한 장 — 글반장 오늘의 운세 사용법
+
+[첫 문단]
+좋은 말은 넘치는데, 정작 오늘의 나에게 와닿는 한 줄은 좀처럼 없습니다.
+2016년부터 문장을 모아 온 글반장(newrangx.github.io/banjang)에 ‘오늘의 운세’가 붙었습니다.
+사주·띠·별자리, 또는 타로 78장 중 한 장을 고르면 그날의 흐름을 일상어로 풀어 주고,
+그 흐름에 어울리는 문장 한 장을 함께 보여 줍니다.
+
+[H2 구성]
+① 사주 · 띠 · 별자리 — 태어난 날만 고르면 끝 (B안 03컷 · story 01)
+② 타로 78장 — 한 장 뽑기, 세 장 뽑기 (B안 04컷 · story 02)
+③ 비슷한 말 vs 정반대 말, 골라 보는 재미 (B안 05컷)
+④ 맘에 든 문장은 9:16 이미지로 저장 (B안 06컷)
+마무리: 무료, 로그인 없음. 입력한 생년월일은 서버로 보내지 않고 기기에만 남습니다. → https://newrangx.github.io/banjang/ (B안 07컷)`},
+    {t:'X(트위터) — 이미지 4장 (01 · 03 · 04 · 06)', sub:'한 트윗에 4장', body:
+`오늘 운세, 괜히 한 번 보게 되죠?
+사주·띠·별자리·타로 78장으로 오늘의 문장을 고르는 글반장.
+2016년부터 모은 2,898개의 문장 · 무료 · 로그인 없음
+newrangx.github.io/banjang`}
+  ];
+
+  function renderBlocks(el, BLOCKS, grp){
+    BLOCKS.forEach(function(b, i){
+      el.insertAdjacentHTML('beforeend',
+        '<div class="block"><div class="bh"><h3>'+esc(b.t)+'<span class="sub">'+esc(b.sub)+'</span></h3><button class="copybtn" type="button" data-copy="'+grp+':'+i+'">복사</button></div><pre>'+ b.body.replace(/</g,'&lt;') +'</pre></div>');
+    });
+  }
+  var cwA = document.getElementById('copyWrapA'), cwB = document.getElementById('copyWrapB');
+  renderBlocks(cwA, A_BLOCKS, 'A');
+  renderBlocks(cwB, B_BLOCKS, 'B');
+  function onCopyClick(e){
     var b = e.target.closest('[data-copy]'); if(!b) return;
-    var text = BLOCKS[parseInt(b.dataset.copy,10)].body;
+    var parts = b.dataset.copy.split(':'); var arr = parts[0] === 'A' ? A_BLOCKS : B_BLOCKS;
+    var text = arr[parseInt(parts[1],10)].body;
     function done(ok){ b.textContent = ok ? '복사됨 ✓' : '복사 실패'; b.classList.toggle('ok', ok); setTimeout(function(){ b.textContent='복사'; b.classList.remove('ok'); }, 1800); }
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);}, function(){ done(fallback(text)); }); }
     else done(fallback(text));
     function fallback(t){ try{ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); ta.remove(); return ok; }catch(err){ return false; } }
-  });
+  }
+  cwA.addEventListener('click', onCopyClick);
+  cwB.addEventListener('click', onCopyClick);
 })();
 </script>
 </body>
