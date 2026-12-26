@@ -413,21 +413,24 @@ table.quote .cc { text-align: center; color: var(--sub); font-variant-numeric: t
    KPI 스트립 · 프리셋 · 구도 미리보기 · BYOK · 드로어 · 칸반 · 썸네일 보드 · 벤치마킹
    ============================================================ */
 .thin { color: var(--sub); font-weight: 500; font-size: .9em; }
-.lead-line { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.lead-line { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 11px 16px; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
 .lead-line b { font-weight: 800; color: var(--a-d); }
 .lead-line .lead-thin { display: block; margin-top: 2px; font-size: 13px; color: var(--sub); }
 
 /* ---------- KPI 스트립 ---------- */
 .kpi-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.kpi-strip .kpi { padding: 12px 18px; min-width: 0; border-left: 1px solid var(--line); }
+.kpi-strip .kpi { padding: 9px 16px; min-width: 0; border-left: 1px solid var(--line); }
 .kpi-strip .kpi:first-child { border-left: none; }
 .kpi-strip .k { display: block; font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: .01em; }
-.kpi-strip b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.kpi-strip b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; margin-top: 1px; font-variant-numeric: tabular-nums; }
 .kpi-strip .sub { display: block; font-size: 12px; color: var(--sub); margin-top: 1px; line-height: 1.4; }
 
 /* ---------- 프리셋 ---------- */
-.preset-hero { border: 1px solid var(--a); background: var(--a-s); border-radius: var(--radius-s); padding: 14px 14px 12px; }
-.ph-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.preset-hero { border: 1px solid var(--a); background: var(--a-s); border-radius: var(--radius-s); padding: 10px 12px 10px; }
+.ph-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.preset-hero .ph-samples { gap: 8px; }
+.preset-hero .sample img { width: 100%; height: 140px; object-fit: cover; }
+.preset-hero .ai-note { margin-top: 4px; font-size: 12px; }
 .ph-head b { font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; }
 .ph-no { width: 24px; height: 24px; border-radius: 50%; background: var(--a); color: var(--a-ink); display: grid; place-items: center; font-size: 12.5px; font-weight: 800; flex: none; }
 .tag.rec { background: var(--warn-s); color: var(--warn); border-color: transparent; }
@@ -439,6 +442,10 @@ table.quote .cc { text-align: center; color: var(--sub); font-variant-numeric: t
 .dna-list { display: flex; flex-direction: column; gap: 0; margin-top: 10px; }
 .dna-list li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; }
 .dna-list li:first-child { border-top: none; }
+.preset-hero .dna-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; margin-top: 8px; }
+.preset-hero .dna-list li { grid-template-columns: 58px minmax(0, 1fr); padding: 3px 0; border-top: none; font-size: 12.5px; line-height: 1.45; }
+.preset-hero .sample figcaption { padding: 5px 8px; font-size: 11px; line-height: 1.4; }
+.preset-hero .sample figcaption b { display: inline; font-size: 11.5px; margin-right: 4px; }
 .dl-k { font-size: 12px; font-weight: 800; color: var(--a-d); padding-top: 2px; }
 .dl-v { color: var(--ink); }
 .preset-more { margin-top: 14px; }
@@ -583,6 +590,13 @@ table.quote .cc { text-align: center; color: var(--sub); font-variant-numeric: t
 .checklist li { padding-left: 20px; position: relative; }
 .checklist li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--good); font-weight: 800; }
 
+/* 첫 화면 컴팩트: 샘플·프리셋·입력·프롬프트가 한 화면에 들어오게 */
+.wrap { padding-top: 14px; }
+.make-grid { gap: 18px; }
+.make-col { gap: 18px; }
+.make-col > .block { padding: 18px 20px; }
+.make-col > .block > .bhead { margin-bottom: 10px; }
+
 /* ---------- v2 반응형 ---------- */
 @media (max-width: 980px) {
   .bench-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -608,6 +622,7 @@ table.quote .cc { text-align: center; color: var(--sub); font-variant-numeric: t
   .drawer { width: 100%; top: auto; height: 90dvh; border-left: none; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; transform: translateY(102%); }
   .drawer.open { transform: translateY(0); }
   .dna-list li { grid-template-columns: 62px minmax(0, 1fr); }
+  .preset-hero .dna-list { grid-template-columns: minmax(0, 1fr); }
   /* 벤치마킹 원문 표도 모바일 카드형 */
   table.bench-table { min-width: 0; }
 }

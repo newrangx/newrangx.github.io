@@ -107,15 +107,8 @@
               </figure>
             </div>
             <ul class="dna-list" id="heroDna"></ul>
-            <p class="ai-note">이 6가지는 위 실제 샘플 2장에서 확인한 확정 스타일이다. AI 모델을 학습한 것이 아니라, 이 DNA를 프롬프트 레시피로 조립한다.</p>
+            <p class="ai-note">위 실제 샘플 2장에서 확인한 확정 DNA. 학습된 모델이 아니라 이 DNA를 프롬프트 레시피로 조립한다.</p>
           </div>
-
-          <div class="preset-more">
-            <div class="pm-title">추가 POP 스타일 프리셋 <span class="thin">참고용 프롬프트 레시피 · 실제 샘플 이미지 없음</span></div>
-            <div class="preset-grid" id="presetGrid"></div>
-          </div>
-
-          <div class="preset-detail" id="presetDetail" hidden></div>
         </section>
 
         <!-- 2) 바뀌는 내용 입력 -->
@@ -145,6 +138,16 @@
               <button class="btn sm" id="iconAdd" type="button">추가</button>
             </div>
           </div>
+        </section>
+
+        <!-- 2-1) 추가 POP 스타일 프리셋 (참고용 레시피) -->
+        <section class="block" id="secPresetMore">
+          <div class="bhead">
+            <h2><svg viewBox="0 0 24 24"><path d="M4 7h5v5H4zM15 7h5v5h-5zM9.5 17h5v4h-5z"/><path d="M6.5 12v2.5h11V12"/></svg>추가 POP 스타일 프리셋</h2>
+            <span class="bhint">참고용 프롬프트 레시피 · 실제 샘플 이미지 없음</span>
+          </div>
+          <div class="preset-grid" id="presetGrid"></div>
+          <div class="preset-detail" id="presetDetail" hidden></div>
         </section>
 
         <!-- 3) 배경 · 비율 -->
