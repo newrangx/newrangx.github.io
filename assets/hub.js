@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v52 (12-27: 세무 체크리스트·POP 글씨 스튜디오·글반장 SNS 카드뉴스 추가 · 글반장 배경 이미지 v5 설명 · 오늘의 인사이트 내림 유지) */
+/* 메인 허브 · hub.js · v53 (12-27: 한국관광 원형 배지 추가 · 밤사이 갱신 6곳 설명·UPDATED_BAKED 최신화 · 오늘의 인사이트 내림 유지) */
 (() => {
   'use strict';
 
@@ -85,7 +85,25 @@
       to: '레퍼런스·새 주제 스타일 프롬프트 · 피클·제미나이·챗GPT·뮤즈 · 인라인 컬러칩 · 공유' },
     { url: 'https://newrangx.github.io/banjang-bg-lab/',
       from: '글반장 2:3 배경 이미지 22장(1차 10·2차 12) · 핀터레스트형 스크롤 · 다중 태그·검색 · 상단 35% 여백',
-      to: '누적 92장 · 핀터레스트형 접기 · 정렬 9종 · 제미나이/뮤즈/피클 배지 · 확인 완료 교차 필터' }
+      to: '누적 92장 · 핀터레스트형 접기 · 정렬 9종 · 제미나이/뮤즈/피클 배지 · 확인 완료 교차 필터' },
+    { url: 'https://newrangx.github.io/banjang-bg-lab/',
+      from: '누적 92장 · 핀터레스트형 접기 · 정렬 9종 · 제미나이/뮤즈/피클 배지 · 확인 완료 교차 필터',
+      to: '누적 92장 · 상단 안내/필터 접기 · 정렬 9종 · 제미나이·뮤즈·피클 AI 배지 · 확인 완료 교차 필터' },
+    { url: 'https://newrangx.github.io/pop-studio/',
+      from: '연희김치 3D 스타일 DNA·구도 미리보기·BYOK·단가 비교',
+      to: '3D 스타일 DNA · 실시간 Canvas 미리보기 · BYOK Gemini API · 실측 24건(6종 69,000 vs 89,000원)' },
+    { url: 'https://newrangx.github.io/tax-checklist-2026/',
+      from: '세금·4대보험·부가세 4그룹 17항목 실시간 D-day',
+      to: '연말 마감·부가세·사업자 행정 4그룹 17항목 · 실시간 D-day · 12/31~1/25' },
+    { url: 'https://newrangx.github.io/gb-sns-preview/',
+      from: '「오늘의 운세 × 문장」 캐러셀 7장 · 스토리 2장 · 대표 1200×630 · 캡션 복사 · PNG 다운로드',
+      to: '「오늘의 운세 × 문장」 캐러셀 7·스토리 2·대표 1 PNG 10장 · 대본·3인 비교표' },
+    { url: 'https://newrangx.github.io/ai-collab-dashboard/',
+      from: '협업 진행·PM·전파·이어하기 · 가로 진행바',
+      to: '협업 진행·PM·전파·이어하기 · 자동화 설계 22건(P1 8·P2 7·P3 7) 통합 탭' },
+    { url: 'https://newrangx.github.io/newrang-market-insight/',
+      from: '제미나이·뮤즈 시장 인사이트 · 이번 주 실행 정리',
+      to: '제미나이·뮤즈 시장 인사이트 · 4일치·리포트 6건 · 파서 복구' }
   ];
 
   const DEFAULT_SITES = [
@@ -100,14 +118,14 @@
       id: 'taxcheck',
       name: '12월 말 세무 체크리스트',
       url: 'https://newrangx.github.io/tax-checklist-2026/',
-      desc: '세금·4대보험·부가세 4그룹 17항목 실시간 D-day',
+      desc: '연말 마감·부가세·사업자 행정 4그룹 17항목 · 실시간 D-day · 12/31~1/25',
       locked: false
     },
     {
       id: 'marketinsight',
       name: '뉴랑마켓 인사이트',
       url: 'https://newrangx.github.io/newrang-market-insight/',
-      desc: '제미나이·뮤즈 시장 인사이트 · 이번 주 실행 정리',
+      desc: '제미나이·뮤즈 시장 인사이트 · 4일치·리포트 6건 · 파서 복구',
       locked: false
     },
     {
@@ -128,7 +146,7 @@
       id: 'aicollab',
       name: 'AI 협업 현황',
       url: 'https://newrangx.github.io/ai-collab-dashboard/',
-      desc: '협업 진행·PM·전파·이어하기 · 가로 진행바',
+      desc: '협업 진행·PM·전파·이어하기 · 자동화 설계 22건(P1 8·P2 7·P3 7) 통합 탭',
       locked: false
     },
     {
@@ -219,7 +237,7 @@
       id: 'gbsnspreview',
       name: '글반장 SNS 카드뉴스',
       url: 'https://newrangx.github.io/gb-sns-preview/',
-      desc: '「오늘의 운세 × 문장」 캐러셀 7장 · 스토리 2장 · 대표 1200×630 · 캡션 복사 · PNG 다운로드',
+      desc: '「오늘의 운세 × 문장」 캐러셀 7·스토리 2·대표 1 PNG 10장 · 대본·3인 비교표',
       locked: false
     },
     {
@@ -247,14 +265,21 @@
       id: 'popstudio',
       name: 'POP 글씨 스튜디오',
       url: 'https://newrangx.github.io/pop-studio/',
-      desc: '연희김치 3D 스타일 DNA·구도 미리보기·BYOK·단가 비교',
+      desc: '3D 스타일 DNA · 실시간 Canvas 미리보기 · BYOK Gemini API · 실측 24건(6종 69,000 vs 89,000원)',
+      locked: false
+    },
+    {
+      id: 'koreatourbadges',
+      name: '한국관광 원형 배지',
+      url: 'https://newrangx.github.io/korea-tour-badges/',
+      desc: '17개 지역 40종 (피클 AI 20 + SVG 20) · 시장조사 23건·트렌드 8스타일 · 취향 알고리즘',
       locked: false
     },
     {
       id: 'banjangbglab',
       name: '글반장 배경 이미지',
       url: 'https://newrangx.github.io/banjang-bg-lab/',
-      desc: '누적 92장 · 핀터레스트형 접기 · 정렬 9종 · 제미나이/뮤즈/피클 배지 · 확인 완료 교차 필터',
+      desc: '누적 92장 · 상단 안내/필터 접기 · 정렬 9종 · 제미나이·뮤즈·피클 AI 배지 · 확인 완료 교차 필터',
       locked: false
     },
     {
@@ -628,6 +653,7 @@
     ,taxcheck: '<path d="M6 3.5h12v17l-2.3-1.5-2.7 1.5-2.7-1.5L8 20.5l-2-1.5z"/><path d="M9 8.2h6M9 11.7h6M9 15.2h3.2"/>'
     ,popstudio: '<path d="M4 18 8 6l4 12"/><path d="M5.4 14h5.2"/><path d="M14 18v-8a3 3 0 0 1 6 0v8"/><path d="M14 14h6"/>'
     ,gbsnspreview: '<rect x="7" y="3.5" width="10" height="17" rx="2.2"/><path d="M10 7h4M10 10h4"/><path d="M3.5 8.5v7M20.5 8.5v7"/>'
+    ,koreatourbadges: '<circle cx="12" cy="12" r="8.4"/><path d="m7.2 14.8 2.9-4 2.4 2.9 1.6-2 2.9 3.1"/><circle cx="15.3" cy="8.7" r="1" fill="currentColor" stroke="none"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -638,7 +664,7 @@
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
-    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber', taxcheck: 'sand', popstudio: 'amber', gbsnspreview: 'lilac'
+    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber', taxcheck: 'sand', popstudio: 'amber', gbsnspreview: 'lilac', koreatourbadges: 'rose'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -682,6 +708,7 @@
     'https://newrangx.github.io/tax-checklist-2026/': ['newrangx/newrangx.github.io', 'tax-checklist-2026'],
     'https://newrangx.github.io/pop-studio/': ['newrangx/newrangx.github.io', 'pop-studio'],
     'https://newrangx.github.io/gb-sns-preview/': ['newrangx/newrangx.github.io', 'gb-sns-preview'],
+    'https://newrangx.github.io/korea-tour-badges/': ['newrangx/newrangx.github.io', 'korea-tour-badges'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -711,7 +738,8 @@
     'https://newrangx.github.io/banjang-bg-lab/': '2026-12-26T23:42:06+09:00',
     'https://newrangx.github.io/tax-checklist-2026/': '2026-12-26T23:13:11+09:00',
     'https://newrangx.github.io/pop-studio/': '2026-12-26T23:58:00+09:00',
-    'https://newrangx.github.io/gb-sns-preview/': '2026-12-27T00:01:37+09:00',
+    'https://newrangx.github.io/gb-sns-preview/': '2026-12-27T00:06:10+09:00',
+    'https://newrangx.github.io/korea-tour-badges/': '2026-12-27T00:13:36+09:00',
     'https://newrangx.github.io/mountain-goods/': '2026-12-24T02:55:00+09:00',
     'https://newrangx.github.io/completion-certs/': '2026-12-25T03:09:00+09:00',
     'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:17:19+09:00',

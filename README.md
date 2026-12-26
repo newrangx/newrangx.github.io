@@ -12,7 +12,7 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-27 기준 27곳)
+## 수록 사이트 (2026-12-27 기준 28곳)
 
 | 사이트 | 주소 |
 |---|---|
@@ -27,19 +27,20 @@
 | 홈페이지 (묶음 카드) | https://newr.kr/ · https://newrangx.github.io/newr-redesign/ · https://newrangx.github.io/geulbanjang-home/ |
 | 100일 실행 루틴 | https://newrangx.github.io/banjang/routine/ |
 | 구글 드라이브 대시보드 | https://newrangx.github.io/projects/drive-hub/ |
-| 글반장 문장 큐레이터 | https://newrangx.github.io/quote-curation-board/ |
+| 글반장 SNS 인기글 큐레이터 | https://newrangx.github.io/quote-curation-board/ |
 | 한사랑 수학 놀이터 | https://newrangx.github.io/math4/ |
 | Study (묶음 카드) | https://newrangx.github.io/photoshop-lab/ · https://newrangx.github.io/illustrator-lab/ · https://newrangx.github.io/procreate-lab/ · https://newrangx.github.io/english-kids/ · https://newrangx.github.io/english-adult/ |
-| 프롬프트 리버스 스튜디오 | https://newrangx.github.io/prompt-reverse-studio/ |
+| 프롬프트 분석 | https://newrangx.github.io/prompt-reverse-studio/ |
 | 미니 상장 시안 생성기 | https://newrangx.github.io/mini-cert-studio/ |
-| 배지·상장 레퍼런스 갤러리 | https://newrangx.github.io/badge-insight-web/ |
-| 원형 배지 랩 | https://newrangx.github.io/circle-badge-lab/ |
-| 글반장 배경 랩 | https://newrangx.github.io/banjang-bg-lab/ |
+| 미니 상장 · 도장 레퍼런스 | https://newrangx.github.io/badge-insight-web/ |
+| 핀 배지 스튜디오 | https://newrangx.github.io/circle-badge-lab/ |
+| 글반장 배경 이미지 | https://newrangx.github.io/banjang-bg-lab/ |
 | 정상석·등산 굿즈 조사 | https://newrangx.github.io/mountain-goods/ |
 | 블로그 포스팅 프리뷰 | https://newrangx.github.io/blog-preview/ |
 | 검색 광고 | https://newrangx.github.io/ad-dashboard/ |
 | 링크인바이오 | https://newrangx.github.io/link-bio/ |
 | POP 글씨 스튜디오 | https://newrangx.github.io/pop-studio/ |
+| 한국관광 원형 배지 | https://newrangx.github.io/korea-tour-badges/ |
 | 전국 완주·인증 상장·뱃지 사례 | https://newrangx.github.io/completion-certs/ |
 | 글반장 B안 시각 미리보기 | https://newrangx.github.io/banjang-b-preview/ |
 | 글반장 SNS 카드뉴스 | https://newrangx.github.io/gb-sns-preview/ |
@@ -65,6 +66,7 @@
 - API 한도에 걸리거나 오프라인이면 `assets/hub.js`의 `UPDATED_BAKED`에 적힌 값이 그대로 보입니다. 사이트를 고쳤을 때는 그 표와 `index.html`의 `최종 업데이트` 시각을 함께 맞춰 주세요.
 - 저장소가 없는 사이트(`newr.kr`)는 이 기기에서 마지막으로 연 때를 대신 보여 줍니다.
 - v52(2026-12-26~27): `12월 말 세무 체크리스트`·`POP 글씨 스튜디오`·`글반장 SNS 카드뉴스` 카드 추가(27곳) · `글반장 배경 이미지` 설명을 v5 기준(`누적 92장 · 핀터레스트형 접기 · 정렬 9종 · 제미나이/뮤즈/피클 배지 · 확인 완료 교차 필터`)으로 갱신 · `오늘의 인사이트`는 RETIRED 유지 · `UPDATED_BAKED`에 최근 반영 사이트(`banjang-bg-lab`·`tax-checklist-2026`·`pop-studio`·`gb-sns-preview`·`ai-collab-dashboard`·`newrang-market-insight`) 커밋 시각 반영. `korea-tour-badges`는 아직 origin/main에 없어 다음 허브 갱신 대상.
+- v53(2026-12-27): `한국관광 원형 배지` 카드 추가(28곳) · 밤사이 갱신본 설명 최신화 — `글반장 배경 이미지`(v5 상단 안내/필터 접기), `POP 글씨 스튜디오`(v2 3D 스타일 DNA·실시간 Canvas·BYOK·실측 24건), `12월 말 세무 체크리스트`(4그룹 17항목·12/31~1/25), `글반장 SNS 카드뉴스`(PNG 10장·대본·비교표), `AI 협업 현황`(자동화 설계 22건 통합 탭), `뉴랑마켓 인사이트`(4일치·리포트 6건) · `UPDATED_BAKED`에 `korea-tour-badges`·`gb-sns-preview` 최신 커밋 시각 반영 · `오늘의 인사이트`는 RETIRED 유지.
 
 ## 우선 처리 · 컨펌·검토 필요 (`data/priority.json`)
 - 상단 요약 섹션은 `data/priority.json` 한 장만 읽어 그립니다(허브 코드 수정 없이 파일만 바꾸면 반영).
