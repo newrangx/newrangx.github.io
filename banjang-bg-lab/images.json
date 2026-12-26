@@ -1,9 +1,9 @@
 {
  "schema": 3,
  "title": "글반장 배경 이미지",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "ratio": "2:3",
- "size": "720×1080 WebP (원본 지과장 832×1248 · 뮤대리 1280×1920)",
+ "size": "720×1080 WebP (원본 지과장 832×1248~1664×2496 · 뮤대리 1280×1920)",
  "webSize": "720×1080 WebP",
  "driveFolder": "https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis",
  "tagGroups": [
@@ -47,6 +47,16 @@
  },
  "batches": [
   {
+   "key": "photo30_v2",
+   "label": "실사30 v2",
+   "round": "실사30 v2"
+  },
+  {
+   "key": "muse_photo4_v2",
+   "label": "실사 v2",
+   "round": "실사 v2"
+  },
+  {
    "key": "photo30",
    "label": "실사대량 30",
    "round": "실사30"
@@ -83,6 +93,8 @@
   }
  ],
  "newPhotoBatches": [
+  "photo30_v2",
+  "muse_photo4_v2",
   "photo30",
   "photo9",
   "muse_photo4"
@@ -141,7 +153,7 @@
  ],
  "howto": [
   "1) 원본 2:3 이미지를 드라이브 20 AI 에이전트 > 글반장_배경이미지에 업로드 — 지과장_YYYY-MM-DD_글반장배경N차_NN.png / 뮤대리_..._NN.webp",
-  "2) 지과장 PNG 우하단 ✦ 워터마크(가로 82~89% · 세로 88~92%)는 국소 재터치로 제거하고 720×1080 WebP(q80) → img/bg_NN.webp 로 저장 (뮤대리 WebP는 워터마크 없음)",
+  "2) 지과장 PNG 우하단 ✦ 워터마크(832×1248: 가로 82~89%·세로 88~92% / 1664×2496: 가로 90~97%·세로 93~97.5%)는 국소 재터치로 제거하고 720×1080 WebP(q80) → img/bg_NN.webp 로 저장 (뮤대리 WebP는 워터마크 없음)",
   "3) images.json 의 images 배열 끝에 항목 추가 — id·no·ai·round·batch·group·title·desc·tags·img·file·driveId·prompt·measured_full_lum·measured_top35_hex·measured_top35_lum·textColor·measured_sat_p90·color_temp·tone_bucket·is_photo·has_human_silhouette·story_pillar·added",
   "4) 커밋·푸시하면 갤러리·배치 필터·검색·태그·4버튼 평가·추천순·개선 프롬프트가 자동 반영됨 (코드 수정 불필요)"
  ],
@@ -5756,6 +5768,2128 @@
    "rb_diff": -1.8,
    "color_temp": "neutral_bw",
    "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg93",
+   "no": 93,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "city",
+   "title": "밤 시골 기차역과 여행자 뒷모습",
+   "desc": "깊은 밤, 오래된 시골 기차역 처마 아래 따뜻한 전구 불빛 밑에 선 배낭 여행자의 뒷모습. 상단은 짙은 남색 밤하늘과 처마 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "쿨톤"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "기차역",
+     "시골길"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "처마",
+     "플랫폼"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_93.webp",
+   "file": "지과장_실사30_v2_01.png",
+   "driveId": "1fk8klbfEs7pxpiYd5fnOuQAbJNx26cKR",
+   "prompt": "A dark rural train station at night, authentic candid 35mm film photograph. A lone traveler with a backpack seen from behind, standing under the dim warm incandescent bulb of an old rustic covered station eaves on a quiet platform, looking into the deep nocturnal darkness toward distant tracks. Low-key lighting, natural film grain, deep shadows, moody analog texture. Upper 35% is the vast, dark night sky above the weathered wooden roof edge, calm, uncluttered, low-complexity negative space ideal for text. Natural 35mm analog film aesthetic, subtle color grading, authentic lived-in feel, muted night indigo and warm amber. Bottom 7% empty concrete platform ground. No text, no signs, no logos, no watermarks.",
+   "topHex": "#0B0E15",
+   "textColor": "light",
+   "std": 9.0,
+   "added": "2026-12-27",
+   "size": "1664×2496",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.024,
+   "measured_top35_hex": "#0B0E15",
+   "measured_top35_lum": 0.0053,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 18.98,
+   "measured_sat_p90": 0.664,
+   "measured_top35_std": 9.0,
+   "rb_diff": 7.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey",
+   "note": "⚠ #30(방향 안 맞음 · 밤 시골 버스정류장·가로등)과 유사한 밤 기차역·여행자 무드 — 삭제하지 않고 선택용 유지",
+   "similarTo": "bg30"
+  },
+  {
+   "id": "bg94",
+   "no": 94,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "city",
+   "title": "비 오는 밤 골목과 우산 뒷모습",
+   "desc": "젖은 골목길을 우산 쓰고 멀어지는 뒷모습과 가로등 불빛 반사. 상단은 짙은 남색 밤하늘과 처마 그림자 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "골목"
+    ],
+    "subject": [
+     "뒷모습",
+     "우산",
+     "가로등",
+     "빗방울"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_94.webp",
+   "file": "지과장_실사30_v2_02.png",
+   "driveId": "1z1crFFshRc5rSy1WAV5SBXyGUg-1l9PU",
+   "prompt": "A rainy night in a narrow residential alleyway, authentic candid 35mm film photograph. A lone person seen from behind holding a dark umbrella, walking away down the wet, faintly glistening asphalt path between old low brick and concrete walls. Soft warm glow from a single distant streetlamp reflecting on wet pavement, casting long deep shadows. Low-key nocturnal mood, heavy natural film grain, organic analog texture. Upper 35% is the dark, quiet night sky and upper shadows of old rooftops, very soft, uncluttered, low-complexity negative space. Muted nighttime palette of deep indigo, slate, and faint amber. Bottom 7% empty dark wet pavement. No text, no letters, no signs, no logos, no watermarks.",
+   "topHex": "#13161D",
+   "textColor": "light",
+   "std": 9.9,
+   "added": "2026-12-27",
+   "size": "1664×2496",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0241,
+   "measured_top35_hex": "#13161D",
+   "measured_top35_lum": 0.0089,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 17.83,
+   "measured_sat_p90": 0.478,
+   "measured_top35_std": 9.9,
+   "rb_diff": 1.2,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg95",
+   "no": 95,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "window",
+   "title": "밤 창가 너머 먼 바다 마을 불빛",
+   "desc": "어두운 창턱의 머그컵, 활짝 열린 창 너머 먼 바다 마을의 작은 불빛. 상단은 깊은 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한",
+     "사색적인"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "창가",
+     "실내"
+    ],
+    "subject": [
+     "창문",
+     "머그컵",
+     "불빛",
+     "밤하늘"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_95.webp",
+   "file": "지과장_실사30_v2_03.png",
+   "driveId": "1G6BA10mpkZm_ShGRP3jlpMmZGNSNTLUm",
+   "prompt": "Interior of a quiet rustic coastal room looking out through an open window at deep night, authentic 35mm film photograph. Viewed from indoors in near-darkness: on the worn, rustic wooden windowsill in the lower foreground sits a single simple ceramic mug. Through the open window frame, far across the dark landscape, tiny, faint distant lights of a remote coastal fishing village shimmer across the nocturnal darkness near the sea. Low-key, quiet, introspective atmosphere, rich deep indigo and black tones, natural film grain. Upper 35% is the calm dark night sky above the faint distant sea horizon, smooth, uncluttered, low-complexity negative space. Subtle warm interior spill on the timber sill, lived-in authentic analog texture. Bottom 7% empty dark interior sill. No text, no logos, no watermarks.",
+   "topHex": "#0F1213",
+   "textColor": "light",
+   "std": 16.6,
+   "added": "2026-12-27",
+   "size": "1664×2496",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0158,
+   "measured_top35_hex": "#0F1213",
+   "measured_top35_lum": 0.0096,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 17.61,
+   "measured_sat_p90": 0.8,
+   "measured_top35_std": 16.6,
+   "rb_diff": 3.0,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg96",
+   "no": 96,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "nature",
+   "title": "새벽 안개 호수와 작은 나무배",
+   "desc": "새벽 안개가 내려앉은 잔잔한 호숫가에 매여 있는 작은 나무배. 상단은 고요한 안개 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "몽환적",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "새벽"
+    ],
+    "place": [
+     "호수"
+    ],
+    "subject": [
+     "배",
+     "안개",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_96.webp",
+   "file": "지과장_실사30_v2_04.png",
+   "driveId": "1gp3hCprafvjDDWv2gIj0KRss0cZAkPRg",
+   "prompt": "Pre-dawn misty lakeside at deep blue hour, authentic candid 35mm film photograph. A single small, weathered wooden rowboat tied loosely to a rustic post near the dark water's edge in the lower third. Thick morning fog rising off the calm lake, softly obscuring the distant opposite shore into quiet dark silhouettes. Deep low-key mood, heavy pre-dawn indigo and charcoal tones, natural analog 35mm film grain. Upper 35% is uniform, calm, misty pre-dawn sky, soft, smooth, low-complexity negative space. Quiet contemplative solitude, realistic natural lighting. Bottom 7% empty water and shoreline edge. No text, no logos, no watermarks.",
+   "topHex": "#627796",
+   "textColor": "light",
+   "std": 12.4,
+   "added": "2026-12-27",
+   "size": "1664×2496",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.0993,
+   "measured_top35_hex": "#627796",
+   "measured_top35_lum": 0.1826,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 4.52,
+   "measured_sat_p90": 0.52,
+   "measured_top35_std": 12.4,
+   "rb_diff": -33.3,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg97",
+   "no": 97,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "season",
+   "title": "흑백 눈 덮인 밤길과 뒷모습",
+   "desc": "눈이 내리는 깊은 밤, 가로등 아래 눈 덮인 마을 길을 걸어가는 겨울 코트 뒷모습. 흑백 필름. 상단은 눈 내리는 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "흑백"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "시골길",
+     "눈밭"
+    ],
+    "subject": [
+     "뒷모습",
+     "눈",
+     "가로등",
+     "실루엣"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_97.webp",
+   "file": "지과장_실사30_v2_05.png",
+   "driveId": "1FkTkF9PXbyTMRi7-gLz3PfkvpP3DzJfK",
+   "prompt": "Monochrome (black and white) candid 35mm film photograph of a quiet snowy village road at deep night. A lone figure in a heavy winter coat seen from behind walking away down the center of a snow-covered lane under a single distant solitary streetlamp. Fine snow falling faintly in the dim light, catching the soft illumination. Deep rich blacks, soft grainy whites, authentic analog film texture, candid natural shot. Upper 35% is the dark, quiet night sky softly textured with faint falling snow, very low-complexity negative space. Bottom 7% untouched snowy foreground. No text, no signs, no logos, no watermarks.",
+   "topHex": "#101010",
+   "textColor": "light",
+   "std": 2.8,
+   "added": "2026-12-27",
+   "size": "1664×2496",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "4_bw_drama",
+   "measured_full_lum": 0.1446,
+   "measured_top35_hex": "#101010",
+   "measured_top35_lum": 0.0052,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 19.02,
+   "measured_sat_p90": 0.0,
+   "measured_top35_std": 2.8,
+   "rb_diff": 0.1,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg98",
+   "no": 98,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "city",
+   "title": "깊은 밤 언덕 돌집의 작은 불빛",
+   "desc": "깊은 밤 어두운 나무들 사이 언덕에 자리한 작은 돌집, 창 하나에 따뜻한 호박빛이 켜져 있다. 상단은 짙은 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한",
+     "포근한"
+    ],
+    "color": [
+     "쿨톤",
+     "웜톤"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "마을",
+     "시골길"
+    ],
+    "subject": [
+     "불빛",
+     "밤하늘",
+     "나무",
+     "돌담"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_98.webp",
+   "file": "지과장_실사30_v2_06.png",
+   "driveId": "1C9jeWlhfbSn_kJl5bfEaQ_IT6PrnSvx2",
+   "prompt": "Deep night on a rural hillside, authentic 35mm film photograph. A small, humble rustic cottage with stone and aged timber walls nestled among dark sleeping trees on a gentle slope in the lower third, with warm amber light softly glowing from a single small window. Viewed from a slightly lower vantage point. Quiet, nocturnal countryside atmosphere, deep indigo and black tones. Upper 35% is the vast, dark nocturnal sky with very faint, soft night clouds, peaceful, low-complexity negative space. Natural 35mm film grain, lived-in analog texture, honest low-key lighting. Bottom 7% dark grassy slope. No text, no signs, no logos, no watermarks.",
+   "topHex": "#0B1017",
+   "textColor": "light",
+   "std": 5.4,
+   "added": "2026-12-27",
+   "size": "1664×2496",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0072,
+   "measured_top35_hex": "#0B1017",
+   "measured_top35_lum": 0.0053,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 18.98,
+   "measured_sat_p90": 0.667,
+   "measured_top35_std": 5.4,
+   "rb_diff": -5.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg99",
+   "no": 99,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "city",
+   "title": "밤 육교 난간에 기댄 뒷모습",
+   "desc": "깊은 밤 인도 육교 난간에 기대 먼 곳의 희미한 차 불빛을 바라보는 뒷모습. 상단은 넓은 남색 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한",
+     "사색적인"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "도시",
+     "다리"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "야경",
+     "밤하늘"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_99.webp",
+   "file": "지과장_실사30_v2_07.png",
+   "driveId": "1YwgL4FpZbKEkxZpsRxRKeILpO27A97Ld",
+   "prompt": "Late night outdoor pedestrian overpass, authentic candid 35mm film photograph. The dark silhouette of a person seen from behind leaning slightly against the weathered metal railing of a pedestrian footbridge, looking out into the distant darkness where faint, blurred car lights travel along a quiet, remote nocturnal road far below. Deep nocturnal indigo and charcoal tones, natural 35mm film grain, candid analog texture. Upper 35% is the vast, dark, open nocturnal sky above the horizon, smooth, quiet, low-complexity negative space. Authentic lived-in atmosphere, moody low-key lighting. Bottom 7% empty footbridge surface. No text, no signs, no logos, no watermarks.",
+   "topHex": "#0C0F1B",
+   "textColor": "light",
+   "std": 2.4,
+   "added": "2026-12-27",
+   "size": "1664×2496",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0126,
+   "measured_top35_hex": "#0C0F1B",
+   "measured_top35_lum": 0.0051,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 19.06,
+   "measured_sat_p90": 0.625,
+   "measured_top35_std": 2.4,
+   "rb_diff": 1.0,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg100",
+   "no": 100,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "city",
+   "title": "밤 골목 돌담의 자전거와 벽등",
+   "desc": "깊은 밤 오래된 돌담 골목, 따뜻한 벽등 아래 낡은 자전거가 기대어 서 있다. 상단은 짙은 밤 그림자와 담장 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한",
+     "포근한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "골목"
+    ],
+    "subject": [
+     "자전거",
+     "돌담",
+     "램프",
+     "그림자"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_100.webp",
+   "file": "지과장_실사30_v2_08.png",
+   "driveId": "1kx1h_u6CfVYMjcN86jnFhnp_LEAR95km",
+   "prompt": "Quiet nocturnal alleyway of an old village, authentic candid 35mm film photograph. An old, weathered rustic bicycle leaning against a rough aged stone wall under a single faint, warm incandescent wall lantern. The warm amber glow softly illuminates the aged stonework and worn bicycle frame, casting deep, natural, soft shadows. Low-key, nostalgic, quiet atmosphere. Upper 35% is deep, dark night shadows and open upper wall and sky space, very calm, low-complexity negative space. Natural 35mm analog film grain, lived-in texture, authentic night shot. Bottom 7% dark alley ground. No text, no letters, no signs, no watermarks.",
+   "topHex": "#1F1A10",
+   "textColor": "light",
+   "std": 33.7,
+   "added": "2026-12-27",
+   "size": "1664×2496",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0542,
+   "measured_top35_hex": "#1F1A10",
+   "measured_top35_lum": 0.028,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 13.46,
+   "measured_sat_p90": 0.773,
+   "measured_top35_std": 33.7,
+   "rb_diff": 28.9,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg101",
+   "no": 101,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "city",
+   "title": "흑백 비 갠 밤길과 먼 뒷모습",
+   "desc": "비가 갠 밤, 젖은 시골 아스팔트 길과 가로등 불빛, 멀리 걸어가는 작은 뒷모습. 흑백 필름. 상단은 고요한 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "흑백"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "시골길"
+    ],
+    "subject": [
+     "뒷모습",
+     "가로등",
+     "실루엣",
+     "웅덩이"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_101.webp",
+   "file": "지과장_실사30_v2_09.png",
+   "driveId": "1c_OEv_kpPglV4ov4TmrnzJRTjf_pLbFv",
+   "prompt": "Monochrome (black and white) candid 35mm film photograph of a wet rural asphalt lane at night after a rain shower. A solitary figure seen from behind walking far in the distance under a lone distant lamppost along the damp road. Subtle soft reflections on the wet asphalt, dark fields bordering the lane. Authentic film grain, rich blacks, natural analog texture. Upper 35% is the dark night sky, quiet, smooth, low-complexity negative space. Candid, quiet travel atmosphere, contemplative mood. Bottom 7% wet asphalt foreground. No text, no signs, no logos, no watermarks.",
+   "topHex": "#161616",
+   "textColor": "light",
+   "std": 8.3,
+   "added": "2026-12-27",
+   "size": "1664×2496",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "4_bw_drama",
+   "measured_full_lum": 0.0357,
+   "measured_top35_hex": "#161616",
+   "measured_top35_lum": 0.0089,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 17.83,
+   "measured_sat_p90": 0.024,
+   "measured_top35_std": 8.3,
+   "rb_diff": 0.1,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg102",
+   "no": 102,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "season",
+   "title": "달 없는 밤바다 앞 홀로 선 뒷모습",
+   "desc": "달 없는 깊은 밤, 젖은 모래톱에 홀로 서서 어두운 파도를 바라보는 뒷모습. 상단은 넓은 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "바다",
+     "해변"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "파도",
+     "밤하늘"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_102.webp",
+   "file": "지과장_실사30_v2_10.png",
+   "driveId": "1Vr_kslEvrcpqiiD0FqQdQ_A_qCUx9Ckb",
+   "prompt": "Deep night beach, authentic candid 35mm film photograph. A lone silhouette of a person seen from behind, standing still on wet sand at the ocean's edge in the lower third, gazing out at the vast, dark, rolling nocturnal waves under a moonless night sky. Low-key, deep indigo, charcoal, and dark slate tones, natural analog film grain. Upper 35% is the vast, dark nocturnal sky above the ocean horizon, smooth, uncluttered, low-complexity negative space. Authentic natural scene, quiet solitude, contemplative mood. Bottom 7% dark wet sand. No text, no logos, no watermarks.",
+   "topHex": "#232A33",
+   "textColor": "light",
+   "std": 12.1,
+   "added": "2026-12-27",
+   "size": "1664×2496",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0176,
+   "measured_top35_hex": "#232A33",
+   "measured_top35_lum": 0.0245,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 14.1,
+   "measured_sat_p90": 0.523,
+   "measured_top35_std": 12.1,
+   "rb_diff": -11.5,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg103",
+   "no": 103,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "nature",
+   "title": "황혼 언덕길 자전거를 밀며",
+   "desc": "오렌지빛과 보랏빛이 번지는 황혼 하늘 아래, 흙길 언덕을 자전거와 함께 걸어가는 뒷모습. 상단은 부드러운 노을 그라데이션 여백.",
+   "tags": {
+    "mood": [
+     "서정적인",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "언덕",
+     "시골길"
+    ],
+    "subject": [
+     "뒷모습",
+     "자전거",
+     "노을"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "역광"
+    ]
+   },
+   "img": "img/bg_103.webp",
+   "file": "지과장_실사30_v2_11.png",
+   "driveId": "178cAqdliNwkvSbryowjqA7a1tcHH6CVK",
+   "prompt": "Late dusk on a rural hillside dirt road, authentic candid 35mm film photograph. A person seen from behind pushing an old bicycle uphill along a gentle, curving dirt path, walking away toward the warm, fading orange and violet dusk horizon. Rich evening atmosphere, warm amber glow melting into deep evening indigo and dusk slate. Upper 35% is calm, open dusk sky with a smooth, soft gradient of fading light, uncluttered low-complexity negative space. Natural 35mm film grain, lived-in analog texture, quiet reflective travel mood. Bottom 7% empty dirt trail. No text, no signs, no logos, no watermarks.",
+   "topHex": "#9691A2",
+   "textColor": "dark",
+   "std": 22.0,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.2047,
+   "measured_top35_hex": "#9691A2",
+   "measured_top35_lum": 0.3027,
+   "textHex": "#111111",
+   "wcag_contrast": 6.34,
+   "measured_sat_p90": 0.68,
+   "measured_top35_std": 22.0,
+   "rb_diff": 23.1,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg104",
+   "no": 104,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "nature",
+   "title": "비 갠 숲길을 걷는 뒷모습",
+   "desc": "비 내린 뒤 안개 서린 키 큰 나무 사이 흙길, 비옷 차림으로 걸어가는 뒷모습. 상단은 흐릿한 수관과 안개 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "차분한",
+     "사색적인"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "저녁"
+    ],
+    "place": [
+     "숲"
+    ],
+    "subject": [
+     "뒷모습",
+     "나무",
+     "오솔길",
+     "안개"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_104.webp",
+   "file": "지과장_실사30_v2_12.png",
+   "driveId": "14Sx9uTWs5cjPn9BA5-0IxyDzXdiUb7u9",
+   "prompt": "Late afternoon damp forest trail after rain, authentic candid 35mm film photograph. A person seen from behind wearing a muted rain jacket, walking away down a wet, earthy path between tall, dripping trees in the lower half. Soft, misty evening twilight light filtering through the tree canopy, creating a calm, atmospheric dusk glow. Upper 35% is soft, misty, out-of-focus tree canopy and foggy sky, gentle, uniform, low-contrast negative space. Natural 35mm film grain, organic earthy greens and muted bark tones. Bottom 7% wet trail soil and fallen leaves. No text, no signs, no logos, no watermarks.",
+   "topHex": "#727660",
+   "textColor": "dark",
+   "std": 53.7,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.1304,
+   "measured_top35_hex": "#727660",
+   "measured_top35_lum": 0.22,
+   "textHex": "#111111",
+   "wcag_contrast": 4.85,
+   "measured_sat_p90": 0.787,
+   "measured_top35_std": 53.7,
+   "rb_diff": 26.6,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg105",
+   "no": 105,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "season",
+   "title": "노을 빛 갯벌 둑길과 먼 뒷모습",
+   "desc": "분홍빛 노을이 얕은 물웅덩이에 어린 넓은 갯벌, 둑길을 따라 멀어지는 작은 뒷모습. 상단은 부드러운 노을 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "서정적인"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "갯벌"
+    ],
+    "subject": [
+     "뒷모습",
+     "노을",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_105.webp",
+   "file": "지과장_실사30_v2_13.png",
+   "driveId": "1KeMgvX_EN0V3rFwSXCGUosKF3AWwnmLE",
+   "prompt": "Dusk over expansive coastal mudflats, authentic candid 35mm film photograph. Golden-amber and muted mauve sunset reflecting softly in shallow tidal pools. A solitary person seen from behind walking slowly along an elevated earthen dyke trail bordering the vast mudflats, walking away toward the fading horizon. Upper 35% is an expansive, calm, hazy dusk sky with a subtle pastel gradient of warm gold and dusky lavender, smooth and uncluttered negative space. Natural 35mm film grain, authentic analog texture, quiet open landscape. Bottom 7% empty earthen path. No text, no signs, no logos, no watermarks.",
+   "topHex": "#91837F",
+   "textColor": "dark",
+   "std": 19.5,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.1866,
+   "measured_top35_hex": "#91837F",
+   "measured_top35_lum": 0.2472,
+   "textHex": "#111111",
+   "wcag_contrast": 5.34,
+   "measured_sat_p90": 0.625,
+   "measured_top35_std": 19.5,
+   "rb_diff": 34.2,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg106",
+   "no": 106,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "city",
+   "title": "노을 질 무렵 돌계단을 오르는 뒷모습",
+   "desc": "해 질 무렵 언덕 골목의 오래된 돌계단, 가방을 멘 사람이 계단을 올라가는 뒷모습. 상단은 옅은 황혼 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "따뜻한"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "골목",
+     "돌계단"
+    ],
+    "subject": [
+     "뒷모습",
+     "돌계단",
+     "담장"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_106.webp",
+   "file": "지과장_실사30_v2_14.png",
+   "driveId": "1DBkm-lDd3IsuaxBO0hWrqvPma7ye-sVM",
+   "prompt": "Dusk twilight on an old hillside neighborhood stone staircase, authentic candid 35mm film photograph. A person seen from behind carrying a modest cloth tote bag, walking up aged, weathered stone steps between quiet residential walls and potted plants in the lower half. Soft evening twilight sky visible above the crest of the hill. A faint warm ambient glow from a nearby window. Upper 35% is the soft, calm dusk twilight sky and distant muted hill crest, low-complexity negative space. Natural 35mm film grain, authentic lived-in Korean hillside lane texture. Bottom 7% lower stone steps. No text, no signs, no logos, no watermarks.",
+   "topHex": "#B3B7C5",
+   "textColor": "dark",
+   "std": 50.2,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.2209,
+   "measured_top35_hex": "#B3B7C5",
+   "measured_top35_lum": 0.5208,
+   "textHex": "#111111",
+   "wcag_contrast": 10.26,
+   "measured_sat_p90": 0.535,
+   "measured_top35_std": 50.2,
+   "rb_diff": 2.9,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg107",
+   "no": 107,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "nature",
+   "title": "노을 진 들판에 홀로 선 뒷모습",
+   "desc": "해가 막 진 노을빛 들판에 홀로 서서 먼 언덕을 바라보는 뒷모습. 상단은 잔잔한 황혼 하늘 여백.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "서정적인"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "들판"
+    ],
+    "subject": [
+     "뒷모습",
+     "노을",
+     "들풀"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "역광"
+    ]
+   },
+   "img": "img/bg_107.webp",
+   "file": "지과장_실사30_v2_15.png",
+   "driveId": "15_hOCLCCdFhIlmFWG22_bkl4Mx8Qub6z",
+   "prompt": "Late dusk in an open rural field of wild grasses, authentic candid 35mm film photograph. A lone observer seen from behind standing quietly in the lower-middle, facing the warm, fading orange-amber horizon where the sun has just set. Soft, rolling dark hills on the distant horizon. Muted twilight palette of deep amber, rust, and dusky evening blue. Upper 35% is the calm, expansive twilight sky with gentle fading gradient, clean and low-complexity negative space. Natural 35mm film grain, contemplative quiet mood, analog texture. Bottom 7% foreground meadow grasses. No text, no signs, no logos, no watermarks.",
+   "topHex": "#817B7F",
+   "textColor": "dark",
+   "std": 20.3,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.1457,
+   "measured_top35_hex": "#817B7F",
+   "measured_top35_lum": 0.2111,
+   "textHex": "#111111",
+   "wcag_contrast": 4.7,
+   "measured_sat_p90": 0.826,
+   "measured_top35_std": 20.3,
+   "rb_diff": 23.5,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg108",
+   "no": 108,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "window",
+   "title": "비 오는 저녁 창 너머 우산 뒷모습",
+   "desc": "따뜻한 카페 창에 맺힌 빗방울 너머, 어두운 우산을 쓰고 젖은 저녁 거리를 걷는 뒷모습. 상단은 흐릿한 비 오는 저녁 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한",
+     "포근한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "저녁"
+    ],
+    "place": [
+     "카페",
+     "창가"
+    ],
+    "subject": [
+     "빗방울",
+     "우산",
+     "뒷모습",
+     "창문"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_108.webp",
+   "file": "지과장_실사30_v2_16.png",
+   "driveId": "1Z_6iukTZ2yTXQw0fb_Ev3oHGxPigCNdw",
+   "prompt": "Rainy evening scene viewed from inside a warm, quiet cafe window, authentic candid 35mm film photograph. Looking out through condensation and gentle rain droplets clinging to the window glass: a lone person holding a dark umbrella is seen from behind walking far down the wet, dimly lit evening street. Soft amber glow from distant streetlights blurring through the wet glass, subtle cozy warm interior edge at the lower frame. Upper 35% is soft, dark rainy twilight sky and blurred distant upper facades, low contrast, calm negative space. Natural 35mm film grain, authentic lived-in analog texture. Bottom 7% subtle windowsill edge. No text, no letters, no signs, no watermarks.",
+   "topHex": "#524D4C",
+   "textColor": "light",
+   "std": 45.2,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.075,
+   "measured_top35_hex": "#524D4C",
+   "measured_top35_lum": 0.1078,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 6.66,
+   "measured_sat_p90": 0.833,
+   "measured_top35_std": 45.2,
+   "rb_diff": 33.0,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg109",
+   "no": 109,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "nature",
+   "title": "노을 강변 나무 부두에 앉은 뒷모습",
+   "desc": "노을이 번지는 강변, 낡은 나무 부두 끝에 앉아 잔잔한 물을 바라보는 뒷모습. 상단은 넓고 평온한 황혼 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한",
+     "사색적인"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "강가",
+     "부두"
+    ],
+    "subject": [
+     "뒷모습",
+     "노을",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_109.webp",
+   "file": "지과장_실사30_v2_17.png",
+   "driveId": "1UDpJhSMg-QX0b6kgaLCxzXt-4BpJnUux",
+   "prompt": "Dusk at a quiet riverside wooden landing, authentic candid 35mm film photograph. A solitary person sitting quietly on the edge of a weathered wooden dock or landing in the lower third, seen from behind watching the glowing sunset reflecting softly across the calm, expansive river water. Warm orange, dusky blue, and slate palette. Upper 35% is the wide, peaceful dusk sky above the distant soft riverbank, smooth, hazy, uncluttered negative space. Natural 35mm film grain, contemplative atmosphere, candid analog texture. Bottom 7% weathered timber dock edge. No text, no signs, no logos, no watermarks.",
+   "topHex": "#A4A5AB",
+   "textColor": "dark",
+   "std": 18.6,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.2765,
+   "measured_top35_hex": "#A4A5AB",
+   "measured_top35_lum": 0.386,
+   "textHex": "#111111",
+   "wcag_contrast": 7.84,
+   "measured_sat_p90": 0.415,
+   "measured_top35_std": 18.6,
+   "rb_diff": 19.2,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg110",
+   "no": 110,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "city",
+   "title": "황혼 마을 골목 담장에 기댄 뒷모습",
+   "desc": "금빛 노을이 감도는 조용한 마을 골목, 낮은 벽돌 담장과 화분 곁에 기대 저녁 하늘을 바라보는 뒷모습. 상단은 부드러운 황혼 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "따뜻한",
+     "서정적인"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "골목"
+    ],
+    "subject": [
+     "뒷모습",
+     "담장",
+     "화분"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_110.webp",
+   "file": "지과장_실사30_v2_18.png",
+   "driveId": "1fobvvgNXI2np5CPcMg1Zsnj9VVQ_XQNk",
+   "prompt": "Golden dusk in a quiet residential village lane, authentic candid 35mm film photograph. A person seen from behind leaning gently against a low weathered brick wall beside potted plants in the lower half, quietly watching the warm evening light fade over distant rooftops. Warm amber, golden ochre, and soft slate tones. Upper 35% is calm, smooth dusk sky above the distant roofline, soft, low-complexity negative space. Lived-in, authentic film texture, natural 35mm film grain, nostalgic everyday moment. Bottom 7% empty lane pavement. No text, no letters, no signs, no logos, no watermarks.",
+   "topHex": "#C8C0B7",
+   "textColor": "dark",
+   "std": 21.7,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.2651,
+   "measured_top35_hex": "#C8C0B7",
+   "measured_top35_lum": 0.5425,
+   "textHex": "#111111",
+   "wcag_contrast": 10.66,
+   "measured_sat_p90": 0.658,
+   "measured_top35_std": 21.7,
+   "rb_diff": 25.8,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg111",
+   "no": 111,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "nature",
+   "title": "안개 서린 황혼 산길의 배낭 여행자",
+   "desc": "저녁 안개가 흐르는 산비탈 흙길, 캔버스 배낭을 멘 등산객이 걷는 뒷모습. 상단은 안개 낀 황혼 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "몽환적",
+     "사색적인"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "산",
+     "오솔길"
+    ],
+    "subject": [
+     "뒷모습",
+     "등산객",
+     "안개",
+     "배낭"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_111.webp",
+   "file": "지과장_실사30_v2_19.png",
+   "driveId": "1gWhaRxAtsBINHP-SK3b7VFT7ik3uoDTP",
+   "prompt": "Misty dusk mountain trail, authentic candid 35mm film photograph. A solitary hiker with a canvas backpack seen from behind, walking along a gentle, curving dirt trail in the lower half as evening fog softly drifts across the mountain slope under a twilight sky. Muted blues, earthy greens, and soft dusky amber light. Upper 35% is the calm, fog-laden twilight sky and soft misty mountain contours, very low-complexity negative space. Natural 35mm film photography, organic grain, quiet journey, authentic analog texture. Bottom 7% dirt path. No text, no signs, no logos, no watermarks.",
+   "topHex": "#9B9EA4",
+   "textColor": "dark",
+   "std": 20.3,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.1927,
+   "measured_top35_hex": "#9B9EA4",
+   "measured_top35_lum": 0.3504,
+   "textHex": "#111111",
+   "wcag_contrast": 7.2,
+   "measured_sat_p90": 0.673,
+   "measured_top35_std": 20.3,
+   "rb_diff": 9.9,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg112",
+   "no": 112,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "nature",
+   "title": "늦가을 노을 들판의 앙상한 나무와 뒷모습",
+   "desc": "해가 진 뒤 깊은 주황과 보랏빛 하늘 아래, 들판 가운데 우뚝 선 앙상한 나무를 향해 걸어가는 작은 뒷모습. 상단은 넓은 노을 하늘 여백.",
+   "tags": {
+    "mood": [
+     "쓸쓸한",
+     "서정적인",
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "들판"
+    ],
+    "subject": [
+     "뒷모습",
+     "나무",
+     "노을"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "역광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_112.webp",
+   "file": "지과장_실사30_v2_20.png",
+   "driveId": "14bJEoCcQ_0JOZK1ZewEe4hd6gjAwaafA",
+   "prompt": "Late autumn sunset in an expansive open field, authentic candid 35mm film photograph. A single massive, solitary bare tree standing in the distant field, with a lone person seen from behind walking slowly toward it across dry grassy ground in the lower third. Deep golden-orange and dusky violet horizon where the sun has set. Upper 35% is the wide, peaceful twilight sky with soft fading light gradient, uncluttered, low-complexity negative space. Natural 35mm film grain, poetic scale, analog texture, contemplative mood. Bottom 7% dry field foreground. No text, no signs, no logos, no watermarks.",
+   "topHex": "#716871",
+   "textColor": "light",
+   "std": 18.4,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.1474,
+   "measured_top35_hex": "#716871",
+   "measured_top35_lum": 0.1515,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 5.21,
+   "measured_sat_p90": 0.683,
+   "measured_top35_std": 18.4,
+   "rb_diff": 26.1,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg113",
+   "no": 113,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "nature",
+   "title": "아침 안개 시골 흙길의 배낭 여행자",
+   "desc": "부드러운 아침 햇살과 옅은 안개가 내려앉은 흙길, 캔버스 배낭을 멘 여행자가 걸어가는 뒷모습. 상단은 밝은 아침 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "따뜻한",
+     "편안한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "시골길"
+    ],
+    "subject": [
+     "뒷모습",
+     "안개",
+     "배낭",
+     "오솔길"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_113.webp",
+   "file": "지과장_실사30_v2_21.png",
+   "driveId": "1pLx3j9Pqq2xzUmGaJ7DQbEzvdRX9-0iB",
+   "prompt": "Early morning on a quiet rural dirt lane, authentic candid 35mm film photograph. A lone traveler seen from behind walking away down the dirt path, carrying a canvas backpack in the lower-middle. Soft morning sunlight filtering through gentle roadside mist and dewy green grasses. Warm, pale golden, soft green, and airy morning tones. Upper 35% is soft, glowing morning sky with hazy sunlight filtering through mist, very low-complexity negative space. Natural 35mm film grain, authentic analog texture, quiet everyday travel. Bottom 7% dirt lane ground. No text, no signs, no logos, no watermarks.",
+   "topHex": "#DED9D7",
+   "textColor": "dark",
+   "std": 17.0,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4064,
+   "measured_top35_hex": "#DED9D7",
+   "measured_top35_lum": 0.7096,
+   "textHex": "#111111",
+   "wcag_contrast": 13.66,
+   "measured_sat_p90": 0.58,
+   "measured_top35_std": 17.0,
+   "rb_diff": 30.3,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg114",
+   "no": 114,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "people",
+   "title": "맑은 날 바다 언덕 벤치에 앉은 두 친구",
+   "desc": "햇살 좋은 바닷가 언덕 잔디밭, 낡은 나무 벤치에 나란히 앉아 푸른 바다를 바라보는 두 친구의 뒷모습. 상단은 맑은 하늘 여백.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "따뜻한",
+     "고요한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "바다",
+     "벤치"
+    ],
+    "subject": [
+     "뒷모습",
+     "벤치",
+     "바다",
+     "구름"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_114.webp",
+   "file": "지과장_실사30_v2_22.png",
+   "driveId": "1UMu0sl85CnHI9wopMabMiXDRfEf_lWay",
+   "prompt": "Bright sunlit afternoon on a coastal hilltop, authentic candid 35mm film photograph. Two friends seen from behind, sitting casually on a weathered wooden bench on a grassy slope in the lower half, looking out at the sparkling blue sea far below. Gentle ocean breeze, soft coastal wild grass. Upper 35% is clear, pale blue sunny sky above the soft ocean horizon, open, uniform, low-complexity negative space. Natural 35mm film grain, warm authentic daylight, candid analog film texture. Bottom 7% grassy hillside ground. No text, no signs, no logos, no watermarks.",
+   "topHex": "#C7DAED",
+   "textColor": "dark",
+   "std": 13.9,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4706,
+   "measured_top35_hex": "#C7DAED",
+   "measured_top35_lum": 0.6896,
+   "textHex": "#111111",
+   "wcag_contrast": 13.3,
+   "measured_sat_p90": 0.675,
+   "measured_top35_std": 13.9,
+   "rb_diff": 3.1,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg115",
+   "no": 115,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "still",
+   "title": "아침 숲 공터의 빈 나무 의자",
+   "desc": "아침 햇살이 잎새 사이로 내려앉은 숲속 공터, 풀과 작은 들꽃 사이에 놓인 빈 낡은 나무 의자. 상단은 부드러운 햇살 나뭇잎 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "차분한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "숲"
+    ],
+    "subject": [
+     "의자",
+     "햇살",
+     "나뭇잎",
+     "꽃"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_115.webp",
+   "file": "지과장_실사30_v2_23.png",
+   "driveId": "1y0CpiyLD714j66LyNBM0iM00UMYDMJsB",
+   "prompt": "Bright morning sunlight in a quiet woodland clearing, authentic candid 35mm film photograph. An empty weathered wooden chair sitting on the natural earthen ground of a rustic clearing in the lower third, surrounded by modest wild green plants and tiny morning blossoms. Soft, dappled morning sunlight filtering through distant tree leaves. Upper 35% is soft, out-of-focus sun-dappled foliage and pale morning sky, uniform, calm, low-complexity negative space. Natural 35mm film grain, lived-in rustic peaceful analog texture. Bottom 7% foreground earth and grass. No text, no signs, no logos, no watermarks.",
+   "topHex": "#828C6B",
+   "textColor": "dark",
+   "std": 63.3,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.1858,
+   "measured_top35_hex": "#828C6B",
+   "measured_top35_lum": 0.3111,
+   "textHex": "#111111",
+   "wcag_contrast": 6.49,
+   "measured_sat_p90": 0.746,
+   "measured_top35_std": 63.3,
+   "rb_diff": 28.6,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg116",
+   "no": 116,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "people",
+   "title": "아침 흙담길을 걷는 밝은 카디건 뒷모습",
+   "desc": "따뜻한 아침 햇살, 이끼 낀 돌담이 이어지는 시골 흙길을 밝은 카디건 차림으로 걸어가는 뒷모습. 상단은 옅은 아침 하늘 여백.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "따뜻한",
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "시골길",
+     "돌담길"
+    ],
+    "subject": [
+     "뒷모습",
+     "돌담",
+     "오솔길"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_116.webp",
+   "file": "지과장_실사30_v2_24.png",
+   "driveId": "1kr7kAbKGN8tdPXoXbISZivFIlUGNTSoR",
+   "prompt": "Warm morning sunlight on a traditional rural stone wall lane, authentic candid 35mm film photograph. A person wearing a light cardigan seen from behind walking leisurely away down an earthen path lined with aged, moss-dotted stone walls and wild roadside greenery in the lower half. Warm morning daylight, soft shadows, peaceful everyday atmosphere. Upper 35% is pale, calm morning sky above the low stone wall line, soft, uncluttered negative space. Natural 35mm film grain, candid everyday rural walk, organic analog texture. Bottom 7% lane ground. No text, no signs, no logos, no watermarks.",
+   "topHex": "#DAE0E7",
+   "textColor": "dark",
+   "std": 11.7,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4101,
+   "measured_top35_hex": "#DAE0E7",
+   "measured_top35_lum": 0.7433,
+   "textHex": "#111111",
+   "wcag_contrast": 14.27,
+   "measured_sat_p90": 0.72,
+   "measured_top35_std": 11.7,
+   "rb_diff": 19.4,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg117",
+   "no": 117,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "season",
+   "title": "맑은 아침 호숫가 자전거 곁에 선 뒷모습",
+   "desc": "반짝이는 호수를 바라보며 잔디밭에서 오래된 자전거와 함께 멈춰 선 뒷모습. 상단은 맑고 옅은 아침 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "편안한",
+     "사색적인"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "호수"
+    ],
+    "subject": [
+     "뒷모습",
+     "자전거",
+     "호수"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_117.webp",
+   "file": "지과장_실사30_v2_25.png",
+   "driveId": "1YYFHmL8sviiyjlFi9YTI3gGVVCVDu6DI",
+   "prompt": "Clear morning lakeside, authentic candid 35mm film photograph. A person who has paused while riding a vintage bicycle, standing beside it on the grassy bank seen from behind in the lower third, gazing across the expansive, shimmering lake where morning sunlight glints softly. Pale blue, soft green, and golden morning hues. Upper 35% is clear, pale morning sky above the distant soft horizon, open, uniform, low-complexity negative space. Natural 35mm film grain, contemplative candid moment, lived-in analog texture. Bottom 7% grassy bank. No text, no signs, no logos, no watermarks.",
+   "topHex": "#D1DDEA",
+   "textColor": "dark",
+   "std": 10.2,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.5316,
+   "measured_top35_hex": "#D1DDEA",
+   "measured_top35_lum": 0.7142,
+   "textHex": "#111111",
+   "wcag_contrast": 13.74,
+   "measured_sat_p90": 0.617,
+   "measured_top35_std": 10.2,
+   "rb_diff": 3.2,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg118",
+   "no": 118,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "nature",
+   "title": "초여름 황금빛 보리밭 길의 밀짚모자 뒷모습",
+   "desc": "바람에 물결치는 황금빛 보리밭 사이 좁은 흙길을 밀짚모자를 쓰고 걷는 뒷모습. 상단은 넓고 옅은 하늘 여백.",
+   "tags": {
+    "mood": [
+     "서정적인",
+     "편안한",
+     "고요한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "들판"
+    ],
+    "subject": [
+     "뒷모습",
+     "보리밭",
+     "구름"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_118.webp",
+   "file": "지과장_실사30_v2_26.png",
+   "driveId": "1v9pMwZSV2yTHOREw7OWYXLiniYOPwOXK",
+   "prompt": "Sunlit early summer field of golden-green barley, authentic candid 35mm film photograph. A person wearing a straw hat seen from behind, walking down a narrow dirt footpath cutting through the rolling field in the lower half. Bright, warm afternoon daylight, gentle breeze rippling the grain. Upper 35% is expansive, soft pale blue sky with faint wispy clouds, uncluttered low-complexity negative space. Natural 35mm film grain, honest analog color palette, candid rural life. Bottom 7% dirt path foreground. No text, no signs, no logos, no watermarks.",
+   "topHex": "#BDCDE1",
+   "textColor": "dark",
+   "std": 17.7,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4918,
+   "measured_top35_hex": "#BDCDE1",
+   "measured_top35_lum": 0.605,
+   "textHex": "#111111",
+   "wcag_contrast": 11.78,
+   "measured_sat_p90": 0.818,
+   "measured_top35_std": 17.7,
+   "rb_diff": 20.7,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg119",
+   "no": 119,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "still",
+   "title": "아침 햇살 한옥 툇마루의 물뿌리개와 장독대",
+   "desc": "따뜻한 아침 햇살이 드는 한옥 툇마루 마루 끝, 오래된 물뿌리개와 작은 도자기 화분 너머 장독대가 있는 마당이 내다보인다. 상단은 부드러운 아침 햇살과 옅은 하늘 여백.",
+   "tags": {
+    "mood": [
+     "따뜻한",
+     "고요한",
+     "포근한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "한옥"
+    ],
+    "subject": [
+     "툇마루",
+     "물뿌리개",
+     "장독대"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_119.webp",
+   "file": "지과장_실사30_v2_27.png",
+   "driveId": "1ZHcXJIfVYdZHhOO6uAq11cXLNNGtTQP3",
+   "prompt": "Warm morning sunlight on the wooden veranda (maru) of a traditional rural cottage, authentic candid 35mm film photograph. An old watering can and a small ceramic pot sitting on the weathered timber floor in the foreground, looking out toward a sun-drenched yard with earthenware jars (jangdokdae) nestled in the soft distance. Soft morning shadows, lived-in rustic peace. Upper 35% is soft, out-of-focus morning sunlit foliage and pale open sky above the yard, very low complexity negative space. Natural 35mm film grain, quiet everyday life, authentic analog texture. Bottom 7% wooden floorboards. No text, no signs, no logos, no watermarks.",
+   "topHex": "#ADAA99",
+   "textColor": "dark",
+   "std": 76.7,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.3332,
+   "measured_top35_hex": "#ADAA99",
+   "measured_top35_lum": 0.5056,
+   "textHex": "#111111",
+   "wcag_contrast": 9.99,
+   "measured_sat_p90": 0.573,
+   "measured_top35_std": 76.7,
+   "rb_diff": 27.2,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg120",
+   "no": 120,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "city",
+   "title": "기찻길 옆 시골 흙길을 걷는 배낭 여행자",
+   "desc": "오래된 철길과 나란히 이어진 시골 흙길, 캔버스 배낭을 멘 여행자가 초록 들판과 완만한 언덕을 향해 걸어간다. 상단은 넓고 맑은 하늘 여백.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "고요한",
+     "서정적인"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "시골길",
+     "기찻길"
+    ],
+    "subject": [
+     "뒷모습",
+     "기찻길",
+     "배낭",
+     "구름"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_120.webp",
+   "file": "지과장_실사30_v2_28.png",
+   "driveId": "1dYYITjKHeuC0BEdh4GaIA51jJy_AzX8z",
+   "prompt": "Sunny afternoon walking along a rural dirt road parallel to an old countryside railway line, authentic candid 35mm film photograph. A solitary traveler with a canvas backpack seen from behind walking away down the dirt path in the lower half. In the distance, open green fields and rolling hills under a wide sunny sky. No trains, just the quiet path and aged rails. Warm natural daylight, organic film grain, candid travel moment. Upper 35% is expansive, pale blue afternoon sky with light, soft clouds, calm negative space. Lived-in authentic journey. Bottom 7% dirt lane. No text, no signs, no logos, no watermarks.",
+   "topHex": "#B9C6D4",
+   "textColor": "dark",
+   "std": 22.6,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.439,
+   "measured_top35_hex": "#B9C6D4",
+   "measured_top35_lum": 0.5664,
+   "textHex": "#111111",
+   "wcag_contrast": 11.09,
+   "measured_sat_p90": 0.5,
+   "measured_top35_std": 22.6,
+   "rb_diff": 10.4,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg121",
+   "no": 121,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "nature",
+   "title": "아침 안개 걷히는 들판의 오래된 정자",
+   "desc": "옅은 안개가 걷히는 아침, 완만한 언덕 위 큰 나무들 곁에 조용히 서 있는 낡은 나무 정자. 상단은 부드러운 아침 하늘과 옅은 안개 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "몽환적",
+     "차분한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "정자",
+     "들판"
+    ],
+    "subject": [
+     "정자",
+     "안개",
+     "나무"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_121.webp",
+   "file": "지과장_실사30_v2_29.png",
+   "driveId": "127u-rIc82sVFbrOXGA8hHqvQVxXOKSF0",
+   "prompt": "Early morning mist dispersing across quiet rolling rural fields, authentic candid 35mm film photograph. An old, rustic open wooden pavilion (jeongja) standing quietly near a cluster of mature trees on a gentle rise in the lower third. Soft, pale blue and delicate peach morning sky with lingering morning fog over distant fields. Peaceful, still, expansive scenery. Upper 35% is soft, calm morning sky and light receding mist, very uncluttered low-complexity negative space. Natural 35mm film grain, tranquil dawn atmosphere, authentic analog aesthetic. Bottom 7% grassy field foreground. No text, no signs, no logos, no watermarks.",
+   "topHex": "#C4D1DF",
+   "textColor": "dark",
+   "std": 10.0,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.5172,
+   "measured_top35_hex": "#C4D1DF",
+   "measured_top35_lum": 0.6291,
+   "textHex": "#111111",
+   "wcag_contrast": 12.21,
+   "measured_sat_p90": 0.618,
+   "measured_top35_std": 10.0,
+   "rb_diff": 7.8,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg122",
+   "no": 122,
+   "ai": "지과장",
+   "round": "실사30 v2",
+   "batch": "photo30_v2",
+   "group": "season",
+   "title": "가을 오후 낙엽 진 가로수길 뒷모습",
+   "desc": "황금빛 가을 오후, 낙엽이 흩어진 가로수길 아래 조용히 걸어가는 뒷모습. 상단은 부드러운 단풍 수관과 옅은 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "서정적인",
+     "편안한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "가로수길",
+     "공원"
+    ],
+    "subject": [
+     "뒷모습",
+     "나뭇잎",
+     "단풍",
+     "가로수"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_122.webp",
+   "file": "지과장_실사30_v2_30.png",
+   "driveId": "1xOx85aU1jGiJky9gB_jxZPUIr3mv9aAh",
+   "prompt": "Bright autumn afternoon on a tree-lined park path, authentic candid 35mm film photograph. A person seen from behind walking quietly down a path covered in scattered fallen leaves in the lower half, beneath tall trees casting soft, dappled sunlight on the ground. Warm golden daylight, natural film grain, quiet, unhurried pace. Upper 35% is soft, out-of-focus autumn foliage canopy and pale sky, calm, uniform, low-complexity negative space. Lived-in 35mm analog photograph, candid film texture. Bottom 7% leaf-strewn ground. No text, no signs, no logos, no watermarks.",
+   "topHex": "#A49773",
+   "textColor": "dark",
+   "std": 67.7,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.2177,
+   "measured_top35_hex": "#A49773",
+   "measured_top35_lum": 0.3921,
+   "textHex": "#111111",
+   "wcag_contrast": 7.95,
+   "measured_sat_p90": 0.915,
+   "measured_top35_std": 67.7,
+   "rb_diff": 53.9,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg123",
+   "no": 123,
+   "ai": "뮤대리",
+   "round": "실사 v2",
+   "batch": "muse_photo4_v2",
+   "group": "city",
+   "title": "어두운 돌터널 입구와 젖은 길",
+   "desc": "깊은 그림자 속 오래된 돌터널과 젖은 길. 상단은 어두운 안개와 그림자로 비워 문장이 선명하게 읽힌다.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "터널"
+    ],
+    "subject": [
+     "터널",
+     "그림자",
+     "불빛"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_123.webp",
+   "file": "뮤대리_2026-12-26_글반장배경_실사v2_01.webp",
+   "driveId": "1z35uGLzDII61OD2ApGa9Znud5pAiU1zE",
+   "prompt": "Vertical 2:3 authentic 35mm film photograph, dark low-key, old stone tunnel entrance in deep shadow, upper 40% calm dark mist and shadow for Korean quote text, lower half wet stone path and faint warm light deep inside tunnel, no people, no text, no logo, no watermark, natural film grain, no illustration",
+   "topHex": "#0F100E",
+   "textColor": "light",
+   "std": 9.3,
+   "added": "2026-12-27",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0067,
+   "measured_top35_hex": "#0F100E",
+   "measured_top35_lum": 0.0058,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 18.81,
+   "measured_sat_p90": 0.529,
+   "measured_top35_std": 9.3,
+   "rb_diff": 3.6,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg124",
+   "no": 124,
+   "ai": "뮤대리",
+   "round": "실사 v2",
+   "batch": "muse_photo4_v2",
+   "group": "nature",
+   "title": "비 갠 강변 둑길과 물웅덩이",
+   "desc": "비 온 뒤 강변 둑길과 물웅덩이 반사가 어스름 빛을 받는다. 상단은 파란 하늘 그라데이션으로 문장 여백을 확보한다.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "차분한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "저녁"
+    ],
+    "place": [
+     "강가"
+    ],
+    "subject": [
+     "웅덩이",
+     "다리",
+     "물결"
+    ],
+    "season": [
+     "장마"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_124.webp",
+   "file": "뮤대리_2026-12-26_글반장배경_실사v2_02.webp",
+   "driveId": "1q6Z6EB5G64QYQ-20oSakkYBVwbSuGNES",
+   "prompt": "Vertical 2:3 authentic 35mm film photograph, mid-tone dusk after rain, quiet river embankment path with puddle reflections, upper 40% soft blue-hour sky gradient for Korean quote text, lower half wet path and distant bridge silhouette, no front faces, no text, no logo, no watermark, natural film grain",
+   "topHex": "#5A7093",
+   "textColor": "light",
+   "std": 38.1,
+   "added": "2026-12-27",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.1551,
+   "measured_top35_hex": "#5A7093",
+   "measured_top35_lum": 0.1785,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 4.6,
+   "measured_sat_p90": 0.486,
+   "measured_top35_std": 38.1,
+   "rb_diff": -18.7,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg125",
+   "no": 125,
+   "ai": "뮤대리",
+   "round": "실사 v2",
+   "batch": "muse_photo4_v2",
+   "group": "nature",
+   "title": "햇빛 논길과 초록 들판",
+   "desc": "맑은 아침 햇빛 아래 논길이 이어진다. 상단은 맑은 하늘, 하단은 초록 들판과 흙길로 밝은 일상 톤을 만든다.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "고요한",
+     "따뜻한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "들판",
+     "논길"
+    ],
+    "subject": [
+     "논길",
+     "들판",
+     "구름"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_125.webp",
+   "file": "뮤대리_2026-12-26_글반장배경_실사v2_03.webp",
+   "driveId": "1CyOqtYM60WG0_B_txpIS5vvZJ2kzy2AL",
+   "prompt": "Vertical 2:3 authentic 35mm film photograph, bright calm everyday morning, sunlit field path beside green rice fields, upper 40% clear pale sky for Korean quote text, lower half narrow dirt path and grass in warm sunlight, no people, no text, no logo, no watermark, natural film grain",
+   "topHex": "#A9CBDD",
+   "textColor": "dark",
+   "std": 13.3,
+   "added": "2026-12-27",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.369,
+   "measured_top35_hex": "#A9CBDD",
+   "measured_top35_lum": 0.5668,
+   "textHex": "#111111",
+   "wcag_contrast": 11.09,
+   "measured_sat_p90": 0.831,
+   "measured_top35_std": 13.3,
+   "rb_diff": 7.3,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg126",
+   "no": 126,
+   "ai": "뮤대리",
+   "round": "실사 v2",
+   "batch": "muse_photo4_v2",
+   "group": "season",
+   "title": "노을 부두에 선 뒷모습",
+   "desc": "노을빛 부두 끝에 선 사람 뒷모습이 잔잔한 물을 바라본다. 상단은 따뜻한 하늘 그라데이션으로 문장이 앉을 자리다.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한",
+     "서정적인"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "부두"
+    ],
+    "subject": [
+     "뒷모습",
+     "실루엣",
+     "노을",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "역광"
+    ]
+   },
+   "img": "img/bg_126.webp",
+   "file": "뮤대리_2026-12-26_글반장배경_실사v2_04.webp",
+   "driveId": "1jIlBEzp_mNH1Xkl3vTwDVkl_uxmNFJhd",
+   "prompt": "Vertical 2:3 authentic 35mm film photograph, golden sunset, lone person seen from behind standing on a quiet pier looking at calm water, upper 40% warm dusk sky gradient for Korean quote text, lower half pier and silhouette, no front face, no text, no logo, no watermark, natural film grain",
+   "topHex": "#A69293",
+   "textColor": "dark",
+   "std": 23.7,
+   "added": "2026-12-27",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.2407,
+   "measured_top35_hex": "#A69293",
+   "measured_top35_lum": 0.3239,
+   "textHex": "#111111",
+   "wcag_contrast": 6.72,
+   "measured_sat_p90": 0.582,
+   "measured_top35_std": 23.7,
+   "rb_diff": 43.2,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
   }
- ]
+ ],
+ "peopleRule": {
+  "title": "인물 다양성 필수",
+  "ko": "같은 인물(특히 동일한 단일 남성 뒷모습) 반복 금지 — 배치마다 무인물 / 여성(20~60대) / 남성(20대 대학생·청년·30~40대·50~60대+) / 커플·친구·가족 2인으로 분산. 복장·헤어(숏·단발·묶은머리·긴머리·백발)·체형·포즈(걷기·서기·앉기·자전거)를 다르게. 얼굴 정면은 항상 금지.",
+  "en": "PEOPLE DIVERSITY (mandatory): never repeat the same person — no repeated lone male back-view. Across the batch distribute: no people / women (20s–60s) / men (20s student·youth, 30s–40s, 50s–60s+) / couples·friends·family (2 people). Vary outfit, hair (short, bob, tied, long, grey/white), age, build and pose (walking, standing, sitting, cycling). No front-facing faces."
+ }
 }
