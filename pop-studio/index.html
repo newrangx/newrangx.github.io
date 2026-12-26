@@ -356,17 +356,40 @@
     <section class="block" id="secBench">
       <div class="bhead">
         <h2><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16V9M11 16V5M16 16v-4M21 16v-7"/></svg>시장 벤치마킹 참고 · 추천 패키지 · 전환 카피</h2>
-        <span class="bhint">뮤대리 실측 2026-12-26 · 가격 단위 KRW</span>
+        <span class="bhint">뮤대리 + 지과장 실측 2026-12-26 · 가격 단위 KRW</span>
       </div>
       <div class="bench-stats" id="benchStats"></div>
       <p class="ai-note" id="benchNote"></p>
 
-      <h3 class="subhead">추천 3단 패키지 <span class="thin">· 인쇄·코팅·배송 별도</span></h3>
+      <h3 class="subhead">지과장 vs 뮤대리 — 6종 세트 가격 · 플랫폼 수수료 교차 비교 <span class="thin">· 2026-12-26 둘 다 실측 · 원클릭 견적 불러오기</span></h3>
+      <div class="bench-stats" id="crossStats"></div>
+      <p class="ai-note" id="crossNote"></p>
+      <div class="table-wrap"><table class="quote bench-table cross-table" id="crossTable"></table></div>
+      <div class="pkg-grid" id="crossPkgGrid"></div>
+      <p class="ai-note" id="crossPkgNote"></p>
+      <details class="fold-box">
+        <summary>플랫폼별 수수료율 비교표 <span class="thin">(10만원 판매 시 실수령 추정)</span></summary>
+        <div class="table-wrap"><table class="quote bench-table" id="feeTable"></table></div>
+        <p class="ai-note" id="feeNote"></p>
+      </details>
+      <details class="fold-box">
+        <summary>지과장 실측 12건 원문 보기 <span class="thin">(재능넷 4 · 진POP 3 · POPO 2 · 글씨파는남자 1 · 숨고 1 · 비즈하우스 1)</span></summary>
+        <div class="table-wrap"><table class="quote bench-table" id="crossJiTable"></table></div>
+      </details>
+      <details class="fold-box">
+        <summary>지과장 6종 세트 시뮬레이션 <span class="thin">(저 49,000 / 중 89,000 추천 / 고 159,000) · 6섹션 상세페이지 와이어프레임</span></summary>
+        <div id="crossJiSim"></div>
+        <div id="crossWire" class="band-list" style="margin-top:10px"></div>
+      </details>
+      <div id="crossAccess" class="band-list" style="margin-top:10px"></div>
+      <p class="ai-note" id="crossAccessNote"></p>
+
+      <h3 class="subhead">뮤대리안 추천 3단 패키지 <span class="thin">· 인쇄·코팅·배송 별도 · 원클릭 견적 불러오기</span></h3>
       <div class="pkg-grid" id="pkgGrid"></div>
       <p class="ai-note" id="pkgNote"></p>
 
       <details class="fold-box">
-        <summary>실측 상품 12건 원문 보기 <span class="thin">(크몽 7 · 아이디어스 2 · 숨고 1 · 인스타 1)</span></summary>
+        <summary>뮤대리 실측 상품 12건 원문 보기 <span class="thin">(크몽 7 · 아이디어스 2 · 숨고 2 · 인스타 1)</span></summary>
         <div class="table-wrap"><table class="quote bench-table" id="benchTable"></table></div>
       </details>
 

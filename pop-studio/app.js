@@ -1430,6 +1430,72 @@
       '<blockquote class="kw-quote">“' + esc(C.praiseReview) + '” <span class="thin">— 숨고 후기 원문 1건</span></blockquote>' +
       '<p class="ai-note">불만 키워드: <b>미확인</b> — ' + esc(C.complaintNote) + '</p>';
     $('#benchUnc').textContent = '미확인 항목: ' + B.unconfirmed.join(' / ');
+    renderCrossBench();
+  }
+  /* ---------- 지과장 2026-12-26 교차 비교 (6종 가격 · 수수료 · 실측 12건) ---------- */
+  function renderCrossBench() {
+    var X = D.benchmark.cross;
+    if (!X) return;
+    $('#crossStats').innerHTML = (X.stats || []).map(function (x) {
+      return '<div class="bench-stat' + (x.unknown ? ' is-unknown' : '') + '"><span class="bs-k">' + esc(x.k) + '</span><b class="bs-v">' + esc(x.v) + '</b><span class="bs-s">' + esc(x.s) + '</span></div>';
+    }).join('');
+    $('#crossNote').textContent = X.note || '';
+
+    $('#crossTable').innerHTML = '<thead><tr><th>구분</th><th>뮤대리안 (추천 69,000원)</th><th>지과장안 (추천 89,000원)</th></tr></thead><tbody>' +
+      (X.compare || []).map(function (r) {
+        return '<tr><td data-label="구분"><b>' + esc(r.tier) + '</b></td>' +
+          '<td data-label="뮤대리안"><b>' + esc(r.muse) + '</b><br><span class="thin">' + esc(r.museBasis) + '</span></td>' +
+          '<td data-label="지과장안"><b>' + esc(r.ji) + '</b><br><span class="thin">' + esc(r.jiBasis) + '</span></td></tr>';
+      }).join('') + '</tbody>';
+
+    $('#crossPkgGrid').innerHTML = (X.jiPackages || []).map(function (p) {
+      return '<article class="pkg' + (p.recommended ? ' is-rec' : '') + '">' +
+        '<div class="pkg-head"><b>' + esc(p.name) + '</b>' + (p.recommended ? '<span class="tag rec">지과장 추천</span>' : '') + '</div>' +
+        '<div class="pkg-price">' + fmt(p.price) + '원</div>' +
+        '<ul class="pkg-inc">' + p.includes.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' +
+        '<p class="ai-note">인쇄·코팅·배송 별도</p>' +
+        '<button class="btn sm' + (p.recommended ? ' primary' : '') + '" type="button" data-pkg="' + esc(p.id) + '">견적표에 불러오기</button>' +
+        '</article>';
+    }).join('');
+    $('#crossPkgNote').textContent = (X.compareNote || '') + ' ' + (X.jiPackageNote || '');
+
+    $('#feeTable').innerHTML = '<thead><tr><th>플랫폼</th><th>판매 수수료</th><th>결제(PG)</th><th>부가세(VAT)</th><th>10만원 판매 시 실수령(추정)</th><th>비고</th></tr></thead><tbody>' +
+      (X.fees || []).map(function (f) {
+        return '<tr><td data-label="플랫폼"><b>' + esc(f.platform) + '</b></td>' +
+          '<td data-label="판매 수수료">' + esc(f.fee) + '</td>' +
+          '<td data-label="결제(PG)">' + esc(f.pg) + '</td>' +
+          '<td data-label="부가세(VAT)">' + esc(f.vat) + '</td>' +
+          '<td data-label="실수령(추정)"><b>' + esc(f.net) + '</b></td>' +
+          '<td data-label="비고">' + esc(f.note) + '</td></tr>';
+      }).join('') + '</tbody>';
+    $('#feeNote').textContent = X.feeNote || '';
+
+    $('#crossJiTable').innerHTML = '<thead><tr><th>No</th><th>플랫폼</th><th>판매자 · 상품</th><th>기본가</th><th>옵션·구성</th><th>평점·리뷰·거래</th><th>원문</th></tr></thead><tbody>' +
+      (X.jiEntries || []).map(function (e, i) {
+        return '<tr><td data-label="No">' + (i + 1) + '</td>' +
+          '<td data-label="플랫폼"><b>' + esc(e.platform) + '</b></td>' +
+          '<td data-label="판매자·상품">' + esc(e.seller) + ' · ' + esc(e.product) + '</td>' +
+          '<td data-label="기본가"><b>' + esc(e.price) + '</b></td>' +
+          '<td data-label="옵션·구성">' + esc(e.options) + '</td>' +
+          '<td data-label="평점·리뷰·거래">' + esc(e.stats) + '</td>' +
+          '<td data-label="원문"><a class="rlink" href="' + esc(e.url) + '" target="_blank" rel="noopener">원문 ↗</a></td></tr>';
+      }).join('') + '</tbody>';
+
+    $('#crossJiSim').innerHTML = '<div class="band-list">' + (X.jiSimulation || []).map(function (s) {
+      return '<div class="band"><b>' + esc(s.name) + ' ' + fmt(s.price) + '원</b><span>' + esc(s.per) + '</span><span class="thin">' + esc(s.basis) + '</span> <a class="rlink" href="' + esc(s.url) + '" target="_blank" rel="noopener">근거 ↗</a></div>';
+    }).join('') + '</div>';
+    $('#crossWire').innerHTML = (X.wireframe || []).map(function (w) {
+      return '<div class="band"><b>' + esc(w[0]) + '</b><span class="thin">' + esc(w[1]) + '</span></div>';
+    }).join('');
+    $('#crossAccess').innerHTML = (X.access || []).map(function (a) {
+      return '<div class="band"><b>' + esc(a[0]) + '</b><span class="thin">' + esc(a[1]) + '</span></div>';
+    }).join('');
+    $('#crossAccessNote').textContent = X.accessNote || '';
+  }
+  function findPkg(id) {
+    var B = D.benchmark;
+    var all = (B.packages || []).concat((B.cross && B.cross.jiPackages) || []);
+    return all.filter(function (p) { return p.id === id; })[0] || null;
   }
   function copyTextFor(kind) {
     var C = D.benchmark.copy;
@@ -1452,9 +1518,9 @@
     $('#copyPreview').textContent = text;
     copyText(text, b.textContent.trim() + ' 복사했습니다');
   });
-  $('#pkgGrid').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-pkg]'); if (!b) return;
-    var pkg = D.benchmark.packages.filter(function (p) { return p.id === b.getAttribute('data-pkg'); })[0]; if (!pkg) return;
+  function applyPkgFromButton(b) {
+    if (!b) return;
+    var pkg = findPkg(b.getAttribute('data-pkg')); if (!pkg) return;
     var hasTyped = state.quote.rows.some(function (r) { return String(r.unitPrice == null ? '' : r.unitPrice).trim() !== ''; });
     if (hasTyped && !window.confirm('현재 견적표를 ' + pkg.name + ' 패키지 구성으로 교체합니다. 입력한 단가·품목이 바뀝니다. 계속할까요?')) return;
     state.quote = {
@@ -1465,7 +1531,9 @@
     showToast(pkg.name + ' 패키지(' + fmt(pkg.price) + '원)를 견적표에 불러왔습니다 · 인쇄·배송 별도');
     var top = $('#tab-quote .block');
     if (top && top.scrollIntoView) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  }
+  $('#pkgGrid').addEventListener('click', function (e) { applyPkgFromButton(e.target.closest('[data-pkg]')); });
+  $('#crossPkgGrid').addEventListener('click', function (e) { applyPkgFromButton(e.target.closest('[data-pkg]')); });
 
   /* ============================================================
      4. 라이트박스
