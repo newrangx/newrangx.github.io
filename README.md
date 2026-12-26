@@ -12,7 +12,7 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-26 기준 26곳)
+## 수록 사이트 (2026-12-27 기준 27곳)
 
 | 사이트 | 주소 |
 |---|---|
@@ -42,6 +42,7 @@
 | POP 글씨 스튜디오 | https://newrangx.github.io/pop-studio/ |
 | 전국 완주·인증 상장·뱃지 사례 | https://newrangx.github.io/completion-certs/ |
 | 글반장 B안 시각 미리보기 | https://newrangx.github.io/banjang-b-preview/ |
+| 글반장 SNS 카드뉴스 | https://newrangx.github.io/gb-sns-preview/ |
 
 사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
 홈페이지 관련 3곳과 학습·전화영어 5곳은 각각 `홈페이지`·`Study` 묶음 카드로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`). 카드 배지의 `3곳`·`5곳`을 누르지 않고 **카드 자체를 누르면** 세부 링크 시트가 열리고, 각 링크는 기존처럼 `data-track`으로 클릭을 셉니다.
@@ -63,7 +64,7 @@
 - 카드 맨 아래 `오늘 09:12 갱신`은 그 사이트 저장소의 **마지막 커밋 시각**입니다. GitHub 공개 API로 받아 이 기기에 6시간 캐시합니다.
 - API 한도에 걸리거나 오프라인이면 `assets/hub.js`의 `UPDATED_BAKED`에 적힌 값이 그대로 보입니다. 사이트를 고쳤을 때는 그 표와 `index.html`의 `최종 업데이트` 시각을 함께 맞춰 주세요.
 - 저장소가 없는 사이트(`newr.kr`)는 이 기기에서 마지막으로 연 때를 대신 보여 줍니다.
-- v52(2026-12-26): `12월 말 세무 체크리스트`·`POP 글씨 스튜디오` 카드 추가(26곳) · `글반장 배경 이미지` 설명을 v5 기준(`누적 92장 · 핀터레스트형 접기 · 정렬 9종 · 제미나이/뮤즈/피클 배지 · 확인 완료 교차 필터`)으로 갱신 · `오늘의 인사이트`는 RETIRED 유지 · `UPDATED_BAKED`에 오늘 반영 사이트(`banjang-bg-lab`·`tax-checklist-2026`·`pop-studio`·`ai-collab-dashboard`·`newrang-market-insight`) 커밋 시각 반영.
+- v52(2026-12-26~27): `12월 말 세무 체크리스트`·`POP 글씨 스튜디오`·`글반장 SNS 카드뉴스` 카드 추가(27곳) · `글반장 배경 이미지` 설명을 v5 기준(`누적 92장 · 핀터레스트형 접기 · 정렬 9종 · 제미나이/뮤즈/피클 배지 · 확인 완료 교차 필터`)으로 갱신 · `오늘의 인사이트`는 RETIRED 유지 · `UPDATED_BAKED`에 최근 반영 사이트(`banjang-bg-lab`·`tax-checklist-2026`·`pop-studio`·`gb-sns-preview`·`ai-collab-dashboard`·`newrang-market-insight`) 커밋 시각 반영. `korea-tour-badges`는 아직 origin/main에 없어 다음 허브 갱신 대상.
 
 ## 우선 처리 · 컨펌·검토 필요 (`data/priority.json`)
 - 상단 요약 섹션은 `data/priority.json` 한 장만 읽어 그립니다(허브 코드 수정 없이 파일만 바꾸면 반영).

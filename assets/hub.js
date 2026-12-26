@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v52 (12-26: 세무 체크리스트·POP 글씨 스튜디오 추가 · 글반장 배경 이미지 v5 설명 · 오늘의 인사이트 내림 유지) */
+/* 메인 허브 · hub.js · v52 (12-27: 세무 체크리스트·POP 글씨 스튜디오·글반장 SNS 카드뉴스 추가 · 글반장 배경 이미지 v5 설명 · 오늘의 인사이트 내림 유지) */
 (() => {
   'use strict';
 
@@ -213,6 +213,13 @@
       name: '블로그 포스팅 프리뷰',
       url: 'https://newrangx.github.io/blog-preview/',
       desc: '글반장 운세·타로 2편 + 수학 놀이터 배포판 · 본문 복사·예시 이미지 28장 저장',
+      locked: false
+    },
+    {
+      id: 'gbsnspreview',
+      name: '글반장 SNS 카드뉴스',
+      url: 'https://newrangx.github.io/gb-sns-preview/',
+      desc: '「오늘의 운세 × 문장」 캐러셀 7장 · 스토리 2장 · 대표 1200×630 · 캡션 복사 · PNG 다운로드',
       locked: false
     },
     {
@@ -620,6 +627,7 @@
     ,banjangbpreview: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 5v14M7 9.5h2.5M14.5 9.5H17M7 13h2.5M14.5 13H17"/>'
     ,taxcheck: '<path d="M6 3.5h12v17l-2.3-1.5-2.7 1.5-2.7-1.5L8 20.5l-2-1.5z"/><path d="M9 8.2h6M9 11.7h6M9 15.2h3.2"/>'
     ,popstudio: '<path d="M4 18 8 6l4 12"/><path d="M5.4 14h5.2"/><path d="M14 18v-8a3 3 0 0 1 6 0v8"/><path d="M14 14h6"/>'
+    ,gbsnspreview: '<rect x="7" y="3.5" width="10" height="17" rx="2.2"/><path d="M10 7h4M10 10h4"/><path d="M3.5 8.5v7M20.5 8.5v7"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -630,7 +638,7 @@
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
-    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber', taxcheck: 'sand', popstudio: 'amber'
+    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber', taxcheck: 'sand', popstudio: 'amber', gbsnspreview: 'lilac'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -673,6 +681,7 @@
     'https://newrangx.github.io/banjang-b-preview/': ['newrangx/newrangx.github.io', 'banjang-b-preview'],
     'https://newrangx.github.io/tax-checklist-2026/': ['newrangx/newrangx.github.io', 'tax-checklist-2026'],
     'https://newrangx.github.io/pop-studio/': ['newrangx/newrangx.github.io', 'pop-studio'],
+    'https://newrangx.github.io/gb-sns-preview/': ['newrangx/newrangx.github.io', 'gb-sns-preview'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -702,6 +711,7 @@
     'https://newrangx.github.io/banjang-bg-lab/': '2026-12-26T23:42:06+09:00',
     'https://newrangx.github.io/tax-checklist-2026/': '2026-12-26T23:13:11+09:00',
     'https://newrangx.github.io/pop-studio/': '2026-12-26T23:58:00+09:00',
+    'https://newrangx.github.io/gb-sns-preview/': '2026-12-27T00:01:37+09:00',
     'https://newrangx.github.io/mountain-goods/': '2026-12-24T02:55:00+09:00',
     'https://newrangx.github.io/completion-certs/': '2026-12-25T03:09:00+09:00',
     'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:17:19+09:00',
