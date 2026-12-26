@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v51 (12-26: 오늘의 인사이트(insight-hub) 카드 내림) */
+/* 메인 허브 · hub.js · v52 (12-26: 세무 체크리스트·POP 글씨 스튜디오 추가 · 글반장 배경 이미지 v5 설명 · 오늘의 인사이트 내림 유지) */
 (() => {
   'use strict';
 
@@ -82,7 +82,10 @@
       to: '미니 상장·어워드 10건 + 도장 5건 · 출처 원본 페이지 직결 · 54×78mm 규격 요약' },
     { url: 'https://newrangx.github.io/prompt-reverse-studio/',
       from: '레퍼런스 이미지 → 스타일 DNA · 스타일 전이 프롬프트',
-      to: '레퍼런스·새 주제 스타일 프롬프트 · 피클·제미나이·챗GPT·뮤즈 · 인라인 컬러칩 · 공유' }
+      to: '레퍼런스·새 주제 스타일 프롬프트 · 피클·제미나이·챗GPT·뮤즈 · 인라인 컬러칩 · 공유' },
+    { url: 'https://newrangx.github.io/banjang-bg-lab/',
+      from: '글반장 2:3 배경 이미지 22장(1차 10·2차 12) · 핀터레스트형 스크롤 · 다중 태그·검색 · 상단 35% 여백',
+      to: '누적 92장 · 핀터레스트형 접기 · 정렬 9종 · 제미나이/뮤즈/피클 배지 · 확인 완료 교차 필터' }
   ];
 
   const DEFAULT_SITES = [
@@ -92,6 +95,13 @@
       url: 'https://newrangx.github.io/ops-dashboard/',
       desc: '5채널 매출 장부 · 구글 시트 동기화 · 100일 실행',
       locked: true
+    },
+    {
+      id: 'taxcheck',
+      name: '12월 말 세무 체크리스트',
+      url: 'https://newrangx.github.io/tax-checklist-2026/',
+      desc: '세금·4대보험·부가세 4그룹 17항목 실시간 D-day',
+      locked: false
     },
     {
       id: 'marketinsight',
@@ -227,10 +237,17 @@
       locked: false
     },
     {
+      id: 'popstudio',
+      name: 'POP 글씨 스튜디오',
+      url: 'https://newrangx.github.io/pop-studio/',
+      desc: '연희김치 3D 스타일 DNA·구도 미리보기·BYOK·단가 비교',
+      locked: false
+    },
+    {
       id: 'banjangbglab',
       name: '글반장 배경 이미지',
       url: 'https://newrangx.github.io/banjang-bg-lab/',
-      desc: '글반장 2:3 배경 이미지 22장(1차 10·2차 12) · 핀터레스트형 스크롤 · 다중 태그·검색 · 상단 35% 여백',
+      desc: '누적 92장 · 핀터레스트형 접기 · 정렬 9종 · 제미나이/뮤즈/피클 배지 · 확인 완료 교차 필터',
       locked: false
     },
     {
@@ -601,6 +618,8 @@
     ,mountaingoods: '<path d="M3.2 18.5 9 8.4l3.2 5.4 2.3-3.1 6.3 7.8z"/><path d="M8.2 10.6h1.8M16.2 14.1h1.6"/>'
     ,completioncerts: '<circle cx="12" cy="9" r="5.2"/><path d="M8.5 13.4 7 21l5-2.6L17 21l-1.5-7.6"/>'
     ,banjangbpreview: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 5v14M7 9.5h2.5M14.5 9.5H17M7 13h2.5M14.5 13H17"/>'
+    ,taxcheck: '<path d="M6 3.5h12v17l-2.3-1.5-2.7 1.5-2.7-1.5L8 20.5l-2-1.5z"/><path d="M9 8.2h6M9 11.7h6M9 15.2h3.2"/>'
+    ,popstudio: '<path d="M4 18 8 6l4 12"/><path d="M5.4 14h5.2"/><path d="M14 18v-8a3 3 0 0 1 6 0v8"/><path d="M14 14h6"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -611,7 +630,7 @@
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
-    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber'
+    illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber', taxcheck: 'sand', popstudio: 'amber'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -652,6 +671,8 @@
     'https://newrangx.github.io/mountain-goods/': ['newrangx/newrangx.github.io', 'mountain-goods'],
     'https://newrangx.github.io/completion-certs/': ['newrangx/newrangx.github.io', 'completion-certs'],
     'https://newrangx.github.io/banjang-b-preview/': ['newrangx/newrangx.github.io', 'banjang-b-preview'],
+    'https://newrangx.github.io/tax-checklist-2026/': ['newrangx/newrangx.github.io', 'tax-checklist-2026'],
+    'https://newrangx.github.io/pop-studio/': ['newrangx/newrangx.github.io', 'pop-studio'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -659,10 +680,10 @@
      (GitHub API가 막혀도 빈 칸 대신 이 값이 남고, 받아 오면 더 새 값으로 바뀐다) */
   const UPDATED_BAKED = {
     'https://newrangx.github.io/ops-dashboard/': '2026-12-15T00:46:07+09:00',
-    'https://newrangx.github.io/newrang-market-insight/': '2026-12-21T07:31:45+09:00',
+    'https://newrangx.github.io/newrang-market-insight/': '2026-12-26T23:21:21+09:00',
     'https://newrangx.github.io/job-agent-dashboard/': '2026-12-22T09:10:29+09:00',
     'https://newrangx.github.io/hanwha-interview.html': '2026-12-21T11:27:23+09:00',
-    'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-19T23:03:53+09:00',
+    'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-26T23:54:33+09:00',
     'https://newrangx.github.io/morning-briefing-dashboard/': '2026-12-18T22:34:14+09:00',
     'https://newrangx.github.io/bookmark-dashboard/': '2026-12-16T23:27:53+09:00',
     'https://newrangx.github.io/geulbanjang-home/': '2026-12-12T22:50:44+09:00',
@@ -678,7 +699,9 @@
     'https://newrangx.github.io/ad-dashboard/': '2026-12-24T01:30:00+09:00',
     'https://newrangx.github.io/circle-badge-lab/': '2026-12-25T03:55:00+09:00',
     'https://newrangx.github.io/link-bio/': '2026-12-24T02:34:00+09:00',
-    'https://newrangx.github.io/banjang-bg-lab/': '2026-12-25T03:22:00+09:00',
+    'https://newrangx.github.io/banjang-bg-lab/': '2026-12-26T23:42:06+09:00',
+    'https://newrangx.github.io/tax-checklist-2026/': '2026-12-26T23:13:11+09:00',
+    'https://newrangx.github.io/pop-studio/': '2026-12-26T23:58:00+09:00',
     'https://newrangx.github.io/mountain-goods/': '2026-12-24T02:55:00+09:00',
     'https://newrangx.github.io/completion-certs/': '2026-12-25T03:09:00+09:00',
     'https://newrangx.github.io/photoshop-lab/': '2026-12-21T01:17:19+09:00',
