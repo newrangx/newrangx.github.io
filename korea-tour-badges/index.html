@@ -28,6 +28,7 @@
   --warn:#B45309; --warn-soft:rgba(180,83,9,.1);
   --red:#C0392B; --red-soft:rgba(192,57,43,.09);
   --gold:#B98A2E; --gold-soft:rgba(185,138,46,.12);
+  --revise:#B45309; --revise-soft:rgba(180,83,9,.085); --revise-line:rgba(180,83,9,.34);
   --shot:#F1F0EC;
   --shadow-card:0 1px 2px rgba(17,24,39,.04);
   --topH:60px;
@@ -43,6 +44,7 @@
   --warn:#FBBF24; --warn-soft:rgba(251,191,36,.12);
   --red:#E8756A; --red-soft:rgba(232,117,106,.12);
   --gold:#E2B75A; --gold-soft:rgba(226,183,90,.14);
+  --revise:#FBBF24; --revise-soft:rgba(251,191,36,.115); --revise-line:rgba(251,191,36,.4);
   --shot:#1F2227;
   --shadow-card:none;
   color-scheme:dark;
@@ -160,17 +162,23 @@ a{color:inherit}
 .ev.like.on{background:var(--red-soft); border-color:var(--red); color:var(--red)}
 .ev.like.on svg{fill:currentColor}
 .ev.rev.on{background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
+.ev.revise{flex:0 0 auto; white-space:nowrap}
+.ev.revise.on{background:var(--revise-soft); border-color:var(--revise); color:var(--revise)}
+.card.has-revise{border-color:var(--revise-line); box-shadow:inset 0 0 0 1px var(--revise-line), var(--shadow-card)}
+.revsum{margin:2px 0 0; font-size:11.5px; font-weight:700; color:var(--revise); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em}
+.sttag.ev-revise{background:var(--revise-soft); color:var(--revise)}
 .ev.hide.on{background:var(--surface-3); border-color:var(--ink-3); color:var(--ink)}
 .ev.mismatch{flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 8px}
 .ev.mismatch.on{background:var(--warn-soft); border-color:var(--warn); color:var(--warn)}
 .ev.dl{flex:0 0 auto}
 .fx-short{display:none}
 @media (max-width:679px){
-  .evalrow{gap:3px}
+  .evalrow{gap:3px; flex-wrap:wrap}
   .ev{height:29px; min-width:26px; padding:0 4px; font-size:10.5px; border-radius:9px}
   .ev.mismatch{padding:0 4px; letter-spacing:-.04em}
   .fx-long{display:none} .fx-short{display:inline}
   .ev svg{width:15px; height:15px; flex-basis:15px}
+  .ev.revise{order:10; flex:1 1 100%; height:28px; justify-content:center; gap:4px; font-size:11.5px; letter-spacing:-.01em}
   .ctitle h3{font-size:14px}
   .csub{font-size:11px}
   .tll{left:0; top:1px; font-size:10px}
@@ -263,6 +271,87 @@ table.tbl tr:last-child td{border-bottom:0}
 .srcitem a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; word-break:break-all}
 .btnrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
 
+/* 수정 요청 바 · 패널 */
+.revbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; padding:8px 10px; border:1px solid var(--revise-line); border-radius:14px; background:var(--revise-soft)}
+.revbar .revq{height:30px; font-size:12.5px; padding:0 10px; flex:0 0 auto; background:var(--surface)}
+.revbar .revq.on{background:var(--surface); border-color:var(--revise); color:var(--revise)}
+.revbar-sub{flex:1 1 180px; min-width:0; font-size:12px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.revbar-cta{flex:0 0 auto; background:var(--revise); border-color:var(--revise); color:#fff}
+.revbar-cta:hover{filter:brightness(.94)}
+[data-theme="dark"] .revbar-cta{color:#1A1305}
+@media (max-width:679px){ .revbar{padding:8px} .revbar-sub{order:3; flex-basis:100%} .revbar-cta{flex:1 1 auto} }
+.revpanel{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:var(--surface); border:1px solid var(--revise-line); border-radius:16px; padding:12px 14px; margin:0 0 2px}
+.revpanel-t{display:flex; flex-direction:column; gap:2px; min-width:0}
+.revpanel-t b{font-size:14px; font-weight:800; color:var(--revise)}
+.revpanel-t span{font-size:12px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+
+/* 수정 요청 시트 */
+.sheet-wrap{position:fixed; inset:0; z-index:85; display:flex; align-items:center; justify-content:center; padding:16px}
+.sheet-scrim{position:absolute; inset:0; background:rgba(10,14,22,.56)}
+.sheet{position:relative; width:min(580px,100%); max-height:90vh; display:flex; flex-direction:column; background:var(--surface); border-radius:20px; box-shadow:0 30px 80px rgba(0,0,0,.42); overflow:hidden; outline:none; touch-action:pan-y}
+.sheet-grip{display:none; justify-content:center; padding:8px 0 2px; flex:0 0 auto}
+.sheet-grip span{width:38px; height:4px; border-radius:999px; background:var(--line-strong)}
+.sheet-head{display:flex; gap:10px; align-items:center; padding:12px 16px 10px; border-bottom:1px solid var(--line); flex:0 0 auto}
+.rs-thumb{width:46px; height:46px; border-radius:50%; object-fit:cover; background:var(--shot); border:1px solid var(--line); flex:0 0 46px}
+.rs-headtxt{flex:1 1 auto; min-width:0}
+.rs-headtxt .rs-no{display:block; font-size:11px; font-weight:800; color:var(--revise); letter-spacing:.01em}
+.rs-headtxt h3{margin:0; font-size:16px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rs-headtxt p{margin:1px 0 0; font-size:12px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sheet-body{padding:12px 16px 6px; overflow-y:auto; flex:1 1 auto; min-height:0}
+.rs-lead{margin:0 0 8px; font-size:13px; font-weight:800}
+.rs-lead small{font-weight:600; color:var(--ink-3); font-size:11.5px; margin-left:5px}
+.rs-chips{display:flex; flex-wrap:wrap; gap:6px}
+.rs-chips .chip{height:32px; font-size:12.5px; padding:0 11px}
+.rs-chips .chip.on{background:var(--revise-soft); border-color:var(--revise); color:var(--revise)}
+.rs-memo-l{display:block; margin:13px 0 5px; font-size:12px; font-weight:800; color:var(--ink-3)}
+.rs-memo{width:100%; min-height:78px; resize:vertical; border:1px solid var(--line-strong); border-radius:12px; background:var(--surface); padding:9px 11px; font-size:13.5px; line-height:1.55; outline:none; letter-spacing:-.01em}
+.rs-memo:focus{border-color:var(--revise); box-shadow:0 0 0 3px var(--revise-soft)}
+.rs-hint{margin:7px 0 4px; font-size:11.5px; color:var(--ink-3)}
+.sheet-foot{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding:10px 16px 12px; border-top:1px solid var(--line); flex:0 0 auto; background:var(--surface)}
+.rs-foot-r{display:flex; gap:8px; margin-left:auto}
+.btn.rev-save{background:var(--revise); border-color:var(--revise); color:#fff}
+.btn.rev-save:hover{filter:brightness(.94)}
+[data-theme="dark"] .btn.rev-save{color:#1A1305}
+.btn.danger{color:var(--red); border-color:var(--line-strong)}
+@media (max-width:679px){
+  .sheet-wrap{align-items:flex-end; padding:0}
+  .sheet{width:100%; max-height:88vh; border-radius:20px 20px 0 0}
+  .sheet-grip{display:flex}
+  .sheet-head{padding:8px 14px 10px}
+  .sheet-body{padding:10px 14px 4px}
+  .sheet-foot{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+  .sheet-foot #rsCopyOne{grid-column:1 / -1}
+  .sheet-foot .btn{height:42px; font-size:13px; border-radius:12px}
+  .rs-foot-r{display:contents}
+  .sheet-foot .btn{width:100%}
+}
+
+/* AI 전달 요청서 모달 */
+.revmodal{z-index:88}
+.revmodal-card{width:min(920px,100%); max-height:92vh; background:var(--surface); border-radius:20px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.42)}
+.rv-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:14px 18px 8px; flex:0 0 auto}
+.rv-head h3{margin:0; font-size:18px; font-weight:800; letter-spacing:-.02em}
+.rv-sub{margin:3px 0 0; font-size:12px; color:var(--ink-3)}
+.rv-tabs{display:flex; gap:6px; padding:0 18px 10px; overflow-x:auto; scrollbar-width:none; flex:0 0 auto}
+.rv-tabs::-webkit-scrollbar{display:none}
+.rv-tabs .chip{height:32px; font-size:12.5px; flex:0 0 auto}
+.rv-tabs .chip.on{background:var(--revise-soft); border-color:var(--revise); color:var(--revise)}
+.rv-body{flex:1 1 auto; min-height:0; overflow:auto; padding:0 18px 10px; background:var(--bg); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.rv-pre{margin:10px 0; padding:12px 13px; border-radius:12px; background:var(--surface); border:1px solid var(--line); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; color:var(--ink-2)}
+.rv-foot{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding:11px 18px; flex:0 0 auto}
+.rv-meta{font-size:11.5px; color:var(--ink-3)}
+.rv-actions{display:flex; gap:8px; margin-left:auto; flex-wrap:wrap}
+@media (max-width:679px){
+  .revmodal{padding:0; align-items:end}
+  .revmodal-card{width:100%; max-height:92vh; border-radius:20px 20px 0 0}
+  .rv-head{padding:14px 14px 8px}
+  .rv-tabs{padding:0 14px 10px}
+  .rv-body{padding:0 14px 10px}
+  .rv-foot{padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+  .rv-actions{width:100%; margin-left:0}
+  .rv-actions .btn{flex:1 1 auto}
+}
+
 /* 토스트 */
 .toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%, 16px); max-width:min(92vw, 520px); background:#1E293B; color:#fff; font-size:13px; font-weight:600; padding:10px 14px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.22); opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:90; display:flex; align-items:center; gap:10px}
 .toast.show{opacity:1; transform:translate(-50%,0); pointer-events:auto}
@@ -313,6 +402,8 @@ table.tbl tr:last-child td{border-bottom:0}
 .meval button.on.mismatch{background:var(--warn-soft); border-color:var(--warn); color:var(--warn)}
 .meval button.on.hide{background:var(--surface-3); border-color:var(--ink-3); color:var(--ink)}
 .meval button.revtoggle.on{background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
+.meval button.revtoggle.rv.on{background:var(--revise-soft); border-color:var(--revise); color:var(--revise)}
+.mrevsum{margin:0; padding:8px 10px; border-radius:11px; border:1px solid var(--revise-line); background:var(--revise-soft); font-size:12.5px; font-weight:700; color:var(--revise); line-height:1.5; word-break:break-word}
 .mreason{display:flex; flex-wrap:wrap; gap:5px}
 .mreason .chip{height:29px; font-size:12px; padding:0 9px}
 .mreason .chip.on{background:var(--warn-soft); border-color:var(--warn); color:var(--warn)}
@@ -404,6 +495,12 @@ table.tbl tr:last-child td{border-bottom:0}
       <ul class="howto" id="howtoList"></ul>
     </div>
 
+    <div class="revbar" id="revBar" hidden>
+      <button type="button" class="chip revq" id="revQuick" aria-pressed="false" title="수정 요청만 보기 — 필터 드로어의 상태 필터와 연동">✎ 수정 요청 <span class="n" id="revQCount">0</span></button>
+      <span class="revbar-sub" id="revBarSub"></span>
+      <button type="button" class="btn sm primary revbar-cta" id="revOpenAll"><span><span class="fx-long">수정 요청 모아보기 (</span><span class="fx-short">모아보기 (</span><span id="revAllCount">0</span>) → AI 요청서<span class="fx-long"> 복사·저장</span></span></button>
+    </div>
+
     <section id="gallerySec">
       <div class="ghead">
         <h2><span class="ic">◉</span><span id="gHeadTitle">전체 배지</span></h2>
@@ -420,6 +517,7 @@ table.tbl tr:last-child td{border-bottom:0}
   <section id="pane-trend" class="tabpane" role="tabpanel" aria-label="트렌드 · 프롬프트" hidden>
     <h2 class="paneh">한국관광 배지 시장조사 · 트렌드</h2>
     <p class="panes" id="trendSub">불러오는 중…</p>
+    <div id="trendRev" hidden></div>
     <div id="trendBody"></div>
   </section>
 </main>
@@ -469,13 +567,75 @@ table.tbl tr:last-child td{border-bottom:0}
         <button type="button" class="mismatch" data-eval="mismatch" id="mMis">방향 안 맞음</button>
         <button type="button" class="hide" data-eval="hide" id="mHide">숨기기</button>
         <button type="button" data-rev="1" id="mRevBtn" class="revtoggle" aria-pressed="false">✓ 확인 완료</button>
+        <button type="button" data-revise="1" id="mReviseBtn" class="revtoggle rv" aria-pressed="false">✎ 수정 요청</button>
       </div>
+      <div class="mrevsum" id="mRevSum" hidden></div>
       <div class="mreason" id="mReason" role="group" aria-label="방향 안 맞음 사유"></div>
-      <p class="mkeyhint">단축키 — ← → 이동 · L 좋아요 · X 방향 안 맞음 · H 숨기기 · C 확인 완료 · G 가이드선</p>
+      <p class="mkeyhint">단축키 — ← → 이동 · L 좋아요 · X 방향 안 맞음 · H 숨기기 · C 확인 완료 · R 수정 요청 · G 가이드선</p>
       <div class="minfo-sec"><h4>태그</h4><div id="mTags" class="tags"></div></div>
       <div class="minfo-sec"><h4 id="mPromptTitle">AI 생성 프롬프트</h4><p class="mprompt" id="mPrompt"></p><button type="button" id="mCopyPrompt" class="btn sm">복사</button></div>
       <p class="mmeta-line" id="mMeta"></p>
     </aside>
+  </div>
+</div>
+
+<div id="revSheet" class="sheet-wrap" hidden role="dialog" aria-modal="true" aria-labelledby="rsTitle">
+  <div class="sheet-scrim" data-sheet-close></div>
+  <div class="sheet" id="rsCard" role="document" tabindex="-1">
+    <div class="sheet-grip" aria-hidden="true"><span></span></div>
+    <div class="sheet-head">
+      <img id="rsThumb" class="rs-thumb" src="" alt="">
+      <div class="rs-headtxt">
+        <span class="rs-no" id="rsNo">#00</span>
+        <h3 id="rsTitle">배지</h3>
+        <p id="rsSub"></p>
+      </div>
+      <button type="button" class="icon-btn" id="rsClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="rsBody">
+      <p class="rs-lead">어떻게 고칠까요?<small>빠른 선택(여러 개) + 자유 메모</small></p>
+      <div class="rs-chips" id="rsChips" role="group" aria-label="빠른 수정 칩"></div>
+      <label class="rs-memo-l" for="rsMemo">자유 메모</label>
+      <textarea id="rsMemo" class="rs-memo" rows="3" maxlength="1000" placeholder="예: 단풍 색 톤다운하고 다보탑 외곽선 1.5배 두껍게"></textarea>
+      <p class="rs-hint" id="rsHint"></p>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn sm" id="rsCopyOne">이 배지만 AI 수정 프롬프트 복사</button>
+      <div class="rs-foot-r">
+        <button type="button" class="btn sm" id="rsDelete">취소</button>
+        <button type="button" class="btn sm rev-save" id="rsSave">수정 요청 저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="revModal" class="modal revmodal" hidden role="dialog" aria-modal="true" aria-labelledby="rvTitle">
+  <div class="revmodal-card">
+    <div class="rv-head">
+      <div>
+        <h3 id="rvTitle">수정 요청 AI 전달 요청서</h3>
+        <p class="rv-sub" id="rvSub"></p>
+      </div>
+      <button type="button" id="rvClose" class="icon-btn" aria-label="닫기">✕</button>
+    </div>
+    <div class="rv-tabs" id="rvTabs" role="tablist" aria-label="출력 형식">
+      <button type="button" class="chip on" data-rvfmt="common" role="tab" aria-selected="true">공통 요청서</button>
+      <button type="button" class="chip" data-rvfmt="gemini" role="tab" aria-selected="false">제미나이</button>
+      <button type="button" class="chip" data-rvfmt="muse" role="tab" aria-selected="false">뮤즈</button>
+      <button type="button" class="chip" data-rvfmt="pickle" role="tab" aria-selected="false">피클</button>
+      <button type="button" class="chip" data-rvfmt="json" role="tab" aria-selected="false">JSON</button>
+    </div>
+    <div class="rv-body">
+      <pre class="rv-pre" id="rvPre"></pre>
+    </div>
+    <div class="rv-foot">
+      <span class="rv-meta" id="rvMeta"></span>
+      <div class="rv-actions">
+        <button type="button" class="btn sm" id="rvDlMd">.md 다운로드</button>
+        <button type="button" class="btn sm" id="rvDlJson">JSON 내보내기</button>
+        <button type="button" class="btn sm primary" id="rvCopy">전체 복사</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -518,6 +678,34 @@ var REASONS = [
   { code:'comp_awkward', label:'구도 어색·여백' }
 ];
 function reasonLabel(c){ for(var i=0;i<REASONS.length;i++) if(REASONS[i].code===c) return REASONS[i].label; return c; }
+/* ── 수정 요청(revise) — 좋아요와 공존하는 독립 필드 items[id].revise = { chips:[], memo, at } ── */
+var REVISE_CHIPS = ['라인 두껍게','심플하게','색감 변경','텍스트·폰트 수정','테두리·림 변경','구도·여백 조정','디테일 추가','디테일 줄이기','배경 정리','소재·질감 변경'];
+var REVISE_EN = {
+  '라인 두껍게':'thicken outlines / metal linework (×1.5)',
+  '심플하게':'simplify shapes, remove minor details',
+  '색감 변경':'rework the color palette (see user note)',
+  '텍스트·폰트 수정':'fix arc text / ribbon band lettering and font',
+  '테두리·림 변경':'change the rim / border ring (metal, thickness, color)',
+  '구도·여백 조정':'rebalance composition and margins inside the circle',
+  '디테일 추가':'add detail (see user note)',
+  '디테일 줄이기':'reduce detail, cleaner silhouette',
+  '배경 정리':'clean up the background inside the badge',
+  '소재·질감 변경':'change material / texture (see user note)'
+};
+var COMMON_INSTR = '너는 한국관광 원형 배지(원형 핀배지, 1:1 정원) 아트 디렉터다. 아래 각 항목의 기존 배지가 가진 스타일·구도·장점은 그대로 유지하고, 적힌 수정 요청(빠른 칩 + 자유 메모)만 반영해 v2를 재생성하라. 요청에 없는 요소는 추가하지 말고, 스타일 DNA(림 메탈·질감·팔레트 문법)는 바꾸지 않는다.\n- 출력 규격: 배지 중심 1:1 정원(림 r466, 배지 지름 ≈ 프레임의 78~80%), 배경 #F2F2EF, 텍스트·워터마크 없음. 단, 자유 메모나 칩에 텍스트 수정이 있으면 기존 아크 텍스트·리본 밴드만 지시대로 고친다.\n- 항목마다 (1) 바뀐 점 3줄 이내, (2) v2 완성 프롬프트(피클 AI) 또는 SVG 수정 지시(피클 SVG)를 출력하라.';
+var AI_HOWTO = {
+  gemini:'제미나이(지과장): 아래 항목마다 v2 이미지 프롬프트를 1개씩 다듬어 제시하고, 바뀐 점을 bullet로 명시하라.',
+  muse:'뮤즈(뮤대리): 같은 요청으로 v2 이미지를 생성하라(워터마크 없음 · 1024×1024).',
+  pickle:'피클(images 도구): 항목별 v2 프롬프트를 그대로 실행해 v2를 생성하라. 1024×1024 PNG → 배지 중심 1:1 크롭 → 720×720 WebP(q84).'
+};
+function normRevise(r){
+  if(!r || typeof r !== 'object') return null;
+  var chips = [], seen = {};
+  (Array.isArray(r.chips) ? r.chips : []).forEach(function(c){ c = String(c == null ? '' : c).trim(); if(c && c.length <= 24 && !seen[c]){ seen[c] = 1; chips.push(c); } });
+  var memo = String(r.memo == null ? '' : r.memo).trim().slice(0, 1000);
+  if(!chips.length && !memo) return null;
+  return { chips: chips, memo: memo, at: Number(r.at) || 0 };
+}
 function normVal(v){ return EVAL_VALID[v] ? v : ''; }
 function no2(n){ n = String(n==null?'':n); return n.length<2 ? '0'+n : n; }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -550,14 +738,19 @@ function normItem(b){
   if(!b || typeof b !== 'object') return null;
   var v = normVal(b.v || '');
   var rv = b.reviewed === true;
-  return { v:v, r:(v==='mismatch' ? (b.r||'') : ''), at:Number(b.at)||0, reviewed:rv, reviewedAt:Number(b.reviewedAt)||0 };
+  var out = { v:v, r:(v==='mismatch' ? (b.r||'') : ''), at:Number(b.at)||0, reviewed:rv, reviewedAt:Number(b.reviewedAt)||0 };
+  var r = normRevise(b.revise);
+  var ra = Number(b.revAt) || 0;
+  if(r){ out.revise = r; out.revAt = Math.max(ra, r.at); }
+  else if(ra) out.revAt = ra;
+  return out;
 }
 function normalizeFeedback(o){
   var items = (o && o.items) || {}, changed = 0;
   Object.keys(items).forEach(function(id){
     var b = items[id], n = normItem(b);
-    if(!n || (!n.v && !n.reviewed)){ delete items[id]; changed++; return; }
-    if(b.v !== n.v || !('reviewed' in b) || (!!b.reviewed) !== n.reviewed || !('r' in b)) changed++;
+    if(!n || (!n.v && !n.reviewed && !n.revise && !n.revAt)){ delete items[id]; changed++; return; }
+    if(JSON.stringify(b) !== JSON.stringify(n)) changed++;
     items[id] = n;
   });
   return changed;
@@ -571,6 +764,16 @@ function loadFb(){
 }
 var fb = loadFb();
 function saveFb(){ try{ localStorage.setItem(FBKEY, JSON.stringify(fb)); }catch(e){} }
+function baseItem(cur){
+  var o = { v:'', r:'', at:0, reviewed:false, reviewedAt:0 };
+  if(cur){
+    o.v = normVal(cur.v || ''); o.r = (o.v === 'mismatch') ? (cur.r || '') : '';
+    o.at = Number(cur.at) || 0; o.reviewed = !!cur.reviewed; o.reviewedAt = Number(cur.reviewedAt) || 0;
+    if(cur.revise){ o.revise = cur.revise; o.revAt = Math.max(Number(cur.revAt) || 0, cur.revise.at || 0); }
+    else if(Number(cur.revAt)) o.revAt = Number(cur.revAt);
+  }
+  return o;
+}
 function mergeFbItem(a, b){
   var out = {}, aAt = Number(a.at)||0, bAt = Number(b.at)||0;
   var evSrc = (b.v && (!a.v || bAt >= aAt)) ? b : (!a.v ? b : a);
@@ -579,6 +782,10 @@ function mergeFbItem(a, b){
   var aR = Number(a.reviewedAt)||0, bR = Number(b.reviewedAt)||0;
   var rvSrc = (bR >= aR) ? b : a;
   out.reviewed = !!rvSrc.reviewed; out.reviewedAt = rvSrc === b ? bR : aR;
+  var aV = Number(a.revAt)||0, bV = Number(b.revAt)||0;
+  var vSrc = (bV >= aV) ? b : a;
+  if(vSrc.revise){ out.revise = vSrc.revise; out.revAt = Math.max(aV, bV, vSrc.revise.at || 0); }
+  else if(aV || bV){ out.revAt = Math.max(aV, bV); }
   if(!out.v) delete out.v;
   return out;
 }
@@ -586,7 +793,7 @@ function mergeFb(val){
   if(!val || typeof val !== 'object' || !val.items) return;
   Object.keys(val.items).forEach(function(id){
     if(!itemById[id]) return;
-    var b = normItem(val.items[id]); if(!b || (!b.v && !b.reviewed)) return;
+    var b = normItem(val.items[id]); if(!b || (!b.v && !b.reviewed && !b.revise && !b.revAt)) return;
     var a = fb.items[id];
     fb.items[id] = a ? mergeFbItem(a, b) : b;
   });
@@ -616,47 +823,74 @@ if(FDS){
 
 function evOf(id){ var e = fb.items[id]; if(!e) return null; var v = normVal(e.v || ''); if(!v) return null; return e; }
 function isReviewed(id){ var e = fb.items[id]; return !!(e && e.reviewed); }
+function reviseOf(id){ var e = fb.items[id]; return (e && e.revise && (e.revise.chips.length || e.revise.memo)) ? e.revise : null; }
 function setEval(id, v, r, silent){
   v = normVal(v); if(!EVAL_VALID[v]) return null;
   var cur = fb.items[id], msg;
-  var rv = !!(cur && cur.reviewed), rvAt = (cur && Number(cur.reviewedAt)) || 0;
+  var next = baseItem(cur);
   if(v === 'mismatch'){
-    var rr = (r === undefined) ? (cur && cur.v === 'mismatch' ? (cur.r || '') : '') : r;
-    fb.items[id] = { v:'mismatch', r:rr, at:Date.now(), reviewed:rv, reviewedAt:rvAt };
-    msg = rr ? ('방향 안 맞음 · ' + reasonLabel(rr)) : '방향 안 맞음 저장';
+    next.v = 'mismatch'; next.r = (r === undefined) ? (cur && cur.v === 'mismatch' ? (cur.r || '') : '') : r; next.at = Date.now();
+    msg = next.r ? ('방향 안 맞음 · ' + reasonLabel(next.r)) : '방향 안 맞음 저장';
   } else if(cur && normVal(cur.v || '') === v){
-    if(rv) fb.items[id] = { v:'', r:'', at:Date.now(), reviewed:true, reviewedAt:rvAt };
-    else delete fb.items[id];
+    next.v = ''; next.r = ''; next.at = Date.now();
     msg = '평가 해제';
   } else {
-    fb.items[id] = { v:v, r:'', at:Date.now(), reviewed:rv, reviewedAt:rvAt };
+    next.v = v; next.r = ''; next.at = Date.now();
     msg = v === 'like' ? '좋아요 저장' : (v === 'hide' ? '숨기기 — 숨기기 카테고리에서 복원' : '평가 저장');
   }
+  if(!next.v && !next.reviewed && !next.revise && !next.revAt) delete fb.items[id]; else fb.items[id] = next;
   saveFb(); pushFb(); if(!silent) toast(msg);
   renderEvalUI();
   return fb.items[id] || null;
 }
 function clearEval(id){
   var cur = fb.items[id]; if(!cur) return;
-  if(cur.reviewed) fb.items[id] = { v:'', r:'', at:Date.now(), reviewed:true, reviewedAt:Number(cur.reviewedAt)||0 };
-  else delete fb.items[id];
+  var next = baseItem(cur); next.v = ''; next.r = ''; next.at = Date.now();
+  if(!next.v && !next.reviewed && !next.revise && !next.revAt) delete fb.items[id]; else fb.items[id] = next;
   saveFb(); pushFb(); toast('평가 해제'); renderEvalUI();
 }
 function setReviewed(id, on, silent){
   var cur = fb.items[id];
-  var v = cur ? normVal(cur.v || '') : '';
-  var next = { v:v, r:(cur && v === 'mismatch') ? (cur.r || '') : '', at:cur ? (Number(cur.at) || 0) : 0, reviewed:!!on, reviewedAt:Date.now() };
-  if(!next.v) delete next.v;
-  if(!next.v && !next.reviewed) delete fb.items[id]; else fb.items[id] = next;
+  var next = baseItem(cur);
+  next.reviewed = !!on; next.reviewedAt = Date.now();
+  if(!next.v) delete next.v; else next.v = normVal(next.v);
+  if(!next.v && !next.reviewed && !next.revise && !next.revAt) delete fb.items[id]; else fb.items[id] = next;
   saveFb(); pushFb();
   if(!silent) toast(on ? '확인 완료 — 확인 완료 카테고리로 이동' : '확인 해제 — 미확인으로 되돌림', { label:'실행 취소', fn:function(){ setReviewed(id, !on, true); toast(on ? '미확인으로 되돌림' : '확인 완료로 되돌림'); } });
+  renderEvalUI();
+  return next;
+}
+function setRevise(id, chips, memo, silent){
+  if(!itemById[id]) return null;
+  var it = itemById[id];
+  var rv = normRevise({ chips: chips, memo: memo, at: Date.now() });
+  if(!rv) return null;
+  var next = baseItem(fb.items[id]);
+  next.revise = rv; next.revAt = rv.at;
+  if(!next.v) delete next.v;
+  fb.items[id] = next;
+  saveFb(); pushFb();
+  if(!silent) toast('수정 요청 저장 — #' + no2(it.no) + ' ' + it.title);
+  renderEvalUI();
+  return next;
+}
+function clearRevise(id, silent){
+  var cur = fb.items[id]; if(!cur || !cur.revise) return null;
+  var it = itemById[id], old = { chips: cur.revise.chips.slice(), memo: cur.revise.memo || '' };
+  var next = baseItem(cur);
+  delete next.revise; next.revAt = Date.now();
+  if(!next.v) delete next.v;
+  if(!next.v && !next.reviewed && !next.revAt) delete fb.items[id]; else fb.items[id] = next;
+  saveFb(); pushFb();
+  if(!silent) toast('수정 요청 삭제 — #' + no2(it.no) + ' ' + it.title, { label:'실행 취소', fn:function(){ setRevise(id, old.chips, old.memo, true); toast('수정 요청 복원'); } });
   renderEvalUI();
   return next;
 }
 
 /* ───────── 상태 · 필터 ───────── */
 var ui = { q:'', region:'all', style:'all', method:'all', cat:'all', rv:'all', sort:'rec', tab:'gallery',
-           drawerOpen:false, infoOpen:false, searchOpen:false, randOrder:null, guide:true, modalId:null, modalList:null };
+           drawerOpen:false, infoOpen:false, searchOpen:false, randOrder:null, guide:true, modalId:null, modalList:null,
+           reviseId:null, revOpen:false, revFmt:'common' };
 var UIKEY = 'korea-tour-badges-ui-v1', TKEY = 'korea-tour-badges-theme', TABKEY = 'korea-tour-badges-tab';
 var SORT_LABEL = { rec:'추천순', region:'지역순', no:'번호순 ↑', nod:'번호순 ↓', style:'스타일순', method:'제작방식순', rand:'랜덤 섞기' };
 
@@ -720,13 +954,14 @@ function recScore(it, W){
   return Math.max(0, Math.min(100, s));
 }
 function evalCounts(){
-  var c = { like:0, hide:0, mismatch:0, reviewed:0, total:0, unrev:0, done:0, all:0, likeUnrev:0, likeDone:0, misUnrev:0, misDone:0 };
+  var c = { like:0, hide:0, mismatch:0, reviewed:0, total:0, unrev:0, done:0, all:0, likeUnrev:0, likeDone:0, misUnrev:0, misDone:0, revise:0 };
   ITEMS.forEach(function(it){
     var e = fb.items[it.id] || null;
     var v = e ? normVal(e.v || '') : '';
     var rv = !!(e && e.reviewed);
     if(v){ c[v]++; c.total++; }
     if(rv) c.reviewed++;
+    if(e && e.revise && (e.revise.chips.length || e.revise.memo)) c.revise++;
     if(v !== 'hide'){ c.all++; if(rv) c.done++; else c.unrev++; }
     if(v === 'like'){ if(rv) c.likeDone++; else c.likeUnrev++; }
     if(v === 'mismatch'){ if(rv) c.misDone++; else c.misUnrev++; }
@@ -755,6 +990,7 @@ function visibleList(){
     else if(ui.cat === 'like'){ if(v !== 'like') return false; }
     else if(ui.cat === 'mismatch'){ if(v !== 'mismatch') return false; }
     else if(ui.cat === 'hide'){ if(v !== 'hide') return false; }
+    else if(ui.cat === 'revise'){ if(!(raw && raw.revise && (raw.revise.chips.length || raw.revise.memo))) return false; }
     else if(ui.cat === 'all'){ if(v === 'hide') return false; }
     if(ui.rv !== 'all' && (ui.cat === 'like' || ui.cat === 'mismatch' || ui.cat === 'all')){
       if(ui.rv === 'unrev' && rv) return false;
@@ -846,6 +1082,7 @@ var SVG_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a
 var SVG_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 var SVG_EYE_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 var SVG_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+var SVG_PENCIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 
 function evalBadgeHTML(e){
   if(!e) return '';
@@ -857,21 +1094,25 @@ function evalBadgeHTML(e){
 function cardHTML(it, W){
   var e = evOf(it.id);
   var v = e ? normVal(e.v || '') : '';
-  var rv = isReviewed(it.id);
+  var rvd = isReviewed(it.id);
+  var rev = reviseOf(it.id);
+  var revTxt = rev ? rvSummary(rev) : '';
   var badges = '';
   if(evalBadgeHTML(e)) badges += evalBadgeHTML(e);
-  if(rv) badges += '<span class="sttag done">확인</span>';
+  if(rvd) badges += '<span class="sttag done">확인</span>';
+  if(rev) badges += '<span class="sttag ev-revise">✎ 수정</span>';
   var tagHtml = (it.tags||[]).map(function(t){
     return '<span class="tag">#'+esc(t)+'</span>';
   }).join('');
   var score = Math.round(recScore(it, W));
   var evRow = ''
     + '<button type="button" class="ev like'+(v==='like'?' on':'')+'" data-eval="like" aria-pressed="'+(v==='like'?'true':'false')+'" aria-label="좋아요" title="좋아요">'+SVG_HEART+'</button>'
-    + '<button type="button" class="ev rev'+(rv?' on':'')+'" data-rev="1" aria-pressed="'+(rv?'true':'false')+'" aria-label="확인 완료" title="확인 완료">'+SVG_CHECK+'</button>'
+    + '<button type="button" class="ev rev'+(rvd?' on':'')+'" data-rev="1" aria-pressed="'+(rvd?'true':'false')+'" aria-label="확인 완료" title="확인 완료">'+SVG_CHECK+'</button>'
     + '<button type="button" class="ev hide'+(v==='hide'?' on':'')+'" data-eval="hide" aria-pressed="'+(v==='hide'?'true':'false')+'" aria-label="숨기기" title="숨기기">'+SVG_EYE_OFF+'</button>'
     + '<button type="button" class="ev mismatch'+(v==='mismatch'?' on':'')+'" data-eval="mismatch" aria-pressed="'+(v==='mismatch'?'true':'false')+'" title="방향 안 맞음 — 사유 선택"><span class="fx-long">방향 안 맞음</span><span class="fx-short">안 맞음</span></button>'
+    + '<button type="button" class="ev revise'+(rev?' on':'')+'" data-revise="1" aria-pressed="'+(rev?'true':'false')+'" aria-label="수정 요청" title="'+esc(rev ? '수정 요청 — ' + revTxt : '수정 요청 — 빠른 칩 · 자유 메모')+'">'+SVG_PENCIL+'<span class="fx-long">수정</span><span class="fx-short">수정 요청</span></button>'
     + '<button type="button" class="ev dl" data-dl="1" aria-label="PNG 저장" title="PNG 저장">'+SVG_DL+'</button>';
-  return '<article class="card" data-id="'+esc(it.id)+'">'
+  return '<article class="card'+(rev?' has-revise':'')+'" data-id="'+esc(it.id)+'">'
     + '<div class="shotwrap">'
     + '<figure class="shot" data-act="zoom" role="button" tabindex="0" aria-label="'+esc(no2(it.no)+' '+it.title+' — 크게 보기')+'">'
     +   '<img src="'+esc(it.img)+'" alt="'+esc(no2(it.no)+' '+it.title+' — 한국관광 원형 배지 '+STYLE_LABEL[it.style])+'" loading="lazy" decoding="async" width="720" height="720">'
@@ -882,6 +1123,7 @@ function cardHTML(it, W){
     + '<div class="meta">'
     +   '<div class="ctitle"><h3>'+esc(it.title)+'</h3>'+badges+'</div>'
     +   '<p class="csub">'+esc(it.region+' · '+STYLE_LABEL[it.style]+' · '+METHOD_SHORT[it.method])+'</p>'
+    +   (rev ? '<p class="revsum" title="'+esc('수정 요청 — ' + revTxt)+'">✎ '+esc(revTxt)+'</p>' : '')
     +   '<div class="evalrow">' + evRow + '</div>'
     +   '<details class="cinfo">'
     +     '<summary><span>설명 · 태그</span><span class="cn">추천 '+score+'</span></summary>'
@@ -910,6 +1152,7 @@ function renderCounts(list){
   if(ui.region !== 'all') t = ui.region + ' 배지';
   else if(ui.style !== 'all') t = STYLE_LABEL[ui.style] + ' 배지';
   else if(ui.method !== 'all') t = METHOD_LABEL[ui.method] + ' 배지';
+  else if(ui.cat === 'revise') t = '수정 요청 배지';
   $('gHeadTitle').textContent = t;
   syncSortUI();
 }
@@ -930,7 +1173,7 @@ function renderFilterChips(){
 }
 function renderEvalChips(){
   var c = evalCounts();
-  var defs = [ ['all','전체',c.all], ['unrev','미확인',c.unrev], ['done','확인 완료',c.done], ['like','좋아요',c.like], ['mismatch','방향 안 맞음',c.mismatch], ['hide','숨기기',c.hide] ];
+  var defs = [ ['all','전체',c.all], ['unrev','미확인',c.unrev], ['done','확인 완료',c.done], ['like','좋아요',c.like], ['mismatch','방향 안 맞음',c.mismatch], ['hide','숨기기',c.hide], ['revise','수정 요청',c.revise] ];
   $('evChips').innerHTML = '<span class="slead">상태</span>' + defs.map(function(d){
     return '<button type="button" class="chip'+(ui.cat===d[0]?' on':'')+'" data-ev="'+d[0]+'" aria-pressed="'+(ui.cat===d[0]?'true':'false')+'">'+esc(d[1])+'<span class="n">'+d[2]+'</span></button>';
   }).join('');
@@ -946,9 +1189,10 @@ function renderEvalChips(){
       return '<button type="button" class="chip'+(ui.rv===d[0]?' on':'')+'" data-rv="'+d[0]+'" aria-pressed="'+(ui.rv===d[0]?'true':'false')+'">'+esc(d[1])+'<span class="n">'+d[2]+'</span></button>';
     }).join('');
   } else { rvRow.hidden = true; rvRow.innerHTML = ''; }
-  $('evalMini').textContent = (c.total || c.reviewed)
-    ? ('평가 ' + c.total + '건 · 좋아요 ' + c.like + ' · 숨기기 ' + c.hide + ' · 방향 안 맞음 ' + c.mismatch + ' · 확인 완료 ' + c.done)
+  $('evalMini').textContent = (c.total || c.reviewed || c.revise)
+    ? ('평가 ' + c.total + '건 · 좋아요 ' + c.like + ' · 숨기기 ' + c.hide + ' · 방향 안 맞음 ' + c.mismatch + ' · 확인 완료 ' + c.done + ' · 수정 요청 ' + c.revise)
     : '평가 0건 — 시장조사 기반 사전 가중치로 추천';
+  renderRevBar();
   if(ui.modalId) renderModalEval();
 }
 function renderCum(){
@@ -959,6 +1203,7 @@ function renderCum(){
   $('howtoList').innerHTML = [
     '이미지 클릭 = 크게 보기(라이트박스). 라이트박스에서 정원 가이드선·PNG 저장·SVG 저장(벡터 배지)이 가능합니다.',
     '카드의 ♥ 좋아요 · ✓ 확인 완료 · 눈-사선 숨기기 · 방향 안 맞음(사유 칩) · ↓ PNG 저장. 평가는 localStorage + dsync(폰·PC)로 합쳐집니다.',
+    '✎ 수정 = 수정 요청(빠른 칩 + 자유 메모). 좋아요·방향 안 맞음과 별개로 공존 저장되고, 「수정 요청 모아보기」에서 모든 요청을 AI 전달용 요청서(Markdown·JSON)로 복사·저장합니다.',
     '추천순은 좋아요(+1.0) · 숨기기(−0.5) · 방향 안 맞음(−1.2, 사유별 추가 감점)을 4축(스타일·모티프·제작방식·지역권)에 반영합니다.',
     '피클 AI 이미지 = images 도구로 생성한 1024 PNG를 배지 중심 1:1 크롭·720 WebP로 정규화. 피클 SVG = 1000×1000 벡터(금속 림·법랑 광택·아크 텍스트·리본 밴드).',
     '시장조사·트렌드·프롬프트 템플릿은 상단 「트렌드 · 프롬프트」 탭에 있습니다. 모든 출처는 2026-12-27 직접 확인한 URL만 수록.'
@@ -1009,7 +1254,7 @@ function openModal(id){
 }
 function closeModal(){
   $('modal').hidden = true; ui.modalId = null;
-  document.body.style.overflow = '';
+  lockBody();
   if(reasonPopId) closeReasonPop();
 }
 function modalIdx(){ return ui.modalList ? ui.modalList.indexOf(ui.modalId) : -1; }
@@ -1056,6 +1301,12 @@ function renderModalEval(){
   $('mRevBtn').classList.toggle('on', rv);
   $('mRevBtn').setAttribute('aria-pressed', rv ? 'true' : 'false');
   $('mRevBtn').textContent = rv ? '✓ 확인 완료됨' : '✓ 확인 완료';
+  var rvm = reviseOf(it.id);
+  $('mReviseBtn').classList.toggle('on', !!rvm);
+  $('mReviseBtn').setAttribute('aria-pressed', rvm ? 'true' : 'false');
+  $('mReviseBtn').textContent = rvm ? '✎ 수정 요청됨' : '✎ 수정 요청';
+  if(rvm){ $('mRevSum').hidden = false; $('mRevSum').textContent = '수정 요청 — ' + rvSummary(rvm); }
+  else { $('mRevSum').hidden = true; $('mRevSum').textContent = ''; }
   var cur = (e && v === 'mismatch') ? (e.r || '') : '';
   $('mReason').innerHTML = REASONS.map(function(r){
     return '<button type="button" class="chip'+(cur===r.code?' on':'')+'" data-reason="'+esc(r.code)+'" aria-pressed="'+(cur===r.code?'true':'false')+'">'+esc(r.label)+'</button>';
@@ -1081,6 +1332,263 @@ function openReasonPop(id, anchor){
   $('reasonClear').style.display = (e && e.v === 'mismatch') ? 'inline' : 'none';
 }
 function closeReasonPop(){ $('reasonPop').hidden = true; reasonPopId = null; }
+
+/* ───────── 수정 요청(revise) — 시트 · AI 전달 요청서 ───────── */
+function fmtKst(ms){
+  try{ return new Date(ms || Date.now()).toLocaleString('sv-SE', { timeZone:'Asia/Seoul' }).slice(0, 16); }
+  catch(e){ return ''; }
+}
+function rvSummary(rv){
+  var c = (rv.chips || []).join(' · '), m = (rv.memo || '').trim();
+  return c && m ? (c + ' — ' + m) : (c || m);
+}
+function reviseEntries(){
+  var out = [];
+  ITEMS.forEach(function(it){
+    var e = fb.items[it.id];
+    if(e && e.revise && (e.revise.chips.length || e.revise.memo)) out.push({ it: it, e: e, rv: e.revise });
+  });
+  out.sort(function(a, b){ return a.it.no - b.it.no; });
+  return out;
+}
+function rvEnInstr(rv){
+  var parts = (rv.chips || []).map(function(c){ return REVISE_EN[c] || ('apply: ' + c); });
+  var s = '';
+  if(parts.length) s += 'Apply only these revisions: ' + parts.join('; ') + '.';
+  if(rv.memo) s += (s ? ' ' : '') + 'User note (verbatim, Korean): "' + String(rv.memo).replace(/\s+/g, ' ').trim() + '".';
+  return s;
+}
+function rvV2Prompt(it, rv){
+  var instr = rvEnInstr(rv);
+  if(it.method === 'ai'){
+    var base = String(it.prompt || '').trim();
+    return base + '\n\nREVISION v2 — keep every other element of this prompt identical (same style DNA, rim metal, composition, palette unless asked). ' + instr + '\nOutput: 1024×1024 PNG → 배지 중심 1:1 크롭 → 720×720 WebP(q84) · 파일명 ai_' + no2(it.no) + '_v2.webp';
+  }
+  var fname = it.svg || it.img || ('svg/sb_' + no2(it.no) + '.svg');
+  return 'SVG 수정 지시 (v2) — 기존 ' + fname + ' 의 레이어·구도·림(r466)·아크 텍스트·리본 밴드는 유지하고 아래만 수정하라.\n' + instr + (it.note ? '\n기존 설계 메모: ' + it.note : '') + '\n출력: 1000×1000 인라인 SVG · 1:1 정원 · 같은 파일명 _v2. 새 인라인 SVG 전체 코드를 출력하라.';
+}
+function rvSingleText(it, rv){
+  var L = [];
+  L.push('[한국관광 원형 배지 v2 수정 요청 — #' + no2(it.no) + ' ' + it.title + ']');
+  L.push('지역: ' + it.region + ' · 스타일: ' + STYLE_LABEL[it.style] + ' · 제작: ' + METHOD_LABEL[it.method]);
+  L.push('기존 스타일·구도·장점은 유지하고, 아래 수정 요청만 반영해 v2를 재생성하라.');
+  L.push('수정 칩: ' + ((rv.chips || []).length ? rv.chips.join(' · ') : '(없음)'));
+  L.push('자유 메모: ' + (rv.memo || '(없음)'));
+  L.push('');
+  L.push('[v2 ' + (it.method === 'ai' ? '이미지 프롬프트' : 'SVG 수정 지시') + ']');
+  L.push(rvV2Prompt(it, rv));
+  return L.join('\n');
+}
+function rvItemMd(x, idx){
+  var it = x.it, rv = x.rv, e = x.e;
+  var L = [];
+  L.push('## ' + idx + '. #' + no2(it.no) + ' ' + it.title + ' — ' + it.region + ' · ' + STYLE_LABEL[it.style] + ' · ' + METHOD_LABEL[it.method]);
+  L.push('');
+  L.push('- **ID**: `' + it.id + '` · **번호** ' + it.no + ' · **모티프** ' + (MOTIF_LABEL[it.motif] || it.motif) + ' · **제작** ' + METHOD_LABEL[it.method] + ' (v1: `' + (it.method === 'ai' ? it.img : (it.svg || it.img)) + '`)');
+  L.push('- **설명**: ' + it.desc);
+  L.push('- **수정 칩**: ' + ((rv.chips || []).length ? rv.chips.join(' · ') : '(없음 — 자유 메모만)'));
+  L.push('- **자유 메모**: ' + (rv.memo || '(없음)'));
+  L.push('- **현재 평가**: ' + (EVAL_LABEL[normVal(e.v || '')] || '없음') + (e.reviewed ? ' · 확인 완료' : '') + ' · 요청 시각 ' + fmtKst(rv.at) + ' (KST)');
+  L.push('');
+  if(it.method === 'ai'){
+    L.push('**기존 프롬프트 원문 (v1)**');
+    L.push('```text');
+    L.push(String(it.prompt || '').trim());
+    L.push('```');
+  } else {
+    L.push('**기존 SVG 설계 메모 (v1)**');
+    L.push('```text');
+    L.push(String(it.note || '').trim());
+    L.push('```');
+  }
+  L.push('');
+  L.push('**v2 수정 프롬프트 (초안)**');
+  L.push('```text');
+  L.push(rvV2Prompt(it, rv));
+  L.push('```');
+  return L.join('\n');
+}
+function rvMarkdown(fmt){
+  var E = reviseEntries();
+  var L = [];
+  var ttl = fmt === 'gemini' ? '제미나이(지과장)에게 — 한국관광 원형 배지 v2 수정 요청서'
+          : fmt === 'muse' ? '뮤즈(뮤대리)에게 — 한국관광 원형 배지 v2 수정 요청서'
+          : fmt === 'pickle' ? '피클에게 — 한국관광 원형 배지 v2 수정 요청서'
+          : '한국관광 원형 배지 — 수정 요청서 (v2 재생성용)';
+  L.push('# ' + ttl);
+  L.push('');
+  L.push('- 생성: ' + fmtKst(Date.now()) + ' (KST) · 수정 요청 ' + E.length + '건');
+  L.push('- 저장: `dashboard_state` · app `korea-tour-badges` · key `feedback_v1` → `items[id].revise`');
+  L.push('- 대상: https://newrangx.github.io/korea-tour-badges/');
+  L.push('');
+  L.push('## 공통 지시문');
+  L.push('');
+  L.push(COMMON_INSTR);
+  L.push('');
+  if(fmt === 'common'){
+    L.push('### AI별 사용법');
+    L.push('- ' + AI_HOWTO.gemini);
+    L.push('- ' + AI_HOWTO.muse);
+    L.push('- ' + AI_HOWTO.pickle);
+  } else {
+    L.push('### 이 요청의 대상');
+    L.push('- ' + AI_HOWTO[fmt]);
+  }
+  L.push('');
+  L.push('---');
+  L.push('');
+  E.forEach(function(x, i){ L.push(rvItemMd(x, i + 1)); L.push(''); L.push('---'); L.push(''); });
+  if(!E.length) L.push('(수정 요청이 아직 없습니다.)');
+  return L.join('\n');
+}
+function buildReviseJson(){
+  var E = reviseEntries();
+  return {
+    app: 'korea-tour-badges',
+    type: 'revise-request',
+    schema: 1,
+    exportedAt: new Date().toISOString(),
+    source: {
+      repo: 'newrangx/newrangx.github.io', path: 'korea-tour-badges/', url: 'https://newrangx.github.io/korea-tour-badges/',
+      storage: "dashboard_state · app='korea-tour-badges' · key='feedback_v1' → items[id].revise"
+    },
+    count: E.length,
+    chipsVocab: REVISE_CHIPS.slice(),
+    commonInstruction: COMMON_INSTR,
+    aiHowto: AI_HOWTO,
+    requests: E.map(function(x){
+      var it = x.it, rv = x.rv;
+      return {
+        id: it.id, no: it.no, title: it.title, en: it.en,
+        region: it.region, styleKey: it.style, style: STYLE_LABEL[it.style], motif: MOTIF_LABEL[it.motif],
+        method: it.method, creator: it.creator, img: it.img, svg: it.svg || null, spec: it.spec,
+        revise: { chips: rv.chips.slice(), memo: rv.memo || '', at: rv.at, atISO: new Date(rv.at || Date.now()).toISOString() },
+        v2Instruction: rvEnInstr(rv),
+        v2Prompt: rvV2Prompt(it, rv),
+        originalPrompt: it.method === 'ai' ? (it.prompt || '') : null,
+        svgNote: it.method === 'svg' ? (it.note || '') : null,
+        feedback: { v: normVal(x.e.v || ''), reason: x.e.r || '', reviewed: !!x.e.reviewed }
+      };
+    })
+  };
+}
+function downloadText(name, text, mime){
+  var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+}
+function lockBody(){ document.body.style.overflow = (ui.modalId || ui.reviseId || ui.revOpen) ? 'hidden' : ''; }
+function renderRevBar(){
+  var E = reviseEntries(), n = E.length;
+  var bar = $('revBar'); if(!bar) return;
+  bar.hidden = !(n > 0 || ui.cat === 'revise');
+  $('revQCount').textContent = n;
+  $('revAllCount').textContent = n;
+  var q = $('revQuick');
+  q.classList.toggle('on', ui.cat === 'revise');
+  q.setAttribute('aria-pressed', ui.cat === 'revise' ? 'true' : 'false');
+  if(n){
+    var last = E.slice().sort(function(a, b){ return (b.rv.at || 0) - (a.rv.at || 0); })[0];
+    $('revBarSub').textContent = '최근 — #' + no2(last.it.no) + ' ' + last.it.title + ' · ' + rvSummary(last.rv);
+  } else {
+    $('revBarSub').textContent = '아직 수정 요청이 없습니다 — 카드의 ✎ 수정 버튼으로 남기세요.';
+  }
+  var tr = $('trendRev');
+  if(tr){
+    tr.hidden = !n;
+    tr.innerHTML = n ? ('<div class="revpanel"><div class="revpanel-t"><b>✎ 수정 요청 ' + n + '건</b><span>' + esc(E.map(function(x){ return '#' + no2(x.it.no) + ' ' + x.it.title; }).slice(0, 4).join(' · ')) + (n > 4 ? ' 외 ' + (n - 4) + '건' : '') + '</span></div><button type="button" class="btn sm primary revbar-cta" id="trendRevOpen">수정 요청 모아보기 (' + n + ') → AI 요청서 복사·저장</button></div>') : '';
+  }
+}
+
+/* 수정 요청 시트 */
+var revSel = [];
+var rsDrag = null;
+function renderRevChips(){
+  var all = REVISE_CHIPS.slice();
+  revSel.forEach(function(c){ if(all.indexOf(c) < 0) all.push(c); });
+  $('rsChips').innerHTML = all.map(function(c){
+    var on = revSel.indexOf(c) >= 0;
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-rchip="' + esc(c) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(c) + '</button>';
+  }).join('');
+}
+function openRevSheet(id){
+  var it = itemById[id]; if(!it) return;
+  ui.reviseId = id;
+  var rv = reviseOf(id);
+  revSel = rv ? rv.chips.slice() : [];
+  $('rsThumb').src = it.img; $('rsThumb').alt = it.title;
+  $('rsNo').textContent = '#' + no2(it.no) + ' · ' + it.id;
+  $('rsTitle').textContent = it.title;
+  $('rsSub').textContent = it.region + ' · ' + STYLE_LABEL[it.style] + ' · ' + METHOD_LABEL[it.method];
+  $('rsMemo').value = rv ? (rv.memo || '') : '';
+  renderRevChips();
+  $('rsDelete').textContent = rv ? '요청 삭제' : '취소';
+  $('rsDelete').classList.toggle('danger', !!rv);
+  $('rsHint').textContent = rv ? ('저장됨 — ' + fmtKst(rv.at) + ' (KST) · 좋아요·방향 안 맞음과 별개로 유지됩니다.') : '좋아요·방향 안 맞음과 별개로 저장됩니다 — 마음에 들지만 조금 고치고 싶을 때.';
+  $('revSheet').hidden = false;
+  document.body.style.overflow = 'hidden';
+  rsResetDrag();
+  try{ $('rsCard').focus({ preventScroll: true }); }catch(e){}
+}
+function revSheetValue(){
+  var chips = REVISE_CHIPS.filter(function(c){ return revSel.indexOf(c) >= 0; });
+  revSel.forEach(function(c){ if(chips.indexOf(c) < 0) chips.push(c); });
+  return { chips: chips, memo: ($('rsMemo').value || '').trim() };
+}
+function closeRevSheet(){ $('revSheet').hidden = true; ui.reviseId = null; rsResetDrag(); lockBody(); }
+function rsResetDrag(){ var c = $('rsCard'); if(c){ c.style.transform = ''; c.style.transition = ''; } rsDrag = null; }
+(function(){
+  var card = $('rsCard'); if(!card) return;
+  card.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1 || $('revSheet').hidden) return;
+    var tg = e.target;
+    if(tg && tg.closest && tg.closest('textarea, input, button, a')) return;
+    rsDrag = { y: e.touches[0].clientY, dy: 0 };
+    card.style.transition = 'none';
+  }, { passive: true });
+  card.addEventListener('touchmove', function(e){
+    if(!rsDrag || !e.touches.length) return;
+    var dy = e.touches[0].clientY - rsDrag.y;
+    if(dy < 0) dy = dy / 4;
+    rsDrag.dy = dy;
+    card.style.transform = 'translateY(' + Math.max(0, dy) + 'px)';
+  }, { passive: true });
+  function endDrag(){
+    if(!rsDrag) return;
+    var dy = rsDrag.dy; rsDrag = null;
+    card.style.transition = 'transform .16s ease';
+    card.style.transform = '';
+    if(dy > 90) closeRevSheet();
+  }
+  card.addEventListener('touchend', endDrag);
+  card.addEventListener('touchcancel', endDrag);
+})();
+
+/* AI 전달 요청서 모달 */
+var RV_FMT_LABEL = { common:'공통 요청서', gemini:'제미나이', muse:'뮤즈', pickle:'피클', json:'JSON' };
+function rvText(fmt){ return fmt === 'json' ? JSON.stringify(buildReviseJson(), null, 2) : rvMarkdown(fmt); }
+function renderRevModal(){
+  var E = reviseEntries();
+  $('rvSub').textContent = '수정 요청 ' + E.length + '건 · ' + E.map(function(x){ return '#' + no2(x.it.no); }).join(' ') + ' · ' + RV_FMT_LABEL[ui.revFmt];
+  var btns = document.querySelectorAll('#rvTabs [data-rvfmt]');
+  for(var i = 0; i < btns.length; i++){
+    var on = btns[i].getAttribute('data-rvfmt') === ui.revFmt;
+    btns[i].classList.toggle('on', on); btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  var txt = rvText(ui.revFmt);
+  $('rvPre').textContent = txt;
+  $('rvMeta').textContent = txt.length.toLocaleString() + '자 · ' + (ui.revFmt === 'json' ? 'JSON' : 'Markdown') + ' · ' + RV_FMT_LABEL[ui.revFmt];
+}
+function openRevModal(){
+  var E = reviseEntries();
+  if(!E.length){ toast('수정 요청이 없습니다 — 카드의 ✎ 수정으로 남기세요'); return; }
+  ui.revOpen = true; ui.revFmt = 'common';
+  $('revModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  renderRevModal();
+}
+function closeRevModal(){ ui.revOpen = false; $('revModal').hidden = true; lockBody(); }
 
 /* ───────── 트렌드 · 프롬프트 탭 ───────── */
 var STYLE_DNA = {
@@ -1222,20 +1730,20 @@ function copyPrompt(part){
 function exportFb(){
   var c = evalCounts();
   var out = { app:'korea-tour-badges', key:'feedback_v1', exportedAt:new Date().toISOString(),
-    labels:{ like:'좋아요', hide:'숨기기', mismatch:'방향 안 맞음', reviewed:'확인 완료' },
-    counts:{ unrev:c.unrev, done:c.done, like:c.like, mismatch:c.mismatch, hide:c.hide, evaluated:c.total },
+    labels:{ like:'좋아요', hide:'숨기기', mismatch:'방향 안 맞음', reviewed:'확인 완료', revise:'수정 요청' },
+    counts:{ unrev:c.unrev, done:c.done, like:c.like, mismatch:c.mismatch, hide:c.hide, evaluated:c.total, revise:c.revise },
     items:fb.items };
   var blob = new Blob([JSON.stringify(out, null, 1)], { type:'application/json' });
   var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = 'korea-tour-badges-feedback-2026-12-27.json';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
-  toast('평가 JSON 내보내기 — ' + c.total + '건 평가 · 확인 완료 ' + c.reviewed + '건');
+  toast('평가 JSON 내보내기 — ' + c.total + '건 평가 · 확인 완료 ' + c.reviewed + '건 · 수정 요청 ' + c.revise + '건');
 }
 function resetFb(){
   var c = evalCounts();
-  if(!c.total && !c.reviewed){ toast('지울 평가·확인이 없습니다'); return; }
-  if(!window.confirm('평가·확인 완료 기록을 모두 지웁니다. 계속할까요?')) return;
+  if(!c.total && !c.reviewed && !c.revise){ toast('지울 평가·확인이 없습니다'); return; }
+  if(!window.confirm('평가·확인 완료·수정 요청 기록을 모두 지웁니다. 계속할까요?')) return;
   fb.items = {}; saveFb(); pushFb(); renderEvalUI(); toast('평가 초기화 완료');
 }
 
@@ -1292,6 +1800,12 @@ document.addEventListener('click', function(ev){
     setReviewed(id2, !isReviewed(id2));
     return;
   }
+  if((el = t.closest('[data-revise]'))){
+    var card2b = el.closest('.card'); var id2b = card2b ? card2b.getAttribute('data-id') : ui.modalId;
+    if(!id2b) return;
+    openRevSheet(id2b);
+    return;
+  }
   if((el = t.closest('[data-dl]'))){ var card3 = el.closest('.card'); if(card3){ exportPNG(itemById[card3.getAttribute('data-id')]); } return; }
   if((el = t.closest('[data-act="zoom"]'))){ var card4 = el.closest('.card'); if(card4) openModal(card4.getAttribute('data-id')); return; }
   if((el = t.closest('[data-reason]'))){
@@ -1340,6 +1854,49 @@ document.addEventListener('click', function(ev){
   if(t.closest('#mPng')){ if(ui.modalId) exportPNG(itemById[ui.modalId]); return; }
   if(t.closest('#mCopyPrompt')){ var it = itemById[ui.modalId]; if(it) copyText(it.method === 'ai' ? it.prompt : it.note, '복사됨'); return; }
   if(t.closest('#reasonClear')){ return; }
+  if(t.closest('#revQuick')){ ui.cat = (ui.cat === 'revise' ? 'all' : 'revise'); ui.rv = 'all'; renderEvalUI(); return; }
+  if(t.closest('#revOpenAll') || t.closest('#trendRevOpen')){ openRevModal(); return; }
+  if(t.closest('#rsClose') || t.closest('[data-sheet-close]')){ closeRevSheet(); return; }
+  if((el = t.closest('[data-rchip]'))){
+    var rc = el.getAttribute('data-rchip'); var ri = revSel.indexOf(rc);
+    if(ri >= 0) revSel.splice(ri, 1); else revSel.push(rc);
+    renderRevChips(); return;
+  }
+  if(t.closest('#rsSave')){
+    var sid = ui.reviseId; if(!sid) return;
+    var sv = revSheetValue();
+    if(!sv.chips.length && !sv.memo){ toast('빠른 칩을 고르거나 자유 메모를 적어 주세요'); try{ $('rsMemo').focus(); }catch(e){} return; }
+    setRevise(sid, sv.chips, sv.memo);
+    closeRevSheet(); return;
+  }
+  if(t.closest('#rsDelete')){
+    var did = ui.reviseId; if(!did) return;
+    if(reviseOf(did)) clearRevise(did);
+    closeRevSheet(); return;
+  }
+  if(t.closest('#rsCopyOne')){
+    var cid = ui.reviseId; if(!cid) return;
+    var cit = itemById[cid], cv = revSheetValue();
+    if(!cv.chips.length && !cv.memo){ toast('빠른 칩을 고르거나 자유 메모를 적어 주세요'); return; }
+    copyText(rvSingleText(cit, cv), '수정 프롬프트 복사됨 — #' + no2(cit.no) + ' ' + cit.title); return;
+  }
+  if(t.id === 'revModal'){ closeRevModal(); return; }
+  if(t.closest('#rvClose')){ closeRevModal(); return; }
+  if((el = t.closest('[data-rvfmt]'))){ ui.revFmt = el.getAttribute('data-rvfmt'); renderRevModal(); $('rvPre').scrollTop = 0; return; }
+  if(t.closest('#rvCopy')){
+    copyText(rvText(ui.revFmt), RV_FMT_LABEL[ui.revFmt] + ' 복사됨 — 수정 요청 ' + reviseEntries().length + '건'); return;
+  }
+  if(t.closest('#rvDlMd')){
+    var dfmt = ui.revFmt === 'json' ? 'common' : ui.revFmt;
+    var ddate = fmtKst(Date.now()).slice(0, 10).replace(/-/g, '');
+    downloadText('korea-tour-badges-revise' + (dfmt === 'common' ? '' : '-' + dfmt) + '-' + ddate + '.md', rvMarkdown(dfmt), 'text/markdown;charset=utf-8');
+    toast('.md 다운로드 — ' + RV_FMT_LABEL[dfmt] + ' 요청서'); return;
+  }
+  if(t.closest('#rvDlJson')){
+    var jdate = fmtKst(Date.now()).slice(0, 10).replace(/-/g, '');
+    downloadText('korea-tour-badges-revise-' + jdate + '.json', JSON.stringify(buildReviseJson(), null, 2), 'application/json');
+    toast('JSON 내보내기 — 수정 요청 ' + reviseEntries().length + '건'); return;
+  }
   if(!t.closest('#reasonPop')) closeReasonPop();
   if(t.id === 'modal'){ closeModal(); return; }
 });
@@ -1359,7 +1916,18 @@ document.addEventListener('click', function(ev){
 $('sortSel').addEventListener('change', function(){ ui.sort = this.value; savePrefs(); renderGallery(); });
 $('q').addEventListener('input', function(){ ui.q = this.value; renderGallery(); renderCounts(sortedList(visibleList())); });
 document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape'){ if(!$('reasonPop').hidden){ closeReasonPop(); return; } if(ui.modalId){ closeModal(); return; } }
+  if(e.key === 'Escape'){
+    if(!$('revSheet').hidden){ closeRevSheet(); return; }
+    if(ui.revOpen){ closeRevModal(); return; }
+    if(!$('reasonPop').hidden){ closeReasonPop(); return; }
+    if(ui.modalId){ closeModal(); return; }
+    return;
+  }
+  if(ui.revOpen) return;
+  if(!$('revSheet').hidden){
+    if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ var sb = $('rsSave'); if(sb) sb.click(); }
+    return;
+  }
   if(!ui.modalId) return;
   var k = e.key;
   if(k === 'ArrowLeft'){ stepModal(-1); }
@@ -1368,6 +1936,7 @@ document.addEventListener('keydown', function(e){
   else if(k === 'h' || k === 'H'){ setEval(ui.modalId, 'hide'); }
   else if(k === 'x' || k === 'X'){ setEval(ui.modalId, 'mismatch', ''); renderModalEval(); }
   else if(k === 'c' || k === 'C'){ setReviewed(ui.modalId, !isReviewed(ui.modalId)); }
+  else if(k === 'r' || k === 'R'){ openRevSheet(ui.modalId); }
   else if(k === 'g' || k === 'G'){ ui.guide = !ui.guide; renderModal(); }
 });
 document.addEventListener('keydown', function(e){
