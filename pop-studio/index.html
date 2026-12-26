@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>POP 글씨 스튜디오 — 뉴랑 디자인</title>
-<meta name="description" content="연희김치 3D 손글씨 POP 스타일 DNA 프리셋으로 AI별 이미지 생성 프롬프트를 뽑는 POP 글씨 작업대 — 구도·배치 미리보기, 13회차 작업 내역, 단가·시장 벤치마킹 견적표, 스타일·출력 가이드">
+<meta name="description" content="연희김치 3D 손글씨 POP + 지과장 12스타일 + 해외 스타일 DNA 레퍼런스 보드(핀터레스트형) — 좋아요 취향 알고리즘으로 맞춤 POP 프롬프트 자동 조립, AI별 프롬프트, 구도·배치 미리보기, 13회차 작업 내역, 단가·시장 벤치마킹 견적표">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1319" media="(prefers-color-scheme: dark)">
@@ -23,7 +23,7 @@
         </span>
         <div class="brand-txt">
           <h1>POP 글씨 스튜디오</h1>
-          <p class="brand-sub">연희김치 확정 스타일 DNA 프리셋 기반 프롬프트 작업대</p>
+          <p class="brand-sub">연희김치 확정 DNA + 지과장 12스타일 + 국내·해외 레퍼런스 보드</p>
         </div>
       </div>
       <div class="top-actions">
@@ -34,7 +34,9 @@
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="화면 전환">
-      <button class="tab" role="tab" id="tabBtn-make" data-tab="make" aria-selected="true" aria-controls="tab-make">
+      <button class="tab" role="tab" id="tabBtn-refs" data-tab="refs" aria-selected="true" aria-controls="tab-refs">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 14.5 9 10l4 3.5 3-2.5 4.5 3.5"/><circle cx="9" cy="9" r="1.2"/></svg>레퍼런스 보드<span class="tab-new">NEW</span></button>
+      <button class="tab" role="tab" id="tabBtn-make" data-tab="make" aria-selected="false" aria-controls="tab-make">
         <svg viewBox="0 0 24 24"><path d="M4 20.5 8.6 8.2a1 1 0 0 1 1.9.1l1.7 5.4 2.6-2.8a1 1 0 0 1 1.7.4l2.9 9.2"/><path d="M3 20.5h18"/></svg>제작·프롬프트</button>
       <button class="tab" role="tab" id="tabBtn-history" data-tab="history" aria-selected="false" aria-controls="tab-history">
         <svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg>작업 회차 13</button>
@@ -67,13 +69,107 @@
     </div>
   </section>
 
+  <!-- ================= 0. 레퍼런스 보드 (v3 · 2026-12-27) ================= -->
+  <section class="panel panel-refs" id="tab-refs" role="tabpanel" aria-labelledby="tabBtn-refs">
+    <!-- 상단 컴팩트 바 -->
+    <div class="refs-head">
+      <div class="refs-head-txt">
+        <h2>POP 스타일 레퍼런스 보드</h2>
+        <p class="refs-count" id="refsCount">—</p>
+      </div>
+      <div class="refs-tools">
+        <label class="refs-sort"><span>정렬</span>
+          <select id="refSort" aria-label="레퍼런스 정렬">
+            <option value="recommend">추천순</option>
+            <option value="liked">♥ 좋아요순</option>
+            <option value="latest">최신순</option>
+            <option value="region">지역별</option>
+            <option value="style">스타일별</option>
+            <option value="random">랜덤</option>
+          </select>
+        </label>
+        <label class="switch small refs-likeonly"><input type="checkbox" id="refLikeOnly"><span class="track"></span>♥ 좋아요만</label>
+        <button class="btn sm" id="tasteJump" type="button">♥ 취향 프롬프트 ↓</button>
+        <button class="btn sm" id="refsFoldBtn" type="button" aria-expanded="false" aria-controls="refsFold">안내·필터 ▾</button>
+      </div>
+    </div>
+
+    <!-- 국가/지역 필터 칩 (항상 노출 · 1줄) -->
+    <div class="refs-region-row" id="refsRegionChips" role="group" aria-label="국가·지역 필터"></div>
+
+    <!-- 접기 안내·필터·문구·인사이트 (기본 접힘) -->
+    <div class="refs-fold" id="refsFold" hidden>
+      <p class="refs-note" id="refsNote"></p>
+      <div class="refs-fold-grid">
+        <div class="rf-box">
+          <h3>스타일 필터</h3>
+          <div class="rf-row">
+            <select id="refStyleSel" aria-label="스타일 필터"><option value="all">전체 스타일</option></select>
+            <button class="btn sm ghost" id="refResetBtn" type="button">필터·좋아요 초기화</button>
+          </div>
+          <h3 class="rf-h3">문구 카테고리 TOP 10 <span class="thin">· 원클릭 빠른 채우기</span></h3>
+          <div class="chips" id="phraseCatChips"></div>
+          <div class="phrase-fill" id="phraseFillRow"></div>
+        </div>
+        <div class="rf-box">
+          <h3>해외 POP 시장 인사이트 <span class="thin">· 출처 있는 사실만</span></h3>
+          <ul class="insight-list" id="insightList"></ul>
+          <p class="ai-note" id="uncollectedNote"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 핀터레스트형 마스너리 그리드 -->
+    <div class="ref-grid" id="refGrid"></div>
+    <p class="refs-copyline">※ 벤치마킹·스타일 학습 참고용 수집 이미지 — 원작 이미지의 판매·재배포 금지. 각 카드와 라이트박스에 원본 출처 링크를 표기합니다.</p>
+
+    <!-- 내 취향 맞춤 POP 프롬프트 -->
+    <section class="taste-box" id="tasteBox" aria-label="좋아요 기반 취향 맞춤 POP 프롬프트">
+      <div class="taste-top">
+        <div class="taste-ttl"><b>♥ 내 취향 맞춤 POP 프롬프트</b><span class="thin" id="tasteSummary">좋아요 0장 — 마음에 드는 카드의 ♥를 누르면 자동 조립됩니다</span></div>
+        <div class="taste-acts">
+          <button class="btn sm" id="tasteLangKo" type="button" data-lang="ko" aria-pressed="true">한글</button>
+          <button class="btn sm" id="tasteLangEn" type="button" data-lang="en" aria-pressed="false">English</button>
+          <button class="btn sm primary" id="tasteCopy" type="button">취향 프롬프트 복사</button>
+          <button class="btn sm" id="tasteApply" type="button">제작 탭에 적용</button>
+        </div>
+      </div>
+      <div class="taste-main">
+        <div class="taste-pv"><canvas id="tasteCanvas" width="1120" height="792" aria-label="취향 기반 구도 미리보기 (배치 참고용)"></canvas></div>
+        <div class="taste-side">
+          <div class="taste-weights" id="tasteWeights"></div>
+          <textarea id="tasteOut" class="prompt-box taste-out" readonly spellcheck="false" aria-label="취향 맞춤 POP 프롬프트"></textarea>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 지과장 12스타일 + 뮤대리 레시피 6 + 해외 스타일 DNA -->
+    <section class="block style-lib" id="styleLib">
+      <div class="bhead">
+        <h2><svg viewBox="0 0 24 24"><path d="m12 3 2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>지과장 12스타일 라이브러리</h2>
+        <span class="bhint">원클릭 프리셋 전환 · 9항목 DNA + 한·영 템플릿</span>
+      </div>
+      <div class="style-grid" id="styleGrid"></div>
+      <div class="style-detail" id="styleDetail" hidden></div>
+
+      <h3 class="subhead">뮤대리 스타일 레시피 6개 <span class="thin">· 원클릭 프리셋</span></h3>
+      <div class="recipe-grid" id="recipeGrid"></div>
+
+      <h3 class="subhead">해외 스타일 DNA 4종 <span class="thin">· 해외 레퍼런스에서 뽑은 프롬프트·Canvas 스타일</span></h3>
+      <div class="recipe-grid" id="globalStyleGrid"></div>
+    </section>
+  </section>
+
   <!-- ================= 1. 제작 · 프롬프트 작업대 ================= -->
-  <section class="panel" id="tab-make" role="tabpanel" aria-labelledby="tabBtn-make">
+  <section class="panel" id="tab-make" role="tabpanel" aria-labelledby="tabBtn-make" hidden>
     <p class="lead-line" id="makeLead">
       원하는 문구만 바꾸면 <b>'연희김치' 3D 손글씨 POP 스타일</b> 그대로 AI별 이미지 생성 프롬프트를 뽑아 주는 작업대 ·
       <b>스타일 DNA 프리셋 기반 프롬프트 생성</b>
       <span class="lead-thin">정적 페이지라 이미지 생성은 AI 앱이나 내 Gemini API 키(BYOK)로 합니다</span>
     </p>
+
+    <div class="applied-bar" id="refAppliedBar" hidden></div>
 
     <div class="make-grid">
       <div class="make-col">
@@ -137,6 +233,11 @@
               <input type="text" id="iconInput" placeholder="직접 입력 (예: 마늘, 참기름병)" aria-label="소재 아이콘 직접 입력">
               <button class="btn sm" id="iconAdd" type="button">추가</button>
             </div>
+          </div>
+          <div class="field phrase-quick" id="phraseQuickMake">
+            <span class="field-label">문구 카테고리 TOP 10 빠른 채우기 <span class="thin">(뮤대리 2026-12-26)</span></span>
+            <div class="chips" id="phraseCatChipsMake"></div>
+            <div class="phrase-fill" id="phraseFillRowMake"></div>
           </div>
         </section>
 
@@ -529,7 +630,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="printSheet" aria-hidden="true"></div>
 
+<script src="dsync.js"></script>
 <script src="data.js"></script>
+<script src="refs.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

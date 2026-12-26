@@ -8,11 +8,13 @@
 (function () {
   'use strict';
   var D = window.POP_DATA;
+  var R = window.POP_REFS || null;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var LS = {
     theme: 'popStudio.theme', builder: 'popStudio.builder', rounds: 'popStudio.rounds',
-    quote: 'popStudio.quote', view: 'popStudio.roundView', genKey: 'popStudio.geminiKey'
+    quote: 'popStudio.quote', view: 'popStudio.roundView', genKey: 'popStudio.geminiKey',
+    refs: 'popStudio.refs'
   };
   var PRS_KEY = 'prs-gemini-key'; // 프롬프트 분석 스튜디오(prompt-reverse-studio)가 쓰는 키 — 읽기 전용으로만 본다
 
@@ -64,13 +66,19 @@
 
   /* ---------- 탭 전환 ---------- */
   function setTab(name) {
+    var tabs = ['refs', 'make', 'history', 'quote', 'guide'];
+    if (tabs.indexOf(name) < 0) name = 'refs';
     $$('.tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === name;
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    ['make', 'history', 'quote', 'guide'].forEach(function (n) {
-      $('#tab-' + n).hidden = n !== name;
+    tabs.forEach(function (n) {
+      var el = $('#tab-' + n); if (el) el.hidden = n !== name;
     });
+    var kpi = $('#kpiStrip'); if (kpi) kpi.hidden = name === 'refs';
+    state.tab = name;
+    if (name === 'refs' && typeof renderRefs === 'function') renderRefs();
+    if (name === 'make' && typeof renderAppliedRef === 'function') { renderAppliedRef(); renderPrompt(); renderLive(); }
     window.scrollTo(0, 0);
   }
   $$('.tab').forEach(function (b) {
@@ -80,7 +88,8 @@
   /* ---------- 상태 ---------- */
   var DEFAULT_BUILDER = {
     preset: 'yeonhui', title: '연희김치 / 음식백화점', sub: '', badge: '',
-    icons: [], customIcons: [], bg: 'white', ratio: 'a4l', paletteId: '', sparkle: true, heart: true
+    icons: [], customIcons: [], bg: 'white', ratio: 'a4l', paletteId: '', sparkle: true, heart: true,
+    refPalette: null, refId: ''
   };
   var state = {
     builder: (function () {
@@ -90,6 +99,8 @@
       if (!s.title && s.phrase) b.title = s.phrase; // v1 저장값 이전
       if (!Array.isArray(b.icons)) b.icons = [];
       if (!Array.isArray(b.customIcons)) b.customIcons = [];
+      if (!b.refPalette || typeof b.refPalette !== 'object' || !b.refPalette.main) b.refPalette = null;
+      if (!b.refId) b.refId = '';
       return b;
     })(),
     ai: 'gemini',
@@ -99,7 +110,9 @@
     query: '',
     quote: null,
     dz: null,
-    draggedRow: null
+    draggedRow: null,
+    tab: 'refs',
+    phraseCat: 0
   };
   var AI_LABEL = { gemini: '제미나이', chatgpt: '챗GPT', muse: '뮤즈', pickle: '피클' };
   var AI_NOTE = {
@@ -110,8 +123,17 @@
   };
 
   function saveBuilder() { lsSet(LS.builder, state.builder); }
+  function allPresets() {
+    if (!R) return D.presets.slice();
+    return [].concat(D.presets || [], R.styles || [], R.recipes || [], R.globalStyles || []);
+  }
+  function presetById(id) {
+    var list = allPresets();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
   function curPreset() {
-    return D.presets.filter(function (p) { return p.id === state.builder.preset; })[0] || D.presets[0];
+    return presetById(state.builder.preset) || D.presets[0];
   }
   function curRatio() {
     return D.ratios.filter(function (r) { return r.id === state.builder.ratio; })[0] || D.ratios[0];
@@ -125,6 +147,9 @@
     if (state.builder.paletteId) {
       var p = D.palettes.filter(function (x) { return x.id === state.builder.paletteId; })[0];
       if (p) return { main: p.main, sub: p.sub, hi: p.hi, ink: p.ink || base.ink, ring: base.ring, badge: base.badge, bg: base.bg };
+    }
+    if (state.builder.refPalette) {
+      return { main: state.builder.refPalette.main, sub: state.builder.refPalette.sub, hi: state.builder.refPalette.hi || base.hi, ink: state.builder.refPalette.ink || base.ink, ring: state.builder.refPalette.ring || base.ring, bg: state.builder.refPalette.bg || base.bg, badge: state.builder.refPalette.badge || base.badge };
     }
     return base;
   }
@@ -179,18 +204,31 @@
     }).join('');
     renderPresetDetail();
   }
+  function presetSourceLabel(p) {
+    if ((D.presets || []).some(function (x) { return x.id === p.id; })) return '뮤대리 추천 레시피(v2)';
+    if (R && (R.styles || []).some(function (x) { return x.id === p.id; })) return '지과장 12스타일 라이브러리' + (p.no ? ' · ' + p.no + '번' : '');
+    if (R && (R.recipes || []).some(function (x) { return x.id === p.id; })) return '뮤대리 스타일 레시피 6개';
+    if (R && (R.globalStyles || []).some(function (x) { return x.id === p.id; })) return '해외 스타일 DNA';
+    return '';
+  }
   function renderPresetDetail() {
     var p = curPreset(); var box = $('#presetDetail');
-    if (p.confirmed) { box.hidden = true; box.innerHTML = ''; return; }
+    if (p.id === 'yeonhui') { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
-    box.innerHTML = '<div class="pd-head"><b>' + esc(p.name) + '</b><span class="tag">' + esc(p.badge) + '</span><span class="thin">실제 샘플 이미지 없음 — 참고용 프롬프트 레시피</span></div>' +
-      '<ul class="dna-list">' + p.dna.map(function (d) { return '<li><span class="dl-k">' + esc(d[0]) + '</span><span class="dl-v">' + esc(d[1]) + '</span></li>'; }).join('') + '</ul>';
+    var isLegacy = (D.presets || []).some(function (x) { return x.id === p.id; });
+    var src = presetSourceLabel(p);
+    var extra = '';
+    if (p.sample) extra = '<div class="pd-sample"><img src="' + esc(p.sample) + '" alt="' + esc(p.name) + ' 샘플" loading="lazy"><span class="thin">' + esc(p.sampleBy || '') + '</span></div>';
+    box.innerHTML = '<div class="pd-head"><b>' + esc(p.name) + '</b><span class="tag' + (p.confirmed ? ' confirmed' : ' rec') + '">' + esc(p.badge || '레시피') + '</span><span class="thin">' + esc(src) + (isLegacy ? ' · 참고용 프롬프트 레시피' : '') + '</span></div>' +
+      '<ul class="dna-list">' + p.dna.map(function (d) { return '<li><span class="dl-k">' + esc(d[0]) + '</span><span class="dl-v">' + esc(d[1]) + '</span></li>'; }).join('') + '</ul>' + extra;
   }
   $('#presetGrid').addEventListener('click', function (e) {
     var b = e.target.closest('[data-preset]'); if (!b) return;
     state.builder.preset = b.getAttribute('data-preset');
     state.builder.paletteId = '';
-    saveBuilder(); renderPresets(); renderPalettes(); onBuilderChange();
+    state.builder.refPalette = null;
+    state.builder.refId = '';
+    saveBuilder(); renderPresets(); renderPalettes(); renderAppliedRef(); onBuilderChange();
   });
 
   /* ---------- 소재 아이콘 칩 ---------- */
@@ -244,7 +282,11 @@
 
   /* ---------- 팔레트 ---------- */
   function renderPalettes() {
-    var items = [{ id: '', name: '프리셋 색 그대로', desc: '선택한 스타일 DNA의 주조색', main: curPreset().palette.main, sub: curPreset().palette.sub, hi: curPreset().palette.hi }].concat(D.palettes);
+    var basePal = curPreset().palette;
+    var rp = state.builder.refPalette;
+    var first = rp ? { id: '', name: '레퍼런스 색 (적용 카드)', desc: '레퍼런스에서 뽑은 주조·보조·배지색', main: rp.main, sub: rp.sub, hi: rp.hi || basePal.hi }
+                   : { id: '', name: '프리셋 색 그대로', desc: '선택한 스타일 DNA의 주조색', main: basePal.main, sub: basePal.sub, hi: basePal.hi };
+    var items = [first].concat(D.palettes);
     $('#paletteGrid').innerHTML = items.map(function (p) {
       var on = state.builder.paletteId === p.id;
       return '<button type="button" class="pal" data-pal="' + p.id + '" aria-pressed="' + on + '">' +
@@ -255,6 +297,7 @@
   $('#paletteGrid').addEventListener('click', function (e) {
     var b = e.target.closest('.pal'); if (!b) return;
     state.builder.paletteId = b.getAttribute('data-pal');
+    state.builder.refPalette = null;
     saveBuilder(); renderPalettes(); onBuilderChange();
   });
 
@@ -493,7 +536,7 @@
   }
 
   function drawCell(ctx, x, y, w, h, o) {
-    var pal = o.pal, b = state.builder;
+    var pal = o.pal, b = o.builder || state.builder;
     ctx.save();
     ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
     ctx.fillStyle = o.bgColor; ctx.fillRect(x, y, w, h);
@@ -530,27 +573,49 @@
       ctx.fillText('♥', margin * 1.1, areaTop + fs * 0.1); ctx.restore();
     }
 
-    // ── 메인 타이틀: 두꺼운 입체 그림자 + 흰 2중 외곽선 + 광택 점 ──
+    // ── 메인 타이틀: 스타일 fx(기울기·외곽선 겹 수·그림자·하이라이트) + 입체 그림자 + 2중 외곽선 ──
+    var fx = o.fx || {};
+    var olLayers = fx.ol == null ? 2 : fx.ol;
+    var shadowMul = fx.shadow == null ? 1 : fx.shadow;
+    var slantRad = (fx.slant || 0) * Math.PI / 180;
+    var hiMode = fx.hi || 'dot';
+    var shadowCol = fx.shadowCol || pal.ink;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT_STACK;
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     var lh = fs * 1.14;
     var blockH = lh * lines.length;
     var startCy = areaTop + areaH / 2 - blockH / 2 + lh / 2;
+    var midCy = areaTop + areaH / 2;
+    ctx.save();
+    ctx.translate(cx, midCy); ctx.rotate(-slantRad);
     lines.forEach(function (l, i) {
-      var cy = startCy + i * lh;
+      var cy = startCy + i * lh - midCy;
       var color = i === 0 ? pal.main : pal.sub;
-      var ext = Math.max(2, Math.round(fs * 0.075));
-      ctx.fillStyle = pal.ink;
-      for (var k = ext; k >= 1; k--) ctx.fillText(l, cx + k * 0.52, cy + k * 0.74);
-      ctx.strokeStyle = pal.ring; ctx.lineWidth = fs * 0.25; ctx.strokeText(l, cx, cy);
-      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = fs * 0.16; ctx.strokeText(l, cx, cy);
-      ctx.strokeStyle = pal.ink; ctx.lineWidth = fs * 0.065; ctx.strokeText(l, cx, cy);
-      ctx.fillStyle = color; ctx.fillText(l, cx, cy);
+      if (shadowMul > 0) {
+        var ext = Math.max(1, Math.round(fs * 0.075 * shadowMul));
+        ctx.fillStyle = shadowCol;
+        for (var k = ext; k >= 1; k--) ctx.fillText(l, k * 0.52, cy + k * 0.74);
+      }
+      if (olLayers >= 2) { ctx.strokeStyle = pal.ring; ctx.lineWidth = fs * 0.25; ctx.strokeText(l, 0, cy); }
+      if (olLayers >= 1) {
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = fs * (olLayers >= 2 ? 0.16 : 0.2); ctx.strokeText(l, 0, cy);
+        ctx.strokeStyle = pal.ink; ctx.lineWidth = fs * (olLayers >= 2 ? 0.065 : 0.08); ctx.strokeText(l, 0, cy);
+      }
+      ctx.fillStyle = color; ctx.fillText(l, 0, cy);
       var tw = Math.min(ctx.measureText(l).width, w - margin * 2);
-      dot(ctx, cx - tw * 0.33, cy - fs * 0.26, fs * 0.05);
-      dot(ctx, cx - tw * 0.25, cy - fs * 0.31, fs * 0.03);
+      if (hiMode === 'dot') {
+        dot(ctx, -tw * 0.33, cy - fs * 0.26, fs * 0.05);
+        dot(ctx, -tw * 0.25, cy - fs * 0.31, fs * 0.03);
+      } else if (hiMode === 'bar') {
+        ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.9)';
+        rr(ctx, -tw * 0.40, cy - fs * 0.36, Math.max(10, tw * 0.22), Math.max(2, fs * 0.055), fs * 0.03); ctx.fill(); ctx.restore();
+      } else if (hiMode === 'line') {
+        ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = Math.max(1.5, fs * 0.03); ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-tw * 0.40, cy - fs * 0.33); ctx.lineTo(-tw * 0.40 + tw * 0.18, cy - fs * 0.33); ctx.stroke(); ctx.restore();
+      }
     });
+    ctx.restore();
 
     // ── 서브 문구 말풍선 ──
     if (hasSub) {
@@ -612,6 +677,7 @@
     ctx.fillRect(0, 0, W, H);
     var icons = iconsOf();
     var lines = getLines();
+    var fx = (preset && preset.fx) || null;
     if (ratio.id === 'board9') {
       var pad = W * 0.024, gap = W * 0.012;
       var cw = (W - pad * 2 - gap * 2) / 3, ch = (H - pad * 2 - gap * 2) / 3;
@@ -621,14 +687,14 @@
           var p2 = idx === 0 ? pal : paletteVariant(idx, preset);
           drawCell(ctx, pad + c * (cw + gap), pad + r * (ch + gap), cw, ch, {
             lines: lines, sub: b.sub, badge: b.badge, icons: icons.slice(0, 3),
-            pal: p2, bgColor: b.bg === 'white' ? '#FFFFFF' : p2.bg, cellBorder: '#D5DCE5'
+            pal: p2, bgColor: b.bg === 'white' ? '#FFFFFF' : p2.bg, cellBorder: '#D5DCE5', fx: fx
           });
         }
       }
     } else {
       drawCell(ctx, 0, 0, W, H, {
         lines: lines, sub: b.sub, badge: b.badge, icons: icons.slice(0, 3),
-        pal: pal, bgColor: b.bg === 'white' ? '#FFFFFF' : pal.bg
+        pal: pal, bgColor: b.bg === 'white' ? '#FFFFFF' : pal.bg, fx: fx
       });
     }
   }
@@ -656,6 +722,8 @@
   function onBuilderChange() {
     renderPrompt();
     renderLive();
+    if (typeof renderTaste === 'function') renderTaste();
+    if (typeof renderAppliedRef === 'function') renderAppliedRef();
   }
 
   /* ---------- 결과 이미지 드롭 / 인쇄 미리보기 ---------- */
@@ -1536,6 +1604,559 @@
   $('#crossPkgGrid').addEventListener('click', function (e) { applyPkgFromButton(e.target.closest('[data-pkg]')); });
 
   /* ============================================================
+     5. 레퍼런스 보드 (v3 · 2026-12-27)
+        국내 20 + 해외 18 레퍼런스 이미지 · 지과장 12스타일 · 뮤대리 레시피 6 · 해외 스타일 DNA 4
+        좋아요 취향 가중치 → 맞춤 POP 프롬프트 조립 + Canvas 미리보기
+        저장: localStorage(popStudio.refs) + dsync('pop-studio', key 'feedback_v1')
+     ============================================================ */
+  var REGIONS = [
+    { id: 'all', label: '전체' }, { id: 'kr', label: '한국' }, { id: 'jp', label: '일본' },
+    { id: 'us', label: '미국' }, { id: 'eu', label: '유럽' }, { id: 'tw', label: '대만·중화권' }
+  ];
+  var REGION_LABEL = { kr: '한국', jp: '일본', us: '미국', eu: '유럽', tw: '대만·중화권' };
+  var refsState = {
+    likes: {}, memos: {}, region: 'all', sort: 'recommend', likeOnly: false, style: 'all', tasteLang: 'ko', shuffle: null
+  };
+  var dsync = null;
+  try { if (window.DSync && !window.POP_DISABLE_SYNC) dsync = window.DSync.open('pop-studio'); } catch (e) { dsync = null; }
+
+  function loadRefsState() {
+    var s = lsGet(LS.refs, null);
+    if (s && typeof s === 'object') {
+      if (s.likes && typeof s.likes === 'object') refsState.likes = s.likes;
+      if (s.memos && typeof s.memos === 'object') refsState.memos = s.memos;
+      if (REGIONS.some(function (r) { return r.id === s.region; })) refsState.region = s.region;
+      if (['recommend', 'liked', 'latest', 'region', 'style', 'random'].indexOf(s.sort) >= 0) refsState.sort = s.sort;
+      refsState.likeOnly = !!s.likeOnly;
+      if (typeof s.style === 'string') refsState.style = s.style;
+      if (s.tasteLang === 'en' || s.tasteLang === 'ko') refsState.tasteLang = s.tasteLang;
+    }
+  }
+  function refsLocalSnapshot() {
+    return { likes: refsState.likes, memos: refsState.memos, region: refsState.region, sort: refsState.sort, likeOnly: refsState.likeOnly, style: refsState.style, tasteLang: refsState.tasteLang };
+  }
+  function saveRefsState(skipPush) {
+    lsSet(LS.refs, refsLocalSnapshot());
+    if (!skipPush && dsync && dsync.status() === 'on') {
+      try { dsync.put('feedback_v1', { likes: refsState.likes, memos: refsState.memos, updatedAt: Date.now() }); } catch (e) {}
+    }
+  }
+  function isLiked(id) { var e = refsState.likes[id]; return !!(e && e.v); }
+  function likedCount() { return (R && R.refs || []).filter(function (r) { return isLiked(r.id); }).length; }
+  function refById(id) { return (R && R.refs || []).filter(function (r) { return r.id === id; })[0] || null; }
+  function refStyleLabel(styleId) {
+    var p = presetById(styleId);
+    if (!p) return styleId;
+    if (p.no) return (p.no < 10 ? '0' : '') + p.no + ' ' + p.name;
+    return p.name;
+  }
+  function renderRefsCount() {
+    if (!R) return;
+    var el = $('#refsCount'); if (!el) return;
+    var total = R.refs.length;
+    var kr = R.refs.filter(function (r) { return r.region === 'kr'; }).length;
+    var gl = total - kr;
+    var parts = {}; R.refs.forEach(function (r) { if (r.region !== 'kr') parts[r.region] = (parts[r.region] || 0) + 1; });
+    var shown = refsFiltered().length;
+    el.textContent = '실제 레퍼런스 국내 ' + kr + '장 · 해외 ' + gl + '장(일본 ' + (parts.jp || 0) + ' · 미국 ' + (parts.us || 0) + ' · 유럽 ' + (parts.eu || 0) + ' · 대만·중화권 ' + (parts.tw || 0) + ') · 지과장 12스타일 · 뮤대리 레시피 6 · ♥ 좋아요 ' + likedCount() + '장 · 표시 ' + shown + '장';
+  }
+  function renderRegionChips() {
+    if (!R) return;
+    var counts = { all: R.refs.length };
+    R.refs.forEach(function (r) { counts[r.region] = (counts[r.region] || 0) + 1; });
+    $('#refsRegionChips').innerHTML = REGIONS.map(function (rg) {
+      var on = refsState.region === rg.id;
+      return '<button type="button" class="chip region-chip r-' + rg.id + '" data-region="' + rg.id + '" aria-pressed="' + on + '">' + esc(rg.label) + ' <span class="chip-n">' + (counts[rg.id] || 0) + '</span></button>';
+    }).join('');
+  }
+  function renderRefStyleOptions() {
+    var sel = $('#refStyleSel'); if (!sel || !R) return;
+    var seen = [];
+    R.refs.forEach(function (r) { if (seen.indexOf(r.styleId) < 0) seen.push(r.styleId); });
+    sel.innerHTML = '<option value="all">전체 스타일</option>' + seen.map(function (id) {
+      return '<option value="' + esc(id) + '">' + esc(refStyleLabel(id)) + '</option>';
+    }).join('');
+    sel.value = refsState.style;
+  }
+  function refsFiltered() {
+    if (!R) return [];
+    var list = R.refs.slice();
+    if (refsState.region !== 'all') list = list.filter(function (r) { return r.region === refsState.region; });
+    if (refsState.style !== 'all') list = list.filter(function (r) { return r.styleId === refsState.style; });
+    if (refsState.likeOnly) list = list.filter(function (r) { return isLiked(r.id); });
+    var sort = refsState.sort;
+    if (sort === 'liked') {
+      list.sort(function (a, b) { return (isLiked(b.id) ? 1 : 0) - (isLiked(a.id) ? 1 : 0); });
+    } else if (sort === 'latest') {
+      list.sort(function (a, b) { return String(b.added || '').localeCompare(String(a.added || '')); });
+    } else if (sort === 'region') {
+      var ord = { kr: 0, jp: 1, us: 2, eu: 3, tw: 4 };
+      list.sort(function (a, b) { return (ord[a.region] - ord[b.region]) || String(a.id).localeCompare(String(b.id)); });
+    } else if (sort === 'style') {
+      list.sort(function (a, b) { return String(a.styleId).localeCompare(String(b.styleId)) || String(a.id).localeCompare(String(b.id)); });
+    } else if (sort === 'random') {
+      if (!refsState.shuffle || refsState.shuffle.length !== list.length) {
+        var ids = list.map(function (r) { return r.id; });
+        for (var i = ids.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
+        refsState.shuffle = ids;
+      }
+      var pos = {}; refsState.shuffle.forEach(function (id, i) { pos[id] = i; });
+      list.sort(function (a, b) { return (pos[a.id] || 0) - (pos[b.id] || 0); });
+    }
+    return list;
+  }
+  function refCardHtml(r) {
+    var liked = isLiked(r.id);
+    var memo = (refsState.memos[r.id] && refsState.memos[r.id].text) || '';
+    var cap = r.title + ' · ' + r.source + ' · ' + (REGION_LABEL[r.region] || '') + ' · ' + r.srcUrl;
+    return '<article class="ref-card' + (liked ? ' is-liked' : '') + '" data-ref="' + esc(r.id) + '" data-region="' + esc(r.region) + '">' +
+      '<button type="button" class="ref-img" data-lb="' + esc(r.img) + '" data-cap="' + esc(cap) + '" aria-label="' + esc(r.title) + ' 크게 보기">' +
+        '<img src="' + esc(r.img) + '" alt="' + esc(r.title) + '" loading="lazy" decoding="async">' +
+        '<span class="ref-region-badge r-' + esc(r.region) + '">' + esc(REGION_LABEL[r.region] || '') + '</span>' +
+      '</button>' +
+      '<div class="ref-body">' +
+        '<span class="ref-style-tag">' + esc(refStyleLabel(r.styleId)) + '</span>' +
+        '<b class="ref-title">' + esc(r.title) + '</b>' +
+        '<p class="ref-note">' + esc(r.note) + '</p>' +
+        '<div class="ref-tags">' + (r.tags || []).map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join('') + '</div>' +
+        '<a class="ref-src" href="' + esc(r.srcUrl) + '" target="_blank" rel="noopener">' + esc(r.source) + ' ↗</a>' +
+        '<div class="ref-acts">' +
+          '<button type="button" class="ref-act like" data-ref-act="like" aria-pressed="' + liked + '">♥ 좋아요</button>' +
+          '<button type="button" class="ref-act" data-ref-act="memo" aria-expanded="false">✎ 메모' + (memo ? ' ✓' : '') + '</button>' +
+          '<button type="button" class="ref-act primary" data-ref-act="apply">스타일 적용하기</button>' +
+        '</div>' +
+        '<div class="ref-memo" hidden><textarea rows="2" data-memo-input="' + esc(r.id) + '" placeholder="이 레퍼런스 메모 (예: 가격 버스트 형태 참고)">' + esc(memo) + '</textarea></div>' +
+      '</div></article>';
+  }
+  function renderRefGrid() {
+    if (!R) return;
+    var list = refsFiltered();
+    var el = $('#refGrid'); if (!el) return;
+    el.innerHTML = list.length ? list.map(refCardHtml).join('') : '<div class="empty ref-empty">조건에 맞는 레퍼런스가 없습니다. 지역·스타일 필터를 바꾸거나 ♥ 좋아요를 눌러 보세요.</div>';
+  }
+  function renderRefs() {
+    if (!R) return;
+    renderRegionChips();
+    renderRefStyleOptions();
+    if ($('#refSort')) $('#refSort').value = refsState.sort;
+    if ($('#refLikeOnly')) $('#refLikeOnly').checked = refsState.likeOnly;
+    if ($('#refStyleSel')) $('#refStyleSel').value = refsState.style;
+    renderRefGrid();
+    renderRefsCount();
+    renderTaste();
+    renderPhraseQuick();
+  }
+
+  /* ---------- 좋아요 취향 가중치 → 맞춤 POP 프롬프트 ---------- */
+  function avgHex(liked, prop) {
+    var r = 0, g = 0, b = 0, n = 0;
+    liked.forEach(function (c) {
+      var h = String((c.palette && c.palette[prop]) || '').replace('#', '');
+      if (h.length === 6) { r += parseInt(h.slice(0, 2), 16); g += parseInt(h.slice(2, 4), 16); b += parseInt(h.slice(4, 6), 16); n++; }
+    });
+    if (!n) return '#888888';
+    return '#' + [Math.round(r / n), Math.round(g / n), Math.round(b / n)].map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').toUpperCase();
+  }
+  function computeTaste() {
+    if (!R) return null;
+    var liked = R.refs.filter(function (r) { return isLiked(r.id); });
+    if (!liked.length) return null;
+    var axes = R.axes;
+    var out = { n: liked.length, top: {}, weights: {}, styleCount: {}, palette: {}, liked: liked };
+    ['pen', 'outline', 'contrast', 'bg', 'density', 'tone'].forEach(function (ax) {
+      var counts = {};
+      liked.forEach(function (r) { var v = String(r.traits[ax]); counts[v] = (counts[v] || 0) + 1; });
+      var order = axes[ax].order;
+      var best = order.slice().sort(function (a, b) { return (counts[b] || 0) - (counts[a] || 0) || order.indexOf(a) - order.indexOf(b); })[0];
+      out.top[ax] = best;
+      out.weights[ax] = { counts: counts, top: best, label: axes[ax].names[best] || best, pct: Math.round((counts[best] || 0) / liked.length * 100) };
+    });
+    liked.forEach(function (r) { out.styleCount[r.styleId] = (out.styleCount[r.styleId] || 0) + 1; });
+    out.styleTop = Object.keys(out.styleCount).sort(function (a, b) { return out.styleCount[b] - out.styleCount[a]; });
+    out.palette.main = avgHex(liked, 'main'); out.palette.sub = avgHex(liked, 'sub'); out.palette.badge = avgHex(liked, 'badge');
+    out.palette.ink = (out.top.bg === 'dark') ? '#F8F4E3' : '#111111';
+    out.palette.hi = '#FFFFFF'; out.palette.ring = '#FFFFFF';
+    out.palette.bg = out.top.bg === 'dark' ? '#16231C' : out.top.bg === 'color' ? '#FFF6DA' : '#FFFFFF';
+    var ol = Number(out.top.outline);
+    out.fx = { slant: out.top.pen === 'square' ? -6 : 0, ol: ol, shadow: out.top.contrast === 'high' ? 0.9 : 0.4, hi: ol === 0 ? 'none' : (out.top.pen === 'square' ? 'bar' : 'dot'), shadowCol: '' };
+    out.basePreset = presetById(out.styleTop[0]) || curPreset();
+    out.dna = [
+      ['펜', axes.pen.promptKo[out.top.pen]], ['외곽선', axes.outline.promptKo[out.top.outline]],
+      ['채도', axes.contrast.promptKo[out.top.contrast]], ['배경', axes.bg.promptKo[out.top.bg]],
+      ['밀도', axes.density.promptKo[out.top.density]], ['업종', axes.tone.promptKo[out.top.tone]]
+    ];
+    return out;
+  }
+  function tasteLang() { return refsState.tasteLang === 'en' ? 'en' : 'ko'; }
+  function tastePromptKo(t) {
+    var A = R.axes; var lines = getLines(); var L = [];
+    L.push('[내 취향 맞춤 POP 글씨 프롬프트 — 좋아요 ' + t.n + '장 기준]');
+    L.push('· 문구: ' + (lines.length ? lines.join(' / ') : '(메인 타이틀 미입력)') + (state.builder.sub ? ' · 서브 "' + state.builder.sub + '"' : '') + (state.builder.badge ? ' · 뱃지 "' + state.builder.badge + '"' : ''));
+    L.push('');
+    L.push('■ 좋아요에서 뽑은 취향 가중치');
+    L.push('- 스타일: ' + t.styleTop.slice(0, 3).map(function (sid) { return refStyleLabel(sid) + ' (' + t.styleCount[sid] + '장)'; }).join(' · '));
+    L.push('- 글씨체: ' + A.pen.promptKo[t.top.pen] + ' (' + t.weights.pen.pct + '%)');
+    L.push('- 외곽선: ' + A.outline.promptKo[t.top.outline] + ' (' + t.weights.outline.pct + '%)');
+    L.push('- 채도·대비: ' + A.contrast.promptKo[t.top.contrast] + ' (' + t.weights.contrast.pct + '%)');
+    L.push('- 배경: ' + A.bg.promptKo[t.top.bg] + ' (' + t.weights.bg.pct + '%)');
+    L.push('- 장식 밀도: ' + A.density.promptKo[t.top.density] + ' (' + t.weights.density.pct + '%)');
+    L.push('- 업종 톤: ' + A.tone.promptKo[t.top.tone] + ' (' + t.weights.tone.pct + '%)');
+    L.push('- 색감: 주조 ' + t.palette.main + ' · 보조 ' + t.palette.sub + ' · 배지 ' + t.palette.badge);
+    L.push('');
+    L.push('■ 완성 지시 (A4 가로 297×210mm)');
+    L.push('위 취향 DNA대로 한국 POP 손글씨 이미지 1장을 만들어 줘. ' + A.pen.promptKo[t.top.pen] + ', ' + A.outline.promptKo[t.top.outline] + ', ' + A.contrast.promptKo[t.top.contrast] + ', ' + A.bg.promptKo[t.top.bg] + ', ' + A.density.promptKo[t.top.density] + ', ' + A.tone.promptKo[t.top.tone] + '.');
+    L.push('주조색 ' + t.palette.main + ', 보조색 ' + t.palette.sub + ', 배지색 ' + t.palette.badge + '. 흰 여백 15% 이상, 출력용 고해상도, 선명한 한글 정자.');
+    L.push('· 철자 잠금: ' + lockKo());
+    L.push('· 피할 것: ' + ((t.basePreset && t.basePreset.avoid) || 'watermark, blurry text, misspelled Hangul, cropped text'));
+    return L.join('\n');
+  }
+  function tastePromptEn(t) {
+    var A = R.axes; var lines = getLines(); var L = [];
+    L.push('[My Taste POP Lettering Prompt — from ' + t.n + ' likes]');
+    L.push('Text: ' + (lines.length ? lines.map(function (l) { return '"' + l + '"'; }).join(' / ') : '(title not set)') + (state.builder.sub ? ' ; sub "' + state.builder.sub + '"' : '') + (state.builder.badge ? ' ; badge "' + state.builder.badge + '"' : ''));
+    L.push('');
+    L.push('Style preferences (weighted by likes)');
+    L.push('- Preferred styles: ' + t.styleTop.slice(0, 3).map(function (sid) { return refStyleLabel(sid) + ' x' + t.styleCount[sid]; }).join(', '));
+    L.push('- Lettering: ' + A.pen.promptEn[t.top.pen] + ' (' + t.weights.pen.pct + '%)');
+    L.push('- Outline: ' + A.outline.promptEn[t.top.outline] + ' (' + t.weights.outline.pct + '%)');
+    L.push('- Contrast: ' + A.contrast.promptEn[t.top.contrast] + ' (' + t.weights.contrast.pct + '%)');
+    L.push('- Background: ' + A.bg.promptEn[t.top.bg] + ' (' + t.weights.bg.pct + '%)');
+    L.push('- Density: ' + A.density.promptEn[t.top.density] + ' (' + t.weights.density.pct + '%)');
+    L.push('- Tone: ' + A.tone.promptEn[t.top.tone] + ' (' + t.weights.tone.pct + '%)');
+    L.push('- Palette: main ' + t.palette.main + ', secondary ' + t.palette.sub + ', badge ' + t.palette.badge);
+    L.push('');
+    L.push('Instruction');
+    L.push('Create one Korean POP hand-lettering poster on A4 landscape (297x210mm), ' + A.pen.promptEn[t.top.pen] + ', ' + A.outline.promptEn[t.top.outline] + ', ' + A.contrast.promptEn[t.top.contrast] + ', ' + A.bg.promptEn[t.top.bg] + ', ' + A.density.promptEn[t.top.density] + ', ' + A.tone.promptEn[t.top.tone] + ', palette ' + t.palette.main + ' / ' + t.palette.sub + ' / ' + t.palette.badge + ', generous print margin, accurate Hangul spelling.');
+    L.push('Text lock: ' + lockEn());
+    L.push('Avoid: ' + ((t.basePreset && t.basePreset.avoid) || 'watermark, blurry text, misspelled Hangul, cropped text'));
+    return L.join('\n');
+  }
+  function drawTasteCanvas(t) {
+    var cv = $('#tasteCanvas'); if (!cv) return;
+    var ctx = cv.getContext('2d'); if (!ctx) return;
+    var W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    if (!t) {
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#D5DCE5'; ctx.lineWidth = 3; ctx.setLineDash([14, 12]); ctx.strokeRect(22, 22, W - 44, H - 44); ctx.setLineDash([]);
+      ctx.fillStyle = '#6B7688'; ctx.font = '700 38px ' + FONT_STACK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('♥ 좋아요를 누르면', W / 2, H / 2 - 32);
+      ctx.fillText('내 취향 POP 구도가 여기에 그려집니다', W / 2, H / 2 + 34);
+      return;
+    }
+    var lines = getLines(); if (!lines.length) lines = ['내 취향 POP'];
+    var icons = iconsOf().slice(0, 3);
+    var pal = t.palette;
+    var bgColor = t.top.bg === 'dark' ? pal.bg : t.top.bg === 'color' ? pal.bg : '#FFFFFF';
+    drawCell(ctx, 0, 0, W, H, {
+      lines: lines, sub: state.builder.sub || '', badge: state.builder.badge || '', icons: icons, pal: pal, bgColor: bgColor, fx: t.fx,
+      builder: { sparkle: t.top.density !== 'clean', heart: t.top.density !== 'clean' }
+    });
+  }
+  function renderTaste() {
+    if (!R || !$('#tasteOut')) return;
+    var t = computeTaste();
+    var ko = tasteLang() === 'ko';
+    $('#tasteLangKo').setAttribute('aria-pressed', ko ? 'true' : 'false');
+    $('#tasteLangEn').setAttribute('aria-pressed', ko ? 'false' : 'true');
+    var sum = $('#tasteSummary');
+    if (!t) {
+      sum.textContent = '좋아요 0장 — 마음에 드는 카드의 ♥를 누르면 자동 조립됩니다';
+      $('#tasteWeights').innerHTML = '<p class="tw-empty">좋아요를 누르면 글씨체·외곽선·채도·배경·밀도·업종 6축 가중치가 여기에 쌓입니다.</p>';
+      $('#tasteOut').value = '♥ 레퍼런스 카드에 좋아요를 누르면\n좋아요한 스타일·색감·외곽선·질감을 모아\n내 취향 맞춤 POP 프롬프트를 자동 조립합니다.\n\n(아직 좋아요 0장)';
+      drawTasteCanvas(null);
+      return;
+    }
+    sum.textContent = '♥ 좋아요 ' + t.n + '장 · ' + t.styleTop.slice(0, 3).map(function (sid) { return refStyleLabel(sid) + ' ' + t.styleCount[sid]; }).join(' · ');
+    var order = ['pen', 'outline', 'contrast', 'bg', 'density', 'tone'];
+    $('#tasteWeights').innerHTML = order.map(function (ax) {
+      var w = t.weights[ax];
+      return '<div class="tw-row"><span class="tw-k">' + esc(R.axes[ax].label) + '</span><span class="tw-v">' + esc(w.label) + '</span><span class="tw-bar"><i style="width:' + w.pct + '%"></i></span><span class="tw-p">' + w.pct + '%</span></div>';
+    }).join('') +
+      '<div class="tw-pal"><span>대표 색감</span>' + ['main', 'sub', 'badge'].map(function (k) { return '<i style="background:' + esc(t.palette[k]) + '"></i><code>' + esc(t.palette[k]) + '</code>'; }).join(' ') + '</div>';
+    $('#tasteOut').value = ko ? tastePromptKo(t) : tastePromptEn(t);
+    drawTasteCanvas(t);
+  }
+  function applyTasteToBuilder() {
+    var t = computeTaste();
+    if (!t) { showToast('먼저 레퍼런스 카드의 ♥ 좋아요를 눌러 주세요'); return; }
+    var base = t.basePreset || curPreset();
+    state.builder.preset = base.id;
+    state.builder.paletteId = '';
+    state.builder.refPalette = t.palette;
+    state.builder.refId = '';
+    state.builder.bg = t.top.bg === 'white' ? 'white' : 'color';
+    state.builder.sparkle = t.top.density !== 'clean';
+    state.builder.heart = t.top.density !== 'clean';
+    saveBuilder(); syncBuilderUi(); setTab('make');
+    showToast('좋아요 ' + t.n + '장 취향을 제작 탭에 적용했습니다');
+  }
+
+  /* ---------- 스타일 적용 / UI 동기화 ---------- */
+  function syncBuilderUi() {
+    var b = state.builder;
+    [['mainTitle', 'title'], ['subCopy', 'sub'], ['badgeText', 'badge']].forEach(function (pair) { var el = $('#' + pair[0]); if (el) el.value = b[pair[1]] || ''; });
+    if ($('#togSparkle')) $('#togSparkle').checked = !!b.sparkle;
+    if ($('#togHeart')) $('#togHeart').checked = !!b.heart;
+    renderPresets(); renderIcons(); renderBgSeg(); renderRatioSeg(); renderPalettes();
+    if (typeof renderStyleLib === 'function') renderStyleLib();
+    renderAppliedRef(); onBuilderChange();
+  }
+  function applyPresetById(id, goMake) {
+    var p = presetById(id); if (!p) return;
+    state.builder.preset = id;
+    state.builder.paletteId = '';
+    state.builder.refPalette = null;
+    state.builder.refId = '';
+    if (p.kind === 'global') state.builder.bg = (p.palette && p.palette.bg && p.palette.bg !== '#FFFFFF') ? 'color' : 'white';
+    else if (p.kind === 'muse') state.builder.bg = 'white';
+    saveBuilder(); syncBuilderUi();
+    if (goMake) setTab('make');
+    showToast('"' + p.name + '" 프리셋을 적용했습니다');
+  }
+  function applyRefToBuilder(ref) {
+    var p = presetById(ref.styleId) || curPreset();
+    state.builder.preset = p.id;
+    state.builder.paletteId = '';
+    state.builder.refPalette = ref.palette;
+    state.builder.refId = ref.id;
+    state.builder.bg = ref.traits.bg === 'white' ? 'white' : 'color';
+    state.builder.sparkle = ref.traits.density !== 'clean';
+    state.builder.heart = ref.traits.density === 'dense';
+    saveBuilder(); syncBuilderUi(); setTab('make');
+    showToast('"' + ref.title + '" 스타일을 제작 탭에 적용했습니다');
+  }
+  function renderAppliedRef() {
+    var bar = $('#refAppliedBar'); if (!bar) return;
+    var ref = (R && state.builder.refId) ? refById(state.builder.refId) : null;
+    if (!ref) { bar.hidden = true; bar.innerHTML = ''; return; }
+    bar.hidden = false;
+    bar.innerHTML = '<span class="ab-k">적용된 레퍼런스</span><b>' + esc(ref.title) + '</b><span class="thin">' + esc(ref.source) + ' · ' + esc(REGION_LABEL[ref.region] || '') + '</span><a class="rlink" href="' + esc(ref.srcUrl) + '" target="_blank" rel="noopener">원본 출처 ↗</a><button type="button" class="btn sm ghost" id="refClearBtn">적용 해제</button>';
+    var clr = $('#refClearBtn');
+    if (clr) clr.addEventListener('click', function () {
+      state.builder.refId = ''; state.builder.refPalette = null; saveBuilder(); renderAppliedRef(); renderPalettes(); onBuilderChange();
+      showToast('레퍼런스 적용을 해제했습니다');
+    });
+  }
+
+  /* ---------- 지과장 12스타일 · 뮤대리 레시피 6 · 해외 스타일 DNA 4 ---------- */
+  function renderStyleLib() {
+    if (!R) return;
+    var grid = $('#styleGrid'); if (!grid) return;
+    grid.innerHTML = (R.styles || []).map(function (st) {
+      var on = state.builder.preset === st.id;
+      return '<article class="style-card' + (on ? ' is-on' : '') + '" data-style="' + esc(st.id) + '">' +
+        '<button type="button" class="style-thumb" data-lb="' + esc(st.sample) + '" data-cap="' + esc(st.name + ' 스타일 샘플 · ' + (st.sampleBy || '')) + '" aria-label="' + esc(st.name) + ' 샘플 크게 보기"><img src="' + esc(st.sample) + '" alt="' + esc(st.name) + ' 스타일 샘플" loading="lazy"></button>' +
+        '<div class="style-body">' +
+          '<div class="sc-top"><span class="pc-no">' + (st.no < 10 ? '0' : '') + st.no + '</span><b>' + esc(st.name) + '</b>' + (st.confirmed ? '<span class="tag confirmed">확정 앵커</span>' : '<span class="tag">참고 레시피</span>') + '</div>' +
+          '<p class="sc-dna">' + esc(st.dnaShort) + '</p>' +
+          '<p class="sc-by">' + esc(st.sampleBy || '') + '</p>' +
+          '<div class="sc-acts"><button class="btn sm primary" type="button" data-style-apply="' + esc(st.id) + '">이 스타일로 제작</button><button class="btn sm" type="button" data-style-detail="' + esc(st.id) + '">9항목·템플릿 ▾</button></div>' +
+        '</div></article>';
+    }).join('');
+
+    var rg = $('#recipeGrid');
+    if (rg) rg.innerHTML = (R.recipes || []).map(function (rc) {
+      var on = state.builder.preset === rc.id;
+      var dots = ['main', 'sub', 'hi'].map(function (k) { return '<i style="background:' + esc((rc.palette && rc.palette[k]) || '#ccc') + '"></i>'; }).join('');
+      return '<article class="recipe-card' + (on ? ' is-on' : '') + '" data-recipe="' + esc(rc.id) + '">' +
+        '<div class="rc-top"><span class="pal-dots">' + dots + '</span><b>' + esc(rc.name) + '</b></div>' +
+        '<p class="sc-dna">' + esc(rc.dnaShort || '') + '</p>' +
+        '<button class="btn sm' + (on ? ' primary' : '') + '" type="button" data-recipe-apply="' + esc(rc.id) + '">이 레시피로 제작</button>' +
+      '</article>';
+    }).join('');
+
+    var gg = $('#globalStyleGrid');
+    if (gg) gg.innerHTML = (R.globalStyles || []).map(function (gs) {
+      var on = state.builder.preset === gs.id;
+      return '<article class="recipe-card global-card' + (on ? ' is-on' : '') + '" data-globalstyle="' + esc(gs.id) + '">' +
+        '<div class="gc-top"><button type="button" class="gc-thumb" data-lb="' + esc(gs.thumb) + '" data-cap="' + esc(gs.name + ' · 해외 레퍼런스') + '"><img src="' + esc(gs.thumb) + '" alt="' + esc(gs.name) + '" loading="lazy"></button>' +
+        '<div class="gc-txt"><span class="ref-region-badge r-' + esc(gs.region) + '">' + esc(REGION_LABEL[gs.region] || '') + '</span><b>' + esc(gs.name) + '</b></div></div>' +
+        '<p class="sc-dna">' + esc(gs.dnaShort) + '</p>' +
+        '<button class="btn sm' + (on ? ' primary' : '') + '" type="button" data-globalstyle-apply="' + esc(gs.id) + '">이 해외 스타일로 제작</button>' +
+      '</article>';
+    }).join('');
+  }
+  function renderStyleDetail(st) {
+    var box = $('#styleDetail'); if (!box) return;
+    if (!st) { box.hidden = true; box.innerHTML = ''; box.removeAttribute('data-sid'); return; }
+    var pal = st.palette || {};
+    var rows = [
+      ['업종·쓰임새', st.industry], ['글꼴 형태', st.glyph], ['외곽선', st.outline], ['입체 그림자', st.shadow],
+      ['하이라이트', st.highlight], ['추천 배색', st.paletteText], ['포인트 일러스트', st.icons], ['A4 구도 비율', st.layout]
+    ];
+    box.hidden = false; box.setAttribute('data-sid', st.id);
+    box.innerHTML = '<div class="sd-head"><span class="pc-no">' + (st.no < 10 ? '0' : '') + st.no + '</span><b>' + esc(st.name) + '</b><span class="thin">' + esc(st.sub || '') + '</span><button class="btn sm ghost" type="button" data-style-close>닫기</button></div>' +
+      '<div class="sd-grid">' +
+        '<div><ul class="sd-list">' + rows.filter(function (x) { return x[1]; }).map(function (x) { return '<li><span class="dl-k">' + esc(x[0]) + '</span><span class="dl-v">' + esc(x[1]) + '</span></li>'; }).join('') +
+        '<li><span class="dl-k">흔한 실패</span><span class="dl-v">' + (st.fails || []).map(function (f) { return '· ' + esc(f); }).join('<br>') + '</span></li></ul>' +
+        '<div class="sd-pal">' + ['main', 'sub', 'hi', 'ink', 'ring', 'bg', 'badge'].map(function (k) { return '<span class="sd-dot"><i style="background:' + esc(pal[k] || '#ccc') + '"></i>' + k + ' ' + esc(pal[k] || '') + '</span>'; }).join('') + '</div></div>' +
+        '<div><div class="sd-tpl"><div class="sd-tpl-head"><b>한글 템플릿</b><button class="btn sm" type="button" data-copy-tpl="ko" data-style-id="' + esc(st.id) + '">복사</button></div><pre>' + esc(st.tplKo || '') + '</pre></div>' +
+        '<div class="sd-tpl"><div class="sd-tpl-head"><b>English template</b><button class="btn sm" type="button" data-copy-tpl="en" data-style-id="' + esc(st.id) + '">Copy</button></div><pre>' + esc(st.tplEn || '') + '</pre></div></div>' +
+      '</div>';
+  }
+
+  /* ---------- 문구 카테고리 TOP 10 빠른 채우기 ---------- */
+  function renderPhraseQuick() {
+    if (!R || !R.phrases) return;
+    var cats = R.phrases; var cur = cats[state.phraseCat] || cats[0];
+    var chips = cats.map(function (c, i) {
+      return '<button type="button" class="chip" data-phrase-cat="' + i + '" aria-pressed="' + (i === state.phraseCat) + '">' + c.rank + '. ' + esc(c.name) + '</button>';
+    }).join('');
+    ['#phraseCatChips', '#phraseCatChipsMake'].forEach(function (sel) { var el = $(sel); if (el) el.innerHTML = chips; });
+    var fill = '<button type="button" class="pf-btn" data-fill-field="title" data-fill-val="' + esc(cur.phrases[0]) + '"><span class="pf-k">메인 타이틀</span><b>' + esc(cur.phrases[0]) + '</b></button>' +
+      '<button type="button" class="pf-btn" data-fill-field="sub" data-fill-val="' + esc(cur.phrases[1]) + '"><span class="pf-k">서브 문구</span><b>' + esc(cur.phrases[1]) + '</b></button>' +
+      '<button type="button" class="pf-btn" data-fill-field="badge" data-fill-val="' + esc(cur.phrases[2]) + '"><span class="pf-k">가격·뱃지</span><b>' + esc(cur.phrases[2]) + '</b></button>';
+    ['#phraseFillRow', '#phraseFillRowMake'].forEach(function (sel) { var el = $(sel); if (el) el.innerHTML = fill; });
+  }
+  function setBuilderField(field, val) {
+    state.builder[field] = val;
+    var map = { title: 'mainTitle', sub: 'subCopy', badge: 'badgeText' };
+    var el = $('#' + map[field]); if (el) el.value = val;
+    saveBuilder(); onBuilderChange();
+    showToast((field === 'title' ? '메인 타이틀' : field === 'sub' ? '서브 문구' : '가격·뱃지') + '에 "' + val + '" 넣었습니다');
+  }
+
+  /* ---------- 해외 POP 시장 인사이트 (출처 있는 사실만) ---------- */
+  function renderInsights() {
+    var el = $('#insightList'); if (!el || !R || !R.insights) return;
+    el.innerHTML = R.insights.map(function (it) {
+      var links = (it.urls || []).map(function (u, i) { return '<a class="rlink" href="' + esc(u) + '" target="_blank" rel="noopener">출처' + (i + 1) + ' ↗</a>'; }).join(' ');
+      return '<li><b>' + esc(it.label) + '</b> ' + esc(it.text) + (links ? ' <span class="ins-links">' + links + '</span>' : ' <span class="thin">(1~4번 출처에서 확인한 내용을 편집자가 요약한 해석)</span>') + '</li>';
+    }).join('');
+  }
+
+  /* ---------- 레퍼런스 보드 이벤트 ---------- */
+  if ($('#refsRegionChips')) {
+    $('#refsRegionChips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-region]'); if (!b) return;
+      refsState.region = b.getAttribute('data-region'); refsState.shuffle = null;
+      saveRefsState(true); renderRefs();
+    });
+  }
+  if ($('#refSort')) $('#refSort').addEventListener('change', function (e) { refsState.sort = e.target.value; refsState.shuffle = null; saveRefsState(true); renderRefGrid(); renderRefsCount(); });
+  if ($('#refLikeOnly')) $('#refLikeOnly').addEventListener('change', function (e) { refsState.likeOnly = e.target.checked; refsState.shuffle = null; saveRefsState(true); renderRefGrid(); renderRefsCount(); });
+  if ($('#refStyleSel')) $('#refStyleSel').addEventListener('change', function (e) { refsState.style = e.target.value; refsState.shuffle = null; saveRefsState(true); renderRefGrid(); renderRefsCount(); });
+  if ($('#refsFoldBtn')) $('#refsFoldBtn').addEventListener('click', function () {
+    var f = $('#refsFold'); f.hidden = !f.hidden;
+    this.setAttribute('aria-expanded', f.hidden ? 'false' : 'true');
+    this.textContent = f.hidden ? '안내·필터 ▾' : '안내·필터 ▴';
+  });
+  if ($('#refResetBtn')) $('#refResetBtn').addEventListener('click', function () {
+    refsState.region = 'all'; refsState.style = 'all'; refsState.likeOnly = false; refsState.sort = 'recommend'; refsState.likes = {}; refsState.shuffle = null;
+    saveRefsState(); renderRefs(); showToast('필터와 좋아요를 초기화했습니다');
+  });
+  if ($('#refGrid')) {
+    $('#refGrid').addEventListener('click', function (e) {
+      var lb = e.target.closest('[data-lb]');
+      if (lb) { openLightbox(lb.getAttribute('data-lb'), lb.getAttribute('data-cap')); return; }
+      var act = e.target.closest('[data-ref-act]'); if (!act) return;
+      var card = act.closest('.ref-card'); if (!card) return;
+      var id = card.getAttribute('data-ref'); var r = refById(id); if (!r) return;
+      var kind = act.getAttribute('data-ref-act');
+      if (kind === 'like') {
+        var now = !isLiked(id);
+        refsState.likes[id] = { v: now ? 1 : 0, t: Date.now() };
+        saveRefsState(); renderRefGrid(); renderRefsCount(); renderTaste();
+        showToast(now ? '♥ 좋아요 — 취향 가중치에 반영했습니다 (좋아요 ' + likedCount() + '장)' : '좋아요를 취소했습니다');
+      } else if (kind === 'memo') {
+        var box = card.querySelector('.ref-memo'); if (!box) return;
+        box.hidden = !box.hidden; act.setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
+        if (!box.hidden) { var ta = box.querySelector('textarea'); if (ta) { try { ta.focus(); } catch (er) {} } }
+      } else if (kind === 'apply') {
+        applyRefToBuilder(r);
+      }
+    });
+    $('#refGrid').addEventListener('input', function (e) {
+      var ta = e.target.closest('[data-memo-input]'); if (!ta) return;
+      var id = ta.getAttribute('data-memo-input'); var v = ta.value;
+      if (v) refsState.memos[id] = { text: v, t: Date.now() }; else delete refsState.memos[id];
+      saveRefsState(true);
+      var card = ta.closest('.ref-card'); var btn = card && card.querySelector('[data-ref-act="memo"]');
+      if (btn) btn.textContent = '✎ 메모' + (v ? ' ✓' : '');
+    });
+    $('#refGrid').addEventListener('change', function (e) { if (e.target.closest('[data-memo-input]')) saveRefsState(); });
+  }
+  if ($('#styleLib')) {
+    $('#styleLib').addEventListener('click', function (e) {
+      var lb = e.target.closest('[data-lb]');
+      if (lb) { openLightbox(lb.getAttribute('data-lb'), lb.getAttribute('data-cap')); return; }
+      var sa = e.target.closest('[data-style-apply]'); if (sa) { applyPresetById(sa.getAttribute('data-style-apply'), true); return; }
+      var sd = e.target.closest('[data-style-detail]');
+      if (sd) {
+        var sid = sd.getAttribute('data-style-detail');
+        var st = (R.styles || []).filter(function (x) { return x.id === sid; })[0];
+        var box = $('#styleDetail');
+        if (box && !box.hidden && box.getAttribute('data-sid') === sid) renderStyleDetail(null); else if (st) renderStyleDetail(st);
+        return;
+      }
+      if (e.target.closest('[data-style-close]')) { renderStyleDetail(null); return; }
+      var ra = e.target.closest('[data-recipe-apply]'); if (ra) { applyPresetById(ra.getAttribute('data-recipe-apply'), true); return; }
+      var ga = e.target.closest('[data-globalstyle-apply]'); if (ga) { applyPresetById(ga.getAttribute('data-globalstyle-apply'), true); return; }
+      var cp = e.target.closest('[data-copy-tpl]');
+      if (cp) {
+        var sid2 = cp.getAttribute('data-style-id');
+        var st2 = (R.styles || []).filter(function (x) { return x.id === sid2; })[0];
+        if (st2) { var isEn = cp.getAttribute('data-copy-tpl') === 'en'; copyText(isEn ? st2.tplEn : st2.tplKo, (isEn ? 'English' : '한글') + ' 템플릿을 복사했습니다'); }
+      }
+    });
+  }
+  if ($('#tasteJump')) $('#tasteJump').addEventListener('click', function () {
+    var tb = $('#tasteBox'); if (tb && tb.scrollIntoView) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  if ($('#tasteLangKo')) $('#tasteLangKo').addEventListener('click', function () { refsState.tasteLang = 'ko'; saveRefsState(true); renderTaste(); });
+  if ($('#tasteLangEn')) $('#tasteLangEn').addEventListener('click', function () { refsState.tasteLang = 'en'; saveRefsState(true); renderTaste(); });
+  if ($('#tasteCopy')) $('#tasteCopy').addEventListener('click', function () {
+    var t = computeTaste();
+    if (!t) { showToast('먼저 레퍼런스 카드의 ♥ 좋아요를 눌러 주세요'); return; }
+    copyText(tasteLang() === 'en' ? tastePromptEn(t) : tastePromptKo(t), '취향 맞춤 프롬프트를 복사했습니다');
+  });
+  if ($('#tasteApply')) $('#tasteApply').addEventListener('click', applyTasteToBuilder);
+
+  document.addEventListener('click', function (e) {
+    var pc = e.target.closest('[data-phrase-cat]');
+    if (pc) { state.phraseCat = Number(pc.getAttribute('data-phrase-cat')) || 0; renderPhraseQuick(); return; }
+    var pf = e.target.closest('[data-fill-field]');
+    if (pf) { setBuilderField(pf.getAttribute('data-fill-field'), pf.getAttribute('data-fill-val')); return; }
+  });
+
+  /* ---------- dsync (폰·PC 동기화, key 'feedback_v1') ---------- */
+  function applyRemoteRefs(v) {
+    if (!v || !dsync || !window.DSync) return;
+    refsState.likes = window.DSync.mergeFlags(refsState.likes, v.likes || {});
+    var memos = refsState.memos || {};
+    Object.keys(v.memos || {}).forEach(function (id) {
+      var a = memos[id], b = v.memos[id];
+      if (!a || (b && (Number(b.t) || 0) > (Number(a.t) || 0))) memos[id] = b;
+    });
+    refsState.memos = memos;
+    lsSet(LS.refs, refsLocalSnapshot());
+    if (state.tab === 'refs') { renderRefGrid(); renderRefsCount(); renderTaste(); }
+  }
+  function initRefsSync() {
+    if (!dsync) return;
+    try {
+      dsync.on(function (key, value) { if (key === 'feedback_v1') applyRemoteRefs(value); });
+      dsync.start().then(function (ok) {
+        if (!ok) return;
+        if (!dsync.value('feedback_v1')) saveRefsState();
+      });
+    } catch (e) {}
+  }
+  function initRefs() {
+    if (!R) return;
+    loadRefsState();
+    if ($('#refsNote')) $('#refsNote').textContent = (R.note || '') + ' 수집 ' + R.checkedOn + ' · 국내 ' + R.krCount + '장 · 해외 ' + R.globalCount + '장.';
+    if ($('#uncollectedNote')) $('#uncollectedNote').textContent = '미수집(솔직 표기): ' + (R.uncollected || []).map(function (u) { return u.src + ' — ' + u.reason; }).join(' / ');
+    renderInsights();
+    renderRefs();
+    renderStyleLib();
+    renderPhraseQuick();
+    renderAppliedRef();
+    initRefsSync();
+  }
+
+  /* ============================================================
      4. 라이트박스
      ============================================================ */
   function openLightbox(src, cap) {
@@ -1581,9 +2202,16 @@
   loadQuote(); renderQuote();
   renderBench();
   initByok();
+  initRefs();
+  var initialTab = (location.hash || '').replace('#', '');
+  setTab(['refs', 'make', 'history', 'quote', 'guide'].indexOf(initialTab) >= 0 ? initialTab : 'refs');
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', '');
+    if (['refs', 'make', 'history', 'quote', 'guide'].indexOf(h) >= 0) setTab(h);
+  });
 
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { renderLive(); }).catch(function () {});
+    document.fonts.ready.then(function () { renderLive(); renderTaste(); }).catch(function () {});
   }
   window.addEventListener('resize', function () { /* canvas CSS로 자동 축소 */ });
 })();
