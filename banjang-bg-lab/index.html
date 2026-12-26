@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>글반장 배경 이미지 — 문장 수집 2:3 배경 이미지 아카이브</title>
-<meta name="description" content="글반장 문장 수집 배경 이미지 아카이브 · 2:3(720×1080 WebP) 오리지널 배경 누적 갤러리 · 실사 35mm 필름 DNA · 좋아요·숨기기·방향 안 맞음 평가 · 확인 완료 · 선호 학습 알고리즘·개선 프롬프트 자동 생성">
+<meta name="description" content="글반장 문장 수집 배경 이미지 아카이브 · 2:3(720×1080 WebP) 오리지널 배경 누적 갤러리 · 실사 35mm 필름 DNA · 좋아요·숨기기·방향 안 맞음(복수 칩+메모) 평가 · 수정 요청(칩+메모) · 확인 완료 · 선호 학습 알고리즘 · 통합 AI 개선 요청서(좋아요·수정 요청·방향 안 맞음 3섹션) 생성">
 <meta property="og:title" content="글반장 배경 이미지">
-<meta property="og:description" content="글반장 문장 수집 2:3 배경 이미지 누적 아카이브 — 배치 A/B 필터, 3버튼 평가·확인 완료, 선호 학습 알고리즘, 프롬프트 비교 가이드">
+<meta property="og:description" content="글반장 문장 수집 2:3 배경 이미지 누적 아카이브 — 배치 A/B 필터, 3버튼 평가·수정 요청·확인 완료, 선호 학습 알고리즘, 통합 AI 개선 요청서, 프롬프트 비교 가이드">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
@@ -378,7 +378,6 @@ body.ovon .shot .gline{display:block}
 .ev[data-eval="mismatch"].on{background:var(--red-soft); border-color:var(--red); color:var(--red); font-weight:700}
 .ev.rev.on{background:var(--accent-strong); border-color:var(--accent-strong); color:var(--surface)}
 .ev.rev.on svg{stroke-width:2.6}
-@media (min-width:1340px) and (max-width:1679px){ .ev[data-eval="hide"] .hl{display:inline} }
 .tag.ev-like{background:var(--ok-soft); color:var(--ok)}
 .tag.ev-hide{background:var(--surface-3); color:var(--ink-2)}
 .tag.ev-mismatch{background:var(--red-soft); color:var(--red)}
@@ -607,6 +606,102 @@ body.ovon .shot .gline{display:block}
   .ghead .gsub{font-size:10.5px}
 }
 
+/* ── v6: 수정 요청 · 방향 안 맞음 피드백 시트 · AI 개선 요청서 ── */
+.ev.revis{flex:0 0 auto; padding:0 6px; gap:3px}
+.ev.revis .rl{display:inline}
+.ev.revis.on{background:var(--warn-soft); border-color:var(--warn); color:var(--warn); font-weight:700}
+.ev.revis.on svg{stroke-width:2.2}
+.card.has-rev{border-color:rgba(180,83,9,.42); box-shadow:inset 0 0 0 1px var(--warn-soft)}
+[data-theme="dark"] .card.has-rev{border-color:rgba(251,191,36,.4)}
+.card.has-mis{border-color:rgba(192,57,43,.36)}
+.evnote{display:flex; align-items:center; gap:5px; margin-top:5px; padding:4px 6px; border-radius:7px; background:var(--warn-soft); color:var(--ink-2); font-size:10.5px; line-height:1.4; min-width:0; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.evnote.mis{background:var(--red-soft)}
+.evnote .rvtag{flex:0 0 auto; font-size:10px; font-weight:800; color:var(--warn); letter-spacing:-.01em}
+.evnote.mis .rvtag{color:var(--red)}
+.evnote .rvch{flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600}
+.evnote .rvmemo{flex:1 1 40px; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink-3)}
+.mrevrow{display:flex; flex-wrap:wrap; gap:6px}
+.evnote.mnote{margin-top:6px}
+.revbar{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:6px 0 2px; padding:8px 10px; border:1px solid rgba(180,83,9,.35); background:var(--warn-soft); border-radius:10px; font-size:12.5px; color:var(--ink-2)}
+.revbar b{color:var(--ink); font-weight:800}
+.revbar .btn{flex:0 0 auto}
+.guardrail{display:flex; align-items:flex-start; gap:8px; margin:10px 0 0; padding:9px 11px; border-radius:10px; border:1px dashed var(--line-strong); background:var(--surface-2); font-size:11.5px; color:var(--ink-2); line-height:1.55}
+.guardrail.warn{border-color:rgba(180,83,9,.5); background:var(--warn-soft)}
+.guardrail b{color:var(--ink); font-weight:700}
+.guardrail .gbadge{flex:0 0 auto; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px; background:var(--surface); border:1px solid var(--line-strong); color:var(--warn); white-space:nowrap}
+.guardrail.ok .gbadge{color:var(--ok)}
+.sheet-back{position:fixed; inset:0; z-index:88; background:rgba(12,14,17,.62); display:flex; align-items:flex-end; justify-content:center; overscroll-behavior:contain}
+.sheet-card{width:min(560px,100%); max-height:92dvh; background:var(--surface); border:1px solid var(--line); border-radius:18px 18px 0 0; box-shadow:0 -12px 40px rgba(0,0,0,.3); display:flex; flex-direction:column; overflow:hidden; touch-action:none}
+.sheet-grab{flex:0 0 auto; width:42px; height:4px; border-radius:999px; background:var(--line-strong); margin:8px auto 2px}
+.sheet-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:6px 16px 10px}
+.sheet-head h3{margin:0; font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.35; word-break:keep-all}
+.sheet-sub{margin:3px 0 0; font-size:11.5px; color:var(--ink-3); line-height:1.5}
+.sheet-body{padding:0 16px 4px; overflow:auto; min-height:0}
+.sheet-label{margin:12px 0 6px; font-size:12px; font-weight:800; color:var(--ink-2); display:flex; align-items:baseline; gap:6px}
+.sheet-label span{font-size:11px; font-weight:600; color:var(--ink-3)}
+.qchips{display:flex; flex-wrap:wrap; gap:6px}
+.qchip{height:34px; padding:0 11px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); font-size:12.5px; font-weight:600; color:var(--ink-2); white-space:nowrap; -webkit-tap-highlight-color:transparent}
+.qchip.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong); font-weight:700}
+#misChipRow .qchip.on{background:var(--red-soft); border-color:var(--red); color:var(--red)}
+.sheet-memo{width:100%; min-height:88px; border:1px solid var(--line-strong); border-radius:10px; background:var(--surface); padding:9px 10px; font-size:13px; line-height:1.55; resize:vertical; outline:none}
+.sheet-memo:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.sheet-foot{flex:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:10px 16px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--surface-2)}
+.sheet-foot .spacer{flex:1 1 auto}
+.btn.danger{color:var(--red); border-color:rgba(192,57,43,.4)}
+.btn[disabled]{opacity:.45; cursor:default}
+.req-card{width:min(880px,100%); max-height:calc(100dvh - 28px); background:var(--surface); border-radius:16px; border:1px solid var(--line); box-shadow:0 18px 50px rgba(0,0,0,.35); display:flex; flex-direction:column; overflow:hidden; padding:14px 16px}
+.req-card .modal-head{margin-bottom:8px}
+.req-tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px}
+.req-tabs button{height:32px; padding:0 11px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); font-size:12px; font-weight:700; color:var(--ink-2); white-space:nowrap}
+.req-tabs button.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong)}
+.req-sub{margin:0 0 8px; font-size:11.5px; color:var(--ink-3); line-height:1.55}
+.req-pre{margin:0; flex:1 1 auto; min-height:180px; overflow:auto; padding:12px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; line-height:1.62; color:var(--ink-2); white-space:pre-wrap; word-break:break-word}
+.req-foot{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px}
+.req-foot .spacer{flex:1}
+@media (min-width:640px){
+  .sheet-back{align-items:center; padding:20px}
+  .sheet-card{border-radius:16px; max-height:min(88dvh, 760px)}
+}
+@media (min-width:761px) and (max-width:1120px), (min-width:1240px) and (max-width:1359px), (min-width:1680px){
+  .ev.revis{flex:0 0 26px; padding:0}
+  .ev.revis .rl{display:none}
+  .ev[data-eval="mismatch"]{font-size:10px; padding:0 3px; letter-spacing:-.05em}
+}
+@media (min-width:761px) and (max-width:959px){
+  .evalrow{gap:1px}
+  .ev.ic{flex-basis:24px}
+  .ev[data-eval="hide"]{flex:0 0 24px; padding:0}
+  .ev svg{width:12px; height:12px; flex-basis:12px}
+  .ev.revis{flex-basis:24px}
+}
+@media (max-width:760px){
+  .evalrow{gap:1px}
+  .ev.ic{flex-basis:20px}
+  .ev[data-eval="hide"]{flex:0 0 20px; padding:0}
+  .ev svg{width:11px; height:11px; flex-basis:11px}
+  .ev.revis{flex:0 0 auto; padding:0 2px; gap:1px}
+  .ev.revis svg{width:10px; height:10px; flex-basis:10px}
+  .ev.revis .rl{font-size:8.5px}
+  .ev[data-eval="mismatch"]{padding:0 1px; font-size:9px; letter-spacing:-.045em}
+  .req-card{max-height:calc(100dvh - 20px); padding:12px}
+  .req-pre{font-size:11px}
+  .sheet-head{padding:6px 13px 8px}
+  .sheet-body{padding:0 13px 4px}
+  .sheet-foot{padding:10px 13px calc(12px + env(safe-area-inset-bottom))}
+}
+@media (max-width:374px){
+  .evalrow{gap:0}
+  .ev.revis .rl{display:none}
+  .ev.revis{flex:0 0 20px; padding:0}
+  .ev[data-eval="mismatch"]{font-size:8.5px; letter-spacing:-.05em}
+}
+@media (max-width:340px){
+  .ev.ic{flex-basis:18px; padding:0}
+  .ev[data-eval="hide"]{flex:0 0 18px}
+  .ev.revis{flex-basis:18px}
+  .ev[data-eval="mismatch"]{font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -689,11 +784,15 @@ body.ovon .shot .gline{display:block}
         <div class="cumline" id="cumLine">불러오는 중…</div>
         <p class="infoeval" id="evalMini"></p>
         <p class="sortnote" id="sortNote"></p>
-        <p class="infohelp">카드 좌상단 <b>번호 · 제작 AI</b>(제미나이·뮤즈·피클) · 우상단 <b>차수</b> · 이미지 클릭 = 크게 보기 · 액션 <b>♥</b> 좋아요 · <b>✓</b> 확인 완료 · <b>눈사선</b> 숨기기 · <b>방향 안 맞음</b> · <b>↓</b> 원본 다운로드</p>
+        <p class="infohelp">카드 좌상단 <b>번호 · 제작 AI</b>(제미나이·뮤즈·피클) · 우상단 <b>차수</b> · 이미지 클릭 = 크게 보기 · 액션 <b>♥</b> 좋아요 · <b>✓</b> 확인 완료 · <b>눈사선</b> 숨기기 · <b>✎ 수정</b> 수정 요청 · <b>방향 안 맞음</b> 이유(복수 칩+메모) · <b>↓</b> 원본 다운로드</p>
       </div>
     </div>
 
     <section id="gallerySec">
+      <div class="revbar" id="revBar" hidden>
+        <span class="revbar-t" id="revBarT"><span aria-hidden="true">✏️</span> <b id="revBarN">0</b>건 수정 요청 모음</span>
+        <button type="button" id="revBarBtn" class="btn primary sm">수정 요청 모아보기 (0) → AI 요청서 복사·다운로드</button>
+      </div>
       <div class="ghead">
         <h2><span class="ic">◉</span><span id="gHeadTitle">신규 실사</span></h2>
         <span class="gsub" id="resCount"></span>
@@ -744,7 +843,7 @@ body.ovon .shot .gline{display:block}
       <div id="noteList" class="note-list"></div>
     </section>
 
-    <p class="foot-note">글반장 배경 이미지 v5 · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브<br>평가(좋아요·숨기기·방향 안 맞음)와 확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
+    <p class="foot-note">글반장 배경 이미지 v6 · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
   </section>
 
   <!-- ══════════ 알고리즘 · 프롬프트 탭 ══════════ -->
@@ -754,6 +853,7 @@ body.ovon .shot .gline{display:block}
       <span class="gsub">좋아요 +1.0 · 숨기기 −0.5 · 방향 불일치 −1.2 (+ 사유별 추가 감점 · 확인 완료는 가중치 제외)</span>
     </div>
     <div class="statgrid" id="algoStats"></div>
+    <div class="guardrail" id="algoGuard" hidden></div>
     <div class="barcols">
       <div><h3>강화 중 속성 TOP 3</h3><div id="algoUp" class="barlist"></div></div>
       <div><h3>감점 중 속성 TOP 3</h3><div id="algoDown" class="barlist"></div></div>
@@ -777,7 +877,8 @@ body.ovon .shot .gline{display:block}
       <pre id="pNeg" class="prompt-pre"></pre>
     </div>
     <div class="algo-acts">
-      <button type="button" id="copyAllPrompt" class="btn primary">개선 프롬프트 복사</button>
+      <button type="button" id="algoReqBtn" class="btn primary">✏️ 수정 요청 모아보기 (0) → AI 요청서</button>
+      <button type="button" id="copyAllPrompt" class="btn">개선 프롬프트 복사</button>
       <button type="button" id="exportFb" class="btn">평가 JSON 내보내기</button>
       <button type="button" id="resetFb" class="btn">평가 초기화</button>
     </div>
@@ -998,11 +1099,72 @@ body.ovon .shot .gline{display:block}
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<!-- 사유 선택 팝오버 -->
-<div id="reasonPop" class="reason-pop" hidden role="dialog" aria-label="방향 불일치 사유">
-  <h5>어디가 안 맞나요? <span>선택 안 해도 저장됨</span></h5>
-  <div class="rchips" id="reasonChips"></div>
-  <div class="rfoot"><small>사유는 학습 감점에 반영됩니다</small><button type="button" class="rclear" id="reasonClear">방향 불일치 해제</button></div>
+<!-- 방향 안 맞음 — 원치 않는 이미지·스타일 피드백 시트 -->
+<div id="misModal" class="sheet-back" hidden role="dialog" aria-modal="true" aria-label="방향 안 맞음 이유">
+  <div class="sheet-card" id="misSheet">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div><h3 id="misTitle">방향 안 맞음</h3><p class="sheet-sub" id="misMeta"></p></div>
+      <button type="button" id="misClose" class="icon-btn" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="sheet-label">원치 않는 이유 <span>여러 개 선택 가능 · 선택 안 해도 저장됩니다</span></p>
+      <div class="qchips" id="misChipRow" role="group" aria-label="방향 안 맞음 이유"></div>
+      <p class="sheet-label">자유 메모</p>
+      <textarea id="misMemo" class="sheet-memo" rows="3" maxlength="600" placeholder="예: 이런 어두운 정류장 느낌은 우울해 보여서 빼고 싶음"></textarea>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" id="misClear" class="btn sm danger">방향 안 맞음 해제</button>
+      <span class="spacer"></span>
+      <button type="button" id="misSave" class="btn primary">이유 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 수정 요청 시트 -->
+<div id="revModal" class="sheet-back" hidden role="dialog" aria-modal="true" aria-label="수정 요청">
+  <div class="sheet-card" id="revSheet">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div><h3 id="revTitle">수정 요청</h3><p class="sheet-sub" id="revMeta"></p></div>
+      <button type="button" id="revClose" class="icon-btn" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="sheet-label">빠른 선택 <span>여러 개 선택 가능</span></p>
+      <div class="qchips" id="revChipRow" role="group" aria-label="수정 요청 빠른 선택"></div>
+      <p class="sheet-label">자유 메모</p>
+      <textarea id="revMemo" class="sheet-memo" rows="3" maxlength="600" placeholder="예: 구도는 좋은데 상단 40% 하늘을 더 비우고 톤을 부드럽게"></textarea>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" id="revCopy" class="btn sm">이 이미지만 AI 수정 프롬프트 복사</button>
+      <span class="spacer"></span>
+      <button type="button" id="revDel" class="btn sm danger">요청 삭제</button>
+      <button type="button" id="revSave" class="btn primary">수정 요청 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI 개선 요청서 (통합 피드백) -->
+<div id="reqModal" class="modal" hidden role="dialog" aria-modal="true" aria-label="AI 개선 요청서">
+  <div class="req-card">
+    <div class="modal-head">
+      <h3 id="reqTitle">AI 개선 요청서 — 통합 피드백</h3>
+      <div class="mhead-r"><span id="reqCount" class="bcount"></span><button type="button" id="reqClose" class="icon-btn" aria-label="닫기">✕</button></div>
+    </div>
+    <div class="req-tabs" id="reqTabs" role="tablist" aria-label="요청서 섹션">
+      <button type="button" data-rmode="all" class="on">통합 3섹션</button>
+      <button type="button" data-rmode="like">✅ 좋아요 (유지·강화)</button>
+      <button type="button" data-rmode="revise">✏️ 수정 요청</button>
+      <button type="button" data-rmode="mismatch">🚫 방향 안 맞음</button>
+    </div>
+    <p class="req-sub" id="reqSum"></p>
+    <pre class="req-pre" id="reqMd"></pre>
+    <div class="req-foot">
+      <button type="button" id="reqCopy" class="btn primary">전체 복사</button>
+      <button type="button" id="reqDl" class="btn">.md 다운로드</button>
+      <button type="button" id="reqJson" class="btn">JSON 내보내기</button>
+    </div>
+  </div>
 </div>
 
 <!-- 확대 보기 -->
@@ -1039,8 +1201,10 @@ body.ovon .shot .gline{display:block}
           <button type="button" data-mev="hide">숨기기</button>
           <button type="button" data-mev="mismatch">방향 안 맞음</button>
         </div>
-        <div><button type="button" id="mRevBtn" class="revtoggle" aria-pressed="false" title="확인 완료 (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>확인 완료</button></div>
-        <div class="mreason" id="mReason" role="group" aria-label="방향 불일치 사유"></div>
+        <div class="mrevrow"><button type="button" id="mRevBtn" class="revtoggle" aria-pressed="false" title="확인 완료 (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>확인 완료</button><button type="button" id="mReviseBtn" class="revtoggle" aria-pressed="false" title="이 이미지 수정 요청 (칩+메모)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>수정 요청</button></div>
+        <div class="evnote rev mnote" id="mReviseNote" hidden data-open-revise="1" role="button" tabindex="0"></div>
+        <div class="mreason" id="mReason" role="group" aria-label="방향 안 맞음 이유 (복수 선택)"></div>
+        <div class="mmemo-row" style="justify-content:flex-start"><button type="button" id="mMisMore" class="btn sm" hidden>이유 · 메모 편집 시트 열기</button></div>
         <p class="mkeyhint" id="mEvalState"></p>
       </div>
       <div class="minfo-sec"><h4>태그</h4><div id="mTags"></div></div>
@@ -1111,6 +1275,46 @@ var SVG_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.6
 var SVG_EYE_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 var SVG_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 var SVG_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+var SVG_PENCIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+var REV_CHIPS = ['상단 여백 확보','톤 밝게','톤 어둡게','심플하게','인물 제거','인물 추가','색감 변경','선명하게','노이즈·잡티 제거','구도 변경','시간대 변경','계절감 변경'];
+var REV_CHIP_EN = {
+  '상단 여백 확보':'Open the upper 40% into a calm, low-detail atmospheric zone (sky, mist, deep shadow or soft wall) for the quote text; keep the subject in the lower 55%.',
+  '톤 밝게':'Lift exposure and mid-tone brightness so the top 35% reads clearly, keeping natural film tonality and color depth.',
+  '톤 어둡게':'Deepen shadows and lower exposure for a moody low-key tone; keep the top 35% clean enough for crisp white text.',
+  '심플하게':'Simplify: remove secondary objects and clutter; keep one clear subject and quiet negative space.',
+  '인물 제거':'Remove all people and silhouettes; keep the scene empty and quiet.',
+  '인물 추가':'Add one small, distant back-view or walking silhouette (Asian figure, face not visible) in the lower half.',
+  '색감 변경':'Regrade the color palette toward the latest confirmed film direction — deep natural color, no heavy beige tint or oversaturated look.',
+  '선명하게':'Add slight clarity and local contrast while keeping natural 35mm film grain.',
+  '노이즈·잡티 제거':'Remove noise, dust, spots and stray artifacts; keep texture natural.',
+  '구도 변경':'Reframe: subject lower (lower 50–55%), calmer horizon, simpler perspective.',
+  '시간대 변경':'Shift the time of day (e.g., dusk / blue hour / soft morning light) while keeping the same scene.',
+  '계절감 변경':'Shift the season (e.g., autumn reeds / bare winter branches / summer light) while keeping the same location.'
+};
+var MIS_CHIPS = [
+  { code:'too_dark', label:'너무 어두움/우울' },
+  { code:'too_bright', label:'너무 밝음/눈부심' },
+  { code:'ai_unnatural', label:'AI 티·부자연스러움' },
+  { code:'person_burden', label:'인물/뒷모습 부담' },
+  { code:'busy', label:'산만함·복잡함' },
+  { code:'text_space', label:'글자 자리 부족' },
+  { code:'color_tacky', label:'색감 과함/촌스러움' },
+  { code:'mood_off', label:'분위기 안 맞음' },
+  { code:'composition', label:'구도·화각 아쉬움' },
+  { code:'duplicate', label:'비슷한 장면 중복' }
+];
+var MIS_AVOID = {
+  too_dark: 'Overly dark, gloomy, depressive low-key scenes that feel heavy — keep low-key moods cinematic and wistful, not bleak',
+  too_bright: 'Blown-out, glaring high-key light that hurts readability — keep bright scenes soft and natural',
+  ai_unnatural: 'Visible AI look: illustration, pen/watercolor, plastic sheen, HDR gloss, unnatural anatomy',
+  person_burden: 'Large or too-close back-view figures that dominate the frame — keep figures small and distant',
+  busy: 'Cluttered, busy compositions with many competing objects, especially in the upper 40%',
+  text_space: 'Too little clean space in the upper 35–40% for quote text (clutter, window frames, hard diagonal shadows)',
+  color_tacky: 'Oversaturated, tacky or muddy color grading (heavy orange/teal, harsh filters)',
+  mood_off: 'Mood that does not match 글반장 — quiet, reflective, lived-in warmth',
+  composition: 'Awkward framing, cramped angle, tilted horizon or static centered shot',
+  duplicate: 'Near-duplicate scenes already covered in the archive — vary location, subject and time'
+};
 var PRIOR_K = 1.5;
 var PILLAR_SHORT = {
   '1_dusk_silhouette':'황혼·실루엣', '2_dark_interior':'어둠·야경', '3_nature_journey':'자연·여정',
@@ -1143,7 +1347,18 @@ var REASONS = [
   { code:'busy_top_readability', label:'상단 여백·가독성' },
   { code:'awkward_person_comp', label:'인물·구도 어색함' }
 ];
-function reasonLabel(code){ for(var i=0;i<REASONS.length;i++) if(REASONS[i].code===code) return REASONS[i].label; return code; }
+function reasonLabel(code){
+  for(var i=0;i<MIS_CHIPS.length;i++) if(MIS_CHIPS[i].code===code) return MIS_CHIPS[i].label;
+  for(var j=0;j<REASONS.length;j++) if(REASONS[j].code===code) return REASONS[j].label;
+  return code;
+}
+function misChipLabel(code){ return reasonLabel(code); }
+function avoidTextOfLabel(label){
+  var i;
+  for(i=0;i<MIS_CHIPS.length;i++) if(MIS_CHIPS[i].label===label){ var t = MIS_AVOID[MIS_CHIPS[i].code] || REASON_AVOID[MIS_CHIPS[i].code]; if(t) return t; }
+  for(i=0;i<REASONS.length;i++) if(REASONS[i].label===label) return REASON_AVOID[REASONS[i].code] || '';
+  return '';
+}
 
 var TEAM_DEFAULT = [
   {id:'pk-bg2', who:'피클', role:'본진·배포', av:'P', title:'2차 오리지널 12장 · 1080×1620 JPG · 드라이브 누적 · 태그·검색 갤러리', file:'피클_2차_11~22_*.jpg (12장)', link:DRIVE_FOLDER, linkLabel:'20 AI 에이전트 > 글반장_배경이미지', status:'반영 완료', reflected:'반영 완료', memo:'2026-12-25 · 스톡 키워드만 참고한 오리지널 · 상단 35% 저복잡 여백'},
@@ -1266,18 +1481,51 @@ if(DS){
    항목 = { v:'like'|'hide'|'mismatch'|'', r:'', at:ms, reviewed:bool, reviewedAt:ms }
    · v(평가)와 reviewed(확인 완료)는 독립 축. reviewed 가 없으면 false.
    · legacy skip 은 읽을 때 hide 로 자동 통합(normalizeFeedback). 새로 저장할 때는 hide 만 쓴다. */
+function normChips(arr){
+  if(!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  arr.forEach(function(x){ if(typeof x === 'string' && x && !seen[x]){ seen[x] = 1; out.push(x); } });
+  return out;
+}
+function normRevise(r){
+  if(!r || typeof r !== 'object') return null;
+  var chips = normChips(r.chips);
+  var memo = typeof r.memo === 'string' ? r.memo : '';
+  if(!chips.length && !memo.trim()) return null;
+  return { chips: chips, memo: memo, at: Number(r.at) || 0 };
+}
+/* 항목 = { v, r, at, reviewed, reviewedAt, revise:{chips,memo,at}, chips:[...], memo:'', mat:ms }
+   · v(평가) · reviewed(확인 완료) · revise(수정 요청) 는 서로 독립 축
+   · 방향 안 맞음(v='mismatch')의 이유: 기존 r(단일 호환) + chips[](복수) + memo + mat(이유 저장 시각)
+   · 기존 {v:'mismatch', r:'', at} (bg30·bg65) 는 그대로 읽힌다 (chips/memo 없음 → 사유 미선택) */
 function normItem(b){
   if(!b || typeof b !== 'object') return null;
   var v = normVal(b.v || '');
   var rv = b.reviewed === true;
-  return { v: v, r: v === 'mismatch' ? (b.r || '') : '', at: Number(b.at) || 0, reviewed: rv, reviewedAt: Number(b.reviewedAt) || 0 };
+  var out = { v: v, r: v === 'mismatch' ? (b.r || '') : '', at: Number(b.at) || 0, reviewed: rv, reviewedAt: Number(b.reviewedAt) || 0 };
+  if(v === 'mismatch'){
+    var mc = normChips(b.chips);
+    var mm = typeof b.memo === 'string' ? b.memo : '';
+    if(!mc.length && out.r) mc = [out.r];
+    if(mc.length) out.chips = mc;
+    if(mm.trim()) out.memo = mm;
+    if(mc.length && !out.r) out.r = mc[0];
+    var mat = Number(b.mat) || 0;
+    if(!mat && (mc.length || mm.trim())) mat = out.at;
+    if(mat) out.mat = mat;
+  }
+  var rvz = normRevise(b.revise);
+  if(rvz) out.revise = rvz;
+  return out;
 }
 function normalizeFeedback(o){
   var items = (o && o.items) || {}, changed = 0;
   Object.keys(items).forEach(function(id){
     var b = items[id], n = normItem(b);
-    if(!n || (!n.v && !n.reviewed)){ delete items[id]; changed++; return; }
-    if(b.v !== n.v || !('reviewed' in b) || (!!b.reviewed) !== n.reviewed || !('r' in b)) changed++;
+    if(!n || (!n.v && !n.reviewed && !n.revise)){ delete items[id]; changed++; return; }
+    var same = false;
+    try{ same = JSON.stringify(b) === JSON.stringify(n); }catch(e){}
+    if(!same) changed++;
     items[id] = n;
   });
   return changed;
@@ -1306,9 +1554,24 @@ function mergeFbItem(a, b){
   out.v = normVal(evSrc.v || '');
   out.r = out.v === 'mismatch' ? (evSrc.r || '') : '';
   out.at = evSrc === b ? bAt : aAt;
+  if(out.v === 'mismatch'){
+    var aM = Number(a.mat) || 0, bM = Number(b.mat) || 0;
+    if(!aM && ((a.chips && a.chips.length) || a.memo)) aM = aAt;
+    if(!bM && ((b.chips && b.chips.length) || b.memo)) bM = bAt;
+    var mSrc = (bM >= aM) ? b : a;
+    var mAt = Math.max(aM, bM);
+    if(mSrc.chips && mSrc.chips.length) out.chips = mSrc.chips.slice();
+    if(mSrc.memo) out.memo = mSrc.memo;
+    if(!out.r && out.chips && out.chips.length) out.r = out.chips[0];
+    if(mAt) out.mat = mAt;
+  }
   var aR = Number(a.reviewedAt) || 0, bR = Number(b.reviewedAt) || 0;
   var rvSrc = (bR >= aR) ? b : a;
   out.reviewed = !!rvSrc.reviewed; out.reviewedAt = rvSrc === b ? bR : aR;
+  var aRv = a.revise, bRv = b.revise, rvz = null;
+  if(aRv && bRv) rvz = ((Number(bRv.at) || 0) >= (Number(aRv.at) || 0)) ? bRv : aRv;
+  else rvz = bRv || aRv || null;
+  if(rvz) out.revise = rvz;
   if(!out.v) delete out.v;
   return out;
 }
@@ -1316,7 +1579,7 @@ function mergeFb(val){
   if(!val || typeof val !== 'object' || !val.items || typeof val.items !== 'object') return;
   Object.keys(val.items).forEach(function(id){
     var b = normItem(val.items[id]); if(!b) return;
-    if(!b.v && !b.reviewed) return;
+    if(!b.v && !b.reviewed && !b.revise) return;
     var a = fb.items[id];
     if(!a){ fb.items[id] = b; return; }
     fb.items[id] = mergeFbItem(a, b);
@@ -1336,20 +1599,30 @@ if(FDS){
 }
 function evOf(id){ var e = fb.items[id]; if(!e) return null; var v = normVal(e.v || ''); if(!v) return null; if(e.v !== v) e.v = v; return e; }
 function isReviewed(id){ var e = fb.items[id]; return !!(e && e.reviewed); }
+function withExtras(base, cur, keepMis){
+  if(cur && cur.revise) base.revise = cur.revise;
+  if(keepMis && cur && Array.isArray(cur.chips) && cur.chips.length) base.chips = cur.chips.slice();
+  if(keepMis && cur && cur.memo) base.memo = cur.memo;
+  if(keepMis && cur && cur.mat) base.mat = cur.mat;
+  return base;
+}
 function setEval(id, v, r, silent){
   v = normVal(v); if(!EVAL_VALID[v]) return fb.items[id] || null;
   var cur = fb.items[id], msg;
   var rv = !!(cur && cur.reviewed), rvAt = (cur && Number(cur.reviewedAt)) || 0;
+  var wasMis = !!(cur && normVal(cur.v || '') === 'mismatch');
   if(v === 'mismatch'){
-    var rr = (r === undefined) ? (cur && cur.v === 'mismatch' ? (cur.r || '') : '') : r;
-    fb.items[id] = { v:'mismatch', r: rr, at: Date.now(), reviewed: rv, reviewedAt: rvAt };
+    var rr = (r === undefined) ? (wasMis ? (cur.r || '') : '') : r;
+    if(r !== undefined) fb.items[id] = withExtras({ v:'mismatch', r: rr, at: Date.now(), reviewed: rv, reviewedAt: rvAt }, cur, false);
+    else fb.items[id] = withExtras({ v:'mismatch', r: rr, at: Date.now(), reviewed: rv, reviewedAt: rvAt }, cur, wasMis);
     msg = rr ? ('방향 불일치 · ' + reasonLabel(rr)) : '방향 불일치 저장';
   } else if(cur && normVal(cur.v || '') === v){
-    if(rv) fb.items[id] = { v:'', r:'', at: Date.now(), reviewed:true, reviewedAt: rvAt };
+    if(rv) fb.items[id] = withExtras({ v:'', r:'', at: Date.now(), reviewed:true, reviewedAt: rvAt }, cur, false);
+    else if(cur.revise) fb.items[id] = withExtras({ v:'', r:'', at: 0, reviewed:false, reviewedAt:0 }, cur, false);
     else delete fb.items[id];
     msg = '평가 해제';
   } else {
-    fb.items[id] = { v:v, r:'', at: Date.now(), reviewed: rv, reviewedAt: rvAt };
+    fb.items[id] = withExtras({ v:v, r:'', at: Date.now(), reviewed: rv, reviewedAt: rvAt }, cur, false);
     msg = v === 'like' ? '좋아요 저장' : v === 'hide' ? '숨기기 — 숨기기 카테고리에서 복원' : '평가 저장';
   }
   saveFb(); pushFb(); if(!silent) toast(msg);
@@ -1360,8 +1633,14 @@ function setReviewed(id, on, silent){
   var cur = fb.items[id];
   var v = cur ? normVal(cur.v || '') : '';
   var next = { v: v, r: (cur && v === 'mismatch') ? (cur.r || '') : '', at: cur ? (Number(cur.at) || 0) : 0, reviewed: !!on, reviewedAt: Date.now() };
+  if(cur && cur.revise) next.revise = cur.revise;
+  if(cur && v === 'mismatch'){
+    if(cur.chips && cur.chips.length) next.chips = cur.chips.slice();
+    if(cur.memo) next.memo = cur.memo;
+    if(cur.mat) next.mat = cur.mat;
+  }
   if(!next.v) delete next.v;
-  if(!next.v && !next.reviewed) delete fb.items[id]; else fb.items[id] = next;
+  if(!next.v && !next.reviewed && !next.revise) delete fb.items[id]; else fb.items[id] = next;
   saveFb(); pushFb();
   if(!silent) toast(on ? '확인 완료 — 확인 완료 카테고리로 이동' : '확인 해제 — 미확인으로 되돌림', { label:'실행 취소', fn:function(){ setReviewed(id, !on, true); toast(on ? '미확인으로 되돌림' : '확인 완료로 되돌림'); } });
   renderEvalUI();
@@ -1369,7 +1648,8 @@ function setReviewed(id, on, silent){
 }
 function clearEval(id){
   var cur = fb.items[id]; if(!cur) return;
-  if(cur.reviewed) fb.items[id] = { v:'', r:'', at: Date.now(), reviewed:true, reviewedAt: Number(cur.reviewedAt)||0 };
+  if(cur.reviewed) fb.items[id] = withExtras({ v:'', r:'', at: Date.now(), reviewed:true, reviewedAt: Number(cur.reviewedAt)||0 }, cur, false);
+  else if(cur.revise) fb.items[id] = withExtras({ v:'', r:'', at: 0, reviewed:false, reviewedAt:0 }, cur, false);
   else delete fb.items[id];
   saveFb(); pushFb(); toast('평가 해제'); renderEvalUI();
 }
@@ -1423,6 +1703,13 @@ function reasonPenaltyByAxis(it, r){
   }
   if(r === 'busy_top_readability' && it.measured_top35_std >= 18) out.tone_bucket = (out.tone_bucket || 0) - 0.35;
   if(r === 'awkward_person_comp' && it.has_human_silhouette) out.has_human_silhouette = (out.has_human_silhouette || 0) - 0.3;
+  if(r === 'too_dark' && it.tone_bucket === 'dark_lowkey') out.tone_bucket = -0.35;
+  if(r === 'too_bright' && it.tone_bucket === 'bright_clean') out.tone_bucket = -0.35;
+  if(r === 'ai_unnatural' && !it.is_photo) out.is_photo = -0.6;
+  if(r === 'person_burden' && it.has_human_silhouette) out.has_human_silhouette = (out.has_human_silhouette || 0) - 0.35;
+  if((r === 'busy' || r === 'text_space') && it.measured_top35_std >= 14) out.tone_bucket = (out.tone_bucket || 0) - 0.3;
+  if(r === 'color_tacky' && it.measured_sat_p90 > 0.5) out.tone_bucket = (out.tone_bucket || 0) - 0.15;
+  if(r === 'composition' && it.has_human_silhouette) out.has_human_silhouette = (out.has_human_silhouette || 0) - 0.2;
   return out;
 }
 function computeWeights(){
@@ -1434,7 +1721,14 @@ function computeWeights(){
   ITEMS.forEach(function(it){
     var e = evOf(it.id); if(!e) return;
     var ev = normVal(e.v); var w = EVAL_W[ev]; if(w === undefined) return;
-    var pen = (ev === 'mismatch' && e.r) ? reasonPenaltyByAxis(it, e.r) : {};
+    var pen = {};
+    if(ev === 'mismatch'){
+      var pch = (Array.isArray(e.chips) && e.chips.length) ? e.chips : (e.r ? [e.r] : []);
+      pch.forEach(function(code){
+        var p2 = reasonPenaltyByAxis(it, code);
+        Object.keys(p2).forEach(function(k){ pen[k] = (pen[k] === undefined) ? p2[k] : Math.min(pen[k], p2[k]); });
+      });
+    }
     AXES.forEach(function(ax){
       var v = axisVal(it, ax.key);
       if(!out[ax.key][v]) out[ax.key][v] = { sum:0, n:0, prior: priorOf(ax.key, v), mean:0, learned:0 };
@@ -1460,22 +1754,28 @@ function recScore(it, W){
   return Math.max(0, Math.min(100, s));
 }
 function evalCounts(){
-  var c = { like:0, hide:0, mismatch:0, reviewed:0, total:0, unrev:0, done:0, all:0, likeUnrev:0, likeDone:0, misUnrev:0, misDone:0 };
+  var c = { like:0, hide:0, mismatch:0, reviewed:0, total:0, unrev:0, done:0, all:0, likeUnrev:0, likeDone:0, misUnrev:0, misDone:0, revise:0, revUnrev:0, revDone:0 };
   ITEMS.forEach(function(it){
     var e = fb.items[it.id] || null;
     var v = e ? normVal(e.v || '') : '';
     var rv = !!(e && e.reviewed);
+    var rev = hasReviseObj(e);
     if(v){ c[v]++; c.total++; }
     if(rv) c.reviewed++;
     if(v !== 'hide'){ c.all++; if(rv) c.done++; else c.unrev++; }
     if(v === 'like'){ if(rv) c.likeDone++; else c.likeUnrev++; }
     if(v === 'mismatch'){ if(rv) c.misDone++; else c.misUnrev++; }
+    if(rev){ c.revise++; if(rv) c.revDone++; else c.revUnrev++; }
   });
   return c;
 }
 function reasonCounts(){
   var rc = {};
-  Object.keys(fb.items).forEach(function(id){ var e = fb.items[id]; if(e && e.v === 'mismatch' && e.r) rc[e.r] = (rc[e.r] || 0) + 1; });
+  Object.keys(fb.items).forEach(function(id){
+    var e = fb.items[id]; if(!e || normVal(e.v || '') !== 'mismatch') return;
+    var ch = (Array.isArray(e.chips) && e.chips.length) ? e.chips : (e.r ? [e.r] : []);
+    ch.forEach(function(c){ rc[c] = (rc[c] || 0) + 1; });
+  });
   return rc;
 }
 
@@ -1518,8 +1818,9 @@ function visibleList(){
     else if(ui.cat === 'like'){ if(v !== 'like') return false; }
     else if(ui.cat === 'mismatch'){ if(v !== 'mismatch') return false; }
     else if(ui.cat === 'hide'){ if(v !== 'hide') return false; }
+    else if(ui.cat === 'revise'){ if(!hasReviseObj(raw)) return false; }
     else if(ui.cat === 'all'){ if(v === 'hide') return false; }
-    if(ui.rv !== 'all' && (ui.cat === 'like' || ui.cat === 'mismatch' || ui.cat === 'all')){
+    if(ui.rv !== 'all' && (ui.cat === 'like' || ui.cat === 'mismatch' || ui.cat === 'revise' || ui.cat === 'all')){
       if(ui.rv === 'unrev' && rv) return false;
       if(ui.rv === 'done' && !rv) return false;
     }
@@ -1725,16 +2026,17 @@ function renderEvalChips(){
   var c = evalCounts();
   var defs = [
     ['unrev','미확인', c.unrev], ['done','확인 완료', c.done], ['like','좋아요', c.like],
-    ['mismatch','방향 안 맞음', c.mismatch], ['hide','숨기기', c.hide], ['all','전체', c.all]
+    ['mismatch','방향 안 맞음', c.mismatch], ['revise','수정 요청', c.revise], ['hide','숨기기', c.hide], ['all','전체', c.all]
   ];
   $('evChips').innerHTML = '<span class="slead">상태</span>' + defs.map(function(d){
     return '<button type="button" class="chip'+(ui.cat===d[0]?' on':'')+'" data-ev="'+d[0]+'" aria-pressed="'+(ui.cat===d[0]?'true':'false')+'">'+esc(d[1])+'<span class="n">'+d[2]+'</span></button>';
   }).join('');
-  var cross = (ui.cat === 'like' || ui.cat === 'mismatch' || ui.cat === 'all');
+  var cross = (ui.cat === 'like' || ui.cat === 'mismatch' || ui.cat === 'revise' || ui.cat === 'all');
   var rvRow = $('rvChips');
   if(cross){
     var base = ui.cat === 'like' ? [c.like, c.likeUnrev, c.likeDone]
              : ui.cat === 'mismatch' ? [c.mismatch, c.misUnrev, c.misDone]
+             : ui.cat === 'revise' ? [c.revise, c.revUnrev, c.revDone]
              : [c.all, c.unrev, c.done];
     var rvDefs = [ ['all','전체', base[0]], ['unrev','미확인만', base[1]], ['done','확인 완료만', base[2]] ];
     rvRow.hidden = false;
@@ -1745,8 +2047,8 @@ function renderEvalChips(){
     rvRow.hidden = true; rvRow.innerHTML = '';
   }
   syncSortUI();
-  $('evalMini').textContent = (c.total || c.reviewed)
-    ? ('평가 '+c.total+'건 · 좋아요 '+c.like+' · 숨기기 '+c.hide+' · 불일치 '+c.mismatch+' · 확인 완료 '+c.done)
+  $('evalMini').textContent = (c.total || c.reviewed || c.revise)
+    ? ('평가 '+c.total+'건 · 좋아요 '+c.like+' · 숨기기 '+c.hide+' · 불일치 '+c.mismatch+' · 수정 요청 '+c.revise+' · 확인 완료 '+c.done)
     : '평가 0건 — 원본 DNA 가중치로 추천';
 }
 function renderCounts(list){
@@ -1760,8 +2062,21 @@ function renderCounts(list){
   $('ovBtn').classList.toggle('on', ui.ov);
   $('ovBtn').setAttribute('aria-pressed', ui.ov ? 'true' : 'false');
   document.body.classList.toggle('ovon', ui.ov);
-  $('gHeadTitle').textContent = ui.batch === 'newPhoto' ? ('신규 실사 ' + list.length) : ui.batch === 'all' ? '전체 이미지' : batchLabel(ui.batch);
+  $('gHeadTitle').textContent = (ui.cat === 'revise' ? '수정 요청 · ' : ui.cat === 'mismatch' ? '방향 안 맞음 · ' : '')
+    + (ui.batch === 'newPhoto' ? ('신규 실사 ' + list.length) : ui.batch === 'all' ? '전체 이미지' : batchLabel(ui.batch));
+  renderRevBar();
   syncSortUI();
+}
+function renderRevBar(){
+  var bar = $('revBar'); if(!bar) return;
+  var c = evalCounts();
+  var show = (ui.cat === 'revise' || ui.cat === 'mismatch');
+  bar.hidden = !show;
+  if(!show) return;
+  $('revBarT').innerHTML = (ui.cat === 'mismatch'
+      ? '<span aria-hidden="true">🚫</span> 방향 안 맞음 <b>' + c.mismatch + '</b>건 · '
+      : '') + '<span aria-hidden="true">✏️</span> 수정 요청 <b>' + c.revise + '</b>건 모음';
+  $('revBarBtn').textContent = '수정 요청 모아보기 (' + c.revise + ') → AI 요청서 복사·다운로드';
 }
 function renderFilters(){
   var counts = {};
@@ -1816,6 +2131,10 @@ function cardHTML(it, W){
   var c = cstate(it.id), e = evOf(it.id);
   var v = e ? normVal(e.v || '') : '';
   var rv = isReviewed(it.id);
+  var rvz = reviseOf(it.id);
+  var hasRev = hasReviseObj(fb.items[it.id]);
+  var mChips = (v === 'mismatch') ? misChipsOf(it.id) : [];
+  var mMemo = (v === 'mismatch') ? misMemoOf(it.id) : '';
   var stBadge = evalBadgeHTML(e) || (c.status ? '<span class="tag sttag '+(c.status==='채택'?'st':'stw')+'">'+esc(c.status)+'</span>' : '');
   var tagHtml = it._tags.map(function(t){
     var on = ui.tags.indexOf(t) >= 0;
@@ -1826,9 +2145,25 @@ function cardHTML(it, W){
     + '<button type="button" class="ev ic like'+(v==='like'?' on':'')+'" data-eval="like" aria-pressed="'+(v==='like'?'true':'false')+'" aria-label="좋아요" title="좋아요">'+SVG_HEART+'</button>'
     + '<button type="button" class="ev ic rev'+(rv?' on':'')+'" data-rev="1" aria-pressed="'+(rv?'true':'false')+'" aria-label="확인 완료" title="확인 완료">'+SVG_CHECK+'</button>'
     + '<button type="button" class="ev hide'+(v==='hide'?' on':'')+'" data-eval="hide" aria-pressed="'+(v==='hide'?'true':'false')+'" aria-label="숨기기" title="숨기기">'+SVG_EYE_OFF+'<span class="hl">숨기기</span></button>'
-    + '<button type="button" class="ev mismatch'+(v==='mismatch'?' on':'')+'" data-eval="mismatch" aria-pressed="'+(v==='mismatch'?'true':'false')+'">방향 안 맞음</button>'
+    + '<button type="button" class="ev revis'+(hasRev?' on':'')+'" data-revise="1" aria-pressed="'+(hasRev?'true':'false')+'" aria-label="수정 요청" title="수정 요청 — 빠른 칩 + 자유 메모">'+SVG_PENCIL+'<span class="rl">수정</span></button>'
+    + '<button type="button" class="ev mismatch'+(v==='mismatch'?' on':'')+'" data-eval="mismatch" aria-pressed="'+(v==='mismatch'?'true':'false')+'" aria-label="방향 안 맞음" title="방향 안 맞음 — 원치 않는 이유(복수 칩 + 메모)">방향 안 맞음</button>'
     + '<a class="ev ic dl" href="'+driveDl(it.driveId)+'" target="_blank" rel="noopener" aria-label="원본 다운로드" title="원본 다운로드">'+SVG_DL+'</a>';
-  return '<article class="card" data-id="'+esc(it.id)+'">'
+  var noteHtml = '';
+  if(hasRev){
+    noteHtml += '<div class="evnote rev" data-open-revise="1" role="button" tabindex="0" title="수정 요청 편집">'
+      + '<span class="rvtag">수정 요청</span>'
+      + (rvz.chips && rvz.chips.length ? '<span class="rvch">'+esc(rvz.chips.join(' · '))+'</span>' : '')
+      + (rvz.memo ? '<span class="rvmemo">'+esc(rvz.memo)+'</span>' : '')
+      + '</div>';
+  }
+  if(v === 'mismatch' && ((mChips.length > 1) || mMemo)){
+    noteHtml += '<div class="evnote mis" data-open-mis="1" role="button" tabindex="0" title="방향 안 맞음 이유 편집">'
+      + '<span class="rvtag">이유</span>'
+      + (mChips.length ? '<span class="rvch">'+esc(mChips.map(misChipLabel).join(' · '))+'</span>' : '')
+      + (mMemo ? '<span class="rvmemo">'+esc(mMemo)+'</span>' : '')
+      + '</div>';
+  }
+  return '<article class="card'+(hasRev?' has-rev':'')+(v==='mismatch'?' has-mis':'')+'" data-id="'+esc(it.id)+'">'
     + '<figure class="shot" data-act="zoom" role="button" tabindex="0" aria-label="'+esc(no2(it.no)+' '+it.title+' — 크게 보기')+'">'
     +   shotHTML(it)
     +   '<span class="tll"><span class="no">'+esc(no2(it.no))+'</span><span class="who">'+esc(creatorLabel(it.ai))+'</span></span>'
@@ -1837,6 +2172,7 @@ function cardHTML(it, W){
     + '<div class="meta">'
     +   '<div class="ctitle"><h3>'+esc(it.title)+'</h3>'+stBadge+'</div>'
     +   '<div class="evalrow">' + evRow + '</div>'
+    +   noteHtml
     +   '<details class="cinfo">'
     +     '<summary><span>태그 · 설명</span><span class="cn">추천 '+score+' · 태그 '+it._tags.length+'</span></summary>'
     +     '<p class="concept">'+esc(it.desc)+'</p>'
@@ -2028,6 +2364,24 @@ function renderAlgo(){
   $('pMuse').textContent = P.muse;
   $('pNeg').textContent = P.neg;
   renderAlgo._last = P;
+  renderGuardrail();
+  if($('algoReqBtn')) $('algoReqBtn').textContent = '✏️ 수정 요청 모아보기 (' + (c.revise || 0) + ') → AI 요청서';
+}
+function guardrailInfo(){
+  var c = evalCounts();
+  var needs = c.like < 10 || c.mismatch < 10 || c.total < 30;
+  return { needs:needs, like:c.like, mismatch:c.mismatch, revise:c.revise, total:c.total, hide:c.hide, reviewed:c.reviewed };
+}
+function renderGuardrail(){
+  var el = $('algoGuard'); if(!el) return;
+  var g = guardrailInfo();
+  el.hidden = false;
+  el.className = 'guardrail ' + (g.needs ? 'warn' : 'ok');
+  el.innerHTML = '<span class="gbadge">' + (g.needs ? '표본 부족 · 가드레일' : '표본 충분') + '</span>'
+    + '<span>' + (g.needs
+        ? '좋아요 ' + g.like + '/10 · 방향 안 맞음 ' + g.mismatch + '/10 · 전체 ' + g.total + '/30 — 표본이 적어 학습 가중치는 참고만 하고 <b>확정 기준(다크·중간·밝음 1:1:1 균형 고정 · 100% 실사 35mm 필름 · 뒷모습·실루엣 조화)</b>을 우선합니다. <b>사유 미선택 방향 안 맞음 건은 속성 감점 금지.</b>'
+        : '좋아요 ' + g.like + ' · 방향 안 맞음 ' + g.mismatch + ' · 전체 ' + g.total + ' — 학습 가중치를 반영하되 <b>톤 1:1:1 균형은 고정</b>합니다. 사유 미선택 건은 속성 감점에 쓰지 않습니다.')
+    + '</span>';
 }
 function copyPrompt(part){
   if(!renderAlgo._last) renderAlgo();
@@ -2065,35 +2419,376 @@ function renderEvalUI(){
   if(!$('modal').hidden) syncModalEval();
 }
 
-/* ───────────────────────── 7. 사유 선택 팝오버 ───────────────────────── */
-var RP = { id:null };
-function openReasonPop(id, rect){
-  var it = itemById[id]; if(!it) return;
-  RP.id = id;
-  var e = evOf(id);
-  var cur = (e && e.v === 'mismatch') ? (e.r || '') : null;
-  $('reasonChips').innerHTML = REASONS.map(function(r){
-    return '<button type="button" class="rchip'+(cur === r.code ? ' on' : '')+'" data-rc="'+r.code+'">'+esc(r.label)+'</button>';
-  }).join('');
-  $('reasonClear').textContent = cur === null ? '방향 불일치 해제' : '방향 불일치 해제';
-  var pop = $('reasonPop'); pop.hidden = false;
-  var w = pop.offsetWidth, h = pop.offsetHeight;
-  var left = Math.max(8, Math.min(window.innerWidth - w - 8, rect.left + rect.width / 2 - w / 2));
-  var top = rect.bottom + 8;
-  if(top + h > window.innerHeight - 8) top = Math.max(8, rect.top - h - 8);
-  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+/* ───────────────────────── 7. 수정 요청 · 방향 안 맞음 피드백 시트 · AI 개선 요청서 ───────────────────────── */
+var SH = { revId:null, misId:null, revChips:{}, misChips:{}, reqMode:'all' };
+function copyObj(o){ var n = {}, k; for(k in o) if(Object.prototype.hasOwnProperty.call(o,k)) n[k] = o[k]; return n; }
+function hasReviseObj(e){ return !!(e && e.revise && ((e.revise.chips && e.revise.chips.length) || (e.revise.memo && String(e.revise.memo).trim()))); }
+function hasRevise(id){ return hasReviseObj(fb.items[id]); }
+function reviseOf(id){ var e = fb.items[id]; return (e && e.revise) ? e.revise : null; }
+function setRevise(id, chips, memo, silent){
+  var cur = fb.items[id] || null;
+  var clean = { chips: normChips(chips), memo: String(memo || '').trim(), at: Date.now() };
+  var next = cur ? copyObj(cur) : { v:'', r:'', at:0, reviewed:false, reviewedAt:0 };
+  if(!clean.chips.length && !clean.memo){
+    delete next.revise;
+    if(!next.v && !next.reviewed) delete fb.items[id]; else fb.items[id] = next;
+  } else {
+    next.revise = clean; fb.items[id] = next;
+  }
+  saveFb(); pushFb();
+  if(!silent) toast(clean.chips.length || clean.memo ? ('수정 요청 저장' + (clean.chips.length ? ' · ' + clean.chips.length + '개 칩' : '') + (clean.memo ? ' · 메모' : '')) : '수정 요청 삭제');
+  renderEvalUI();
 }
-function closeReasonPop(){ $('reasonPop').hidden = true; RP.id = null; }
-$('reasonPop').addEventListener('click', function(e){
-  var b = e.target.closest ? e.target.closest('[data-rc]') : null;
-  if(b){ var code = b.getAttribute('data-rc'); if(RP.id){ setEval(RP.id, 'mismatch', code); } closeReasonPop(); return; }
-  if(e.target.closest && e.target.closest('#reasonClear')){ if(RP.id) clearEval(RP.id); closeReasonPop(); return; }
+function removeRevise(id){ setRevise(id, [], '', true); toast('수정 요청 삭제'); }
+function misChipsOf(id){
+  var e = fb.items[id]; if(!e || normVal(e.v || '') !== 'mismatch') return [];
+  if(Array.isArray(e.chips) && e.chips.length) return e.chips.slice();
+  return e.r ? [e.r] : [];
+}
+function misMemoOf(id){ var e = fb.items[id]; return (e && normVal(e.v || '') === 'mismatch' && e.memo) ? e.memo : ''; }
+function setMisFeedback(id, chips, memo, silent){
+  var cur = fb.items[id]; if(!cur || normVal(cur.v || '') !== 'mismatch') return;
+  chips = normChips(chips); memo = String(memo || '').trim();
+  if(chips.length) cur.chips = chips; else delete cur.chips;
+  if(memo) cur.memo = memo; else delete cur.memo;
+  cur.r = chips[0] || '';
+  cur.mat = Date.now();
+  saveFb(); pushFb();
+  if(!silent) toast(chips.length || memo ? ('이유 저장' + (chips.length ? ' · ' + chips.length + '개 칩' : '') + (memo ? ' · 메모' : '')) : '방향 안 맞음 저장 (사유 없음)');
+  renderEvalUI();
+}
+function syncBodyLock(){
+  var open = !$('modal').hidden || !$('focusModal').hidden || !$('revModal').hidden || !$('misModal').hidden || !$('reqModal').hidden;
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+/* ── 수정 요청 시트 ── */
+function renderRevChips(){
+  var html = '';
+  REV_CHIPS.forEach(function(label){
+    var on = !!SH.revChips[label];
+    html += '<button type="button" class="qchip' + (on ? ' on' : '') + '" data-rchip="' + esc(label) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>';
+  });
+  $('revChipRow').innerHTML = html;
+}
+function openRevModal(id){
+  var it = itemById[id]; if(!it) return;
+  SH.revId = id; SH.revChips = {};
+  var rvz = reviseOf(id);
+  if(rvz && rvz.chips) rvz.chips.forEach(function(c){ if(REV_CHIPS.indexOf(c) >= 0) SH.revChips[c] = 1; });
+  $('revTitle').textContent = '수정 요청 — ' + no2(it.no) + ' · ' + it.title;
+  $('revMeta').textContent = creatorLabel(it.ai) + ' · ' + it.round + ' · ' + batchLabel(it.batch) + ' · 상단 ' + it.measured_top35_hex + ' (' + (it.textColor === 'dark' ? '짙은 글자' : '흰 글자') + ') · ' + toneName(it.tone_bucket) + '/' + tempName(it.color_temp) + ' · ' + (it.is_photo ? '실사' : '일러스트') + (it.has_human_silhouette ? ' · 인물' : '');
+  renderRevChips();
+  $('revMemo').value = (rvz && rvz.memo) || '';
+  $('revDel').disabled = !revzPresent(id);
+  $('revModal').hidden = false; syncBodyLock();
+  setTimeout(function(){ try{ $('revClose').focus({ preventScroll:true }); }catch(e){} }, 30);
+}
+function revzPresent(id){ var rvz = reviseOf(id); return !!(rvz && ((rvz.chips && rvz.chips.length) || (rvz.memo && String(rvz.memo).trim()))); }
+function closeRevModal(){ $('revModal').hidden = true; SH.revId = null; syncBodyLock(); }
+function saveRevFromSheet(){
+  var id = SH.revId; if(!id) return;
+  var chips = Object.keys(SH.revChips).filter(function(k){ return SH.revChips[k]; });
+  var memo = $('revMemo').value.trim();
+  if(!chips.length && !memo){ toast('빠른 선택 칩이나 자유 메모를 입력해 주세요'); return; }
+  setRevise(id, chips, memo);
+  closeRevModal();
+}
+
+/* ── 방향 안 맞음 (원치 않는 이미지·스타일) 피드백 시트 ── */
+function renderMisChips(){
+  var html = '';
+  MIS_CHIPS.forEach(function(c){
+    var on = !!SH.misChips[c.code];
+    html += '<button type="button" class="qchip' + (on ? ' on' : '') + '" data-mchip="' + esc(c.code) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(c.label) + '</button>';
+  });
+  REASONS.forEach(function(r){
+    if(SH.misChips[r.code]){
+      var dup = false;
+      MIS_CHIPS.forEach(function(mc){ if(mc.code === r.code) dup = true; });
+      if(!dup) html += '<button type="button" class="qchip on" data-mchip="' + esc(r.code) + '" aria-pressed="true">' + esc(r.label) + ' (기존)</button>';
+    }
+  });
+  $('misChipRow').innerHTML = html;
+}
+function openMisModal(id){
+  var it = itemById[id]; if(!it) return;
+  if(!(fb.items[id] && normVal(fb.items[id].v || '') === 'mismatch')) setEval(id, 'mismatch', '', true);
+  SH.misId = id; SH.misChips = {};
+  misChipsOf(id).forEach(function(c){ SH.misChips[c] = 1; });
+  $('misTitle').textContent = '방향 안 맞음 — ' + no2(it.no) + ' · ' + it.title;
+  $('misMeta').textContent = '원치 않는 이미지·스타일 피드백 — ' + creatorLabel(it.ai) + ' · ' + it.round + ' · 상단 ' + it.measured_top35_hex + ' · ' + toneName(it.tone_bucket) + '/' + tempName(it.color_temp) + (it.has_human_silhouette ? ' · 인물' : '');
+  renderMisChips();
+  $('misMemo').value = misMemoOf(id) || '';
+  $('misModal').hidden = false; syncBodyLock();
+  setTimeout(function(){ try{ $('misClose').focus({ preventScroll:true }); }catch(e){} }, 30);
+}
+function closeMisModal(){ $('misModal').hidden = true; SH.misId = null; syncBodyLock(); }
+function saveMisFromSheet(){
+  var id = SH.misId; if(!id) return;
+  var chips = Object.keys(SH.misChips).filter(function(k){ return SH.misChips[k]; });
+  setMisFeedback(id, chips, $('misMemo').value.trim());
+  closeMisModal();
+}
+function bindSheetSwipe(cardId, closeFn){
+  var card = $(cardId), d = null;
+  card.addEventListener('pointerdown', function(e){
+    if(e.target.closest && e.target.closest('textarea, input, button, a, .qchips')) return;
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    d = { id:e.pointerId, y0:e.clientY, dy:0 };
+    try{ card.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  card.addEventListener('pointermove', function(e){
+    if(!d || e.pointerId !== d.id) return;
+    var dy = e.clientY - d.y0; if(dy < 0) dy = dy * 0.2;
+    d.dy = dy; card.style.transition = 'none'; card.style.transform = 'translateY(' + Math.max(0, dy) + 'px)';
+  });
+  function end(e){
+    if(!d || e.pointerId !== d.id) return;
+    var dy = d.dy; d = null;
+    card.style.transition = 'transform .18s ease-out'; card.style.transform = '';
+    if(dy >= 90) closeFn();
+    setTimeout(function(){ card.style.transition = ''; }, 210);
+  }
+  card.addEventListener('pointerup', end);
+  card.addEventListener('pointercancel', end);
+}
+
+/* ── AI 개선 요청서 (통합 3섹션) ── */
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function dateStamp(d){ d = d || new Date(); return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+function dateTimeText(d){ d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function likeList(){ return ITEMS.filter(function(it){ var e = evOf(it.id); return e && normVal(e.v || '') === 'like'; }).sort(function(a,b){ return a.no - b.no; }); }
+function reviseList(){ return ITEMS.filter(function(it){ return hasRevise(it.id); }).sort(function(a,b){ return a.no - b.no; }); }
+function mismatchList(){ return ITEMS.filter(function(it){ var e = evOf(it.id); return e && normVal(e.v || '') === 'mismatch'; }).sort(function(a,b){ return a.no - b.no; }); }
+function tally(arr, fn){ var o = {}; arr.forEach(function(x){ var k = fn(x); if(k !== undefined && k !== null && k !== '') o[k] = (o[k] || 0) + 1; }); return o; }
+function tallyTop(o, n){ return Object.keys(o).sort(function(a,b){ return o[b] - o[a]; }).slice(0, n || 20).map(function(k){ return { k:k, n:o[k] }; }); }
+function likeSummary(likes){
+  var n = likes.length;
+  if(!n) return '- 좋아요 항목이 없습니다.';
+  var tone = tallyTop(tally(likes, function(it){ return toneName(it.tone_bucket); }), 3);
+  var temp = tallyTop(tally(likes, function(it){ return tempName(it.color_temp); }), 3);
+  var pillar = tallyTop(tally(likes, function(it){ return PILLAR_SHORT[it.story_pillar] || it.story_pillar; }), 3);
+  var batch = tallyTop(tally(likes, function(it){ return batchLabel(it.batch); }), 3);
+  var photo = likes.filter(function(it){ return it.is_photo; }).length;
+  var human = likes.filter(function(it){ return it.has_human_silhouette; }).length;
+  var fmt = function(arr){ return arr.map(function(x){ return x.k + ' ' + x.n + '/' + n; }).join(' · '); };
+  return [
+    '- 밝기: ' + fmt(tone),
+    '- 색온도: ' + fmt(temp),
+    '- 실사/일러스트: 실사 ' + photo + '/' + n + ' · 인물 있음 ' + human + '/' + n,
+    '- 6대 기둥: ' + fmt(pillar),
+    '- 배치·AI: ' + fmt(batch)
+  ].join('\n');
+}
+function guardrailLine(){
+  var g = guardrailInfo();
+  if(g.needs) return '표본 부족 — 좋아요 ' + g.like + '/10 · 방향 안 맞음 ' + g.mismatch + '/10 · 전체 ' + g.total + '/30 → 확정 기준(다크·중간·밝음 1:1:1, 실사 35mm 필름, 뒷모습·실루엣 조화) 우선 · 사유 미선택 방향 안 맞음 건은 속성 감점 금지';
+  return '표본 충분 — 좋아요 ' + g.like + ' · 방향 안 맞음 ' + g.mismatch + ' · 전체 ' + g.total + ' → 학습 가중치 반영, 톤 1:1:1 균형은 고정 · 사유 미선택 건은 속성 감점 금지';
+}
+function buildRequestMd(mode){
+  mode = mode || 'all';
+  var c = evalCounts();
+  var g = guardrailInfo();
+  var likes = likeList(), revs = reviseList(), mism = mismatchList();
+  var L = [];
+  L.push('# 글반장 배경 이미지 — AI 개선 요청서');
+  L.push('');
+  L.push('- 생성: ' + dateTimeText() + ' (KST)');
+  L.push('- 대상 아카이브: ' + ITEMS.length + '장 (2:3 · 720×1080 WebP) · 피드백: 좋아요 ' + likes.length + ' · 수정 요청 ' + revs.length + ' · 방향 안 맞음 ' + mism.length + ' · 숨기기 ' + c.hide + ' · 확인 완료 ' + c.reviewed);
+  L.push('- 수신: 지과장(제미나이) · 뮤대리(뮤즈) · 피클');
+  L.push('- 사용법: 아래 3섹션을 모두 반영해 다음 배치를 만든다. 좋아요 = 유지·강화할 스타일, 수정 요청 = 항목별 부분 수정, 방향 안 맞음 = 원치 않는 스타일(AVOID).');
+  L.push('');
+  L.push('## 0. 가드레일 (표본 n 기준)');
+  L.push('- 표본: 좋아요 ' + g.like + '/10 · 방향 안 맞음 ' + g.mismatch + '/10 · 전체 평가 ' + g.total + '/30 · 수정 요청 ' + g.revise);
+  var noReasonN = 0;
+  mism.forEach(function(it){ if(!misChipsOf(it.id).length && !misMemoOf(it.id)) noReasonN++; });
+  if(g.needs){
+    L.push('- ⚠ 표본 부족 — 학습 가중치는 참고만 하고 **확정 기준을 우선**한다: 다크·중간·밝음 **1:1:1 균형 고정**, 100% 실사 35mm 필름, 상단 35~40% 여백, 인물은 뒷모습·멀리 작은 실루엣(얼굴 비노출), 이미지 안 텍스트·워터마크 없음.');
+  } else {
+    L.push('- 표본 충분 — 학습 가중치를 반영하되 **다크·중간·밝음 1:1:1 균형은 고정**한다.');
+  }
+  L.push('- 사유가 선택되지 않은 방향 안 맞음 건(' + noReasonN + '건)은 특정 속성 감점에 사용하지 않는다.');
+
+  if(mode === 'all' || mode === 'like'){
+    L.push('');
+    L.push('## 1. ✅ 좋아요 — 유지·강화할 스타일 패턴 (' + likes.length + ')');
+    L.push('');
+    L.push('### 공통 특징');
+    L.push(likeSummary(likes));
+    if(likes.length){
+      L.push('');
+      L.push('### 좋아요 항목');
+      likes.forEach(function(it){
+        L.push('- **#' + no2(it.no) + ' ' + it.title + '** · ' + creatorLabel(it.ai) + ' · ' + it.round + ' · ' + batchLabel(it.batch) + ' · ' + toneName(it.tone_bucket) + '/' + tempName(it.color_temp) + ' · 상단 ' + it.measured_top35_hex + ' (' + (it.textColor === 'dark' ? '짙은 글자' : '흰 글자') + ') · ' + (it.is_photo ? '실사' : '일러스트') + (it.has_human_silhouette ? ' · 인물' : ''));
+        L.push('  - 설명: ' + it.desc);
+      });
+    }
+  }
+
+  if(mode === 'all' || mode === 'revise'){
+    L.push('');
+    L.push('## 2. ✏️ 수정 요청 — 항목별 부분 수정 (' + revs.length + ')');
+    L.push('');
+    if(!revs.length) L.push('- 수정 요청이 없습니다.');
+    revs.forEach(function(it){
+      var rv = reviseOf(it.id) || {};
+      var chips = rv.chips || [];
+      L.push('### #' + no2(it.no) + ' ' + it.title);
+      L.push('- 제작 AI: ' + creatorLabel(it.ai) + ' · 차수: ' + it.round + ' · 배치: ' + batchLabel(it.batch));
+      L.push('- 톤: ' + toneName(it.tone_bucket) + '/' + tempName(it.color_temp) + ' · 상단 HEX: ' + it.measured_top35_hex + ' (' + (it.textColor === 'dark' ? '짙은 글자' : '흰 글자') + ' 권장) · 전체 휘도 ' + it.measured_full_lum + ' · ' + (it.is_photo ? '실사' : '일러스트') + (it.has_human_silhouette ? ' · 인물 있음' : ' · 인물 없음'));
+      L.push('- 선택 칩: ' + (chips.length ? chips.join(', ') : '(없음)'));
+      L.push('- 자유 메모: ' + (rv.memo ? '"' + String(rv.memo).replace(/\n/g, ' ') + '"' : '(없음)'));
+      L.push('- 원문 프롬프트(참고): ' + (it.prompt || '(없음)'));
+      L.push('- 파일: ' + it.file + ' · 저장 시각: ' + (rv.at ? fmtTime(rv.at) : '-'));
+      L.push('');
+    });
+    if(revs.length){
+      L.push('### 수정 요청 → 영문 EDIT 지시 (항목별)');
+      revs.forEach(function(it){
+        var rv = reviseOf(it.id) || {};
+        var chips = rv.chips || [];
+        if(!chips.length && !rv.memo) return;
+        L.push('- #' + no2(it.no) + ' (' + it.title + '): ' + chips.map(function(c){ return '[' + c + '] ' + (REV_CHIP_EN[c] || c); }).join(' ') + (rv.memo ? ' [memo] ' + String(rv.memo).replace(/\n/g, ' ') : ''));
+      });
+    }
+  }
+
+  if(mode === 'all' || mode === 'mismatch'){
+    L.push('');
+    L.push('## 3. 🚫 원치 않는 이미지·스타일 — 방향 안 맞음 (' + mism.length + ')');
+    L.push('');
+    var chipCount = {};
+    mism.forEach(function(it){
+      misChipsOf(it.id).forEach(function(cd){ var lb = misChipLabel(cd); chipCount[lb] = (chipCount[lb] || 0) + 1; });
+    });
+    var tc = tallyTop(chipCount, 20);
+    L.push('### 이유 칩 집계');
+    L.push(tc.length ? '- ' + tc.map(function(x){ return x.k + ' ×' + x.n; }).join(' · ') : '- 선택된 이유 칩 없음');
+    if(noReasonN) L.push('- 사유 미선택(속성 감점 금지): ' + noReasonN + '건');
+    L.push('');
+    L.push('### 피해야 할 패턴 (AVOID 초안)');
+    if(tc.length){
+      tc.forEach(function(x){
+        var txt = avoidTextOfLabel(x.k);
+        if(txt) L.push('- ' + txt + ' (×' + x.n + ')');
+      });
+    } else {
+      L.push('- (선택 칩 없음 — 자유 메모만 기준)');
+    }
+    L.push('');
+    L.push('### 방향 안 맞음 항목');
+    if(!mism.length) L.push('- 없음');
+    mism.forEach(function(it){
+      var chs = misChipsOf(it.id), memo = misMemoOf(it.id);
+      L.push('- **#' + no2(it.no) + ' ' + it.title + '** · ' + creatorLabel(it.ai) + ' · ' + it.round + ' · ' + batchLabel(it.batch) + ' · ' + toneName(it.tone_bucket) + '/' + tempName(it.color_temp) + ' · 상단 ' + it.measured_top35_hex + ' · ' + (it.is_photo ? '실사' : '일러스트') + (it.has_human_silhouette ? ' · 인물' : ''));
+      L.push('  - 이유 칩: ' + (chs.length ? chs.map(misChipLabel).join(', ') : '(미선택 — 속성 감점 금지)'));
+      L.push('  - 자유 메모: ' + (memo ? '"' + String(memo).replace(/\n/g, ' ') + '"' : '(없음)'));
+      L.push('  - 원문 프롬프트(참고): ' + (it.prompt || '(없음)'));
+    });
+  }
+  L.push('');
+  L.push('---');
+  L.push('공통 제약: 2:3 세로 · 상단 35~40% 텍스트 여백 · 이미지 안 글자/로고/워터마크 없음 · 과한 HDR·플라스틱 AI 질감 금지 · 정면 응시 스톡 인물 금지.');
+  return L.join('\n');
+}
+function buildRevisePrompt(it, chips, memo){
+  var L = [];
+  var rvz = reviseOf(it.id) || {};
+  L.push('[글반장 배경 이미지 — 이 이미지만 수정 요청] #' + no2(it.no) + ' · ' + it.title);
+  L.push('- 제작 AI: ' + creatorLabel(it.ai) + ' · 차수: ' + it.round + ' · 배치: ' + batchLabel(it.batch));
+  L.push('- 현재 실측: 톤 ' + toneName(it.tone_bucket) + ' / ' + tempName(it.color_temp) + ' · 상단 35% ' + it.measured_top35_hex + ' (' + (it.textColor === 'dark' ? '짙은 글자' : '흰 글자') + ' 권장) · 전체 휘도 ' + it.measured_full_lum + ' · ' + (it.is_photo ? '실사' : '일러스트') + (it.has_human_silhouette ? ' · 인물 있음' : ' · 인물 없음'));
+  L.push('- 파일: ' + it.file);
+  L.push('- 선택 칩: ' + (chips && chips.length ? chips.join(', ') : '(없음)'));
+  L.push('- 자유 메모: ' + (memo ? '"' + String(memo).replace(/\n/g, ' ') + '"' : '(없음)'));
+  L.push('');
+  L.push('EDIT THIS IMAGE ONLY — keep the composition, subject and mood unless listed above; change only what is requested.');
+  (chips || []).forEach(function(c){ L.push('- [' + c + '] ' + (REV_CHIP_EN[c] || c)); });
+  if(memo) L.push('- [memo] ' + String(memo).replace(/\n/g, ' '));
+  L.push('');
+  L.push('CONSTRAINTS: exact 2:3 vertical; output 1080×1620 original (site 720×1080 WebP); no text, letters, numbers, logos or watermarks; authentic 35mm film look with natural grain; no HDR gloss, no plastic AI sheen; no posed front-facing faces.');
+  L.push('');
+  L.push('ORIGINAL PROMPT (reference): ' + (it.prompt || '(없음)'));
+  return L.join('\n');
+}
+function downloadText(name, text, mime){
+  var blob = new Blob([text], { type: mime || 'text/markdown;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+}
+function reqJsonObj(){
+  var likes = likeList(), revs = reviseList(), mism = mismatchList();
+  var c = evalCounts(); var g = guardrailInfo();
+  return {
+    app:'banjang_bg', key:'feedback_v1', kind:'ai_request', mode:SH.reqMode, exportedAt:new Date().toISOString(),
+    counts:{ like:c.like, revise:c.revise, mismatch:c.mismatch, hide:c.hide, reviewed:c.reviewed, unrev:c.unrev, total:c.total },
+    guardrail:{ sampleSufficient: !g.needs, like:g.like, mismatch:g.mismatch, total:g.total, line:guardrailLine() },
+    like: likes.map(function(it){ return { id:it.id, no:it.no, title:it.title, ai:creatorLabel(it.ai), round:it.round, batch:batchLabel(it.batch), tone:it.tone_bucket, colorTemp:it.color_temp, topHex:it.measured_top35_hex, textColor:it.textColor, isPhoto:it.is_photo, hasHuman:it.has_human_silhouette, desc:it.desc }; }),
+    revise: revs.map(function(it){ var rv = reviseOf(it.id) || {}; return { id:it.id, no:it.no, title:it.title, ai:creatorLabel(it.ai), round:it.round, batch:batchLabel(it.batch), tone:it.tone_bucket, topHex:it.measured_top35_hex, chips:rv.chips || [], memo:rv.memo || '', at:rv.at || 0, file:it.file, prompt:it.prompt || '' }; }),
+    mismatch: mism.map(function(it){ var e = fb.items[it.id] || {}; return { id:it.id, no:it.no, title:it.title, ai:creatorLabel(it.ai), round:it.round, batch:batchLabel(it.batch), tone:it.tone_bucket, topHex:it.measured_top35_hex, r:e.r || '', chips:misChipsOf(it.id), chipLabels:misChipsOf(it.id).map(misChipLabel), memo:misMemoOf(it.id), at:e.at || 0, file:it.file, prompt:it.prompt || '' }; }),
+    feedback: fb.items
+  };
+}
+var REQ_MODE_LABEL = { all:'통합 3섹션', like:'좋아요', revise:'수정 요청', mismatch:'방향 안 맞음' };
+function renderReqModal(){
+  var likes = likeList(), revs = reviseList(), mism = mismatchList();
+  $('reqCount').textContent = '♥ ' + likes.length + ' · ✏️ ' + revs.length + ' · 🚫 ' + mism.length;
+  $('reqSum').textContent = '통합 피드백 — ✅ 좋아요(유지·강화할 스타일) · ✏️ 수정 요청(항목별 부분 수정) · 🚫 방향 안 맞음(원치 않는 이미지·스타일) + 표본 가드레일. 전체 복사하거나 .md로 받아 지과장·뮤대리·피클에 그대로 전달하세요.';
+  var btns = $('reqTabs').querySelectorAll('button');
+  for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-rmode') === SH.reqMode);
+  $('reqTitle').textContent = 'AI 개선 요청서 — ' + (REQ_MODE_LABEL[SH.reqMode] || '통합 3섹션');
+  $('reqMd').textContent = buildRequestMd(SH.reqMode);
+  $('reqMd').scrollTop = 0;
+}
+function openReqModal(mode){
+  if(mode) SH.reqMode = mode;
+  $('reqModal').hidden = false;
+  renderReqModal();
+  syncBodyLock();
+}
+function closeReqModal(){ $('reqModal').hidden = true; syncBodyLock(); }
+
+$('revChipRow').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-rchip]') : null; if(!b) return;
+  var k = b.getAttribute('data-rchip');
+  if(SH.revChips[k]) delete SH.revChips[k]; else SH.revChips[k] = 1;
+  renderRevChips();
 });
-document.addEventListener('click', function(e){
-  if($('reasonPop').hidden) return;
-  if(e.target.closest && (e.target.closest('#reasonPop') || e.target.closest('[data-eval="mismatch"]'))) return;
-  closeReasonPop();
+$('misChipRow').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-mchip]') : null; if(!b) return;
+  var k = b.getAttribute('data-mchip');
+  if(SH.misChips[k]) delete SH.misChips[k]; else SH.misChips[k] = 1;
+  renderMisChips();
 });
+$('revClose').addEventListener('click', closeRevModal);
+$('revModal').addEventListener('click', function(e){ if(e.target === $('revModal')) closeRevModal(); });
+$('revSave').addEventListener('click', saveRevFromSheet);
+$('revDel').addEventListener('click', function(){ var id = SH.revId; if(!id) return; removeRevise(id); closeRevModal(); });
+$('revCopy').addEventListener('click', function(){
+  var id = SH.revId; if(!id) return; var it = itemById[id]; if(!it) return;
+  var chips = Object.keys(SH.revChips).filter(function(k){ return SH.revChips[k]; });
+  copyText(buildRevisePrompt(it, chips, $('revMemo').value.trim()), '이 이미지 수정 프롬프트 복사됨');
+});
+$('misClose').addEventListener('click', closeMisModal);
+$('misModal').addEventListener('click', function(e){ if(e.target === $('misModal')) closeMisModal(); });
+$('misSave').addEventListener('click', saveMisFromSheet);
+$('misClear').addEventListener('click', function(){ var id = SH.misId; if(!id) return; clearEval(id); closeMisModal(); });
+bindSheetSwipe('revSheet', closeRevModal);
+bindSheetSwipe('misSheet', closeMisModal);
+
+$('revBarBtn').addEventListener('click', function(){ openReqModal('all'); });
+$('algoReqBtn').addEventListener('click', function(){ openReqModal('all'); });
+$('reqClose').addEventListener('click', closeReqModal);
+$('reqModal').addEventListener('click', function(e){ if(e.target === $('reqModal')) closeReqModal(); });
+$('reqTabs').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-rmode]') : null; if(!b) return;
+  SH.reqMode = b.getAttribute('data-rmode'); renderReqModal();
+});
+$('reqCopy').addEventListener('click', function(){ copyText(buildRequestMd(SH.reqMode), 'AI 개선 요청서 전체 복사됨'); });
+$('reqDl').addEventListener('click', function(){ downloadText('banjang-bg-ai-request-' + dateStamp() + '.md', buildRequestMd(SH.reqMode)); toast('.md 다운로드 — AI 개선 요청서 (' + (REQ_MODE_LABEL[SH.reqMode] || '통합') + ')'); });
+$('reqJson').addEventListener('click', function(){ downloadText('banjang-bg-ai-request-' + dateStamp() + '.json', JSON.stringify(reqJsonObj(), null, 1), 'application/json'); toast('JSON 내보내기 — AI 요청서'); });
 
 /* ───────────────────────── 8. 탭 ───────────────────────── */
 function switchTab(tab, noSave){
@@ -2171,16 +2866,24 @@ $('grid').addEventListener('click', function(e){
   var card = t.closest ? t.closest('.card') : null;
   if(!card) return;
   var id = card.getAttribute('data-id');
+  var reviseEl = t.closest ? t.closest('[data-revise]') : null;
+  if(reviseEl){ openRevModal(id); return; }
+  var noteRev = t.closest ? t.closest('[data-open-revise]') : null;
+  if(noteRev){ openRevModal(id); return; }
+  var noteMis = t.closest ? t.closest('[data-open-mis]') : null;
+  if(noteMis){ openMisModal(id); return; }
   var revEl = t.closest ? t.closest('[data-rev]') : null;
   if(revEl){ setReviewed(id, !isReviewed(id)); return; }
   var evEl = t.closest ? t.closest('[data-eval]') : null;
   if(evEl){
     var v = evEl.getAttribute('data-eval');
     var cur = evOf(id);
-    var rect = evEl.getBoundingClientRect();
-    if(v === 'mismatch' && cur && cur.v === 'mismatch'){ openReasonPop(id, rect); return; }
-    setEval(id, v, v === 'mismatch' ? '' : undefined);
-    if(v === 'mismatch' && evOf(id)) openReasonPop(id, rect);
+    if(v === 'mismatch'){
+      if(!(cur && cur.v === 'mismatch')) setEval(id, 'mismatch', '', true);
+      openMisModal(id);
+      return;
+    }
+    setEval(id, v, undefined);
     return;
   }
   var actEl = t.closest ? t.closest('[data-act]') : null;
@@ -2196,6 +2899,14 @@ $('grid').addEventListener('click', function(e){
 });
 $('grid').addEventListener('keydown', function(e){
   if(e.key !== 'Enter' && e.key !== ' ') return;
+  var noteEl = e.target.closest ? e.target.closest('.evnote') : null;
+  if(noteEl){
+    e.preventDefault();
+    var nc = noteEl.closest('.card'); if(!nc) return;
+    var nid = nc.getAttribute('data-id');
+    if(noteEl.hasAttribute('data-open-revise')) openRevModal(nid); else if(noteEl.hasAttribute('data-open-mis')) openMisModal(nid);
+    return;
+  }
   var sh = e.target.closest ? e.target.closest('.shot') : null;
   if(!sh) return;
   e.preventDefault();
@@ -2265,10 +2976,32 @@ function syncModalEval(){
   var rv = isReviewed(id);
   var rb = $('mRevBtn');
   if(rb){ rb.classList.toggle('on', rv); rb.setAttribute('aria-pressed', rv ? 'true' : 'false'); }
-  var curR = (ev === 'mismatch') ? (e.r || '') : null;
-  $('mReason').innerHTML = REASONS.map(function(r){
-    return '<button type="button" class="rchip'+(curR === r.code ? ' on' : '')+'" data-mrc="'+r.code+'">'+esc(r.label)+'</button>';
-  }).join('');
+  var rb2 = $('mReviseBtn');
+  var hr = hasRevise(id);
+  if(rb2){ rb2.classList.toggle('on', hr); rb2.setAttribute('aria-pressed', hr ? 'true' : 'false'); }
+  var rn = $('mReviseNote');
+  if(rn){
+    if(hr){
+      var rvz = reviseOf(id) || {};
+      rn.hidden = false;
+      rn.innerHTML = '<span class="rvtag">수정 요청</span>'
+        + '<span class="rvch">' + esc((rvz.chips && rvz.chips.length) ? rvz.chips.join(' · ') : '메모만') + '</span>'
+        + (rvz.memo ? '<span class="rvmemo">' + esc(rvz.memo) + '</span>' : '');
+    } else { rn.hidden = true; rn.innerHTML = ''; }
+  }
+  var mChips = misChipsOf(id);
+  var mArr = MIS_CHIPS.map(function(c2){
+    var on2 = mChips.indexOf(c2.code) >= 0;
+    return '<button type="button" class="rchip' + (on2 ? ' on' : '') + '" data-mrc="' + esc(c2.code) + '" aria-pressed="' + (on2 ? 'true' : 'false') + '">' + esc(c2.label) + '</button>';
+  });
+  REASONS.forEach(function(r){
+    if(mChips.indexOf(r.code) >= 0){
+      var dup = false; MIS_CHIPS.forEach(function(mc){ if(mc.code === r.code) dup = true; });
+      if(!dup) mArr.push('<button type="button" class="rchip on" data-mrc="' + esc(r.code) + '" aria-pressed="true">' + esc(r.label) + '</button>');
+    }
+  });
+  $('mReason').innerHTML = mArr.join('');
+  var mmb = $('mMisMore'); if(mmb) mmb.hidden = (ev !== 'mismatch');
   var W = W_CUR || computeWeights();
   var sc = Math.round(recScore(it, W));
   $('mEvalState').textContent = (ev ? ('현재 평가: ' + EVAL_LABEL[ev] + (e.r ? ' · ' + reasonLabel(e.r) : '')) : '아직 평가 없음') + ' · ' + (rv ? '확인 완료' : '미확인') + ' · 추천 점수 ' + sc + ' · 상단 ' + it.measured_top35_hex + ' / L ' + it.measured_full_lum + ' (' + toneName(it.tone_bucket) + ')';
@@ -2316,8 +3049,7 @@ function closeModal(){
   ms.style.transition = ''; ms.style.transform = ''; ms.style.opacity = '';
   card.style.transition = ''; card.style.transform = ''; card.style.opacity = '';
   $('mStage').classList.remove('dragging');
-  $('modal').hidden = true; ui.zoom = null; document.body.style.overflow = '';
-  if(!$('focusModal').hidden) document.body.style.overflow = 'hidden';
+  $('modal').hidden = true; ui.zoom = null; syncBodyLock();
 }
 function syncModal(){
   var ms = $('mShot');
@@ -2454,8 +3186,12 @@ $('mEval').addEventListener('click', function(e){
   var id = ui.zoom; if(!id) return;
   var v = b.getAttribute('data-mev');
   var cur = evOf(id);
-  if(v === 'mismatch' && cur && cur.v === 'mismatch'){ syncModalEval(); return; }
-  setEval(id, v, v === 'mismatch' ? '' : undefined);
+  if(v === 'mismatch'){
+    if(!(cur && cur.v === 'mismatch')) setEval(id, 'mismatch', '', true);
+    openMisModal(id);
+    return;
+  }
+  setEval(id, v, undefined);
   syncModalEval();
 });
 $('mRevBtn').addEventListener('click', function(){
@@ -2466,9 +3202,18 @@ $('mRevBtn').addEventListener('click', function(){
 $('mReason').addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('[data-mrc]') : null; if(!b) return;
   var id = ui.zoom; if(!id) return;
-  setEval(id, 'mismatch', b.getAttribute('data-mrc'));
+  var code = b.getAttribute('data-mrc');
+  var cur = evOf(id);
+  if(!(cur && cur.v === 'mismatch')) setEval(id, 'mismatch', '', true);
+  var arr = misChipsOf(id); var i = arr.indexOf(code);
+  if(i >= 0) arr.splice(i, 1); else arr.push(code);
+  setMisFeedback(id, arr, misMemoOf(id), true);
+  toast(arr.length ? ('방향 안 맞음 · ' + arr.map(misChipLabel).join(', ')) : '방향 안 맞음 (사유 미선택)');
   syncModalEval();
 });
+$('mReviseBtn').addEventListener('click', function(){ var id = ui.zoom; if(id) openRevModal(id); });
+$('mReviseNote').addEventListener('click', function(){ var id = ui.zoom; if(id) openRevModal(id); });
+$('mMisMore').addEventListener('click', function(){ var id = ui.zoom; if(id) openMisModal(id); });
 $('mTags').addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('[data-mtag]') : null; if(!b) return;
   var t = b.getAttribute('data-mtag'), i = ui.tags.indexOf(t);
@@ -2490,12 +3235,11 @@ function openFocus(){
   FX.ids = sortedList(visibleList()).map(function(it){ return it.id; });
   FX.i = 0; FX.busy = false; FX.drag = null;
   if(!FX.ids.length){ toast('평가할 이미지가 없습니다'); return; }
-  closeReasonPop();
   $('focusModal').hidden = false; document.body.style.overflow = 'hidden';
   showFocus();
 }
 function closeFocus(){
-  $('focusModal').hidden = true; document.body.style.overflow = '';
+  $('focusModal').hidden = true; syncBodyLock();
 }
 function syncFocusRev(){
   if(FX.i >= FX.ids.length) return;
@@ -2618,6 +3362,13 @@ $('fStage').addEventListener('pointercancel', function(e){ fDragEnd(e, true); })
 document.addEventListener('keydown', function(e){
   var t = e.target;
   var typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+  /* AI 요청서 · 피드백 시트 */
+  if(!$('reqModal').hidden){ if(e.key === 'Escape') closeReqModal(); return; }
+  if(!$('revModal').hidden || !$('misModal').hidden){
+    if(e.key === 'Escape'){ if(!$('revModal').hidden) closeRevModal(); if(!$('misModal').hidden) closeMisModal(); }
+    else if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ if(!$('revModal').hidden) saveRevFromSheet(); else saveMisFromSheet(); }
+    return;
+  }
   /* 집중 모드 */
   if(!$('focusModal').hidden){
     if(e.key === 'Escape'){ closeFocus(); return; }
@@ -2630,7 +3381,6 @@ document.addEventListener('keydown', function(e){
     if(fk === 'c' || fk === 'v'){ toggleFocusRev(); return; }
     return;
   }
-  if(e.key === 'Escape' && !$('reasonPop').hidden){ closeReasonPop(); return; }
   /* 확대 보기 모달 */
   if($('modal').hidden) return;
   if(e.key === 'Escape'){ closeModal(); return; }
