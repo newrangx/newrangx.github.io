@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#E9EBE6">
+<title>글반장 SNS 카드뉴스 미리보기 — 피클 제작분 (2026-12-27)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C644B'/%3E%3Ctext x='32' y='44' font-size='32' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%EA%B8%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --bg:#E9EBE6; --surface:#FFFFFF; --surface2:#F3F4EF; --text:#1A221D; --muted:#5E6A63;
+  --line:#D6DAD3; --line2:#E6E9E3; --accent:#0C644B; --accent-ink:#0C644B;
+  --accent-soft:rgba(12,100,75,.08); --accent-line:rgba(12,100,75,.30);
+  --shadow:0 1px 2px rgba(20,30,25,.06), 0 14px 34px -26px rgba(20,30,25,.45);
+  --pill:#EEF1EC;
+}
+html[data-theme="dark"]{
+  --bg:#0F1412; --surface:#151C18; --surface2:#1A231E; --text:#E7EDE9; --muted:#93A299;
+  --line:#28352E; --line2:#1F2A24; --accent:#45B894; --accent-ink:#8AD9BF;
+  --accent-soft:rgba(69,184,148,.12); --accent-line:rgba(69,184,148,.36);
+  --shadow:0 1px 2px rgba(0,0,0,.4); --pill:#1D2822;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:64px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- header ---------- */
+.hd{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd-in{max-width:1100px;margin:0 auto;padding:14px 16px 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hd h1{margin:0;font-size:clamp(18px,2.4vw,22px);font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.hd h1 span{color:var(--accent-ink);font-weight:700}
+.hd p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+.theme{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--muted);min-height:40px}
+.tabs{max-width:1100px;margin:0 auto;padding:0 12px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:10px 14px;border-radius:999px;font-size:14.5px;font-weight:700;color:var(--muted);background:var(--pill);border:1px solid transparent;white-space:nowrap;min-height:42px}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ---------- main ---------- */
+main{max-width:1100px;margin:0 auto;padding:0 0 20px}
+.sec{display:none}
+.sec.on{display:block}
+.lead{padding:16px 16px 6px;font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+.lead b{color:var(--text);font-weight:700}
+
+/* rail */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:10px 16px 18px;scrollbar-width:thin}
+.card{flex:0 0 auto;scroll-snap-align:center;width:min(78vw,330px);background:var(--surface);border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card.story{width:min(62vw,250px)}
+.card.fbcard{width:min(92vw,720px)}
+.shot{display:block;width:100%;padding:0;background:#0d1210;line-height:0;position:relative}
+.shot img{display:block;width:100%;height:auto}
+.shot .zoom{position:absolute;right:10px;top:10px;background:rgba(10,14,12,.72);color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.meta .top{display:flex;align-items:center;gap:8px}
+.meta .no{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:3px 7px;flex:none}
+.meta h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.meta .cap{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.meta .spec{margin:8px 0 0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.acts{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:12px;font-size:13.5px;font-weight:800;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:0 10px}
+.btn.ghost{background:var(--surface);color:var(--accent-ink);border-color:var(--accent-line)}
+.btn:active{transform:translateY(1px)}
+
+/* copy tab */
+.copywrap{padding:6px 16px 24px;display:flex;flex-direction:column;gap:14px;max-width:900px;margin:0 auto}
+.block{background:var(--surface);border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+.block .bh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line2)}
+.block .bh h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.block .bh .sub{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.copybtn{flex:none;border:1px solid var(--accent-line);color:var(--accent-ink);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;min-height:40px}
+.copybtn.ok{background:var(--accent);color:#fff;border-color:var(--accent)}
+.block pre{margin:0;padding:14px;font-family:var(--font);font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+.block .note{padding:0 14px 12px;font-size:12.5px;color:var(--muted);line-height:1.5;margin:0}
+
+/* foot note */
+.info{margin:6px 16px 0;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line2);font-size:13px;color:var(--muted);line-height:1.65}
+.info b{color:var(--text)}
+.info a{color:var(--accent-ink);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.drive{margin:14px 16px 0;display:flex;flex-wrap:wrap;gap:8px}
+.drive a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--accent-ink)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:200;background:#080C0A;display:none;flex-direction:column;touch-action:none}
+.lb.on{display:flex}
+.lb-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;color:#fff;flex:none}
+.lb-bar .cnt{font-size:14px;font-weight:700;margin-right:auto;font-variant-numeric:tabular-nums}
+.lb-btn{min-height:42px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:13.5px;font-weight:700}
+.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 8px 14px;overflow:hidden}
+.lb-stage img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.5);will-change:transform;user-select:none;-webkit-user-drag:none}
+.lb-nav{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 8px;pointer-events:none}
+.lb-nav button{pointer-events:auto;width:46px;height:64px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lb-hint{flex:none;text-align:center;color:rgba(255,255,255,.6);font-size:12.5px;padding:0 12px 14px}
+@media (min-width:900px){
+  .card{width:340px}
+  .card.story{width:280px}
+  .rail{padding-left:max(16px,calc((100vw - 1100px)/2 + 16px));padding-right:max(16px,calc((100vw - 1100px)/2 + 16px))}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="hd-in">
+    <div>
+      <h1>글반장 SNS 카드뉴스 <span>피클 제작분</span></h1>
+      <p>「오늘의 운세 × 문장」 캐러셀 7장 · 스토리 2장 · 대표 이미지 1장 — 2026-12-27</p>
+    </div>
+    <button class="theme" id="themeBtn" type="button" aria-label="테마 바꾸기">다크</button>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="세트 선택">
+    <button type="button" data-tab="carousel" class="on" role="tab" aria-selected="true">인스타·스레드 캐러셀 7장</button>
+    <button type="button" data-tab="story" role="tab" aria-selected="false">스토리·릴스 2장</button>
+    <button type="button" data-tab="fb" role="tab" aria-selected="false">페이스북·블로그 1장</button>
+    <button type="button" data-tab="copy" role="tab" aria-selected="false">캡션 · 대본</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 캐러셀 -->
+  <section class="sec on" id="tab-carousel">
+    <p class="lead"><b>인스타그램 · 스레드 캐러셀</b> — 1080×1350 (4:5) 7장. 01→07 순서로 올립니다. 옆으로 넘기고, 이미지를 누르면 크게 봅니다.</p>
+    <div class="rail" id="railCarousel"></div>
+  </section>
+
+  <!-- 스토리 -->
+  <section class="sec" id="tab-story">
+    <p class="lead"><b>인스타 스토리 · 릴스 커버</b> — 1080×1920 (9:16) 2장. 링크 스티커는 하단 안내 문구 위에 붙입니다. 링크: <b>newrangx.github.io/banjang</b></p>
+    <div class="rail" id="railStory"></div>
+  </section>
+
+  <!-- FB/블로그 -->
+  <section class="sec" id="tab-fb">
+    <p class="lead"><b>페이스북 링크 카드 · 네이버 블로그 대표 이미지 · 카톡 OG</b> — 1200×630 (1.91:1) 1장.</p>
+    <div class="rail" id="railFb"></div>
+  </section>
+
+  <!-- 캡션 -->
+  <section class="sec" id="tab-copy">
+    <div class="copywrap" id="copyWrap"></div>
+  </section>
+
+  <div class="info">
+    <b>제작: 피클</b> · 2026-12-27 · 글반장 라이브 B안(<code>305085a</code>) 기준 — 실사 배경(<code>banjang-bg-lab</code>: bg_25 · bg_66 · bg_48) + 실제 앱 화면(<code>gb_full_miniapp_*.png</code>) + 실제 9:16 저장 이미지. 일러스트 0장, 원고에 없는 수치·후기·이벤트 없음.<br>
+    라이브: <a href="https://newrangx.github.io/banjang/" target="_blank" rel="noopener">newrangx.github.io/banjang</a>
+  </div>
+  <div class="drive">
+    <a href="https://drive.google.com/drive/folders/1ThUbzTqjjWn8gtTKZWRY2T7AiuDgoK4-" target="_blank" rel="noopener">📁 드라이브 원본 폴더 (글반장_SNS_카드뉴스_2026-12-27)</a>
+    <a href="https://newrangx.github.io/banjang/" target="_blank" rel="noopener">↗ 글반장 라이브</a>
+  </div>
+</main>
+
+<!-- 라이트박스 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="크게 보기">
+  <div class="lb-bar">
+    <span class="cnt" id="lbCount">1 / 7</span>
+    <a class="lb-btn" id="lbDl" href="#" download>PNG 저장</a>
+    <button class="lb-btn" id="lbClose" type="button">닫기 ✕</button>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <div class="lb-nav"><button type="button" id="lbPrev" aria-label="이전">‹</button><button type="button" id="lbNext" aria-label="다음">›</button></div>
+  <div class="lb-hint">옆으로 밀어 다음 장 · 아래로 밀어 닫기</div>
+</div>
+
+<script>
+(function(){
+  var IMGS = [
+    {id:'slide01', no:'01', title:'표지 · 훅', cap:'오늘, 당신에게 어울리는 문장은?', img:'img/slide01.png', dl:'01_표지_훅_1080x1350.png', spec:'1080×1350 · 1.18 MB', grp:'carousel'},
+    {id:'slide02', no:'02', title:'문제 공감', cap:'문장은 많은데, 내 문장은 없다.', img:'img/slide02.png', dl:'02_문제공감_1080x1350.png', spec:'1080×1350 · 0.67 MB', grp:'carousel'},
+    {id:'slide03', no:'03', title:'오늘의 운세 — 사주 · 띠 · 별자리', cap:'태어난 날만 고르면, 오늘의 흐름이 일상어로', img:'img/slide03.png', dl:'03_오늘의운세_사주·띠·별자리_1080x1350.png', spec:'1080×1350 · 0.73 MB', grp:'carousel'},
+    {id:'slide04', no:'04', title:'타로 78장', cap:'78장 중 한 장이, 오늘의 문장을 고릅니다.', img:'img/slide04.png', dl:'04_타로78장_1080x1350.png', spec:'1080×1350 · 1.05 MB', grp:'carousel'},
+    {id:'slide05', no:'05', title:'비슷한 문장 · 반대 관점', cap:'한 문장에서 끝나지 않습니다.', img:'img/slide05.png', dl:'05_비슷한문장·반대관점_1080x1350.png', spec:'1080×1350 · 0.83 MB', grp:'carousel'},
+    {id:'slide06', no:'06', title:'9:16 저장 이미지', cap:'마음에 든 문장은 9:16 이미지로 저장', img:'img/slide06.png', dl:'06_9x16_공유이미지_1080x1350.png', spec:'1080×1350 · 0.62 MB', grp:'carousel'},
+    {id:'slide07', no:'07', title:'CTA — 저장 · 프로필 링크', cap:'오늘의 문장, 한 장만 가져가세요.', img:'img/slide07.png', dl:'07_CTA_저장·프로필링크_1080x1350.png', spec:'1080×1350 · 0.87 MB', grp:'carousel'},
+    {id:'story01', no:'S1', title:'스토리 01 — 오늘의 운세', cap:'오늘, 당신에게 어울리는 문장은?', img:'img/story01.png', dl:'story_01_오늘의운세_1080x1920.png', spec:'1080×1920 · 1.29 MB', grp:'story'},
+    {id:'story02', no:'S2', title:'스토리 02 — 타로 · 문장', cap:'오늘 뽑은 카드 한 장, 그 카드가 고른 문장.', img:'img/story02.png', dl:'story_02_타로_문장_1080x1920.png', spec:'1080×1920 · 1.28 MB', grp:'story'},
+    {id:'fb', no:'F1', title:'대표 이미지 — 페이스북 · 블로그', cap:'오늘의 운세 × 문장', img:'img/fb_blog_1200x630.png', dl:'fb_blog_대표_1200x630.png', spec:'1200×630 · 0.53 MB', grp:'fb'}
+  ];
+
+  function cardHTML(it, idx){
+    var cls = 'card' + (it.grp==='story' ? ' story' : '') + (it.grp==='fb' ? ' fbcard' : '');
+    return '<article class="'+cls+'">'
+      + '<button class="shot" type="button" data-open="'+idx+'" aria-label="'+it.no+' '+it.title+' 크게 보기">'
+      + '<img src="'+it.img+'" alt="'+it.no+' '+it.title+'" loading="lazy" decoding="async"><span class="zoom">크게 보기</span></button>'
+      + '<div class="meta"><div class="top"><span class="no">'+it.no+'</span><h2>'+it.title+'</h2></div>'
+      + '<p class="cap">'+it.cap+'</p><p class="spec">'+it.spec+' · PNG</p>'
+      + '<div class="acts"><a class="btn" href="'+it.img+'" download="'+it.dl+'">PNG 다운로드</a>'
+      + '<button class="btn ghost" type="button" data-open="'+idx+'">크게 보기</button></div></div></article>';
+  }
+  var R = {carousel:document.getElementById('railCarousel'), story:document.getElementById('railStory'), fb:document.getElementById('railFb')};
+  IMGS.forEach(function(it, idx){
+    var k = it.grp === 'carousel' ? 'carousel' : (it.grp === 'story' ? 'story' : 'fb');
+    R[k].insertAdjacentHTML('beforeend', cardHTML(it, idx));
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = document.getElementById('tabs');
+  tabs.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-tab]'); if(!b) return;
+    tabs.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); x.setAttribute('aria-selected', x===b ? 'true':'false'); });
+    document.querySelectorAll('.sec').forEach(function(s){ s.classList.toggle('on', s.id === 'tab-'+b.dataset.tab); });
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement, tBtn = document.getElementById('themeBtn');
+  function applyTheme(t){ root.setAttribute('data-theme', t); tBtn.textContent = t==='dark' ? '라이트' : '다크'; try{localStorage.setItem('gb-sns-preview-theme', t);}catch(e){} }
+  try{ var sv = localStorage.getItem('gb-sns-preview-theme'); if(sv) applyTheme(sv); }catch(e){}
+  tBtn.addEventListener('click', function(){ applyTheme(root.getAttribute('data-theme')==='dark' ? 'light' : 'dark'); });
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount'), lbDl = document.getElementById('lbDl'), lbStage = document.getElementById('lbStage');
+  var cur = 0, lbOpen = false;
+  function show(i){
+    cur = (i + IMGS.length) % IMGS.length;
+    var it = IMGS[cur];
+    lbImg.src = it.img; lbImg.alt = it.no + ' ' + it.title;
+    lbCount.textContent = it.no + '  ·  ' + (cur+1) + ' / ' + IMGS.length + '  —  ' + it.title;
+    lbDl.href = it.img; lbDl.setAttribute('download', it.dl);
+    lbImg.style.transform = '';
+    try{ history.replaceState(null, '', '#' + it.id); }catch(e){}
+  }
+  function open(i){ lbOpen = true; show(i); lb.classList.add('on'); document.body.style.overflow='hidden'; }
+  function close(){ lbOpen = false; lb.classList.remove('on'); document.body.style.overflow=''; lbImg.style.transform=''; try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+  document.addEventListener('click', function(e){
+    var o = e.target.closest('[data-open]');
+    if(o){ open(parseInt(o.dataset.open,10)); return; }
+    if(e.target === lbStage || e.target === lb){ close(); }
+  });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function(){ show(cur-1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ show(cur+1); });
+  window.addEventListener('keydown', function(e){
+    if(!lbOpen) return;
+    if(e.key === 'Escape') close();
+    else if(e.key === 'ArrowLeft') show(cur-1);
+    else if(e.key === 'ArrowRight') show(cur+1);
+  });
+  /* swipe */
+  var sx=0, sy=0, dragging=false, dx=0, dy=0;
+  lbStage.addEventListener('pointerdown', function(e){ dragging=true; sx=e.clientX; sy=e.clientY; dx=0; dy=0; lbImg.style.transition='none'; try{lbStage.setPointerCapture(e.pointerId);}catch(err){} });
+  lbStage.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    dx = e.clientX - sx; dy = e.clientY - sy;
+    if(Math.abs(dy) > Math.abs(dx)){ lbImg.style.transform = 'translateY('+Math.max(0,dy)+'px)'; lbImg.style.opacity = String(Math.max(.35, 1 - Math.abs(dy)/420)); }
+    else { lbImg.style.transform = 'translateX('+ (dx*0.35) +'px)'; }
+  });
+  lbStage.addEventListener('pointerup', function(){
+    if(!dragging) return; dragging=false;
+    lbImg.style.transition = 'transform .18s ease, opacity .18s ease';
+    if(dy > 110 && Math.abs(dy) > Math.abs(dx)){ close(); return; }
+    if(Math.abs(dx) > 56){ show(cur + (dx < 0 ? 1 : -1)); return; }
+    lbImg.style.transform = ''; lbImg.style.opacity = '';
+  });
+  lbStage.addEventListener('pointercancel', function(){ dragging=false; lbImg.style.transform=''; lbImg.style.opacity=''; });
+  /* deep link */
+  if(location.hash){ var h = location.hash.slice(1); var k = IMGS.findIndex(function(it){return it.id === h;}); if(k >= 0){ var tb = h==='fb' ? 'fb' : (h.indexOf('story') === 0 ? 'story' : 'carousel'); var btn = tabs.querySelector('button[data-tab="'+tb+'"]'); if(btn) btn.click(); open(k); } }
+
+  /* ---------- copy blocks ---------- */
+  var BLOCKS = [
+    {t:'인스타그램 · 스레드 캐러셀 캡션', sub:'01→07 순서로 업로드 · 첫 줄(125자 노출) · 해시태그 10개', body:
+`오늘, 당신에게 어울리는 문장은?
+
+좋다는 글은 넘치는데, 오늘의 나에게 와닿는 한 줄은 좀처럼 없습니다.
+
+글반장에 ‘오늘의 운세’가 붙었습니다.
+사주·띠·별자리, 또는 타로 78장 중 한 장을 고르면
+그날의 흐름을 일상어로 풀어 주고, 어울리는 문장 한 장을 데려옵니다.
+
+· 사주 · 띠 · 별자리 3탭 — 태어난 날만 고르면 끝
+· 타로 78장 — 1장 뽑기, 3장 뽑기
+· 마음에 걸린 문장을 열면 비슷한 문장 3개, 반대 관점의 문장 3개
+· 마음에 든 문장은 9:16 이미지로 저장
+
+2016년부터 모은 2,898개의 문장.
+무료이고, 로그인도 없습니다. 생년월일은 서버로 보내지 않고 기기에만 남습니다.
+
+지금 저장해 두고, 흔들리는 날 꺼내 보세요.
+오늘 더 끌리는 쪽은? ① 운세 ② 타로 — 번호만 댓글로 남겨주세요.
+
+프로필 링크 → 글반장 (newrangx.github.io/banjang)
+
+#글반장 #오늘의운세 #오늘의문장 #타로 #타로카드 #사주 #띠별운세 #별자리운세 #명언 #좋은글귀`},
+    {t:'스레드 첫 글 (복붙 금지 · 따로 쓰는 훅)', sub:'답글에 2~7컷을 이어 붙입니다', body:
+`오늘, 당신에게 어울리는 문장은? 사주·띠·별자리·타로 78장으로 고르는 오늘의 한 장.`},
+    {t:'인스타 스토리 2장 · 링크 스티커', sub:'스토리 01 / 스토리 02 — 링크 스티커 문구와 주소', body:
+`[스토리 01] story_01_오늘의운세_1080x1920.png
+링크 스티커 문구: 오늘의 문장 뽑기
+링크: https://newrangx.github.io/banjang/
+
+[스토리 02] story_02_타로_문장_1080x1920.png
+링크 스티커 문구: 오늘의 카드 뽑기
+링크: https://newrangx.github.io/banjang/
+
+손글씨 답장 유도: 오늘 카드 뭐 나왔는지 답장으로 알려주세요`},
+    {t:'페이스북 — 대표 이미지 + 링크', sub:'fb_blog_대표_1200x630.png · 링크 카드', body:
+`오늘의 운세로 방향을 잡고, 그날의 문장을 고릅니다.
+
+사주·띠·별자리 3탭, 타로 78장(1장·3장 뽑기) 중 하나만 고르면
+그날의 흐름을 일상어로 풀어 주고, 어울리는 문장 한 장을 데려옵니다.
+문장을 열면 비슷한 문장 3개와 반대 관점의 문장 3개가 옆에 있고,
+마음에 든 문장은 9:16 이미지로 저장할 수 있습니다.
+
+2016년부터 모은 2,898개의 문장 · 무료 · 로그인 없음.
+생년월일은 서버로 보내지 않고 기기에만 남습니다.
+
+오늘 더 끌리는 쪽은 1 운세, 2 타로 — 번호만 댓글로 남겨주세요.
+👉 https://newrangx.github.io/banjang/`},
+    {t:'네이버 블로그 — 제목안 3 · 첫 문단', sub:'대표 이미지 fb_blog_대표_1200x630.png · 이미지 순서 01→03→04→05→06→07', body:
+`[제목안]
+1. 오늘의 운세 × 문장 — 사주·띠·별자리·타로 78장으로 고르는 오늘의 한 줄
+2. "오늘, 당신에게 어울리는 문장은?" 글반장 운세·타로·문장 기능 정리
+3. 마음이 흔들리는 날, 운세로 방향을 잡고 문장으로 한 장 — 글반장
+
+[첫 문단]
+좋다는 글은 많은데, 정작 오늘의 나에게 와닿는 한 줄은 좀처럼 없습니다.
+2016년부터 문장을 모아 온 글반장(newrangx.github.io/banjang)에 ‘오늘의 운세’가 붙었습니다.
+사주·띠·별자리, 또는 타로 78장 중 한 장을 고르면 그날의 흐름을 일상어로 풀어 주고,
+그 흐름에 어울리는 문장 한 장을 함께 보여 줍니다.
+
+[H2 구성]
+① 사주 · 띠 · 별자리 — 태어난 날만 고르면 끝 (03컷 · 스토리 01)
+② 타로 78장 — 한 장 뽑기, 세 장 뽑기 (04컷 · 스토리 02)
+③ 한 문장에서 끝나지 않습니다 — 비슷한 문장 3 · 반대 관점 3 (05컷)
+④ 마음에 든 문장은 9:16 이미지로 저장 (06컷)
+마무리: 무료, 로그인 없음. 입력한 생년월일은 서버로 보내지 않고 기기에만 남습니다. → https://newrangx.github.io/banjang/ (07컷)`},
+    {t:'X(트위터) — 이미지 4장 (01 · 03 · 04 · 06)', sub:'한 트윗에 4장', body:
+`오늘, 당신에게 어울리는 문장은?
+사주·띠·별자리·타로 78장으로 오늘의 문장을 고르는 글반장.
+2016년부터 모은 2,898개의 문장 · 무료 · 로그인 없음
+newrangx.github.io/banjang`},
+    {t:'15초 릴스 대본 (세로 1080×1920)', sub:'자막만 · 저자 이름으로 시작하지 않음 · 커버는 story_01', body:
+`0.0–2.5s  bg_25 등대 사진 위  |  오늘, 당신에게 어울리는 문장은?
+2.5–5.5s  종이 배경           |  문장은 많은데, 내 문장은 없다
+5.5–9.0s  오늘의 운세 입력→결과 |  태어난 날만 고르면, 오늘의 흐름이 일상어로
+9.0–11.5s 타로 카드 뽑기 화면  |  78장 중 한 장이 오늘의 문장을 고릅니다
+11.5–13.5s 9:16 저장 이미지 2장 |  마음에 든 문장은 9:16으로 저장
+13.5–15.0s 프로필 링크 · 질문  |  ① 운세 ② 타로 — 번호만 남겨주세요
+말미 2초 고정 자막: 글반장 — 2016년부터 모은 2,898개의 문장`}
+  ];
+  var cw = document.getElementById('copyWrap');
+  BLOCKS.forEach(function(b, i){
+    cw.insertAdjacentHTML('beforeend',
+      '<div class="block"><div class="bh"><h3>'+b.t+'<span class="sub">'+b.sub+'</span></h3><button class="copybtn" type="button" data-copy="'+i+'">복사</button></div><pre>'+ b.body.replace(/</g,'&lt;') +'</pre></div>');
+  });
+  cw.addEventListener('click', function(e){
+    var b = e.target.closest('[data-copy]'); if(!b) return;
+    var text = BLOCKS[parseInt(b.dataset.copy,10)].body;
+    function done(ok){ b.textContent = ok ? '복사됨 ✓' : '복사 실패'; b.classList.toggle('ok', ok); setTimeout(function(){ b.textContent='복사'; b.classList.remove('ok'); }, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);}, function(){ done(fallback(text)); }); }
+    else done(fallback(text));
+    function fallback(t){ try{ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); ta.remove(); return ok; }catch(err){ return false; } }
+  });
+})();
+</script>
+</body>
+</html>
