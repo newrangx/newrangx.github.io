@@ -1,0 +1,16 @@
+{
+  "name": "한국관광 원형 배지",
+  "short_name": "관광 배지",
+  "description": "한국관광 원형 핀배지 40종 컬렉션 · 17개 지역 랜드마크 · 8가지 스타일 · 피클 AI 20 + 피클 SVG 20 · 시장조사·트렌드·프롬프트",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F8",
+  "theme_color": "#F4F6F8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
