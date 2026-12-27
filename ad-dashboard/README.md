@@ -19,5 +19,5 @@
 - 노출 0건이면 `데이터 수집 중 (노출 0건)`으로 사실 표기한다. API 데이터가 없거나 실패하면 정적 시드·수동 기록만으로 그대로 동작한다.
 - 보유 잔액 KPI는 API 데이터가 있으면 `비즈머니` 값을 우선 표시(라벨 옆 `API` 표시). 캠페인 카드에는 이름이 일치하는 API 캠페인의 `API 실조회` 줄이 붙는다.
 - 데이터 생성: `work/sync_naver_searchad.py` (공식 API `api.searchad.naver.com`). 시크릿 3종은 실행 시 환경변수로만 읽으며 JSON·코드·커밋에 남기지 않는다. `customerId` 등 계정 식별자는 저장하지 않는다.
-- 갱신: 매일 08:35 KST 예약(`scheduled-actions/📈-검색광고-대시보드-api-자동-갱신`)이 변경분을 커밋·푸시. 화면의 `↻ 새로고침`은 JSON을 다시 읽는다.
+- 갱신: 매일 08:35 KST 예약 작업(`scheduled-actions/📈-검색광고-대시보드-api-자동-갱신`, 초안)이 수치 변경분을 커밋·푸시하는 구조. 화면의 `↻ 새로고침`은 JSON을 다시 읽는다.
 - `data/live_naver.json` 키: `syncedAt`·`syncedAtKst`·`stateDigest`(실질 수치 지문 — 예약 갱신이 변경 판단에 사용)·`bizmoney`·`campaigns[]`·`adgroups[]`·`keywords[]`·`ads[]`·`excludedKeywords[]`·`channels[]`·`stats7d`·`stats30d`·`daily[]`·`apiStatus`
