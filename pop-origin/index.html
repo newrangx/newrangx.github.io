@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3F1EA">
+<title>POP 글씨의 기원 — 블로그 포스팅 · SNS 캐러셀 (피클안, 2026-12-28)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C93A22'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+ --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ --bg:#F3F1EA; --surface:#FFFFFF; --surface2:#F8F6F0; --text:#1B1A15; --muted:#67614F;
+ --line:#DCD6C7; --line2:#EAE5D9; --accent:#C93A22; --accent-ink:#B2321D; --accent-soft:rgba(201,58,34,.08);
+ --ink:#1B1A15; --yellow:#F5C63F; --blue:#1C4A8A; --shadow:0 1px 2px rgba(20,20,10,.05),0 16px 36px -28px rgba(20,20,10,.4);
+}
+html[data-theme="dark"]{
+ --bg:#12110E; --surface:#1A1814; --surface2:#201D18; --text:#EDE8DC; --muted:#A79E8B;
+ --line:#35302A; --line2:#282420; --accent:#F0705A; --accent-ink:#F58C79; --accent-soft:rgba(240,112,90,.14);
+ --ink:#EDE8DC; --yellow:#E8B62F; --blue:#7FA7E0; --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:72px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hd{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd-in{max-width:1120px;margin:0 auto;padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hd h1{margin:0;font-size:clamp(18px,2.4vw,23px);font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.hd p{margin:3px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.theme{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--muted);min-height:42px}
+.tabs{max-width:1120px;margin:0 auto;padding:2px 12px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:10px 15px;border-radius:999px;font-size:14.5px;font-weight:800;color:var(--muted);background:var(--surface2);border:1px solid var(--line2);white-space:nowrap;min-height:44px;letter-spacing:-.01em}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:0 0 24px}
+.sec{display:none}
+.sec.on{display:block}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.wide{max-width:1120px;margin:0 auto;padding:0 16px}
+.leadbar{margin:16px auto 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;font-size:14.5px;font-weight:800;border:1px solid var(--accent);background:var(--accent);color:#fff;letter-spacing:-.01em}
+.btn.ghost{background:var(--surface);color:var(--accent-ink);border-color:var(--line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn:active{transform:translateY(1px)}
+.note{font-size:13.5px;color:var(--muted)}
+/* article */
+.arthead{padding:26px 0 6px}
+.kicker{font-size:14px;font-weight:800;color:var(--accent);letter-spacing:.04em}
+.arthead h2{margin:8px 0 0;font-size:clamp(28px,4.6vw,44px);line-height:1.18;font-weight:900;letter-spacing:-.035em}
+.meta{margin-top:10px;font-size:14px;color:var(--muted)}
+.tcard{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:10px 12px;margin-top:8px}
+.tcard .tno{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.tcard p{margin:0;flex:1;font-weight:700;letter-spacing:-.02em;font-size:16.5px;line-height:1.4}
+.lead{margin:24px 0 0;font-size:clamp(19px,2.4vw,22px);line-height:1.65;font-weight:600;letter-spacing:-.02em}
+.lead p{margin:0}
+.post-sec{margin-top:44px;padding-top:26px;border-top:2px solid var(--ink)}
+.sec-top{display:flex;align-items:center;gap:10px}
+.sec-no{font-weight:900;font-size:14px;background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:6px;font-variant-numeric:tabular-nums}
+.sec-kicker{font-size:14px;font-weight:800;color:var(--accent)}
+.sec-top .btn{margin-left:auto}
+.post-sec h3{margin:10px 0 0;font-size:clamp(23px,3.2vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.25}
+.figs{display:grid;gap:14px;margin-top:16px}
+.figs.n2{grid-template-columns:1fr 1fr}
+.figs.n3{grid-template-columns:1.25fr 1fr 1fr}
+.fig{margin:0;background:var(--surface);border:1px solid var(--line2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.figopen{display:block;width:100%;padding:0;background:#0d0c0a;line-height:0}
+.figopen img{width:100%;height:250px;object-fit:cover;transition:transform .25s}
+.fig.contain .figopen{background:#EDE7D9;display:flex;align-items:center;justify-content:center}
+.fig.contain .figopen img{object-fit:contain}
+.fig.contain .figopen:hover img{transform:none}
+.figs.n3 .figopen img{height:250px}
+.figopen:hover img{transform:scale(1.02)}
+.fig figcaption{padding:10px 12px 12px;font-size:13.5px;line-height:1.45;color:var(--text)}
+.fig .cap-t{font-weight:700;letter-spacing:-.01em}
+.fig .src{color:var(--muted);font-size:12.5px}
+.dlrow{display:flex;gap:6px;margin-top:8px}
+.dl{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);font-size:12.5px;font-weight:800;color:var(--muted);text-decoration:none}
+.dl:hover{border-color:var(--accent);color:var(--accent-ink)}
+.paras{margin-top:16px}
+.paras p{margin:0 0 8px;font-size:clamp(17.5px,2.05vw,20px);line-height:1.6;font-weight:500;letter-spacing:-.02em}
+.callout{margin-top:14px;background:var(--ink);color:var(--bg);border-radius:12px;padding:16px 18px}
+.callout b{display:block;font-size:clamp(18px,2.3vw,22px);font-weight:800;letter-spacing:-.01em}
+.callout span{display:block;font-size:14.5px;margin-top:4px;opacity:.85}
+.factbox{margin-top:44px;padding:22px;border-radius:16px;background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--yellow)}
+.factbox h3{margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em}
+.factbox ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.factbox li{font-size:17px;font-weight:600;letter-spacing:-.015em;padding-left:18px;position:relative}
+.factbox li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;background:var(--accent)}
+.tl{margin:36px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:112px 62px 1fr;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line2);font-size:16px}
+.tl .ty{font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tl .tc{font-size:13px;font-weight:800;color:var(--accent)}
+.tl .tt{font-weight:500;letter-spacing:-.015em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14.5px;font-weight:700;color:var(--accent-ink)}
+.srcs{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.srcs li{font-size:14.5px;line-height:1.5;padding-left:14px;position:relative}
+.srcs li:before{content:"↗";position:absolute;left:0;color:var(--accent);font-size:12px;top:3px}
+.srcs a{text-decoration:none;border-bottom:1px solid var(--line);word-break:break-word}
+.srcs a:hover{border-color:var(--accent)}
+.block-h{display:flex;align-items:center;gap:10px;margin:36px 0 0;padding-top:22px;border-top:2px solid var(--ink)}
+.block-h h3{margin:0;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.block-h .btn{margin-left:auto}
+/* carousel tab */
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.ccard{background:var(--surface);border:1px solid var(--line2);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.copen{display:block;padding:0;line-height:0;background:#0d0c0a}
+.copen img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cmeta{padding:10px 12px 12px}
+.cmeta b{font-size:14.5px;letter-spacing:-.01em}
+.cno{display:inline-block;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums}
+.cmeta p{margin:5px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.capbox{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.capbox pre{margin:10px 0 0;white-space:pre-wrap;font-family:inherit;font-size:15.5px;line-height:1.6;font-weight:500}
+/* facts tab */
+.era{margin:30px 0 8px;font-size:20px;font-weight:900;letter-spacing:-.02em;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.flist{display:grid;gap:10px}
+.fitem{background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:14px 16px}
+.fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fh b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.badge{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--line)}
+.b-news{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+.b-off{background:rgba(28,74,138,.1);color:var(--blue);border-color:transparent}
+.b-int{background:rgba(245,198,63,.22);color:#7a5a00;border-color:transparent}
+html[data-theme="dark"] .b-int{color:#F5C63F}
+.fitem p{margin:6px 0 0;font-size:15.5px;line-height:1.55;letter-spacing:-.015em}
+.fsrc{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--accent-ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.unv{margin:14px 0 0;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px dashed var(--line);list-style:none;display:grid;gap:6px;font-size:15px}
+.unv li{padding-left:16px;position:relative}
+.unv li:before{content:"?";position:absolute;left:0;font-weight:900;color:var(--accent)}
+/* credits */
+.ctable{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.ctable td{padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.45}
+.ctable img{width:64px;height:48px;object-fit:cover;border-radius:6px}
+.ctable code{font-size:12px;color:var(--muted);word-break:break-all}
+.ctable .src{color:var(--muted);font-size:12.5px}
+/* pending */
+.pslots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.pslot{background:var(--surface);border:2px dashed var(--line);border-radius:18px;padding:20px;min-height:260px;display:flex;flex-direction:column}
+.pslot .who{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;letter-spacing:-.02em}
+.pwait{margin-left:auto;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(245,198,63,.25);color:#7a5a00}
+html[data-theme="dark"] .pwait{color:#F5C63F}
+.pslot p{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.55}
+.pslot ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:var(--muted);display:grid;gap:4px}
+.pslot .slotempty{margin-top:auto;border-top:1px solid var(--line2);padding-top:10px;font-size:13px;color:var(--muted);font-weight:700}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(12,11,9,.92);z-index:99;display:flex;align-items:center;justify-content:center;padding:18px}
+.lb-box{max-width:min(1000px,96vw);max-height:94vh;display:flex;flex-direction:column;gap:10px}
+.lb-box img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:10px;margin:0 auto}
+.lb-cap{color:#F3EFE4;font-size:14.5px;line-height:1.5}
+.lb-acts{display:flex;gap:8px;flex-wrap:wrap}
+.lb-acts a,.lb-acts button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#F3EFE4;color:#17150F;font-size:13.5px;font-weight:800;text-decoration:none}
+.lb-x{position:absolute;top:14px;right:16px;width:46px;height:46px;border-radius:50%;background:#F3EFE4;color:#17150F;font-size:22px;font-weight:900}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:800;z-index:120;opacity:0;pointer-events:none;transition:opacity .18s}
+.toast.on{opacity:1}
+@media (max-width:820px){
+ .cgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .figs.n2,.figs.n3{grid-template-columns:1fr}
+ .figopen img,.figs.n3 .figopen img{height:230px}
+ .pslots{grid-template-columns:1fr}
+ .tl li{grid-template-columns:92px 54px 1fr;font-size:15px}
+ .ctable td:nth-child(4){display:none}
+ .hd p{display:none}
+}
+@media (max-width:420px){
+ .wrap,.wide{padding:0 14px}
+ .tcard p{font-size:15.5px}
+ .tcard .btn{display:none}
+ .cgrid{gap:8px}
+ .cmeta p{display:none}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="hd-in">
+    <div>
+      <h1>POP 글씨의 기원 <span style="color:var(--accent)">·</span> 블로그 포스팅 · SNS 캐러셀</h1>
+      <p>피클안 (2026-12-28) · 이미지 중심 블로그 원고 + 1080×1350 캐러셀 8장 + 연대기·출처 · <b>지과장·뮤대리 안은 회수 후 4번 탭에 그대로 꽂힙니다</b></p>
+    </div>
+    <button class="theme" id="themeBtn" type="button">다크 보기</button>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="탭">
+    <button type="button" role="tab" data-tab="blog" class="on" aria-selected="true">블로그 포스팅 (이미지 중심)</button>
+    <button type="button" role="tab" data-tab="carousel" aria-selected="false">SNS 캐러셀 8장 (피클)</button>
+    <button type="button" role="tab" data-tab="facts" aria-selected="false">연대기·출처 (팩트)</button>
+    <button type="button" role="tab" data-tab="pending" aria-selected="false">지과장·뮤대리 안 (대기 중)</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ BLOG ============ -->
+<section class="sec on" id="tab-blog" role="tabpanel">
+  <div class="wrap">
+    <div class="leadbar">
+      <button class="btn" type="button" data-copy="cp-all">전체 본문 복사</button>
+      <button class="btn ghost" type="button" data-copy="cp-tags">태그 복사</button>
+      <span class="note">사진을 누르면 크게 보기 · 각 사진 아래 WebP / PNG 저장</span>
+    </div>
+    <div class="arthead">
+      <div class="kicker">POP 글씨 스터디 · 01</div>
+      <h2>김밥집 둥근 글씨, 원래 미국 슈퍼마켓에서 시작됐다</h2>
+      <div class="meta">2026. 12. 28 · 뉴랑 디자인 · 읽는 데 약 4분 · 사진 18장</div>
+    </div>
+
+    <div class="block-h" style="margin-top:24px"><h3>제목 후보 3개</h3></div>
+    <div class="tcard"><span class="tno">1</span><p>김밥집 둥근 글씨, 원래 미국 슈퍼마켓에서 시작됐다</p><button class="btn ghost sm" type="button" data-copy="cp-title-0">복사</button></div><div class="tcard"><span class="tno">2</span><p>POP 글씨의 기원 — 1930년 미국 매대에서 한국 김밥집까지</p><button class="btn ghost sm" type="button" data-copy="cp-title-1">복사</button></div><div class="tcard"><span class="tno">3</span><p>점원을 대신한 손글씨, ‘POP 예쁜 글씨’ 100년사</p><button class="btn ghost sm" type="button" data-copy="cp-title-2">복사</button></div>
+
+    <div class="lead">
+      <p>분식집 메뉴판, 휴대폰 매장의 ‘공짜’, 학원 앞 둥근 글씨.</p><p>모두 ‘POP 글씨’다. 어디서 왔고, 어떻게 여기까지 왔을까.</p><p>미국 쇼카드에서 한국 동네 가게까지, 100년을 짧게 따라가 본다.</p>
+      <div class="dlrow"><button class="btn ghost sm" type="button" data-copy="cp-lead">도입 복사</button></div>
+    </div>
+
+    <section class="post-sec" id="sec-01">
+  <div class="sec-top"><span class="sec-no">01</span><span class="sec-kicker">정의</span><button class="btn ghost sm" type="button" data-copy="cp-sec-01">이 섹션 복사</button></div>
+  <h3>POP 글씨는 무엇일까</h3>
+  <div class="figs n2"><figure class="fig contain" data-full="img/h_us_1900s_showcard_neckwear.webp" data-cap="쇼카드 교본 수록 도안 ‘For Spring Knitted Neckwear 50¢’ (미국, 1900년대)" data-credit="Internet Archive Book Images · 퍼블릭 도메인">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/h_us_1900s_showcard_neckwear.webp" alt="쇼카드 교본 수록 도안 ‘For Spring Knitted Neckwear 50¢’ (미국, 1900년대)" loading="lazy"></button>
+  <figcaption><span class="cap-t">쇼카드 교본 수록 도안 ‘For Spring Knitted Neckwear 50¢’ (미국, 1900년대)</span> <span class="src">· Internet Archive Book Images · 퍼블릭 도메인 · 역사 사진·도판</span>
+  <span class="dlrow"><a class="dl" href="img/h_us_1900s_showcard_neckwear.webp" download>WebP</a><button class="dl" type="button" data-png="img/h_us_1900s_showcard_neckwear.webp">PNG</button></span></figcaption>
+</figure>
+<figure class="fig" data-full="img/k_ref04_showcard_set.webp" data-cap="손글씨 미니 쇼카드 가격표 모음" data-credit="아이디어스 · 팝핀피오피">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/k_ref04_showcard_set.webp" alt="손글씨 미니 쇼카드 가격표 모음" loading="lazy"></button>
+  <figcaption><span class="cap-t">손글씨 미니 쇼카드 가격표 모음</span> <span class="src">· 아이디어스 · 팝핀피오피 · 현대 실사(국내)</span>
+  <span class="dlrow"><a class="dl" href="img/k_ref04_showcard_set.webp" download>WebP</a><button class="dl" type="button" data-png="img/k_ref04_showcard_set.webp">PNG</button></span></figcaption>
+</figure></div>
+  <div class="paras"><p>POP는 Point of Purchase, ‘구매 시점 광고’의 줄임말이다.</p>
+<p>매대 앞에서, 그 자리에서 사게 만드는 가장 가까운 광고다.</p>
+<p>간판이 ‘어디’를 알리면, POP는 ‘왜 지금 사야 하는지’를 말한다.</p>
+<p>가격과 특징을 크게, 손으로 써서 친근하게 전한다.</p></div>
+  <div class="callout"><b>“that great silent salesman”</b><span>20세기 초 쇼카드를 부르던 별명 — ‘위대한 침묵의 세일즈맨’</span></div>
+</section><section class="post-sec" id="sec-02">
+  <div class="sec-top"><span class="sec-no">02</span><span class="sec-kicker">미국</span><button class="btn ghost sm" type="button" data-copy="cp-sec-02">이 섹션 복사</button></div>
+  <h3>쇼카드에서 슈퍼마켓까지</h3>
+  <div class="figs n3"><figure class="fig" data-full="img/h_us_1918_piggly_aisle.webp" data-cap="1917~18년 피글리 위글리 매장 진열대" data-credit="미국 의회도서관(LoC) · Clifford H. Poland">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/h_us_1918_piggly_aisle.webp" alt="1917~18년 피글리 위글리 매장 진열대" loading="lazy"></button>
+  <figcaption><span class="cap-t">1917~18년 피글리 위글리 매장 진열대</span> <span class="src">· 미국 의회도서관(LoC) · Clifford H. Poland · 역사 사진(PD)</span>
+  <span class="dlrow"><a class="dl" href="img/h_us_1918_piggly_aisle.webp" download>WebP</a><button class="dl" type="button" data-png="img/h_us_1918_piggly_aisle.webp">PNG</button></span></figcaption>
+</figure>
+<figure class="fig" data-full="img/h_us_1937_clerk_window_sign.webp" data-cap="1937년 미니애폴리스, 점원이 가게 유리창에 직접 가격을 그리는 중" data-credit="미국 의회도서관(LoC) · Russell Lee">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/h_us_1937_clerk_window_sign.webp" alt="1937년 미니애폴리스, 점원이 가게 유리창에 직접 가격을 그리는 중" loading="lazy"></button>
+  <figcaption><span class="cap-t">1937년 미니애폴리스, 점원이 가게 유리창에 직접 가격을 그리는 중</span> <span class="src">· 미국 의회도서관(LoC) · Russell Lee · 역사 사진(FSA)</span>
+  <span class="dlrow"><a class="dl" href="img/h_us_1937_clerk_window_sign.webp" download>WebP</a><button class="dl" type="button" data-png="img/h_us_1937_clerk_window_sign.webp">PNG</button></span></figcaption>
+</figure>
+<figure class="fig contain" data-full="img/h_us_1936_grocery_window_price.webp" data-cap="1936년 식료품점 유리창 가격 글씨 ‘PAPER 9 rolls for 25¢’" data-credit="미국 의회도서관(LoC) · Carl Mydans">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/h_us_1936_grocery_window_price.webp" alt="1936년 식료품점 유리창 가격 글씨 ‘PAPER 9 rolls for 25¢’" loading="lazy"></button>
+  <figcaption><span class="cap-t">1936년 식료품점 유리창 가격 글씨 ‘PAPER 9 rolls for 25¢’</span> <span class="src">· 미국 의회도서관(LoC) · Carl Mydans · 역사 사진(PD)</span>
+  <span class="dlrow"><a class="dl" href="img/h_us_1936_grocery_window_price.webp" download>WebP</a><button class="dl" type="button" data-png="img/h_us_1936_grocery_window_price.webp">PNG</button></span></figcaption>
+</figure></div>
+  <div class="paras"><p>1800년대 후반, 상점 유리창 앞에 세우던 손글씨 광고 ‘쇼카드’가 번졌다.</p>
+<p>1890~1920년이 황금기였다. 1903년에는 쇼카드 교본까지 나왔다.</p>
+<p>1920년대 시카고 백화점은 전속 사인 라이터를 두고 가격표를 직접 썼다.</p>
+<p>1916년 멤피스의 Piggly Wiggly가 첫 셀프서비스 식료품점을 열었다.</p>
+<p>1930년 뉴욕 퀸스의 King Kullen이 첫 슈퍼마켓으로 문을 열었다.</p>
+<p>점원이 사라진 매대는, 글씨가 손님에게 말을 걸어야 했다.</p>
+<p>1937년 사진에는 점원이 가게 유리창에 직접 가격을 그리는 모습이 남아 있다.</p>
+<p>지금도 트레이더 조 매장에는 사인 아티스트가 쓴 칠판 간판이 걸린다.</p></div>
+  
+</section><section class="post-sec" id="sec-03">
+  <div class="sec-top"><span class="sec-no">03</span><span class="sec-kicker">일본</span><button class="btn ghost sm" type="button" data-copy="cp-sec-03">이 섹션 복사</button></div>
+  <h3>手書きPOP, 손으로 쓰는 매대</h3>
+  <div class="figs n3"><figure class="fig" data-full="img/jp_donki_wall.webp" data-cap="돈키호테 매대 POP 벽 — 빈틈없는 손글씨" data-credit="デイリーポータルZ · 돈키호테 네리마점 POP라이타">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/jp_donki_wall.webp" alt="돈키호테 매대 POP 벽 — 빈틈없는 손글씨" loading="lazy"></button>
+  <figcaption><span class="cap-t">돈키호테 매대 POP 벽 — 빈틈없는 손글씨</span> <span class="src">· デイリーポータルZ · 돈키호테 네리마점 POP라이타 · 현대 실사(일본)</span>
+  <span class="dlrow"><a class="dl" href="img/jp_donki_wall.webp" download>WebP</a><button class="dl" type="button" data-png="img/jp_donki_wall.webp">PNG</button></span></figcaption>
+</figure>
+<figure class="fig contain" data-full="img/jp_donki_lettering.webp" data-cap="돈키호테 POP 라이터가 쓴 ‘筆談禁止’ 손글씨" data-credit="デイリーポータルZ · 돈키호테 네리마점 POP라이타">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/jp_donki_lettering.webp" alt="돈키호테 POP 라이터가 쓴 ‘筆談禁止’ 손글씨" loading="lazy"></button>
+  <figcaption><span class="cap-t">돈키호테 POP 라이터가 쓴 ‘筆談禁止’ 손글씨</span> <span class="src">· デイリーポータルZ · 돈키호테 네리마점 POP라이타 · 현대 실사(일본)</span>
+  <span class="dlrow"><a class="dl" href="img/jp_donki_lettering.webp" download>WebP</a><button class="dl" type="button" data-png="img/jp_donki_lettering.webp">PNG</button></span></figcaption>
+</figure>
+<figure class="fig" data-full="img/jp_vv_card_price.webp" data-cap="빌리지 뱅가드 노란 POP 카드 — 프로키 빨간 가격·빨간 밑줄" data-credit="Village Vanguard 공식 블로그">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/jp_vv_card_price.webp" alt="빌리지 뱅가드 노란 POP 카드 — 프로키 빨간 가격·빨간 밑줄" loading="lazy"></button>
+  <figcaption><span class="cap-t">빌리지 뱅가드 노란 POP 카드 — 프로키 빨간 가격·빨간 밑줄</span> <span class="src">· Village Vanguard 공식 블로그 · 현대 실사(일본)</span>
+  <span class="dlrow"><a class="dl" href="img/jp_vv_card_price.webp" download>WebP</a><button class="dl" type="button" data-png="img/jp_vv_card_price.webp">PNG</button></span></figcaption>
+</figure></div>
+  <div class="paras"><p>일본에 POP가 들어온 건 1950년대, 슈퍼마켓과 함께였다.</p>
+<p>1960년대 이후 ‘手書きPOP’는 매장의 기본 도구가 됐다.</p>
+<p>1969년 일본POP광고협회가 생겼고, 1971년부터 POPAI-JAPAN SHOW를 연다.</p>
+<p>돈키호테의 굵은 손글씨는 ‘돈키 문자’로 불린다.</p>
+<p>전국에 POP 라이터가 약 1,000명, 매장마다 1~3명이 상주한다.</p>
+<p>2001년 필체를 매뉴얼로 통일했다. 각진 펜으로 자간을 끝까지 좁혀 ‘압축’한다.</p>
+<p>빌리지 뱅가드는 노란 POP 카드 세 종류에 빨간 밑줄을 긋는다.</p></div>
+  
+</section><section class="post-sec" id="sec-04">
+  <div class="sec-top"><span class="sec-no">04</span><span class="sec-kicker">유럽</span><button class="btn ghost sm" type="button" data-copy="cp-sec-04">이 섹션 복사</button></div>
+  <h3>아르두아즈, 원래 외상 장부였다</h3>
+  <div class="figs n2"><figure class="fig contain" data-full="img/eu_paris_menu.webp" data-cap="프랑스 비스트로 ‘아르두아즈’ 천연 슬레이트 메뉴판 (Menu à 13€50)" data-credit="Paris Breakfasts blog">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/eu_paris_menu.webp" alt="프랑스 비스트로 ‘아르두아즈’ 천연 슬레이트 메뉴판 (Menu à 13€50)" loading="lazy"></button>
+  <figcaption><span class="cap-t">프랑스 비스트로 ‘아르두아즈’ 천연 슬레이트 메뉴판 (Menu à 13€50)</span> <span class="src">· Paris Breakfasts blog · 현대 실사(프랑스)</span>
+  <span class="dlrow"><a class="dl" href="img/eu_paris_menu.webp" download>WebP</a><button class="dl" type="button" data-png="img/eu_paris_menu.webp">PNG</button></span></figcaption>
+</figure>
+<figure class="fig" data-full="img/eu_borough_blackboard.webp" data-cap="영국 버로우 마켓의 분필 흑판" data-credit="Wikimedia Commons · Mike Pennington · CC BY-SA 2.0">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/eu_borough_blackboard.webp" alt="영국 버로우 마켓의 분필 흑판" loading="lazy"></button>
+  <figcaption><span class="cap-t">영국 버로우 마켓의 분필 흑판</span> <span class="src">· Wikimedia Commons · Mike Pennington · CC BY-SA 2.0 · 현대 실사(영국)</span>
+  <span class="dlrow"><a class="dl" href="img/eu_borough_blackboard.webp" download>WebP</a><button class="dl" type="button" data-png="img/eu_borough_blackboard.webp">PNG</button></span></figcaption>
+</figure></div>
+  <div class="paras"><p>프랑스 비스트로와 빵집의 흑판 메뉴를 ‘아르두아즈(ardoise)’라 부른다.</p>
+<p>원래는 상인들이 단골의 외상 장부를 적던 천연 슬레이트 판이었다.</p>
+<p>오늘은 그날의 메뉴를 분필로 적는 판이 됐다.</p>
+<p>영국 버로우 마켓에도 분필로 문구를 적은 흑판이 걸린다.</p></div>
+  
+</section><section class="post-sec" id="sec-05">
+  <div class="sec-top"><span class="sec-no">05</span><span class="sec-kicker">대만·홍콩</span><button class="btn ghost sm" type="button" data-copy="cp-sec-05">이 섹션 복사</button></div>
+  <h3>붓으로 쓴 간판과 메뉴</h3>
+  <div class="figs n3"><figure class="fig contain" data-full="img/tw_market_signs.webp" data-cap="대만 시장 손글씨 간판 — 萬勝行·新豐肉舗" data-credit="微笑台灣 · 貢丸湯">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/tw_market_signs.webp" alt="대만 시장 손글씨 간판 — 萬勝行·新豐肉舗" loading="lazy"></button>
+  <figcaption><span class="cap-t">대만 시장 손글씨 간판 — 萬勝行·新豐肉舗</span> <span class="src">· 微笑台灣 · 貢丸湯 · 현대 실사(대만)</span>
+  <span class="dlrow"><a class="dl" href="img/tw_market_signs.webp" download>WebP</a><button class="dl" type="button" data-png="img/tw_market_signs.webp">PNG</button></span></figcaption>
+</figure>
+<figure class="fig" data-full="img/tw_calligraphy_menu.webp" data-cap="대만 전통시장 행초서 메뉴판" data-credit="農傳媒 · 鄉間小路">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/tw_calligraphy_menu.webp" alt="대만 전통시장 행초서 메뉴판" loading="lazy"></button>
+  <figcaption><span class="cap-t">대만 전통시장 행초서 메뉴판</span> <span class="src">· 農傳媒 · 鄉間小路 · 현대 실사(대만)</span>
+  <span class="dlrow"><a class="dl" href="img/tw_calligraphy_menu.webp" download>WebP</a><button class="dl" type="button" data-png="img/tw_calligraphy_menu.webp">PNG</button></span></figcaption>
+</figure>
+<figure class="fig contain" data-full="img/hk_cct_slip.webp" data-cap="홍콩 차찬텡 색지 슬립 손글씨 석식 메뉴 ($63)" data-credit="Wikimedia Commons · Hoicelatina · CC BY-SA 3.0">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/hk_cct_slip.webp" alt="홍콩 차찬텡 색지 슬립 손글씨 석식 메뉴 ($63)" loading="lazy"></button>
+  <figcaption><span class="cap-t">홍콩 차찬텡 색지 슬립 손글씨 석식 메뉴 ($63)</span> <span class="src">· Wikimedia Commons · Hoicelatina · CC BY-SA 3.0 · 현대 실사(홍콩)</span>
+  <span class="dlrow"><a class="dl" href="img/hk_cct_slip.webp" download>WebP</a><button class="dl" type="button" data-png="img/hk_cct_slip.webp">PNG</button></span></figcaption>
+</figure></div>
+  <div class="paras"><p>대만 시장에는 행초서 붓글씨로 쓴 메뉴판이 남아 있다.</p>
+<p>홍콩 상점 간판은 ‘寫字佬’라 불린 글씨꾼이 붓으로 직접 썼다.</p>
+<p>1950~80년대 번성했고, 컴퓨터 글꼴과 철거로 지금은 드물다.</p>
+<p>글씨꾼 이한이 남긴 5,000여 자는 2016년 디지털 글꼴로 되살아났다.</p></div>
+  
+</section><section class="post-sec" id="sec-06">
+  <div class="sec-top"><span class="sec-no">06</span><span class="sec-kicker">한국</span><button class="btn ghost sm" type="button" data-copy="cp-sec-06">이 섹션 복사</button></div>
+  <h3>1985년 신문에서 2026년 가게까지</h3>
+  <div class="figs n3"><figure class="fig contain" data-full="img/h_kr_1959_namdaemun.webp" data-cap="1959년 서울 남대문시장 삼성정육점 앞 — 손으로 그린 간판" data-credit="한국저작권위원회 공유마당 · CC BY 4.0">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/h_kr_1959_namdaemun.webp" alt="1959년 서울 남대문시장 삼성정육점 앞 — 손으로 그린 간판" loading="lazy"></button>
+  <figcaption><span class="cap-t">1959년 서울 남대문시장 삼성정육점 앞 — 손으로 그린 간판</span> <span class="src">· 한국저작권위원회 공유마당 · CC BY 4.0 · 역사 사진(CC)</span>
+  <span class="dlrow"><a class="dl" href="img/h_kr_1959_namdaemun.webp" download>WebP</a><button class="dl" type="button" data-png="img/h_kr_1959_namdaemun.webp">PNG</button></span></figcaption>
+</figure>
+<figure class="fig" data-full="img/k_ref08_bunsik_menu.webp" data-cap="분식 메뉴판 컬러 POP 4칸" data-credit="아이디어스 · POP 예쁜글씨">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/k_ref08_bunsik_menu.webp" alt="분식 메뉴판 컬러 POP 4칸" loading="lazy"></button>
+  <figcaption><span class="cap-t">분식 메뉴판 컬러 POP 4칸</span> <span class="src">· 아이디어스 · POP 예쁜글씨 · 현대 실사(국내)</span>
+  <span class="dlrow"><a class="dl" href="img/k_ref08_bunsik_menu.webp" download>WebP</a><button class="dl" type="button" data-png="img/k_ref08_bunsik_menu.webp">PNG</button></span></figcaption>
+</figure>
+<figure class="fig contain" data-full="img/k_ref07_menu_boards.webp" data-cap="동네 가게 메뉴판 POP 모음" data-credit="아이디어스 · POP 예쁜글씨">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/k_ref07_menu_boards.webp" alt="동네 가게 메뉴판 POP 모음" loading="lazy"></button>
+  <figcaption><span class="cap-t">동네 가게 메뉴판 POP 모음</span> <span class="src">· 아이디어스 · POP 예쁜글씨 · 현대 실사(국내)</span>
+  <span class="dlrow"><a class="dl" href="img/k_ref07_menu_boards.webp" download>WebP</a><button class="dl" type="button" data-png="img/k_ref07_menu_boards.webp">PNG</button></span></figcaption>
+</figure></div>
+  <div class="paras"><p>확인된 가장 이른 국내 신문 기록은 1985년 매일경제다.</p>
+<p>신세계·롯데·코스코가 일본의 POP 기법을 시험한다는 기사였다.</p>
+<p>1990년대 중반, 백화점은 손글씨 디자이너를 정직원으로 뽑았다.</p>
+<p>1999년 보도에 따르면 백화점 POP 담당은 하루 70~100장을 썼다.</p>
+<p>2003년에는 대학에 POP 과정이 생기고, ‘요즘 유행하는 POP 광고’라는 기사가 나왔다.</p>
+<p>2007년 ‘POP 글씨 배우기 바람’. 2009년 이마트 문화센터 ‘예쁜 손글씨’는 마감 전에 찼다.</p>
+<p>2010년 TV 자격증 붐, 2016년 방송으로 두 번째 붐이 왔다.</p></div>
+  
+</section><section class="post-sec" id="sec-07">
+  <div class="sec-top"><span class="sec-no">07</span><span class="sec-kicker">흥미 포인트</span><button class="btn ghost sm" type="button" data-copy="cp-sec-07">이 섹션 복사</button></div>
+  <h3>읽을수록 재밌는 사실 3</h3>
+  <div class="figs n2"><figure class="fig contain" data-full="img/k_ref01_deodeok.webp" data-cap="‘더덕무침 10,000원’ 입체 POP" data-credit="아이디어스 · 앙키디자인">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/k_ref01_deodeok.webp" alt="‘더덕무침 10,000원’ 입체 POP" loading="lazy"></button>
+  <figcaption><span class="cap-t">‘더덕무침 10,000원’ 입체 POP</span> <span class="src">· 아이디어스 · 앙키디자인 · 현대 실사(국내)</span>
+  <span class="dlrow"><a class="dl" href="img/k_ref01_deodeok.webp" download>WebP</a><button class="dl" type="button" data-png="img/k_ref01_deodeok.webp">PNG</button></span></figcaption>
+</figure>
+<figure class="fig" data-full="img/jp_donki_price.webp" data-cap="일본 슈퍼 500엔 특가 POP — 숫자 강조" data-credit="アマックスデザイン">
+  <button class="figopen" type="button" aria-label="이미지 크게 보기"><img src="img/jp_donki_price.webp" alt="일본 슈퍼 500엔 특가 POP — 숫자 강조" loading="lazy"></button>
+  <figcaption><span class="cap-t">일본 슈퍼 500엔 특가 POP — 숫자 강조</span> <span class="src">· アマックスデザイン · 현대 실사(일본)</span>
+  <span class="dlrow"><a class="dl" href="img/jp_donki_price.webp" download>WebP</a><button class="dl" type="button" data-png="img/jp_donki_price.webp">PNG</button></span></figcaption>
+</figure></div>
+  <div class="paras"><p>① 돈키호테 POP 라이터는 약 1,000명. 매장마다 1~3명이 상주한다.</p>
+<p>② 돈키 문자는 일부러 붙여 쓴다. 각진 펜으로 자간을 좁혀 ‘압축감’을 낸다. 개성은 금지한다.</p>
+<p>③ 한국 POP는 자음을 크게 쓰고, 노란색이 시선을 가장 잘 끈다. 음식점은 빨간색이다.</p></div>
+  
+</section>
+
+    <div class="factbox"><h3>한국인이라면 아는 장면</h3><ul><li>분식집 벽 메뉴판 — 떡볶이 3,000원, 김밥 2,000원</li><li>통신 매장 유리창의 ‘공짜’, ‘특가’ 큰 글씨</li><li>미용실·네일샵 가격표와 학원 ‘등록 환영’</li><li>2000년대 문화센터 ‘POP 예쁜 손글씨’ 강좌</li></ul></div>
+
+    <div class="block-h"><h3>요약 타임라인</h3></div>
+    <ul class="tl"><li><span class="ty">1870s</span><span class="tc">미국</span><span class="tt">석판 인쇄와 함께 쇼카드 성행</span></li><li><span class="ty">1903</span><span class="tc">미국</span><span class="tt">초기 쇼카드 교본 등장</span></li><li><span class="ty">1916</span><span class="tc">미국</span><span class="tt">Piggly Wiggly — 첫 셀프서비스 식료품점</span></li><li><span class="ty">1930</span><span class="tc">미국</span><span class="tt">King Kullen — 첫 슈퍼마켓</span></li><li><span class="ty">1950s</span><span class="tc">일본</span><span class="tt">슈퍼마켓과 함께 POP 도입</span></li><li><span class="ty">1969</span><span class="tc">일본</span><span class="tt">일본POP광고협회 발족</span></li><li><span class="ty">1971</span><span class="tc">일본</span><span class="tt">POPAI-JAPAN SHOW 시작</span></li><li><span class="ty">1985</span><span class="tc">한국</span><span class="tt">매일경제, 백화점·대형 슈퍼 POP 기법 보도</span></li><li><span class="ty">1990s</span><span class="tc">한국</span><span class="tt">백화점이 손글씨 디자이너 정직원 채용</span></li><li><span class="ty">2003</span><span class="tc">한국</span><span class="tt">대학 POP 과정 신설, ‘유행하는 POP 광고’</span></li><li><span class="ty">2007</span><span class="tc">한국</span><span class="tt">‘POP 글씨 배우기 바람’</span></li><li><span class="ty">2009</span><span class="tc">한국</span><span class="tt">이마트 문화센터 ‘POP 예쁜 손글씨’ 인기</span></li><li><span class="ty">2010·2016</span><span class="tc">한국</span><span class="tt">TV 자격증·방송으로 두 번의 붐</span></li></ul>
+
+    <div class="block-h"><h3>태그 후보 10개</h3><button class="btn ghost sm" type="button" data-copy="cp-tags">태그 복사</button></div>
+    <div class="tags"><span class="tag">#POP글씨</span><span class="tag">#POP광고</span><span class="tag">#예쁜글씨</span><span class="tag">#손글씨</span><span class="tag">#디자인역사</span><span class="tag">#쇼카드</span><span class="tag">#돈키호테</span><span class="tag">#트레이더조</span><span class="tag">#소상공인마케팅</span><span class="tag">#뉴랑디자인</span></div>
+
+    <div class="block-h"><h3>출처 목록 (40)</h3></div>
+    <ul class="srcs"><li><a href="https://daily.jstor.org/the-candid-appeal-of-the-advertising-show-card/" target="_blank" rel="noopener">JSTOR Daily — The Candid Appeal of the Advertising Show Card (2017)</a></li><li><a href="http://gurneyjourney.blogspot.com/2013/07/show-card-writing-part-1.html" target="_blank" rel="noopener">Gurney Journey — Show Card Writing, Part 1 (2013)</a></li><li><a href="https://smallnotes.library.virginia.edu/2014/04/10/this-just-in-show-cards/" target="_blank" rel="noopener">University of Virginia — This Just In: Display Fonts and Clip Art and Show Cards (2014)</a></li><li><a href="https://bl.ag/chicago-sign-writing-in-the-origin-of-the-serif/" target="_blank" rel="noopener">Better Letters — Chicago Sign Writing (Edward Catich)</a></li><li><a href="https://www.pigglywiggly.com/history/" target="_blank" rel="noopener">Piggly Wiggly — Our History</a></li><li><a href="https://time.com/4480303/supermarkets-history/" target="_blank" rel="noopener">Time — The Surprising Way a Supermarket Changed the World (2016)</a></li><li><a href="https://progressivegrocer.com/grocerys-greatest-stories-part-1" target="_blank" rel="noopener">Progressive Grocer — Grocery’s Greatest Stories, Part 1 (2022)</a></li><li><a href="https://www.washingtonpost.com/arts-entertainment/2022/08/19/trader-joes-sign-artists/" target="_blank" rel="noopener">The Washington Post — Behind every Trader Joe’s sign is a working artist (2022)</a></li><li><a href="https://www.sasagawa-brand.co.jp/popworld/faq/faq_1.html" target="_blank" rel="noopener">ササガワ POPWORLD — POPのはじまりと役割</a></li><li><a href="https://diamond-rm.net/glossary/145218/" target="_blank" rel="noopener">ダイヤモンド・チェーンストア — POP広告とは</a></li><li><a href="https://www.sunprint-net.co.jp/2271/" target="_blank" rel="noopener">サンプリント — POPの歴史 (2022)</a></li><li><a href="https://www.obirin.ac.jp/research/u1ta3s000006xw17-att/kaken.nii.ac.jp_20K12513seika.pdf" target="_blank" rel="noopener">向坂文宏 — POP広告のデザインの変遷とその分析（科研費 20K12513 研究成果報告書）</a></li><li><a href="https://studio.persol-group.co.jp/nama/220725-1" target="_blank" rel="noopener">スタジオパーソル — 全国各地に「ドンキ文字」を広めるPOPライター講師の役割 (2022)</a></li><li><a href="https://picon.fun/design/20221116/" target="_blank" rel="noopener">PicoN! — ドンキを支えるPOPライターのお仕事 (2022)</a></li><li><a href="https://smart-flash.jp/lifemoney/185683/" target="_blank" rel="noopener">Smart FLASH — A4なら時速18枚！ドン・キホーテの驚速「POP専属職人」 (2022)</a></li><li><a href="https://baito.donkigroup.com/voice/voice02/" target="_blank" rel="noopener">ドン・キホーテ — スタッフインタビュー POPライター編</a></li><li><a href="https://www.village-v.co.jp/everyday-life/025188/" target="_blank" rel="noopener">Village Vanguard 公式ブログ — ヴィレヴァンのPOPについて調べてみた (2022)</a></li><li><a href="https://www.lemonde.fr/archives/article/2002/01/27/l-ardoise_4206172_1819218.html" target="_blank" rel="noopener">Le Monde — L’ardoise (2002)</a></li><li><a href="https://provenance.kitchen/canon/french/overview-cultural-context/the-parisian-bistro-tradition" target="_blank" rel="noopener">Provenance — The Parisian bistro as a culinary institution</a></li><li><a href="https://behind-the-french-menu.blogspot.com/2014/12/when-french-menu-is-not-english-menu.html" target="_blank" rel="noopener">Behind the French Menu — When a French Menu is Not an English Menu (2014)</a></li><li><a href="https://smiletaiwan.cw.com.tw/article/3502" target="_blank" rel="noopener">微笑台灣 — 台北巷弄尋菜市 榮星攤販臨時集中場 (2020)</a></li><li><a href="https://www.agriharvest.tw/archives/125992/" target="_blank" rel="noopener">農傳媒 鄉間小路 — 那個讓我差點結婚的市場：屏東北區市場 (2025)</a></li><li><a href="https://hkjoss.com/index.php/journal/article/view/385" target="_blank" rel="noopener">Hong Kong Journal of Social Sciences — Landscape of Light: Chinese Typography on Hong Kong’s Neon Signs (2018)</a></li><li><a href="https://www.hk01.com/%E7%A4%BE%E5%8D%80%E5%B0%88%E9%A1%8C/316745/" target="_blank" rel="noopener">HK01 — 香港招牌的獨有文化 李漢楷書原來是這樣煉成 (2019)</a></li><li><a href="https://www.ourchinastory.com/cn/10581/" target="_blank" rel="noopener">当代中国 — 繁体字手写招牌如何传承香港文化 (2021)</a></li><li><a href="https://visla.kr/feature/350097/" target="_blank" rel="noopener">VISLA Magazine — 한글 POP 글씨의 기원을 찾아서 (2026-07-31)</a></li><li><a href="https://www.mk.co.kr/news/economy/700885" target="_blank" rel="noopener">매일경제 — 유통 업계 「첨단기법」 도입 바람 (1985-09-14)</a></li><li><a href="https://www.imaeil.com/page/view/1999041515331424241" target="_blank" rel="noopener">매일신문 — 백화점 매장 고객유혹 첨병 POP광고 (1999-04-15)</a></li><li><a href="https://h21.hani.co.kr/section-021003000/2003/08/021003000200308280474011.html" target="_blank" rel="noopener">한겨레21 — 손글씨는 살아 있다 (2003-08-28)</a></li><li><a href="https://www.imaeil.com/page/view/2007041407155123694" target="_blank" rel="noopener">매일신문 — 매출 올리는 일등공신 ‘POP 글씨’ 배우기 바람 (2007-04-14)</a></li><li><a href="https://www.hani.co.kr/arti/economy/working/242972.html" target="_blank" rel="noopener">한겨레 — “매출 늘어 기뻐하는 고객 보면 보람” POP디자이너 임의정 (2007-10-14)</a></li><li><a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01092246586543728" target="_blank" rel="noopener">이데일리 — (여성창업 아이템 따라하기) 예쁜손글씨 P.O.P (2008-09-25)</a></li><li><a href="https://www.joongang.co.kr/article/3725502" target="_blank" rel="noopener">중앙일보 — 쉽게 배우는 예쁜 손글씨에 자신감 ‘쑥쑥’ (2009-08-13)</a></li><li><a href="https://mbn.co.kr/news/economy/521896" target="_blank" rel="noopener">MBN — [소상공인③] 소자본 인기 창업 ‘예쁜 손 글씨’ (2010-08-04)</a></li><li><a href="https://www.loc.gov/pictures/item/2017780121/" target="_blank" rel="noopener">Library of Congress — Store clerk painting sign on grocery window (1937)</a></li><li><a href="https://www.loc.gov/pictures/item/2017716571/" target="_blank" rel="noopener">Library of Congress — Sign in grocery store window “PAPER - 9 rolls for 25 cents” (1936)</a></li><li><a href="https://www.loc.gov/pictures/item/2017646577/" target="_blank" rel="noopener">Library of Congress — Piggly Wiggly interior, aisle view (c1918)</a></li><li><a href="https://www.loc.gov/pictures/item/2004676518/" target="_blank" rel="noopener">Library of Congress — Piggly Wiggly interior, entrance turnstile (c1917)</a></li><li><a href="https://commons.wikimedia.org/wiki/File:1959%EB%85%84_%EC%84%9C%EC%9A%B8_%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5_%EC%82%BC%EC%84%B1%EC%A0%95%EC%9C%A1%EC%A0%90_%EC%95%9E.jpg" target="_blank" rel="noopener">Wikimedia Commons — 1959년 서울 남대문시장 삼성정육점 앞 (CC BY 4.0, 한국저작권위원회)</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Practical_phrases_of_show_card_writing;_a_complete_manual_of_the_best_and_latest_methods_of_brush_and_pen_lettering_with_comprehensive_color_notes_embracing_all_the_most_appropriate_alphabets,_(14594787497).jpg" target="_blank" rel="noopener">Wikimedia Commons — Practical phrases of show card writing (St. Louis Show Card School)</a></li></ul>
+    <p class="note" style="margin-top:14px">이미지 출처·라이선스는 <b>연대기·출처</b> 탭 아래 ‘이미지 크레딧’과 <code>CREDITS.md</code>에 정리했다. 과거 사진은 퍼블릭 도메인·CC 자료만 사용했고, AI 생성 일러스트는 넣지 않았다.</p>
+  </div>
+</section>
+
+<!-- ============ CAROUSEL ============ -->
+<section class="sec" id="tab-carousel" role="tabpanel">
+  <div class="wide">
+    <div class="leadbar">
+      <span class="note"><b>1080×1350 (4:5)</b> · 8장 · Pretendard · 실사 사진 중심 · 카드를 누르면 크게 보기</span>
+    </div>
+    <div class="cgrid"><article class="ccard">
+  <button class="copen" type="button" data-full="carousel/01.png" data-cap="01 · 표지 훅" aria-label="캐러셀 01 크게 보기"><img src="carousel/01.png" alt="캐러셀 01 — 표지 훅" loading="lazy"></button>
+  <div class="cmeta"><div><span class="cno">01</span> <b>표지 훅</b></div>
+  <p>김밥집 둥근 글씨, 원래 미국 슈퍼마켓에서 시작됐다?</p>
+  <div class="dlrow"><a class="dl" href="carousel/01.png" download="pop_origin_carousel_01.png">PNG 다운로드</a></div></div>
+</article><article class="ccard">
+  <button class="copen" type="button" data-full="carousel/02.png" data-cap="02 · 정의" aria-label="캐러셀 02 크게 보기"><img src="carousel/02.png" alt="캐러셀 02 — 정의" loading="lazy"></button>
+  <div class="cmeta"><div><span class="cno">02</span> <b>정의</b></div>
+  <p>POP 글씨는 무엇일까 — Point of Purchase · 침묵의 세일즈맨</p>
+  <div class="dlrow"><a class="dl" href="carousel/02.png" download="pop_origin_carousel_02.png">PNG 다운로드</a></div></div>
+</article><article class="ccard">
+  <button class="copen" type="button" data-full="carousel/03.png" data-cap="03 · 미국 기원" aria-label="캐러셀 03 크게 보기"><img src="carousel/03.png" alt="캐러셀 03 — 미국 기원" loading="lazy"></button>
+  <div class="cmeta"><div><span class="cno">03</span> <b>미국 기원</b></div>
+  <p>쇼카드에서 슈퍼마켓까지 — 1870s · 1903 · 1916 · 1930</p>
+  <div class="dlrow"><a class="dl" href="carousel/03.png" download="pop_origin_carousel_03.png">PNG 다운로드</a></div></div>
+</article><article class="ccard">
+  <button class="copen" type="button" data-full="carousel/04.png" data-cap="04 · 일본" aria-label="캐러셀 04 크게 보기"><img src="carousel/04.png" alt="캐러셀 04 — 일본" loading="lazy"></button>
+  <div class="cmeta"><div><span class="cno">04</span> <b>일본</b></div>
+  <p>手書きPOP — 돈키호테 ‘돈키 문자’ · 빌리지 뱅가드 노란 카드</p>
+  <div class="dlrow"><a class="dl" href="carousel/04.png" download="pop_origin_carousel_04.png">PNG 다운로드</a></div></div>
+</article><article class="ccard">
+  <button class="copen" type="button" data-full="carousel/05.png" data-cap="05 · 유럽 &amp; 대만·홍콩" aria-label="캐러셀 05 크게 보기"><img src="carousel/05.png" alt="캐러셀 05 — 유럽 &amp; 대만·홍콩" loading="lazy"></button>
+  <div class="cmeta"><div><span class="cno">05</span> <b>유럽 &amp; 대만·홍콩</b></div>
+  <p>흑판과 붓글씨 — 아르두아즈 · 버로우 마켓 · 대만 시장 · 홍콩 차찬텡</p>
+  <div class="dlrow"><a class="dl" href="carousel/05.png" download="pop_origin_carousel_05.png">PNG 다운로드</a></div></div>
+</article><article class="ccard">
+  <button class="copen" type="button" data-full="carousel/06.png" data-cap="06 · 한국 유행사" aria-label="캐러셀 06 크게 보기"><img src="carousel/06.png" alt="캐러셀 06 — 한국 유행사" loading="lazy"></button>
+  <div class="cmeta"><div><span class="cno">06</span> <b>한국 유행사</b></div>
+  <p>1985년 신문에서 2026년 가게까지</p>
+  <div class="dlrow"><a class="dl" href="carousel/06.png" download="pop_origin_carousel_06.png">PNG 다운로드</a></div></div>
+</article><article class="ccard">
+  <button class="copen" type="button" data-full="carousel/07.png" data-cap="07 · 흥미 포인트 3" aria-label="캐러셀 07 크게 보기"><img src="carousel/07.png" alt="캐러셀 07 — 흥미 포인트 3" loading="lazy"></button>
+  <div class="cmeta"><div><span class="cno">07</span> <b>흥미 포인트 3</b></div>
+  <p>POP 라이터 1,000명 · 붙여 쓰는 돈키 문자 · 노란색의 법칙</p>
+  <div class="dlrow"><a class="dl" href="carousel/07.png" download="pop_origin_carousel_07.png">PNG 다운로드</a></div></div>
+</article><article class="ccard">
+  <button class="copen" type="button" data-full="carousel/08.png" data-cap="08 · CTA" aria-label="캐러셀 08 크게 보기"><img src="carousel/08.png" alt="캐러셀 08 — CTA" loading="lazy"></button>
+  <div class="cmeta"><div><span class="cno">08</span> <b>CTA</b></div>
+  <p>저장·공유 + 다음 편 POP 글씨 스타일 스튜디오</p>
+  <div class="dlrow"><a class="dl" href="carousel/08.png" download="pop_origin_carousel_08.png">PNG 다운로드</a></div></div>
+</article></div>
+    <div class="capbox">
+      <div class="sec-top"><span class="sec-no">캡션</span><span class="sec-kicker">인스타그램 · 페이스북 문구</span><button class="btn ghost sm" type="button" data-copy="cp-caption">캡션 복사</button></div>
+      <pre>김밥집 둥근 글씨, 원래 미국 슈퍼마켓에서 시작됐다?
+·
+분식집 메뉴판도, 휴대폰 매장 ‘공짜’도 모두 POP 글씨다.
+1930년 미국 슈퍼마켓에서 ‘침묵의 세일즈맨’으로 시작해
+일본의 돈키호테, 프랑스 흑판, 홍콩 붓글씨를 지나
+1985년 한국 신문에 등장했다.
+·
+저장해 두고, 다음에 가게 메뉴판을 볼 때 떠올려 보세요.
+자세한 글과 출처 → newrangx.github.io/pop-origin
+·
+#POP글씨 #POP광고 #예쁜글씨 #손글씨 #디자인역사 #쇼카드 #돈키호테 #소상공인마케팅 #뉴랑디자인 #타이포그래피</pre>
+    </div>
+    <p class="note" style="margin-top:14px">원본 PNG: <code>carousel/01.png</code> ~ <code>carousel/08.png</code> · 스토리(9:16)용이 필요하면 같은 원고로 재렌더한다.</p>
+  </div>
+</section>
+
+<!-- ============ FACTS ============ -->
+<section class="sec" id="tab-facts" role="tabpanel">
+  <div class="wrap">
+    <p class="note" style="margin-top:16px">팩트마다 <b>1차·언론 / 학술 / 공식 / 인터뷰(증언)</b>을 구분해 표시했다. 인터뷰 증언은 한 사람의 기억에 기댄 내용이라 그대로 표시했다.</p>
+    <h3 class="era">정의</h3><div class="flist"><div class="fitem">
+  <div class="fh"><b>POP = Point of Purchase</b><span class="badge b-off">업계 자료</span></div>
+  <p>구매 시점 광고. 매장 안 구매 결정 순간에 작동하는 광고로, 매대 카드·포스터·패널·현수막까지 포함한다.</p>
+  <a class="fsrc" href="https://diamond-rm.net/glossary/145218/" target="_blank" rel="noopener">ダイヤモンド・チェーンストア 용어사전 ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>‘that great silent salesman’</b><span class="badge b-off">1차·학술</span></div>
+  <p>20세기 초 쇼카드를 부르던 별명. ‘위대한 침묵의 세일즈맨’.</p>
+  <a class="fsrc" href="https://daily.jstor.org/the-candid-appeal-of-the-advertising-show-card/" target="_blank" rel="noopener">JSTOR Daily (2017) ↗</a>
+</div></div><h3 class="era">미국</h3><div class="flist"><div class="fitem">
+  <div class="fh"><b>쇼카드의 등장과 황금기</b><span class="badge b-off">1차·학술</span></div>
+  <p>19세기 후반 손글씨 쇼카드가 유리창 광고로 번성. 1890~1920년 황금기, 1903년 초기 교본 발간.</p>
+  <a class="fsrc" href="https://daily.jstor.org/the-candid-appeal-of-the-advertising-show-card/" target="_blank" rel="noopener">JSTOR Daily (2017) · Gurney Journey (2013) ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>쇼카드 라이터라는 직업</b><span class="badge b-off">1차·학술</span></div>
+  <p>1920년대 시카고 백화점(마셜 필드 등)은 전속 사인·쇼카드 라이터를 고용해 유리창 카드와 가격표를 붓으로 바로 썼다.</p>
+  <a class="fsrc" href="https://bl.ag/chicago-sign-writing-in-the-origin-of-the-serif/" target="_blank" rel="noopener">Better Letters — Chicago Sign Writing ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>1916 Piggly Wiggly</b><span class="badge b-off">공식</span></div>
+  <p>클래런스 손더스가 멤피스에 연 첫 셀프서비스 식료품점(1916.9.6 개업). 바구니·오픈 진열대·점원 없음.</p>
+  <a class="fsrc" href="https://www.pigglywiggly.com/history/" target="_blank" rel="noopener">Piggly Wiggly 공식 역사 ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>1930 King Kullen</b><span class="badge b-news">언론</span></div>
+  <p>마이클 컬런이 뉴욕 퀸스 자메이카에 연 첫 슈퍼마켓(1930.8.4). 스미스소니언이 현대 슈퍼마켓의 다섯 조건을 처음 충족했다고 인용한다.</p>
+  <a class="fsrc" href="https://progressivegrocer.com/grocerys-greatest-stories-part-1" target="_blank" rel="noopener">Progressive Grocer (2022) ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>셀프서비스 = 브랜딩의 시작</b><span class="badge b-news">언론</span></div>
+  <p>타임(2016)은 Piggly Wiggly 개업을 ‘브랜딩의 기원’으로 소개한다.</p>
+  <a class="fsrc" href="https://time.com/4480303/supermarkets-history/" target="_blank" rel="noopener">Time (2016) ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>트레이더 조 사인 아티스트</b><span class="badge b-news">언론</span></div>
+  <p>매장마다 사인 아티스트가 칠판·목판 간판을 직접 쓴다. 2022년 워싱턴포스트가 보도했고, 전직 리드 사인 아티스트는 15년 이상 근무했다.</p>
+  <a class="fsrc" href="https://www.washingtonpost.com/arts-entertainment/2022/08/19/trader-joes-sign-artists/" target="_blank" rel="noopener">The Washington Post (2022) ↗</a>
+</div></div><h3 class="era">일본</h3><div class="flist"><div class="fitem">
+  <div class="fh"><b>1950년대 슈퍼마켓과 함께 도입</b><span class="badge b-off">1차·업계</span></div>
+  <p>1955년경부터 셀프서비스 슈퍼마켓이 보급되며 점원 대신 설명하는 POP가 도입됐고, 1960년대 이후 확산했다.</p>
+  <a class="fsrc" href="https://www.sasagawa-brand.co.jp/popworld/faq/faq_1.html" target="_blank" rel="noopener">ササガワ POPWORLD · サンプリント ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>1969 日本POP広告協会 · 1971 POPAI-JAPAN SHOW</b><span class="badge b-off">학술</span></div>
+  <p>1969년 업계 단체가 발족했고, 1971년부터 POPAI-JAPAN SHOW를 매년 개최(2021년 50회).</p>
+  <a class="fsrc" href="https://www.obirin.ac.jp/research/u1ta3s000006xw17-att/kaken.nii.ac.jp_20K12513seika.pdf" target="_blank" rel="noopener">向坂文宏 연구보고서 (2020~2023) ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>돈키 문자 · POP라이타 약 1,000명</b><span class="badge b-news">1차·언론</span></div>
+  <p>점포당 1~3명 배치. 2001년 레이아웃·디자인을 매뉴얼로 전국 통일. 5일×8시간 대면 연수 + 1년 온라인 첨삭.</p>
+  <a class="fsrc" href="https://studio.persol-group.co.jp/nama/220725-1" target="_blank" rel="noopener">スタジオパーソル (2022) · PicoN! (2022) ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>돈키 문자의 법칙</b><span class="badge b-news">언론</span></div>
+  <p>각진 펜(角芯)으로 글자 모서리를 살리고 자간을 끝까지 좁혀 ‘압축감’을 낸다. 개성·버릇 반영은 금지. 주력 펜은 포스카. A4 POP은 1시간에 18장을 쓰기도 한다.</p>
+  <a class="fsrc" href="https://smart-flash.jp/lifemoney/185683/" target="_blank" rel="noopener">Smart FLASH (2022) · スタジオパーソル (2022) ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>빌리지 뱅가드 노란 카드</b><span class="badge b-off">1차</span></div>
+  <p>노란 POP 카드 3종(직원 실측 약 57×74 · 104×146 · 150×210mm). 프로키 빨강·검정과 포스카, 빨간 밑줄이 포인트.</p>
+  <a class="fsrc" href="https://www.village-v.co.jp/everyday-life/025188/" target="_blank" rel="noopener">Village Vanguard 공식 블로그 (2022) ↗</a>
+</div></div><h3 class="era">유럽</h3><div class="flist"><div class="fitem">
+  <div class="fh"><b>아르두아즈(ardoise)</b><span class="badge b-news">언론</span></div>
+  <p>프랑스 상인, 특히 카페·비스트로·식료품점·빵집이 단골 외상 장부를 적던 슬레이트 판. 오늘날 그날의 메뉴를 적는 흑판.</p>
+  <a class="fsrc" href="https://www.lemonde.fr/archives/article/2002/01/27/l-ardoise_4206172_1819218.html" target="_blank" rel="noopener">Le Monde (2002) ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>파리 비스트로의 등장</b><span class="badge b-off">도서·학술</span></div>
+  <p>19세기 중반 이후 파리의 작은 가게로 자리 잡았고, 흑판 메뉴(아르두아즈)가 대표 비품이 됐다.</p>
+  <a class="fsrc" href="https://provenance.kitchen/canon/french/overview-cultural-context/the-parisian-bistro-tradition" target="_blank" rel="noopener">Provenance — The Parisian bistro ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>버로우 마켓 흑판</b><span class="badge b-news">사진</span></div>
+  <p>영국 런던 버로우 마켓의 분필 흑판 사진(CC BY-SA 2.0).</p>
+  <a class="fsrc" href="https://commons.wikimedia.org/wiki/File:Blackboard_in_Borough_Market,_Southwark_-_geograph.org.uk_-_4414180.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a>
+</div></div><h3 class="era">대만·홍콩</h3><div class="flist"><div class="fitem">
+  <div class="fh"><b>대만 시장의 붓글씨</b><span class="badge b-news">언론</span></div>
+  <p>전통시장 점포가 메뉴판을 행초서 붓글씨로 써서 걸고, 손님이 알아보는 재미가 있다.</p>
+  <a class="fsrc" href="https://www.agriharvest.tw/archives/125992/" target="_blank" rel="noopener">農傳媒 鄉間小路 (2025) · 微笑台灣 (2020) ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>홍콩 寫字佬</b><span class="badge b-news">학술·언론</span></div>
+  <p>컴퓨터 글꼴이 보편화되기 전 간판은 글씨꾼 ‘寫字佬’가 붓으로 직접 썼다. 1950~80년대 번성, 컴퓨터 글꼴·LED·철거로 쇠퇴.</p>
+  <a class="fsrc" href="https://hkjoss.com/index.php/journal/article/view/385" target="_blank" rel="noopener">HKJOSS (2018) · 当代中国 (2021) ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>이한의 글씨 → 李漢港楷</b><span class="badge b-news">언론</span></div>
+  <p>홍콩 간판 글씨꾼 이한(李漢)이 남긴 5,000여 자 필적을 2016년부터 컴퓨터 글꼴로 복원했다.</p>
+  <a class="fsrc" href="https://www.hk01.com/%E7%A4%BE%E5%8D%80%E5%B0%88%E9%A1%8C/316745/" target="_blank" rel="noopener">HK01 (2019) ↗</a>
+</div></div><h3 class="era">한국</h3><div class="flist"><div class="fitem">
+  <div class="fh"><b>1985 매일경제</b><span class="badge b-news">언론(1차)</span></div>
+  <p>‘구매시점광고(POP) 기법도 최근 백화점과 일부 대형 슈퍼에서 폭넓게 활용. 신세계·롯데·코스코가 일본의 최신 POP 기법을 도입, 시험 실시.’</p>
+  <a class="fsrc" href="https://www.mk.co.kr/news/economy/700885" target="_blank" rel="noopener">매일경제 1985-09-14 ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>1990년대 중반, 백화점 손글씨 디자이너</b><span class="badge b-int">인터뷰(증언)</span></div>
+  <p>대형마트·할인점 확산기, 백화점이 손글씨 디자이너를 정직원으로 채용. 부산→대구→수도권, 인천 지하상가에서 유행이 확산했다는 업계 증언.</p>
+  <a class="fsrc" href="https://visla.kr/feature/350097/" target="_blank" rel="noopener">VISLA Magazine (2026-07-31) 이병삼 인터뷰 ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>1999 백화점 POP 요원</b><span class="badge b-news">언론</span></div>
+  <p>지역 대형 유통업체마다 1~2명~7명 전담. 세일 때 1인 400장 이상, 하루 평균 70~100장. 백화점마다 글꼴 취향 차이.</p>
+  <a class="fsrc" href="https://www.imaeil.com/page/view/1999041515331424241" target="_blank" rel="noopener">매일신문 1999-04-15 ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>2003 대학 POP 과정 · 유행</b><span class="badge b-news">언론</span></div>
+  <p>‘요즘 유행하는 POP 광고다.’ 순천청암대학 광고홍보학과가 2003년 6월 손글씨 과정을 열었다.</p>
+  <a class="fsrc" href="https://h21.hani.co.kr/section-021003000/2003/08/021003000200308280474011.html" target="_blank" rel="noopener">한겨레21 2003-08-28 ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>2007 배우기 바람</b><span class="badge b-news">언론</span></div>
+  <p>20대 초반~30대 중반 여성이 다수. 5~6개월 배우면 주문 제작 수준. 한국POP디자인협회 자격증.</p>
+  <a class="fsrc" href="https://www.imaeil.com/page/view/2007041407155123694" target="_blank" rel="noopener">매일신문 2007-04-14 ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>2009 문화센터 ‘POP 예쁜 손글씨’</b><span class="badge b-news">언론</span></div>
+  <p>이마트 천안점 문화센터 강좌가 2008년 9월 개강 후 마감 전 등록이 찼다. 한국예쁜손글씨협회 등 협회 활동.</p>
+  <a class="fsrc" href="https://www.joongang.co.kr/article/3725502" target="_blank" rel="noopener">중앙일보 2009-08-13 ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>자음 크게, 노란색</b><span class="badge b-int">언론(인터뷰)</span></div>
+  <p>POP 디자이너 임의정씨 인터뷰: 자음을 크게, 음식점은 빨간색, 병원은 파란색, 가장 눈에 띄는 건 노란색.</p>
+  <a class="fsrc" href="https://www.hani.co.kr/arti/economy/working/242972.html" target="_blank" rel="noopener">한겨레 2007-10-14 ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>2010·2016 두 번의 붐</b><span class="badge b-int">인터뷰(증언)</span></div>
+  <p>2010년 방송인 김국진의 POP 자격증으로 1차 붐, 2016년 채널A ‘서민갑부’(글씨파는남자 이병삼)로 2차 붐이 일었다는 증언.</p>
+  <a class="fsrc" href="https://visla.kr/feature/350097/" target="_blank" rel="noopener">VISLA Magazine (2026-07-31) ↗</a>
+</div><div class="fitem">
+  <div class="fh"><b>2010년대 중반 이후</b><span class="badge b-int">인터뷰·해석</span></div>
+  <p>프린팅 기술·디지털 폰트·배너 대중화로 손글씨 POP 비중이 줄었고, 최근 로컬 브랜딩에서 다시 쓰인다.</p>
+  <a class="fsrc" href="https://visla.kr/feature/350097/" target="_blank" rel="noopener">VISLA Magazine (2026-07-31) · 본문 해석 ↗</a>
+</div></div>
+
+    <div class="block-h"><h3>미확인 · 추정 항목</h3></div>
+    <ul class="unv"><li>한국에 POP가 처음 들어온 정확한 연도 — 시기 미확인 (확인된 가장 이른 신문 보도는 1985년 매일경제)</li><li>‘예쁜글씨 POP’ 학원·자격증 시장 규모 통계 — 미확인</li><li>트레이더 조 손글씨 사인의 시작 연도 — 미확인 (2022년 보도·아티스트 경력만 확인)</li><li>돈키 문자 탄생 연도 — 미확인 (2001년 매뉴얼화·연수 제도만 확인)</li><li>홍콩 寫字佬·대만 붓글씨 간판의 시작 연도 — 시기 미확인 (1950~80년대 번성은 확인)</li><li>프랑스 아르두아즈가 ‘메뉴판’으로 굳어진 시기 — 미확인</li></ul>
+
+    <div class="block-h"><h3>이미지 크레딧 (36장)</h3></div>
+    <table class="ctable"><tbody><tr><td><a href="img/k_ref08_bunsik_menu.webp" target="_blank" rel="noopener"><img src="img/k_ref08_bunsik_menu.webp" alt="" loading="lazy"></a></td><td><b>분식 메뉴판 컬러 POP 4칸</b><br><span class="src">아이디어스 · POP 예쁜글씨</span></td><td>현대 실사(국내)</td><td><code>img/k_ref08_bunsik_menu.webp</code></td></tr><tr><td><a href="img/k_ref04_showcard_set.webp" target="_blank" rel="noopener"><img src="img/k_ref04_showcard_set.webp" alt="" loading="lazy"></a></td><td><b>손글씨 미니 쇼카드 가격표 모음</b><br><span class="src">아이디어스 · 팝핀피오피</span></td><td>현대 실사(국내)</td><td><code>img/k_ref04_showcard_set.webp</code></td></tr><tr><td><a href="img/k_ref07_menu_boards.webp" target="_blank" rel="noopener"><img src="img/k_ref07_menu_boards.webp" alt="" loading="lazy"></a></td><td><b>동네 가게 메뉴판 POP 모음</b><br><span class="src">아이디어스 · POP 예쁜글씨</span></td><td>현대 실사(국내)</td><td><code>img/k_ref07_menu_boards.webp</code></td></tr><tr><td><a href="img/k_ref19_name_pop.webp" target="_blank" rel="noopener"><img src="img/k_ref19_name_pop.webp" alt="" loading="lazy"></a></td><td><b>이름글씨 POP 예시</b><br><span class="src">크몽 · 윤꽁</span></td><td>현대 실사(국내)</td><td><code>img/k_ref19_name_pop.webp</code></td></tr><tr><td><a href="img/k_ref01_deodeok.webp" target="_blank" rel="noopener"><img src="img/k_ref01_deodeok.webp" alt="" loading="lazy"></a></td><td><b>‘더덕무침 10,000원’ 입체 POP</b><br><span class="src">아이디어스 · 앙키디자인</span></td><td>현대 실사(국내)</td><td><code>img/k_ref01_deodeok.webp</code></td></tr><tr><td><a href="img/h_us_1900s_showcard_neckwear.webp" target="_blank" rel="noopener"><img src="img/h_us_1900s_showcard_neckwear.webp" alt="" loading="lazy"></a></td><td><b>쇼카드 교본 수록 도안 ‘For Spring Knitted Neckwear 50¢’ (미국, 1900년대)</b><br><span class="src">Internet Archive Book Images · 퍼블릭 도메인</span></td><td>역사 사진·도판</td><td><code>img/h_us_1900s_showcard_neckwear.webp</code></td></tr><tr><td><a href="img/h_us_1936_grocery_window_price.webp" target="_blank" rel="noopener"><img src="img/h_us_1936_grocery_window_price.webp" alt="" loading="lazy"></a></td><td><b>1936년 식료품점 유리창 가격 글씨 ‘PAPER 9 rolls for 25¢’</b><br><span class="src">미국 의회도서관(LoC) · Carl Mydans</span></td><td>역사 사진(PD)</td><td><code>img/h_us_1936_grocery_window_price.webp</code></td></tr><tr><td><a href="img/h_us_1918_piggly_aisle.webp" target="_blank" rel="noopener"><img src="img/h_us_1918_piggly_aisle.webp" alt="" loading="lazy"></a></td><td><b>1917~18년 피글리 위글리 매장 진열대</b><br><span class="src">미국 의회도서관(LoC) · Clifford H. Poland</span></td><td>역사 사진(PD)</td><td><code>img/h_us_1918_piggly_aisle.webp</code></td></tr><tr><td><a href="img/h_us_1917_piggly_turnstile.webp" target="_blank" rel="noopener"><img src="img/h_us_1917_piggly_turnstile.webp" alt="" loading="lazy"></a></td><td><b>1917년 피글리 위글리 입구 회전문과 바구니</b><br><span class="src">미국 의회도서관(LoC)</span></td><td>역사 사진(PD)</td><td><code>img/h_us_1917_piggly_turnstile.webp</code></td></tr><tr><td><a href="img/h_us_1937_clerk_window_sign.webp" target="_blank" rel="noopener"><img src="img/h_us_1937_clerk_window_sign.webp" alt="" loading="lazy"></a></td><td><b>1937년 미니애폴리스, 점원이 가게 유리창에 직접 가격을 그리는 중</b><br><span class="src">미국 의회도서관(LoC) · Russell Lee</span></td><td>역사 사진(FSA)</td><td><code>img/h_us_1937_clerk_window_sign.webp</code></td></tr><tr><td><a href="img/h_us_1941_safeway_hours.webp" target="_blank" rel="noopener"><img src="img/h_us_1941_safeway_hours.webp" alt="" loading="lazy"></a></td><td><b>1941년 세이프웨이 창가의 손글씨 ‘STORE HOURS’ 카드</b><br><span class="src">미국 의회도서관(LoC) · Russell Lee</span></td><td>역사 사진(FSA)</td><td><code>img/h_us_1941_safeway_hours.webp</code></td></tr><tr><td><a href="img/h_kr_1959_namdaemun.webp" target="_blank" rel="noopener"><img src="img/h_kr_1959_namdaemun.webp" alt="" loading="lazy"></a></td><td><b>1959년 서울 남대문시장 삼성정육점 앞 — 손으로 그린 간판</b><br><span class="src">한국저작권위원회 공유마당 · CC BY 4.0</span></td><td>역사 사진(CC)</td><td><code>img/h_kr_1959_namdaemun.webp</code></td></tr><tr><td><a href="img/jp_donki_variety.webp" target="_blank" rel="noopener"><img src="img/jp_donki_variety.webp" alt="" loading="lazy"></a></td><td><b>돈키호테 매대 손글씨 POP — 굵은 마커·형광 포인트</b><br><span class="src">販促会議 · ドン・キホーテ蕨店 POPライター</span></td><td>현대 실사(일본)</td><td><code>img/jp_donki_variety.webp</code></td></tr><tr><td><a href="img/jp_donki_wall.webp" target="_blank" rel="noopener"><img src="img/jp_donki_wall.webp" alt="" loading="lazy"></a></td><td><b>돈키호테 매대 POP 벽 — 빈틈없는 손글씨</b><br><span class="src">デイリーポータルZ · 돈키호테 네리마점 POP라이타</span></td><td>현대 실사(일본)</td><td><code>img/jp_donki_wall.webp</code></td></tr><tr><td><a href="img/jp_donki_lettering.webp" target="_blank" rel="noopener"><img src="img/jp_donki_lettering.webp" alt="" loading="lazy"></a></td><td><b>돈키호테 POP 라이터가 쓴 ‘筆談禁止’ 손글씨</b><br><span class="src">デイリーポータルZ · 돈키호테 네리마점 POP라이타</span></td><td>현대 실사(일본)</td><td><code>img/jp_donki_lettering.webp</code></td></tr><tr><td><a href="img/jp_donki_price.webp" target="_blank" rel="noopener"><img src="img/jp_donki_price.webp" alt="" loading="lazy"></a></td><td><b>일본 슈퍼 500엔 특가 POP — 숫자 강조</b><br><span class="src">アマックスデザイン</span></td><td>현대 실사(일본)</td><td><code>img/jp_donki_price.webp</code></td></tr><tr><td><a href="img/jp_vv_card_price.webp" target="_blank" rel="noopener"><img src="img/jp_vv_card_price.webp" alt="" loading="lazy"></a></td><td><b>빌리지 뱅가드 노란 POP 카드 — 프로키 빨간 가격·빨간 밑줄</b><br><span class="src">Village Vanguard 공식 블로그</span></td><td>현대 실사(일본)</td><td><code>img/jp_vv_card_price.webp</code></td></tr><tr><td><a href="img/jp_vv_card_write.webp" target="_blank" rel="noopener"><img src="img/jp_vv_card_write.webp" alt="" loading="lazy"></a></td><td><b>빌리지 뱅가드 노란 POP 카드와 프로키·포스카 마커</b><br><span class="src">Village Vanguard 공식 블로그</span></td><td>현대 실사(일본)</td><td><code>img/jp_vv_card_write.webp</code></td></tr><tr><td><a href="img/eu_paris_menu.webp" target="_blank" rel="noopener"><img src="img/eu_paris_menu.webp" alt="" loading="lazy"></a></td><td><b>프랑스 비스트로 ‘아르두아즈’ 천연 슬레이트 메뉴판 (Menu à 13€50)</b><br><span class="src">Paris Breakfasts blog</span></td><td>현대 실사(프랑스)</td><td><code>img/eu_paris_menu.webp</code></td></tr><tr><td><a href="img/eu_paris_write.webp" target="_blank" rel="noopener"><img src="img/eu_paris_write.webp" alt="" loading="lazy"></a></td><td><b>그날의 메뉴를 흑판에 직접 적는 모습</b><br><span class="src">Paris Breakfasts blog</span></td><td>현대 실사(프랑스)</td><td><code>img/eu_paris_write.webp</code></td></tr><tr><td><a href="img/eu_paris_fromage.webp" target="_blank" rel="noopener"><img src="img/eu_paris_fromage.webp" alt="" loading="lazy"></a></td><td><b>치즈 가격 아르두아즈 (4,50 · 6,50)</b><br><span class="src">Paris Breakfasts blog</span></td><td>현대 실사(프랑스)</td><td><code>img/eu_paris_fromage.webp</code></td></tr><tr><td><a href="img/eu_borough_blackboard.webp" target="_blank" rel="noopener"><img src="img/eu_borough_blackboard.webp" alt="" loading="lazy"></a></td><td><b>영국 버로우 마켓의 분필 흑판</b><br><span class="src">Wikimedia Commons · Mike Pennington · CC BY-SA 2.0</span></td><td>현대 실사(영국)</td><td><code>img/eu_borough_blackboard.webp</code></td></tr><tr><td><a href="img/eu_bradburys.webp" target="_blank" rel="noopener"><img src="img/eu_bradburys.webp" alt="" loading="lazy"></a></td><td><b>영국 베이커리 Bradbury&#x27;s Bakery 수제 페인팅 간판</b><br><span class="src">Rise and Signs (UK)</span></td><td>현대 실사(영국)</td><td><code>img/eu_bradburys.webp</code></td></tr><tr><td><a href="img/tw_market_signs.webp" target="_blank" rel="noopener"><img src="img/tw_market_signs.webp" alt="" loading="lazy"></a></td><td><b>대만 시장 손글씨 간판 — 萬勝行·新豐肉舗</b><br><span class="src">微笑台灣 · 貢丸湯</span></td><td>현대 실사(대만)</td><td><code>img/tw_market_signs.webp</code></td></tr><tr><td><a href="img/tw_calligraphy_menu.webp" target="_blank" rel="noopener"><img src="img/tw_calligraphy_menu.webp" alt="" loading="lazy"></a></td><td><b>대만 전통시장 행초서 메뉴판</b><br><span class="src">農傳媒 · 鄉間小路</span></td><td>현대 실사(대만)</td><td><code>img/tw_calligraphy_menu.webp</code></td></tr><tr><td><a href="img/hk_cst_plate.webp" target="_blank" rel="noopener"><img src="img/hk_cst_plate.webp" alt="" loading="lazy"></a></td><td><b>춘수당 창업점 현판 — 붓글씨 로고</b><br><span class="src">Wikimedia Commons · Ralf Nestor Nacor · CC BY-SA 4.0</span></td><td>현대 실사(홍콩)</td><td><code>img/hk_cst_plate.webp</code></td></tr><tr><td><a href="img/hk_cct_slip.webp" target="_blank" rel="noopener"><img src="img/hk_cct_slip.webp" alt="" loading="lazy"></a></td><td><b>홍콩 차찬텡 색지 슬립 손글씨 석식 메뉴 ($63)</b><br><span class="src">Wikimedia Commons · Hoicelatina · CC BY-SA 3.0</span></td><td>현대 실사(홍콩)</td><td><code>img/hk_cct_slip.webp</code></td></tr><tr><td><a href="img/hk_cct_board.webp" target="_blank" rel="noopener"><img src="img/hk_cct_board.webp" alt="" loading="lazy"></a></td><td><b>홍콩 차찬텡 손글씨 흑판 점심 메뉴</b><br><span class="src">Wikimedia Commons · Andy Li · CC0</span></td><td>현대 실사(홍콩)</td><td><code>img/hk_cct_board.webp</code></td></tr><tr><td><a href="img/hk_cake_shop.webp" target="_blank" rel="noopener"><img src="img/hk_cake_shop.webp" alt="" loading="lazy"></a></td><td><b>홍콩 완차이 快樂餅店 — 노포 붓글씨 간판</b><br><span class="src">Wikimedia Commons · D3threez · CC BY-SA 4.0</span></td><td>현대 실사(홍콩)</td><td><code>img/hk_cake_shop.webp</code></td></tr><tr><td><a href="img/us_tj_cooler.webp" target="_blank" rel="noopener"><img src="img/us_tj_cooler.webp" alt="" loading="lazy"></a></td><td><b>트레이더 조 초크보드 ‘WATERMELON CUCUMBER Cooler $4’</b><br><span class="src">Graham Vittum · Sign Art (Trader Joe&#x27;s)</span></td><td>현대 실사(미국)</td><td><code>img/us_tj_cooler.webp</code></td></tr><tr><td><a href="img/us_tj_gingerbrew.webp" target="_blank" rel="noopener"><img src="img/us_tj_gingerbrew.webp" alt="" loading="lazy"></a></td><td><b>트레이더 조 초크보드 ‘Triple Ginger Brew’</b><br><span class="src">Skyfeather Studio · Signs (Trader Joe&#x27;s)</span></td><td>현대 실사(미국)</td><td><code>img/us_tj_gingerbrew.webp</code></td></tr><tr><td><a href="img/us_zing_poster.webp" target="_blank" rel="noopener"><img src="img/us_zing_poster.webp" alt="" loading="lazy"></a></td><td><b>징거맨스 델리 전담 사인 페인터의 매장 포스터 제작</b><br><span class="src">Zingerman&#x27;s Community blog (2016)</span></td><td>현대 실사(미국)</td><td><code>img/us_zing_poster.webp</code></td></tr><tr><td><a href="img/us_wf_crab.webp" target="_blank" rel="noopener"><img src="img/us_wf_crab.webp" alt="" loading="lazy"></a></td><td><b>홀푸드 마켓 초크보드 ‘STONE CRAB CLAWS $19.99/LB’</b><br><span class="src">Oh Joe Studio · Whole Foods chalk</span></td><td>현대 실사(미국)</td><td><code>img/us_wf_crab.webp</code></td></tr><tr><td><a href="img/h_us_1918_piggly_shelves.webp" target="_blank" rel="noopener"><img src="img/h_us_1918_piggly_shelves.webp" alt="" loading="lazy"></a></td><td><b>1917~18 피글리 위글리 매장 진열대</b><br><span class="src">미국 의회도서관(LoC) · Clifford H. Poland</span></td><td>역사 사진(PD)</td><td><code>img/h_us_1918_piggly_shelves.webp</code></td></tr><tr><td><a href="img/h_us_1918_piggly_checkout.webp" target="_blank" rel="noopener"><img src="img/h_us_1918_piggly_checkout.webp" alt="" loading="lazy"></a></td><td><b>1918 피글리 위글리 계산대</b><br><span class="src">미국 의회도서관(LoC) · Clifford H. Poland</span></td><td>역사 사진(PD)</td><td><code>img/h_us_1918_piggly_checkout.webp</code></td></tr><tr><td><a href="img/h_us_1910_showcard_ornament.webp" target="_blank" rel="noopener"><img src="img/h_us_1910_showcard_ornament.webp" alt="" loading="lazy"></a></td><td><b>1910년 쇼카드 교본의 장식 도안</b><br><span class="src">Internet Archive Book Images</span></td><td>역사 도판</td><td><code>img/h_us_1910_showcard_ornament.webp</code></td></tr></tbody></table>
+    <p class="note" style="margin-top:14px">벤치마킹·스타일 학습 참고용으로 모은 공개 이미지다. 원작의 판매·재배포는 하지 않는다. 문제가 있으면 연락 시 즉시 내린다.</p>
+  </div>
+</section>
+
+<!-- ============ PENDING ============ -->
+<section class="sec" id="tab-pending" role="tabpanel">
+  <div class="wrap">
+    <p class="note" style="margin-top:16px">지과장(제미나이)·뮤대리(뮤즈) 결과물은 회수되는 대로 아래 빈 슬롯에 이미지·원고를 그대로 꽂는다. (이 페이지는 피클안만 먼저 배포)</p>
+    <div class="pslots">
+      <div class="pslot">
+        <div class="who">지과장 (제미나이) <span class="pwait">대기 중</span></div>
+        <p>블로그 원고·카피·타임라인 안.</p>
+        <ul>
+          <li>붙일 자리: 이 슬롯 → 카드 그리드 <code>assets/ji/</code></li>
+          <li>받을 것: 제목·소제목·본문 카피, 팩트 체크 표, 참고 이미지</li>
+          <li>표시: ‘지과장안’ 배지 + 피클안과 나란히 비교 뷰</li>
+        </ul>
+        <div class="slotempty">슬롯 비어 있음 · 회수 후 배치</div>
+      </div>
+      <div class="pslot">
+        <div class="who">뮤대리 (뮤즈) <span class="pwait">대기 중</span></div>
+        <p>캐러셀 시안·톤·캡션 안.</p>
+        <ul>
+          <li>붙일 자리: 이 슬롯 → 카드 그리드 <code>assets/mu/</code></li>
+          <li>받을 것: 1080×1350 시안 PNG 8장, 톤 2안, 플랫폼별 캡션</li>
+          <li>표시: ‘뮤대리안’ 배지 + 피클 8장과 나란히 비교 뷰</li>
+        </ul>
+        <div class="slotempty">슬롯 비어 있음 · 회수 후 배치</div>
+      </div>
+    </div>
+    <div class="block-h"><h3>3인 통합 시 붙일 자리</h3></div>
+    <ul class="unv" style="border-style:solid">
+      <li>블로그 탭 아래: 지과장 원고 비교 블록 1개 (제목 후보·섹션 카피)</li>
+      <li>캐러셀 탭 아래: 뮤대리 시안 8장 그리드 + ‘피클 vs 뮤대리’ 나란히 보기</li>
+      <li>연대기 탭 아래: 3인 공통 팩트 / 이견 항목 표</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" id="lbX" type="button" aria-label="닫기">×</button>
+  <div class="lb-box">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+    <div class="lb-acts" id="lbActs"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<textarea hidden id="cp-title-0" readonly>김밥집 둥근 글씨, 원래 미국 슈퍼마켓에서 시작됐다
+
+분식집 메뉴판, 휴대폰 매장의 ‘공짜’, 학원 앞 둥근 글씨.
+모두 ‘POP 글씨’다. 어디서 왔고, 어떻게 여기까지 왔을까.
+미국 쇼카드에서 한국 동네 가게까지, 100년을 짧게 따라가 본다.</textarea><textarea hidden id="cp-title-1" readonly>POP 글씨의 기원 — 1930년 미국 매대에서 한국 김밥집까지
+
+분식집 메뉴판, 휴대폰 매장의 ‘공짜’, 학원 앞 둥근 글씨.
+모두 ‘POP 글씨’다. 어디서 왔고, 어떻게 여기까지 왔을까.
+미국 쇼카드에서 한국 동네 가게까지, 100년을 짧게 따라가 본다.</textarea><textarea hidden id="cp-title-2" readonly>점원을 대신한 손글씨, ‘POP 예쁜 글씨’ 100년사
+
+분식집 메뉴판, 휴대폰 매장의 ‘공짜’, 학원 앞 둥근 글씨.
+모두 ‘POP 글씨’다. 어디서 왔고, 어떻게 여기까지 왔을까.
+미국 쇼카드에서 한국 동네 가게까지, 100년을 짧게 따라가 본다.</textarea><textarea hidden id="cp-sec-01" readonly>## POP 글씨는 무엇일까
+
+POP는 Point of Purchase, ‘구매 시점 광고’의 줄임말이다.
+매대 앞에서, 그 자리에서 사게 만드는 가장 가까운 광고다.
+간판이 ‘어디’를 알리면, POP는 ‘왜 지금 사야 하는지’를 말한다.
+가격과 특징을 크게, 손으로 써서 친근하게 전한다.
+[사진] 쇼카드 교본 수록 도안 ‘For Spring Knitted Neckwear 50¢’ (미국, 1900년대) (Internet Archive Book Images · 퍼블릭 도메인)
+[사진] 손글씨 미니 쇼카드 가격표 모음 (아이디어스 · 팝핀피오피)</textarea><textarea hidden id="cp-sec-02" readonly>## 쇼카드에서 슈퍼마켓까지
+
+1800년대 후반, 상점 유리창 앞에 세우던 손글씨 광고 ‘쇼카드’가 번졌다.
+1890~1920년이 황금기였다. 1903년에는 쇼카드 교본까지 나왔다.
+1920년대 시카고 백화점은 전속 사인 라이터를 두고 가격표를 직접 썼다.
+1916년 멤피스의 Piggly Wiggly가 첫 셀프서비스 식료품점을 열었다.
+1930년 뉴욕 퀸스의 King Kullen이 첫 슈퍼마켓으로 문을 열었다.
+점원이 사라진 매대는, 글씨가 손님에게 말을 걸어야 했다.
+1937년 사진에는 점원이 가게 유리창에 직접 가격을 그리는 모습이 남아 있다.
+지금도 트레이더 조 매장에는 사인 아티스트가 쓴 칠판 간판이 걸린다.
+[사진] 1917~18년 피글리 위글리 매장 진열대 (미국 의회도서관(LoC) · Clifford H. Poland)
+[사진] 1937년 미니애폴리스, 점원이 가게 유리창에 직접 가격을 그리는 중 (미국 의회도서관(LoC) · Russell Lee)
+[사진] 1936년 식료품점 유리창 가격 글씨 ‘PAPER 9 rolls for 25¢’ (미국 의회도서관(LoC) · Carl Mydans)</textarea><textarea hidden id="cp-sec-03" readonly>## 手書きPOP, 손으로 쓰는 매대
+
+일본에 POP가 들어온 건 1950년대, 슈퍼마켓과 함께였다.
+1960년대 이후 ‘手書きPOP’는 매장의 기본 도구가 됐다.
+1969년 일본POP광고협회가 생겼고, 1971년부터 POPAI-JAPAN SHOW를 연다.
+돈키호테의 굵은 손글씨는 ‘돈키 문자’로 불린다.
+전국에 POP 라이터가 약 1,000명, 매장마다 1~3명이 상주한다.
+2001년 필체를 매뉴얼로 통일했다. 각진 펜으로 자간을 끝까지 좁혀 ‘압축’한다.
+빌리지 뱅가드는 노란 POP 카드 세 종류에 빨간 밑줄을 긋는다.
+[사진] 돈키호테 매대 POP 벽 — 빈틈없는 손글씨 (デイリーポータルZ · 돈키호테 네리마점 POP라이타)
+[사진] 돈키호테 POP 라이터가 쓴 ‘筆談禁止’ 손글씨 (デイリーポータルZ · 돈키호테 네리마점 POP라이타)
+[사진] 빌리지 뱅가드 노란 POP 카드 — 프로키 빨간 가격·빨간 밑줄 (Village Vanguard 공식 블로그)</textarea><textarea hidden id="cp-sec-04" readonly>## 아르두아즈, 원래 외상 장부였다
+
+프랑스 비스트로와 빵집의 흑판 메뉴를 ‘아르두아즈(ardoise)’라 부른다.
+원래는 상인들이 단골의 외상 장부를 적던 천연 슬레이트 판이었다.
+오늘은 그날의 메뉴를 분필로 적는 판이 됐다.
+영국 버로우 마켓에도 분필로 문구를 적은 흑판이 걸린다.
+[사진] 프랑스 비스트로 ‘아르두아즈’ 천연 슬레이트 메뉴판 (Menu à 13€50) (Paris Breakfasts blog)
+[사진] 영국 버로우 마켓의 분필 흑판 (Wikimedia Commons · Mike Pennington · CC BY-SA 2.0)</textarea><textarea hidden id="cp-sec-05" readonly>## 붓으로 쓴 간판과 메뉴
+
+대만 시장에는 행초서 붓글씨로 쓴 메뉴판이 남아 있다.
+홍콩 상점 간판은 ‘寫字佬’라 불린 글씨꾼이 붓으로 직접 썼다.
+1950~80년대 번성했고, 컴퓨터 글꼴과 철거로 지금은 드물다.
+글씨꾼 이한이 남긴 5,000여 자는 2016년 디지털 글꼴로 되살아났다.
+[사진] 대만 시장 손글씨 간판 — 萬勝行·新豐肉舗 (微笑台灣 · 貢丸湯)
+[사진] 대만 전통시장 행초서 메뉴판 (農傳媒 · 鄉間小路)
+[사진] 홍콩 차찬텡 색지 슬립 손글씨 석식 메뉴 ($63) (Wikimedia Commons · Hoicelatina · CC BY-SA 3.0)</textarea><textarea hidden id="cp-sec-06" readonly>## 1985년 신문에서 2026년 가게까지
+
+확인된 가장 이른 국내 신문 기록은 1985년 매일경제다.
+신세계·롯데·코스코가 일본의 POP 기법을 시험한다는 기사였다.
+1990년대 중반, 백화점은 손글씨 디자이너를 정직원으로 뽑았다.
+1999년 보도에 따르면 백화점 POP 담당은 하루 70~100장을 썼다.
+2003년에는 대학에 POP 과정이 생기고, ‘요즘 유행하는 POP 광고’라는 기사가 나왔다.
+2007년 ‘POP 글씨 배우기 바람’. 2009년 이마트 문화센터 ‘예쁜 손글씨’는 마감 전에 찼다.
+2010년 TV 자격증 붐, 2016년 방송으로 두 번째 붐이 왔다.
+[사진] 1959년 서울 남대문시장 삼성정육점 앞 — 손으로 그린 간판 (한국저작권위원회 공유마당 · CC BY 4.0)
+[사진] 분식 메뉴판 컬러 POP 4칸 (아이디어스 · POP 예쁜글씨)
+[사진] 동네 가게 메뉴판 POP 모음 (아이디어스 · POP 예쁜글씨)</textarea><textarea hidden id="cp-sec-07" readonly>## 읽을수록 재밌는 사실 3
+
+① 돈키호테 POP 라이터는 약 1,000명. 매장마다 1~3명이 상주한다.
+② 돈키 문자는 일부러 붙여 쓴다. 각진 펜으로 자간을 좁혀 ‘압축감’을 낸다. 개성은 금지한다.
+③ 한국 POP는 자음을 크게 쓰고, 노란색이 시선을 가장 잘 끈다. 음식점은 빨간색이다.
+[사진] ‘더덕무침 10,000원’ 입체 POP (아이디어스 · 앙키디자인)
+[사진] 일본 슈퍼 500엔 특가 POP — 숫자 강조 (アマックスデザイン)</textarea><textarea hidden id="cp-all" readonly>김밥집 둥근 글씨, 원래 미국 슈퍼마켓에서 시작됐다
+
+분식집 메뉴판, 휴대폰 매장의 ‘공짜’, 학원 앞 둥근 글씨.
+모두 ‘POP 글씨’다. 어디서 왔고, 어떻게 여기까지 왔을까.
+미국 쇼카드에서 한국 동네 가게까지, 100년을 짧게 따라가 본다.
+
+## POP 글씨는 무엇일까
+POP는 Point of Purchase, ‘구매 시점 광고’의 줄임말이다.
+매대 앞에서, 그 자리에서 사게 만드는 가장 가까운 광고다.
+간판이 ‘어디’를 알리면, POP는 ‘왜 지금 사야 하는지’를 말한다.
+가격과 특징을 크게, 손으로 써서 친근하게 전한다.
+
+## 쇼카드에서 슈퍼마켓까지
+1800년대 후반, 상점 유리창 앞에 세우던 손글씨 광고 ‘쇼카드’가 번졌다.
+1890~1920년이 황금기였다. 1903년에는 쇼카드 교본까지 나왔다.
+1920년대 시카고 백화점은 전속 사인 라이터를 두고 가격표를 직접 썼다.
+1916년 멤피스의 Piggly Wiggly가 첫 셀프서비스 식료품점을 열었다.
+1930년 뉴욕 퀸스의 King Kullen이 첫 슈퍼마켓으로 문을 열었다.
+점원이 사라진 매대는, 글씨가 손님에게 말을 걸어야 했다.
+1937년 사진에는 점원이 가게 유리창에 직접 가격을 그리는 모습이 남아 있다.
+지금도 트레이더 조 매장에는 사인 아티스트가 쓴 칠판 간판이 걸린다.
+
+## 手書きPOP, 손으로 쓰는 매대
+일본에 POP가 들어온 건 1950년대, 슈퍼마켓과 함께였다.
+1960년대 이후 ‘手書きPOP’는 매장의 기본 도구가 됐다.
+1969년 일본POP광고협회가 생겼고, 1971년부터 POPAI-JAPAN SHOW를 연다.
+돈키호테의 굵은 손글씨는 ‘돈키 문자’로 불린다.
+전국에 POP 라이터가 약 1,000명, 매장마다 1~3명이 상주한다.
+2001년 필체를 매뉴얼로 통일했다. 각진 펜으로 자간을 끝까지 좁혀 ‘압축’한다.
+빌리지 뱅가드는 노란 POP 카드 세 종류에 빨간 밑줄을 긋는다.
+
+## 아르두아즈, 원래 외상 장부였다
+프랑스 비스트로와 빵집의 흑판 메뉴를 ‘아르두아즈(ardoise)’라 부른다.
+원래는 상인들이 단골의 외상 장부를 적던 천연 슬레이트 판이었다.
+오늘은 그날의 메뉴를 분필로 적는 판이 됐다.
+영국 버로우 마켓에도 분필로 문구를 적은 흑판이 걸린다.
+
+## 붓으로 쓴 간판과 메뉴
+대만 시장에는 행초서 붓글씨로 쓴 메뉴판이 남아 있다.
+홍콩 상점 간판은 ‘寫字佬’라 불린 글씨꾼이 붓으로 직접 썼다.
+1950~80년대 번성했고, 컴퓨터 글꼴과 철거로 지금은 드물다.
+글씨꾼 이한이 남긴 5,000여 자는 2016년 디지털 글꼴로 되살아났다.
+
+## 1985년 신문에서 2026년 가게까지
+확인된 가장 이른 국내 신문 기록은 1985년 매일경제다.
+신세계·롯데·코스코가 일본의 POP 기법을 시험한다는 기사였다.
+1990년대 중반, 백화점은 손글씨 디자이너를 정직원으로 뽑았다.
+1999년 보도에 따르면 백화점 POP 담당은 하루 70~100장을 썼다.
+2003년에는 대학에 POP 과정이 생기고, ‘요즘 유행하는 POP 광고’라는 기사가 나왔다.
+2007년 ‘POP 글씨 배우기 바람’. 2009년 이마트 문화센터 ‘예쁜 손글씨’는 마감 전에 찼다.
+2010년 TV 자격증 붐, 2016년 방송으로 두 번째 붐이 왔다.
+
+## 읽을수록 재밌는 사실 3
+① 돈키호테 POP 라이터는 약 1,000명. 매장마다 1~3명이 상주한다.
+② 돈키 문자는 일부러 붙여 쓴다. 각진 펜으로 자간을 좁혀 ‘압축감’을 낸다. 개성은 금지한다.
+③ 한국 POP는 자음을 크게 쓰고, 노란색이 시선을 가장 잘 끈다. 음식점은 빨간색이다.
+
+## 한국인이라면 아는 장면
+- 분식집 벽 메뉴판 — 떡볶이 3,000원, 김밥 2,000원
+- 통신 매장 유리창의 ‘공짜’, ‘특가’ 큰 글씨
+- 미용실·네일샵 가격표와 학원 ‘등록 환영’
+- 2000년대 문화센터 ‘POP 예쁜 손글씨’ 강좌
+
+## 타임라인
+- 1870s [미국] 석판 인쇄와 함께 쇼카드 성행
+- 1903 [미국] 초기 쇼카드 교본 등장
+- 1916 [미국] Piggly Wiggly — 첫 셀프서비스 식료품점
+- 1930 [미국] King Kullen — 첫 슈퍼마켓
+- 1950s [일본] 슈퍼마켓과 함께 POP 도입
+- 1969 [일본] 일본POP광고협회 발족
+- 1971 [일본] POPAI-JAPAN SHOW 시작
+- 1985 [한국] 매일경제, 백화점·대형 슈퍼 POP 기법 보도
+- 1990s [한국] 백화점이 손글씨 디자이너 정직원 채용
+- 2003 [한국] 대학 POP 과정 신설, ‘유행하는 POP 광고’
+- 2007 [한국] ‘POP 글씨 배우기 바람’
+- 2009 [한국] 이마트 문화센터 ‘POP 예쁜 손글씨’ 인기
+- 2010·2016 [한국] TV 자격증·방송으로 두 번의 붐
+
+## 태그
+#POP글씨 #POP광고 #예쁜글씨 #손글씨 #디자인역사 #쇼카드 #돈키호테 #트레이더조 #소상공인마케팅 #뉴랑디자인
+
+## 출처
+- JSTOR Daily — The Candid Appeal of the Advertising Show Card (2017) — https://daily.jstor.org/the-candid-appeal-of-the-advertising-show-card/
+- Gurney Journey — Show Card Writing, Part 1 (2013) — http://gurneyjourney.blogspot.com/2013/07/show-card-writing-part-1.html
+- University of Virginia — This Just In: Display Fonts and Clip Art and Show Cards (2014) — https://smallnotes.library.virginia.edu/2014/04/10/this-just-in-show-cards/
+- Better Letters — Chicago Sign Writing (Edward Catich) — https://bl.ag/chicago-sign-writing-in-the-origin-of-the-serif/
+- Piggly Wiggly — Our History — https://www.pigglywiggly.com/history/
+- Time — The Surprising Way a Supermarket Changed the World (2016) — https://time.com/4480303/supermarkets-history/
+- Progressive Grocer — Grocery’s Greatest Stories, Part 1 (2022) — https://progressivegrocer.com/grocerys-greatest-stories-part-1
+- The Washington Post — Behind every Trader Joe’s sign is a working artist (2022) — https://www.washingtonpost.com/arts-entertainment/2022/08/19/trader-joes-sign-artists/
+- ササガワ POPWORLD — POPのはじまりと役割 — https://www.sasagawa-brand.co.jp/popworld/faq/faq_1.html
+- ダイヤモンド・チェーンストア — POP広告とは — https://diamond-rm.net/glossary/145218/
+- サンプリント — POPの歴史 (2022) — https://www.sunprint-net.co.jp/2271/
+- 向坂文宏 — POP広告のデザインの変遷とその分析（科研費 20K12513 研究成果報告書） — https://www.obirin.ac.jp/research/u1ta3s000006xw17-att/kaken.nii.ac.jp_20K12513seika.pdf
+- スタジオパーソル — 全国各地に「ドンキ文字」を広めるPOPライター講師の役割 (2022) — https://studio.persol-group.co.jp/nama/220725-1
+- PicoN! — ドンキを支えるPOPライターのお仕事 (2022) — https://picon.fun/design/20221116/
+- Smart FLASH — A4なら時速18枚！ドン・キホーテの驚速「POP専属職人」 (2022) — https://smart-flash.jp/lifemoney/185683/
+- ドン・キホーテ — スタッフインタビュー POPライター編 — https://baito.donkigroup.com/voice/voice02/
+- Village Vanguard 公式ブログ — ヴィレヴァンのPOPについて調べてみた (2022) — https://www.village-v.co.jp/everyday-life/025188/
+- Le Monde — L’ardoise (2002) — https://www.lemonde.fr/archives/article/2002/01/27/l-ardoise_4206172_1819218.html
+- Provenance — The Parisian bistro as a culinary institution — https://provenance.kitchen/canon/french/overview-cultural-context/the-parisian-bistro-tradition
+- Behind the French Menu — When a French Menu is Not an English Menu (2014) — https://behind-the-french-menu.blogspot.com/2014/12/when-french-menu-is-not-english-menu.html
+- 微笑台灣 — 台北巷弄尋菜市 榮星攤販臨時集中場 (2020) — https://smiletaiwan.cw.com.tw/article/3502
+- 農傳媒 鄉間小路 — 那個讓我差點結婚的市場：屏東北區市場 (2025) — https://www.agriharvest.tw/archives/125992/
+- Hong Kong Journal of Social Sciences — Landscape of Light: Chinese Typography on Hong Kong’s Neon Signs (2018) — https://hkjoss.com/index.php/journal/article/view/385
+- HK01 — 香港招牌的獨有文化 李漢楷書原來是這樣煉成 (2019) — https://www.hk01.com/%E7%A4%BE%E5%8D%80%E5%B0%88%E9%A1%8C/316745/
+- 当代中国 — 繁体字手写招牌如何传承香港文化 (2021) — https://www.ourchinastory.com/cn/10581/
+- VISLA Magazine — 한글 POP 글씨의 기원을 찾아서 (2026-07-31) — https://visla.kr/feature/350097/
+- 매일경제 — 유통 업계 「첨단기법」 도입 바람 (1985-09-14) — https://www.mk.co.kr/news/economy/700885
+- 매일신문 — 백화점 매장 고객유혹 첨병 POP광고 (1999-04-15) — https://www.imaeil.com/page/view/1999041515331424241
+- 한겨레21 — 손글씨는 살아 있다 (2003-08-28) — https://h21.hani.co.kr/section-021003000/2003/08/021003000200308280474011.html
+- 매일신문 — 매출 올리는 일등공신 ‘POP 글씨’ 배우기 바람 (2007-04-14) — https://www.imaeil.com/page/view/2007041407155123694
+- 한겨레 — “매출 늘어 기뻐하는 고객 보면 보람” POP디자이너 임의정 (2007-10-14) — https://www.hani.co.kr/arti/economy/working/242972.html
+- 이데일리 — (여성창업 아이템 따라하기) 예쁜손글씨 P.O.P (2008-09-25) — https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01092246586543728
+- 중앙일보 — 쉽게 배우는 예쁜 손글씨에 자신감 ‘쑥쑥’ (2009-08-13) — https://www.joongang.co.kr/article/3725502
+- MBN — [소상공인③] 소자본 인기 창업 ‘예쁜 손 글씨’ (2010-08-04) — https://mbn.co.kr/news/economy/521896
+- Library of Congress — Store clerk painting sign on grocery window (1937) — https://www.loc.gov/pictures/item/2017780121/
+- Library of Congress — Sign in grocery store window “PAPER - 9 rolls for 25 cents” (1936) — https://www.loc.gov/pictures/item/2017716571/
+- Library of Congress — Piggly Wiggly interior, aisle view (c1918) — https://www.loc.gov/pictures/item/2017646577/
+- Library of Congress — Piggly Wiggly interior, entrance turnstile (c1917) — https://www.loc.gov/pictures/item/2004676518/
+- Wikimedia Commons — 1959년 서울 남대문시장 삼성정육점 앞 (CC BY 4.0, 한국저작권위원회) — https://commons.wikimedia.org/wiki/File:1959%EB%85%84_%EC%84%9C%EC%9A%B8_%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5_%EC%82%BC%EC%84%B1%EC%A0%95%EC%9C%A1%EC%A0%90_%EC%95%9E.jpg
+- Wikimedia Commons — Practical phrases of show card writing (St. Louis Show Card School) — https://commons.wikimedia.org/wiki/File:Practical_phrases_of_show_card_writing;_a_complete_manual_of_the_best_and_latest_methods_of_brush_and_pen_lettering_with_comprehensive_color_notes_embracing_all_the_most_appropriate_alphabets,_(14594787497).jpg</textarea><textarea hidden id="cp-lead" readonly>분식집 메뉴판, 휴대폰 매장의 ‘공짜’, 학원 앞 둥근 글씨.
+모두 ‘POP 글씨’다. 어디서 왔고, 어떻게 여기까지 왔을까.
+미국 쇼카드에서 한국 동네 가게까지, 100년을 짧게 따라가 본다.</textarea><textarea hidden id="cp-tags" readonly>#POP글씨 #POP광고 #예쁜글씨 #손글씨 #디자인역사 #쇼카드 #돈키호테 #트레이더조 #소상공인마케팅 #뉴랑디자인</textarea><textarea hidden id="cp-caption" readonly>김밥집 둥근 글씨, 원래 미국 슈퍼마켓에서 시작됐다?
+·
+분식집 메뉴판도, 휴대폰 매장 ‘공짜’도 모두 POP 글씨다.
+1930년 미국 슈퍼마켓에서 ‘침묵의 세일즈맨’으로 시작해
+일본의 돈키호테, 프랑스 흑판, 홍콩 붓글씨를 지나
+1985년 한국 신문에 등장했다.
+·
+저장해 두고, 다음에 가게 메뉴판을 볼 때 떠올려 보세요.
+자세한 글과 출처 → newrangx.github.io/pop-origin
+·
+#POP글씨 #POP광고 #예쁜글씨 #손글씨 #디자인역사 #쇼카드 #돈키호테 #소상공인마케팅 #뉴랑디자인 #타이포그래피</textarea>
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=null; try{saved=localStorage.getItem('popOriginTheme');}catch(e){}
+  if(saved) root.setAttribute('data-theme',saved);
+  var tb=document.getElementById('themeBtn');
+  function syncTheme(){ tb.textContent = root.getAttribute('data-theme')==='dark' ? '라이트 보기' : '다크 보기'; }
+  syncTheme();
+  tb.addEventListener('click',function(){
+    var n = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme',n); try{localStorage.setItem('popOriginTheme',n);}catch(e){} syncTheme();
+  });
+  // tabs
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
+  var secs=Array.prototype.slice.call(document.querySelectorAll('main .sec'));
+  function show(id){
+    tabs.forEach(function(b){ var on=b.getAttribute('data-tab')===id; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
+    secs.forEach(function(s){ s.classList.toggle('on', s.id==='tab-'+id); });
+    try{ history.replaceState(null,'','#'+id); }catch(e){}
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(b){ b.addEventListener('click',function(){ show(b.getAttribute('data-tab')); }); });
+  var hash=(location.hash||'').replace('#','');
+  if(['blog','carousel','facts','pending'].indexOf(hash)>=0) show(hash);
+  // toast
+  var toast=document.getElementById('toast'); var tt=null;
+  function say(m){ toast.textContent=m; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('on');},1600); }
+  function copyText(t){
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(function(){say('복사됨');},function(){fallback(t);}); }
+    else fallback(t);
+  }
+  function fallback(t){
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); say('복사됨'); }catch(e){ say('복사 실패'); }
+    document.body.removeChild(ta);
+  }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-copy]'); if(b){ var el=document.getElementById(b.getAttribute('data-copy')); if(el) copyText(el.textContent); return; }
+    var p=ev.target.closest('[data-png]'); if(p){ ev.preventDefault(); toPng(p.getAttribute('data-png'),p.textContent); return; }
+  });
+  function toPng(src,name){
+    var img=new Image(); img.crossOrigin='anonymous';
+    img.onload=function(){
+      var c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
+      c.getContext('2d').drawImage(img,0,0);
+      c.toBlob(function(blob){ if(!blob){ say('PNG 변환 실패'); return; } var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(name||src.split('/').pop().replace(/\.\w+$/,''))+'.png'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800); say('PNG 저장'); },'image/png');
+    };
+    img.onerror=function(){ say('PNG 변환 실패'); };
+    img.src=src;
+  }
+  // lightbox
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap'), lbActs=document.getElementById('lbActs');
+  function openLb(src,cap,webp){
+    lbImg.src=src; lbImg.alt=cap||''; lbCap.textContent=cap||'';
+    lbActs.innerHTML='';
+    var a=document.createElement('a'); a.href=src; a.target='_blank'; a.rel='noopener'; a.textContent = src.slice(-4)==='.png' ? '원본 PNG 열기' : '원본 WebP 열기'; lbActs.appendChild(a);
+    var d=document.createElement('a'); d.href=src; d.download=src.split('/').pop(); d.textContent='다운로드'; lbActs.appendChild(d);
+    if(webp){ var p=document.createElement('button'); p.type='button'; p.textContent='PNG로 저장'; p.addEventListener('click',function(){ toPng(src,'pop_origin_'+src.split('/').pop().replace(/\.\w+$/,'')); }); lbActs.appendChild(p); }
+    lb.hidden=false; document.body.style.overflow='hidden';
+  }
+  function closeLb(){ lb.hidden=true; document.body.style.overflow=''; }
+  document.addEventListener('click',function(ev){
+    var o=ev.target.closest('.figopen'); if(o){ var f=o.closest('.fig'); openLb(o.querySelector('img').getAttribute('src'), (f.getAttribute('data-cap')||'')+' — '+(f.getAttribute('data-credit')||''), true); return; }
+    var c=ev.target.closest('.copen'); if(c){ openLb(c.getAttribute('data-full'), c.getAttribute('data-cap'), false); return; }
+  });
+  document.getElementById('lbX').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !lb.hidden) closeLb(); });
+})();
+</script>
+</body>
+</html>
