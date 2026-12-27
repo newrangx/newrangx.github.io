@@ -67,3 +67,63 @@
 
 - 지과장, 「한국 POP 글씨 디자인 학습 및 프롬프트 라이브러리」(2026-12-26) — 12스타일 9항목 + 한·영 템플릿 + JSON
 - 뮤대리, 「POP 글씨 디자인 레퍼런스 수집」(2026-12-26) — 실제 사례 12건 URL + 문구 TOP 10 + 스타일 레시피 6개
+
+
+## 해외 벤치마킹 14건 카드 보드 이미지 (2026-12-27 · `global14.js`)
+
+> 지과장(제미나이) `지과장_2026-12-27_해외POP_붓글씨_벤치마킹.md` 14건의 카드 보드용 실사 이미지 43장. **14건 모두 실사(재구성 시안 0건).**
+> 기존 `img/ref_global_*.webp` 18장 중 같은 사례(돈키호테·트레이더 조·프랑스 카페)에 해당하는 7장을 재사용하고, 나머지 36장을 새로 받아 `img/global/`에 WebP(최대 720px)로 저장했다.
+> Wikimedia Commons 이미지는 파일 페이지의 라이선스(CC BY-SA / CC0)를 따르며 저작자·라이선스를 함께 표기한다. Pexels 이미지는 Pexels License(무료 사용, 출처 표기 권장), 기업 공식 블로그·포트폴리오 이미지는 벤치마킹·스타일 학습 참고용으로만 쓴다. 원작 판매·재배포 금지.
+
+| No | 사례 | 파일 | 캡션 | 출처·저작자 | 원본 페이지 |
+|---|---|---|---|---|---|
+| 01 | 돈키호테 | `img/ref_global_jp_01_donki_variety.webp` | 매대 손글씨 POP — 굵은 마커·형광 포인트 | 販促会議 · ドン・キホーテ蕨店 POPライター | <https://www.sendenkaigi.com/marketing/media/hansokukaigi/023818/> |
+| 01 | 돈키호테 | `img/ref_global_jp_02_donki_ika.webp` | "いかが?" 손그림 캐릭터 POP | 販促会議 · ドン・キホーテ蕨店 POPライター | <https://www.sendenkaigi.com/marketing/media/hansokukaigi/023818/> |
+| 01 | 돈키호테 | `img/ref_global_jp_05_sapporo_price.webp` | 500円 숫자 버스트 가격 POP | アマックスデザイン · ドン・キホーテのPOP | <https://www.happy-amax.com/donki-blog/> |
+| 02 | 빌리지 뱅가드 | `img/global/b02_vv_shelf.webp` | 매장 진열대의 노란 카드 POP | Village Vanguard 공식 블로그 「ヴィレヴァンのPOPについて調べてみた」 | <https://www.village-v.co.jp/everyday-life/025188/> |
+| 02 | 빌리지 뱅가드 | `img/global/b02_vv_card_price.webp` | 노란 카드 + 빨간 밑줄·가격 손글씨 | Village Vanguard 공식 블로그 「ヴィレヴァンのPOPについて調べてみた」 | <https://www.village-v.co.jp/everyday-life/025188/> |
+| 02 | 빌리지 뱅가드 | `img/global/b02_vv_card_write.webp` | 노란 POP 카드와 프로키·포스카 마커 | Village Vanguard 공식 블로그 「ヴィレヴァンのPOPについて調べてみた」 | <https://www.village-v.co.jp/everyday-life/025188/> |
+| 03 | 칼디 커피 팜 | `img/global/b03_kaldi_shelf.webp` | 와인 매대의 컬러 손글씨 POP | アメブロ「楽しくって役に立つ『コトPOP』を作っちゃおう」 · カルディ店頭 | <https://ameblo.jp/kanomon/entry-12325634776.html> |
+| 03 | 칼디 커피 팜 | `img/global/b03_kaldi_pop.webp` | 스태프 추천 코멘트 POP (와인 매대) | コトポップログ「カルディ もコト売り強化！」 | <https://kotopoplog.blog.jp/archives/1448216.html> |
+| 04 | Moropop (모로 아키코) | `img/global/b04_moropop_beauty.webp` | 화장품 매대용 여성 타깃 손글씨 POP | Moropop 공식 포트폴리오 (모로 아키코) | <https://www.moropop.com/pop-display> |
+| 04 | Moropop (모로 아키코) | `img/global/b04_moropop_price.webp` | 가격·이유를 함께 적은 상품 POP | Moropop 공식 포트폴리오 (모로 아키코) | <https://www.moropop.com/pop-display> |
+| 04 | Moropop (모로 아키코) | `img/global/b04_moropop_size.webp` | 사이즈 안내 POP | Moropop 공식 포트폴리오 (모로 아키코) | <https://www.moropop.com/pop-display> |
+| 05 | 트레이더 조 | `img/ref_global_us_01_tj_cooler.webp` | WATERMELON CUCUMBER Cooler $4 초크보드 | Graham Vittum · Sign Art (Trader Joe's) | <https://grahamvittum.com/sign-art> |
+| 05 | 트레이더 조 | `img/ref_global_us_02_tj_blacktea.webp` | SPARKLING Black Tea $3.99 초크보드 | Graham Vittum · Sign Art (Trader Joe's) | <https://grahamvittum.com/sign-art> |
+| 05 | 트레이더 조 | `img/ref_global_us_05_tj_juiciest.webp` | JUICIEST DEALS 대형 초크 레터링 | Graham Vittum · Sign Art (Trader Joe's) | <https://grahamvittum.com/sign-art> |
+| 06 | 홀푸드 마켓 | `img/global/b06_wf_crab.webp` | STONE CRAB CLAWS $19.99/LB 초크보드 | Oh Joe Studio · Whole Foods Market chalk portfolio | <https://ohjoe.studio/portfolio/whole-foods-market-chalk> |
+| 06 | 홀푸드 마켓 | `img/global/b06_wf_pears.webp` | Bartlett Pears & Apples $1.49 초크보드 | Oh Joe Studio · Whole Foods Market chalk portfolio | <https://ohjoe.studio/portfolio/whole-foods-market-chalk> |
+| 06 | 홀푸드 마켓 | `img/global/b06_wf_shrimp.webp` | FARMED SHRIMP · SIRLOIN 특가 A-프레임 | Oh Joe Studio · Whole Foods Market chalk portfolio | <https://ohjoe.studio/portfolio/whole-foods-market-chalk> |
+| 06 | 홀푸드 마켓 | `img/global/b06_wf_mango.webp` | Mangos 2 for $4 — $·센트 작게 올린 가격 | Kyle Tweedy · Whole Foods chalk | <http://wholefoods.kyletweedy.com/?tag=produce> |
+| 07 | 징거맨스 델리 | `img/global/b07_zing_fish.webp` | 핸드 페인팅 포스터 — 물고기 일러스트·레터링 | Zingerman's Community blog (2016) · The artists behind the posters | <https://www.zingermanscommunity.com/2016/03/the-artists-behind-the-zingermans-deli-posters/> |
+| 07 | 징거맨스 델리 | `img/global/b07_zing_poster.webp` | 전담 사인 페인터가 매장용 포스터 제작 중 | Zingerman's Community blog (2016) | <https://www.zingermanscommunity.com/2016/03/the-artists-behind-the-zingermans-deli-posters/> |
+| 07 | 징거맨스 델리 | `img/global/b07_zing_banner.webp` | 매장용 핸드 페인팅 배너 | Zingerman's Community blog (2016) | <https://www.zingermanscommunity.com/2016/03/the-artists-behind-the-zingermans-deli-posters/> |
+| 08 | 미국 파머스마켓 | `img/global/b08_fm_chalk.webp` | 유기농 마켓 가격 칠판 — 분필 수기 가격표 | Pexels · RDNE Stock project | <https://www.pexels.com/photo/chalkboard-with-prices-organic-market-stall-8540219/> |
+| 08 | 미국 파머스마켓 | `img/global/b08_fm_honey.webp` | 흰 테두리 칠판 가격표 — "$8.99" 정수 가격 | Pexels · Mark Thomas | <https://www.pexels.com/photo/chalkboard-sign-at-farmers-market-display-31550197/> |
+| 08 | 미국 파머스마켓 | `img/global/b08_fm_cucumber.webp` | Cucumbers $.99 ea — 단위까지 크게 | Pexels · Kindel Media | <https://www.pexels.com/photo/a-wooden-chalkboard-with-cucumber-price-on-display-7456524/> |
+| 09 | 파리 비스트로·블랑주리 | `img/global/b09_paris_menu.webp` | 천연 슬레이트 메뉴 아르두아즈 (Menu à 13€50) | Paris Breakfasts blog 「Menus Ardoises」 | <https://parisbreakfasts.blogspot.com/2007/11/menus-ardoises.html> |
+| 09 | 파리 비스트로·블랑주리 | `img/global/b09_paris_write.webp` | 그날의 메뉴를 흑판에 직접 적는 모습 | Paris Breakfasts blog 「Menus Ardoises」 | <https://parisbreakfasts.blogspot.com/2007/11/menus-ardoises.html> |
+| 09 | 파리 비스트로·블랑주리 | `img/global/b09_paris_fromage.webp` | 치즈 가격 아르두아즈 (4,50 · 6,50) | Paris Breakfasts blog 「Menus Ardoises」 | <https://parisbreakfasts.blogspot.com/2007/11/menus-ardoises.html> |
+| 09 | 파리 비스트로·블랑주리 | `img/ref_global_eu_01_menu_du_soir.webp` | 프랑스 카페 초크보드 — MENU DU SOIR | Pexels · Maël BALLAND (프랑스) | <https://www.pexels.com/photo/menu-written-on-the-chalkboard-10807631/> |
+| 10 | 버로우 마켓 & 닐스 야드 데어리 | `img/global/b10_borough_cheese.webp` | 버로우 마켓 치즈 가판대 (Une Normande à Londres) | Wikimedia Commons · Mike Pennington (CC BY-SA 2.0, geograph 4414178) | <https://commons.wikimedia.org/wiki/File:Cheese_stall_in_Borough_Market,_Southwark_-_geograph.org.uk_-_4414178.jpg> |
+| 10 | 버로우 마켓 & 닐스 야드 데어리 | `img/global/b10_neals_dairy.webp` | 닐스 야드 데어리 코번트가든 매장 | Wikimedia Commons · Harry Darby / Neal's Yard Dairy (CC BY-SA 3.0) | <https://commons.wikimedia.org/wiki/File:Neal%27s_Yard_Dairy,_Covent_Garden,_2013._Photographed_by_Harry_Darby.jpg> |
+| 10 | 버로우 마켓 & 닐스 야드 데어리 | `img/global/b10_borough_blackboard.webp` | 버로우 마켓 손글씨 흑판 (분필 보드) | Wikimedia Commons · Mike Pennington (CC BY-SA 2.0, geograph 4414180) | <https://commons.wikimedia.org/wiki/File:Blackboard_in_Borough_Market,_Southwark_-_geograph.org.uk_-_4414180.jpg> |
+| 11 | 이탤리 (Eataly) 및 현지 트라토리아 | `img/global/b11_it_menu.webp` | 이탈리안 파스타 메뉴 보드 — 흰 분필 레터링·가격 | Pexels · Ben Prater | <https://www.pexels.com/photo/italian-restaurant-menu-board-with-pasta-dishes-39297903/> |
+| 11 | 이탤리 (Eataly) 및 현지 트라토리아 | `img/global/b11_it_osteria.webp` | 이탈리안 오스테리아 파사드의 초크보드 메뉴 | Pexels · Leoni Meffert | <https://www.pexels.com/photo/charming-italian-osteria-with-chalkboard-menu-31771954/> |
+| 11 | 이탤리 (Eataly) 및 현지 트라토리아 | `img/global/b11_it_roman.webp` | 로마 카페 입구의 A-프레임 초크보드 | Pexels · Ben Prater | <https://www.pexels.com/photo/charming-roman-cafe-with-chalkboard-menu-39247150/> |
+| 12 | 춘수당 인문다관 | `img/global/b12_cst_store.webp` | 춘수당 창업점(台中) 외관의 서예 간판 | Wikimedia Commons · Ralff Nestor Nacor (CC BY-SA 4.0) | <https://commons.wikimedia.org/wiki/File:Chun_Shui_Tang_(Original_Store),_Taichung,_Jan_2025_(1).jpg> |
+| 12 | 춘수당 인문다관 | `img/global/b12_cst_plate.webp` | 春水堂創始店 현판 — 붓글씨 로고 | Wikimedia Commons · Ralff Nestor Nacor (CC BY-SA 4.0) | <https://commons.wikimedia.org/wiki/File:Chun_Shui_Tang_(Original_Store),_Taichung,_Jan_2025_(2).jpg> |
+| 12 | 춘수당 인문다관 | `img/global/b12_cst_hk.webp` | 홍콩 웨스트카우룽점 — 수묵 서예 사인 | Wikimedia Commons · Wpcpey (CC BY-SA 4.0) | <https://commons.wikimedia.org/wiki/File:Chun_Shui_Tang_in_West_Kowloon_Station_2018.jpg> |
+| 13 | 차찬텡 (茶餐廳) | `img/global/b13_cct_slip.webp` | 색지 슬립에 손글씨로 쓴 석식 세트 메뉴 ($63) | Wikimedia Commons · Hoicelatina (CC BY-SA 3.0) · 德釗記茶餐廳 | <https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_%E5%BE%B7%E9%87%97%E8%A8%98%E8%8C%B6%E9%A4%90%E5%BB%B3_Tak_Chiu_Kee_Restaurant_Menu_01.JPG> |
+| 13 | 차찬텡 (茶餐廳) | `img/global/b13_cct_wall.webp` | 모자이크 타일 벽에 붙인 메뉴 색지들 | Wikimedia Commons · Peachyeung316 (CC BY-SA 4.0) | <https://commons.wikimedia.org/wiki/File:Paper_menus_and_white_board_menu_in_the_hk_style_restaurants.jpg> |
+| 13 | 차찬텡 (茶餐廳) | `img/global/b13_cct_board.webp` | 손글씨 흑판 점심 메뉴 ($50) | Wikimedia Commons · Andy Li (CC0) · 噹噹茶餐廳 | <https://commons.wikimedia.org/wiki/File:%E5%99%B9%E5%99%B9%E8%8C%B6%E9%A4%90%E5%BB%B32021%E5%B9%B47%E6%9C%88%E5%88%9D%E7%9A%84%E5%8D%88%E9%A4%90%E9%A4%90%E7%89%8C.jpg> |
+| 14 | 완차이·삼수이포 노포 | `img/global/b14_hk_cake_shop.webp` | 완차이 快樂餅店 — 노포 붓글씨 간판 | Wikimedia Commons · D3threez (CC BY-SA 4.0) | <https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_shop_%E5%BF%AB%E6%A8%82%E9%A4%85%E5%BA%97_Happy_Cake_Bakery_May_2020_SS2_02.jpg> |
+| 14 | 완차이·삼수이포 노포 | `img/global/b14_hk_cake_sign.webp` | 快樂麵飽 Happy Bakery — 입체 서예 간판 | Wikimedia Commons · HDISMMSY POON YAU (CC0) | <https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_shop_%E5%BF%AB%E6%A8%82%E9%A4%85%E5%BA%97_Happy_Cake_Shop_August_2025_N13P_03.jpg> |
+| 14 | 완차이·삼수이포 노포 | `img/global/b14_hk_price_tag.webp` | 가판대 위 수기 가격패 (每個 $5) | Wikimedia Commons · HDISMMSY POON YAU (CC0) | <https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_shop_%E5%BF%AB%E6%A8%82%E9%A4%85%E5%BA%97_Happy_Cake_Shop_August_2025_N13P_05.jpg> |
+
+### 이미지 수집 메모
+- **Eataly(이탤리, 11번)**: 공식·포트폴리오 페이지가 JS 렌더링이라 직접 내려받지 못해, 같은 사례군인 현지 트라토리아·오스테리아 초크보드 실사(Pexels)로 대표했다. 카드 상세에도 표기.
+- **버로우 마켓·닐스 야드 데어리(10번)**: Wikimedia Commons 실사(치즈 가판대·매장 외관·손글씨 흑판) 3장. 원문이 인용한 Shutterstock·Alamy 유료 스톡은 내려받지 않았다.
+- **Village Vanguard(2번)**: 공식 블로그 「ヴィレヴァンのPOPについて調べてみた」(2022)의 매장 POP 실사 3장.
+- **KALDI(3번)**: 스태프手書きPOP가 보이는 매장 실사 2장(アメブロ コトPOP·コトポップログ).
+- **Moropop(4번)**: 공식 포트폴리오 실사 3장.

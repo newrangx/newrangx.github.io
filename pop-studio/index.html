@@ -94,6 +94,12 @@
       </div>
     </div>
 
+    <!-- 뷰 전환: 레퍼런스 38장 보드 ↔ 해외 벤치마킹 14건 카드 보드 -->
+    <div class="refs-viewtabs" role="tablist" aria-label="레퍼런스 보기 전환">
+      <button type="button" class="rv-tab" id="rvTab-board" role="tab" data-rv="board" aria-selected="true" aria-controls="refsRegionChips">레퍼런스 보드 38장</button>
+      <button type="button" class="rv-tab" id="rvTab-g14" role="tab" data-rv="g14" aria-selected="false" aria-controls="g14View">해외 벤치마킹 14건<span class="tab-new">NEW</span></button>
+    </div>
+
     <!-- 국가/지역 필터 칩 (항상 노출 · 1줄) -->
     <div class="refs-region-row" id="refsRegionChips" role="group" aria-label="국가·지역 필터"></div>
 
@@ -158,6 +164,47 @@
 
       <h3 class="subhead">해외 스타일 DNA 4종 <span class="thin">· 해외 레퍼런스에서 뽑은 프롬프트·Canvas 스타일</span></h3>
       <div class="recipe-grid" id="globalStyleGrid"></div>
+    </section>
+
+    <!-- ================= 해외 벤치마킹 14건 (지과장 2026-12-27 원문 · 이미지 우선 카드 보드) ================= -->
+    <section class="g14-view" id="g14View" hidden aria-label="해외 POP·붓글씨 벤치마킹 14건">
+      <div class="g14-head">
+        <div class="g14-head-txt">
+          <h3>해외 POP·붓글씨 벤치마킹 <span class="g14-n">14건</span> <span class="thin">· 지과장(제미나이) 2026-12-27 원문</span></h3>
+          <p class="refs-count" id="g14Count">—</p>
+        </div>
+        <div class="g14-tools">
+          <button class="btn sm" id="g14FoldBtn" type="button" aria-expanded="false" aria-controls="g14Fold">안내·출처 ▾</button>
+        </div>
+      </div>
+
+      <div class="refs-region-row g14-region-row" id="g14RegionChips" role="group" aria-label="권역 필터"></div>
+
+      <div class="refs-fold" id="g14Fold" hidden>
+        <p class="refs-note" id="g14Note"></p>
+        <p class="ai-note" id="g14ImageNote"></p>
+        <p class="ai-note" id="g14PolicyNote"></p>
+      </div>
+
+      <div class="g14-grid" id="g14Grid"></div>
+      <p class="refs-copyline">※ 카드 이미지를 누르면 ①~⑤ 분석·한/영 프롬프트·원문 링크·스타일 적용이 열립니다. 이미지는 벤치마킹·스타일 학습 참고용 실사이며 원작의 판매·재배포 금지 — 출처·라이선스는 카드 상세와 img/CREDITS.md에 표기합니다.</p>
+
+      <section class="g14-sub" id="g14NewStyles" aria-label="지과장 신규 스타일 제안 4종">
+        <div class="bhead">
+          <h2><svg viewBox="0 0 24 24"><path d="m12 3 2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>지과장 신규 스타일 제안 4종</h2>
+          <span class="bhint">원문 3장 — 현행 프리셋 6종 갭 + 벤치마킹 모티브 · 원클릭 제작</span>
+        </div>
+        <ul class="g14-gap-list" id="g14Gaps"></ul>
+        <div class="g14-style-grid" id="g14StyleGrid"></div>
+      </section>
+
+      <section class="g14-sub" id="g14Ideas" aria-label="차별화 아이디어 5개">
+        <div class="bhead">
+          <h2><svg viewBox="0 0 24 24"><path d="M4 5.5c2.7-.8 5.3-.5 8 1 2.7-1.5 5.3-1.8 8-1v13c-2.7-.8-5.3-.5-8 1-2.7-1.5-5.3-1.8-8-1Z"/><path d="M12 6.5v13"/></svg>한국 POP 상품에 바로 쓸 차별화 아이디어 5개</h2>
+          <span class="bhint">원문 4장</span>
+        </div>
+        <ol class="g14-idea-list" id="g14IdeaList"></ol>
+      </section>
     </section>
   </section>
 
@@ -587,6 +634,18 @@
 
 </main>
 
+<!-- 해외 벤치마킹 14건 상세 모달 (①~⑤ 분석·한/영 프롬프트·스타일 적용) -->
+<div class="g14-modal" id="g14Modal" hidden role="dialog" aria-modal="true" aria-labelledby="g14mTitle">
+  <div class="g14-modal-backdrop" data-g14-close></div>
+  <div class="g14-dialog" role="document">
+    <div class="g14-dlg-head">
+      <div class="g14-dlg-ttl"><span class="ref-region-badge" id="g14mRegion"></span><b id="g14mTitle"></b><span class="thin" id="g14mBrandEn"></span></div>
+      <button class="btn sm g14-close" type="button" data-g14-close aria-label="상세 닫기">닫기 ×</button>
+    </div>
+    <div class="g14-dlg-body" id="g14mBody"></div>
+  </div>
+</div>
+
 <!-- 라이트박스 -->
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
   <button class="lb-close" id="lbClose" type="button" aria-label="닫기">×</button>
@@ -633,6 +692,7 @@
 <script src="dsync.js"></script>
 <script src="data.js"></script>
 <script src="refs.js"></script>
+<script src="global14.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

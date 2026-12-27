@@ -9,6 +9,7 @@
   'use strict';
   var D = window.POP_DATA;
   var R = window.POP_REFS || null;
+  var G = window.POP_GLOBAL14 || null;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var LS = {
@@ -125,7 +126,7 @@
   function saveBuilder() { lsSet(LS.builder, state.builder); }
   function allPresets() {
     if (!R) return D.presets.slice();
-    return [].concat(D.presets || [], R.styles || [], R.recipes || [], R.globalStyles || []);
+    return [].concat(D.presets || [], R.styles || [], R.recipes || [], R.globalStyles || [], (G && G.newStyles) || []);
   }
   function presetById(id) {
     var list = allPresets();
@@ -1643,7 +1644,12 @@
   }
   function isLiked(id) { var e = refsState.likes[id]; return !!(e && e.v); }
   function likedCount() { return (R && R.refs || []).filter(function (r) { return isLiked(r.id); }).length; }
-  function refById(id) { return (R && R.refs || []).filter(function (r) { return r.id === id; })[0] || null; }
+  function refById(id) {
+    var f = (R && R.refs || []).filter(function (r) { return r.id === id; })[0];
+    if (f) return f;
+    if (G) { for (var i = 0; i < G.cases.length; i++) if (G.cases[i].id === id) return g14AsRef(G.cases[i]); }
+    return null;
+  }
   function refStyleLabel(styleId) {
     var p = presetById(styleId);
     if (!p) return styleId;
@@ -1745,6 +1751,8 @@
     renderRefsCount();
     renderTaste();
     renderPhraseQuick();
+    var _p = $('#tab-refs');
+    if (_p && _p.classList.contains('view-g14')) updateG14Counts();
   }
 
   /* ---------- 좋아요 취향 가중치 → 맞춤 POP 프롬프트 ---------- */
@@ -2153,7 +2161,282 @@
     renderStyleLib();
     renderPhraseQuick();
     renderAppliedRef();
+    initG14();
     initRefsSync();
+  }
+
+  /* ============================================================
+     3-2. 해외 벤치마킹 14건 (global14.js · 지과장 2026-12-27 원문)
+     ============================================================ */
+  var g14State = { region: 'all', openId: null, activeImg: 0 };
+  function g14CaseById(id) {
+    if (!G) return null;
+    for (var i = 0; i < G.cases.length; i++) if (G.cases[i].id === id) return G.cases[i];
+    return null;
+  }
+  function g14AsRef(c) {
+    var s = (c.sources && c.sources[0] && c.sources[0].url) || (c.images && c.images[0] && c.images[0].url) || '';
+    return {
+      id: c.id, title: c.title, source: '지과장 해외 벤치마킹 2026-12-27 · ' + (c.brandEn || c.brand), region: c.region,
+      srcUrl: s, styleId: c.presetId, palette: c.refPalette, traits: { bg: c.bg, density: c.density }, img: (c.images && c.images[0] && c.images[0].src) || ''
+    };
+  }
+  function g14Regions() {
+    if (!G) return [];
+    return [{ id: 'all', label: '전체' }].concat((G.regionOrder || []).map(function (r) { return { id: r, label: G.regionNames[r] || r }; }));
+  }
+  function g14Counts() { var o = { all: G.cases.length }; G.cases.forEach(function (c) { o[c.region] = (o[c.region] || 0) + 1; }); return o; }
+  function g14Filtered() {
+    if (!G) return [];
+    var list = G.cases.slice();
+    if (g14State.region !== 'all') list = list.filter(function (c) { return c.region === g14State.region; });
+    return list;
+  }
+  function g14PhotoTotal() {
+    if (!G) return 0;
+    return G.cases.reduce(function (n, c) { return n + c.images.filter(function (i) { return i.kind === 'photo'; }).length; }, 0);
+  }
+  function g14RefsCountText() {
+    if (!G) return '';
+    var counts = g14Counts();
+    var parts = (G.regionOrder || []).map(function (r) { return (G.regionNames[r] || r) + ' ' + (counts[r] || 0); }).join(' · ');
+    return '해외 POP·붓글씨 벤치마킹 ' + G.count + '건 (' + parts + ') · ' + G.sourceBy + ' ' + G.checkedOn + ' 원문';
+  }
+  function g14CountText() {
+    if (!G) return '';
+    var ai = g14TotalImages() - g14PhotoTotal();
+    return '실사 사진 ' + g14PhotoTotal() + '장 · ' + (ai ? '재구성 시안 ' + ai + '장' : '재구성 시안 0건') + ' · 카드를 누르면 ①~⑤ 분석·한/영 프롬프트·스타일 적용 · 표시 ' + g14Filtered().length + '건';
+  }
+  function updateG14Counts() {
+    if (!G) return;
+    if ($('#g14Count')) $('#g14Count').textContent = g14CountText();
+    var panel = $('#tab-refs');
+    if (panel && panel.classList.contains('view-g14') && $('#refsCount')) $('#refsCount').textContent = g14RefsCountText();
+  }
+  function g14TotalImages() {
+    return G.cases.reduce(function (n, c) { return n + c.images.length; }, 0);
+  }
+  function renderG14Chips() {
+    if (!G) return;
+    var el = $('#g14RegionChips'); if (!el) return;
+    var counts = g14Counts();
+    el.innerHTML = g14Regions().map(function (rg) {
+      var on = g14State.region === rg.id;
+      var cls = rg.id === 'all' ? '' : ' r-' + rg.id;
+      return '<button type="button" class="chip region-chip g14-region-chip' + cls + '" data-g14-region="' + rg.id + '" aria-pressed="' + on + '">' + esc(rg.label) + ' <span class="chip-n">' + (counts[rg.id] || 0) + '</span></button>';
+    }).join('');
+  }
+  function g14PalHtml(c) {
+    return '<div class="g14-pal">' + (c.palette || []).map(function (p) {
+      return '<span class="g14-sw" title="' + esc(p.n + ' ' + p.h) + '"><i style="background:' + esc(p.h) + '"></i><code>' + esc(p.h) + '</code></span>';
+    }).join('') + '</div>';
+  }
+  function g14CardHtml(c) {
+    var img = c.images[0];
+    var kind = img.kind === 'photo' ? 'photo' : 'ai';
+    var photos = c.images.filter(function (i) { return i.kind === 'photo'; }).length;
+    return '<article class="g14-card' + (g14State.openId === c.id ? ' is-open' : '') + '" data-g14="' + esc(c.id) + '" data-region="' + esc(c.region) + '">' +
+      '<button type="button" class="g14-thumb" data-g14-open="' + esc(c.id) + '" aria-label="' + esc(c.title) + ' 상세 보기">' +
+        '<img src="' + esc(img.src) + '" alt="' + esc(c.brand + ' — ' + img.caption) + '" loading="lazy" decoding="async">' +
+        '<span class="g14-badge left ref-region-badge r-' + esc(c.region) + '">' + esc(c.regionLabel) + '</span>' +
+        '<span class="g14-badge right kind-' + kind + '">' + (kind === 'photo' ? '실사' : '재구성 시안') + '</span>' +
+        (c.images.length > 1 ? '<span class="g14-photo-n">사진 ' + photos + '장</span>' : '') +
+      '</button>' +
+      '<div class="g14-body">' +
+        '<div class="g14-brand"><b>' + esc((c.no < 10 ? '0' : '') + c.no + '. ' + c.brand) + '</b><span class="thin">' + esc(c.brandEn) + '</span></div>' +
+        '<p class="g14-one">' + esc(c.oneLiner) + '</p>' +
+        g14PalHtml(c) +
+        '<div class="g14-foot"><span class="g14-style-tag">' + esc(c.styleTag) + '</span><span class="g14-more">①~⑤ 자세히 →</span></div>' +
+      '</div></article>';
+  }
+  function renderG14Grid() {
+    if (!G) return;
+    var el = $('#g14Grid'); if (!el) return;
+    var list = g14Filtered();
+    el.innerHTML = list.length ? list.map(g14CardHtml).join('') : '<div class="g14-empty">이 권역의 사례가 없습니다.</div>';
+    updateG14Counts();
+  }
+  function renderG14ChipsAndCount() {
+    renderG14Chips();
+    renderG14Grid();
+    updateG14Counts();
+  }
+  function renderG14Styles() {
+    if (!G) return;
+    var el = $('#g14StyleGrid'); if (!el) return;
+    el.innerHTML = (G.newStyles || []).map(function (st, i) {
+      var on = state.builder.preset === st.id;
+      var pal = st.palette || {};
+      var seenH = {};
+      var sw = [['배경', pal.bg], ['주조', pal.main], ['보조', pal.sub], ['하이라이트', pal.hi]].filter(function (x) { if (!x[1] || seenH[x[1]]) return false; seenH[x[1]] = 1; return true; }).map(function (x) {
+        return '<span class="g14-sw" title="' + esc(x[0] + ' ' + x[1]) + '"><i style="background:' + esc(x[1]) + '"></i><code>' + esc(x[1]) + '</code></span>';
+      }).join('');
+      return '<article class="g14-style-card' + (on ? ' is-on' : '') + '" data-g14-style="' + esc(st.id) + '">' +
+        '<div class="g14-sc-top"><span class="pc-no">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span><b>' + esc(st.name) + '</b><span class="tag rec">신규 제안</span></div>' +
+        '<p class="g14-sc-motif">모티브: ' + esc(st.motif) + '</p>' +
+        '<p class="g14-sc-dna">' + esc(st.dnaShort) + '</p>' +
+        '<p class="g14-sc-rec">추천 업종: ' + esc(st.recommend) + '</p>' +
+        '<div class="g14-pal">' + sw + '</div>' +
+        '<div class="g14-sc-kw"><b>EN</b> ' + esc(st.kwEn || '') + '<br><b>KR</b> ' + esc(st.kwKo || '') + '</div>' +
+        '<div class="g14-sc-acts"><button type="button" class="btn sm primary" data-g14-style-apply="' + esc(st.id) + '">이 스타일로 제작</button><button type="button" class="btn sm" data-g14-style-copy="' + esc(st.id) + '">프롬프트 복사</button></div>' +
+      '</article>';
+    }).join('');
+  }
+  function renderG14GapsIdeas() {
+    if (!G) return;
+    var gp = $('#g14Gaps');
+    if (gp) gp.innerHTML = (G.gaps || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var il = $('#g14IdeaList');
+    if (il) il.innerHTML = (G.ideas || []).map(function (it) {
+      return '<li class="g14-idea"><span class="g14-idea-n">' + it.rank + '</span><div><b>' + esc(it.title) + '</b><p>' + esc(it.text) + (it.fromCase ? ' <span class="g14-idea-from">근거 사례 ' + esc(it.fromCase) + '</span>' : '') + '</p></div></li>';
+    }).join('');
+  }
+  function renderG14() {
+    if (!G) return;
+    renderG14Chips();
+    renderG14Grid();
+    renderG14Styles();
+    renderG14GapsIdeas();
+    updateG14Counts();
+  }
+  function initG14() {
+    if (!G) return;
+    if ($('#g14Note')) $('#g14Note').textContent = G.note || '';
+    if ($('#g14ImageNote')) $('#g14ImageNote').textContent = '원문: ' + G.sourceDoc + ' (' + G.sourceBy + ') · 확인일 ' + G.checkedOn + '.';
+    if ($('#g14PolicyNote')) $('#g14PolicyNote').textContent = G.imagePolicy || '';
+    renderG14();
+  }
+  function setRefsView(v) {
+    if (!G) return;
+    var panel = $('#tab-refs'); if (!panel) return;
+    var g14 = v === 'g14';
+    panel.classList.toggle('view-g14', g14);
+    if ($('#g14View')) $('#g14View').hidden = !g14;
+    $$('.rv-tab').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-rv') === (g14 ? 'g14' : 'board') ? 'true' : 'false'); });
+    if (g14) {
+      renderG14();
+      updateG14Counts();
+    } else {
+      if ($('#refsCount')) renderRefsCount();
+      renderRefGrid();
+    }
+  }
+  function g14MainImgHtml(c) {
+    var idx = g14State.activeImg; var im = c.images[idx] || c.images[0];
+    return '<button type="button" class="g14-mainimg" data-g14-lb="' + idx + '" aria-label="' + esc(im.caption) + ' 크게 보기"><img src="' + esc(im.src) + '" alt="' + esc(c.brand + ' — ' + im.caption) + '"></button>' +
+      '<p class="g14-maincap"><b>' + esc(im.caption) + '</b> · ' + esc(im.credit) + ' · <a href="' + esc(im.url) + '" target="_blank" rel="noopener">원본 출처 ↗</a> <span class="thin">— 사진을 누르면 크게 봅니다</span></p>';
+  }
+  function renderG14Modal() {
+    var c = g14CaseById(g14State.openId); if (!c) return;
+    var rg = $('#g14mRegion'); rg.textContent = c.regionLabel; rg.className = 'ref-region-badge r-' + c.region;
+    $('#g14mTitle').textContent = (c.no < 10 ? '0' : '') + c.no + '. ' + c.title;
+    $('#g14mBrandEn').textContent = c.brandEn + ' · 확인 ' + c.checkedOn;
+    var photos = c.images.filter(function (i) { return i.kind === 'photo'; }).length;
+    var h = '';
+    h += '<div class="g14-gallery">' + g14MainImgHtml(c) + '</div>';
+    if (c.images.length > 1) {
+      h += '<div class="g14-strip">' + c.images.map(function (x, i) {
+        return '<button type="button" class="' + (i === g14State.activeImg ? 'is-active' : '') + '" data-g14-shot="' + i + '" aria-label="' + esc(x.caption) + ' 선택"><img src="' + esc(x.src) + '" alt="" loading="lazy"><span class="g14-strip-cap">' + esc(x.caption) + '</span></button>';
+      }).join('') + '</div>';
+    }
+    var p = presetById(c.presetId);
+    h += '<div class="g14-summary"><span class="tag ' + (photos ? 'confirmed' : 'rec') + '">' + (photos ? '실사 ' + photos + '장' : '재구성 시안') + '</span><span class="tag">' + esc(c.styleTag) + '</span><span class="tag">' + esc(c.regionLabel) + '</span></div>';
+    h += '<p class="g14-lead">' + esc(c.oneLiner) + '</p>';
+    if (c.imageNote) h += '<p class="ai-note">※ ' + esc(c.imageNote) + '</p>';
+    h += '<div class="g14-acts"><button type="button" class="btn sm primary" data-g14-apply="' + esc(c.id) + '">이 스타일로 제작 탭에 적용</button>' + (p ? '<span class="thin">적용 프리셋: ' + esc(p.name) + '</span>' : '') + '</div>';
+    h += '<div class="g14-sec"><h4>대표 배색 HEX <span class="thin">· 원문 권장 팔레트</span></h4><div class="g14-palbig">' + (c.palette || []).map(function (x) {
+      return '<span class="g14-palitem"><i style="background:' + esc(x.h) + '"></i><span>' + esc(x.n) + '</span><code>' + esc(x.h) + '</code></span>';
+    }).join('') + '</div>' + (c.paletteNote ? '<p class="ai-note">' + esc(c.paletteNote) + '</p>' : '') + '</div>';
+    var secs = [
+      ['1', '레이아웃·시선 흐름', c.layout],
+      ['2', '붓/마커 두께·외곽선·배색 HEX', c.technique],
+      ['3', '가격·강조 숫자 처리', c.price],
+      ['4', '한국 소상공인·스마트스토어 적용 포인트', c.apply]
+    ];
+    secs.forEach(function (s) {
+      h += '<div class="g14-sec"><h4><span class="num">' + s[0] + '</span>' + esc(s[1]) + '</h4><p>' + esc(s[2]) + '</p></div>';
+    });
+    h += '<div class="g14-sec"><h4><span class="num">5</span>AI 이미지 생성 프롬프트 키워드</h4>' +
+      '<div class="g14-prompt"><div class="g14-prompt-head"><b>한글</b><button type="button" class="btn sm" data-g14-copy="ko">복사</button></div><pre>' + esc(c.promptKo) + '</pre></div>' +
+      '<div class="g14-prompt"><div class="g14-prompt-head"><b>English</b><button type="button" class="btn sm" data-g14-copy="en">Copy</button></div><pre>' + esc(c.promptEn) + '</pre></div></div>';
+    h += '<div class="g14-sec"><h4>특징 요약</h4><p>' + esc(c.feature) + '</p></div>';
+    h += '<div class="g14-sec"><h4>원문 출처</h4><div class="g14-links">' + (c.sources || []).map(function (s) {
+      return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + ' ↗</a>';
+    }).join('') + '</div><p class="g14-img-credit">사진 출처: ' + c.images.map(function (i) { return esc(i.credit); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' / ') + '</p></div>';
+    $('#g14mBody').innerHTML = h;
+  }
+  function openG14(id) {
+    var c = g14CaseById(id); if (!c) return;
+    g14State.openId = id; g14State.activeImg = 0;
+    renderG14Modal();
+    $('#g14Modal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { $('#g14Modal .g14-dlg-body').scrollTop = 0; } catch (e) {}
+    $$('.g14-card.is-open').forEach(function (x) { x.classList.remove('is-open'); });
+    var card = document.querySelector('.g14-card[data-g14="' + id + '"]'); if (card) card.classList.add('is-open');
+  }
+  function closeG14() {
+    if (!$('#g14Modal') || $('#g14Modal').hidden) return;
+    $('#g14Modal').hidden = true; g14State.openId = null;
+    if ($('#lightbox').hidden) document.body.style.overflow = '';
+    $$('.g14-card.is-open').forEach(function (x) { x.classList.remove('is-open'); });
+  }
+  function applyG14Case(id) {
+    var c = g14CaseById(id); if (!c) return;
+    var p = presetById(c.presetId);
+    if (!p) { showToast('적용할 프리셋을 찾지 못했습니다'); return; }
+    closeG14();
+    applyRefToBuilder(g14AsRef(c));
+  }
+  function g14StyleById(id) {
+    var list = (G && G.newStyles) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  if (G) {
+    $$('.rv-tab').forEach(function (b) { b.addEventListener('click', function () { setRefsView(b.getAttribute('data-rv')); }); });
+    if ($('#g14FoldBtn')) $('#g14FoldBtn').addEventListener('click', function () {
+      var f = $('#g14Fold'); f.hidden = !f.hidden;
+      this.setAttribute('aria-expanded', f.hidden ? 'false' : 'true');
+      this.textContent = f.hidden ? '안내·출처 ▾' : '안내·출처 ▴';
+    });
+    if ($('#g14View')) {
+      $('#g14View').addEventListener('click', function (e) {
+        var rc = e.target.closest('[data-g14-region]');
+        if (rc) { g14State.region = rc.getAttribute('data-g14-region'); renderG14ChipsAndCount(); return; }
+        var sa = e.target.closest('[data-g14-style-apply]');
+        if (sa) { applyPresetById(sa.getAttribute('data-g14-style-apply'), true); renderG14Styles(); return; }
+        var sc = e.target.closest('[data-g14-style-copy]');
+        if (sc) { var st = g14StyleById(sc.getAttribute('data-g14-style-copy')); if (st) copyText(st.koPrompt, '“' + st.name + '” 한글 프롬프트를 복사했습니다'); return; }
+        var op = e.target.closest('[data-g14-open]');
+        if (op) { openG14(op.getAttribute('data-g14-open')); return; }
+        var card = e.target.closest('.g14-card');
+        if (card) { openG14(card.getAttribute('data-g14')); return; }
+      });
+    }
+    if ($('#g14Modal')) {
+      $('#g14Modal').addEventListener('click', function (e) {
+        if (e.target.closest('[data-g14-close]')) { closeG14(); return; }
+        var sh = e.target.closest('[data-g14-shot]');
+        if (sh) { g14State.activeImg = Number(sh.getAttribute('data-g14-shot')) || 0; renderG14Modal(); return; }
+        var lb = e.target.closest('[data-g14-lb]');
+        if (lb) {
+          var c = g14CaseById(g14State.openId); if (!c) return;
+          var i = Number(lb.getAttribute('data-g14-lb')) || 0; var im = c.images[i] || c.images[0];
+          openLightbox(im.src, c.title + ' · ' + im.caption + ' · ' + im.credit);
+          return;
+        }
+        var cp = e.target.closest('[data-g14-copy]');
+        if (cp) {
+          var c2 = g14CaseById(g14State.openId); if (!c2) return;
+          var isEn = cp.getAttribute('data-g14-copy') === 'en';
+          copyText(isEn ? c2.promptEn : c2.promptKo, (isEn ? 'English' : '한글') + ' 프롬프트를 복사했습니다');
+          return;
+        }
+        var ap = e.target.closest('[data-g14-apply]');
+        if (ap) { applyG14Case(ap.getAttribute('data-g14-apply')); return; }
+      });
+    }
   }
 
   /* ============================================================
@@ -2166,7 +2449,7 @@
   }
   function closeLightbox() {
     $('#lightbox').hidden = true; $('#lbImg').removeAttribute('src'); $('#lbCap').textContent = '';
-    document.body.style.overflow = '';
+    document.body.style.overflow = ($('#g14Modal') && !$('#g14Modal').hidden) ? 'hidden' : '';
   }
   $('#lbClose').addEventListener('click', closeLightbox);
   $('#lightbox').addEventListener('click', function (e) { if (e.target === $('#lightbox') || e.target === $('#lbImg')) closeLightbox(); });
@@ -2185,6 +2468,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (!$('#lightbox').hidden) { closeLightbox(); return; }
+    if ($('#g14Modal') && !$('#g14Modal').hidden) { closeG14(); return; }
     if ($('#roundDrawer').classList.contains('open')) closeDrawer();
   });
 
