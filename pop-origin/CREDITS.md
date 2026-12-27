@@ -62,3 +62,14 @@
 - 1080×1350 PNG 8장. 모두 위 1·2의 사진과 Pretendard 글꼴로 직접 조판한 피클안 시안이다.
 - 사용 사진: 01 `k_ref08_bunsik_menu`·`k_ref04_showcard_set` / 02 `h_us_1900s_showcard_neckwear`·`h_us_1936_grocery_window_price` / 03 `h_us_1918_piggly_aisle`·`h_us_1937_clerk_window_sign` / 04 `jp_donki_wall`·`jp_vv_card_price` / 05 `eu_paris_menu`·`eu_borough_blackboard`·`tw_market_signs`·`hk_cct_slip` / 06 `k_ref07_menu_boards`·`h_kr_1959_namdaemun` / 07 `jp_donki_lettering`·`k_ref01_deodeok` / 08 `k_ref08_bunsik_menu`·`jp_donki_wall`·`eu_paris_menu`
 - 사진이 없는 컷은 만들지 않았다. AI로 빈 역사 컷을 ‘복원’한 것처럼 위장하지 않는다.
+
+## 4. 뮤대리 시안 (`assets/mu/01.png` ~ `08.png`)
+
+- 1080×1350 RGB PNG 8장. 뮤즈(Muse)가 만든 **텍스트형 레이아웃 베이스 시안**이다 — 크림 배경·딥그린 테두리·Pretendard 텍스트만 있고 사진·일러스트는 없다.
+- 사용 글꼴: Pretendard. 표기: ‘뉴랑 디자인’ · ‘POP 기원 n/8’.
+- 원본: Drive `20 AI 에이전트 > POP 글씨 기원·해외사례 (2026-12-28)` (파일명 `뮤대리_2026-12-28_POP기원_캐러셀_01.png` ~ `_08.png`, 2026-12-28 00:31 KST 회수).
+
+## 5. 지과장 안
+
+- 지과장(Gemini, newrangx@gmail.com) 채팅 응답 텍스트만 회수(2026-12-28 00:35 KST). **이미지 0장** — 계정 ‘한도에 도달했습니다’ 표시·이미지 생성 거부 응답으로 시안 미생성.
+- 4번 탭 지과장 캐러셀 8컷 옆 썸네일은 지과장 이미지가 아니라 대응하는 **피클 캐러셀**(`carousel/01.png`~`08.png`)을 재사용한 것이다.
