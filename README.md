@@ -12,7 +12,7 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-27 기준 28곳)
+## 수록 사이트 (2026-12-28 기준 28곳)
 
 | 사이트 | 주소 |
 |---|---|
@@ -41,7 +41,7 @@
 | 링크인바이오 | https://newrangx.github.io/link-bio/ |
 | POP 글씨 스튜디오 | https://newrangx.github.io/pop-studio/ |
 | 한국관광 원형 배지 | https://newrangx.github.io/korea-tour-badges/ |
-| 전국 완주·인증 상장·뱃지 사례 | https://newrangx.github.io/completion-certs/ |
+| 둘레길 인증상장 | https://newrangx.github.io/completion-certs/ |
 | 글반장 B안 시각 미리보기 | https://newrangx.github.io/banjang-b-preview/ |
 | 글반장 SNS 카드뉴스 | https://newrangx.github.io/gb-sns-preview/ |
 
@@ -51,7 +51,7 @@
 ## 카드 이름 변경 · 묶음 카드 시트 (2026-12-24)
 - 모든 사이트 카드(일반·묶음 카드 모두)의 `⋯` → **이름 변경**으로 제목을 직접 바꿉니다. 저장하면 `localStorage`(`newrang-hub-v1`)와 `dsync` `hub/layout`에 즉시 반영되어 새로고침·다른 기기에서도 유지됩니다.
 - 빈 제목은 저장되지 않고, **기본값으로**를 누르면 `DEFAULT_SITES`의 원래 이름으로 돌아갑니다(사용자 추가 카드는 처음 이름).
-- 기본 제목 변경은 `DEFAULT_SITES`와 `RENAMED`(마이그레이션)에 함께 넣습니다: `북마크 보드` → `북마크`(2026-12-24).
+- 기본 제목 변경은 `DEFAULT_SITES`와 `RENAMED`(마이그레이션)에 함께 넣습니다: `북마크 보드` → `북마크`(2026-12-24) · `전국 완주·인증 상장·뱃지 사례` → `둘레길 인증상장`(2026-12-28).
 
 ## 완료·접기 · 숨기기 · 삭제 (2026-12-22)
 - 일반 사이트 카드와 상단 우선 처리 항목 모두에서 `⋯` 버튼을 누르면 **항목 관리** 창이 열립니다.
@@ -67,6 +67,8 @@
 - 저장소가 없는 사이트(`newr.kr`)는 이 기기에서 마지막으로 연 때를 대신 보여 줍니다.
 - v52(2026-12-26~27): `12월 말 세무 체크리스트`·`POP 글씨 스튜디오`·`글반장 SNS 카드뉴스` 카드 추가(27곳) · `글반장 배경 이미지` 설명을 v5 기준(`누적 92장 · 핀터레스트형 접기 · 정렬 9종 · 제미나이/뮤즈/피클 배지 · 확인 완료 교차 필터`)으로 갱신 · `오늘의 인사이트`는 RETIRED 유지 · `UPDATED_BAKED`에 최근 반영 사이트(`banjang-bg-lab`·`tax-checklist-2026`·`pop-studio`·`gb-sns-preview`·`ai-collab-dashboard`·`newrang-market-insight`) 커밋 시각 반영. `korea-tour-badges`는 아직 origin/main에 없어 다음 허브 갱신 대상.
 - v53(2026-12-27): `한국관광 원형 배지` 카드 추가(28곳) · 밤사이 갱신본 설명 최신화 — `글반장 배경 이미지`(v5 상단 안내/필터 접기), `POP 글씨 스튜디오`(v2 3D 스타일 DNA·실시간 Canvas·BYOK·실측 24건), `12월 말 세무 체크리스트`(4그룹 17항목·12/31~1/25), `글반장 SNS 카드뉴스`(PNG 10장·대본·비교표), `AI 협업 현황`(자동화 설계 22건 통합 탭), `뉴랑마켓 인사이트`(4일치·리포트 6건) · `UPDATED_BAKED`에 `korea-tour-badges`·`gb-sns-preview` 최신 커밋 시각 반영 · v42~46 옛 저장본의 `핀 배지 스튜디오` 옛 설명을 현재 설명으로 마이그레이션 · `오늘의 인사이트`는 RETIRED 유지.
+- v54(2026-12-28): 전체 최신화 — 6개 개편(글반장 배경 이미지 v8 140장 · POP 글씨 스튜디오 v3.1 해외 14건 실사 43장 · 글반장 SNS 카드뉴스 3인 통합 보드 · 한국관광 원형 배지 사유 12개 · 검색 광고 네이버 API 실연동 · 취업 에이전트 12-27 활성 77건)과 completion-certs `둘레길 인증상장` 이미지 우선 보드를 `DEFAULT_SITES`·`DESC_UPDATES`·`RENAMED`에 반영 · 활성 카드 28곳 `UPDATED_BAKED`를 각 저장소 마지막 커밋 시각으로 일괄 갱신(`banjang-b-preview` 누락분 추가) · `오늘의 인사이트`는 RETIRED 유지 · `assets/hub.js?v=54`.
+- v54 이전 저장본(예: `hub/layout`)의 옛 이름·설명은 `RENAMED`·`DESC_UPDATES`로 불러올 때 바꿔, 기기 동기화본에도 따로 손대지 않고 반영됩니다.
 
 ## 우선 처리 · 컨펌·검토 필요 (`data/priority.json`)
 - 상단 요약 섹션은 `data/priority.json` 한 장만 읽어 그립니다(허브 코드 수정 없이 파일만 바꾸면 반영).
