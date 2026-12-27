@@ -661,11 +661,14 @@ table.tbl tr:last-child td{border-bottom:0}
 </div>
 
 <script src="dsync.js"></script>
-<script src="data.js"></script>
+<script src="data.js?v=center1"></script>
 <script>
 (function(){
 'use strict';
 var D = window.BADGE_DATA;
+/* 이미지 캐시버스터 — 정원 중앙정렬·투명 누끼(v=center1) 반영 즉시 보이게 */
+var ASSET_VER = 'center1';
+function asset(u){ if(!u) return u; return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_VER; }
 if(!D){ document.body.innerHTML = '<p style="padding:24px">데이터를 불러오지 못했습니다.</p>'; return; }
 var ITEMS = D.items.slice();
 var itemById = {};
@@ -1374,7 +1377,7 @@ function cardHTML(it, W){
   return '<article class="card'+(rev?' has-revise':'')+(v==='mismatch' && (misLab.length || misMem) ? ' has-mis' : '')+'" data-id="'+esc(it.id)+'">'
     + '<div class="shotwrap">'
     + '<figure class="shot" data-act="zoom" role="button" tabindex="0" aria-label="'+esc(no2(it.no)+' '+it.title+' — 크게 보기')+'">'
-    +   '<img src="'+esc(it.img)+'" alt="'+esc(no2(it.no)+' '+it.title+' — 한국관광 원형 배지 '+STYLE_LABEL[it.style])+'" loading="lazy" decoding="async" width="720" height="720">'
+    +   '<img src="'+esc(asset(it.img))+'" alt="'+esc(no2(it.no)+' '+it.title+' — 한국관광 원형 배지 '+STYLE_LABEL[it.style])+'" loading="lazy" decoding="async" width="720" height="720">'
     + '</figure>'
     + '<span class="tll"><span class="no">'+esc(no2(it.no))+'</span><span class="who">'+esc(it.creator)+'</span></span>'
     + '<span class="rd">'+esc(it.region)+'</span>'
@@ -1497,8 +1500,8 @@ function exportPNG(it){
       }, 'image/png');
     }catch(e){ toast('PNG 변환 실패 — ' + e.message); }
   };
-  img.onerror = function(){ toast('PNG 변환 실패 — 원본을 새 탭에서 엽니다'); window.open(it.img, '_blank'); };
-  img.src = it.img;
+  img.onerror = function(){ toast('PNG 변환 실패 — 원본을 새 탭에서 엽니다'); window.open(asset(it.img), '_blank'); };
+  img.src = asset(it.img);
 }
 
 /* ───────── 라이트박스 ───────── */
@@ -1530,7 +1533,7 @@ function renderModal(){
   var it = itemById[ui.modalId]; if(!it) return;
   var i = modalIdx(), n = (ui.modalList || []).length;
   $('mCount').textContent = (i+1) + ' / ' + n;
-  $('mImg').src = it.img;
+  $('mImg').src = asset(it.img);
   $('mImg').alt = no2(it.no) + ' ' + it.title + ' — 한국관광 원형 배지';
   $('mChips').innerHTML = '<span class="bchip region">'+esc(it.region)+'</span>'
     + '<span class="bchip">'+esc(no2(it.no))+'</span>'
@@ -1545,7 +1548,7 @@ function renderModal(){
   $('mPrompt').textContent = it.method === 'ai' ? (it.prompt || '') : (it.note || '');
   $('mMeta').textContent = '규격 — ' + it.spec + ' · 갱신 ' + D.updated;
   var ms = $('mSvg');
-  if(it.svg){ ms.hidden = false; ms.href = it.svg; ms.setAttribute('download', 'korea-badge-' + no2(it.no) + '-' + it.title.replace(/\s+/g,'') + '.svg'); }
+  if(it.svg){ ms.hidden = false; ms.href = asset(it.svg); ms.setAttribute('download', 'korea-badge-' + no2(it.no) + '-' + it.title.replace(/\s+/g,'') + '.svg'); }
   else { ms.hidden = true; ms.removeAttribute('download'); }
   $('mGuideSvg').style.display = ui.guide ? 'block' : 'none';
   $('mGuide').classList.toggle('on', !!ui.guide);
@@ -1896,7 +1899,7 @@ function openRevSheet(id){
   ui.reviseId = id;
   var rv = reviseOf(id);
   revSel = rv ? rv.chips.slice() : [];
-  $('rsThumb').src = it.img; $('rsThumb').alt = it.title;
+  $('rsThumb').src = asset(it.img); $('rsThumb').alt = it.title;
   $('rsNo').textContent = '#' + no2(it.no) + ' · ' + it.id;
   $('rsTitle').textContent = it.title;
   $('rsSub').textContent = it.region + ' · ' + STYLE_LABEL[it.style] + ' · ' + METHOD_LABEL[it.method];
