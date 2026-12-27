@@ -1,8 +1,9 @@
 {
   "schema": 1,
   "source": "api.searchad.naver.com",
-  "syncedAt": "2026-12-27T23:58:17+09:00",
-  "syncedAtKst": "2026-12-27 23:58 KST",
+  "syncedAt": "2026-12-27T23:59:41+09:00",
+  "syncedAtKst": "2026-12-27 23:59 KST",
+  "stateDigest": "bc61550d78120f5a",
   "bizmoney": 10000,
   "budgetLock": false,
   "refundLock": false,
