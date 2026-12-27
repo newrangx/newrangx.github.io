@@ -165,7 +165,9 @@ a{color:inherit}
 .ev.revise{flex:0 0 auto; white-space:nowrap}
 .ev.revise.on{background:var(--revise-soft); border-color:var(--revise); color:var(--revise)}
 .card.has-revise{border-color:var(--revise-line); box-shadow:inset 0 0 0 1px var(--revise-line), var(--shadow-card)}
+.card.has-mis{border-color:var(--warn)}
 .revsum{margin:2px 0 0; font-size:11.5px; font-weight:700; color:var(--revise); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em}
+.missum{margin:2px 0 0; font-size:11.5px; font-weight:700; color:var(--warn); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em}
 .sttag.ev-revise{background:var(--revise-soft); color:var(--revise)}
 .ev.hide.on{background:var(--surface-3); border-color:var(--ink-3); color:var(--ink)}
 .ev.mismatch{flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 8px}
@@ -357,15 +359,31 @@ table.tbl tr:last-child td{border-bottom:0}
 .toast.show{opacity:1; transform:translate(-50%,0); pointer-events:auto}
 .toast button{border:0; background:transparent; color:#93C5FD; font-weight:800; font-size:13px; padding:0}
 
-/* 사유 팝오버 */
-.reason-pop{position:fixed; z-index:95; width:min(320px, 92vw); background:var(--surface); border:1px solid var(--line-strong); border-radius:14px; box-shadow:0 14px 40px rgba(15,23,42,.22); padding:11px 12px}
-.reason-pop h4{margin:0 0 7px; font-size:12.5px; font-weight:800; color:var(--ink-2)}
+/* 사유 팝오버 — 12개 사유 복수 선택 + 메모(클릭 즉시 저장) */
+.reason-pop{position:fixed; z-index:95; width:min(352px, calc(100vw - 16px)); max-height:calc(100vh - 16px); overflow-y:auto; background:var(--surface); border:1px solid var(--line-strong); border-radius:14px; box-shadow:0 14px 40px rgba(15,23,42,.22); padding:11px 12px}
+.reason-pop h4{margin:0 0 7px; font-size:12.5px; font-weight:800; color:var(--ink-2); display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.reason-pop h4 small{font-size:10.5px; font-weight:600; color:var(--ink-3)}
 .rchips{display:flex; flex-wrap:wrap; gap:5px}
-.rchips .chip{height:29px; font-size:12px; padding:0 9px}
-.rchips .chip.on{background:var(--warn-soft); border-color:var(--warn); color:var(--warn)}
+.rchips .chip{height:29px; font-size:12px; padding:0 9px; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+.rchips .chip.on{background:var(--warn-soft); border-color:var(--warn); color:var(--warn); font-weight:800}
+.rchips .chip .rk{display:inline-block; margin-left:4px; font-size:10px; font-weight:800; color:var(--warn); opacity:.9}
+.rmemo-l{display:block; margin:8px 0 4px; font-size:11px; font-weight:800; color:var(--ink-3)}
+.rmemo{width:100%; min-height:48px; resize:vertical; border:1px solid var(--line-strong); border-radius:10px; background:var(--surface); padding:7px 9px; font-size:12.5px; line-height:1.5; outline:none; letter-spacing:-.01em}
+.rmemo:focus{border-color:var(--warn); box-shadow:0 0 0 3px var(--warn-soft)}
 .rfoot{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px}
-.rfoot small{font-size:11px; color:var(--ink-3)}
-.rclear{border:0; background:transparent; color:var(--ink-3); font-size:11.5px; text-decoration:underline; padding:0}
+.rfoot small{font-size:11px; color:var(--ink-3); line-height:1.4}
+.rclear{border:0; background:transparent; color:var(--ink-3); font-size:11.5px; text-decoration:underline; padding:0; flex:0 0 auto}
+.rsum-line{margin:0 0 6px; font-size:11.5px; font-weight:700; color:var(--warn)}
+
+/* 방향 안 맞음 사유 → 프롬프트 자동 개선 요약 */
+.autosim{margin:10px 0 4px; padding:10px 12px; border:1px solid var(--warn); border-radius:12px; background:var(--warn-soft)}
+.autosim-line{margin:0; font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.6}
+.autosim-line b{color:var(--warn)}
+.autosim-line .guard{display:inline-block; margin-left:4px; padding:1px 7px; border-radius:999px; background:var(--surface); border:1px solid var(--warn); color:var(--warn); font-size:11px; font-weight:800}
+.autosim details{margin-top:6px}
+.autosim summary{cursor:pointer; font-size:12px; font-weight:800; color:var(--ink-2)}
+.autosim pre{margin:6px 0 0; padding:9px 10px; border-radius:10px; background:var(--surface); border:1px solid var(--line); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; line-height:1.6; white-space:pre-wrap; word-break:break-word; max-height:260px; overflow:auto; color:var(--ink-2)}
+.autosim .btnrow{margin-top:8px}
 
 /* 라이트박스 */
 .modal{position:fixed; inset:0; z-index:80; background:rgba(10,14,22,.62); display:grid; place-items:center; padding:16px}
@@ -525,9 +543,11 @@ table.tbl tr:last-child td{border-bottom:0}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <div id="reasonPop" class="reason-pop" hidden role="dialog" aria-label="방향 안 맞음 사유">
-  <h4>방향 안 맞음 — 사유 선택</h4>
+  <h4>방향 안 맞음 — 사유 선택 <small>12개 · 여러 개 선택 · 클릭 즉시 저장</small></h4>
   <div class="rchips" id="reasonChips"></div>
-  <div class="rfoot"><small>사유는 취향 가중치 감점에 반영됩니다</small><button type="button" class="rclear" id="reasonClear">방향 안 맞음 해제</button></div>
+  <label class="rmemo-l" for="reasonMemo">메모 (선택) — AI에 그대로 전달</label>
+  <textarea id="reasonMemo" class="rmemo" rows="2" maxlength="600" placeholder="예: 랜드마크가 한눈에 안 읽히고 금색 림이 너무 얇음"></textarea>
+  <div class="rfoot"><small id="reasonFoot">사유·메모는 취향 가중치 감점과 프롬프트 개선(AVOID·DO)에 반영됩니다</small><button type="button" class="rclear" id="reasonClear">방향 안 맞음 해제</button></div>
 </div>
 
 <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="배지 크게 보기">
@@ -571,6 +591,7 @@ table.tbl tr:last-child td{border-bottom:0}
       </div>
       <div class="mrevsum" id="mRevSum" hidden></div>
       <div class="mreason" id="mReason" role="group" aria-label="방향 안 맞음 사유"></div>
+      <textarea id="mReasonMemo" class="rmemo" rows="2" maxlength="600" placeholder="사유 메모 (선택) — 예: 금색 림이 얇고 글씨가 작음" aria-label="방향 안 맞음 메모" hidden></textarea>
       <p class="mkeyhint">단축키 — ← → 이동 · L 좋아요 · X 방향 안 맞음 · H 숨기기 · C 확인 완료 · R 수정 요청 · G 가이드선</p>
       <div class="minfo-sec"><h4>태그</h4><div id="mTags" class="tags"></div></div>
       <div class="minfo-sec"><h4 id="mPromptTitle">AI 생성 프롬프트</h4><p class="mprompt" id="mPrompt"></p><button type="button" id="mCopyPrompt" class="btn sm">복사</button></div>
@@ -613,7 +634,7 @@ table.tbl tr:last-child td{border-bottom:0}
   <div class="revmodal-card">
     <div class="rv-head">
       <div>
-        <h3 id="rvTitle">수정 요청 AI 전달 요청서</h3>
+        <h3 id="rvTitle">AI 개선 요청서 — 수정 요청 · 방향 안 맞음 12개 사유</h3>
         <p class="rv-sub" id="rvSub"></p>
       </div>
       <button type="button" id="rvClose" class="icon-btn" aria-label="닫기">✕</button>
@@ -669,15 +690,130 @@ ITEMS.forEach(function(it){
 var EVAL_W = { like: 1.0, hide: -0.5, mismatch: -1.2 };
 var EVAL_VALID = { like:1, hide:1, mismatch:1 };
 var EVAL_LABEL = { like:'좋아요', hide:'숨기기', mismatch:'방향 안 맞음' };
+/* 표본 가드레일 — 표본이 적으면 프롬프트 자동 개선(AVOID·DO)은 '소수 표본 주의' 표시 후 참고용으로만 반영 */
+var GUARD = { mismatchMin:10, totalMin:30, reasonRateMin:0.5 };
+/* 방향 안 맞음 사유 12개 — 기존 6개 코드·라벨 100% 보존 + 신규 6개 (2026-12-27 확대) */
 var REASONS = [
   { code:'not_readable', label:'랜드마크가 안 읽힘' },
   { code:'too_flat', label:'너무 밋밋·플랫' },
   { code:'no_contrast', label:'색감·대비 부족' },
   { code:'text_awkward', label:'글자·밴드 어색' },
   { code:'ai_look', label:'AI 티·일러스트' },
-  { code:'comp_awkward', label:'구도 어색·여백' }
+  { code:'comp_awkward', label:'구도 어색·여백' },
+  { code:'detail_busy', label:'디테일 과다·복잡' },
+  { code:'rim_off', label:'테두리·림 두께 부적합' },
+  { code:'texture_weak', label:'에나멜·금속 질감 약함' },
+  { code:'color_clash', label:'배색 부조화·촌스러움' },
+  { code:'souvenir_weak', label:'관광 기념품 매력 부족' },
+  { code:'too_similar', label:'기존 굿즈와 유사' }
 ];
+/* 사유별 → 프롬프트 자동 개선(AVOID·DO) + 취향 가중치 추가 감점 + 38mm 실물 제작 관점 */
+var REASON_META = {
+  not_readable: {
+    doKo: '랜드마크 실루엣 1개를 크게·가장 알아보기 쉬운 각도로 배치해 38mm에서도 한눈에 읽히게 한다',
+    do: 'Make the landmark the single dominant subject: enlarge it, simplify its silhouette, show its most recognizable angle and roofline so it reads instantly at 38 mm',
+    avoid: 'landmark that reads ambiguously or gets lost in the layout — the landmark must be instantly recognizable at 38 mm (one bold silhouette, clear roofline or profile)',
+    avoidKo: '랜드마크가 안 읽히는 형태 — 38mm에서 즉시 인식되는 단일 실루엣',
+    pen: { motif: -0.35 }
+  },
+  too_flat: {
+    doKo: '돔형 에나멜 광택·양각 메탈 라인 하이라이트·안쪽 베벨·밝은 스페큘러 반사로 입체감과 촉감을 살린다',
+    do: 'Add dimensional depth: domed glossy enamel shading, raised metal line highlights, subtle inner bevel and a bright specular streak so the badge pops off the surface',
+    avoid: 'flat, lifeless, low-depth rendering with even lighting and no glossy enamel or metal relief',
+    avoidKo: '평면적이고 생기 없는 표현 — 에나멜 광택·금속 부조 없음',
+    pen: { style: -0.4 }
+  },
+  no_contrast: {
+    doKo: '명도 대비를 높인다 — 에나멜 색 3~4개(주색 1 + 강조색 1), 어두운 외곽선, 그림과 배경 명확 분리',
+    do: 'Strengthen value contrast: 3–4 enamel colors with one dominant plus one accent color, darker outlines, and clear figure-ground separation',
+    avoid: 'low-contrast, washed-out palette where elements blend together or muddy mid-tones',
+    avoidKo: '저대비·탁한 색 — 요소가 서로 붙어 보임',
+    pen: { style: -0.3 }
+  },
+  text_awkward: {
+    doKo: '아크 텍스트·리본 밴드를 바로잡는다 — 밴드 위 정렬, 자간 균일, 한글 철자 정확, 밴드 색과 고대비(불필요하면 텍스트 제거)',
+    do: 'Fix the arc text or ribbon band: clean centered lettering on the band, even letter spacing, correct Korean orthography, high contrast against the band color (remove text if it is not needed)',
+    avoid: 'awkward arc text or ribbon band — misspelled or cramped Korean lettering, warped letters, text that fights the artwork',
+    avoidKo: '아크 텍스트·리본 밴드 어색 — 글자 뒤틀림·자간 불균일·맞춤법 오류',
+    pen: { style: -0.3 }
+  },
+  ai_look: {
+    doKo: '실제 제작된 에나멜 핀처럼 — 균일한 금속 라인, 경계가 선명한 에나멜 채색, 돔 광택 반사, 진짜 도금·스탬핑 질감(일러스트·3D 렌더 느낌 금지)',
+    do: 'Make it look like a real manufactured enamel pin: crisp uniform metal linework, hard-edged enamel color fills, domed glossy reflections, authentic stamping and plating texture — not an illustration or 3D render',
+    avoid: 'visible AI look: soft painterly or digital-painting rendering, plastic 3D-render gloss, generic clip-art or airbrushed gradients',
+    avoidKo: 'AI 티 나는 일러스트풍·플라스틱 3D 렌더 광택·클립아트',
+    pen: { methodAi: -0.55 }
+  },
+  comp_awkward: {
+    doKo: '원 안 구도 재정렬 — 랜드마크를 중심축에 두고 림(r466)까지 여백 균형, 전경·중경 분리, 림에 걸쳐 잘린 요소 없음',
+    do: 'Rebalance inside the circle: landmark centered on the cross-axis, balanced margin to the rim (r466), foreground and midground separated, nothing cropped by the rim',
+    avoid: 'awkward composition: off-center subject, unbalanced empty space, elements colliding with or cropped by the rim',
+    avoidKo: '구도 어색·여백 불균형 — 주제가 치우치거나 림에 잘림',
+    pen: { motif: -0.3 }
+  },
+  detail_busy: {
+    doKo: '랜드마크 1개 + 보조 모티프 최대 2개로 단순화, 38mm 기준 1mm 미만 미세 디테일 제거, 넓은 단색 에나멜 면과 명확한 실루엣 유지',
+    do: 'Simplify to one landmark plus at most two supporting motifs; remove micro-detail smaller than 1 mm at 38 mm; keep generous solid enamel fields and clear shapes',
+    avoid: 'over-detailed, cluttered composition with tiny micro-elements and too many competing props that vanish at 38 mm',
+    avoidKo: '디테일 과다·복잡 — 38mm에서 뭉개지는 미세 요소와 잡동사니',
+    pen: { style: -0.3 }
+  },
+  rim_off: {
+    doKo: '림을 배지 반지름의 7~8% 두께로 균일하게, 스타일 지정 금속색, 얇은 안쪽 베벨 라인 1줄, 모든 그림·글자는 림 안쪽에 배치',
+    do: 'Set a clean even metal rim about 7–8% of the badge radius in the style’s metal tone with one thin inner bevel line; keep all art and text inside the rim',
+    avoid: 'incorrect rim or border: rim too thick or too thin, wrong metal tone for the style, jagged or doubled edge, text overlapping the rim',
+    avoidKo: '테두리·림 두께 부적합 — 두껍거나 얇고, 스타일과 금속색 불일치, 글자가 림을 침범',
+    pen: { style: -0.3 }
+  },
+  texture_weak: {
+    doKo: '하드 에나멜 질감 — 돔형 광택과 밝은 스페큘러 하이라이트, 양각 금속 능선·림의 광택, 미세 스탬핑 질감, 스튜디오 조명의 부드러운 그림자',
+    do: 'Render authentic hard enamel: glossy domed fill with a bright specular highlight streak, polished raised metal ridges and rim, fine stamping texture, realistic soft studio lighting',
+    avoid: 'weak material feel: flat matte fill without enamel gloss or metal shine, paper-like or sticker look',
+    avoidKo: '에나멜·금속 질감 약함 — 무광 납작 채색, 종이·스티커 같은 느낌',
+    pen: { style: -0.25 }
+  },
+  color_clash: {
+    doKo: '배색 정리 — 스타일 팔레트에서 에나멜 색 3~5개로 제한, 주색 1 + 강조색 1, 따뜻한 색·차가운 색 균형, 깨끗한 오프화이트 하이라이트',
+    do: 'Harmonize the palette: limit to 3–5 enamel colors from the style’s palette, one dominant tone plus one accent, harmonious warm and cool balance, clean off-white highlights',
+    avoid: 'tacky, clashing or old-fashioned color scheme: muddy or oversaturated clashing hues, dated filter tones',
+    avoidKo: '배색 부조화·촌스러움 — 탁하거나 과포화된 색 충돌, 올드한 필터 톤',
+    pen: { style: -0.3 }
+  },
+  souvenir_weak: {
+    doKo: '기념품 매력 보강 — 지역의 대표 상징을 수집하고 싶어지는 매력적인 형태로, 계절 포인트(벚꽃·단풍·물결 등)와 시리즈 통일감을 더한다',
+    do: 'Add souvenir appeal: highlight the region’s signature symbol with a charming collectible treatment (distinctive shape language, a seasonal accent such as cherry blossom, maple or wave, cohesive series look)',
+    avoid: 'generic look without souvenir charm: forgettable clip-art, no regional character or emotional hook, nothing a tourist would buy',
+    avoidKo: '관광 기념품 매력 부족 — 어디서나 볼 법한 무난한 그림, 지역 상징·수집 욕구 없음',
+    pen: { motif: -0.3 }
+  },
+  too_similar: {
+    doKo: '기존 시리즈와 차별화 — 랜드마크 각도, 보조 모티프, 강조색, 프레이밍 중 최소 2가지를 다르게 해 세트 안에서 확실히 구분되게 한다',
+    do: 'Differentiate from the existing series: change at least two of landmark angle, supporting motif, accent color or framing so it is clearly distinct from other badges in the set',
+    avoid: 'near-duplicate of the user’s existing badges or generic stock badge designs — same landmark, palette or composition repeated',
+    avoidKo: '기존 굿즈·시리즈와 유사 — 같은 랜드마크 각도·배색·구도 반복',
+    pen: { motif: -0.25 }
+  }
+};
 function reasonLabel(c){ for(var i=0;i<REASONS.length;i++) if(REASONS[i].code===c) return REASONS[i].label; return c; }
+function isReasonCode(c){ for(var i=0;i<REASONS.length;i++) if(REASONS[i].code===c) return true; return false; }
+function reasonMeta(c){ return REASON_META[c] || null; }
+function normChipCodes(arr){
+  if(typeof arr === 'string') arr = arr ? [arr] : [];
+  if(!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  arr.forEach(function(c){ c = String(c == null ? '' : c).trim(); if(c && c.length <= 40 && !seen[c]){ seen[c] = 1; out.push(c); } });
+  return out;
+}
+/* 방향 안 맞음 사유 읽기 — 신형 chips[](복수) 우선, 없으면 레거시 r(단일) 1개 */
+function misChipsOf(e){
+  if(!e) return [];
+  var ch = normChipCodes(e.chips);
+  if(!ch.length && e.r) ch = normChipCodes(e.r);
+  return ch;
+}
+function misMemoOf(e){ return (e && typeof e.memo === 'string') ? e.memo : ''; }
+function misLabels(e){ return misChipsOf(e).map(reasonLabel); }
+function misReasonText(e){ return misLabels(e).join(' · '); }
 /* ── 수정 요청(revise) — 좋아요와 공존하는 독립 필드 items[id].revise = { chips:[], memo, at } ── */
 var REVISE_CHIPS = ['라인 두껍게','심플하게','색감 변경','텍스트·폰트 수정','테두리·림 변경','구도·여백 조정','디테일 추가','디테일 줄이기','배경 정리','소재·질감 변경'];
 var REVISE_EN = {
@@ -739,6 +875,18 @@ function normItem(b){
   var v = normVal(b.v || '');
   var rv = b.reviewed === true;
   var out = { v:v, r:(v==='mismatch' ? (b.r||'') : ''), at:Number(b.at)||0, reviewed:rv, reviewedAt:Number(b.reviewedAt)||0 };
+  if(v === 'mismatch'){
+    var mc = normChipCodes(b.chips);
+    var mm = typeof b.memo === 'string' ? b.memo.trim().slice(0, 600) : '';
+    if(mc.length || mm){
+      if(mc.length) out.chips = mc;
+      if(mm) out.memo = mm;
+      if(!out.r && mc.length) out.r = mc[0];
+      var mat = Number(b.mat) || 0;
+      if(!mat && (mc.length || mm)) mat = out.at;
+      if(mat) out.mat = mat;
+    }
+  }
   var r = normRevise(b.revise);
   var ra = Number(b.revAt) || 0;
   if(r){ out.revise = r; out.revAt = Math.max(ra, r.at); }
@@ -764,11 +912,22 @@ function loadFb(){
 }
 var fb = loadFb();
 function saveFb(){ try{ localStorage.setItem(FBKEY, JSON.stringify(fb)); }catch(e){} }
+function copyMisExtras(o, src){
+  if(!src || o.v !== 'mismatch') return o;
+  var ch = normChipCodes(src.chips);
+  if(ch.length) o.chips = ch;
+  if(typeof src.memo === 'string' && src.memo) o.memo = src.memo;
+  if(src.mat) o.mat = Number(src.mat) || 0;
+  else if(ch.length || o.memo) o.mat = o.at || 0;
+  return o;
+}
+function clearMisExtras(o){ delete o.chips; delete o.memo; delete o.mat; o.r = ''; return o; }
 function baseItem(cur){
   var o = { v:'', r:'', at:0, reviewed:false, reviewedAt:0 };
   if(cur){
     o.v = normVal(cur.v || ''); o.r = (o.v === 'mismatch') ? (cur.r || '') : '';
     o.at = Number(cur.at) || 0; o.reviewed = !!cur.reviewed; o.reviewedAt = Number(cur.reviewedAt) || 0;
+    copyMisExtras(o, cur);
     if(cur.revise){ o.revise = cur.revise; o.revAt = Math.max(Number(cur.revAt) || 0, cur.revise.at || 0); }
     else if(Number(cur.revAt)) o.revAt = Number(cur.revAt);
   }
@@ -779,6 +938,19 @@ function mergeFbItem(a, b){
   var evSrc = (b.v && (!a.v || bAt >= aAt)) ? b : (!a.v ? b : a);
   out.v = normVal(evSrc.v || ''); out.r = out.v === 'mismatch' ? (evSrc.r || '') : '';
   out.at = evSrc === b ? bAt : aAt;
+  if(out.v === 'mismatch'){
+    /* 사유 칩·메모는 mat(사유 저장 시각) 최신 쪽 우선 — 사유 미선택 건은 chips·memo 없음(감점 제외) */
+    var aM = Number(a.mat) || 0, bM = Number(b.mat) || 0;
+    if(!aM && (normChipCodes(a.chips).length || a.memo)) aM = aAt;
+    if(!bM && (normChipCodes(b.chips).length || b.memo)) bM = bAt;
+    var mSrc = (bM >= aM) ? b : a;
+    var mCh = normChipCodes(mSrc.chips);
+    var mAt = Math.max(aM, bM);
+    if(mCh.length) out.chips = mCh;
+    if(typeof mSrc.memo === 'string' && mSrc.memo) out.memo = mSrc.memo;
+    if(mCh.length) out.r = mCh[0];
+    if(mAt) out.mat = mAt;
+  }
   var aR = Number(a.reviewedAt)||0, bR = Number(b.reviewedAt)||0;
   var rvSrc = (bR >= aR) ? b : a;
   out.reviewed = !!rvSrc.reviewed; out.reviewedAt = rvSrc === b ? bR : aR;
@@ -829,13 +1001,17 @@ function setEval(id, v, r, silent){
   var cur = fb.items[id], msg;
   var next = baseItem(cur);
   if(v === 'mismatch'){
-    next.v = 'mismatch'; next.r = (r === undefined) ? (cur && cur.v === 'mismatch' ? (cur.r || '') : '') : r; next.at = Date.now();
-    msg = next.r ? ('방향 안 맞음 · ' + reasonLabel(next.r)) : '방향 안 맞음 저장';
+    var keep = (r === undefined) ? ((cur && cur.v === 'mismatch') ? misChipsOf(cur) : []) : normChipCodes(r);
+    next.v = 'mismatch'; next.r = keep[0] || '';
+    if(keep.length) next.chips = keep; else delete next.chips;
+    next.at = Date.now();
+    if(keep.length || next.memo) next.mat = next.at; else delete next.mat;
+    msg = keep.length ? ('방향 안 맞음 · ' + keep.map(reasonLabel).join(' · ')) : '방향 안 맞음 저장';
   } else if(cur && normVal(cur.v || '') === v){
-    next.v = ''; next.r = ''; next.at = Date.now();
+    next.v = ''; next.at = Date.now(); clearMisExtras(next);
     msg = '평가 해제';
   } else {
-    next.v = v; next.r = ''; next.at = Date.now();
+    next.v = v; next.at = Date.now(); clearMisExtras(next);
     msg = v === 'like' ? '좋아요 저장' : (v === 'hide' ? '숨기기 — 숨기기 카테고리에서 복원' : '평가 저장');
   }
   if(!next.v && !next.reviewed && !next.revise && !next.revAt) delete fb.items[id]; else fb.items[id] = next;
@@ -843,11 +1019,32 @@ function setEval(id, v, r, silent){
   renderEvalUI();
   return fb.items[id] || null;
 }
-function clearEval(id){
+/* 방향 안 맞음 사유(복수 칩 + 메모) 즉시 저장 — 클릭할 때마다 호출 */
+function setMismatch(id, chips, memo, silent){
+  if(!itemById[id]) return null;
+  var cur = fb.items[id] || null;
+  var ch = normChipCodes(chips);
+  var mm = String(memo == null ? '' : memo).trim().slice(0, 600);
+  var next = baseItem(cur);
+  next.v = 'mismatch'; next.r = ch[0] || '';
+  if(ch.length) next.chips = ch; else delete next.chips;
+  if(mm) next.memo = mm; else delete next.memo;
+  var now = Date.now();
+  next.at = now; next.mat = now;
+  fb.items[id] = next;
+  saveFb(); pushFb();
+  if(!silent){
+    var lb = ch.map(reasonLabel).join(' · ');
+    toast(lb ? ('방향 안 맞음 · ' + lb) : (mm ? '방향 안 맞음 저장 — 사유 메모' : '방향 안 맞음 저장 — 사유 미선택'));
+  }
+  renderEvalUI();
+  return fb.items[id] || null;
+}
+function clearEval(id, msg){
   var cur = fb.items[id]; if(!cur) return;
-  var next = baseItem(cur); next.v = ''; next.r = ''; next.at = Date.now();
+  var next = baseItem(cur); next.v = ''; next.at = Date.now(); clearMisExtras(next);
   if(!next.v && !next.reviewed && !next.revise && !next.revAt) delete fb.items[id]; else fb.items[id] = next;
-  saveFb(); pushFb(); toast('평가 해제'); renderEvalUI();
+  saveFb(); pushFb(); toast(msg || '평가 해제'); renderEvalUI();
 }
 function setReviewed(id, on, silent){
   var cur = fb.items[id];
@@ -909,14 +1106,20 @@ var AXES = [
 var PRIOR_K = 1.5;
 function priorOf(ax, v){ var m = ax.prior || {}; return (m[v] === undefined) ? 0 : m[v]; }
 function valName(ax, v){ return (ax.names && ax.names[v]) || v; }
-function reasonPenalty(it, r){
+/* 사유별 추가 감점 — 복수 사유 합산, 축당 최대 −0.8 · 사유 미선택 건은 빈 객체(감점 제외) */
+function reasonPenalty(it, chips){
   var out = {};
-  if(r === 'not_readable') out.motif = -0.35;
-  if(r === 'too_flat') out.style = -0.4;
-  if(r === 'no_contrast') out.style = -0.3;
-  if(r === 'text_awkward') out.style = -0.3;
-  if(r === 'ai_look' && it.method === 'ai') out.method = -0.55;
-  if(r === 'comp_awkward') out.motif = -0.3;
+  var arr = Array.isArray(chips) ? chips : (chips ? [chips] : []);
+  arr.forEach(function(code){
+    var m = reasonMeta(code); if(!m || !m.pen) return;
+    Object.keys(m.pen).forEach(function(k){
+      if(k === 'methodAi'){
+        if(it.method === 'ai') out.method = Math.max(-0.8, (out.method || 0) + m.pen[k]);
+      } else {
+        out[k] = Math.max(-0.8, (out[k] || 0) + m.pen[k]);
+      }
+    });
+  });
   return out;
 }
 function computeWeights(){
@@ -928,7 +1131,7 @@ function computeWeights(){
   ITEMS.forEach(function(it){
     var e = evOf(it.id); if(!e) return;
     var ev = normVal(e.v); var w = EVAL_W[ev]; if(w === undefined) return;
-    var pen = (ev === 'mismatch' && e.r) ? reasonPenalty(it, e.r) : {};
+    var pen = (ev === 'mismatch') ? reasonPenalty(it, misChipsOf(e)) : {};
     AXES.forEach(function(ax){
       var v = String(it[ax.key]);
       if(!out[ax.key][v]) out[ax.key][v] = { sum:0, n:0, prior:priorOf(ax,v), mean:0, learned:0 };
@@ -970,8 +1173,59 @@ function evalCounts(){
 }
 function reasonCounts(){
   var rc = {};
-  Object.keys(fb.items).forEach(function(id){ var e = fb.items[id]; if(e && e.v === 'mismatch' && e.r) rc[e.r] = (rc[e.r] || 0) + 1; });
+  Object.keys(fb.items).forEach(function(id){
+    var e = fb.items[id]; if(!e || normVal(e.v || '') !== 'mismatch') return;
+    misChipsOf(e).forEach(function(code){ rc[code] = (rc[code] || 0) + 1; });
+  });
   return rc;
+}
+/* 방향 안 맞음 12개 사유 집계 → AVOID·DO 자동 생성 + 표본 가드레일 (사유 미선택 건은 감점·집계 제외) */
+function mismatchInsights(){
+  var c = evalCounts();
+  var counts = {};
+  REASONS.forEach(function(r){ counts[r.code] = 0; });
+  var total = 0, chipItems = 0, memoItems = 0, noReason = 0;
+  ITEMS.forEach(function(it){
+    var e = fb.items[it.id]; if(!e || normVal(e.v || '') !== 'mismatch') return;
+    total++;
+    var ch = misChipsOf(e), mm = misMemoOf(e).trim();
+    if(ch.length) chipItems++; else if(!mm) noReason++;
+    if(mm) memoItems++;
+    ch.forEach(function(code){ counts[code] = (counts[code] || 0) + 1; });
+  });
+  var rows = REASONS.map(function(r){ return { code:r.code, label:r.label, n:counts[r.code] || 0, meta:reasonMeta(r.code) }; });
+  Object.keys(counts).forEach(function(code){ if(!isReasonCode(code) && counts[code] > 0) rows.push({ code:code, label:code, n:counts[code], meta:null }); });
+  var picked = rows.filter(function(x){ return x.n > 0; }).sort(function(a, b){ return (b.n - a.n) || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0); });
+  var rate = total ? (chipItems / total) : 0;
+  var needs = (c.mismatch < GUARD.mismatchMin) || (c.total < GUARD.totalMin);
+  var lowRate = total > 0 && rate < GUARD.reasonRateMin;
+  var guard = {
+    total: c.total, mismatch: c.mismatch, withChip: chipItems, memo: memoItems, noReason: noReason,
+    rate: rate, needs: needs, lowRate: lowRate,
+    line: needs
+      ? ('⚠ 소수 표본 주의 — 방향 안 맞음 ' + c.mismatch + '/' + GUARD.mismatchMin + ' · 전체 평가 ' + c.total + '/' + GUARD.totalMin + ' → 아래 AVOID·DO는 참고용으로만 반영하고 확정 기준(1:1 정원 · 림 r466 · 배경 #F2F2EF · 스타일 DNA 유지)을 우선한다' + (lowRate ? ' · 사유 선택률 ' + Math.round(rate * 100) + '%' : ''))
+      : ('표본 충분 — 방향 안 맞음 ' + c.mismatch + '건 · 전체 평가 ' + c.total + '건 → 아래 AVOID·DO를 다음 생성 프롬프트에 반영' + (lowRate ? ' · 사유 선택률 ' + Math.round(rate * 100) + '% (미선택 건은 감점 제외)' : ''))
+  };
+  var avoid = [], dos = [], avoidEn = [], doEn = [];
+  picked.forEach(function(x){
+    if(!x.meta) return;
+    avoid.push({ code:x.code, label:x.label, n:x.n, ko:x.meta.avoidKo, en:x.meta.avoid });
+    dos.push({ code:x.code, label:x.label, n:x.n, ko:x.meta.doKo, en:x.meta.do });
+    avoidEn.push(x.meta.avoid + ' (' + x.label + ' ×' + x.n + ')');
+    doEn.push(x.meta.do + ' (' + x.label + ' ×' + x.n + ')');
+  });
+  var tag = needs ? ('소수 표본 주의 · 참고용 · 방향 안 맞음 ' + c.mismatch + '/' + GUARD.mismatchMin + ' · 전체 ' + c.total + '/' + GUARD.totalMin) : ('n=' + c.mismatch + ' · 방향 안 맞음');
+  var promptBlock = picked.length
+    ? ('AVOID (방향 안 맞음 피드백 — ' + tag + '):\n' + avoidEn.map(function(s){ return '- ' + s; }).join('\n')
+      + '\nDO (다음 생성 프롬프트에 반영 — ' + tag + '):\n' + doEn.map(function(s){ return '- ' + s; }).join('\n'))
+    : ('방향 안 맞음 사유 선택 없음 — 피드백 기반 AVOID·DO 없음' + (noReason ? ' (사유 미선택 ' + noReason + '건 — 자동 감점 제외)' : ''));
+  var summary = picked.length
+    ? (picked.slice(0, 3).map(function(x){ return x.label + ' ×' + x.n; }).join(' · ') + (picked.length > 3 ? ' 외 ' + (picked.length - 3) + '개' : ''))
+    : (total ? ('사유 미선택 ' + total + '건' + (memoItems ? ' · 메모 ' + memoItems + '건' : '')) : '없음');
+  return {
+    counts: counts, rows: rows, picked: picked, total: total, chipItems: chipItems, memoItems: memoItems, noReason: noReason,
+    guard: guard, avoid: avoid, dos: dos, avoidEn: avoidEn, doEn: doEn, promptBlock: promptBlock, summary: summary
+  };
 }
 
 function visibleList(){
@@ -1088,8 +1342,10 @@ function evalBadgeHTML(e){
   if(!e) return '';
   var v = normVal(e.v || '');
   if(!v) return '';
-  var txt = EVAL_LABEL[v] + (v==='mismatch' && e.r ? ' · ' + reasonLabel(e.r) : '');
-  return '<span class="sttag ev-'+esc(v)+'">'+esc(txt)+'</span>';
+  var labels = (v === 'mismatch') ? misLabels(e) : [];
+  var txt = EVAL_LABEL[v] + (labels.length ? ' · ' + labels[0] + (labels.length > 1 ? ' +' + (labels.length - 1) : '') : '');
+  var full = (v === 'mismatch' && labels.length) ? (EVAL_LABEL[v] + ' — ' + labels.join(' · ')) : txt;
+  return '<span class="sttag ev-'+esc(v)+'" title="'+esc(full)+'">'+esc(txt)+'</span>';
 }
 function cardHTML(it, W){
   var e = evOf(it.id);
@@ -1097,6 +1353,9 @@ function cardHTML(it, W){
   var rvd = isReviewed(it.id);
   var rev = reviseOf(it.id);
   var revTxt = rev ? rvSummary(rev) : '';
+  var misLab = (v === 'mismatch') ? misLabels(e) : [];
+  var misMem = (v === 'mismatch') ? misMemoOf(e).trim() : '';
+  var misTxt = misLab.join(' · ') + (misMem ? ((misLab.length ? ' — ' : '') + misMem) : '');
   var badges = '';
   if(evalBadgeHTML(e)) badges += evalBadgeHTML(e);
   if(rvd) badges += '<span class="sttag done">확인</span>';
@@ -1109,10 +1368,10 @@ function cardHTML(it, W){
     + '<button type="button" class="ev like'+(v==='like'?' on':'')+'" data-eval="like" aria-pressed="'+(v==='like'?'true':'false')+'" aria-label="좋아요" title="좋아요">'+SVG_HEART+'</button>'
     + '<button type="button" class="ev rev'+(rvd?' on':'')+'" data-rev="1" aria-pressed="'+(rvd?'true':'false')+'" aria-label="확인 완료" title="확인 완료">'+SVG_CHECK+'</button>'
     + '<button type="button" class="ev hide'+(v==='hide'?' on':'')+'" data-eval="hide" aria-pressed="'+(v==='hide'?'true':'false')+'" aria-label="숨기기" title="숨기기">'+SVG_EYE_OFF+'</button>'
-    + '<button type="button" class="ev mismatch'+(v==='mismatch'?' on':'')+'" data-eval="mismatch" aria-pressed="'+(v==='mismatch'?'true':'false')+'" title="방향 안 맞음 — 사유 선택"><span class="fx-long">방향 안 맞음</span><span class="fx-short">안 맞음</span></button>'
+    + '<button type="button" class="ev mismatch'+(v==='mismatch'?' on':'')+'" data-eval="mismatch" aria-pressed="'+(v==='mismatch'?'true':'false')+'" title="방향 안 맞음 — 사유 선택 (12개 · 복수 선택)"><span class="fx-long">방향 안 맞음</span><span class="fx-short">안 맞음</span></button>'
     + '<button type="button" class="ev revise'+(rev?' on':'')+'" data-revise="1" aria-pressed="'+(rev?'true':'false')+'" aria-label="수정 요청" title="'+esc(rev ? '수정 요청 — ' + revTxt : '수정 요청 — 빠른 칩 · 자유 메모')+'">'+SVG_PENCIL+'<span class="fx-long">수정</span><span class="fx-short">수정 요청</span></button>'
     + '<button type="button" class="ev dl" data-dl="1" aria-label="PNG 저장" title="PNG 저장">'+SVG_DL+'</button>';
-  return '<article class="card'+(rev?' has-revise':'')+'" data-id="'+esc(it.id)+'">'
+  return '<article class="card'+(rev?' has-revise':'')+(v==='mismatch' && (misLab.length || misMem) ? ' has-mis' : '')+'" data-id="'+esc(it.id)+'">'
     + '<div class="shotwrap">'
     + '<figure class="shot" data-act="zoom" role="button" tabindex="0" aria-label="'+esc(no2(it.no)+' '+it.title+' — 크게 보기')+'">'
     +   '<img src="'+esc(it.img)+'" alt="'+esc(no2(it.no)+' '+it.title+' — 한국관광 원형 배지 '+STYLE_LABEL[it.style])+'" loading="lazy" decoding="async" width="720" height="720">'
@@ -1124,6 +1383,7 @@ function cardHTML(it, W){
     +   '<div class="ctitle"><h3>'+esc(it.title)+'</h3>'+badges+'</div>'
     +   '<p class="csub">'+esc(it.region+' · '+STYLE_LABEL[it.style]+' · '+METHOD_SHORT[it.method])+'</p>'
     +   (rev ? '<p class="revsum" title="'+esc('수정 요청 — ' + revTxt)+'">✎ '+esc(revTxt)+'</p>' : '')
+    +   (misTxt ? '<p class="missum" title="'+esc('방향 안 맞음 — ' + misTxt)+'">🚫 '+esc(misTxt)+'</p>' : '')
     +   '<div class="evalrow">' + evRow + '</div>'
     +   '<details class="cinfo">'
     +     '<summary><span>설명 · 태그</span><span class="cn">추천 '+score+'</span></summary>'
@@ -1202,9 +1462,10 @@ function renderCum(){
   $('cumLine').innerHTML = '누적 <b>'+ITEMS.length+'종</b><span class="sep">|</span>피클 AI 이미지 <b>'+byMethod.ai+'</b> · 피클 SVG 벡터 <b>'+byMethod.svg+'</b><span class="sep">|</span>'+styleTxt+'<span class="sep">|</span>갱신 <b>'+esc(D.updated)+'</b>';
   $('howtoList').innerHTML = [
     '이미지 클릭 = 크게 보기(라이트박스). 라이트박스에서 정원 가이드선·PNG 저장·SVG 저장(벡터 배지)이 가능합니다.',
-    '카드의 ♥ 좋아요 · ✓ 확인 완료 · 눈-사선 숨기기 · 방향 안 맞음(사유 칩) · ↓ PNG 저장. 평가는 localStorage + dsync(폰·PC)로 합쳐집니다.',
-    '✎ 수정 = 수정 요청(빠른 칩 + 자유 메모). 좋아요·방향 안 맞음과 별개로 공존 저장되고, 「수정 요청 모아보기」에서 모든 요청을 AI 전달용 요청서(Markdown·JSON)로 복사·저장합니다.',
-    '추천순은 좋아요(+1.0) · 숨기기(−0.5) · 방향 안 맞음(−1.2, 사유별 추가 감점)을 4축(스타일·모티프·제작방식·지역권)에 반영합니다.',
+    '카드의 ♥ 좋아요 · ✓ 확인 완료 · 눈-사선 숨기기 · 방향 안 맞음(사유 12개 복수 선택 + 메모, 클릭 즉시 저장) · ↓ PNG 저장. 평가는 localStorage + dsync(폰·PC)로 합쳐집니다.',
+    '방향 안 맞음 사유(12개)는 취향 가중치 추가 감점과 프롬프트 자동 개선(AVOID·DO)에 반영됩니다. 사유를 하나도 고르지 않은 건은 자동 감점·AVOID에서 제외하고, 표본이 적으면(방향 안 맞음 <10 · 전체 <30) 「소수 표본 주의」를 붙여 참고용으로만 반영합니다.',
+    '✎ 수정 = 수정 요청(빠른 칩 + 자유 메모). 좋아요·방향 안 맞음과 별개로 공존 저장되고, 「수정 요청 모아보기」의 AI 개선 요청서(공통·제미나이·뮤즈·피클·JSON)에 12개 사유 집계 + AVOID·DO 블록이 함께 들어갑니다.',
+    '추천순은 좋아요(+1.0) · 숨기기(−0.5) · 방향 안 맞음(−1.2, 12개 사유별 추가 감점 합산 · 축당 최대 −0.8)을 4축(스타일·모티프·제작방식·지역권)에 반영합니다.',
     '피클 AI 이미지 = images 도구로 생성한 1024 PNG를 배지 중심 1:1 크롭·720 WebP로 정규화. 피클 SVG = 1000×1000 벡터(금속 림·법랑 광택·아크 텍스트·리본 밴드).',
     '시장조사·트렌드·프롬프트 템플릿은 상단 「트렌드 · 프롬프트」 탭에 있습니다. 모든 출처는 2026-12-27 직접 확인한 URL만 수록.'
   ].map(function(h){ return '<li>'+esc(h)+'</li>'; }).join('');
@@ -1291,6 +1552,19 @@ function renderModal(){
   $('mGuide').setAttribute('aria-pressed', ui.guide ? 'true' : 'false');
   renderModalEval();
 }
+function reasonChipsHTML(curArr, attr){
+  var cur = {};
+  (curArr || []).forEach(function(c){ cur[c] = 1; });
+  return REASONS.map(function(r){
+    var on = !!cur[r.code];
+    return '<button type="button" class="chip'+(on?' on':'')+'" '+attr+'="'+esc(r.code)+'" aria-pressed="'+(on?'true':'false')+'" title="'+esc(r.label)+'">'+esc(r.label)+(on?'<span class="rk">✓</span>':'')+'</button>';
+  }).join('');
+}
+function toggleCode(list, code){
+  var out = (list || []).slice(), i = out.indexOf(code);
+  if(i >= 0) out.splice(i, 1); else out.push(code);
+  return out;
+}
 function renderModalEval(){
   var it = itemById[ui.modalId]; if(!it) return;
   var e = evOf(it.id); var v = e ? normVal(e.v || '') : '';
@@ -1307,31 +1581,52 @@ function renderModalEval(){
   $('mReviseBtn').textContent = rvm ? '✎ 수정 요청됨' : '✎ 수정 요청';
   if(rvm){ $('mRevSum').hidden = false; $('mRevSum').textContent = '수정 요청 — ' + rvSummary(rvm); }
   else { $('mRevSum').hidden = true; $('mRevSum').textContent = ''; }
-  var cur = (e && v === 'mismatch') ? (e.r || '') : '';
-  $('mReason').innerHTML = REASONS.map(function(r){
-    return '<button type="button" class="chip'+(cur===r.code?' on':'')+'" data-reason="'+esc(r.code)+'" aria-pressed="'+(cur===r.code?'true':'false')+'">'+esc(r.label)+'</button>';
-  }).join('');
+  var cur = (e && v === 'mismatch') ? misChipsOf(e) : [];
+  $('mReason').innerHTML = reasonChipsHTML(cur, 'data-reason');
   $('mReason').style.display = (v === 'mismatch') ? 'flex' : 'none';
+  var mmEl = $('mReasonMemo');
+  if(mmEl){
+    mmEl.hidden = (v !== 'mismatch');
+    if(document.activeElement !== mmEl) mmEl.value = (v === 'mismatch') ? misMemoOf(e) : '';
+  }
 }
 
-/* 사유 팝오버 (카드) */
-var reasonPopId = null;
-function openReasonPop(id, anchor){
-  reasonPopId = id;
-  var e = evOf(id);
-  var cur = (e && e.v === 'mismatch') ? (e.r || '') : '';
-  $('reasonChips').innerHTML = REASONS.map(function(r){
-    return '<button type="button" class="chip'+(cur===r.code?' on':'')+'" data-reason="'+esc(r.code)+'" aria-pressed="'+(cur===r.code?'true':'false')+'">'+esc(r.label)+'</button>';
-  }).join('');
-  var pop = $('reasonPop'); pop.hidden = false;
+/* 사유 팝오버 (카드) — 12개 사유 복수 선택 · 클릭 즉시 저장(+메모) */
+var reasonPopId = null, reasonPopAnchor = null, reasonMemoTimer = null;
+function placeReasonPop(anchor){
+  var pop = $('reasonPop'); if(!pop || !anchor) return;
   var r = anchor.getBoundingClientRect();
-  var w = pop.offsetWidth || 300, h = pop.offsetHeight || 160;
+  var w = pop.offsetWidth || 352, h = pop.offsetHeight || 300;
   var left = Math.min(window.innerWidth - w - 10, Math.max(10, r.left + r.width/2 - w/2));
-  var top = r.bottom + 8; if(top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 8);
+  var top = r.bottom + 8;
+  if(top + h > window.innerHeight - 8) top = r.top - h - 8;
+  if(top < 8) top = 8;
   pop.style.left = left + 'px'; pop.style.top = top + 'px';
-  $('reasonClear').style.display = (e && e.v === 'mismatch') ? 'inline' : 'none';
 }
-function closeReasonPop(){ $('reasonPop').hidden = true; reasonPopId = null; }
+function renderReasonPop(){
+  var e = reasonPopId ? fb.items[reasonPopId] : null;
+  var isMis = !!(e && normVal(e.v || '') === 'mismatch');
+  $('reasonChips').innerHTML = reasonChipsHTML(isMis ? misChipsOf(e) : [], 'data-reason');
+  $('reasonClear').style.display = isMis ? 'inline' : 'none';
+}
+function openReasonPop(id, anchor){
+  reasonPopId = id; reasonPopAnchor = anchor || null;
+  var e = fb.items[id];
+  var isMis = !!(e && normVal(e.v || '') === 'mismatch');
+  $('reasonMemo').value = isMis ? misMemoOf(e) : '';
+  renderReasonPop();
+  var pop = $('reasonPop'); pop.hidden = false;
+  placeReasonPop(anchor);
+}
+function closeReasonPop(){ $('reasonPop').hidden = true; reasonPopId = null; reasonPopAnchor = null; clearTimeout(reasonMemoTimer); }
+function popMemoValue(){ return ($('reasonMemo').value || '').trim(); }
+function popChipsNow(){ var e = reasonPopId ? fb.items[reasonPopId] : null; return (e && normVal(e.v || '') === 'mismatch') ? misChipsOf(e) : []; }
+function reasonAnchorFor(id){
+  var el = document.querySelector('#grid .card[data-id="' + String(id).replace(/"/g, '') + '"] [data-eval="mismatch"]');
+  if(el) return el;
+  if(ui.modalId === id) return $('mMis');
+  return null;
+}
 
 /* ───────── 수정 요청(revise) — 시트 · AI 전달 요청서 ───────── */
 function fmtKst(ms){
@@ -1358,8 +1653,27 @@ function rvEnInstr(rv){
   if(rv.memo) s += (s ? ' ' : '') + 'User note (verbatim, Korean): "' + String(rv.memo).replace(/\s+/g, ' ').trim() + '".';
   return s;
 }
+function mismatchEntries(){
+  var out = [];
+  ITEMS.forEach(function(it){
+    var e = fb.items[it.id];
+    if(e && normVal(e.v || '') === 'mismatch') out.push({ it: it, e: e, chips: misChipsOf(e), chipsLabels: misChipsOf(e).map(reasonLabel), memo: misMemoOf(e) });
+  });
+  out.sort(function(a, b){ return a.it.no - b.it.no; });
+  return out;
+}
+function misEnInstr(e){
+  var ch = misChipsOf(e); if(!ch.length) return '';
+  var parts = [];
+  ch.forEach(function(code){ var m = reasonMeta(code); if(m && m.do) parts.push(m.do); });
+  if(!parts.length) return '';
+  return 'Also fix the flagged direction-mismatch issues (방향 안 맞음): ' + parts.join('; ') + '.';
+}
 function rvV2Prompt(it, rv){
   var instr = rvEnInstr(rv);
+  var fe = fb.items[it.id];
+  var misI = (fe && normVal(fe.v || '') === 'mismatch') ? misEnInstr(fe) : '';
+  if(misI) instr = (instr ? instr + ' ' : '') + misI;
   if(it.method === 'ai'){
     var base = String(it.prompt || '').trim();
     return base + '\n\nREVISION v2 — keep every other element of this prompt identical (same style DNA, rim metal, composition, palette unless asked). ' + instr + '\nOutput: 1024×1024 PNG → 배지 중심 1:1 크롭 → 720×720 WebP(q84) · 파일명 ai_' + no2(it.no) + '_v2.webp';
@@ -1388,6 +1702,7 @@ function rvItemMd(x, idx){
   L.push('- **설명**: ' + it.desc);
   L.push('- **수정 칩**: ' + ((rv.chips || []).length ? rv.chips.join(' · ') : '(없음 — 자유 메모만)'));
   L.push('- **자유 메모**: ' + (rv.memo || '(없음)'));
+  L.push('- **방향 안 맞음 사유**: ' + (normVal(e.v || '') === 'mismatch' ? ((misLabels(e).join(' · ') || '(미선택)') + (misMemoOf(e) ? ' — ' + misMemoOf(e) : '')) : '(없음)'));
   L.push('- **현재 평가**: ' + (EVAL_LABEL[normVal(e.v || '')] || '없음') + (e.reviewed ? ' · 확인 완료' : '') + ' · 요청 시각 ' + fmtKst(rv.at) + ' (KST)');
   L.push('');
   if(it.method === 'ai'){
@@ -1408,8 +1723,47 @@ function rvItemMd(x, idx){
   L.push('```');
   return L.join('\n');
 }
+function mismatchSectionMd(M){
+  var L = [];
+  L.push('## 방향 안 맞음 피드백 → 프롬프트 자동 개선 (12개 사유 집계)');
+  L.push('');
+  L.push('- 표본: 방향 안 맞음 ' + M.total + '건 · 사유 선택 ' + M.chipItems + '건(선택률 ' + Math.round(M.guard.rate * 100) + '%) · 사유 미선택 ' + M.noReason + '건(자동 감점 제외) · 사유 메모 ' + M.memoItems + '건 · 전체 평가 ' + M.guard.total + '건');
+  L.push('- 가드레일: ' + M.guard.line);
+  L.push('- 사유 미선택 건은 특정 속성 감점·AVOID 자동 추가에 쓰지 않는다.');
+  L.push('');
+  L.push('### 12개 사유 빈도');
+  if(M.picked.length) M.picked.forEach(function(x){ L.push('- ' + x.label + ' (`' + x.code + '`) ×' + x.n); });
+  else L.push('- 선택된 사유 없음');
+  var zero = M.rows.filter(function(x){ return x.n === 0; }).map(function(x){ return x.label; });
+  if(zero.length && M.picked.length) L.push('- 미선택 사유(' + zero.length + '개): ' + zero.join(' · '));
+  L.push('');
+  L.push('### AVOID — 피해야 할 요소 (이미지 프롬프트 네거티브에 반영)');
+  if(M.avoid.length) M.avoid.forEach(function(a){ L.push('- ' + a.en + '  (' + a.label + ' ×' + a.n + ')'); });
+  else L.push('- 없음');
+  L.push('');
+  L.push('### DO — 개선 지침 (다음 생성 프롬프트에 반영)');
+  if(M.dos.length) M.dos.forEach(function(d){ L.push('- ' + d.en + '  (' + d.label + ' ×' + d.n + ')'); L.push('  - KO: ' + d.ko); });
+  else L.push('- 없음');
+  L.push('');
+  L.push('### 자동 생성 프롬프트 블록 (복사용)');
+  L.push('```text');
+  L.push(M.promptBlock);
+  L.push('```');
+  L.push('');
+  var ME = mismatchEntries();
+  if(ME.length){
+    L.push('### 방향 안 맞음 항목 (' + ME.length + ')');
+    ME.forEach(function(x){
+      L.push('- **#' + no2(x.it.no) + ' ' + x.it.title + '** · ' + x.it.region + ' · ' + STYLE_LABEL[x.it.style] + ' · ' + METHOD_LABEL[x.it.method]);
+      L.push('  - 사유 칩: ' + (x.chipsLabels.length ? x.chipsLabels.join(' · ') : '(미선택 — 자동 감점 제외)'));
+      L.push('  - 사유 메모: ' + (x.memo || '(없음)'));
+    });
+  }
+  return L;
+}
 function rvMarkdown(fmt){
   var E = reviseEntries();
+  var M = mismatchInsights();
   var L = [];
   var ttl = fmt === 'gemini' ? '제미나이(지과장)에게 — 한국관광 원형 배지 v2 수정 요청서'
           : fmt === 'muse' ? '뮤즈(뮤대리)에게 — 한국관광 원형 배지 v2 수정 요청서'
@@ -1417,8 +1771,8 @@ function rvMarkdown(fmt){
           : '한국관광 원형 배지 — 수정 요청서 (v2 재생성용)';
   L.push('# ' + ttl);
   L.push('');
-  L.push('- 생성: ' + fmtKst(Date.now()) + ' (KST) · 수정 요청 ' + E.length + '건');
-  L.push('- 저장: `dashboard_state` · app `korea-tour-badges` · key `feedback_v1` → `items[id].revise`');
+  L.push('- 생성: ' + fmtKst(Date.now()) + ' (KST) · 수정 요청 ' + E.length + '건 · 방향 안 맞음 ' + M.total + '건');
+  L.push('- 저장: `dashboard_state` · app `korea-tour-badges` · key `feedback_v1` → `items[id].revise` · `items[id].chips`(방향 안 맞음 사유 12개) · `items[id].memo` · `items[id].r`(첫 사유 호환)');
   L.push('- 대상: https://newrangx.github.io/korea-tour-badges/');
   L.push('');
   L.push('## 공통 지시문');
@@ -1437,25 +1791,50 @@ function rvMarkdown(fmt){
   L.push('');
   L.push('---');
   L.push('');
+  Array.prototype.push.apply(L, mismatchSectionMd(M));
+  L.push('---');
+  L.push('');
   E.forEach(function(x, i){ L.push(rvItemMd(x, i + 1)); L.push(''); L.push('---'); L.push(''); });
   if(!E.length) L.push('(수정 요청이 아직 없습니다.)');
   return L.join('\n');
 }
 function buildReviseJson(){
   var E = reviseEntries();
+  var M = mismatchInsights();
   return {
     app: 'korea-tour-badges',
     type: 'revise-request',
-    schema: 1,
+    schema: 2,
     exportedAt: new Date().toISOString(),
     source: {
       repo: 'newrangx/newrangx.github.io', path: 'korea-tour-badges/', url: 'https://newrangx.github.io/korea-tour-badges/',
-      storage: "dashboard_state · app='korea-tour-badges' · key='feedback_v1' → items[id].revise"
+      storage: "dashboard_state · app='korea-tour-badges' · key='feedback_v1' → items[id].revise · items[id].chips(사유 12개) · items[id].memo · items[id].r"
     },
     count: E.length,
     chipsVocab: REVISE_CHIPS.slice(),
+    reasonVocab: REASONS.map(function(r){ return { code:r.code, label:r.label }; }),
     commonInstruction: COMMON_INSTR,
     aiHowto: AI_HOWTO,
+    mismatchSummary: {
+      total: M.total, withChips: M.chipItems, noReason: M.noReason, memo: M.memoItems, reasonRate: M.guard.rate,
+      counts: M.rows.map(function(x){ return { code:x.code, label:x.label, count:x.n }; }),
+      top: M.picked.map(function(x){ return { code:x.code, label:x.label, count:x.n }; }),
+      guardrail: { sampleSufficient: !M.guard.needs, lowReasonRate: M.guard.lowRate, mismatchMin: GUARD.mismatchMin, totalMin: GUARD.totalMin, line: M.guard.line },
+      avoid: M.avoid.map(function(a){ return { code:a.code, label:a.label, count:a.n, text:a.en, ko:a.ko }; }),
+      do: M.dos.map(function(d){ return { code:d.code, label:d.label, count:d.n, text:d.en, ko:d.ko }; }),
+      promptBlock: M.promptBlock
+    },
+    mismatchRequests: mismatchEntries().map(function(x){
+      var it = x.it;
+      return {
+        id: it.id, no: it.no, title: it.title, region: it.region, styleKey: it.style, style: STYLE_LABEL[it.style],
+        method: it.method, creator: it.creator, img: it.img, spec: it.spec,
+        chips: x.chips, chipLabels: x.chipsLabels, memo: x.memo,
+        at: Number(x.e.mat) || Number(x.e.at) || 0, reviewed: !!x.e.reviewed,
+        v2Instruction: misEnInstr(x.e), originalPrompt: it.method === 'ai' ? (it.prompt || '') : null,
+        svgNote: it.method === 'svg' ? (it.note || '') : null
+      };
+    }),
     requests: E.map(function(x){
       var it = x.it, rv = x.rv;
       return {
@@ -1467,7 +1846,7 @@ function buildReviseJson(){
         v2Prompt: rvV2Prompt(it, rv),
         originalPrompt: it.method === 'ai' ? (it.prompt || '') : null,
         svgNote: it.method === 'svg' ? (it.note || '') : null,
-        feedback: { v: normVal(x.e.v || ''), reason: x.e.r || '', reviewed: !!x.e.reviewed }
+        feedback: { v: normVal(x.e.v || ''), reason: x.e.r || '', reasons: misChipsOf(x.e), memo: misMemoOf(x.e), reviewed: !!x.e.reviewed }
       };
     })
   };
@@ -1570,7 +1949,8 @@ var RV_FMT_LABEL = { common:'공통 요청서', gemini:'제미나이', muse:'뮤
 function rvText(fmt){ return fmt === 'json' ? JSON.stringify(buildReviseJson(), null, 2) : rvMarkdown(fmt); }
 function renderRevModal(){
   var E = reviseEntries();
-  $('rvSub').textContent = '수정 요청 ' + E.length + '건 · ' + E.map(function(x){ return '#' + no2(x.it.no); }).join(' ') + ' · ' + RV_FMT_LABEL[ui.revFmt];
+  var MI = mismatchInsights();
+  $('rvSub').textContent = '수정 요청 ' + E.length + '건' + (E.length ? ' ' + E.map(function(x){ return '#' + no2(x.it.no); }).join(' ') : '') + ' · 방향 안 맞음 ' + MI.total + '건(사유 ' + MI.chipItems + ') · ' + RV_FMT_LABEL[ui.revFmt];
   var btns = document.querySelectorAll('#rvTabs [data-rvfmt]');
   for(var i = 0; i < btns.length; i++){
     var on = btns[i].getAttribute('data-rvfmt') === ui.revFmt;
@@ -1580,10 +1960,10 @@ function renderRevModal(){
   $('rvPre').textContent = txt;
   $('rvMeta').textContent = txt.length.toLocaleString() + '자 · ' + (ui.revFmt === 'json' ? 'JSON' : 'Markdown') + ' · ' + RV_FMT_LABEL[ui.revFmt];
 }
-function openRevModal(){
-  var E = reviseEntries();
-  if(!E.length){ toast('수정 요청이 없습니다 — 카드의 ✎ 수정으로 남기세요'); return; }
-  ui.revOpen = true; ui.revFmt = 'common';
+function openRevModal(fmt){
+  var E = reviseEntries(), MI = mismatchInsights();
+  if(!E.length && !MI.total){ toast('수정 요청·방향 안 맞음 피드백이 없습니다 — 카드의 ✎ 수정 · 방향 안 맞음으로 남기세요'); return; }
+  ui.revOpen = true; ui.revFmt = fmt || 'common';
   $('revModal').hidden = false;
   document.body.style.overflow = 'hidden';
   renderRevModal();
@@ -1622,6 +2002,7 @@ function topLikedStyle(){
 }
 function buildPrompts(W){
   var c = evalCounts();
+  var MI = mismatchInsights();
   var st = topLikedStyle();
   var sd = STYLE_DNA[st] || STYLE_DNA.retro;
   var rows = learnedSummary(W);
@@ -1629,20 +2010,43 @@ function buildPrompts(W){
   var dns = rows.filter(function(r){ return r.learned < -0.005; }).slice(-3).reverse();
   var sig = 'LEARNED SIGNAL (n=' + c.total + '): + ' + (ups.map(function(r){ return r.label + ' ' + (r.learned>=0?'+':'') + r.learned.toFixed(2); }).join(' / ') || 'none')
     + ' ; − ' + (dns.map(function(r){ return r.label + ' ' + r.learned.toFixed(2); }).join(' / ') || 'none');
-  var avoid = 'AVOID: text, letters, numbers, logos, watermarks, flags with words, extra background props outside the badge; no flat vector clip-art look on AI images; no busy detail smaller than 1 mm at 38 mm real size.';
+  var avoid = 'AVOID: text, letters, numbers, logos, watermarks, flags with words, extra background props outside the badge; no flat vector clip-art look on AI images; no busy detail smaller than 1 mm at 38 mm real size.'
+    + (MI.avoidEn.length ? '; ' + MI.avoidEn.join('; ') : '');
+  var misTag = MI.guard.needs ? ('소수 표본 주의 · 참고용 · 방향 안 맞음 ' + MI.guard.mismatch + '/' + GUARD.mismatchMin) : ('방향 안 맞음 ' + MI.guard.mismatch + '건');
+  var doLine = MI.doEn.length ? ('\nDO (방향 안 맞음 피드백 반영 — ' + misTag + '): ' + MI.doEn.join(' ; ')) : '';
+  var guardLine = MI.picked.length ? ('\nGUARDRAIL: ' + MI.guard.line) : '';
   var base = 'Product photograph of a single round enamel pin badge, perfectly circular, front view, centered, the badge fills about 78% of the square frame. Thick polished {METAL} metal rim with a thin inner bevel line, glossy domed enamel finish, bright specular highlight streak on the enamel, crisp raised metal linework. The badge sits on a plain very light warm gray background (#F2F2EF) with a soft drop shadow, isolated studio product photo, high detail, no text, no letters, no watermark.\nDesign: {LANDMARK} in {REGION}, Korea — {STYLE DNA}. {1–2 motif details: season, flowers, sea, night lights}';
   var filled = base.replace('{METAL}', sd.metal).replace('{LANDMARK}', 'Gyeongbokgung Geunjeongjeon palace').replace('{REGION}', 'Seoul').replace('{STYLE DNA}', sd.dna).replace('{1–2 motif details: season, flowers, sea, night lights}', 'autumn maple leaves, full moon, dancheong eaves');
-  var pickle = '[피클 images 도구 — 1:1 정원 배지 1종]\n' + filled + '\n' + avoid + '\n' + sig + '\n출력: 1024×1024 PNG → 배지 중심 1:1 크롭 → 720×720 WebP(q84)';
-  var gemini = '[제미나이 — 8종 세트 기획 + 이미지 프롬프트]\nYou are a Korean tourism souvenir pin-badge art director. Create 8 round enamel pin badge concepts covering 8 different regions of Korea (Seoul, Busan, Jeju, Gyeongju, Jeonju, Gangneung, Andong, Suwon) in the style most-liked by the reviewer: ' + (STYLE_LABEL[st] || st) + ' (' + sd.dna + ').\nFor each: Korean landmark, 2 local motifs, palette, and a ready-to-run image prompt using this master:\n' + filled + '\n' + avoid + '\n' + sig + '\nOutput: table (지역 | 랜드마크 | 스타일 | 프롬프트) + 1024×1024 PNG, badge centered on #F2F2EF.';
-  var muse = '[뮤즈 — 6종 세트, 워터마크 없음 · 1024×1024]\nCreate 6 round enamel pin badges for Korean regional tourism (제주·부산·강릉·전주·경주·대구). Visual direction: ' + (STYLE_LABEL[st] || st) + ' — ' + sd.dna + '.\n' + filled + '\n' + avoid + '\n' + sig + '\nKeep every badge 1:1 circular, badge edge at ~78% of frame, no text on the badge face.';
-  var chatgpt = '[챗GPT — 반박·검수용]\n한국관광 원형 배지 40종 세트를 기획 중이다. 좋아요 1위 스타일은 "' + (STYLE_LABEL[st] || st) + '"이다. 아래 기준으로 (1) 다른 스타일 2종이 더 나은 이유, (2) 랜드마크가 안 읽히는 위험작 3종, (3) 38mm 금속 에나멜 제작 시 선 두께·최소 글자 크기·색 수 제한을 근거와 함께 지적하라.\n기준: ' + filled + '\n' + sig;
-  return { st:st, sd:sd, ups:ups, dns:dns, pickle:pickle, gemini:gemini, muse:muse, chatgpt:chatgpt, neg:avoid, sig:sig, filled:filled };
+  var pickle = '[피클 images 도구 — 1:1 정원 배지 1종]\n' + filled + '\n' + avoid + doLine + guardLine + '\n' + sig + '\n출력: 1024×1024 PNG → 배지 중심 1:1 크롭 → 720×720 WebP(q84)';
+  var gemini = '[제미나이 — 8종 세트 기획 + 이미지 프롬프트]\nYou are a Korean tourism souvenir pin-badge art director. Create 8 round enamel pin badge concepts covering 8 different regions of Korea (Seoul, Busan, Jeju, Gyeongju, Jeonju, Gangneung, Andong, Suwon) in the style most-liked by the reviewer: ' + (STYLE_LABEL[st] || st) + ' (' + sd.dna + ').\nFor each: Korean landmark, 2 local motifs, palette, and a ready-to-run image prompt using this master:\n' + filled + '\n' + avoid + doLine + guardLine + '\n' + sig + '\nOutput: table (지역 | 랜드마크 | 스타일 | 프롬프트) + 1024×1024 PNG, badge centered on #F2F2EF.';
+  var muse = '[뮤즈 — 6종 세트, 워터마크 없음 · 1024×1024]\nCreate 6 round enamel pin badges for Korean regional tourism (제주·부산·강릉·전주·경주·대구). Visual direction: ' + (STYLE_LABEL[st] || st) + ' — ' + sd.dna + '.\n' + filled + '\n' + avoid + doLine + guardLine + '\n' + sig + '\nKeep every badge 1:1 circular, badge edge at ~78% of frame, no text on the badge face.';
+  var chatgpt = '[챗GPT — 반박·검수용]\n한국관광 원형 배지 40종 세트를 기획 중이다. 좋아요 1위 스타일은 "' + (STYLE_LABEL[st] || st) + '"이다. 아래 기준으로 (1) 다른 스타일 2종이 더 나은 이유, (2) 랜드마크가 안 읽히는 위험작 3종, (3) 38mm 금속 에나멜 제작 시 선 두께·최소 글자 크기·색 수 제한을 근거와 함께 지적하라.\n기준: ' + filled + '\n' + sig + (MI.picked.length ? '\n' + MI.promptBlock : '');
+  return { st:st, sd:sd, ups:ups, dns:dns, pickle:pickle, gemini:gemini, muse:muse, chatgpt:chatgpt, neg:avoid, doLine:doLine, guardLine:guardLine, sig:sig, filled:filled, mi:MI };
 }
 function barRow(r, cls){
   var pct = Math.max(4, Math.min(100, Math.abs(r.learned) / 0.6 * 100));
   return '<div class="brow '+cls+'"><span class="bn">'+esc(r.label)+'</span><span class="bv">'+(r.learned>=0?'+':'')+r.learned.toFixed(2)+'</span><span class="bt"><i style="width:'+pct.toFixed(0)+'%"></i></span></div>';
 }
 function linkSrc(u){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u.replace(/^https?:\/\//,'').replace(/^www\./,'').slice(0, 46))+(u.length>52?'…':'')+'</a>'; }
+/* 방향 안 맞음 12개 사유 → 프롬프트 자동 개선 한줄 요약 + 상세(AVOID·DO 블록) */
+function autoImproveHTML(MI){
+  var g = MI.guard;
+  var line;
+  if(!MI.total){
+    line = '방향 안 맞음 <b>0건</b> — 카드에서 방향 안 맞음(12개 사유 · 복수 선택)을 고르면 상위 사유 → <b>AVOID·DO</b> 자동 개선이 여기에 반영됩니다.';
+  } else {
+    line = '방향 안 맞음 <b>' + MI.total + '건</b> 중 사유 선택 <b>' + MI.chipItems + '건</b>(' + Math.round(g.rate * 100) + '%) · 사유 미선택 ' + MI.noReason + '건(감점 제외) — 상위 사유: <b>' + esc(MI.summary) + '</b> → AVOID <b>' + MI.avoid.length + '</b> · DO <b>' + MI.dos.length + '</b> 반영'
+      + (g.needs ? '<span class="guard">⚠ 소수 표본 주의</span>' : '');
+  }
+  var h = '<div class="autosim" id="misAutoBox"><p class="autosim-line" id="misAutoLine">🎯 방향 안 맞음 12개 사유 → 프롬프트 자동 개선 — ' + line + '</p>';
+  if(MI.total){
+    h += '<details' + (MI.picked.length ? ' open' : '') + '><summary>사유 집계 · AVOID / DO 프롬프트 블록 보기</summary>';
+    h += '<pre id="misPromptBlock">' + esc(MI.promptBlock) + (g.needs ? '\nGUIDE: ' + esc(g.line) : '') + '</pre></details>';
+    h += '<div class="btnrow"><button type="button" class="btn sm" id="misCopyBlock">방향 안 맞음 AVOID·DO 블록 복사</button><button type="button" class="btn sm" id="misOpenReq">AI 개선 요청서 열기 (수정 요청 ' + reviseEntries().length + ' · 방향 안 맞음 ' + MI.total + ')</button></div>';
+  }
+  h += '</div>';
+  return h;
+}
 
 function renderTrend(){
   if(!D.market) return;
@@ -1681,7 +2085,7 @@ function renderTrend(){
   var rows = learnedSummary(W);
   var ups = rows.filter(function(r){ return r.learned > 0.005; }).slice(0,3);
   var dns = rows.filter(function(r){ return r.learned < -0.005; }).slice(-3).reverse();
-  h.push('<div class="block"><div class="bhead"><h3>🎯 좋아요 기반 취향 가중치</h3><span class="bsub">좋아요 +1.0 · 숨기기 −0.5 · 방향 안 맞음 −1.2 (사유별 추가 감점)</span></div>'
+  h.push('<div class="block"><div class="bhead"><h3>🎯 좋아요 기반 취향 가중치</h3><span class="bsub">좋아요 +1.0 · 숨기기 −0.5 · 방향 안 맞음 −1.2 (12개 사유 복수 선택 · 사유별 추가 감점, 사유 미선택 건 제외)</span></div>'
     + '<div class="statgrid">' + [['미확인',c.unrev],['확인 완료',c.done],['좋아요',c.like],['방향 안 맞음',c.mismatch],['숨기기',c.hide]].map(function(x){ return '<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'; }).join('') + '</div>'
     + '<div class="two"><div><h4 style="margin:0 0 6px;font-size:13px">강화 중 속성 TOP 3</h4><div class="barlist">'
     + (ups.length ? ups.map(function(r){ return barRow(r, 'up'); }).join('') : '<div class="bnone">좋아요를 누르면 강화되는 속성이 여기에 표시됩니다.</div>') + '</div></div>'
@@ -1698,7 +2102,8 @@ function renderTrend(){
   // 6. 프롬프트
   var P = buildPrompts(W); renderTrend._P = P;
   h.push('<div class="block"><div class="bhead"><h3>🪄 원형 배지 프롬프트 템플릿</h3><span class="bsub">좋아요 1위 스타일 반영 — 현재: ' + esc(STYLE_LABEL[P.st] || P.st) + '</span></div>'
-    + '<p class="allocheck">지금 좋아요 1위 스타일 <b>' + esc(STYLE_LABEL[P.st] || P.st) + '</b> · 림 메탈 <b>' + esc(P.sd.metal) + '</b> · ' + (c.like ? '좋아요 ' + c.like + '건 반영' : '좋아요 0건 — 시장조사 기본값(레트로 에나멜)') + '</p>'
+    + '<p class="allocheck">지금 좋아요 1위 스타일 <b>' + esc(STYLE_LABEL[P.st] || P.st) + '</b> · 림 메탈 <b>' + esc(P.sd.metal) + '</b> · ' + (c.like ? '좋아요 ' + c.like + '건 반영' : '좋아요 0건 — 시장조사 기본값(레트로 에나멜)') + (P.mi.total ? ' · 방향 안 맞음 ' + P.mi.total + '건 → AVOID ' + P.mi.avoid.length + ' · DO ' + P.mi.dos.length + ' 반영' : '') + '</p>'
+    + '<div id="misAuto"></div>'
     + '<div class="pgroup"><div class="ph"><h4>① 피클 images 도구용 (실제 이 배지 제작에 쓴 마스터)</h4><button type="button" class="btn sm" data-copy="pickle">복사</button></div><pre class="prompt-pre" id="pPickle"></pre></div>'
     + '<div class="pgroup"><div class="ph"><h4>② 제미나이(지과장) — 8종 세트 기획 + 이미지 프롬프트</h4><button type="button" class="btn sm" data-copy="gemini">복사</button></div><pre class="prompt-pre" id="pGemini"></pre></div>'
     + '<div class="pgroup"><div class="ph"><h4>③ 뮤즈(뮤대리) — 6종 세트 · 워터마크 없음</h4><button type="button" class="btn sm" data-copy="muse">복사</button></div><pre class="prompt-pre" id="pMuse"></pre></div>'
@@ -1715,6 +2120,7 @@ function renderTrend(){
   $('pMuse').textContent = P.muse;
   $('pChatgpt').textContent = P.chatgpt;
   $('pNeg').textContent = P.neg + '\n' + P.sig;
+  if($('misAuto')) $('misAuto').innerHTML = autoImproveHTML(P.mi);
   renderTrend._P = P;
 }
 function copyPrompt(part){
@@ -1725,14 +2131,16 @@ function copyPrompt(part){
   else if(part === 'muse') copyText(P.muse, '뮤즈 프롬프트 복사됨');
   else if(part === 'chatgpt') copyText(P.chatgpt, '챗GPT 프롬프트 복사됨');
   else if(part === 'neg') copyText(P.neg + '\n' + P.sig, '네거티브 리스트 복사됨');
-  else if(part === 'all') copyText('[① 피클 images]\n' + P.pickle + '\n\n[② 제미나이]\n' + P.gemini + '\n\n[③ 뮤즈]\n' + P.muse + '\n\n[④ 챗GPT]\n' + P.chatgpt + '\n\n[⑤ 네거티브]\n' + P.neg + '\n' + P.sig, '전체 프롬프트 복사됨');
+  else if(part === 'all') copyText('[① 피클 images]\n' + P.pickle + '\n\n[② 제미나이]\n' + P.gemini + '\n\n[③ 뮤즈]\n' + P.muse + '\n\n[④ 챗GPT]\n' + P.chatgpt + '\n\n[⑤ 네거티브]\n' + P.neg + '\n' + P.sig + '\n\n[⑥ 방향 안 맞음 → 프롬프트 자동 개선]\n' + P.mi.promptBlock, '전체 프롬프트 복사됨');
 }
 function exportFb(){
   var c = evalCounts();
+  var MI = mismatchInsights();
   var out = { app:'korea-tour-badges', key:'feedback_v1', exportedAt:new Date().toISOString(),
     labels:{ like:'좋아요', hide:'숨기기', mismatch:'방향 안 맞음', reviewed:'확인 완료', revise:'수정 요청' },
     counts:{ unrev:c.unrev, done:c.done, like:c.like, mismatch:c.mismatch, hide:c.hide, evaluated:c.total, revise:c.revise },
-    items:fb.items };
+    reasons12: MI.counts, reasonVocab: REASONS.map(function(r){ return { code:r.code, label:r.label }; }),
+    mismatchGuard: MI.guard, items:fb.items };
   var blob = new Blob([JSON.stringify(out, null, 1)], { type:'application/json' });
   var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = 'korea-tour-badges-feedback-2026-12-27.json';
@@ -1785,7 +2193,7 @@ document.addEventListener('click', function(ev){
       if(ui.modalId && el.closest('#mEval')){
         var curM = evOf(ui.modalId);
         if(curM && curM.v === 'mismatch') clearEval(ui.modalId);
-        else setEval(ui.modalId, 'mismatch', curM && curM.r ? curM.r : '');
+        else setEval(ui.modalId, 'mismatch', curM ? misChipsOf(curM) : []);
         renderModalEval();
         return;
       }
@@ -1811,14 +2219,15 @@ document.addEventListener('click', function(ev){
   if((el = t.closest('[data-reason]'))){
     var code = el.getAttribute('data-reason');
     if(reasonPopId){
-      var cur = evOf(reasonPopId);
-      var same = cur && cur.v === 'mismatch' && cur.r === code;
-      setEval(reasonPopId, 'mismatch', same ? '' : code);
-      closeReasonPop();
+      /* 카드 팝오버 — 클릭 즉시 복수 선택·해제 저장, 팝오버 유지 */
+      setMismatch(reasonPopId, toggleCode(popChipsNow(), code), popMemoValue());
+      renderReasonPop();
+      var na = reasonAnchorFor(reasonPopId); if(na) reasonPopAnchor = na; placeReasonPop(reasonPopAnchor);
     } else if(ui.modalId){
-      var cur2 = evOf(ui.modalId);
-      var same2 = cur2 && cur2.v === 'mismatch' && cur2.r === code;
-      setEval(ui.modalId, 'mismatch', same2 ? '' : code);
+      var curM2 = fb.items[ui.modalId];
+      var base2 = (curM2 && normVal(curM2.v || '') === 'mismatch') ? misChipsOf(curM2) : [];
+      var mm2 = $('mReasonMemo') ? ($('mReasonMemo').hidden ? misMemoOf(curM2) : $('mReasonMemo').value) : '';
+      setMismatch(ui.modalId, toggleCode(base2, code), mm2);
       renderModalEval();
     }
     return;
@@ -1835,6 +2244,12 @@ document.addEventListener('click', function(ev){
   }
   if((el = t.closest('[data-copy]'))){ copyPrompt(el.getAttribute('data-copy')); return; }
   if(t.closest('#copyAllPrompt')){ copyPrompt('all'); return; }
+  if(t.closest('#misCopyBlock')){
+    var MIc = mismatchInsights();
+    copyText(MIc.promptBlock + (MIc.guard.needs && MIc.total ? '\nGUIDE: ' + MIc.guard.line : ''), '방향 안 맞음 AVOID·DO 블록 복사됨');
+    return;
+  }
+  if(t.closest('#misOpenReq')){ openRevModal('common'); return; }
   if(t.closest('#exportFb')){ exportFb(); return; }
   if(t.closest('#resetFb')){ resetFb(); return; }
   if(t.closest('#themeBtn')){ applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); return; }
@@ -1900,19 +2315,51 @@ document.addEventListener('click', function(ev){
   if(!t.closest('#reasonPop')) closeReasonPop();
   if(t.id === 'modal'){ closeModal(); return; }
 });
-// reasonClear 전용 처리 보정: 방향 안 맞음 해제
+// reasonClear 전용 처리: 방향 안 맞음 해제(레거시 r·chips·memo 제거, 확인 완료·수정 요청 보존)
 document.addEventListener('click', function(ev){
   if(ev.target.closest('#reasonClear')){
     ev.stopPropagation();
-    if(reasonPopId){
-      var cur = fb.items[reasonPopId];
-      var rv = !!(cur && cur.reviewed), rvAt = (cur && Number(cur.reviewedAt)) || 0;
-      if(cur){ if(rv) fb.items[reasonPopId] = { v:'', r:'', at:Date.now(), reviewed:true, reviewedAt:rvAt }; else delete fb.items[reasonPopId]; }
-      saveFb(); pushFb(); toast('방향 안 맞음 해제'); renderEvalUI();
-    }
+    if(reasonPopId){ clearEval(reasonPopId, '방향 안 맞음 해제'); }
     closeReasonPop();
   }
 }, true);
+/* 사유 메모 — 입력 디바운스(350ms)로 즉시 저장. 사유 클릭·해제 전환은 위 [data-reason] 핸들러 */
+(function(){
+  var rm = $('reasonMemo'); var mt = null;
+  if(rm){
+    rm.addEventListener('input', function(){
+      if(!reasonPopId) return;
+      clearTimeout(mt);
+      var memo = rm.value, id = reasonPopId;
+      mt = setTimeout(function(){
+        if(!reasonPopId || reasonPopId !== id) return;
+        var cur = fb.items[id];
+        var isMis = !!(cur && normVal(cur.v || '') === 'mismatch');
+        var ch = isMis ? misChipsOf(cur) : [];
+        if(!ch.length && !memo.trim() && !isMis) return;
+        setMismatch(id, ch, memo, true);
+        renderReasonPop();
+        var na = reasonAnchorFor(id); if(na) reasonPopAnchor = na; placeReasonPop(reasonPopAnchor);
+      }, 350);
+    });
+  }
+  var mm = $('mReasonMemo'); var mmt = null;
+  if(mm){
+    mm.addEventListener('input', function(){
+      if(!ui.modalId) return;
+      clearTimeout(mmt);
+      var memo = mm.value, id = ui.modalId;
+      mmt = setTimeout(function(){
+        if(ui.modalId !== id) return;
+        var cur = fb.items[id];
+        var isMis = !!(cur && normVal(cur.v || '') === 'mismatch');
+        var ch = isMis ? misChipsOf(cur) : [];
+        if(!ch.length && !memo.trim() && !isMis) return;
+        setMismatch(id, ch, memo, true);
+      }, 350);
+    });
+  }
+})();
 $('sortSel').addEventListener('change', function(){ ui.sort = this.value; savePrefs(); renderGallery(); });
 $('q').addEventListener('input', function(){ ui.q = this.value; renderGallery(); renderCounts(sortedList(visibleList())); });
 document.addEventListener('keydown', function(e){
@@ -1928,13 +2375,20 @@ document.addEventListener('keydown', function(e){
     if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ var sb = $('rsSave'); if(sb) sb.click(); }
     return;
   }
+  var tg = (e.target && e.target.tagName || '').toUpperCase();
+  if(tg === 'INPUT' || tg === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
   if(!ui.modalId) return;
   var k = e.key;
   if(k === 'ArrowLeft'){ stepModal(-1); }
   else if(k === 'ArrowRight'){ stepModal(1); }
   else if(k === 'l' || k === 'L'){ setEval(ui.modalId, 'like'); }
   else if(k === 'h' || k === 'H'){ setEval(ui.modalId, 'hide'); }
-  else if(k === 'x' || k === 'X'){ setEval(ui.modalId, 'mismatch', ''); renderModalEval(); }
+  else if(k === 'x' || k === 'X'){
+    var cx = fb.items[ui.modalId];
+    if(cx && normVal(cx.v || '') === 'mismatch') clearEval(ui.modalId);
+    else setEval(ui.modalId, 'mismatch', []);
+    renderModalEval();
+  }
   else if(k === 'c' || k === 'C'){ setReviewed(ui.modalId, !isReviewed(ui.modalId)); }
   else if(k === 'r' || k === 'R'){ openRevSheet(ui.modalId); }
   else if(k === 'g' || k === 'G'){ ui.guide = !ui.guide; renderModal(); }

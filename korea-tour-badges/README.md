@@ -63,10 +63,10 @@
 1. **배지 갤러리** (기본) — 이미지 우선 4열(모바일 2열) 그리드
    - 상단 슬림 컨트롤: 검색(모바일 `⌕` 토글) · 정렬 7종(`추천순`·`지역순`·`번호순 ↑`·`번호순 ↓`·`스타일순`·`제작방식순`·`랜덤 섞기` + `⤮`) · `필터` 드로어(지역 17 · 스타일 8 · 제작방식 · 상태 7 · 확인 교차 3 · 초기화) · `안내`(누적 현황·정렬 기준·사용법). 드로어·안내 열림 상태와 정렬은 `localStorage korea-tour-badges-ui-v1`에 기억
    - 카드: 좌상단 `번호 + 제작방식(피클 AI/피클 SVG)` 배지 · 우상단 지역 칩 · 제목 · `지역 · 스타일 · 방식` · 한 줄 액션 바 `♥` `✓` `숨기기(눈사선)` `방향 안 맞음` `✎ 수정` `↓(PNG)` · 접이식 `설명 · 태그`(추천 점수). 모바일(≤679px)은 `✎ 수정 요청` 버튼이 액션 바 둘째 줄 전체폭으로 내려가 2열 카드에서 겹치지 않는다
-   - 이미지 클릭(또는 Enter/Space) = 라이트박스: `정원 가이드선 보기`(림 r466 · 안쪽 r400 · 십자선 · Ø 1:1) · `PNG 저장` · `SVG 저장`(벡터 배지 21~40만) · 좌우 이동 · 좋아요/방향 안 맞음(사유 칩 6)/숨기기/확인 완료/✎ 수정 요청 · 태그 · AI 프롬프트/SVG 설계 · 단축키(← → · L · X · H · C · R · G · Esc)
-   - 평가 항목 `{ v:'like'|'hide'|'mismatch'|'', r, at, reviewed, reviewedAt, revise?, revAt? }` — 평가와 확인 완료는 독립 축. `localStorage ktb-feedback-v1` + `dsync.js` **`app:'korea-tour-badges'`, `key:'feedback_v1'`**
+   - 이미지 클릭(또는 Enter/Space) = 라이트박스: `정원 가이드선 보기`(림 r466 · 안쪽 r400 · 십자선 · Ø 1:1) · `PNG 저장` · `SVG 저장`(벡터 배지 21~40만) · 좌우 이동 · 좋아요/방향 안 맞음(사유 칩 12 · 복수 선택 + 메모)/숨기기/확인 완료/✎ 수정 요청 · 태그 · AI 프롬프트/SVG 설계 · 단축키(← → · L · X · H · C · R · G · Esc)
+   - 평가 항목 `{ v:'like'|'hide'|'mismatch'|'', r, at, reviewed, reviewedAt, chips?, memo?, mat?, revise?, revAt? }` — 평가와 확인 완료는 독립 축. `localStorage ktb-feedback-v1` + `dsync.js` **`app:'korea-tour-badges'`, `key:'feedback_v1'`**
 2. **트렌드 · 프롬프트**
-   - 시장 한눈에 KPI 4 · 트렌드 8스타일(근거·출처·`이 스타일 배지 보기`) · 원형 배지 가격 벤치마크 11건 + 주변 카테고리 7건 · 시사점 6 · 좋아요 기반 취향 가중치(4축: 스타일 45·모티프 30·제작방식 15·지역권 10, 좋아요 +1.0/숨기기 −0.5/방향 안 맞음 −1.2 + 사유별 감점) · 프롬프트 템플릿 5종(피클 images·제미나이·뮤즈·챗GPT·네거티브) 복사 · 평가 JSON 내보내기/초기화 · 출처 23건
+   - 시장 한눈에 KPI 4 · 트렌드 8스타일(근거·출처·`이 스타일 배지 보기`) · 원형 배지 가격 벤치마크 11건 + 주변 카테고리 7건 · 시사점 6 · 좋아요 기반 취향 가중치(4축: 스타일 45·모티프 30·제작방식 15·지역권 10, 좋아요 +1.0/숨기기 −0.5/방향 안 맞음 −1.2 + 12개 사유별 추가 감점) · 프롬프트 템플릿 5종(피클 images·제미나이·뮤즈·챗GPT·네거티브) + 방향 안 맞음 사유 12개 AVOID·DO 자동 개선 요약 · 평가 JSON 내보내기/초기화 · 출처 23건
 
 ## 수정 요청(revise) 워크플로 — 2026-12-27 추가
 
@@ -81,6 +81,22 @@
   - 버튼: `전체 복사` · `.md 다운로드` · `JSON 내보내기`.
   - JSON: `{ app:'korea-tour-badges', type:'revise-request', schema:1, count, chipsVocab:[…], commonInstruction, aiHowto, requests:[{ id, no, title, region, styleKey, style, motif, method, creator, img, svg, spec, revise:{chips,memo,at,atISO}, v2Instruction, v2Prompt, originalPrompt, svgNote, feedback:{v,reason,reviewed} }] }` — Supabase `dashboard_state`(`app='korea-tour-badges'`, `key='feedback_v1'`)의 `items[id].revise`와 같은 모양.
 - 검증 스크립트: `test_ktb_revise.py` (로컬 PC 1440×900 · 모바일 390×844 · 하위 호환 · 라이브 모드 `live`).
+
+## 방향 안 맞음 사유 12개 확장 + 프롬프트 자동 개선 — 2026-12-27 추가
+
+- **사유 칩 12개 (복수 선택 + 메모, 클릭 즉시 저장)** — 기존 6개 코드·라벨 100% 보존 + 신규 6개.
+  - 기존: `not_readable` 랜드마크가 안 읽힘 · `too_flat` 너무 밋밋·플랫 · `no_contrast` 색감·대비 부족 · `text_awkward` 글자·밴드 어색 · `ai_look` AI 티·일러스트 · `comp_awkward` 구도 어색·여백
+  - 신규: `detail_busy` 디테일 과다·복잡 · `rim_off` 테두리·림 두께 부적합 · `texture_weak` 에나멜·금속 질감 약함 · `color_clash` 배색 부조화·촌스러움 · `souvenir_weak` 관광 기념품 매력 부족 · `too_similar` 기존 굿즈와 유사
+- **저장 구조(하위 호환)**: `items[id] = { v:'mismatch', r:'<첫 사유 코드>', chips:['code', …], memo:'…', mat:ms, at }` — `r`은 기존 단일 사유 호환용(첫 사유), 신형은 `chips[]`(복수) + `memo` + `mat`(사유 저장 시각). 기존 `{v:'mismatch', r:'too_flat'}`은 `chips=[r]`로 읽히고, 사유 미선택 `{v:'mismatch', r:''}`은 그대로 둔다. dsync 병합은 `mat` 최신 쪽 우선(확인 완료 `reviewedAt` · 수정 요청 `revAt`과 독립 병합).
+- **UX**: 카드 `방향 안 맞음` → 사유 팝오버 `#reasonPop`(12칩 · 선택 칩에 `✓` · 메모 입력 350ms 디바운스 자동 저장 · `방향 안 맞음 해제`). 라이트박스 `#mReason`도 같은 12칩 + `#mReasonMemo`. 카드에는 `방향 안 맞음 · <첫 사유> +N` 태그와 `🚫 사유 요약 — 메모` 1줄(`.missum`), `has-mis` 테두리 강조. Esc·바깥 클릭·✕로 닫힘, 라이트박스 단축키 X는 토글.
+- **취향 가중치**: `REASON_META[code].pen`을 `chips[]` 전체에 합산(축당 최대 −0.8). **사유 미선택 건은 감점 제외**.
+- **프롬프트 자동 개선(AVOID · DO)** — `mismatchInsights()`가 12개 사유 빈도를 집계해 사유별 영문 `avoid`/`do` 문장(요소 ×빈도)으로 자동 변환.
+  - 표본 가드레일 `GUARD = { mismatchMin:10, totalMin:30, reasonRateMin:0.5 }`: 부족하면 `⚠ 소수 표본 주의 — 방향 안 맞음 N/10 · 전체 평가 M/30 … 참고용` 문구를 붙이고, 충분하면 `표본 충분`으로 표기.
+  - `트렌드 · 프롬프트` 탭 프롬프트 블록 상단 `#misAuto` — 한 줄 요약(`방향 안 맞음 N건 중 사유 선택 K건(%) · 상위 사유 → AVOID·DO 반영` + `⚠ 소수 표본 주의`) + 상세 `<pre id="misPromptBlock">`(복사용 `AVOID`/`DO` 블록) + `#misCopyBlock`·`#misOpenReq` 버튼.
+  - 프롬프트 템플릿 5종(피클 images·제미나이·뮤즈·챗GPT·네거티브)의 `AVOID:`·`DO:`·`GUARDRAIL:` 줄에 자동 반영, `전체 프롬프트 한 번에 복사`에는 `[⑥ 방향 안 맞음 → 프롬프트 자동 개선]` 블록 추가.
+  - **AI 개선 요청서** `#revModal`(수정 요청 0건이어도 방향 안 맞음만 있으면 열림): 공통·제미나이·뮤즈·피클·JSON 탭 모두 `## 방향 안 맞음 피드백 → 프롬프트 자동 개선 (12개 사유 집계)` 섹션(표본·선택률·가드레일 / 12개 사유 빈도 / AVOID / DO / 자동 생성 프롬프트 블록 / 방향 안 맞음 항목) 포함. JSON은 `schema:2` + `reasonVocab[12]` + `mismatchSummary{counts[12], top, guardrail, avoid[], do[], promptBlock}` + `mismatchRequests[]`; `requests[].feedback`에 `reasons[]`·`memo` 추가, v2 프롬프트에 그 배지의 사유 DO 문장(`Also fix the flagged direction-mismatch issues …`) 반영.
+  - 평가 JSON 내보내기에 `reasons12`(12개 사유 카운트)·`reasonVocab`·`mismatchGuard` 포함.
+- 검증 스크립트: `test_ktb_mismatch12.py` (로컬 PC 1440×900 · 레거시 호환 · 표본 충분 · 모바일 390×844 · 라이브 모드 `live`).
 
 ## 데이터·파일
 
