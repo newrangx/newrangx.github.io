@@ -734,7 +734,7 @@ body.ovon .shot .gline{display:block}
 <main class="wrap">
 
   <nav class="tabs" role="tablist" aria-label="화면 전환">
-    <button type="button" role="tab" data-tab="gallery" class="on" aria-selected="true">갤러리 <span class="tn" id="tabCount">126</span></button>
+    <button type="button" role="tab" data-tab="gallery" class="on" aria-selected="true">갤러리 <span class="tn" id="tabCount">140</span></button>
     <button type="button" role="tab" data-tab="algo" aria-selected="false">알고리즘 · 프롬프트</button>
     <button type="button" role="tab" data-tab="guide" aria-selected="false">프롬프트 비교 가이드</button>
   </nav>
@@ -826,6 +826,10 @@ body.ovon .shot .gline{display:block}
       <div class="team" id="teamList"></div>
       <div class="resp" aria-label="AI 팀 응답 결과">
         <div class="rrow"><span class="who"><span class="av">지</span><span>지과장<small>12-27 응답</small></span></span>
+          <div class="rb"><b>실사 35mm 필름 10장 r1 (밤 한옥 골목·항구 부두·한옥 평상·흑백 철교·상점 유리창·한옥 골목길·지하차도 터널·한옥 석등·여성 뒷모습·흑백 방파제)</b> — <code>지과장_실사30_r1_01~10.png</code> (832×1248 · 2:3 PNG · 22:19Z 최신 배치 A). ✦ 워터마크 10/10 국소 재터치 제거 → 720×1080 WebP, <b>bg_127~136</b>. 같은 이름 배치 B(22:12Z)는 같은 10개 테마의 다른 변형 10장으로 판별돼 미반영(드라이브 보존).</div></div>
+        <div class="rrow"><span class="who"><span class="av">뮤</span><span>뮤대리<small>12-27 응답</small></span></span>
+          <div class="rb"><b>실사 4장 r1 (밤 안개 들판 가로등·노을 진 폐철도 여성·강가 낚시 남성·마을 길 두 친구)</b> — <code>뮤대리_실사4_r1_01~04.webp</code> (1280×1920 · 워터마크 없음) → 720×1080 WebP, <b>bg_137~140</b>. 목록 md 기준.</div></div>
+        <div class="rrow"><span class="who"><span class="av">지</span><span>지과장<small>12-27 응답</small></span></span>
           <div class="rb"><b>실사 35mm 필름 30장 v2</b> — <code>지과장_실사30_v2_01~30.png</code> (01~10 1664×2496 · 11~30 832×1248 · 2:3 PNG). ✦ 워터마크 30/30 국소 재터치 제거 → 720×1080 WebP, <b>bg_93~122</b>. 인물 다양성·가드레일 프롬프트 v2 기준.</div></div>
         <div class="rrow"><span class="who"><span class="av">뮤</span><span>뮤대리<small>12-27 응답</small></span></span>
           <div class="rb"><b>실사 v2 4장 (돌터널·비 갠 강변·햇빛 논길·노을 부두)</b> — <code>뮤대리_2026-12-26_글반장배경_실사v2_01~04.webp</code> (1280×1920 · 워터마크 없음) → 720×1080 WebP, <b>bg_123~126</b>. 프롬프트 개선안(가드레일) 반영.</div></div>
@@ -853,7 +857,7 @@ body.ovon .shot .gline{display:block}
       <div id="noteList" class="note-list"></div>
     </section>
 
-    <p class="foot-note">글반장 배경 이미지 v7 · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (126장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
+    <p class="foot-note">글반장 배경 이미지 v8 · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (140장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
   </section>
 
   <!-- ══════════ 알고리즘 · 프롬프트 탭 ══════════ -->
@@ -893,7 +897,7 @@ body.ovon .shot .gline{display:block}
       <button type="button" id="exportFb" class="btn">평가 JSON 내보내기</button>
       <button type="button" id="resetFb" class="btn">평가 초기화</button>
     </div>
-    <p class="note">평가는 <code>localStorage</code>에 즉시 저장되고 Supabase <code>dashboard_state</code> (<code>app='banjang_bg'</code>, <code>key='feedback_v1'</code>)로 PC·폰이 합쳐집니다. 확인 완료는 평가와 독립된 토글입니다. 기존 <code>skip</code> 기록은 읽을 때 <code>hide</code>(숨기기)로 자동 통합됩니다. 평가 0건일 때는 원본 10년 아카이브 DNA 가중치와 <b>신규 실사 77장 1:1:1 균형</b>·<b>인물 다양성 필수</b> 기준으로 시작합니다.</p>
+    <p class="note">평가는 <code>localStorage</code>에 즉시 저장되고 Supabase <code>dashboard_state</code> (<code>app='banjang_bg'</code>, <code>key='feedback_v1'</code>)로 PC·폰이 합쳐집니다. 확인 완료는 평가와 독립된 토글입니다. 기존 <code>skip</code> 기록은 읽을 때 <code>hide</code>(숨기기)로 자동 통합됩니다. 평가 0건일 때는 원본 10년 아카이브 DNA 가중치와 <b>신규 실사 91장 1:1:1 균형</b>·<b>인물 다양성 필수</b> 기준으로 시작합니다.</p>
   </section>
 
   <!-- ══════════ 프롬프트 비교 가이드 탭 ══════════ -->
@@ -1185,7 +1189,7 @@ body.ovon .shot .gline{display:block}
       <div class="modal-head">
         <h3 id="mTitle"></h3>
         <div class="mhead-r">
-          <span id="mCount" class="mcount" aria-live="polite" aria-label="현재 위치">1 / 126</span>
+          <span id="mCount" class="mcount" aria-live="polite" aria-label="현재 위치">1 / 140</span>
           <button type="button" id="mClose" class="icon-btn" aria-label="닫기">✕</button>
         </div>
       </div>
@@ -1331,14 +1335,14 @@ var PILLAR_SHORT = {
   '1_dusk_silhouette':'황혼·실루엣', '2_dark_interior':'어둠·야경', '3_nature_journey':'자연·여정',
   '4_bw_drama':'흑백 드라마', '5_object_metaphor':'오브제 은유', '6_illustration':'일러스트'
 };
-var BATCH_SHORT = { photo30_v2:'실사30 v2', muse_photo4_v2:'실사 v2', photo30:'실사대량', photo9:'실사판', muse_photo4:'뮤대리 실사', round5:'5차 DNA', round4:'4차 미니멀', round3:'3차', legacy:'기존 1~2차' };
+var BATCH_SHORT = { photo30_r1:'실사30 r1', muse_photo4_r1:'실사4 r1', photo30_v2:'실사30 v2', muse_photo4_v2:'실사 v2', photo30:'실사대량', photo9:'실사판', muse_photo4:'뮤대리 실사', round5:'5차 DNA', round4:'4차 미니멀', round3:'3차', legacy:'기존 1~2차' };
 var AXES = [
   { key:'tone_bucket', label:'밝기', weight:18, vals:['dark_lowkey','midtone','bright_clean'], names:{dark_lowkey:'다크·저조도', midtone:'중간톤', bright_clean:'밝음'} },
   { key:'color_temp', label:'색온도', weight:8, vals:['warm','neutral_bw','cool'], names:{warm:'웜', neutral_bw:'뉴트럴·흑백', cool:'쿨'} },
   { key:'has_human_silhouette', label:'인물 실루엣', weight:12, vals:['true','false'], names:{'true':'인물 있음', 'false':'인물 없음'} },
   { key:'is_photo', label:'실사/일러스트', weight:20, vals:['true','false'], names:{'true':'실사', 'false':'일러스트'} },
   { key:'story_pillar', label:'6대 기둥', weight:10, vals:['1_dusk_silhouette','2_dark_interior','3_nature_journey','4_bw_drama','5_object_metaphor','6_illustration'], names:PILLAR_SHORT },
-  { key:'batch', label:'배치·AI', weight:6, vals:['photo30_v2','muse_photo4_v2','photo30','photo9','muse_photo4','round5','round4','round3','legacy'], names:BATCH_SHORT }
+  { key:'batch', label:'배치·AI', weight:6, vals:['photo30_r1','muse_photo4_r1','photo30_v2','muse_photo4_v2','photo30','photo9','muse_photo4','round5','round4','round3','legacy'], names:BATCH_SHORT }
 ];
 var PRIOR = {
   tone_bucket: { dark_lowkey:0.30, midtone:0.20, bright_clean:0.05 },
@@ -1346,7 +1350,7 @@ var PRIOR = {
   has_human_silhouette: { 'true':0.25, 'false':-0.10 },
   is_photo: { 'true':0.50, 'false':-0.50 },
   story_pillar: { '1_dusk_silhouette':0.20, '2_dark_interior':0.15, '3_nature_journey':0.20, '4_bw_drama':0.10, '5_object_metaphor':0.08, '6_illustration':-0.30 },
-  batch: { photo30_v2:0.15, muse_photo4_v2:0.10, photo30:0.15, photo9:0.12, muse_photo4:0.10, round5:0.02, round4:-0.10, round3:-0.15, legacy:-0.05 }
+  batch: { photo30_r1:0.15, muse_photo4_r1:0.10, photo30_v2:0.15, muse_photo4_v2:0.10, photo30:0.15, photo9:0.12, muse_photo4:0.10, round5:0.02, round4:-0.10, round3:-0.15, legacy:-0.05 }
 };
 /* ── v7: 인물 다양성 필수 규칙 (2026-12-27 한성 님 지시 — 지과장·뮤대리·피클 공통) ── */
 var PEOPLE_RULE = {
@@ -1379,6 +1383,8 @@ function avoidTextOfLabel(label){
 }
 
 var TEAM_DEFAULT = [
+  {id:'ji-p30r1', who:'지과장', role:'제미나이 Pro · newrangx', av:'지', title:'실사 35mm 필름 10장 r1 (밤 한옥 골목·항구·평상·흑백 철교·상점 유리창·터널·석등·뒷모습) — 반영 완료', file:'지과장_실사30_r1_01~10.png (22:19Z 최신 배치 A)', link:DRIVE_FOLDER, linkLabel:'20 AI 에이전트 > 글반장_배경이미지', status:'반영 완료', reflected:'반영 완료', memo:'2026-12-27 · 832×1248 · ✦ 워터마크 10/10 국소 재터치 제거 · 720×1080 WebP 반영 · batch=photo30_r1 · 같은 이름 배치 B(22:12Z)는 별개 변형 10장 — 미반영(드라이브 보존)'},
+  {id:'mu-photo4r1', who:'뮤대리', role:'새 뮤즈 · newrx', av:'뮤', title:'실사 4장 r1 (밤 안개 들판 가로등·노을 폐철도 여성·강가 낚시 남성·마을 길 두 친구) — 반영 완료', file:'뮤대리_실사4_r1_01~04.webp + 목록 md', link:DRIVE_FOLDER, linkLabel:'20 AI 에이전트 > 글반장_배경이미지', status:'반영 완료', reflected:'반영 완료', memo:'1280×1920 · 워터마크 없음 · batch=muse_photo4_r1'},
   {id:'pk-bg2', who:'피클', role:'본진·배포', av:'P', title:'2차 오리지널 12장 · 1080×1620 JPG · 드라이브 누적 · 태그·검색 갤러리', file:'피클_2차_11~22_*.jpg (12장)', link:DRIVE_FOLDER, linkLabel:'20 AI 에이전트 > 글반장_배경이미지', status:'반영 완료', reflected:'반영 완료', memo:'2026-12-25 · 스톡 키워드만 참고한 오리지널 · 상단 35% 저복잡 여백'},
   {id:'ji-p30v2', who:'지과장', role:'제미나이 Pro · newrangx', av:'지', title:'실사 35mm 필름 30장 v2 (다크·중간·밝음 1:1:1) — 반영 완료', file:'지과장_실사30_v2_01~30.png · 목록 Doc', link:DRIVE_FOLDER, linkLabel:'20 AI 에이전트 > 글반장_배경이미지', status:'반영 완료', reflected:'반영 완료', memo:'2026-12-27 · 01~10 1664×2496 · 11~30 832×1248 · ✦ 워터마크 30/30 국소 재터치 제거 · 720×1080 WebP 반영 · batch=photo30_v2 · #01은 bg30 유사무드 메모'},
   {id:'mu-photo4v2', who:'뮤대리', role:'새 뮤즈 · newrx', av:'뮤', title:'실사 v2 4장 (돌터널·비 갠 강변·햇빛 논길·노을 부두) — 반영 완료', file:'뮤대리_2026-12-26_글반장배경_실사v2_01~04.webp + 목록 md', link:DRIVE_FOLDER, linkLabel:'20 AI 에이전트 > 글반장_배경이미지', status:'반영 완료', reflected:'반영 완료', memo:'1280×1920 · 워터마크 없음 · batch=muse_photo4_v2'},
@@ -3526,7 +3532,7 @@ window.addEventListener('resize', setTopH);
 
 /* 밸런스 랭크: 배치 순서대로 톤 버킷(dark→mid→bright)을 1:1:1로 인터리브 */
 function buildBalancedRank(){
-  var order = ['photo30_v2','muse_photo4_v2','photo30','photo9','muse_photo4','round5','round4','round3','legacy'];
+  var order = ['photo30_r1','muse_photo4_r1','photo30_v2','muse_photo4_v2','photo30','photo9','muse_photo4','round5','round4','round3','legacy'];
   var toneOrder = ['dark_lowkey','midtone','bright_clean'];
   var seq = [];
   order.forEach(function(b){
@@ -3553,7 +3559,7 @@ function boot(){
     GROUP_LABEL = data.groupLabels || {};
     BATCHES = data.batches || [];
     PILLARS = data.pillars || [];
-    NEW_PHOTO_BATCHES = data.newPhotoBatches || ['photo30_v2','muse_photo4_v2','photo30','photo9','muse_photo4'];
+    NEW_PHOTO_BATCHES = data.newPhotoBatches || ['photo30_r1','muse_photo4_r1','photo30_v2','muse_photo4_v2','photo30','photo9','muse_photo4'];
     ITEMS = (data.images || []).slice();
     ITEMS.forEach(function(it){
       it._tags = flattenTags(it);

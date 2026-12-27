@@ -47,6 +47,16 @@
  },
  "batches": [
   {
+   "key": "photo30_r1",
+   "label": "실사30 r1",
+   "round": "실사30 r1"
+  },
+  {
+   "key": "muse_photo4_r1",
+   "label": "실사4 r1",
+   "round": "실사4 r1"
+  },
+  {
    "key": "photo30_v2",
    "label": "실사30 v2",
    "round": "실사30 v2"
@@ -93,6 +103,8 @@
   }
  ],
  "newPhotoBatches": [
+  "photo30_r1",
+  "muse_photo4_r1",
   "photo30_v2",
   "muse_photo4_v2",
   "photo30",
@@ -7884,6 +7896,875 @@
    "measured_top35_std": 23.7,
    "rb_diff": 43.2,
    "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg127",
+   "no": 127,
+   "ai": "지과장",
+   "round": "실사30 r1",
+   "batch": "photo30_r1",
+   "group": "city",
+   "title": "밤 한옥 돌담 골목과 가로등",
+   "desc": "깊은 밤, 젖은 돌길이 이어지는 한옥 마을 돌담 골목과 가로등 불빛. 상단은 짙은 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "저채도",
+     "뉴트럴"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "골목",
+     "한옥"
+    ],
+    "subject": [
+     "돌담",
+     "가로등",
+     "기와",
+     "돌길"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_127.webp",
+   "file": "지과장_실사30_r1_01.png",
+   "driveId": "1BwwjXc_swTrTmiydcSKkxk86rfkmuccc",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 r1 목록 문서 없음)",
+   "topHex": "#151515",
+   "textColor": "light",
+   "std": 7.3,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0395,
+   "measured_top35_hex": "#151515",
+   "measured_top35_lum": 0.008,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 18.12,
+   "measured_sat_p90": 0.097,
+   "measured_top35_std": 7.3,
+   "rb_diff": 0.8,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg128",
+   "no": 128,
+   "ai": "지과장",
+   "round": "실사30 r1",
+   "batch": "photo30_r1",
+   "group": "season",
+   "title": "밤 항구 컨테이너 부두와 붉은 등대",
+   "desc": "깊은 밤, 컨테이너가 쌓인 조용한 항구 부두와 붉은 등대 불빛이 어두운 바다에 어린다. 상단은 짙은 남색 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "부두",
+     "바다"
+    ],
+    "subject": [
+     "등대",
+     "불빛",
+     "물결",
+     "밤하늘"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_128.webp",
+   "file": "지과장_실사30_r1_02.png",
+   "driveId": "1j0bzgJRKeu7QR-1g61E1lcA2bkJ_DItC",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 r1 목록 문서 없음)",
+   "topHex": "#0F121C",
+   "textColor": "light",
+   "std": 10.8,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0082,
+   "measured_top35_hex": "#0F121C",
+   "measured_top35_lum": 0.0073,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 18.33,
+   "measured_sat_p90": 0.545,
+   "measured_top35_std": 10.8,
+   "rb_diff": -6.8,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg129",
+   "no": 129,
+   "ai": "지과장",
+   "round": "실사30 r1",
+   "batch": "photo30_r1",
+   "group": "city",
+   "title": "밤 한옥 마당의 빈 평상과 가로등",
+   "desc": "깊은 밤, 오래된 한옥집 마당의 빈 나무 평상과 따뜻한 가로등 불빛. 상단은 어두운 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "포근한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "한옥",
+     "마을"
+    ],
+    "subject": [
+     "평상",
+     "가로등",
+     "기와",
+     "기와집"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_129.webp",
+   "file": "지과장_실사30_r1_03.png",
+   "driveId": "1o-GGTg3EaOd6B6L8s2pD0n0QmDo1JHvQ",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 r1 목록 문서 없음)",
+   "topHex": "#141D1F",
+   "textColor": "light",
+   "std": 10.7,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0441,
+   "measured_top35_hex": "#141D1F",
+   "measured_top35_lum": 0.0123,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 16.85,
+   "measured_sat_p90": 0.647,
+   "measured_top35_std": 10.7,
+   "rb_diff": 12.7,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg130",
+   "no": 130,
+   "ai": "지과장",
+   "round": "실사30 r1",
+   "batch": "photo30_r1",
+   "group": "city",
+   "title": "안개 낀 강 위 철골 트러스 다리 (흑백)",
+   "desc": "짙은 안개가 내려앉은 강 위로 오래된 철골 트러스 다리가 길게 걸쳐 있다. 흑백 필름. 상단은 무채색 안개 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "흑백"
+    ],
+    "time": [
+     "새벽"
+    ],
+    "place": [
+     "다리",
+     "강가"
+    ],
+    "subject": [
+     "다리",
+     "안개",
+     "물결"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_130.webp",
+   "file": "지과장_실사30_r1_04.png",
+   "driveId": "17kSddvKFRLxOQZMePP_bgG4erl9b1Z0-",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 r1 목록 문서 없음)",
+   "topHex": "#2F2F2F",
+   "textColor": "light",
+   "std": 18.8,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "4_bw_drama",
+   "measured_full_lum": 0.0684,
+   "measured_top35_hex": "#2F2F2F",
+   "measured_top35_lum": 0.0327,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 12.7,
+   "measured_sat_p90": 0.022,
+   "measured_top35_std": 18.8,
+   "rb_diff": 0.2,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg131",
+   "no": 131,
+   "ai": "지과장",
+   "round": "실사30 r1",
+   "batch": "photo30_r1",
+   "group": "window",
+   "title": "밤 오래된 상점의 불 켜진 유리창과 빈 의자",
+   "desc": "깊은 밤, 오래된 벽돌 상가의 불 켜진 유리창과 문가에 놓인 빈 의자. 상단은 어두운 밤하늘과 벽면 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "포근한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "골목",
+     "실내"
+    ],
+    "subject": [
+     "창문",
+     "의자",
+     "불빛"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_131.webp",
+   "file": "지과장_실사30_r1_05.png",
+   "driveId": "1YQ4Y8BD1DSaBfmb8gqFDpkAA1mx937mf",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 r1 목록 문서 없음)",
+   "topHex": "#070A0B",
+   "textColor": "light",
+   "std": 3.3,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.0588,
+   "measured_top35_hex": "#070A0B",
+   "measured_top35_lum": 0.003,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 19.8,
+   "measured_sat_p90": 0.7,
+   "measured_top35_std": 3.3,
+   "rb_diff": 19.4,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg132",
+   "no": 132,
+   "ai": "지과장",
+   "round": "실사30 r1",
+   "batch": "photo30_r1",
+   "group": "city",
+   "title": "밤 한옥 주택가의 빈 골목길",
+   "desc": "깊은 밤, 기와집과 벽돌 담장이 이어지는 한옥 주택가의 조용한 골목길. 상단은 짙은 남색 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "골목",
+     "한옥"
+    ],
+    "subject": [
+     "골목",
+     "가로등",
+     "담장",
+     "기와"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_132.webp",
+   "file": "지과장_실사30_r1_06.png",
+   "driveId": "1f7Q-UGzQNz3yutFaBYrokJmHLTMZhh4n",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 r1 목록 문서 없음)",
+   "topHex": "#0E1925",
+   "textColor": "light",
+   "std": 8.4,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0276,
+   "measured_top35_hex": "#0E1925",
+   "measured_top35_lum": 0.0101,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 17.47,
+   "measured_sat_p90": 0.699,
+   "measured_top35_std": 8.4,
+   "rb_diff": 1.3,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg133",
+   "no": 133,
+   "ai": "지과장",
+   "round": "실사30 r1",
+   "batch": "photo30_r1",
+   "group": "city",
+   "title": "밤 지하차도 터널의 주황빛 벽등",
+   "desc": "깊은 밤, 콘크리트 지하차도 터널 벽을 따라 주황빛 벽등이 켜진 빈 도로. 상단은 어두운 구조물 그림자 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "터널",
+     "도시"
+    ],
+    "subject": [
+     "터널",
+     "불빛",
+     "램프",
+     "그림자"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_133.webp",
+   "file": "지과장_실사30_r1_07.png",
+   "driveId": "1AeCQJe7D_BDoRzLLmGJQaePYtTU0JKlV",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 r1 목록 문서 없음)",
+   "topHex": "#060605",
+   "textColor": "light",
+   "std": 1.9,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0178,
+   "measured_top35_hex": "#060605",
+   "measured_top35_lum": 0.0017,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 20.3,
+   "measured_sat_p90": 0.845,
+   "measured_top35_std": 1.9,
+   "rb_diff": 23.2,
+   "color_temp": "warm",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg134",
+   "no": 134,
+   "ai": "지과장",
+   "round": "실사30 r1",
+   "batch": "photo30_r1",
+   "group": "city",
+   "title": "밤 한옥 마당의 불 켜진 석등",
+   "desc": "깊은 밤, 고요한 한옥 마당에 불을 밝힌 석등과 기와집, 짙은 하늘에 별이 드문드문 보인다. 상단은 남색 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "사색적인"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "한옥",
+     "정원"
+    ],
+    "subject": [
+     "석등",
+     "기와",
+     "별",
+     "밤하늘"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_134.webp",
+   "file": "지과장_실사30_r1_08.png",
+   "driveId": "1kFqE7ap3XHQ5adK3EgHrvN0snTMcfS2q",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 r1 목록 문서 없음)",
+   "topHex": "#101820",
+   "textColor": "light",
+   "std": 5.5,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0122,
+   "measured_top35_hex": "#101820",
+   "measured_top35_lum": 0.009,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 17.81,
+   "measured_sat_p90": 0.667,
+   "measured_top35_std": 5.5,
+   "rb_diff": 0.4,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg135",
+   "no": 135,
+   "ai": "지과장",
+   "round": "실사30 r1",
+   "batch": "photo30_r1",
+   "group": "city",
+   "title": "밤 한옥 골목을 걷는 여성 뒷모습",
+   "desc": "깊은 밤, 한옥과 벽돌 담장이 이어진 골목을 머리를 묶은 검은 옷 여성의 뒷모습이 걷는다. 상단은 짙은 남색 밤하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "사색적인"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "골목",
+     "한옥"
+    ],
+    "subject": [
+     "뒷모습",
+     "여성",
+     "가로등",
+     "담장"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_135.webp",
+   "file": "지과장_실사30_r1_09.png",
+   "driveId": "10eRjw3OXSqFonOZGFBcthJRU_WEaJOME",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 r1 목록 문서 없음)",
+   "topHex": "#181F26",
+   "textColor": "light",
+   "std": 14.2,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0362,
+   "measured_top35_hex": "#181F26",
+   "measured_top35_lum": 0.016,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 15.91,
+   "measured_sat_p90": 0.581,
+   "measured_top35_std": 14.2,
+   "rb_diff": 9.3,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey",
+   "note": "ℹ #94(비 오는 밤 골목과 우산 뒷모습)와 닮은 밤 골목·뒷모습 무드 — 다른 장면(맑은 밤·한옥 담장)",
+   "similarTo": "bg94"
+  },
+  {
+   "id": "bg136",
+   "no": 136,
+   "ai": "지과장",
+   "round": "실사30 r1",
+   "batch": "photo30_r1",
+   "group": "people",
+   "title": "흑백 밤 방파제의 코트 입은 남성 뒷모습",
+   "desc": "흑백 필름. 안개 낀 밤, 긴 코트 차림의 백발 남성이 방파제 위에서 어두운 바다를 바라보는 뒷모습. 상단은 고요한 안개 하늘 여백.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "흑백"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "방파제",
+     "바다"
+    ],
+    "subject": [
+     "뒷모습",
+     "남성",
+     "코트",
+     "안개"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_136.webp",
+   "file": "지과장_실사30_r1_10.png",
+   "driveId": "1Xwr3aA2vqPnSsELxzNPn26qptrn67zRP",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 r1 목록 문서 없음)",
+   "topHex": "#262626",
+   "textColor": "light",
+   "std": 15.1,
+   "added": "2026-12-27",
+   "size": "832×1248",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "4_bw_drama",
+   "measured_full_lum": 0.0422,
+   "measured_top35_hex": "#262626",
+   "measured_top35_lum": 0.0223,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 14.52,
+   "measured_sat_p90": 0.043,
+   "measured_top35_std": 15.1,
+   "rb_diff": 0.2,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg137",
+   "no": 137,
+   "ai": "뮤대리",
+   "round": "실사4 r1",
+   "batch": "muse_photo4_r1",
+   "group": "nature",
+   "title": "밤 안개 들판 가로등",
+   "desc": "밤 안개 낀 들판에 외딴 가로등 하나가 서 있다. 상단은 어두운 안개로 비워 문장이 선명하게 읽힌다.",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "저채도",
+     "쿨톤"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "들판"
+    ],
+    "subject": [
+     "가로등",
+     "안개",
+     "자작나무"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_137.webp",
+   "file": "뮤대리_실사4_r1_01.webp",
+   "driveId": "1WWDvkin0ncgEBLj2tr6Uy4laSYMLCTtH",
+   "prompt": "(원문 프롬프트 미제공 — 뮤대리 r1 목록 md에 장면 설명만 있음)",
+   "topHex": "#0D1114",
+   "textColor": "light",
+   "std": 3.1,
+   "added": "2026-12-27",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0184,
+   "measured_top35_hex": "#0D1114",
+   "measured_top35_lum": 0.0055,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 18.91,
+   "measured_sat_p90": 0.5,
+   "measured_top35_std": 3.1,
+   "rb_diff": 0.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg138",
+   "no": 138,
+   "ai": "뮤대리",
+   "round": "실사4 r1",
+   "batch": "muse_photo4_r1",
+   "group": "season",
+   "title": "노을 진 폐철도를 걷는 여성 뒷모습",
+   "desc": "노을 지는 폐철도 선로 옆을 가벼운 코트의 여성이 걷는다. 상단은 따뜻한 하늘 그라데이션이다.",
+   "tags": {
+    "mood": [
+     "서정적인",
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "웜톤",
+     "저채도"
+    ],
+    "time": [
+     "해질녘"
+    ],
+    "place": [
+     "기찻길"
+    ],
+    "subject": [
+     "뒷모습",
+     "여성",
+     "기찻길",
+     "노을"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "역광"
+    ]
+   },
+   "img": "img/bg_138.webp",
+   "file": "뮤대리_실사4_r1_02.webp",
+   "driveId": "1TjUm0UGgDdwtPl8VOh_At0Bg3tmS74-g",
+   "prompt": "(원문 프롬프트 미제공 — 뮤대리 r1 목록 md에 장면 설명만 있음)",
+   "topHex": "#A295A4",
+   "textColor": "dark",
+   "std": 22.0,
+   "added": "2026-12-27",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.2462,
+   "measured_top35_hex": "#A295A4",
+   "measured_top35_lum": 0.3322,
+   "textHex": "#111111",
+   "wcag_contrast": 6.87,
+   "measured_sat_p90": 0.53,
+   "measured_top35_std": 22.0,
+   "rb_diff": 24.0,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg139",
+   "no": 139,
+   "ai": "뮤대리",
+   "round": "실사4 r1",
+   "batch": "muse_photo4_r1",
+   "group": "nature",
+   "title": "강가에서 낚시하는 남성 뒷모습",
+   "desc": "맑은 오전 작은 강가에 낚싯대를 드리운 남성의 뒷모습이다. 상단은 맑은 하늘로 문장 여백을 확보한다.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "고요한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "강가"
+    ],
+    "subject": [
+     "뒷모습",
+     "남성",
+     "낚싯대",
+     "물결"
+    ],
+    "season": [
+     "여름"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_139.webp",
+   "file": "뮤대리_실사4_r1_03.webp",
+   "driveId": "1s98fyulPSZzk-AI1WmZmclGoSC-yI7vg",
+   "prompt": "(원문 프롬프트 미제공 — 뮤대리 r1 목록 md에 장면 설명만 있음)",
+   "topHex": "#ABC7DB",
+   "textColor": "dark",
+   "std": 33.8,
+   "added": "2026-12-27",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.3386,
+   "measured_top35_hex": "#ABC7DB",
+   "measured_top35_lum": 0.5653,
+   "textHex": "#111111",
+   "wcag_contrast": 11.07,
+   "measured_sat_p90": 0.509,
+   "measured_top35_std": 33.8,
+   "rb_diff": -9.4,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg140",
+   "no": 140,
+   "ai": "뮤대리",
+   "round": "실사4 r1",
+   "batch": "muse_photo4_r1",
+   "group": "people",
+   "title": "봄 마을 길을 걷는 두 친구 뒷모습",
+   "desc": "봄 오후 한적한 마을 길을 두 친구가 나란히 걷는다. 상단은 부드러운 파란 하늘이다.",
+   "tags": {
+    "mood": [
+     "편안한",
+     "따뜻한"
+    ],
+    "color": [
+     "쿨톤",
+     "저채도"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "마을"
+    ],
+    "subject": [
+     "뒷모습",
+     "친구",
+     "벚꽃",
+     "여성"
+    ],
+    "season": [
+     "봄"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_140.webp",
+   "file": "뮤대리_실사4_r1_04.webp",
+   "driveId": "19ULPlGjRkiatmkLOw7-Cdz273NsgXVs0",
+   "prompt": "(원문 프롬프트 미제공 — 뮤대리 r1 목록 md에 장면 설명만 있음)",
+   "topHex": "#8EAFC9",
+   "textColor": "dark",
+   "std": 20.5,
+   "added": "2026-12-27",
+   "size": "1280×1920",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.2973,
+   "measured_top35_hex": "#8EAFC9",
+   "measured_top35_lum": 0.4132,
+   "textHex": "#111111",
+   "wcag_contrast": 8.33,
+   "measured_sat_p90": 0.5,
+   "measured_top35_std": 20.5,
+   "rb_diff": -2.6,
+   "color_temp": "neutral_bw",
    "tone_bucket": "midtone"
   }
  ],
