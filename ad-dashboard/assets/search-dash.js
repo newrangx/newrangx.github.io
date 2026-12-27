@@ -357,13 +357,19 @@
       return b[0] !== head[0] && (b[1] > 0 || b[0] === '일시정지' || b[0] === '종료');
     }) : [];
     var subHtml = subItems.map(function (b) { return '<span class="ks">' + esc(b[0]) + ' ' + b[1] + '</span>'; }).join(' · ');
-    var bal = num(state.settings.balance);
+    var liveBal = (live && typeof live.bizmoney === 'number') ? live.bizmoney : null;
+    var bal = liveBal !== null ? liveBal : num(state.settings.balance);
     var spent = c.cost;
     var balAfter = bal - spent;
     var note = state.settings.balanceNote || '';
-    var balSub = spent > 0
-      ? ('충전 ' + won(bal) + ' − 지출 ' + won(spent))
-      : (note || '✎를 눌러 직접 수정');
+    var balSub;
+    if (liveBal !== null) {
+      balSub = '네이버 API 비즈머니 · ' + (live.syncedAtKst || '동기화') + ' 기준';
+    } else {
+      balSub = spent > 0
+        ? ('충전 ' + won(bal) + ' − 지출 ' + won(spent))
+        : (note || '✎를 눌러 직접 수정');
+    }
 
     var cap = capValue();
     var auto = state.settings.monthlyCap === null || state.settings.monthlyCap === undefined;
@@ -385,8 +391,8 @@
       +   '<span class="k-sub">' + subHtml + '</span>'
       + '</div>'
       + '<div class="kpi">'
-      +   '<span class="k-label">보유 잔액 <button class="k-edit" type="button" data-act="settings" aria-label="잔액·예산 설정" title="잔액·예산 설정">✎</button></span>'
-      +   '<strong class="k-val">' + fmt(balAfter) + '<small>원</small></strong>'
+      +   '<span class="k-label">보유 잔액' + (liveBal !== null ? ' <span class="api-mini" title="네이버 검색광고 API 비즈머니 실시간 조회값">API</span>' : '') + ' <button class="k-edit" type="button" data-act="settings" aria-label="잔액·예산 설정" title="잔액·예산 설정">✎</button></span>'
+      +   '<strong class="k-val">' + fmt(liveBal !== null ? bal : balAfter) + '<small>원</small></strong>'
       +   '<span class="k-sub" title="' + esc(note) + '">' + esc(balSub) + '</span>'
       + '</div>'
       + '<div class="kpi">'
@@ -447,6 +453,24 @@
       var memoLine = cp.memo
         ? '<div class="camp-line"><span class="kl">메모</span><p>' + esc(cp.memo) + '</p></div>'
         : '';
+      var lc = liveCampaignFor(cp.name);
+      var apiLine = '';
+      if (lc) {
+        var lg = (live.adgroups || []).filter(function (g) { return g.campaignId === lc.id; });
+        var lk = (live.keywords || []).filter(function (k) { return k.campaignId === lc.id; });
+        var s7 = live.stats7d || {};
+        var statsTxt = s7.hasData
+          ? ('최근 7일 노출 ' + fmt(s7.impCnt) + ' · 클릭 ' + fmt(s7.clkCnt) + ' · 광고비 ' + won(s7.salesAmt))
+          : '최근 7일 데이터 수집 중 (노출 0건)';
+        apiLine = '<div class="camp-line camp-api"><span class="kl">API 실조회</span><p>'
+          + '<span class="live-tag">실시간</span> '
+          + esc(naverStatusText(lc.status)) + ' · 일 예산 ' + won(lc.dailyBudget)
+          + ' · 광고그룹 ' + fmt(lg.length) + (lg.length ? ' (' + esc(lg[0].name) + ' · 입찰 ' + won(lg[0].bidAmt) + ')' : '')
+          + ' · 키워드 ' + fmt(lk.length) + (lk.length ? ' (' + lk.map(function (k) { return esc(k.keyword); }).join(', ') + ')' : '')
+          + ' · ' + statsTxt
+          + ' · <span class="api-sync">' + esc(live.syncedAtKst || '') + '</span>'
+          + '</p></div>';
+      }
       return ''
         + '<article class="camp">'
         +   '<div class="camp-top">'
@@ -470,6 +494,7 @@
         +   adLine
         +   memoLine
         +   urlLine
+        +   apiLine
         + '</article>';
     }).join('');
   }
@@ -586,12 +611,177 @@
     el.innerHTML = out.join('');
   }
 
+  /* ---------- 네이버 검색광고 공식 API 실연동 (data/live_naver.json · 읽기 전용 GET 결과) ---------- */
+  var LIVE_URL = 'data/live_naver.json';
+  var live = null, liveState = 'load';
+  var NAVER_STATUS = { ELIGIBLE: '노출가능', PAUSED: '일시정지', DELETED: '삭제', BUDGET_EXHAUSTED: '예산소진', SUSPENDED: '중지' };
+  var INSPECT = { APPROVED: '승인', UNDER_REVIEW: '검토중', REJECTED: '반려', INSPECTING: '검수중' };
+
+  function naverStatusText(s) {
+    s = String(s || '');
+    if (!s) return '—';
+    return NAVER_STATUS[s] ? (s + ' ' + NAVER_STATUS[s]) : s;
+  }
+  function naverBadgeClass(s) {
+    if (s === 'ELIGIBLE') return 'st-pass';
+    if (s === 'PAUSED' || s === 'BUDGET_EXHAUSTED') return 'st-pause';
+    if (s === 'DELETED') return 'st-end';
+    return 'st-review';
+  }
+  function inspectText(s) { s = String(s || ''); if (!s) return ''; return INSPECT[s] || s; }
+  function flowName(t) {
+    if (t === 'WEB_SITE') return '파워링크(WEB_SITE)';
+    if (t === 'SHOPPING') return '쇼핑검색(SHOPPING)';
+    return String(t || '');
+  }
+  function pctStr(v) { var x = Number(v) || 0; return (Math.round(x * 100) / 100) + '%'; }
+  function shortId(id) { var s = String(id || ''); return s.length > 14 ? s.slice(0, 8) + '…' + s.slice(-6) : s; }
+  function liveCampaignFor(localName) {
+    if (!live || !Array.isArray(live.campaigns)) return null;
+    var key = function (s) { return String(s || '').replace(/\s+/g, '').toLowerCase(); };
+    var k = key(localName);
+    for (var i = 0; i < live.campaigns.length; i++) if (key(live.campaigns[i].name) === k) return live.campaigns[i];
+    return null;
+  }
+
+  function perfCard(title, since, until, st) {
+    st = st || {};
+    var rangeTxt = (since && until) ? (String(since).slice(5).replace('-', '.') + ' – ' + String(until).slice(5).replace('-', '.')) : '';
+    var has = !!st.hasData;
+    var body;
+    if (has) {
+      body = '<div class="perf-grid">'
+        + '<div><span>노출</span><b>' + fmt(st.impCnt) + '</b></div>'
+        + '<div><span>클릭</span><b>' + fmt(st.clkCnt) + '</b></div>'
+        + '<div><span>CTR</span><b>' + pctStr(st.ctr) + '</b></div>'
+        + '<div><span>CPC</span><b>' + won(st.cpc) + '</b></div>'
+        + '<div><span>광고비</span><b>' + won(st.salesAmt) + '</b></div>'
+        + '</div>';
+    } else {
+      body = '<div class="perf-empty">데이터 수집 중 (노출 0건)</div>'
+        + '<div class="perf-zero">노출 ' + fmt(st.impCnt) + ' · 클릭 ' + fmt(st.clkCnt) + ' · CTR ' + pctStr(st.ctr) + ' · CPC ' + won(st.cpc) + ' · 광고비 ' + won(st.salesAmt) + '</div>';
+    }
+    return '<div class="perf-card"><div class="perf-head"><span class="perf-t">' + esc(title) + '</span><span class="perf-range">' + esc(rangeTxt) + '</span></div>' + body + '</div>';
+  }
+
+  function renderLive() {
+    var bar = $id('liveBar'), body = $id('liveBody');
+    if (!bar || !body) return;
+    var refreshBtn = '<button class="btn ghost sm live-refresh" type="button" data-act="live-refresh" aria-label="네이버 API 데이터 새로고침">↻ 새로고침</button>';
+    if (liveState === 'load') {
+      bar.innerHTML = '<span class="live-badge wait" id="liveBadge"><i class="dot"></i><b>네이버 검색광고 API 실연동</b></span><span class="live-meta">API 조회 데이터 불러오는 중…</span>' + refreshBtn;
+      body.innerHTML = '';
+      return;
+    }
+    if (liveState !== 'ok' || !live) {
+      bar.innerHTML = '<span class="live-badge err" id="liveBadge"><i class="dot"></i><b>네이버 검색광고 API 실연동</b></span>'
+        + '<span class="live-meta">API 조회 데이터(live_naver.json)를 불러오지 못했습니다 — 아래 정적 기록은 그대로 사용할 수 있습니다.</span>' + refreshBtn;
+      body.innerHTML = '';
+      return;
+    }
+    var camps = live.campaigns || [], groups = live.adgroups || [], kws = live.keywords || [], ads = live.ads || [], exs = live.excludedKeywords || [], chans = live.channels || [];
+    var apiOk = !!(live.apiStatus && live.apiStatus.ok);
+    var mainCamp = camps[0] || null;
+    var biz = (typeof live.bizmoney === 'number') ? won(live.bizmoney) : '—';
+    bar.innerHTML = ''
+      + '<span class="live-badge' + (apiOk ? '' : ' off') + '" id="liveBadge"><i class="dot"></i><b>네이버 검색광고 API 실연동</b></span>'
+      + '<span class="live-meta">'
+      +   '<span>마지막 동기화 <b id="liveSynced">' + esc(live.syncedAtKst || '—') + '</b></span>'
+      +   '<span class="sep" aria-hidden="true">·</span>'
+      +   '<span>비즈머니 <b id="liveBiz">' + esc(biz) + '</b></span>'
+      +   '<span class="sep" aria-hidden="true">·</span>'
+      +   '<span>캠페인 상태 <b id="liveCampStatus">' + esc(mainCamp ? naverStatusText(mainCamp.status) : '캠페인 없음') + '</b></span>'
+      + '</span>'
+      + refreshBtn;
+
+    var h = '';
+    h += '<div class="lv-perf">'
+      + perfCard('최근 7일', (live.stats7d || {}).since, (live.stats7d || {}).until, live.stats7d)
+      + perfCard('최근 30일', (live.stats30d || {}).since, (live.stats30d || {}).until, live.stats30d)
+      + '</div>';
+
+    if (!camps.length) {
+      h += '<div class="empty">API에 등록된 캠페인이 없습니다.</div>';
+    }
+    camps.forEach(function (cp) {
+      var gs = groups.filter(function (g) { return g.campaignId === cp.id; });
+      var kwN = kws.filter(function (k) { return k.campaignId === cp.id; }).length;
+      h += '<div class="lv-camp">'
+        + '<div class="lv-h">'
+        +   '<span class="live-tag">API 실데이터</span>'
+        +   '<h3>' + esc(cp.name) + '</h3>'
+        +   '<span class="badge ' + naverBadgeClass(cp.status) + '">' + esc(naverStatusText(cp.status)) + '</span>'
+        +   '<span class="plat">' + esc(flowName(cp.type)) + '</span>'
+        +   '<span class="lv-id" title="' + esc(cp.id) + '">' + esc(shortId(cp.id)) + '</span>'
+        + '</div>'
+        + '<dl class="lv-stats">'
+        +   '<div><dt>일 예산</dt><dd>' + won(cp.dailyBudget) + '</dd></div>'
+        +   '<div><dt>캠페인 상태</dt><dd>' + esc(cp.status) + '</dd></div>'
+        +   '<div><dt>광고그룹</dt><dd>' + fmt(gs.length) + '개</dd></div>'
+        +   '<div><dt>키워드</dt><dd>' + fmt(kwN) + '개</dd></div>'
+        +   '<div><dt>누적 과금</dt><dd>' + won(cp.totalChargeCost) + '</dd></div>'
+        + '</dl>';
+      gs.forEach(function (g) {
+        var gk = kws.filter(function (k) { return k.adgroupId === g.id; });
+        var ge = exs.filter(function (e) { return e.adgroupId === g.id; });
+        var ga = ads.filter(function (a) { return a.adgroupId === g.id; });
+        var ch = null;
+        for (var i = 0; i < chans.length; i++) if (chans[i].name === g.channelName) { ch = chans[i]; break; }
+        h += '<div class="lv-group">'
+          + '<div class="lv-h2">'
+          +   '<strong>' + esc(g.name) + '</strong>'
+          +   '<span class="badge sm ' + naverBadgeClass(g.status) + '">' + esc(naverStatusText(g.status)) + '</span>'
+          +   '<span class="lv-gmeta">입찰가 <b>' + won(g.bidAmt) + '</b> · 일 예산 <b>' + won(g.dailyBudget) + '</b>'
+          +   (g.channelName ? ' · 비즈채널 <b>' + esc(g.channelName) + '</b>' : '')
+          +   (g.mediaSummary === 'all' ? ' · 매체 PC+모바일' : '') + '</span>'
+          + '</div>'
+          + '<div class="lv-line"><span class="kl">키워드</span><div class="lv-chips">'
+          +   (gk.length ? gk.map(function (k) {
+                return '<span class="chip kwchip"><b>' + esc(k.keyword) + '</b><span>입찰 ' + won(k.bidAmt) + '</span>'
+                  + '<span class="kwst ' + (k.inspectStatus === 'APPROVED' ? 'ok' : 'warn') + '">' + esc(inspectText(k.inspectStatus) || '-') + '</span>'
+                  + '<span class="kwst ' + (k.status === 'ELIGIBLE' ? 'ok' : 'warn') + '">' + esc(naverStatusText(k.status)) + '</span></span>';
+              }).join('') : '<span class="muted">등록 키워드 없음</span>')
+          + '</div></div>'
+          + '<div class="lv-line"><span class="kl">제외 검색어</span><div class="lv-chips">'
+          +   (ge.length ? ge.map(function (e) { return '<span class="chip exchip">' + esc(e.keyword) + '</span>'; }).join('') : '<span class="muted">없음</span>')
+          + '</div></div>'
+          + (ga.length ? ga.map(function (a) {
+              return '<div class="lv-line"><span class="kl">소재</span><p class="camp-copy"><strong class="copy-title">' + esc(a.headline) + '</strong><span class="copy-desc">' + esc(a.description) + '</span>'
+                + '<span class="lv-admeta">' + esc(inspectText(a.inspectStatus) || '-') + ' · ' + esc(naverStatusText(a.status))
+                + (ch ? ' · 비즈채널 ' + esc(ch.name) + ' (' + esc(ch.type) + ') · PC ' + esc(inspectText(ch.pcInspect) || '-') + ' · 모바일 ' + esc(inspectText(ch.mobileInspect) || '-') : '')
+                + '</span></p></div>';
+            }).join('') : '')
+          + '</div>';
+      });
+      h += '</div>';
+    });
+    h += '<p class="lv-foot">출처: 네이버 검색광고 공식 API(api.searchad.naver.com) 읽기 전용 GET 조회 결과 · 비즈머니 ' + esc(biz) + ' · 캠페인 상태 ' + esc(mainCamp ? naverStatusText(mainCamp.status) : '—') + ' · 계정 식별자(Customer ID)는 저장하지 않습니다.</p>';
+    body.innerHTML = h;
+  }
+
+  function loadLive(force) {
+    liveState = 'load'; renderLive();
+    var url = LIVE_URL + (force ? ('?t=' + Date.now()) : '');
+    fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) {
+      if (!data || typeof data !== 'object') throw new Error('bad json');
+      live = data; liveState = 'ok';
+      renderLive(); renderKpi(); renderCampaigns();
+    }).catch(function () {
+      live = null; liveState = 'fail';
+      renderLive(); renderKpi(); renderCampaigns();
+    });
+  }
+
   function renderAll() {
     renderKpi();
     renderCampaigns();
     renderRecSelect();
     renderRecords();
     renderChart();
+    renderLive();
   }
 
   /* ---------- 모달 ---------- */
@@ -737,7 +927,7 @@
       +   fieldHtml('sNote', '잔액 확인 메모', '<input type="text" id="sNote" maxlength="40" placeholder="2026-12-02 확인 기준" value="' + esc(s.balanceNote) + '">')
       + '</div>'
       + fieldHtml('sCap', '월 예산 상한 (원)', '<input type="number" id="sCap" inputmode="numeric" min="0" step="1000" placeholder="자동 (' + fmt(autoCap()) + '원)" value="' + esc(s.monthlyCap === null || s.monthlyCap === undefined ? '' : num(s.monthlyCap)) + '">')
-      + '<p class="sheet-note">비워 두면 자동 상한 — 캠페인 일 예산 합계 ' + won(autoCap() / 30) + ' × 30일 = ' + won(autoCap()) + '원.<br>네이버 검색광고 잔액·월 상한은 직접 넣어 두면 이번 달 광고비 비율이 바로 계산됩니다.</p>';
+      + '<p class="sheet-note">비워 두면 자동 상한 — 캠페인 일 예산 합계 ' + won(autoCap() / 30) + ' × 30일 = ' + won(autoCap()) + '원.<br>네이버 검색광고 잔액·월 상한은 직접 넣어 두면 이번 달 광고비 비율이 바로 계산됩니다.<br>네이버 API 실연동 데이터가 있으면 보유 잔액은 API 비즈머니 값이 우선 표시됩니다.</p>';
     var foot = '<button type="button" class="btn ghost" data-close="1">취소</button>'
       + '<button type="submit" class="btn primary">저장</button>';
     openModal('잔액 · 예산 설정', body, foot);
@@ -845,6 +1035,7 @@
     else if (act === 'camp-del') askDelCampaign(id);
     else if (act === 'rec-edit') startEditRec(id);
     else if (act === 'rec-del') askDelRecord(id);
+    else if (act === 'live-refresh') loadLive(true);
   });
 
   /* ---------- 초기화 ---------- */
@@ -883,4 +1074,5 @@
   saveLocal();
   renderAll();
   initSync();
+  loadLive(false);
 })();

@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "source": "api.searchad.naver.com",
+  "syncedAt": "2026-12-27T23:58:17+09:00",
+  "syncedAtKst": "2026-12-27 23:58 KST",
+  "bizmoney": 10000,
+  "budgetLock": false,
+  "refundLock": false,
+  "campaigns": [
+    {
+      "id": "cmp-a001-01-000000011520643",
+      "name": "뉴랑마켓_브랜드방어",
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "type": "WEB_SITE",
+      "deliveryMethod": "ACCELERATED",
+      "dailyBudget": 500,
+      "useDailyBudget": true,
+      "totalChargeCost": 0,
+      "userLock": false
+    }
+  ],
+  "adgroups": [
+    {
+      "id": "grp-a001-01-000000078420232",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "name": "뉴랑마켓",
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "bidAmt": 70,
+      "useDailyBudget": true,
+      "dailyBudget": 500,
+      "budgetLock": false,
+      "userLock": false,
+      "channelName": "뉴랑마켓",
+      "channelUrl": "https://smartstore.naver.com/badgeters",
+      "mediaSummary": "all"
+    }
+  ],
+  "keywords": [
+    {
+      "id": "nkw-a001-01-000009025297924",
+      "adgroupId": "grp-a001-01-000000078420232",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "뉴랑마켓",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    }
+  ],
+  "ads": [
+    {
+      "id": "nad-a001-01-000000645075438",
+      "adgroupId": "grp-a001-01-000000078420232",
+      "headline": "뉴랑마켓 공식 스토어",
+      "description": "미니 자석상장, 핀버튼, 커스텀 굿즈. 소량부터 단체 주문까지 뉴랑마켓",
+      "url": "https://smartstore.naver.com/badgeters",
+      "type": "TEXT_45",
+      "inspectStatus": "APPROVED",
+      "status": "ELIGIBLE",
+      "enable": true
+    }
+  ],
+  "excludedKeywords": [
+    {
+      "adgroupId": "grp-a001-01-000000078420232",
+      "keyword": "노랑마켓",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078420232",
+      "keyword": "노란마켓",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    }
+  ],
+  "channels": [
+    {
+      "name": "뉴랑마켓",
+      "type": "SITE",
+      "url": "https://smartstore.naver.com/badgeters",
+      "status": "ELIGIBLE",
+      "pcInspect": "APPROVED",
+      "mobileInspect": "APPROVED"
+    }
+  ],
+  "stats7d": {
+    "impCnt": 0,
+    "clkCnt": 0,
+    "salesAmt": 0,
+    "ctr": 0.0,
+    "cpc": 0,
+    "hasData": false,
+    "since": "2026-12-21",
+    "until": "2026-12-27"
+  },
+  "stats30d": {
+    "impCnt": 0,
+    "clkCnt": 0,
+    "salesAmt": 0,
+    "ctr": 0.0,
+    "cpc": 0,
+    "hasData": false,
+    "since": "2026-11-28",
+    "until": "2026-12-27"
+  },
+  "daily": [
+    {
+      "date": "2026-11-28",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-11-29",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-11-30",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-01",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-02",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-03",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-04",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-05",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-06",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-07",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-08",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-09",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-10",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-11",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-12",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-13",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-14",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-15",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-16",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-17",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-18",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-19",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-20",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-21",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-22",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-23",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-24",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-25",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-26",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-27",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    }
+  ],
+  "apiStatus": {
+    "bizmoney": 200,
+    "campaigns": 200,
+    "channels": 200,
+    "adgroups": 200,
+    "keywords": 200,
+    "ads": 200,
+    "excludedKeywords": 200,
+    "stats": 200,
+    "ok": true,
+    "core": {
+      "bizmoney": 200,
+      "campaigns": 200,
+      "adgroups": 200,
+      "keywords": 200,
+      "stats": 200
+    },
+    "optional": {
+      "ads": 200,
+      "excludedKeywords": 200,
+      "channels": 200
+    }
+  }
+}

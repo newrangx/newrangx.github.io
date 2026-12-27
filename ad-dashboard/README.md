@@ -13,3 +13,11 @@
 - 시드 v3: 옛 로컬 저장값은 1회만 이행 — 사용자가 수정하지 않은 옛 시드 항목(`updatedAt` 0)만 교체하고, 수정한 캠페인·기록은 그대로 둠 (v1→v2 12-24 실세팅값, v2→v3 12-25 승인 통과 반영)
 - 되돌리기: 삭제·수정 직후 토스트의 **되돌리기**(최근 1건)
 - 다크 모드: 헤더 달·해 아이콘 토글 (`ad-dashboard-theme`), 기본 라이트
+
+## 네이버 검색광고 공식 API 실연동 (2026-12-27)
+- 화면 맨 위 `네이버 검색광고 API 실연동` 패널이 `data/live_naver.json`(읽기 전용 GET 조회 결과)을 불러와 표시한다: 마지막 동기화 시각(KST) · 비즈머니 잔액 · 캠페인 상태(`ELIGIBLE 노출가능`) · 최근 7일/30일 성과(노출·클릭·CTR·CPC·광고비) · 캠페인/광고그룹/키워드 입찰가/제외 검색어/소재/비즈채널.
+- 노출 0건이면 `데이터 수집 중 (노출 0건)`으로 사실 표기한다. API 데이터가 없거나 실패하면 정적 시드·수동 기록만으로 그대로 동작한다.
+- 보유 잔액 KPI는 API 데이터가 있으면 `비즈머니` 값을 우선 표시(라벨 옆 `API` 표시). 캠페인 카드에는 이름이 일치하는 API 캠페인의 `API 실조회` 줄이 붙는다.
+- 데이터 생성: `work/sync_naver_searchad.py` (공식 API `api.searchad.naver.com`). 시크릿 3종은 실행 시 환경변수로만 읽으며 JSON·코드·커밋에 남기지 않는다. `customerId` 등 계정 식별자는 저장하지 않는다.
+- 갱신: 매일 08:35 KST 예약(`scheduled-actions/📈-검색광고-대시보드-api-자동-갱신`)이 변경분을 커밋·푸시. 화면의 `↻ 새로고침`은 JSON을 다시 읽는다.
+- `data/live_naver.json` 키: `syncedAt`·`syncedAtKst`·`bizmoney`·`campaigns[]`·`adgroups[]`·`keywords[]`·`ads[]`·`excludedKeywords[]`·`channels[]`·`stats7d`·`stats30d`·`daily[]`·`apiStatus`

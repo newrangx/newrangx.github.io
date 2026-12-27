@@ -22,7 +22,7 @@
   [data-theme="dark"] .theme-btn .ico-moon { display: none; }
   [data-theme="dark"] .theme-btn .ico-sun { display: block; }
 </style>
-<link rel="stylesheet" href="assets/search-dash.css?v=4">
+<link rel="stylesheet" href="assets/search-dash.css?v=5">
 </head>
 <body>
 
@@ -46,6 +46,13 @@
 </header>
 
 <main class="wrap">
+  <section class="block live-sec" id="liveSec" aria-label="네이버 검색광고 API 실연동">
+    <div class="live-card">
+      <div class="live-bar" id="liveBar"></div>
+      <div class="live-body" id="liveBody"></div>
+    </div>
+  </section>
+
   <section class="kpis" id="kpis" aria-label="요약"></section>
 
   <section class="block" id="campSec">
@@ -132,6 +139,6 @@
 </div>
 
 <script src="dsync.js"></script>
-<script src="assets/search-dash.js?v=4"></script>
+<script src="assets/search-dash.js?v=5"></script>
 </body>
 </html>
