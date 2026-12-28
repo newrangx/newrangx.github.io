@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v55 (12-28: 수학 놀이터→Study · 세무 체크리스트→뉴랑마켓 인사이트 · POP 글씨 메이커 이름 변경 · 블로그 포스팅·SNS 캐러셀·릴스 묶음 카드 신설 · 배경 v9·POP v4·배지·pop-origin 반영) */
+/* 메인 허브 · hub.js · v56 (12-28: 취업 에이전트 RETIRED(숨김) · 배경 v10·핀 배지 스타일 축·한국관광 배지 스타일 축 반영 · AI 협업 현황 접기(기본 접힘·localStorage) · 완료·보관함→숨김 처리 2단 아코디언(우선 처리 제외)) */
 (() => {
   'use strict';
 
@@ -20,7 +20,9 @@
     /* 오늘의 인사이트(insight-hub) — 제대로 올라오는 글이 없어 허브에서 내림 (2026-12-26) */
     'https://newrangx.github.io/insight-hub/',
     /* 12월 말 세무 체크리스트 — 뉴랑마켓 인사이트 카드 안 바로가기로 통합, 사이트·URL은 그대로 유지 (2026-12-28) */
-    'https://newrangx.github.io/tax-checklist-2026/'
+    'https://newrangx.github.io/tax-checklist-2026/',
+    /* 취업 에이전트 — 더 이상 업데이트하지 않고 허브에서 숨김. 사이트·URL·파일은 그대로 유지 (2026-12-28) */
+    'https://newrangx.github.io/job-agent-dashboard/'
   ];
   /* 이름이 바뀐 사이트 — 저장본의 옛 이름만 새 이름으로 바꾼다(사용자가 직접 고친 이름은 둔다). */
   const RENAMED = [
@@ -148,7 +150,16 @@
       to: 'POP 글씨 메이커 · v4 · 건너뛰기(방향 안 맞음)+사유 16칩 · 좋아요/건너뛰기 필터 탭 · AI 개선 요청서(DO/AVOID) · 제작 프롬프트 DO/AVOID 반영' },
     { url: 'https://newrangx.github.io/korea-tour-badges/',
       from: '40종 · 사유 12개 확대 (방향 안 맞음 12칩·복수 메모 → AVOID/DO 프롬프트 자동 개선 + AI 개선 요청서 5탭/JSON)',
-      to: '40종 · 사유 12개 (방향 안 맞음·수정 요청 칩 누적 선택 횟수 내림차순 자동 정렬 · 카운트 표시) · AI 개선 요청서 5탭/JSON' }
+      to: '40종 · 사유 12개 (방향 안 맞음·수정 요청 칩 누적 선택 횟수 내림차순 자동 정렬 · 카운트 표시) · AI 개선 요청서 5탭/JSON' },
+    { url: 'https://newrangx.github.io/korea-tour-badges/',
+      from: '40종 · 사유 12개 (방향 안 맞음·수정 요청 칩 누적 선택 횟수 내림차순 자동 정렬 · 카운트 표시) · AI 개선 요청서 5탭/JSON',
+      to: '40종 정원·투명 배경 · 사유 12개 누적순 · 핀터레스트 3보드 스타일 축(볼드 아크·일본 활판·인증 위계·전통×현대·80s) 프롬프트 5종·AI 개선 요청서 조합 · 5탭/JSON' },
+    { url: 'https://newrangx.github.io/banjang-bg-lab/',
+      from: 'v9 · 140장 · 상단 상태 탭 상시 노출 · 방향 안 맞음 사유 20개(누적순 정렬) · 제작 AI·생성 날짜 큰 배지 · 수정 요청 12칩 누적순 · 라이트박스 접기 정리',
+      to: 'v10 · 140장 · AI 팀 진행 보드·개선·승인 메모 정리 · 좋아요 이미지 = 10년 원본 톤 신규 생성·3인 프롬프트 고도화(✦ 인페인팅 제거) · 사유 20개 누적순 · 제작 AI·날짜 큰 배지' },
+    { url: 'https://newrangx.github.io/circle-badge-lab/',
+      from: '원형 배지 6주제 78종 · 정원(1:1·960px) 보정 · PSD/SVG/PNG 저장 · 좋아요 취향 학습 · 요청 큐',
+      to: '원형 배지 6주제 78종 · 정원(1:1·960px) · PSD/SVG/PNG · 핀터레스트 3보드 스타일 축(볼드 아크·일본 활판·어워드·전통×현대·80s) 프롬프트·AI 개선 요청서 조합' }
   ];
 
   const DEFAULT_SITES = [
@@ -164,13 +175,6 @@
       name: '뉴랑마켓 인사이트',
       url: 'https://newrangx.github.io/newrang-market-insight/',
       desc: '제미나이·뮤즈 시장 인사이트 · 4일치·리포트 6건 · 12월 말 세무 체크리스트 바로가기',
-      locked: false
-    },
-    {
-      id: 'jobagent',
-      name: '취업 에이전트',
-      url: 'https://newrangx.github.io/job-agent-dashboard/',
-      desc: '2026-12-27 반영 · 활성 77건 (일반 42 · 안정권 15 · 교육 강사 8 · 번외 12 · 학원/운영 제외 3건 첫 적용)',
       locked: false
     },
     {
@@ -275,7 +279,7 @@
       id: 'badgelab',
       name: '핀 배지 스튜디오',
       url: 'https://newrangx.github.io/circle-badge-lab/',
-      desc: '원형 배지 6주제 78종 · 정원(1:1·960px) 보정 · PSD/SVG/PNG 저장 · 좋아요 취향 학습 · 요청 큐',
+      desc: '원형 배지 6주제 78종 · 정원(1:1·960px) · PSD/SVG/PNG · 핀터레스트 3보드 스타일 축(볼드 아크·일본 활판·어워드·전통×현대·80s) 프롬프트·AI 개선 요청서 조합',
       locked: false
     },
     {
@@ -296,14 +300,14 @@
       id: 'koreatourbadges',
       name: '한국관광 원형 배지',
       url: 'https://newrangx.github.io/korea-tour-badges/',
-      desc: '40종 · 사유 12개 (방향 안 맞음·수정 요청 칩 누적 선택 횟수 내림차순 자동 정렬 · 카운트 표시) · AI 개선 요청서 5탭/JSON',
+      desc: '40종 정원·투명 배경 · 사유 12개 누적순 · 핀터레스트 3보드 스타일 축(볼드 아크·일본 활판·인증 위계·전통×현대·80s) 프롬프트 5종·AI 개선 요청서 조합 · 5탭/JSON',
       locked: false
     },
     {
       id: 'banjangbglab',
       name: '글반장 배경 이미지',
       url: 'https://newrangx.github.io/banjang-bg-lab/',
-      desc: 'v9 · 140장 · 상단 상태 탭 상시 노출 · 방향 안 맞음 사유 20개(누적순 정렬) · 제작 AI·생성 날짜 큰 배지 · 수정 요청 12칩 누적순 · 라이트박스 접기 정리',
+      desc: 'v10 · 140장 · AI 팀 진행 보드·개선·승인 메모 정리 · 좋아요 이미지 = 10년 원본 톤 신규 생성·3인 프롬프트 고도화(✦ 인페인팅 제거) · 사유 20개 누적순 · 제작 AI·날짜 큰 배지',
       locked: false
     },
     {
@@ -760,7 +764,7 @@
     'https://newrangx.github.io/badge-insight-web/': '2026-12-25T22:24:49+09:00',
     'https://newrangx.github.io/blog-preview/': '2026-12-25T23:18:53+09:00',
     'https://newrangx.github.io/ad-dashboard/': '2026-12-28T00:01:03+09:00',
-    'https://newrangx.github.io/circle-badge-lab/': '2026-12-25T03:53:03+09:00',
+    'https://newrangx.github.io/circle-badge-lab/': '2026-12-28T23:13:00+09:00',
     'https://newrangx.github.io/link-bio/': '2026-12-24T02:34:29+09:00',
     'https://newrangx.github.io/tax-checklist-2026/': '2026-12-26T23:13:11+09:00',
     'https://newrangx.github.io/mountain-goods/': '2026-12-24T02:40:08+09:00',
@@ -773,9 +777,9 @@
     'https://newrangx.github.io/english-adult/': '2026-12-24T00:36:38+09:00',
     'https://newrangx.github.io/pop-origin/': '2026-12-28T00:58:39+09:00',
     'https://newrangx.github.io/gb-sns-preview/': '2026-12-27T23:45:38+09:00',
-    'https://newrangx.github.io/banjang-bg-lab/': '2026-12-28T22:15:04+09:00',
+    'https://newrangx.github.io/banjang-bg-lab/': '2026-12-28T23:13:00+09:00',
     'https://newrangx.github.io/pop-studio/': '2026-12-28T22:15:04+09:00',
-    'https://newrangx.github.io/korea-tour-badges/': '2026-12-28T22:15:04+09:00'
+    'https://newrangx.github.io/korea-tour-badges/': '2026-12-28T23:13:00+09:00'
   };
   let statusMap = readStatus();
 
@@ -1104,7 +1108,8 @@
     });
   }
 
-  /* ---------- 완료·보관함 (접은 사이트 · 완료한 우선 처리 항목) ---------- */
+  /* ---------- 숨김 처리 (숨긴 사이트 · 접은 사이트) — 바깥 접기 + 안쪽 사이트 아코디언 ---------- */
+  /* 우선 처리 항목은 보관함에 넣지 않는다(2026-12-28 지시). 숨긴 사이트·접은 사이트만 모은다. */
   const ARCHIVE_KEY = 'newrang-hub-archive-open';
   let archiveOpen = false;
   try { archiveOpen = localStorage.getItem(ARCHIVE_KEY) === '1'; } catch (e) {}
@@ -1121,15 +1126,11 @@
 
   function archiveItems() {
     const out = [];
-    state.sites.filter((s) => s.folded && !s.hidden).forEach((s) => {
-      out.push({ type: 'site', id: s.id, title: s.name, sub: prettyUrl(s.url) });
-    });
-    sortedPriorityItems().filter((it) => isPriorityDone(it.id)).forEach((it) => {
+    state.sites.filter((s) => s.hidden || (s.folded && !s.hidden)).forEach((s) => {
+      const isHidden = !!s.hidden;
       out.push({
-        type: 'priority',
-        id: String(it.id || ''),
-        title: it.title || '',
-        sub: (PRIORITY_KINDS[it.kind] || '우선 처리') + (it.note ? ' · ' + it.note : '')
+        type: 'site', state: isHidden ? 'hidden' : 'folded', id: s.id,
+        title: s.name, sub: s.desc ? String(s.desc) : prettyUrl(s.url), url: s.url
       });
     });
     return out;
@@ -1144,23 +1145,32 @@
     if (countEl) countEl.textContent = String(list.length);
     const sub = $('#archiveSub');
     if (sub) {
-      const nSite = list.filter((x) => x.type === 'site').length;
-      const nPri = list.length - nSite;
+      const nHidden = list.filter((x) => x.state === 'hidden').length;
+      const nFolded = list.filter((x) => x.state === 'folded').length;
       const parts = [];
-      if (nSite) parts.push('사이트 ' + nSite);
-      if (nPri) parts.push('우선 처리 ' + nPri);
+      if (nHidden) parts.push('숨김 ' + nHidden);
+      if (nFolded) parts.push('접힘 ' + nFolded);
       sub.textContent = parts.join(' · ');
     }
     const listEl = $('#archiveList');
     if (listEl) {
       listEl.innerHTML = list.map((it) => `
-        <li class="a-item" data-archive-type="${it.type}" data-archive-id="${esc(it.id)}">
-          <span class="a-kind">${it.type === 'site' ? '사이트' : '우선 처리'}</span>
-          <div class="a-main">
-            <p class="a-title">${esc(it.title)}</p>
-            ${it.sub ? `<p class="a-note">${esc(it.sub)}</p>` : ''}
-          </div>
-          <button class="a-restore" type="button" data-archive-restore aria-label="${esc(it.title)} 되돌리기">되돌리기</button>
+        <li data-archive-type="site" data-archive-id="${esc(it.id)}">
+          <details class="a-item" data-archive-state="${it.state}">
+            <summary class="a-sum">
+              <span class="a-kind${it.state === 'hidden' ? ' is-hidden' : ''}">${it.state === 'hidden' ? '숨김' : '접힘'}</span>
+              <span class="a-main"><span class="a-title">${esc(it.title)}</span></span>
+              <svg class="a-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="a-detail">
+              ${it.sub ? `<p class="a-note">${esc(it.sub)}</p>` : ''}
+              <p class="a-url">${esc(prettyUrl(it.url))}</p>
+              <div class="a-acts">
+                <a class="a-open" href="${esc(it.url)}" data-track data-track-name="${esc(it.title)}">사이트 열기 <span aria-hidden="true">↗</span></a>
+                <button class="a-restore" type="button" data-archive-restore aria-label="${esc(it.title)} ${it.state === 'hidden' ? '다시 표시' : '되돌리기'}">${it.state === 'hidden' ? '표시' : '되돌리기'}</button>
+              </div>
+            </div>
+          </details>
         </li>`).join('');
     }
     const body = $('#archiveBody');
@@ -1184,21 +1194,18 @@
     archiveList.addEventListener('click', (ev) => {
       const btn = ev.target.closest('button[data-archive-restore]');
       if (!btn) return;
-      const li = btn.closest('.a-item');
+      ev.preventDefault();
+      const li = btn.closest('[data-archive-id]');
       if (!li) return;
-      const type = li.dataset.archiveType, id = li.dataset.archiveId;
-      if (type === 'site') {
-        const s = state.sites.find((x) => x.id === id);
-        if (!s) return;
-        s.folded = false;
-        s.foldedAt = '';
-        save(); render(); renderArchive(); renderTrash();
-        toast('기본 목록으로 되돌렸습니다');
-      } else {
-        setPriorityStatus(id, 'active');
-        renderPriority(); renderArchive(); renderTrash();
-        toast('우선 처리 항목으로 되돌렸습니다');
-      }
+      const id = li.dataset.archiveId;
+      const s = state.sites.find((x) => x.id === id);
+      if (!s) return;
+      const wasHidden = !!s.hidden;
+      s.hidden = false;
+      s.folded = false;
+      s.foldedAt = '';
+      save(); render(); renderArchive(); renderTrash();
+      toast(wasHidden ? '사이트를 다시 표시했습니다' : '기본 목록으로 되돌렸습니다');
     });
   }
 
@@ -2464,7 +2471,26 @@
   const COLLAB_FILE = 'https://newrangx.github.io/ai-collab-dashboard/data/collabs.json';
   const COLLAB_URL = 'https://newrangx.github.io/ai-collab-dashboard/';
   const COLLAB_STATUS = { '진행 중': 'active', '대기·예정': 'wait', '완료': 'done' };
+  /* AI 협업 현황 접기 — 기본 접힘. 펼침/접힘 상태는 이 기기에 저장한다(2026-12-28 지시). */
+  const COLLAB_OPEN_KEY = 'hub-ai-collab-open';
+  let collabOpen = false;
+  try { collabOpen = localStorage.getItem(COLLAB_OPEN_KEY) === '1'; } catch (e) {}
   let collabDoneOpen = false;
+
+  function applyCollabOpen() {
+    const sec = $('#collab');
+    if (sec) sec.classList.toggle('collapsed', !collabOpen);
+    const btn = $('#collabToggle');
+    if (btn) btn.setAttribute('aria-expanded', String(collabOpen));
+  }
+  const collabToggle = $('#collabToggle');
+  if (collabToggle) {
+    collabToggle.addEventListener('click', () => {
+      collabOpen = !collabOpen;
+      try { localStorage.setItem(COLLAB_OPEN_KEY, collabOpen ? '1' : '0'); } catch (e) {}
+      applyCollabOpen();
+    });
+  }
 
   function collabStamp(s) {
     const str = String(s || '').trim();
@@ -2590,8 +2616,15 @@
     });
   }
 
+  /* ---------- 모든 <dialog>: ESC·바깥(백드롭) 클릭으로 닫기 (2026-12-28) ---------- */
+  document.querySelectorAll('dialog').forEach((dlg) => {
+    dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
+    dlg.addEventListener('cancel', (ev) => { ev.preventDefault(); if (dlg.open) dlg.close(); });
+  });
+
   applyTitle();
   applyTheme(document.documentElement.dataset.theme);
+  applyCollabOpen();
   render();
   renderArchive();
   renderTrash();

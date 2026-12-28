@@ -452,6 +452,37 @@ table.tbl tr:last-child td{border-bottom:0}
   .mcol h3{font-size:19px}
 }
 @media (min-width:680px){ .sbox{flex:1 1 280px} }
+
+/* ── 핀터레스트 3보드 스타일 축 (2026-12-28) ── */
+.pt-host{display:flex; flex-direction:column; gap:9px; margin:8px 0 10px; padding:11px 12px; border:1px solid var(--line-strong); border-radius:13px; background:var(--surface)}
+.pt-inmodal{margin:0 18px 10px; flex:0 0 auto; max-height:31vh; overflow:auto}
+.pt-h{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.pt-h b{font-size:13px; font-weight:800; color:var(--ink)}
+.pt-h span{font-size:11px; font-weight:600; color:var(--ink-3); line-height:1.5}
+.pt-chips{display:flex; flex-wrap:wrap; gap:6px}
+.pt-chip{height:34px; padding:0 11px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); font-size:12.5px; font-weight:700; color:var(--ink-2); display:inline-flex; align-items:center; gap:5px; white-space:nowrap; flex:0 0 auto}
+.pt-chip small{font-size:10.5px; font-weight:700; color:var(--ink-3)}
+.pt-chip.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong)}
+.pt-chip.on small{color:var(--accent-strong); opacity:.75}
+.pt-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:8px}
+.pt-card{border:1px solid var(--line); border-radius:11px; padding:9px 11px; background:var(--surface-2); display:flex; flex-direction:column; gap:4px; min-width:0}
+.pt-card h4{margin:0; font-size:12px; font-weight:800; color:var(--ink)}
+.pt-card .pt-board{font-size:10.5px; font-weight:700; color:var(--ink-3)}
+.pt-card p{margin:0; font-size:11px; line-height:1.55; color:var(--ink-2); word-break:keep-all}
+.pt-card p.en{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink-3); font-size:10.5px; word-break:break-word}
+.pt-sw{display:flex; flex-wrap:wrap; gap:4px; margin-top:2px}
+.pt-sw i{display:inline-flex; align-items:center; gap:4px; font-style:normal; font-size:10px; font-weight:700; color:var(--ink-3); font-family:ui-monospace,Menlo,monospace}
+.pt-sw i::before{content:""; width:12px; height:12px; border-radius:3px; border:1px solid var(--line-strong); background:var(--c)}
+.pt-card a{font-size:10.5px; font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:2px}
+.pt-empty{margin:0; font-size:11.5px; color:var(--ink-3); line-height:1.55}
+.pt-prev{border:1px solid var(--line); border-radius:11px; background:var(--surface-2); padding:8px 10px}
+.pt-prev summary{cursor:pointer; font-size:11.5px; font-weight:800; color:var(--ink-2)}
+.pt-pre{margin:7px 0 0; padding:9px 10px; border-radius:9px; border:1px solid var(--line); background:var(--surface); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; line-height:1.6; white-space:pre-wrap; word-break:break-word; color:var(--ink-2); max-height:230px; overflow:auto}
+.pt-acts{display:flex; gap:6px; flex-wrap:wrap; margin-top:7px}
+@media (max-width:679px){
+  .pt-inmodal{margin:0 14px 8px; max-height:34vh}
+  .pt-chip{height:33px; padding:0 10px; font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -648,6 +679,7 @@ table.tbl tr:last-child td{border-bottom:0}
       <button type="button" class="chip" data-rvfmt="pickle" role="tab" aria-selected="false">피클</button>
       <button type="button" class="chip" data-rvfmt="json" role="tab" aria-selected="false">JSON</button>
     </div>
+    <div class="pt-host pt-inmodal" id="rvPtAxis"></div>
     <div class="rv-body">
       <pre class="rv-pre" id="rvPre"></pre>
     </div>
@@ -1709,6 +1741,8 @@ function rvV2Prompt(it, rv){
   var fe = fb.items[it.id];
   var misI = (fe && normVal(fe.v || '') === 'mismatch') ? misEnInstr(fe) : '';
   if(misI) instr = (instr ? instr + ' ' : '') + misI;
+  var ptEn2 = ptAxisEnSuffix();
+  if(ptEn2) instr = (instr ? instr + ' ' : '') + 'Apply Pinterest style axis: ' + ptEn2 + '.';
   if(it.method === 'ai'){
     var base = String(it.prompt || '').trim();
     return base + '\n\nREVISION v2 — keep every other element of this prompt identical (same style DNA, rim metal, composition, palette unless asked). ' + instr + '\nOutput: 1024×1024 PNG → 배지 중심 1:1 크롭 → 720×720 WebP(q84) · 파일명 ai_' + no2(it.no) + '_v2.webp';
@@ -1823,6 +1857,10 @@ function rvMarkdown(fmt){
     L.push('### 이 요청의 대상');
     L.push('- ' + AI_HOWTO[fmt]);
   }
+  if(ptSelected().length){
+    L.push('');
+    Array.prototype.push.apply(L, ptAxisMaLines());
+  }
   L.push('');
   L.push('---');
   L.push('');
@@ -1850,6 +1888,11 @@ function buildReviseJson(){
     reasonVocab: REASONS.map(function(r){ return { code:r.code, label:r.label }; }),
     commonInstruction: COMMON_INSTR,
     aiHowto: AI_HOWTO,
+    ptAxis: {
+      selected: ptSelected().map(function(a){ return { key:a.key, label:a.label, board:a.board, access:a.access, url:a.url, ko:a.ko, en:a.en, palette:a.palette.slice() }; }),
+      promptEn: ptAxisEnSuffix(),
+      prompt: ptMainPrompt()
+    },
     mismatchSummary: {
       total: M.total, withChips: M.chipItems, noReason: M.noReason, memo: M.memoItems, reasonRate: M.guard.rate,
       counts: M.rows.map(function(x){ return { code:x.code, label:x.label, count:x.n }; }),
@@ -1997,6 +2040,7 @@ function renderRevModal(){
   var txt = rvText(ui.revFmt);
   $('rvPre').textContent = txt;
   $('rvMeta').textContent = txt.length.toLocaleString() + '자 · ' + (ui.revFmt === 'json' ? 'JSON' : 'Markdown') + ' · ' + RV_FMT_LABEL[ui.revFmt];
+  refreshPtAxis();
 }
 function openRevModal(fmt){
   var E = reviseEntries(), MI = mismatchInsights();
@@ -2019,6 +2063,102 @@ var STYLE_DNA = {
   patch:  { metal:'bronze', dna:'vintage national park travel patch style, distressed screen print, earthy palette, stitched ring' },
   pastel: { metal:'pearl',  dna:'pastel storybook illustration, soft rounded shapes, gentle morning light, pearl rim' }
 };
+/* ── 핀터레스트 3보드 스타일 축 (2026-12-28) ── */
+var PT_KEY = 'korea-tour-badges-pt-axis-v1';
+var PT_AXES = [
+  { key:'arc', label:'볼드 아크 솔리드', board:'1. Badge_Circle', access:'비공개 · Pinterest 로그인 필요', url:'https://kr.pinterest.com/pinxsung/1-badge_circle/',
+    ko:'볼드 곡선(arc) 타이포 + 단순 아이콘(꽃·산·태양) · 2~4색 솔리드 플랫 컬러 + 굵은 단색 아웃라인 · 매트 핀버튼 질감',
+    en:'Bold arc (curved) lettering + simple icon (flower / mountain / sun), vivid 2–4 color solid flat palette, thick single-color outline, matte pin-button texture',
+    palette:['#14264A','#F4C430','#D9382E','#6EB6D9','#5EC2A6'] },
+  { key:'letterpress', label:'일본 지역·활판 배지', board:'1. Badge_Circle', access:'비공개 · Pinterest 로그인 필요', url:'https://kr.pinterest.com/pinxsung/1-badge_circle/',
+    ko:'후지산형/삼각/육각 단순 프레임 · 활판 인쇄·스탬프 질감 · 2도 인쇄(오프화이트 #F6F2E9 + 단일 포인트 컬러)',
+    en:'Mt. Fuji-like triangle or hexagon simple frame, letterpress / rubber-stamp print texture, two-ink print (off-white #F6F2E9 + one spot color), Japanese regional souvenir label motif',
+    palette:['#F6F2E9','#D9382E','#14264A','#5EC2A6'] },
+  { key:'award', label:'인증서·어워드 액자', board:'2. Badge_Square', access:'비공개 · Pinterest 로그인 필요', url:'https://kr.pinterest.com/pinxsung/2-badge_square/',
+    ko:'명확한 보더 프레임 · 중앙 인장/심볼 · 큰 숫자·타이포 위계(오롬 LP·어워드 카드 감성) · 탑승권/트레이딩 카드 구도',
+    en:'Clear certificate / award border frame, central seal emblem, big numeric typographic hierarchy (Orom LP poster, award card feel), boarding-pass / trading-card layout',
+    palette:[] },
+  { key:'poster80s', label:'전통×현대 포스터 · 80s 레트로', board:'3. AD', access:'공개', url:'https://kr.pinterest.com/pinxsung/3-ad/',
+    ko:'고대비 단일 포인트 컬러 + 세로/대담한 타이포(놀러와, 수장고 결) · 1980s 레트로 카세트/시티팝 프레임 · 실물 에나멜 핀/자석 박스 패키지 목업',
+    en:'High-contrast single spot color with bold vertical display typography (Korean gallery poster vibe), 1980s retro cassette / city-pop cover framing, real enamel pin & fridge-magnet gift box package mockup',
+    palette:[] }
+];
+var PT_SEL = {};
+try{ var ptRaw = JSON.parse(localStorage.getItem(PT_KEY) || '{}'); if(ptRaw && typeof ptRaw === 'object') PT_SEL = ptRaw; }catch(e){}
+function ptAxisByKey(k){ for(var i=0;i<PT_AXES.length;i++) if(PT_AXES[i].key===k) return PT_AXES[i]; return null; }
+function ptSelected(){ return PT_AXES.filter(function(a){ return !!PT_SEL[a.key]; }); }
+function ptAxisEnSuffix(){
+  var list = ptSelected(); if(!list.length) return '';
+  return list.map(function(a){ return a.en + (a.palette.length ? ' — palette: ' + a.palette.join(' ') : ''); }).join(' ; ');
+}
+function ptMainPrompt(){
+  var list = ptSelected();
+  var L = ['[한국관광 원형 배지 — 핀터레스트 3보드 스타일 축 적용 프롬프트]'];
+  if(!list.length){
+    L.push('선택된 스타일 축이 없습니다. 칩에서 보드 축을 골라 주세요.');
+  } else {
+    L.push('선택 축 ' + list.length + '개: ' + list.map(function(a){ return a.label + ' (' + a.board + ' · ' + a.access + ')'; }).join(' · '));
+    L.push('');
+    list.forEach(function(a, i){
+      L.push((i+1) + '. ' + a.label + ' — ' + a.board + ' (' + a.access + ')');
+      L.push('   KO: ' + a.ko);
+      L.push('   EN: ' + a.en);
+      if(a.palette.length) L.push('   PALETTE: ' + a.palette.join(' '));
+      L.push('   REF: ' + a.url);
+    });
+    L.push('');
+    L.push('[EN PROMPT] ' + ptAxisEnSuffix());
+  }
+  L.push('');
+  L.push('고정 규칙: 1:1 정원(1000×1000 · 림 r466) · 중앙 정렬 · 림 바깥 투명 알파 배경 · 원 밖 돌출 없음 · 타인 핀 이미지 복제 금지(축·HEX·타이포 규칙만 반영).');
+  return L.join('\n');
+}
+function ptCardHTML(a){
+  var sw = a.palette.length ? '<div class="pt-sw">' + a.palette.map(function(h){ return '<i style="--c:' + esc(h) + '">' + esc(h) + '</i>'; }).join('') + '</div>' : '';
+  return '<div class="pt-card"><h4>' + esc(a.label) + '</h4><span class="pt-board">' + esc(a.board) + ' · ' + esc(a.access) + '</span>'
+    + '<p>' + esc(a.ko) + '</p><p class="en">' + esc(a.en) + '</p>' + sw
+    + '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">보드 참조 ' + esc(a.board) + ' ↗</a></div>';
+}
+function ptAxisBlockHTML(){
+  var sel = ptSelected();
+  var chips = PT_AXES.map(function(a){
+    var on = !!PT_SEL[a.key];
+    return '<button type="button" class="pt-chip' + (on ? ' on' : '') + '" data-ptax="' + esc(a.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓ ' : '') + esc(a.label) + '<small>' + esc(a.board) + '</small></button>';
+  }).join('');
+  return '<div class="pt-h"><b>✦ 핀터레스트 3보드 스타일 축</b><span>내 보드 3개 분석(축·HEX·규칙만 반영, 타인 핀 이미지 복제 없음) · 선택 즉시 프롬프트 5종·AI 개선 요청서에 한/영 조합</span></div>'
+    + '<div class="pt-chips" role="group" aria-label="핀터레스트 3보드 스타일 축">' + chips + '</div>'
+    + (sel.length ? '<div class="pt-cards">' + sel.map(ptCardHTML).join('') + '</div>' : '<p class="pt-empty">아직 선택한 축이 없습니다. 칩을 누르면 프롬프트 5종과 AI 개선 요청서에 한/영 지시문이 즉시 붙습니다. 비공개 보드(1. Badge_Circle · 2. Badge_Square)는 핀터레스트 로그인 후 열립니다.</p>')
+    + '<details class="pt-prev" open><summary>선택 축 적용 프롬프트 미리보기 (한/영)</summary><pre class="pt-pre">' + esc(ptMainPrompt()) + '</pre><div class="pt-acts"><button type="button" class="btn sm" data-ptcopy="1">프롬프트 복사</button></div></details>';
+}
+function refreshPtAxis(){
+  var hosts = document.querySelectorAll('.pt-host');
+  for(var i=0;i<hosts.length;i++) hosts[i].innerHTML = ptAxisBlockHTML();
+}
+function togglePtAxis(k){
+  if(!ptAxisByKey(k)) return;
+  if(PT_SEL[k]) delete PT_SEL[k]; else PT_SEL[k] = 1;
+  try{ localStorage.setItem(PT_KEY, JSON.stringify(PT_SEL)); }catch(e){}
+  if(ui.tab === 'trend' && $('pane-trend') && !$('pane-trend').hidden) renderTrend();
+  else refreshPtAxis();
+  if(ui.revOpen) renderRevModal();
+}
+function ptAxisMaLines(){
+  var list = ptSelected(); if(!list.length) return [];
+  var L = ['## 핀터레스트 3보드 스타일 축 (선택 ' + list.length + ')', ''];
+  list.forEach(function(a, i){
+    L.push('### ' + (i+1) + '. ' + a.label + ' — ' + a.board + ' (' + a.access + ')');
+    L.push('- KO: ' + a.ko);
+    L.push('- EN: ' + a.en);
+    if(a.palette.length) L.push('- PALETTE: ' + a.palette.join(' '));
+    L.push('- REF: ' + a.url);
+    L.push('');
+  });
+  L.push('```text');
+  L.push(ptMainPrompt());
+  L.push('```');
+  L.push('');
+  return L;
+}
 function learnedSummary(W){
   var rows = [];
   AXES.forEach(function(ax){
@@ -2055,11 +2195,14 @@ function buildPrompts(W){
   var guardLine = MI.picked.length ? ('\nGUARDRAIL: ' + MI.guard.line) : '';
   var base = 'Product photograph of a single round enamel pin badge, perfectly circular, front view, centered, the badge fills about 78% of the square frame. Thick polished {METAL} metal rim with a thin inner bevel line, glossy domed enamel finish, bright specular highlight streak on the enamel, crisp raised metal linework. The badge sits on a plain very light warm gray background (#F2F2EF) with a soft drop shadow, isolated studio product photo, high detail, no text, no letters, no watermark.\nDesign: {LANDMARK} in {REGION}, Korea — {STYLE DNA}. {1–2 motif details: season, flowers, sea, night lights}';
   var filled = base.replace('{METAL}', sd.metal).replace('{LANDMARK}', 'Gyeongbokgung Geunjeongjeon palace').replace('{REGION}', 'Seoul').replace('{STYLE DNA}', sd.dna).replace('{1–2 motif details: season, flowers, sea, night lights}', 'autumn maple leaves, full moon, dancheong eaves');
-  var pickle = '[피클 images 도구 — 1:1 정원 배지 1종]\n' + filled + '\n' + avoid + doLine + guardLine + '\n' + sig + '\n출력: 1024×1024 PNG → 배지 중심 1:1 크롭 → 720×720 WebP(q84)';
-  var gemini = '[제미나이 — 8종 세트 기획 + 이미지 프롬프트]\nYou are a Korean tourism souvenir pin-badge art director. Create 8 round enamel pin badge concepts covering 8 different regions of Korea (Seoul, Busan, Jeju, Gyeongju, Jeonju, Gangneung, Andong, Suwon) in the style most-liked by the reviewer: ' + (STYLE_LABEL[st] || st) + ' (' + sd.dna + ').\nFor each: Korean landmark, 2 local motifs, palette, and a ready-to-run image prompt using this master:\n' + filled + '\n' + avoid + doLine + guardLine + '\n' + sig + '\nOutput: table (지역 | 랜드마크 | 스타일 | 프롬프트) + 1024×1024 PNG, badge centered on #F2F2EF.';
-  var muse = '[뮤즈 — 6종 세트, 워터마크 없음 · 1024×1024]\nCreate 6 round enamel pin badges for Korean regional tourism (제주·부산·강릉·전주·경주·대구). Visual direction: ' + (STYLE_LABEL[st] || st) + ' — ' + sd.dna + '.\n' + filled + '\n' + avoid + doLine + guardLine + '\n' + sig + '\nKeep every badge 1:1 circular, badge edge at ~78% of frame, no text on the badge face.';
-  var chatgpt = '[챗GPT — 반박·검수용]\n한국관광 원형 배지 40종 세트를 기획 중이다. 좋아요 1위 스타일은 "' + (STYLE_LABEL[st] || st) + '"이다. 아래 기준으로 (1) 다른 스타일 2종이 더 나은 이유, (2) 랜드마크가 안 읽히는 위험작 3종, (3) 38mm 금속 에나멜 제작 시 선 두께·최소 글자 크기·색 수 제한을 근거와 함께 지적하라.\n기준: ' + filled + '\n' + sig + (MI.picked.length ? '\n' + MI.promptBlock : '');
-  return { st:st, sd:sd, ups:ups, dns:dns, pickle:pickle, gemini:gemini, muse:muse, chatgpt:chatgpt, neg:avoid, doLine:doLine, guardLine:guardLine, sig:sig, filled:filled, mi:MI };
+  var ptEn = ptAxisEnSuffix();
+  var ptLine = ptEn ? ('\nSTYLE AXIS (Pinterest 3 boards — style rules only): ' + ptEn) : '';
+  var ptKo = ptSelected().length ? ('\n스타일 축(핀터레스트 3보드): ' + ptSelected().map(function(a){ return a.label + ' — ' + a.ko; }).join(' / ')) : '';
+  var pickle = '[피클 images 도구 — 1:1 정원 배지 1종]\n' + filled + ptLine + '\n' + avoid + doLine + guardLine + '\n' + sig + '\n출력: 1024×1024 PNG → 배지 중심 1:1 크롭 → 720×720 WebP(q84)';
+  var gemini = '[제미나이 — 8종 세트 기획 + 이미지 프롬프트]\nYou are a Korean tourism souvenir pin-badge art director. Create 8 round enamel pin badge concepts covering 8 different regions of Korea (Seoul, Busan, Jeju, Gyeongju, Jeonju, Gangneung, Andong, Suwon) in the style most-liked by the reviewer: ' + (STYLE_LABEL[st] || st) + ' (' + sd.dna + ').\nFor each: Korean landmark, 2 local motifs, palette, and a ready-to-run image prompt using this master:\n' + filled + ptLine + '\n' + avoid + doLine + guardLine + '\n' + sig + '\nOutput: table (지역 | 랜드마크 | 스타일 | 프롬프트) + 1024×1024 PNG, badge centered on #F2F2EF.';
+  var muse = '[뮤즈 — 6종 세트, 워터마크 없음 · 1024×1024]\nCreate 6 round enamel pin badges for Korean regional tourism (제주·부산·강릉·전주·경주·대구). Visual direction: ' + (STYLE_LABEL[st] || st) + ' — ' + sd.dna + '.\n' + filled + ptLine + '\n' + avoid + doLine + guardLine + '\n' + sig + '\nKeep every badge 1:1 circular, badge edge at ~78% of frame, no text on the badge face.';
+  var chatgpt = '[챗GPT — 반박·검수용]\n한국관광 원형 배지 40종 세트를 기획 중이다. 좋아요 1위 스타일은 "' + (STYLE_LABEL[st] || st) + '"이다. 아래 기준으로 (1) 다른 스타일 2종이 더 나은 이유, (2) 랜드마크가 안 읽히는 위험작 3종, (3) 38mm 금속 에나멜 제작 시 선 두께·최소 글자 크기·색 수 제한을 근거와 함께 지적하라.\n기준: ' + filled + ptLine + ptKo + '\n' + sig + (MI.picked.length ? '\n' + MI.promptBlock : '');
+  return { st:st, sd:sd, ups:ups, dns:dns, pickle:pickle, gemini:gemini, muse:muse, chatgpt:chatgpt, neg:avoid, doLine:doLine, guardLine:guardLine, sig:sig, filled:filled, ptLine:ptLine, mi:MI };
 }
 function barRow(r, cls){
   var pct = Math.max(4, Math.min(100, Math.abs(r.learned) / 0.6 * 100));
@@ -2142,6 +2285,7 @@ function renderTrend(){
   h.push('<div class="block"><div class="bhead"><h3>🪄 원형 배지 프롬프트 템플릿</h3><span class="bsub">좋아요 1위 스타일 반영 — 현재: ' + esc(STYLE_LABEL[P.st] || P.st) + '</span></div>'
     + '<p class="allocheck">지금 좋아요 1위 스타일 <b>' + esc(STYLE_LABEL[P.st] || P.st) + '</b> · 림 메탈 <b>' + esc(P.sd.metal) + '</b> · ' + (c.like ? '좋아요 ' + c.like + '건 반영' : '좋아요 0건 — 시장조사 기본값(레트로 에나멜)') + (P.mi.total ? ' · 방향 안 맞음 ' + P.mi.total + '건 → AVOID ' + P.mi.avoid.length + ' · DO ' + P.mi.dos.length + ' 반영' : '') + '</p>'
     + '<div id="misAuto"></div>'
+    + '<div class="pt-host" id="trendPtAxis"></div>'
     + '<div class="pgroup"><div class="ph"><h4>① 피클 images 도구용 (실제 이 배지 제작에 쓴 마스터)</h4><button type="button" class="btn sm" data-copy="pickle">복사</button></div><pre class="prompt-pre" id="pPickle"></pre></div>'
     + '<div class="pgroup"><div class="ph"><h4>② 제미나이(지과장) — 8종 세트 기획 + 이미지 프롬프트</h4><button type="button" class="btn sm" data-copy="gemini">복사</button></div><pre class="prompt-pre" id="pGemini"></pre></div>'
     + '<div class="pgroup"><div class="ph"><h4>③ 뮤즈(뮤대리) — 6종 세트 · 워터마크 없음</h4><button type="button" class="btn sm" data-copy="muse">복사</button></div><pre class="prompt-pre" id="pMuse"></pre></div>'
@@ -2153,6 +2297,7 @@ function renderTrend(){
     + M.sources.map(function(s){ return '<div class="srcitem">'+esc(s.t)+' — <a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.u.replace(/^https?:\/\//,'').replace(/^www\./,'').slice(0, 44))+'…</a></div>'; }).join('')
     + '</div></div>');
   $('trendBody').innerHTML = h.join('');
+  refreshPtAxis();
   $('pPickle').textContent = P.pickle;
   $('pGemini').textContent = P.gemini;
   $('pMuse').textContent = P.muse;
@@ -2222,6 +2367,8 @@ function initTheme(){
 document.addEventListener('click', function(ev){
   var t = ev.target;
   var el;
+  if((el = t.closest('[data-ptax]'))){ togglePtAxis(el.getAttribute('data-ptax')); return; }
+  if(t.closest('[data-ptcopy]')){ copyText(ptMainPrompt(), '스타일 축 프롬프트 복사됨'); return; }
   if((el = t.closest('[data-tab]'))){ setTab(el.getAttribute('data-tab')); return; }
   if((el = t.closest('[data-eval]'))){
     var card = el.closest('.card'); var id = card ? card.getAttribute('data-id') : ui.modalId;

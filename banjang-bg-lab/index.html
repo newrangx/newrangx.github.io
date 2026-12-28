@@ -748,6 +748,13 @@ body.ovon .shot .gline{display:block}
 .qchip.on .qcnt{opacity:.9}
 #misChipRow .qcnt{color:var(--red)}
 .mreason .qcnt, .focus-reasons .qcnt{display:inline-block; margin-left:3px; font-size:9.5px; font-weight:800; opacity:.8}
+/* v10: 2026-12-28 확정 핵심 원칙 */
+.req-principle{margin:0 0 8px; padding:8px 10px; border-radius:10px; border:1px solid var(--accent); background:var(--accent-soft); font-size:11.5px; color:var(--ink-2); line-height:1.55}
+.req-principle b{color:var(--ink)}
+.core-rule{margin:12px 0 4px; padding:11px 13px; border-radius:12px; border:1px solid var(--accent); background:var(--accent-soft)}
+.core-rule>b{display:block; margin-bottom:4px; font-size:12.5px; font-weight:800; color:var(--accent-strong)}
+.core-rule p{margin:0; font-size:12.5px; line-height:1.65; color:var(--ink-2)}
+.core-rule p b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -859,47 +866,7 @@ body.ovon .shot .gline{display:block}
       <p class="note">갤러리·검색·태그 필터·누적 현황·선호 학습은 전부 <code>images.json</code> 하나에서 나옵니다. 원본 폴더: <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">20 AI 에이전트 &gt; 글반장_배경이미지</a></p>
     </details>
 
-    <!-- AI 팀 진행 보드 -->
-    <section class="block" id="teamSec">
-      <div class="blockhead">
-        <h2><span class="ic">⇄</span>AI 팀 진행 보드</h2>
-        <span class="bcount">피클 · 지과장 · 뮤대리 — 요청 → 응답 → 반영 상태 · 폰·PC 동기화</span>
-      </div>
-      <div class="team" id="teamList"></div>
-      <div class="resp" aria-label="AI 팀 응답 결과">
-        <div class="rrow"><span class="who"><span class="av">지</span><span>지과장<small>12-27 응답</small></span></span>
-          <div class="rb"><b>실사 35mm 필름 10장 r1 (밤 한옥 골목·항구 부두·한옥 평상·흑백 철교·상점 유리창·한옥 골목길·지하차도 터널·한옥 석등·여성 뒷모습·흑백 방파제)</b> — <code>지과장_실사30_r1_01~10.png</code> (832×1248 · 2:3 PNG · 22:19Z 최신 배치 A). ✦ 워터마크 10/10 국소 재터치 제거 → 720×1080 WebP, <b>bg_127~136</b>. 같은 이름 배치 B(22:12Z)는 같은 10개 테마의 다른 변형 10장으로 판별돼 미반영(드라이브 보존).</div></div>
-        <div class="rrow"><span class="who"><span class="av">뮤</span><span>뮤대리<small>12-27 응답</small></span></span>
-          <div class="rb"><b>실사 4장 r1 (밤 안개 들판 가로등·노을 진 폐철도 여성·강가 낚시 남성·마을 길 두 친구)</b> — <code>뮤대리_실사4_r1_01~04.webp</code> (1280×1920 · 워터마크 없음) → 720×1080 WebP, <b>bg_137~140</b>. 목록 md 기준.</div></div>
-        <div class="rrow"><span class="who"><span class="av">지</span><span>지과장<small>12-27 응답</small></span></span>
-          <div class="rb"><b>실사 35mm 필름 30장 v2</b> — <code>지과장_실사30_v2_01~30.png</code> (01~10 1664×2496 · 11~30 832×1248 · 2:3 PNG). ✦ 워터마크 30/30 국소 재터치 제거 → 720×1080 WebP, <b>bg_93~122</b>. 인물 다양성·가드레일 프롬프트 v2 기준.</div></div>
-        <div class="rrow"><span class="who"><span class="av">뮤</span><span>뮤대리<small>12-27 응답</small></span></span>
-          <div class="rb"><b>실사 v2 4장 (돌터널·비 갠 강변·햇빛 논길·노을 부두)</b> — <code>뮤대리_2026-12-26_글반장배경_실사v2_01~04.webp</code> (1280×1920 · 워터마크 없음) → 720×1080 WebP, <b>bg_123~126</b>. 프롬프트 개선안(가드레일) 반영.</div></div>
-        <div class="rrow"><span class="who"><span class="av">지</span><span>지과장<small>12-26 응답</small></span></span>
-          <div class="rb"><b>실사 35mm 필름 대량 30장 + 실사판 9장 + 5차 5장 + 4차 10장 + 3차 8장(중복 2벌 중 큰 파일)</b> — 전부 832×1248 PNG · 2:3 · 드라이브 <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">글반장_배경이미지</a>. 우하단 ✦ 스파클 워터마크는 62장 전수 확인 후 국소 재터치(인페인팅)로 제거하고 720×1080 WebP로 반영. 실사대량 30장은 다크·중간·밝음 1:1:1.</div></div>
-        <div class="rrow"><span class="who"><span class="av">뮤</span><span>뮤대리<small>12-26 응답</small></span></span>
-          <div class="rb"><b>실사 4장 + 3차 4장</b> — <code>뮤대리_2026-12-26_글반장배경_실사_01~04.webp</code> · <code>뮤대리_2026-12-25_글반장배경3차_01~04.webp</code> (1280×1920, 워터마크 없음) + 목록 md 2건. 720×1080 WebP로 반영.</div></div>
-        <div class="rrow"><span class="who"><span class="av">지</span><span>지과장<small>12-25 응답</small></span></span>
-          <div class="rb"><b>10년 원본 DNA 분석·프롬프트 개정 가이드</b> — <code>글반장 배경이미지 전수 분석 및 프롬프트 가이드</code> · 1. 글반장 jpg 28장 실측(DNA) + 6대 기둥 + 네거티브 리스트. → <b>프롬프트 비교 가이드</b> 탭에 반영.</div></div>
-      </div>
-      <p class="note">배경 이미지 모음: <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">20 AI 에이전트 &gt; 글반장_배경이미지</a> · 협업 문서: <a href="https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ" target="_blank" rel="noopener">20 AI 에이전트 &gt; 05 AI 협업·대화기록</a> (newrangx@gmail.com 계정) · 파일은 AI명_날짜_주제.md 규칙</p>
-    </section>
-
-    <!-- 개선·승인 메모 -->
-    <section class="block" id="notesSec">
-      <div class="blockhead">
-        <h2><span class="ic">✎</span>개선·승인 메모</h2>
-        <span class="bcount" id="noteCount"></span>
-      </div>
-      <form id="noteForm" class="note-form" autocomplete="off">
-        <select id="noteCard" aria-label="대상 이미지"></select>
-        <input id="noteText" type="text" maxlength="240" placeholder="개선·승인 메모 (예: 23 별밤 능선 좋음 · 채택)">
-        <button class="btn primary" type="submit">메모 추가</button>
-      </form>
-      <div id="noteList" class="note-list"></div>
-    </section>
-
-    <p class="foot-note">글반장 배경 이미지 v9 · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (140장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
+    <p class="foot-note">글반장 배경 이미지 v10 (2026-12-28) · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (140장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
   </section>
 
   <!-- ══════════ 알고리즘 · 프롬프트 탭 ══════════ -->
@@ -1124,6 +1091,10 @@ body.ovon .shot .gline{display:block}
     </div>
 
     <h3 class="sub-h">필수 생성 원칙 (사용자 지시 2026-12-24)</h3>
+    <div class="core-rule" id="coreRule20261228">
+      <b>★ 2026-12-28 확정 핵심 원칙</b>
+      <p><b>좋아요</b> 누른 이미지를 <b>기존 글반장 구글 드라이브 10년 원본 이미지의 톤앤매너</b>에 맞춰 신규 생성하고, <b>피클·지과장·뮤대리 3인</b>이 누적 피드백으로 프롬프트를 반복 고도화한다. (지과장 생성 이미지 우하단 <b>✦</b> 워터마크는 피클이 인페인팅 제거 유지.)</p>
+    </div>
     <ol class="principles">
       <li><span class="pn">1</span><span><b>수량 확대.</b> 자연·빛 / 창가·실내 / 도시·골목·건축 / 계절·하늘·바다 / 조용한 인물 스냅 / 미니멀 정물 등 다양하게 쌓는다.</span></li>
       <li><span class="pn">2</span><span><b>AI 느낌 최소화.</b> 과한 광택·네온·초현실·과도한 HDR·보케·매끈한 피부·완벽한 대칭 금지. 필름 그레인, 자연광, 담백한 저채도 색감, 실제 35mm 스냅 사진 또는 담백한 일러스트 질감.</span></li>
@@ -1215,6 +1186,7 @@ body.ovon .shot .gline{display:block}
       <button type="button" data-rmode="mismatch">🚫 방향 안 맞음</button>
     </div>
     <p class="req-sub" id="reqSum"></p>
+    <p class="req-principle" id="reqPrinciple"><b>★ 2026-12-28 확정 원칙</b> — <b>좋아요</b> 누른 이미지를 <b>기존 글반장 구글 드라이브 10년 원본 이미지의 톤앤매너</b>에 맞춰 신규 생성하고, <b>피클·지과장·뮤대리 3인</b>이 누적 피드백으로 프롬프트를 반복 고도화한다. (지과장 생성 이미지 우하단 <b>✦</b> 워터마크는 피클이 인페인팅 제거 유지.)</p>
     <pre class="req-pre" id="reqMd"></pre>
     <div class="req-foot">
       <button type="button" id="reqCopy" class="btn primary">전체 복사</button>
@@ -2372,9 +2344,13 @@ function renderGallery(){
   $('grid').innerHTML = list.map(function(it){ return cardHTML(it, W); }).join('');
   $('empty').hidden = list.length > 0;
   renderCounts(list);
-  var sel = $('noteCard'); var keep = sel.value;
-  sel.innerHTML = ITEMS.map(function(it){ return '<option value="'+esc(it.id)+'">'+esc(no2(it.no)+' · '+it.title)+'</option>'; }).join('');
-  if(keep && itemById[keep]) sel.value = keep;
+  /* v10: 개선·승인 메모 섹션 제거 — noteCard가 없으면 건너뛴다 */
+  var sel = $('noteCard');
+  if(sel){
+    var keep = sel.value;
+    sel.innerHTML = ITEMS.map(function(it){ return '<option value="'+esc(it.id)+'">'+esc(no2(it.no)+' · '+it.title)+'</option>'; }).join('');
+    if(keep && itemById[keep]) sel.value = keep;
+  }
 }
 
 function stClass(s){
@@ -2383,6 +2359,8 @@ function stClass(s){
   return 'st-idle';
 }
 function renderTeam(){
+  /* v10: AI 팀 진행 보드 섹션 제거 — 요소가 없으면 아무것도 하지 않는다 */
+  var host = $('teamList'); if(!host) return;
   var head = '<div class="trow head"><span>담당</span><span>요청 내용 · 파일</span><span>요청 상태</span><span>반영 여부</span><span>메모</span></div>';
   var rows = TEAM_DEFAULT.map(function(t){
     var v = tstate(t);
@@ -2395,12 +2373,14 @@ function renderTeam(){
       + '<div class="memoWrap"><input class="tmemo" type="text" data-tact="memo" maxlength="180" value="'+esc(v.memo)+'" placeholder="메모"></div>'
       + '</div>';
   }).join('');
-  $('teamList').innerHTML = head + rows;
+  host.innerHTML = head + rows;
 }
 function renderNotes(){
-  $('noteCount').textContent = state.notes.length + '건';
-  if(!state.notes.length){ $('noteList').innerHTML = '<p class="empty">아직 메모가 없습니다. 갤러리에서 이미지를 크게 열어 채택·수정·보류를 고르거나 위에서 메모를 추가하세요.</p>'; return; }
-  $('noteList').innerHTML = state.notes.slice().reverse().map(function(n){
+  /* v10: 개선·승인 메모 섹션 제거 — 요소가 없으면 아무것도 하지 않는다 */
+  var nc = $('noteCount'), nl = $('noteList'); if(!nc || !nl) return;
+  nc.textContent = state.notes.length + '건';
+  if(!state.notes.length){ nl.innerHTML = '<p class="empty">아직 메모가 없습니다. 갤러리에서 이미지를 크게 열어 채택·수정·보류를 고르거나 위에서 메모를 추가하세요.</p>'; return; }
+  nl.innerHTML = state.notes.slice().reverse().map(function(n){
     var it = itemById[n.itemId];
     var label = it ? (no2(it.no) + ' · ' + it.title) : (n.itemId || '전체');
     return '<div class="note-item" data-nid="'+esc(n.id)+'">'
@@ -2822,6 +2802,7 @@ function buildRequestMd(mode){
   L.push('- 사용법: 아래 3섹션을 모두 반영해 다음 배치를 만든다. 좋아요 = 유지·강화할 스타일, 수정 요청 = 항목별 부분 수정, 방향 안 맞음 = 원치 않는 스타일(AVOID).');
   L.push('- 인물 다양성 필수 (공통 고정 규칙 · 2026-12-27): ' + PEOPLE_RULE.ko);
   L.push('- 인물 다양성 영문 지시문: ' + PEOPLE_RULE.en);
+  L.push('- ★ 핵심 원칙 (2026-12-28 확정): `좋아요` 누른 이미지를 기존 글반장 구글 드라이브 10년 원본 이미지의 톤앤매너에 맞춰 신규 생성하고, 피클·지과장·뮤대리 3인이 누적 피드백으로 프롬프트를 반복 고도화한다. (지과장 생성 이미지 우하단 ✦ 워터마크는 피클이 인페인팅 제거 유지.)');
   L.push('');
   L.push('## 0. 가드레일 (표본 n 기준)');
   L.push('- 표본: 좋아요 ' + g.like + '/10 · 방향 안 맞음 ' + g.mismatch + '/10 · 전체 평가 ' + g.total + '/30 · 수정 요청 ' + g.revise);
@@ -2951,6 +2932,7 @@ function reqJsonObj(){
     app:'banjang_bg', key:'feedback_v1', kind:'ai_request', mode:SH.reqMode, exportedAt:new Date().toISOString(),
     counts:{ like:c.like, revise:c.revise, mismatch:c.mismatch, hide:c.hide, reviewed:c.reviewed, unrev:c.unrev, total:c.total },
     guardrail:{ sampleSufficient: !g.needs, like:g.like, mismatch:g.mismatch, total:g.total, line:guardrailLine(), toneBalance:'1:1:1', peopleDiversity:PEOPLE_RULE.title + ' — ' + PEOPLE_RULE.ko, reasonChipRate: learnPolicy().reasonRate },
+    corePrinciple:{ date:'2026-12-28', ko:'좋아요 누른 이미지를 기존 글반장 구글 드라이브 10년 원본 이미지의 톤앤매너에 맞춰 신규 생성하고, 피클·지과장·뮤대리 3인이 누적 피드백으로 프롬프트를 반복 고도화한다. (지과장 생성 이미지 우하단 ✦ 워터마크는 피클이 인페인팅 제거 유지.)' },
     like: likes.map(function(it){ return { id:it.id, no:it.no, title:it.title, ai:creatorLabel(it.ai), round:it.round, batch:batchLabel(it.batch), tone:it.tone_bucket, colorTemp:it.color_temp, topHex:it.measured_top35_hex, textColor:it.textColor, isPhoto:it.is_photo, hasHuman:it.has_human_silhouette, desc:it.desc }; }),
     revise: revs.map(function(it){ var rv = reviseOf(it.id) || {}; return { id:it.id, no:it.no, title:it.title, ai:creatorLabel(it.ai), round:it.round, batch:batchLabel(it.batch), tone:it.tone_bucket, topHex:it.measured_top35_hex, chips:rv.chips || [], memo:rv.memo || '', at:rv.at || 0, file:it.file, prompt:it.prompt || '' }; }),
     mismatch: mism.map(function(it){ var e = fb.items[it.id] || {}; return { id:it.id, no:it.no, title:it.title, ai:creatorLabel(it.ai), round:it.round, batch:batchLabel(it.batch), tone:it.tone_bucket, topHex:it.measured_top35_hex, r:e.r || '', chips:misChipsOf(it.id), chipLabels:misChipsOf(it.id).map(misChipLabel), memo:misMemoOf(it.id), at:e.at || 0, file:it.file, prompt:it.prompt || '' }; }),
@@ -3138,7 +3120,7 @@ $('grid').addEventListener('keydown', function(e){
   e.preventDefault();
   var card = sh.closest('.card'); if(card) openModal(card.getAttribute('data-id'));
 });
-$('teamList').addEventListener('change', function(e){
+if($('teamList')) $('teamList').addEventListener('change', function(e){
   var el = e.target; var act = el.getAttribute && el.getAttribute('data-tact');
   if(!act) return;
   var row = el.closest('.trow'); if(!row) return;
@@ -3146,14 +3128,14 @@ $('teamList').addEventListener('change', function(e){
   var patch = {}; patch[act] = el.value;
   setTeam(id, patch); toast('팀 보드 저장');
 });
-$('noteForm').addEventListener('submit', function(e){
+if($('noteForm')) $('noteForm').addEventListener('submit', function(e){
   e.preventDefault();
   var txt = $('noteText').value.trim(); if(!txt) return;
   var itemId = $('noteCard').value || 'all';
   state.notes.push({ id: 'n' + Date.now() + '_' + Math.random().toString(36).slice(2,7), itemId: itemId, text: txt, at: Date.now() });
   saveLocal(); pushKey('notes'); $('noteText').value = ''; renderNotes(); toast('메모 추가');
 });
-$('noteList').addEventListener('click', function(e){
+if($('noteList')) $('noteList').addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('[data-nact="del"]') : null; if(!b) return;
   var row = b.closest('.note-item'); var nid = row.getAttribute('data-nid');
   state.notes = state.notes.filter(function(n){ return n.id !== nid; });
@@ -3560,6 +3542,7 @@ function focusAct(v, r, dir){
 $('focusBtn').addEventListener('click', openFocus);
 $('fClose').addEventListener('click', closeFocus);
 $('focusModal').addEventListener('click', function(e){
+  if(e.target === $('focusModal')){ closeFocus(); return; }
   var b = e.target.closest ? e.target.closest('[data-f]') : null;
   if(b){
     var v = b.getAttribute('data-f');

@@ -357,6 +357,33 @@ body.guide .disc .ring{display:block}
   .card h3{font-size:12.5px}
   .abtn{font-size:11.5px}
 }
+/* ── 핀터레스트 3보드 스타일 축 (2026-12-28) ── */
+.pt-host{display:flex; flex-direction:column; gap:10px}
+.pt-chips{display:flex; flex-wrap:wrap; gap:6px}
+.pt-chip{height:36px; padding:0 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); font-size:12.5px; font-weight:700; color:var(--ink-2); display:inline-flex; align-items:center; gap:6px; flex-wrap:nowrap; white-space:nowrap}
+.pt-chip small{font-size:10.5px; font-weight:700; color:var(--ink-3)}
+.pt-chip.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong)}
+.pt-chip.on small{color:var(--accent-strong); opacity:.75}
+.pt-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:8px}
+.pt-card{border:1px solid var(--line); border-radius:12px; padding:11px 12px; background:var(--surface); display:flex; flex-direction:column; gap:5px; min-width:0}
+.pt-card h4{margin:0; font-size:12.5px; font-weight:800; color:var(--ink)}
+.pt-card .pt-board{font-size:10.5px; font-weight:700; color:var(--ink-3)}
+.pt-card p{margin:0; font-size:11px; line-height:1.55; color:var(--ink-2); word-break:keep-all}
+.pt-card p.en{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink-3); font-size:10.5px; word-break:break-word}
+.pt-sw{display:flex; flex-wrap:wrap; gap:4px; margin-top:2px}
+.pt-sw i{display:inline-flex; align-items:center; gap:4px; font-style:normal; font-size:10px; font-weight:700; color:var(--ink-3); font-family:ui-monospace,Menlo,monospace}
+.pt-sw i::before{content:""; width:12px; height:12px; border-radius:3px; border:1px solid var(--line-strong); background:var(--c)}
+.pt-card a{font-size:10.5px; font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:2px}
+.pt-empty{margin:0; font-size:12px; color:var(--ink-3); line-height:1.55}
+.pt-prev{border:1px solid var(--line); border-radius:12px; background:var(--surface-2); padding:9px 11px}
+.pt-prev summary{cursor:pointer; font-size:12px; font-weight:800; color:var(--ink-2)}
+.pt-pre{margin:8px 0 0; padding:10px; border-radius:9px; border:1px solid var(--line); background:var(--surface); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; line-height:1.6; white-space:pre-wrap; word-break:break-word; color:var(--ink-2); max-height:240px; overflow:auto}
+.pt-acts{display:flex; gap:6px; flex-wrap:wrap; margin-top:7px}
+.sheet .pt-pre{max-height:56vh}
+@media (max-width:679px){
+  .pt-chip{height:34px; padding:0 10px; font-size:12px}
+  .pt-card p{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -411,6 +438,16 @@ body.guide .disc .ring{display:block}
       <button class="btn sm" id="copyTastePromptBtn" type="button">다음 생성 프롬프트 복사</button>
       <button class="btn sm ghost" id="resetPrefBtn" type="button">초기화</button>
     </div>
+  </section>
+
+  <!-- 핀터레스트 3보드 스타일 축 -->
+  <section class="block" id="ptAxisSec" aria-label="핀터레스트 스타일 축">
+    <div class="bhead">
+      <h2><span class="ic">✦</span>핀터레스트 스타일 축</h2>
+      <span class="bcount">내 보드 3개(1. Badge_Circle · 2. Badge_Square · 3. AD) 분석 축 · 타인 핀 이미지 복제 없음(축·HEX·규칙만)</span>
+    </div>
+    <p class="lead">보드 축을 고르면 <b>다음 생성 프롬프트</b> · <b>이 스타일로 더 만들기 요청</b> · <b>AI 개선 요청서</b> · <b>시안 영문 프롬프트</b>에 한/영 지시문과 HEX 팔레트가 즉시 붙습니다. 비공개 보드(1. Badge_Circle · 2. Badge_Square)는 핀터레스트 로그인 후 열립니다.</p>
+    <div class="pt-host" id="ptAxisHost"></div>
   </section>
 
   <section class="block" id="gallerySec">
@@ -548,6 +585,25 @@ body.guide .disc .ring{display:block}
       </div>
       <p class="rctx">‘이 스타일로 더 만들기’로 저장한 요청입니다. 폰·PC에 동기화되며, 프롬프트를 복사해 피클·지과장·뮤대리에게 전달하세요.</p>
       <div class="qlist" id="queueList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="ptReqModal" hidden role="dialog" aria-modal="true" aria-label="AI 개선 요청서 · 스타일 축">
+  <div class="bd" data-act="close"></div>
+  <div class="sheet q" id="ptReqSheet">
+    <div class="rbody">
+      <div class="mhead">
+        <h2>AI 개선 요청서 — 핀터레스트 3보드 스타일 축</h2>
+        <button class="xbtn" type="button" data-act="close" aria-label="닫기">✕</button>
+      </div>
+      <p class="rctx">선택한 스타일 축 + 좋아요·건너뛰기 취향 + 요청 큐를 한 문서로 묶었습니다. 그대로 복사해 피클·지과장·뮤대리에게 전달하세요. (Esc·바깥 클릭으로 닫기)</p>
+      <pre class="pt-pre" id="ptReqMd"></pre>
+      <div class="mact">
+        <button class="btn primary" id="ptReqCopy" type="button">전체 복사</button>
+        <button class="btn" id="ptReqDl" type="button">.md 다운로드</button>
+        <button class="btn ghost" type="button" data-act="close">닫기</button>
+      </div>
     </div>
   </div>
 </div>
@@ -761,6 +817,155 @@ function resetPrefs(){
   renderTaste(); renderStats(); renderGrid(); if(modalId) fillModal(modalId);
   toast('취향 데이터를 초기화했습니다');
 }
+/* ── 핀터레스트 3보드 스타일 축 (2026-12-28) ── */
+var PT_KEY = 'circle-badge-lab-pt-axis-v1';
+var PT_AXES = [
+  { key:'arc', label:'볼드 아크 솔리드', board:'1. Badge_Circle', access:'비공개 · Pinterest 로그인 필요', url:'https://kr.pinterest.com/pinxsung/1-badge_circle/',
+    ko:'볼드 곡선(arc) 타이포 + 단순 아이콘(꽃·산·태양) · 2~4색 솔리드 플랫 컬러 + 굵은 단색 아웃라인 · 매트 핀버튼 질감',
+    en:'Bold arc (curved) lettering + simple icon (flower / mountain / sun), vivid 2–4 color solid flat palette, thick single-color outline, matte pin-button texture',
+    palette:['#14264A','#F4C430','#D9382E','#6EB6D9','#5EC2A6'] },
+  { key:'letterpress', label:'일본 지역·활판 배지', board:'1. Badge_Circle', access:'비공개 · Pinterest 로그인 필요', url:'https://kr.pinterest.com/pinxsung/1-badge_circle/',
+    ko:'후지산형/삼각/육각 단순 프레임 · 활판 인쇄·스탬프 질감 · 2도 인쇄(오프화이트 #F6F2E9 + 단일 포인트 컬러)',
+    en:'Mt. Fuji-like triangle or hexagon simple frame, letterpress / rubber-stamp print texture, two-ink print (off-white #F6F2E9 + one spot color), Japanese regional souvenir label motif',
+    palette:['#F6F2E9','#D9382E','#14264A','#5EC2A6'] },
+  { key:'award', label:'인증서·어워드 액자', board:'2. Badge_Square', access:'비공개 · Pinterest 로그인 필요', url:'https://kr.pinterest.com/pinxsung/2-badge_square/',
+    ko:'명확한 보더 프레임 · 중앙 인장/심볼 · 큰 숫자·타이포 위계(오롬 LP·어워드 카드 감성) · 탑승권/트레이딩 카드 구도',
+    en:'Clear certificate / award border frame, central seal emblem, big numeric typographic hierarchy (Orom LP poster, award card feel), boarding-pass / trading-card layout',
+    palette:[] },
+  { key:'poster80s', label:'전통×현대 포스터 · 80s 레트로', board:'3. AD', access:'공개', url:'https://kr.pinterest.com/pinxsung/3-ad/',
+    ko:'고대비 단일 포인트 컬러 + 세로/대담한 타이포(놀러와, 수장고 결) · 1980s 레트로 카세트/시티팝 프레임 · 실물 에나멜 핀/자석 박스 패키지 목업',
+    en:'High-contrast single spot color with bold vertical display typography (Korean gallery poster vibe), 1980s retro cassette / city-pop cover framing, real enamel pin & fridge-magnet gift box package mockup',
+    palette:[] }
+];
+var PT_SEL = {};
+try{ var ptRaw = JSON.parse(localStorage.getItem(PT_KEY) || '{}'); if(ptRaw && typeof ptRaw === 'object') PT_SEL = ptRaw; }catch(e){}
+function ptAxisByKey(k){ for(var i=0;i<PT_AXES.length;i++) if(PT_AXES[i].key===k) return PT_AXES[i]; return null; }
+function ptSelected(){ return PT_AXES.filter(function(a){ return !!PT_SEL[a.key]; }); }
+function ptSaveSel(){ try{ localStorage.setItem(PT_KEY, JSON.stringify(PT_SEL)); }catch(e){} }
+function ptAxisEnSuffix(){
+  var list = ptSelected(); if(!list.length) return '';
+  return list.map(function(a){ return a.en + (a.palette.length ? ' — palette: ' + a.palette.join(' ') : ''); }).join(' ; ');
+}
+function buildAxisPrompt(){
+  var list = ptSelected();
+  var L = ['[핀 배지 스튜디오 — 핀터레스트 3보드 스타일 축 적용 프롬프트]'];
+  if(!list.length){
+    L.push('선택된 스타일 축이 없습니다. 위 칩에서 보드 축을 골라 주세요.');
+  } else {
+    L.push('선택 축 ' + list.length + '개: ' + list.map(function(a){ return a.label + ' (' + a.board + ' · ' + a.access + ')'; }).join(' · '));
+    L.push('');
+    list.forEach(function(a, i){
+      L.push((i+1) + '. ' + a.label + ' — ' + a.board + ' (' + a.access + ')');
+      L.push('   KO: ' + a.ko);
+      L.push('   EN: ' + a.en);
+      if(a.palette.length) L.push('   PALETTE: ' + a.palette.join(' '));
+      L.push('   REF: ' + a.url);
+    });
+    L.push('');
+    L.push('[EN PROMPT] ' + ptAxisEnSuffix());
+  }
+  L.push('');
+  L.push('고정 규칙: 모든 배지 정원(1:1) · 동일 지름(1024 캔버스, r=480 · 지름 960px) · 중앙 정렬 · 투명 배경 · 리본·장식 포함 원 밖 돌출 금지 · 타인 핀 이미지 복제 금지(축·HEX·타이포 규칙만 반영).');
+  return L.join('\n');
+}
+function ptCardHTML(a){
+  var sw = a.palette.length ? '<div class="pt-sw">' + a.palette.map(function(h){ return '<i style="--c:' + esc(h) + '">' + esc(h) + '</i>'; }).join('') + '</div>' : '';
+  return '<div class="pt-card"><h4>' + esc(a.label) + '</h4><span class="pt-board">' + esc(a.board) + ' · ' + esc(a.access) + '</span>'
+    + '<p>' + esc(a.ko) + '</p><p class="en">' + esc(a.en) + '</p>' + sw
+    + '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">보드 참조 ' + esc(a.board) + ' ↗</a></div>';
+}
+function renderAxisHost(){
+  var host = $('ptAxisHost'); if(!host) return;
+  var sel = ptSelected();
+  var chips = PT_AXES.map(function(a){
+    var on = !!PT_SEL[a.key];
+    return '<button type="button" class="pt-chip' + (on ? ' on' : '') + '" data-ptax="' + esc(a.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓ ' : '') + esc(a.label) + '<small>' + esc(a.board) + '</small></button>';
+  }).join('');
+  host.innerHTML = '<div class="pt-chips" role="group" aria-label="핀터레스트 3보드 스타일 축">' + chips + '</div>'
+    + (sel.length ? '<div class="pt-cards">' + sel.map(ptCardHTML).join('') + '</div>' : '<p class="pt-empty">아직 선택한 축이 없습니다. 칩을 누르면 <b>다음 생성 프롬프트</b> · <b>이 스타일로 더 만들기 요청</b> · <b>AI 개선 요청서</b>에 한/영 지시문이 즉시 붙습니다.</p>')
+    + '<details class="pt-prev" open><summary>선택 축 적용 프롬프트 미리보기 (한/영)</summary><pre class="pt-pre" id="ptPreview">' + esc(buildAxisPrompt()) + '</pre>'
+    + '<div class="pt-acts"><button type="button" class="btn sm" id="ptCopyPrompt" data-pact="copy">프롬프트 복사</button><button type="button" class="btn sm primary" id="ptReqBtn" data-pact="req">AI 개선 요청서 열기</button></div></details>';
+}
+function buildPtRequestMd(){
+  var t = computeTaste();
+  var list = ptSelected();
+  var L = [];
+  L.push('# 핀 배지 스튜디오 — AI 개선 요청서 (핀터레스트 3보드 스타일 축)');
+  L.push('');
+  L.push('- 생성: ' + fmtDateTime(Date.now()) + ' (KST)');
+  L.push('- 대상: 핀 배지 스튜디오 78종 (정원 1:1 · 지름 960px) — https://newrangx.github.io/circle-badge-lab/');
+  L.push('- 피드백: 좋아요 ' + t.likes + ' · 건너뛰기 ' + t.skips + ' · 요청 큐 ' + activeQueue().length + '건');
+  L.push('');
+  L.push('## 0. 핀터레스트 3보드 스타일 축 (선택 ' + list.length + ')');
+  L.push('');
+  if(!list.length) L.push('- 선택된 축 없음');
+  list.forEach(function(a, i){
+    L.push('### ' + (i+1) + '. ' + a.label + ' — ' + a.board + ' (' + a.access + ')');
+    L.push('- KO: ' + a.ko);
+    L.push('- EN: ' + a.en);
+    if(a.palette.length) L.push('- PALETTE: ' + a.palette.join(' '));
+    L.push('- REF: ' + a.url);
+    L.push('');
+  });
+  L.push('## 1. 취향 가중치 (좋아요 · 건너뛰기)');
+  L.push('');
+  Array.prototype.push.apply(L, buildTastePrompt().split('\n'));
+  L.push('');
+  L.push('## 2. 좋아요 시안');
+  var lk = ITEMS.filter(function(it){ var p = prefOf(it.id); return p && p.action === 'like'; });
+  if(!lk.length) L.push('- 없음');
+  lk.forEach(function(it){ L.push('- ' + it.id + ' · ' + it.name + ' · ' + (styleLabel[it.style]||it.style) + ' / ' + (themeLabel[it.theme]||it.theme) + ' · ' + it.author); });
+  L.push('');
+  L.push('## 3. 건너뛰기 시안 (AVOID)');
+  var sk = ITEMS.filter(function(it){ var p = prefOf(it.id); return p && p.action === 'skip'; });
+  if(!sk.length) L.push('- 없음');
+  sk.forEach(function(it){ L.push('- ' + it.id + ' · ' + it.name + ' · ' + (styleLabel[it.style]||it.style) + ' / ' + (themeLabel[it.theme]||it.theme) + ' · ' + it.author); });
+  L.push('');
+  L.push('## 4. 요청 큐');
+  var q = activeQueue();
+  if(!q.length) L.push('- 없음');
+  q.forEach(function(x){ L.push('- [' + (x.done ? '완료' : '대기') + '] ' + (styleLabel[x.style]||x.style) + ' 기반 · ' + x.target + ' · ' + (x.qty||4) + '종 · ' + x.ai + (x.situation ? ' · ' + x.situation : '')); });
+  L.push('');
+  L.push('## 5. 고정 제작 규칙');
+  L.push('- 모든 배지 정원(1:1) · 동일 지름(1024 캔버스, r=480 · 지름 960px) · 중앙 정렬 · 투명 배경 · 리본·장식 포함 원 밖 돌출 금지.');
+  L.push('- 좋아요·스킵 누적 피드백과 선택한 스타일 축(위 0절·1절)을 반영해 다음 시안 프롬프트를 반복 고도화한다.');
+  return L.join('\n');
+}
+function openPtReqModal(){
+  $('ptReqMd').textContent = buildPtRequestMd();
+  $('ptReqModal').hidden = false;
+  syncBodyLock();
+  $('ptReqSheet').scrollTop = 0;
+}
+function closePtReqModal(){ $('ptReqModal').hidden = true; syncBodyLock(); }
+$('ptAxisHost').addEventListener('click', function(e){
+  var chip = e.target.closest ? e.target.closest('[data-ptax]') : null;
+  if(chip){
+    var k = chip.getAttribute('data-ptax');
+    if(PT_SEL[k]) delete PT_SEL[k]; else PT_SEL[k] = 1;
+    ptSaveSel(); renderAxisHost();
+    if(modalId) fillModal(modalId);
+    return;
+  }
+  var act = e.target.closest ? e.target.closest('[data-pact]') : null;
+  if(!act) return;
+  if(act.getAttribute('data-pact') === 'copy'){
+    copyText(buildAxisPrompt()).then(function(ok){ toast(ok ? '스타일 축 프롬프트를 복사했습니다' : '복사 권한이 없어 실패했습니다'); });
+  } else if(act.getAttribute('data-pact') === 'req'){
+    openPtReqModal();
+  }
+});
+$('ptReqModal').addEventListener('click', function(e){ if(e.target.closest('[data-act="close"]')) closePtReqModal(); });
+$('ptReqCopy').addEventListener('click', function(){ copyText(buildPtRequestMd()).then(function(ok){ toast(ok ? 'AI 개선 요청서를 복사했습니다' : '복사 권한이 없어 실패했습니다'); }); });
+$('ptReqDl').addEventListener('click', function(){
+  var d = new Date(); var ds = d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate());
+  var blob = new Blob([buildPtRequestMd()], { type: 'text/markdown;charset=utf-8' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pin-badge-ai-request-' + ds + '.md';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+  toast('.md 다운로드 — AI 개선 요청서');
+});
+
 function buildTasteJSON(){
   var t = computeTaste();
   function slim(list){ return list.map(function(x){ return { k:x.k, label:x.label, like:x.like, skip:x.skip, score:Math.round(x.score*1000)/1000, weight:x.weight }; }); }
@@ -784,6 +989,16 @@ function buildTastePrompt(){
     if(parts.length) lines.push('- ' + label + ': ' + parts.join(' > '));
   }
   row('스타일', t.style); row('주제', t.theme); row('작성 AI', t.author);
+  var ptList = ptSelected();
+  if(ptList.length){
+    lines.push('- 핀터레스트 스타일 축(선택): ' + ptList.map(function(a){ return a.label + ' [' + a.board + ' · ' + a.access + ']'; }).join(' / '));
+    ptList.forEach(function(a){
+      lines.push('  · ' + a.label + ' KO: ' + a.ko);
+      lines.push('  · ' + a.label + ' EN: ' + a.en);
+      if(a.palette.length) lines.push('  · ' + a.label + ' PALETTE: ' + a.palette.join(' '));
+      lines.push('  · ' + a.label + ' REF: ' + a.board + ' — ' + a.url);
+    });
+  }
   lines.push('- 다음 생성 비중: ' + (t.top.style ? t.top.style.label + ' 계열을 가장 많이, ' : '') + '위 선호 점수 순으로 우선 배분.');
   if(t.skippedIds.length) lines.push('- 건너뛴 시안 ID(스타일 참고용, 재생성 시 변형): ' + t.skippedIds.join(', '));
   lines.push('- 고정 규칙: 모든 배지 정원(1:1) · 동일 지름(1024 캔버스, r=480 · 지름 960px) · 리본·장식 포함 원 밖 돌출 금지 · 중앙 정렬 · 투명 배경.');
@@ -1022,14 +1237,14 @@ function fillModal(id){
   $('mSet').hidden = !it.setIdea;
   $('mFit').innerHTML = '<b>44 / 58mm 적합성</b>' + esc(it.fit);
   $('mFit').hidden = !it.fit;
-  $('mPrompt').textContent = it.prompt;
+  $('mPrompt').textContent = it.prompt + (ptAxisEnSuffix() ? ('\n\n[핀터레스트 스타일 축 추가 지시] ' + ptAxisEnSuffix()) : '');
   $('mPick').textContent = s.on ? ('선택 해제 (' + ord + '번)') : '이 시안 선택';
   $('mPick').classList.toggle('primary', !s.on);
   $('mHint').textContent = s.on ? '현재 PDF에 ' + ord + '번으로 포함됨' : '탭하면 선택되고 PDF에 포함됩니다.';
   $('mMemo').value = s.memo;
   $('mMemo').classList.toggle('has', s.memo.trim().length > 0);
 }
-function anyModalOpen(){ return modalId || !$('reqModal').hidden || !$('queueModal').hidden; }
+function anyModalOpen(){ return modalId || !$('reqModal').hidden || !$('queueModal').hidden || !$('ptReqModal').hidden; }
 function syncBodyLock(){ document.body.style.overflow = anyModalOpen() ? 'hidden' : ''; }
 function openModal(id){
   modalId = id;
@@ -1073,6 +1288,7 @@ $('mMemo').addEventListener('input', function(){
 function updateMemoClass(id, v){ var c = document.querySelector('.card[data-id="' + id + '"] .memo'); if(c){ c.value = v; c.classList.toggle('has', v.trim().length > 0); } }
 document.addEventListener('keydown', function(e){
   if(e.key !== 'Escape') return;
+  if(!$('ptReqModal').hidden){ closePtReqModal(); return; }
   if(!$('reqModal').hidden){ closeReq(); return; }
   if(!$('queueModal').hidden){ closeQueue(); return; }
   if(modalId) closeModal();
@@ -1344,8 +1560,18 @@ function buildRequestPrompt(o){
   lines.push('상황/문구: ' + (o.situation || '자유 구성'));
   lines.push('수량: ' + (o.qty || 4) + '종');
   lines.push('형태 규칙(고정): 모든 배지 정원(1:1) · 동일 지름(1024 캔버스, r=480 · 지름 960px) · 리본·장식 포함 원 밖 돌출 금지 · 중앙 정렬 · 1024×1024 투명 배경');
+  var ptList = ptSelected();
+  if(ptList.length){
+    lines.push('핀터레스트 스타일 축(선택): ' + ptList.map(function(a){ return a.label + ' [' + a.board + ' · ' + a.access + ']'; }).join(' / '));
+    ptList.forEach(function(a){
+      lines.push('  · ' + a.label + ' KO: ' + a.ko);
+      lines.push('  · ' + a.label + ' EN: ' + a.en);
+      if(a.palette.length) lines.push('  · ' + a.label + ' PALETTE: ' + a.palette.join(' '));
+      lines.push('  · ' + a.label + ' REF: ' + a.board + ' — ' + a.url);
+    });
+  }
   lines.push('담당 AI: ' + (o.ai || '피클'));
-  lines.push('요청: 위 기준 시안의 화풍·레이아웃(' + sl + ')을 유지하고, 새 타겟과 상황/문구에 맞게 서로 다른 구도로 ' + (o.qty || 4) + '종을 변형 제작.');
+  lines.push('요청: 위 기준 시안의 화풍·레이아웃(' + sl + ')을 유지하고, 새 타겟과 상황/문구에 맞게 서로 다른 구도로 ' + (o.qty || 4) + '종을 변형 제작.' + (ptList.length ? ' 선택한 핀터레스트 스타일 축을 위 지시대로 반영.' : ''));
   if(src.prompt) lines.push('기준 이미지 프롬프트(영문): ' + src.prompt);
   lines.push('출력: 1024×1024 투명 PNG/WebP, 배지가 캔버스 정중앙 정원 r=480px에 꽉 차게, 원 밖 요소 없음.');
   return lines.join('\n');
@@ -1495,11 +1721,13 @@ window.__badgeLab = {
   itemById: itemById, taste: computeTaste, tasteJSON: buildTasteJSON, tastePrompt: buildTastePrompt,
   buildRequestPrompt: buildRequestPrompt, activeQueue: activeQueue, exportItem: doExport,
   openReq: openReq, openQueue: openQueue, buildPSDBlob: buildPSDBlob, buildSVGString: buildSVGString,
-  itemScore: itemScore, setPref: setPref
+  itemScore: itemScore, setPref: setPref,
+  ptAxisPrompt: buildAxisPrompt, ptRequestMd: buildPtRequestMd, ptSelected: ptSelected, ptToggle: function(k){ if(!ptAxisByKey(k)) return; if(PT_SEL[k]) delete PT_SEL[k]; else PT_SEL[k] = 1; ptSaveSel(); renderAxisHost(); }
 };
 
 bootTheme();
 renderTeam();
+renderAxisHost();
 renderAll();
 updateSync();
 })();

@@ -17,7 +17,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/hub.css?v=24">
+<link rel="stylesheet" href="assets/hub.css?v=25">
 </head>
 <body>
 
@@ -50,7 +50,7 @@
   <p class="updated">
     <span class="u-dot" aria-hidden="true"></span>
     <span>최종 업데이트</span>
-    <time id="updatedAt" datetime="2026-12-28T22:15+09:00">2026.12.28 22:15</time>
+    <time id="updatedAt" datetime="2026-12-28T23:13+09:00">2026.12.28 23:13</time>
   </p>
 
   <!-- 우선 처리 · 컨펌·검토 필요 (data/priority.json) -->
@@ -99,16 +99,16 @@
   <div class="empty" id="empty" hidden>
     <div class="empty-mark">🔍</div>
     <p class="empty-title">조건에 맞는 사이트가 없습니다</p>
-    <p class="empty-desc">검색어를 지우거나 보관함·숨김 목록에서 되돌릴 수 있습니다.</p>
+    <p class="empty-desc">검색어를 지우거나 숨김 처리 목록에서 되돌릴 수 있습니다.</p>
     <button class="btn" id="emptyReset" type="button">검색 지우기</button>
   </div>
 
-  <!-- 완료·보관함 (접은 사이트 · 완료한 우선 처리 항목) -->
-  <section class="archive" id="archive" aria-label="완료·보관함" hidden>
+  <!-- 숨김 처리 (숨긴 사이트 · 접은 사이트 · 안쪽 사이트 아코디언) -->
+  <section class="archive" id="archive" aria-label="숨김 처리" hidden>
     <div class="archive-head">
       <button class="archive-toggle" id="archiveToggle" type="button" aria-expanded="false" aria-controls="archiveBody">
-        <svg class="a-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1.5"/><path d="M6 9v9.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/></svg>
-        <span class="archive-title">완료·보관함</span>
+        <svg class="a-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.6-6.5 9-6.5S21 12 21 12s-3.6 6.5-9 6.5S3 12 3 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4l16 16"/></svg>
+        <span class="archive-title">숨김 처리</span>
         <span class="archive-count num" id="archiveCount">0</span>
         <span class="archive-sub" id="archiveSub"></span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -140,14 +140,15 @@
   </section>
 
   <!-- AI 협업 현황 (메인 허브 하단 노출 · ai-collab-dashboard/data/collabs.json) -->
-  <section class="collab" id="collab" aria-label="AI 협업 현황">
+  <section class="collab collapsed" id="collab" aria-label="AI 협업 현황">
     <div class="collab-head">
-      <div class="collab-heading">
+      <button class="collab-toggle" id="collabToggle" type="button" aria-expanded="false" aria-controls="collabBody collabDone" title="AI 협업 현황 접기 · 펼치기">
         <svg class="collab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/></svg>
         <h2 class="collab-title">AI 협업 현황</h2>
         <span class="collab-count num" id="collabCount">0</span>
         <span class="collab-sub" id="collabSub"></span>
-      </div>
+        <svg class="chev collab-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
       <a class="collab-open" href="https://newrangx.github.io/ai-collab-dashboard/" data-track data-track-name="AI 협업 현황">전체 현황 열기 <span aria-hidden="true">↗</span></a>
     </div>
     <div class="collab-body" id="collabBody">
@@ -289,7 +290,7 @@
       </button>
       <button class="item-act" type="button" data-item-act="fold">
         <span class="ia-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1.5"/><path d="M6 9v9.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/></svg></span>
-        <span class="ia-main"><span class="ia-title">완료·접기</span><span class="ia-sub">기본 화면에서 빼고 완료·보관함으로 모읍니다</span></span>
+        <span class="ia-main"><span class="ia-title">완료·접기</span><span class="ia-sub">기본 화면에서 빼고 숨김 처리 목록으로 모읍니다</span></span>
       </button>
       <button class="item-act" type="button" data-item-act="hide">
         <span class="ia-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 12S7 5.5 12 5.5 20.5 12 20.5 12 17 18.5 12 18.5 3.5 12 3.5 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4.5 19.5 19.5 4.5"/></svg></span>
@@ -398,6 +399,6 @@
 </dialog>
 
 <script src="dsync.js?v=1"></script>
-<script src="assets/hub.js?v=55"></script>
+<script src="assets/hub.js?v=56"></script>
 </body>
 </html>

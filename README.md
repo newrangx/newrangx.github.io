@@ -12,13 +12,12 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-28 기준 25곳)
+## 수록 사이트 (2026-12-28 기준 24곳)
 
 | 사이트 | 주소 |
 |---|---|
 | 매출 현황 (PIN) | https://newrangx.github.io/ops-dashboard/ |
 | 뉴랑마켓 인사이트 (12월 세무 체크리스트 바로가기 포함) | https://newrangx.github.io/newrang-market-insight/ · https://newrangx.github.io/tax-checklist-2026/ |
-| 취업 에이전트 | https://newrangx.github.io/job-agent-dashboard/ |
 | 한화시스템 면접 대비 | https://newrangx.github.io/hanwha-interview.html |
 | AI 협업 현황 | https://newrangx.github.io/ai-collab-dashboard/ |
 | 아침 브리핑 대시보드 | https://newrangx.github.io/morning-briefing-dashboard/ |
@@ -43,7 +42,14 @@
 | 글반장 B안 시각 미리보기 | https://newrangx.github.io/banjang-b-preview/ |
 
 사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
-홈페이지 관련 3곳·학습·전화영어·수학 놀이터 6곳·블로그 2곳·SNS 3곳은 각각 `홈페이지`·`Study`·`블로그 포스팅`·`SNS 캐러셀 · 릴스` 묶음 카드로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`). 카드 배지의 `3곳`·`6곳`·`2곳`·`3곳`을 누르지 않고 **카드 자체를 누르면** 세부 링크 시트가 열리고, 각 링크는 기존처럼 `data-track`으로 클릭을 셉니다. `12월 말 세무 체크리스트`는 별도 카드에서 내렸지만 사이트·URL(`tax-checklist-2026/`)은 그대로 두고 `뉴랑마켓 인사이트` 카드의 바로가기 칩(`CARD_QUICK`)으로 엽니다.
+홈페이지 관련 3곳·학습·전화영어·수학 놀이터 6곳·블로그 2곳·SNS 3곳은 각각 `홈페이지`·`Study`·`블로그 포스팅`·`SNS 캐러셀 · 릴스` 묶음 카드로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`). 카드 배지의 `3곳`·`6곳`·`2곳`·`3곳`을 누르지 않고 **카드 자체를 누르면** 세부 링크 시트가 열리고, 각 링크는 기존처럼 `data-track`으로 클릭을 셉니다. `12월 말 세무 체크리스트`는 별도 카드에서 내렸지만 사이트·URL(`tax-checklist-2026/`)은 그대로 두고 `뉴랑마켓 인사이트` 카드의 바로가기 칩(`CARD_QUICK`)으로 엽니다. `취업 에이전트`(`job-agent-dashboard/`)는 2026-12-28 `RETIRED`로 허브 카드에서만 내렸고 사이트·URL·파일은 그대로 보존합니다.
+
+## v56 변경 (2026-12-28)
+- **`취업 에이전트` 카드 `RETIRED`(숨김)**: `RETIRED` 목록 추가 + `DEFAULT_SITES`에서 제거 → 기본 24곳. `job-agent-dashboard` 파일·URL은 그대로 보존.
+- **`AI 협업 현황` 접기(기본 접힘)**: 제목 줄(아이콘 · `AI 협업 현황` · 진행/대기 카운트 · 요약 · 화살표)만 한 줄로 보이고, 클릭하면 펼쳐진다. 펼침/접힘은 `localStorage hub-ai-collab-open`에 저장, `전체 현황 열기 ↗` 링크는 그대로.
+- **`완료·보관함` → `숨김 처리` 2단 아코디언**: 바깥 `숨김 처리` 섹션(기본 접힘 · `newrang-hub-archive-open` 저장) 안에 **숨긴 사이트(`hidden`) + 접은 사이트(`folded`)**가 각각 `<details>` 아코디언(접힘 = 배지+사이트명 한 줄, 펼침 = 설명·URL·`사이트 열기`·`표시`/`되돌리기`)으로 들어간다. **우선 처리 항목은 보관함에서 완전히 제외**. 되돌리기는 푸터 `숨김·삭제 관리`와 상태를 함께 맞춘다.
+- **카드 설명·`UPDATED_BAKED` 최신화**: `핀 배지 스튜디오`(핀터레스트 3보드 스타일 축·프롬프트·AI 개선 요청서) · `한국관광 원형 배지`(3보드 스타일 축·프롬프트 5종·AI 개선 요청서) · `글반장 배경 이미지`(v10 · AI 팀 진행 보드·메모 정리 · 10년 원본 톤 신규 생성·3인 고도화).
+- **모든 `<dialog>`(관리·항목 관리·그룹 시트·이름 변경·숨김·삭제 관리·클릭 통계)에 `Esc` + 바깥(백드롭) 클릭 닫기** 적용. `assets/hub.js?v=56` · `assets/hub.css?v=25`.
 
 ## 카드 이름 변경 · 묶음 카드 시트 (2026-12-24)
 - 모든 사이트 카드(일반·묶음 카드 모두)의 `⋯` → **이름 변경**으로 제목을 직접 바꿉니다. 저장하면 `localStorage`(`newrang-hub-v1`)와 `dsync` `hub/layout`에 즉시 반영되어 새로고침·다른 기기에서도 유지됩니다.
@@ -57,9 +63,9 @@
 - **묶음 카드 2개 신설**: `블로그 포스팅`(`bloggroup`: POP 글씨 기원 · 해외사례 / 글반장 운세·타로 · 수학 놀이터) · `SNS 캐러셀 · 릴스`(`snsgroup`: POP 글씨 기원 캐러셀 8장 3인 = `pop-origin/#carousel` / 글반장 SNS 카드뉴스 A·B안·3인 / 글반장 SNS 인기글 큐레이터). `MERGED_INTO`로 기존 독립 `blogpreview`·`gbsnspreview`·`quotecurator` 카드 자동 통합, `ICONS`·`ICON_TONE`·`REPO_OF`·`UPDATED_BAKED` 동기화.
 - `UPDATED_BAKED`에 이번에 고친 `banjang-bg-lab`·`pop-studio`·`korea-tour-badges`·`pop-origin` 최신 시각 반영, `assets/hub.js?v=55`.
 
-## 완료·접기 · 숨기기 · 삭제 (2026-12-22)
+## 숨김 처리 · 완료·접기 · 숨기기 · 삭제 (2026-12-22 · 2026-12-28 개편)
 - 일반 사이트 카드와 상단 우선 처리 항목 모두에서 `⋯` 버튼을 누르면 **항목 관리** 창이 열립니다.
-- **완료·접기**: 기본 화면에서 빼고 사이트 그리드 아래의 접이식 **「완료·보관함 (N)」** 섹션으로 모읍니다. 보관함을 펼치면 항목마다 **되돌리기**가 있습니다. 우선 처리 항목의 기존 **완료** 버튼도 같은 보관함으로 옮깁니다.
+- **완료·접기**: 기본 화면에서 빼고 사이트 그리드 아래의 접이식 **「숨김 처리 (N)」** 섹션 (바깥 접기 → 안쪽 사이트 아코디언)으로 모읍니다. **우선 처리 항목은 이 보관함에 넣지 않습니다.**
 - **숨기기**: 화면에서 감춥니다. 푸터 **「숨김·삭제 관리 (N)」**이나 관리 창의 **숨긴·삭제 항목 관리**에서 **표시**로 되돌립니다.
 - **삭제하기**: 확인 단계를 거쳐 목록에서 지웁니다. 기본 내장 카드는 `removed` 목록으로, 사용자가 추가한 카드는 `removedCustom` 목록으로 남아 **숨김·삭제 관리 → 삭제한 사이트**에서 **되돌리기**가 됩니다(기본 카드는 원래 순서 자리로 복귀).
 - 상태 저장: 사이트의 `folded`·`hidden`·`removed`·`removedCustom`은 `layout` 문서에 들어가 `dsync` `hub` 앱으로 동기화됩니다. 우선 처리 항목은 `priorityHidden`(완료)·`priorityMuted`(숨김)·`priorityRemoved`(삭제) 세 플래그 맵으로 같은 시각 `t`를 찍어 마지막 조작이 이기게 했습니다(기존 `priorityHidden` 데이터와 호환).
@@ -101,8 +107,9 @@
 - 정렬은 기한이 가까운 순(기한 없음은 뒤), 같은 날짜면 `deadline → interview → confirm → check → review`. 기한이 오늘이거나 지났으면 빨간 날짜로 표시합니다.
 - 각 항목 오른쪽의 **완료** 버튼을 누르면 완료·보관함으로 옮겨집니다. `⋯` 버튼에서는 완료·접기·숨기기·삭제를 고를 수 있습니다. 상태는 `localStorage`(`newrang-hub-priority-hidden`·`-muted`·`-removed`)에 저장되고 `dsync.js`의 `hub` 앱 `priorityHidden`·`priorityMuted`·`priorityRemoved` 키로 폰·PC가 합쳐집니다. 모두 처리하면 빈 상태 안내가 나오고, 되돌리기는 보관함이나 숨김·삭제 관리에서 합니다.
 
-## AI 협업 현황 (하단 노출)
+## AI 협업 현황 (하단 노출 · 기본 접힘)
 - 카드 그리드 아래에서 `ai-collab-dashboard/data/collabs.json`을 읽어 진행 중·대기·예정 항목과 단계 진행 바를 바로 보여 줍니다.
+- **기본은 접힘** — 제목 줄에 진행/대기 카운트와 요약만 보이고, 제목 줄을 누르면 펼쳐집니다(`localStorage hub-ai-collab-open`, `1`이면 펼침).
 - 완료 건은 `완료 N건` 접기 요약으로 두고, 상단 오른쪽 **전체 현황 열기 ↗**로 전체 대시보드에 갑니다. 불러오지 못하면 폴백 안내를 보여 줍니다.
 
 ## 카드 안 바로가기 칩 (3안 비교)
