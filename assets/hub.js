@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v57 (12-28: 초등 교표 복원 갤러리·일러스트레이터 화풍 갤러리·빈티지 캘린더 무드보드 신규 3곳 등록 · 100대 명산 배지·마그넷 카드 이름·설명 최신화 · UPDATED_BAKED 4곳 갱신) */
+/* 메인 허브 · hub.js · v58 (12-29: 초등 교표 복원 갤러리 → 초등학교 교표 리디자인 이름·설명 갱신 — 75곳 · 폐교 위험 19곳 제외 · 전교생 2026 배지 · UPDATED_BAKED schoolemblems 갱신) */
 (() => {
   'use strict';
 
@@ -39,7 +39,8 @@
     { url: 'https://newrangx.github.io/badge-insight-web/', from: '배지·상장 레퍼런스 갤러리', to: '미니 상장 · 도장 레퍼런스' },
     { url: 'https://newrangx.github.io/completion-certs/', from: '전국 완주·인증 상장·뱃지 사례', to: '둘레길 인증상장' },
     { url: 'https://newrangx.github.io/pop-studio/', from: 'POP 글씨 스튜디오', to: 'POP 글씨 메이커' },
-    { url: 'https://newrangx.github.io/mountain-goods/', from: '정상석·등산 굿즈 조사', to: '100대 명산 배지 · 마그넷' }
+    { url: 'https://newrangx.github.io/mountain-goods/', from: '정상석·등산 굿즈 조사', to: '100대 명산 배지 · 마그넷' },
+    { url: 'https://newrangx.github.io/school-emblems/', from: '초등 교표 복원 갤러리', to: '초등학교 교표 리디자인' }
   ];
   /* 하나로 묶은 카드 — 저장본에 옛 기본 카드가 남아 있으면 묶음 카드 하나로 바꾼다. */
   const MERGED_INTO = [
@@ -163,7 +164,10 @@
       to: '원형 배지 6주제 78종 · 정원(1:1·960px) · PSD/SVG/PNG · 핀터레스트 3보드 스타일 축(볼드 아크·일본 활판·어워드·전통×현대·80s) 프롬프트·AI 개선 요청서 조합' },
     { url: 'https://newrangx.github.io/mountain-goods/',
       from: '정상석·산악회 굿즈 실물 25종 갤러리 · 저작권 가이드 · 일러스트 프롬프트 생성기',
-      to: '디자인 3안 2개 나란히 비교 · 형태 3종(44/58/정사각/직사각, 75mm 중단) · 시장 레퍼런스 25종 비교 · 파일럿 10산 · 100대 명산 체크리스트' }
+      to: '디자인 3안 2개 나란히 비교 · 형태 3종(44/58/정사각/직사각, 75mm 중단) · 시장 레퍼런스 25종 비교 · 파일럿 10산 · 100대 명산 체크리스트' },
+    { url: 'https://newrangx.github.io/school-emblems/',
+      from: '서울·경기 오래된 초등학교 34곳 실제 교표(34/34 확보 · 실측 저화질 31곳) · 2곳 비교 · 복원 큐',
+      to: '서울·경기 75곳 실제 교표(75/75 확보 · 저화질 64곳) · 전교생 2026 배지 · 폐교 위험 19곳 제외 · 2곳 비교 · 복원 큐' }
   ];
 
   const DEFAULT_SITES = [
@@ -309,9 +313,9 @@
     },
     {
       id: 'schoolemblems',
-      name: '초등 교표 복원 갤러리',
+      name: '초등학교 교표 리디자인',
       url: 'https://newrangx.github.io/school-emblems/',
-      desc: '서울·경기 오래된 초등학교 34곳 실제 교표(34/34 확보 · 실측 저화질 31곳) · 2곳 비교 · 복원 큐',
+      desc: '서울·경기 75곳 실제 교표(75/75 확보 · 저화질 64곳) · 전교생 2026 배지 · 폐교 위험 19곳 제외 · 2곳 비교 · 복원 큐',
       locked: false
     },
     {
@@ -812,7 +816,7 @@
     'https://newrangx.github.io/banjang-bg-lab/': '2026-12-28T23:13:00+09:00',
     'https://newrangx.github.io/pop-studio/': '2026-12-28T22:15:04+09:00',
     'https://newrangx.github.io/korea-tour-badges/': '2026-12-28T23:13:00+09:00',
-    'https://newrangx.github.io/school-emblems/': '2026-12-28T23:35:34+09:00',
+    'https://newrangx.github.io/school-emblems/': '2026-12-29T00:44:52+09:00',
     'https://newrangx.github.io/illustrators-gallery/': '2026-12-28T23:27:56+09:00',
     'https://newrangx.github.io/vintage-calendar-board/': '2026-12-28T23:27:18+09:00'
   };

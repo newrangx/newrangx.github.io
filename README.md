@@ -36,7 +36,7 @@
 | 핀 배지 스튜디오 | https://newrangx.github.io/circle-badge-lab/ |
 | POP 글씨 메이커 | https://newrangx.github.io/pop-studio/ |
 | 한국관광 원형 배지 | https://newrangx.github.io/korea-tour-badges/ |
-| 초등 교표 복원 갤러리 | https://newrangx.github.io/school-emblems/ |
+| 초등학교 교표 리디자인 | https://newrangx.github.io/school-emblems/ |
 | 글반장 배경 이미지 | https://newrangx.github.io/banjang-bg-lab/ |
 | 일러스트레이터 화풍 갤러리 | https://newrangx.github.io/illustrators-gallery/ |
 | 100대 명산 배지 · 마그넷 | https://newrangx.github.io/mountain-goods/ |
@@ -46,6 +46,11 @@
 
 사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
 홈페이지 관련 3곳·학습·전화영어·수학 놀이터 6곳·블로그 2곳·SNS 3곳은 각각 `홈페이지`·`Study`·`블로그 포스팅`·`SNS 캐러셀 · 릴스` 묶음 카드로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`). 카드 배지의 `3곳`·`6곳`·`2곳`·`3곳`을 누르지 않고 **카드 자체를 누르면** 세부 링크 시트가 열리고, 각 링크는 기존처럼 `data-track`으로 클릭을 셉니다. `12월 말 세무 체크리스트`는 별도 카드에서 내렸지만 사이트·URL(`tax-checklist-2026/`)은 그대로 두고 `뉴랑마켓 인사이트` 카드의 바로가기 칩(`CARD_QUICK`)으로 엽니다. `취업 에이전트`(`job-agent-dashboard/`)는 2026-12-28 `RETIRED`로 허브 카드에서만 내렸고 사이트·URL·파일은 그대로 보존합니다.
+
+## v58 변경 (2026-12-29)
+- **`초등 교표 복원 갤러리` → `초등학교 교표 리디자인`**: 카드 이름·설명을 `school-emblems` 커밋 `c384439` 기준으로 갱신(`서울·경기 75곳 실제 교표(75/75 확보 · 저화질 64곳) · 전교생 2026 배지 · 폐교 위험 19곳 제외 · 2곳 비교 · 복원 큐`). `RENAMED`·`DESC_UPDATES`에 옛 이름·옛 설명 마이그레이션 추가.
+- **`school-emblems` 개편**: 서울·경기 75곳(서울 42 · 경기 33)으로 확장 — 기존 34곳 유지 + 신규 41곳(학교상징 페이지 원본·포스터 크롭 실측). 학교알리미 2026 공시 전교생 수 배지(100명+ `안정`), 폐교·통폐합 위험 19곳 제외 접이식 표 추가. 제외 0곳(기존 34곳·신규 41곳 모두 기준 통과).
+- **`UPDATED_BAKED` `schoolemblems`**: `2026-12-29T00:44:52+09:00`(커밋 `c384439` 시각). `index.html` 최종 업데이트 `2026.12.29 00:50` · `assets/hub.js?v=58` · `assets/hub.css?v=25`.
 
 ## v57 변경 (2026-12-28)
 - **신규 독립 리포 3곳 등록** → 기본 27곳: `초등 교표 복원 갤러리`(`school-emblems` · 서울·경기 오래된 초등학교 34곳 실사 34/34 · 실측 저화질 31곳 · 2곳 비교 · 복원 큐) · `일러스트레이터 화풍 갤러리`(`illustrators-gallery` · 71인 · 대표작 143장 · 꼭 알아야 할 작가 21인 · 2인 비교 · 그림 보드 취향 축) · `빈티지 캘린더 무드보드`(`vintage-calendar-board` · 51건 실사 51/51 · 가격·형태 필터 · 2개 비교 · 2027 개편 후보).
