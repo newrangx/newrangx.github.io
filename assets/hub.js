@@ -816,7 +816,7 @@
     'https://newrangx.github.io/banjang-bg-lab/': '2026-12-28T23:13:00+09:00',
     'https://newrangx.github.io/pop-studio/': '2026-12-28T22:15:04+09:00',
     'https://newrangx.github.io/korea-tour-badges/': '2026-12-28T23:13:00+09:00',
-    'https://newrangx.github.io/school-emblems/': '2026-12-29T00:44:52+09:00',
+    'https://newrangx.github.io/school-emblems/': '2026-12-29T00:50:27+09:00',
     'https://newrangx.github.io/illustrators-gallery/': '2026-12-28T23:27:56+09:00',
     'https://newrangx.github.io/vintage-calendar-board/': '2026-12-28T23:27:18+09:00'
   };
