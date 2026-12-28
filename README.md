@@ -12,7 +12,7 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-28 기준 24곳)
+## 수록 사이트 (2026-12-28 기준 27곳)
 
 | 사이트 | 주소 |
 |---|---|
@@ -36,13 +36,22 @@
 | 핀 배지 스튜디오 | https://newrangx.github.io/circle-badge-lab/ |
 | POP 글씨 메이커 | https://newrangx.github.io/pop-studio/ |
 | 한국관광 원형 배지 | https://newrangx.github.io/korea-tour-badges/ |
+| 초등 교표 복원 갤러리 | https://newrangx.github.io/school-emblems/ |
 | 글반장 배경 이미지 | https://newrangx.github.io/banjang-bg-lab/ |
-| 정상석·등산 굿즈 조사 | https://newrangx.github.io/mountain-goods/ |
+| 일러스트레이터 화풍 갤러리 | https://newrangx.github.io/illustrators-gallery/ |
+| 100대 명산 배지 · 마그넷 | https://newrangx.github.io/mountain-goods/ |
+| 빈티지 캘린더 무드보드 | https://newrangx.github.io/vintage-calendar-board/ |
 | 둘레길 인증상장 | https://newrangx.github.io/completion-certs/ |
 | 글반장 B안 시각 미리보기 | https://newrangx.github.io/banjang-b-preview/ |
 
 사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
 홈페이지 관련 3곳·학습·전화영어·수학 놀이터 6곳·블로그 2곳·SNS 3곳은 각각 `홈페이지`·`Study`·`블로그 포스팅`·`SNS 캐러셀 · 릴스` 묶음 카드로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`). 카드 배지의 `3곳`·`6곳`·`2곳`·`3곳`을 누르지 않고 **카드 자체를 누르면** 세부 링크 시트가 열리고, 각 링크는 기존처럼 `data-track`으로 클릭을 셉니다. `12월 말 세무 체크리스트`는 별도 카드에서 내렸지만 사이트·URL(`tax-checklist-2026/`)은 그대로 두고 `뉴랑마켓 인사이트` 카드의 바로가기 칩(`CARD_QUICK`)으로 엽니다. `취업 에이전트`(`job-agent-dashboard/`)는 2026-12-28 `RETIRED`로 허브 카드에서만 내렸고 사이트·URL·파일은 그대로 보존합니다.
+
+## v57 변경 (2026-12-28)
+- **신규 독립 리포 3곳 등록** → 기본 27곳: `초등 교표 복원 갤러리`(`school-emblems` · 서울·경기 오래된 초등학교 34곳 실사 34/34 · 실측 저화질 31곳 · 2곳 비교 · 복원 큐) · `일러스트레이터 화풍 갤러리`(`illustrators-gallery` · 71인 · 대표작 143장 · 꼭 알아야 할 작가 21인 · 2인 비교 · 그림 보드 취향 축) · `빈티지 캘린더 무드보드`(`vintage-calendar-board` · 51건 실사 51/51 · 가격·형태 필터 · 2개 비교 · 2027 개편 후보).
+- **`100대 명산 배지 · 마그넷` 카드 최신화**: 이름 `정상석·등산 굿즈 조사` → `100대 명산 배지 · 마그넷`(`DEFAULT_SITES`·`RENAMED`), 설명을 커밋 `c58d77e` 기준(`디자인 3안 2개 나란히 비교 · 형태 3종(44/58/정사각/직사각, 75mm 중단) · 시장 레퍼런스 25종 비교 · 파일럿 10산 · 100대 명산 체크리스트`)으로 갱신(`DESC_UPDATES`에 옛 설명 마이그레이션 추가).
+- **`ICONS`·`ICON_TONE`·`REPO_OF`·`UPDATED_BAKED` 4곳 동기화**: 신규 3곳은 독립 저장소(`newrangx/school-emblems` · `newrangx/illustrators-gallery` · `newrangx/vintage-calendar-board`) 마지막 커밋 시각(23:35:34 · 23:27:56 · 23:27:18 KST), `mountain-goods`는 `c58d77e` 시각(23:29:50 KST). `index.html` 최종 업데이트 `2026.12.28 23:39` · `assets/hub.js?v=57` · `assets/hub.css?v=25`.
+- v56 기능 전부 유지: `취업 에이전트` `RETIRED` · `AI 협업 현황` 접힘 · `숨김 처리` 2단 아코디언 · 모든 `<dialog>` ESC·바깥 클릭 닫기 · `블로그 포스팅`·`SNS 캐러셀 · 릴스` 묶음 카드 · `math4`→`Study` · `taxcheck`→`뉴랑마켓 인사이트` · `POP 글씨 메이커`.
 
 ## v56 변경 (2026-12-28)
 - **`취업 에이전트` 카드 `RETIRED`(숨김)**: `RETIRED` 목록 추가 + `DEFAULT_SITES`에서 제거 → 기본 24곳. `job-agent-dashboard` 파일·URL은 그대로 보존.
