@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>POP 글씨 스튜디오 — 뉴랑 디자인</title>
-<meta name="description" content="연희김치 3D 손글씨 POP + 지과장 12스타일 + 해외 스타일 DNA 레퍼런스 보드(핀터레스트형) — 좋아요 취향 알고리즘으로 맞춤 POP 프롬프트 자동 조립, AI별 프롬프트, 구도·배치 미리보기, 13회차 작업 내역, 단가·시장 벤치마킹 견적표">
+<title>POP 글씨 메이커 — 뉴랑 디자인</title>
+<meta name="description" content="POP 글씨 메이커 — 연희김치 3D 손글씨 POP + 지과장 12스타일 + 해외 스타일 DNA 레퍼런스 보드(핀터레스트형) — 좋아요·건너뛰기 피드백과 취향 알고리즘으로 맞춤 POP 프롬프트 자동 조립, AI 개선 요청서(DO/AVOID), AI별 프롬프트, 구도·배치 미리보기, 13회차 작업 내역, 단가·시장 벤치마킹 견적표">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1319" media="(prefers-color-scheme: dark)">
@@ -22,7 +22,7 @@
           <svg viewBox="0 0 24 24"><path d="M4 20.5 8.6 8.2a1 1 0 0 1 1.9.1l1.7 5.4 2.6-2.8a1 1 0 0 1 1.7.4l2.9 9.2"/><path d="M3 20.5h18"/></svg>
         </span>
         <div class="brand-txt">
-          <h1>POP 글씨 스튜디오</h1>
+          <h1>POP 글씨 메이커</h1>
           <p class="brand-sub">연희김치 확정 DNA + 지과장 12스타일 + 국내·해외 레퍼런스 보드</p>
         </div>
       </div>
@@ -98,6 +98,16 @@
     <div class="refs-viewtabs" role="tablist" aria-label="레퍼런스 보기 전환">
       <button type="button" class="rv-tab" id="rvTab-board" role="tab" data-rv="board" aria-selected="true" aria-controls="refsRegionChips">레퍼런스 보드 38장</button>
       <button type="button" class="rv-tab" id="rvTab-g14" role="tab" data-rv="g14" aria-selected="false" aria-controls="g14View">해외 벤치마킹 14건<span class="tab-new">NEW</span></button>
+    </div>
+
+    <!-- v4: 피드백 필터 탭 (전체 · 좋아요 · 건너뛰기) + 상단 배지(좋아요 N · 건너뛰기 M) + AI 개선 요청서 -->
+    <div class="refs-fbrow" id="refsFbRow">
+      <div class="refs-fbtabs" id="refsFbTabs" role="tablist" aria-label="피드백 필터"></div>
+      <div class="fb-summary">
+        <span class="fb-counter" id="fbCounter">좋아요 0 · 건너뛰기 0</span>
+        <span class="fb-sample" id="fbSampleBadge" hidden>표본 부족 · 참고용</span>
+        <button class="btn sm primary" id="fbReqBtn" type="button">AI 개선 요청서</button>
+      </div>
     </div>
 
     <!-- 국가/지역 필터 칩 (항상 노출 · 1줄) -->
@@ -348,6 +358,12 @@
             <button class="ai-tab" role="tab" data-ai="chatgpt" aria-selected="false">챗GPT</button>
             <button class="ai-tab" role="tab" data-ai="muse" aria-selected="false">뮤즈</button>
             <button class="ai-tab" role="tab" data-ai="pickle" aria-selected="false">피클</button>
+          </div>
+          <div class="fb-opt-row" id="fbOptRow" aria-label="피드백 DO·AVOID 반영 옵션">
+            <span class="fb-opt-label">피드백 반영</span>
+            <label class="switch small"><input type="checkbox" id="optFbDo" checked><span class="track"></span>DO 반영</label>
+            <label class="switch small"><input type="checkbox" id="optFbAvoid" checked><span class="track"></span>AVOID 반영</label>
+            <span class="thin fb-opt-note" id="fbOptNote"></span>
           </div>
           <textarea id="promptOut" class="prompt-box" readonly spellcheck="false" aria-label="생성된 프롬프트"></textarea>
           <div class="prompt-foot">
@@ -685,6 +701,49 @@
     <button class="btn primary" id="rmSave" type="submit" form="roundForm">저장</button>
   </div>
 </aside>
+
+<!-- v4: 건너뛰기(방향 안 맞음) 피드백 시트 -->
+<div class="fb-sheet-back" id="fbSheet" hidden role="dialog" aria-modal="true" aria-labelledby="fbSheetTitle">
+  <div class="fb-sheet" id="fbSheetCard" role="document">
+    <div class="fb-sheet-grab" aria-hidden="true"></div>
+    <div class="fb-sheet-head">
+      <div class="fb-sheet-headtxt">
+        <h3 id="fbSheetTitle">건너뛰기 — 방향 안 맞음</h3>
+        <p class="fb-sheet-sub" id="fbSheetMeta"></p>
+      </div>
+      <button class="btn sm" id="fbSheetClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="fb-sheet-body">
+      <p class="fb-sheet-label">이유 <span>여러 개 선택 가능 · 선택 안 해도 저장됩니다</span></p>
+      <div class="fb-chips" id="fbChipRow" role="group" aria-label="건너뛰기 사유"></div>
+      <p class="fb-sheet-label">자유 메모</p>
+      <textarea id="fbMemo" class="fb-memo" rows="3" maxlength="600" placeholder="예: 이 글씨체는 우리 상품과 안 어울림 · 색이 너무 촌스러움"></textarea>
+    </div>
+    <div class="fb-sheet-foot">
+      <button class="btn sm" id="fbRestore" type="button">건너뛰기 해제 · 복구</button>
+      <div style="flex:1"></div>
+      <button class="btn sm" id="fbCancel" type="button">닫기</button>
+      <button class="btn sm primary" id="fbSave" type="button">사유 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- v4: AI 개선 요청서 (DO / AVOID / 다음 POP 리소스 탐색·프롬프트 생성 가이드) -->
+<div class="fb-req-back" id="fbReqModal" hidden role="dialog" aria-modal="true" aria-label="AI 개선 요청서">
+  <div class="fb-req-card" role="document">
+    <div class="fb-req-head">
+      <div><h3>AI 개선 요청서 — POP 글씨 메이커</h3><p class="fb-req-sub" id="fbReqSub"></p></div>
+      <button class="btn sm" id="fbReqClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="fb-req-badges" id="fbReqBadges"></div>
+    <pre class="fb-req-pre" id="fbReqPre"></pre>
+    <div class="fb-req-foot">
+      <button class="btn sm primary" id="fbReqCopy" type="button">전체 복사</button>
+      <button class="btn sm" id="fbReqMd" type="button">.md 다운로드</button>
+      <button class="btn sm" id="fbReqJson" type="button">.json 다운로드</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="printSheet" aria-hidden="true"></div>

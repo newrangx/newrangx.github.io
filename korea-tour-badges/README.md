@@ -98,6 +98,13 @@
   - 평가 JSON 내보내기에 `reasons12`(12개 사유 카운트)·`reasonVocab`·`mismatchGuard` 포함.
 - 검증 스크립트: `test_ktb_mismatch12.py` (로컬 PC 1440×900 · 레거시 호환 · 표본 충분 · 모바일 390×844 · 라이브 모드 `live`).
 
+## 사유 칩 누적순 자동 정렬 — 2026-12-28 추가 (v9)
+
+- `방향 안 맞음` 사유 칩 12개(`REASONS`)와 `수정 요청` 빠른 칩 10개(`REVISE_CHIPS`)를 **전체 누적 피드백(`feedback_v1`)에서 많이 선택된 순(동률은 기본 순서)**으로 앞쪽에 자동 배치한다.
+- 칩 라벨 옆에 작은 누적 횟수 `N+`(`2+` 등, 0회는 표시 안 함)를 표시하고, 선택된 칩은 기존 `✓`와 함께 보인다.
+- 정렬 순서는 카드 사유 팝오버(`#reasonPop`)·라이트박스(`#mReason`)·수정 요청 시트(`#revSheet`)를 **연 순간에 한 번 고정**해, 칩을 누를 때마다 자리가 흔들리지 않는다(닫고 다시 열면 최신 누적값 기준으로 재정렬).
+- 기존 12개 사유 코드·`chips[]`·`r`·`memo`·`mat` 저장 구조와 `dsync`(`app:'korea-tour-badges'`, `key:'feedback_v1'`)는 그대로다. 40종 정원 중앙정렬·투명 배경(`data.js?v=center1`)도 그대로 보존.
+
 ## 데이터·파일
 
 - `data.js` — `window.BADGE_DATA` (items 40 + styles + motifs + market). 생성 스크립트: `work/korea-badges/gen_data.py`

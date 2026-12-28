@@ -12,13 +12,12 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-28 기준 28곳)
+## 수록 사이트 (2026-12-28 기준 25곳)
 
 | 사이트 | 주소 |
 |---|---|
 | 매출 현황 (PIN) | https://newrangx.github.io/ops-dashboard/ |
-| 12월 말 세무 체크리스트 | https://newrangx.github.io/tax-checklist-2026/ |
-| 뉴랑마켓 인사이트 | https://newrangx.github.io/newrang-market-insight/ |
+| 뉴랑마켓 인사이트 (12월 세무 체크리스트 바로가기 포함) | https://newrangx.github.io/newrang-market-insight/ · https://newrangx.github.io/tax-checklist-2026/ |
 | 취업 에이전트 | https://newrangx.github.io/job-agent-dashboard/ |
 | 한화시스템 면접 대비 | https://newrangx.github.io/hanwha-interview.html |
 | AI 협업 현황 | https://newrangx.github.io/ai-collab-dashboard/ |
@@ -27,31 +26,36 @@
 | 홈페이지 (묶음 카드) | https://newr.kr/ · https://newrangx.github.io/newr-redesign/ · https://newrangx.github.io/geulbanjang-home/ |
 | 100일 실행 루틴 | https://newrangx.github.io/banjang/routine/ |
 | 구글 드라이브 대시보드 | https://newrangx.github.io/projects/drive-hub/ |
-| 글반장 SNS 인기글 큐레이터 | https://newrangx.github.io/quote-curation-board/ |
-| 한사랑 수학 놀이터 | https://newrangx.github.io/math4/ |
-| Study (묶음 카드) | https://newrangx.github.io/photoshop-lab/ · https://newrangx.github.io/illustrator-lab/ · https://newrangx.github.io/procreate-lab/ · https://newrangx.github.io/english-kids/ · https://newrangx.github.io/english-adult/ |
+| SNS 캐러셀 · 릴스 (묶음 카드) | https://newrangx.github.io/pop-origin/#carousel · https://newrangx.github.io/gb-sns-preview/ · https://newrangx.github.io/quote-curation-board/ |
+| Study (묶음 카드) | https://newrangx.github.io/photoshop-lab/ · https://newrangx.github.io/illustrator-lab/ · https://newrangx.github.io/procreate-lab/ · https://newrangx.github.io/english-kids/ · https://newrangx.github.io/english-adult/ · https://newrangx.github.io/math4/ |
 | 프롬프트 분석 | https://newrangx.github.io/prompt-reverse-studio/ |
 | 미니 상장 시안 생성기 | https://newrangx.github.io/mini-cert-studio/ |
 | 미니 상장 · 도장 레퍼런스 | https://newrangx.github.io/badge-insight-web/ |
-| 핀 배지 스튜디오 | https://newrangx.github.io/circle-badge-lab/ |
-| 글반장 배경 이미지 | https://newrangx.github.io/banjang-bg-lab/ |
-| 정상석·등산 굿즈 조사 | https://newrangx.github.io/mountain-goods/ |
-| 블로그 포스팅 프리뷰 | https://newrangx.github.io/blog-preview/ |
+| 블로그 포스팅 (묶음 카드) | https://newrangx.github.io/pop-origin/ · https://newrangx.github.io/blog-preview/ |
 | 검색 광고 | https://newrangx.github.io/ad-dashboard/ |
 | 링크인바이오 | https://newrangx.github.io/link-bio/ |
-| POP 글씨 스튜디오 | https://newrangx.github.io/pop-studio/ |
+| 핀 배지 스튜디오 | https://newrangx.github.io/circle-badge-lab/ |
+| POP 글씨 메이커 | https://newrangx.github.io/pop-studio/ |
 | 한국관광 원형 배지 | https://newrangx.github.io/korea-tour-badges/ |
+| 글반장 배경 이미지 | https://newrangx.github.io/banjang-bg-lab/ |
+| 정상석·등산 굿즈 조사 | https://newrangx.github.io/mountain-goods/ |
 | 둘레길 인증상장 | https://newrangx.github.io/completion-certs/ |
 | 글반장 B안 시각 미리보기 | https://newrangx.github.io/banjang-b-preview/ |
-| 글반장 SNS 카드뉴스 | https://newrangx.github.io/gb-sns-preview/ |
 
 사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
-홈페이지 관련 3곳과 학습·전화영어 5곳은 각각 `홈페이지`·`Study` 묶음 카드로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`). 카드 배지의 `3곳`·`5곳`을 누르지 않고 **카드 자체를 누르면** 세부 링크 시트가 열리고, 각 링크는 기존처럼 `data-track`으로 클릭을 셉니다.
+홈페이지 관련 3곳·학습·전화영어·수학 놀이터 6곳·블로그 2곳·SNS 3곳은 각각 `홈페이지`·`Study`·`블로그 포스팅`·`SNS 캐러셀 · 릴스` 묶음 카드로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`). 카드 배지의 `3곳`·`6곳`·`2곳`·`3곳`을 누르지 않고 **카드 자체를 누르면** 세부 링크 시트가 열리고, 각 링크는 기존처럼 `data-track`으로 클릭을 셉니다. `12월 말 세무 체크리스트`는 별도 카드에서 내렸지만 사이트·URL(`tax-checklist-2026/`)은 그대로 두고 `뉴랑마켓 인사이트` 카드의 바로가기 칩(`CARD_QUICK`)으로 엽니다.
 
 ## 카드 이름 변경 · 묶음 카드 시트 (2026-12-24)
 - 모든 사이트 카드(일반·묶음 카드 모두)의 `⋯` → **이름 변경**으로 제목을 직접 바꿉니다. 저장하면 `localStorage`(`newrang-hub-v1`)와 `dsync` `hub/layout`에 즉시 반영되어 새로고침·다른 기기에서도 유지됩니다.
 - 빈 제목은 저장되지 않고, **기본값으로**를 누르면 `DEFAULT_SITES`의 원래 이름으로 돌아갑니다(사용자 추가 카드는 처음 이름).
 - 기본 제목 변경은 `DEFAULT_SITES`와 `RENAMED`(마이그레이션)에 함께 넣습니다: `북마크 보드` → `북마크`(2026-12-24) · `전국 완주·인증 상장·뱃지 사례` → `둘레길 인증상장`(2026-12-28).
+
+## v55 변경 (2026-12-28)
+- **한사랑 수학 놀이터(`math4`) → Study 묶음 카드 안으로 이동**: `MERGED_INTO` `study.from`에 `math4` 추가, `GROUP_LINKS.study`에 6번째 링크로 추가, 독립 카드 제거, `Study` 설명에 `수학 놀이터` 포함.
+- **12월 말 세무 체크리스트(`taxcheck`) → 뉴랑마켓 인사이트 안으로 통합**: `RETIRED` 처리(별도 카드 내림 · `tax-checklist-2026/` 파일과 기존 URL은 그대로 보존), `CARD_QUICK`에 `인사이트` · `12월 세무 체크리스트` 바로가기 칩 추가, `DESC_UPDATES` 갱신.
+- **이름 변경 `POP 글씨 스튜디오` → `POP 글씨 메이커`**: `RENAMED` 추가(저장본 옛 이름 자동 변경), `DEFAULT_SITES` `name`·설명 갱신.
+- **묶음 카드 2개 신설**: `블로그 포스팅`(`bloggroup`: POP 글씨 기원 · 해외사례 / 글반장 운세·타로 · 수학 놀이터) · `SNS 캐러셀 · 릴스`(`snsgroup`: POP 글씨 기원 캐러셀 8장 3인 = `pop-origin/#carousel` / 글반장 SNS 카드뉴스 A·B안·3인 / 글반장 SNS 인기글 큐레이터). `MERGED_INTO`로 기존 독립 `blogpreview`·`gbsnspreview`·`quotecurator` 카드 자동 통합, `ICONS`·`ICON_TONE`·`REPO_OF`·`UPDATED_BAKED` 동기화.
+- `UPDATED_BAKED`에 이번에 고친 `banjang-bg-lab`·`pop-studio`·`korea-tour-badges`·`pop-origin` 최신 시각 반영, `assets/hub.js?v=55`.
 
 ## 완료·접기 · 숨기기 · 삭제 (2026-12-22)
 - 일반 사이트 카드와 상단 우선 처리 항목 모두에서 `⋯` 버튼을 누르면 **항목 관리** 창이 열립니다.

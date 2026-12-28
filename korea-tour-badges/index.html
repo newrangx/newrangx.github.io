@@ -367,6 +367,8 @@ table.tbl tr:last-child td{border-bottom:0}
 .rchips .chip{height:29px; font-size:12px; padding:0 9px; max-width:100%; overflow:hidden; text-overflow:ellipsis}
 .rchips .chip.on{background:var(--warn-soft); border-color:var(--warn); color:var(--warn); font-weight:800}
 .rchips .chip .rk{display:inline-block; margin-left:4px; font-size:10px; font-weight:800; color:var(--warn); opacity:.9}
+.chip .rc2{display:inline-block; margin-left:3px; font-size:10px; font-weight:800; opacity:.72; font-variant-numeric:tabular-nums; letter-spacing:0}
+.rs-chips .chip .rc2{color:var(--revise); opacity:.9}
 .rmemo-l{display:block; margin:8px 0 4px; font-size:11px; font-weight:800; color:var(--ink-3)}
 .rmemo{width:100%; min-height:48px; resize:vertical; border:1px solid var(--line-strong); border-radius:10px; background:var(--surface); padding:7px 9px; font-size:12.5px; line-height:1.5; outline:none; letter-spacing:-.01em}
 .rmemo:focus{border-color:var(--warn); box-shadow:0 0 0 3px var(--warn-soft)}
@@ -1182,6 +1184,27 @@ function reasonCounts(){
   });
   return rc;
 }
+/* v9: 사유 칩을 전체 누적 선택 횟수 내림차순(동률은 기본 순서)으로 앞쪽에 자동 배치 */
+function sortedReasons(){
+  var rc = reasonCounts();
+  return REASONS.map(function(r, i){ return { r:r, i:i, n:rc[r.code] || 0 }; })
+    .sort(function(a, b){ return (b.n - a.n) || (a.i - b.i); })
+    .map(function(x){ return x.r; });
+}
+function reviseChipCounts(){
+  var rc = {};
+  Object.keys(fb.items).forEach(function(id){
+    var e = fb.items[id]; if(!e || !e.revise || !Array.isArray(e.revise.chips)) return;
+    e.revise.chips.forEach(function(c){ rc[c] = (rc[c] || 0) + 1; });
+  });
+  return rc;
+}
+function sortedReviseChips(){
+  var rc = reviseChipCounts();
+  return REVISE_CHIPS.map(function(c, i){ return { c:c, i:i, n:rc[c] || 0 }; })
+    .sort(function(a, b){ return (b.n - a.n) || (a.i - b.i); })
+    .map(function(x){ return x.c; });
+}
 /* 방향 안 맞음 12개 사유 집계 → AVOID·DO 자동 생성 + 표본 가드레일 (사유 미선택 건은 감점·집계 제외) */
 function mismatchInsights(){
   var c = evalCounts();
@@ -1465,7 +1488,7 @@ function renderCum(){
   $('cumLine').innerHTML = '누적 <b>'+ITEMS.length+'종</b><span class="sep">|</span>피클 AI 이미지 <b>'+byMethod.ai+'</b> · 피클 SVG 벡터 <b>'+byMethod.svg+'</b><span class="sep">|</span>'+styleTxt+'<span class="sep">|</span>갱신 <b>'+esc(D.updated)+'</b>';
   $('howtoList').innerHTML = [
     '이미지 클릭 = 크게 보기(라이트박스). 라이트박스에서 정원 가이드선·PNG 저장·SVG 저장(벡터 배지)이 가능합니다.',
-    '카드의 ♥ 좋아요 · ✓ 확인 완료 · 눈-사선 숨기기 · 방향 안 맞음(사유 12개 복수 선택 + 메모, 클릭 즉시 저장) · ↓ PNG 저장. 평가는 localStorage + dsync(폰·PC)로 합쳐집니다.',
+    '카드의 ♥ 좋아요 · ✓ 확인 완료 · 눈-사선 숨기기 · 방향 안 맞음(사유 12개 복수 선택 + 메모, 클릭 즉시 저장 · 누적 선택 횟수 내림차순 자동 정렬 + N+ 카운트) · ↓ PNG 저장. 평가는 localStorage + dsync(폰·PC)로 합쳐집니다.',
     '방향 안 맞음 사유(12개)는 취향 가중치 추가 감점과 프롬프트 자동 개선(AVOID·DO)에 반영됩니다. 사유를 하나도 고르지 않은 건은 자동 감점·AVOID에서 제외하고, 표본이 적으면(방향 안 맞음 <10 · 전체 <30) 「소수 표본 주의」를 붙여 참고용으로만 반영합니다.',
     '✎ 수정 = 수정 요청(빠른 칩 + 자유 메모). 좋아요·방향 안 맞음과 별개로 공존 저장되고, 「수정 요청 모아보기」의 AI 개선 요청서(공통·제미나이·뮤즈·피클·JSON)에 12개 사유 집계 + AVOID·DO 블록이 함께 들어갑니다.',
     '추천순은 좋아요(+1.0) · 숨기기(−0.5) · 방향 안 맞음(−1.2, 12개 사유별 추가 감점 합산 · 축당 최대 −0.8)을 4축(스타일·모티프·제작방식·지역권)에 반영합니다.',
@@ -1504,6 +1527,9 @@ function exportPNG(it){
   img.src = asset(it.img);
 }
 
+/* v9: 사유 칩 정렬 순서 — 열린 동안에는 같은 순서를 유지(칩을 누를 때마다 자리가 흔들리지 않게) */
+var reasonPopOrder = null, modalReasonOrder = null, revOrderCache = null;
+
 /* ───────── 라이트박스 ───────── */
 function openModal(id){
   var list = sortedList(visibleList());
@@ -1512,6 +1538,7 @@ function openModal(id){
   if(!found){ list = ITEMS.slice().sort(function(a,b){ return a.no - b.no; }); }
   ui.modalList = list.map(function(it){ return it.id; });
   ui.modalId = id;
+  modalReasonOrder = sortedReasons();
   $('modal').hidden = false;
   document.body.style.overflow = 'hidden';
   renderModal();
@@ -1555,12 +1582,15 @@ function renderModal(){
   $('mGuide').setAttribute('aria-pressed', ui.guide ? 'true' : 'false');
   renderModalEval();
 }
-function reasonChipsHTML(curArr, attr){
+function reasonChipsHTML(curArr, attr, order){
   var cur = {};
   (curArr || []).forEach(function(c){ cur[c] = 1; });
-  return REASONS.map(function(r){
+  var list = order || sortedReasons();
+  var rc = reasonCounts();
+  return list.map(function(r){
     var on = !!cur[r.code];
-    return '<button type="button" class="chip'+(on?' on':'')+'" '+attr+'="'+esc(r.code)+'" aria-pressed="'+(on?'true':'false')+'" title="'+esc(r.label)+'">'+esc(r.label)+(on?'<span class="rk">✓</span>':'')+'</button>';
+    var n = rc[r.code] || 0;
+    return '<button type="button" class="chip'+(on?' on':'')+'" '+attr+'="'+esc(r.code)+'" aria-pressed="'+(on?'true':'false')+'" title="'+esc(r.label)+(n ? ' · 누적 ' + n + '회 선택' : '')+'">'+esc(r.label)+(n ? '<span class="rc2">'+n+'+</span>' : '')+(on?'<span class="rk">✓</span>':'')+'</button>';
   }).join('');
 }
 function toggleCode(list, code){
@@ -1585,7 +1615,8 @@ function renderModalEval(){
   if(rvm){ $('mRevSum').hidden = false; $('mRevSum').textContent = '수정 요청 — ' + rvSummary(rvm); }
   else { $('mRevSum').hidden = true; $('mRevSum').textContent = ''; }
   var cur = (e && v === 'mismatch') ? misChipsOf(e) : [];
-  $('mReason').innerHTML = reasonChipsHTML(cur, 'data-reason');
+  if(!modalReasonOrder) modalReasonOrder = sortedReasons();
+  $('mReason').innerHTML = reasonChipsHTML(cur, 'data-reason', modalReasonOrder);
   $('mReason').style.display = (v === 'mismatch') ? 'flex' : 'none';
   var mmEl = $('mReasonMemo');
   if(mmEl){
@@ -1609,11 +1640,12 @@ function placeReasonPop(anchor){
 function renderReasonPop(){
   var e = reasonPopId ? fb.items[reasonPopId] : null;
   var isMis = !!(e && normVal(e.v || '') === 'mismatch');
-  $('reasonChips').innerHTML = reasonChipsHTML(isMis ? misChipsOf(e) : [], 'data-reason');
+  if(!reasonPopOrder) reasonPopOrder = sortedReasons();
+  $('reasonChips').innerHTML = reasonChipsHTML(isMis ? misChipsOf(e) : [], 'data-reason', reasonPopOrder);
   $('reasonClear').style.display = isMis ? 'inline' : 'none';
 }
 function openReasonPop(id, anchor){
-  reasonPopId = id; reasonPopAnchor = anchor || null;
+  reasonPopId = id; reasonPopAnchor = anchor || null; reasonPopOrder = sortedReasons();
   var e = fb.items[id];
   var isMis = !!(e && normVal(e.v || '') === 'mismatch');
   $('reasonMemo').value = isMis ? misMemoOf(e) : '';
@@ -1621,7 +1653,7 @@ function openReasonPop(id, anchor){
   var pop = $('reasonPop'); pop.hidden = false;
   placeReasonPop(anchor);
 }
-function closeReasonPop(){ $('reasonPop').hidden = true; reasonPopId = null; reasonPopAnchor = null; clearTimeout(reasonMemoTimer); }
+function closeReasonPop(){ $('reasonPop').hidden = true; reasonPopId = null; reasonPopAnchor = null; reasonPopOrder = null; clearTimeout(reasonMemoTimer); }
 function popMemoValue(){ return ($('reasonMemo').value || '').trim(); }
 function popChipsNow(){ var e = reasonPopId ? fb.items[reasonPopId] : null; return (e && normVal(e.v || '') === 'mismatch') ? misChipsOf(e) : []; }
 function reasonAnchorFor(id){
@@ -1887,16 +1919,18 @@ function renderRevBar(){
 var revSel = [];
 var rsDrag = null;
 function renderRevChips(){
-  var all = REVISE_CHIPS.slice();
+  var all = (revOrderCache || sortedReviseChips()).slice();
   revSel.forEach(function(c){ if(all.indexOf(c) < 0) all.push(c); });
+  var rc = reviseChipCounts();
   $('rsChips').innerHTML = all.map(function(c){
     var on = revSel.indexOf(c) >= 0;
-    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-rchip="' + esc(c) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(c) + '</button>';
+    var n = rc[c] || 0;
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-rchip="' + esc(c) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(c) + (n ? ' · 누적 ' + n + '회 선택' : '') + '">' + esc(c) + (n ? '<span class="rc2">' + n + '+</span>' : '') + '</button>';
   }).join('');
 }
 function openRevSheet(id){
   var it = itemById[id]; if(!it) return;
-  ui.reviseId = id;
+  ui.reviseId = id; revOrderCache = sortedReviseChips();
   var rv = reviseOf(id);
   revSel = rv ? rv.chips.slice() : [];
   $('rsThumb').src = asset(it.img); $('rsThumb').alt = it.title;
@@ -1914,11 +1948,12 @@ function openRevSheet(id){
   try{ $('rsCard').focus({ preventScroll: true }); }catch(e){}
 }
 function revSheetValue(){
-  var chips = REVISE_CHIPS.filter(function(c){ return revSel.indexOf(c) >= 0; });
+  var order = revOrderCache || sortedReviseChips();
+  var chips = order.filter(function(c){ return revSel.indexOf(c) >= 0; });
   revSel.forEach(function(c){ if(chips.indexOf(c) < 0) chips.push(c); });
   return { chips: chips, memo: ($('rsMemo').value || '').trim() };
 }
-function closeRevSheet(){ $('revSheet').hidden = true; ui.reviseId = null; rsResetDrag(); lockBody(); }
+function closeRevSheet(){ $('revSheet').hidden = true; ui.reviseId = null; revOrderCache = null; rsResetDrag(); lockBody(); }
 function rsResetDrag(){ var c = $('rsCard'); if(c){ c.style.transform = ''; c.style.transition = ''; } rsDrag = null; }
 (function(){
   var card = $('rsCard'); if(!card) return;

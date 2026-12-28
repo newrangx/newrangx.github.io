@@ -708,6 +708,46 @@ body.ovon .shot .gline{display:block}
   .ev[data-eval="mismatch"]{font-size:8px}
 }
 
+
+/* ── v9: 상단 상태 탭 상시 노출 · 제작 AI 컬러 배지 · 라이트박스 접기 ── */
+.catrow{display:flex; gap:5px; overflow-x:auto; padding:6px 0 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; align-items:center; border-top:1px solid var(--line); margin-top:5px}
+.catrow::-webkit-scrollbar{display:none}
+.catrow .chip{flex:0 0 auto; height:33px; padding:0 11px; font-size:12.5px; border-radius:999px}
+.catrow .chip.on{background:var(--accent-strong); border-color:var(--accent-strong); color:var(--surface); font-weight:800}
+.catrow .chip.on .n{color:var(--surface); opacity:.8}
+.catrow .chip .n{font-size:11px; font-weight:800}
+@media (max-width:760px){ .catrow .chip{height:34px; padding:0 10px; font-size:12.5px} }
+/* 제작 AI 배지 — 제미나이(블루)·뮤즈(퍼플)·피클(앰버) 3종 컬러 */
+.shot .tll{gap:5px}
+.shot .who{font-size:11.5px; font-weight:800; padding:3px 9px; line-height:1.35; background:rgba(15,17,20,.62); box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.shot .who.ai-gemini{background:#2563EB}
+.shot .who.ai-muse{background:#9333EA}
+.shot .who.ai-pickle{background:#C2410C}
+.shot .who.ai-unknown{background:rgba(15,17,20,.62)}
+.shot .tll .no{font-size:11.5px; padding:3px 8px; line-height:1.35}
+.shot>.who{left:8px; top:8px; font-size:12px}
+.mhero{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 10px}
+.mwho{display:inline-flex; align-items:center; height:38px; padding:0 15px; border-radius:999px; font-size:16px; font-weight:900; letter-spacing:-.02em; color:#fff; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.mwho.ai-gemini{background:#2563EB}
+.mwho.ai-muse{background:#9333EA}
+.mwho.ai-pickle{background:#C2410C}
+.mwho.ai-unknown{background:var(--ink-3)}
+.mdate{display:inline-flex; align-items:baseline; gap:6px; height:38px; padding:0 13px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); white-space:nowrap}
+.mdate small{font-size:10.5px; font-weight:700; color:var(--ink-3)}
+.mdate b{font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+/* 라이트박스 접기 섹션 (기본 접힘) */
+.minfo-sec.mfold>summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:var(--ink-3); letter-spacing:-.01em; -webkit-tap-highlight-color:transparent}
+.minfo-sec.mfold>summary::-webkit-details-marker{display:none}
+.minfo-sec.mfold>summary::after{content:""; margin-left:auto; width:6px; height:6px; flex:0 0 6px; border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .15s}
+.minfo-sec.mfold[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+.minfo-sec.mfold>summary:hover{color:var(--ink-2)}
+.minfo-sec.mfold>summary .msum-n{margin-left:4px; font-weight:600; opacity:.85; font-variant-numeric:tabular-nums}
+.minfo-sec.mfold[open]>summary{margin-bottom:6px; color:var(--ink-2)}
+/* 사유·수정 칩 누적 카운트 */
+.qcnt{display:inline-block; margin-left:4px; font-size:10px; font-weight:800; opacity:.72; font-variant-numeric:tabular-nums; letter-spacing:0}
+.qchip.on .qcnt{opacity:.9}
+#misChipRow .qcnt{color:var(--red)}
+.mreason .qcnt, .focus-reasons .qcnt{display:inline-block; margin-left:3px; font-size:9.5px; font-weight:800; opacity:.8}
 </style>
 </head>
 <body>
@@ -766,9 +806,11 @@ body.ovon .shot .gline{display:block}
         <button id="infoBtn" class="chip" type="button" aria-expanded="false" aria-controls="infoFold" title="누적 현황 · 정렬 기준 · 안내">안내</button>
       </div>
 
+      <!-- v9: 상태 카테고리 탭 — 상시 노출(1줄) -->
+      <div class="chiprow catrow" id="evChips" role="tablist" aria-label="상태 카테고리 탭"></div>
+
       <div class="drawer" id="drawer" hidden>
         <div class="chiprow" id="batchChips" role="group" aria-label="배치 필터"></div>
-        <div class="chiprow evfilter" id="evChips" role="group" aria-label="상태 카테고리 필터"></div>
         <div class="chiprow evfilter" id="rvChips" role="group" aria-label="확인 상태 교차 필터" hidden></div>
         <div class="drawer-tools">
           <button id="panelBtn" class="chip" type="button" aria-expanded="false" aria-controls="panel">태그 · AI · 차수 상세 ▾</button>
@@ -857,7 +899,7 @@ body.ovon .shot .gline{display:block}
       <div id="noteList" class="note-list"></div>
     </section>
 
-    <p class="foot-note">글반장 배경 이미지 v8 · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (140장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
+    <p class="foot-note">글반장 배경 이미지 v9 · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (140장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
   </section>
 
   <!-- ══════════ 알고리즘 · 프롬프트 탭 ══════════ -->
@@ -1208,9 +1250,10 @@ body.ovon .shot .gline{display:block}
       <p class="mhint">좌우로 밀거나 <kbd>←</kbd> <kbd>→</kbd> 키로 넘겨 보기 · <kbd>L</kbd> 좋아요 · <kbd>H</kbd> 숨기기 · <kbd>X</kbd> 방향 안 맞음 · <kbd>C</kbd> 확인 완료 · <kbd>Esc</kbd> 또는 아래로 밀어 닫기</p>
     </div>
     <aside class="mcol-info" id="mInfo">
+      <!-- v9: 최상단 — 제작 AI 큰 배지 + 생성 날짜 (평가 영역 바로 위) -->
+      <div class="mhero" id="mHero"></div>
       <div class="minfo-head" id="mChips"></div>
-      <p class="mdesc" id="mDesc"></p>
-      <div class="minfo-sec"><h4>평가</h4>
+      <div class="minfo-sec mEvalSec"><h4>평가</h4>
         <div class="meval" id="mEval" role="group" aria-label="평가">
           <button type="button" class="ic" data-mev="like" aria-label="좋아요" title="좋아요"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
           <button type="button" data-mev="hide">숨기기</button>
@@ -1222,8 +1265,8 @@ body.ovon .shot .gline{display:block}
         <div class="mmemo-row" style="justify-content:flex-start"><button type="button" id="mMisMore" class="btn sm" hidden>이유 · 메모 편집 시트 열기</button></div>
         <p class="mkeyhint" id="mEvalState"></p>
       </div>
-      <div class="minfo-sec"><h4>태그</h4><div id="mTags"></div></div>
-      <div class="minfo-sec"><h4>검토</h4>
+      <details class="minfo-sec mfold" id="mFoldTags"><summary><span>태그 목록</span><span class="msum-n" id="mTagN"></span></summary><div id="mTags"></div></details>
+      <details class="minfo-sec mfold" id="mFoldReview"><summary>검토(채택·수정·보류) · 검토 메모</summary>
         <div class="mrev" id="mRev" role="group" aria-label="검토 상태">
           <button type="button" data-mstatus="채택">채택</button>
           <button type="button" data-mstatus="수정">수정</button>
@@ -1231,10 +1274,10 @@ body.ovon .shot .gline{display:block}
         </div>
         <textarea id="mMemo" class="mmemo" maxlength="300" placeholder="검토 메모 (예: 상단 밝기 좋음 · 23은 밤 문장에 어울림)"></textarea>
         <div class="mmemo-row"><button type="button" id="mMemoSave" class="btn primary sm">메모 저장</button></div>
-      </div>
-      <div class="minfo-sec"><h4>이미지 프롬프트 (영문)</h4><p class="mprompt" id="mPrompt"></p>
+      </details>
+      <details class="minfo-sec mfold" id="mFoldPrompt"><summary>영문 이미지 프롬프트</summary><p class="mprompt" id="mPrompt"></p>
         <div class="mpivot"><button type="button" id="mCopyPrompt" class="btn sm">프롬프트 복사</button></div>
-      </div>
+      </details>
       <p class="mmeta-line" id="mFile"></p>
     </aside>
   </div>
@@ -1284,6 +1327,8 @@ var EVAL_LABEL = { like:'좋아요', hide:'숨기기', mismatch:'방향 안 맞�
 var EVAL_W = { like: 1.0, hide: -0.5, mismatch: -1.2 };
 var EVAL_VALID = { like:1, hide:1, mismatch:1 };
 var CREATOR_LABEL = { '피클':'피클', '지과장':'제미나이', '뮤대리':'뮤즈' };
+var CREATOR_KEY = { '피클':'pickle', '지과장':'gemini', '뮤대리':'muse' };
+function creatorClass(ai){ return 'ai-' + (CREATOR_KEY[ai] || 'unknown'); }
 function normVal(v){ return v === 'skip' ? 'hide' : (EVAL_VALID[v] ? v : ''); }
 function creatorLabel(ai){ return CREATOR_LABEL[ai] || '미확인'; }
 var SVG_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
@@ -1316,7 +1361,18 @@ var MIS_CHIPS = [
   { code:'color_tacky', label:'색감 과함/촌스러움' },
   { code:'mood_off', label:'분위기 안 맞음' },
   { code:'composition', label:'구도·화각 아쉬움' },
-  { code:'duplicate', label:'비슷한 장면 중복' }
+  { code:'duplicate', label:'비슷한 장면 중복' },
+  /* v9 추가 10개 — 기존 10개 코드·라벨 100% 보존 */
+  { code:'person_broken', label:'인물 얼굴·손 깨짐' },
+  { code:'same_person_repeat', label:'같은 유형 인물 반복' },
+  { code:'dull_muddy', label:'칙칙함·탁함' },
+  { code:'over_hdr', label:'과한 보정·HDR' },
+  { code:'flat_boring', label:'밋밋함·심심함' },
+  { code:'subject_clutter', label:'시선 분산·오브제 큼' },
+  { code:'light_shadow_off', label:'빛·그림자 어색함' },
+  { code:'not_korean', label:'한국 정서 안 맞음' },
+  { code:'low_quality', label:'화질·노이즈 아쉬움' },
+  { code:'season_off', label:'계절·날씨 안 맞음' }
 ];
 var MIS_AVOID = {
   too_dark: 'Overly dark, gloomy, depressive low-key scenes that feel heavy — keep low-key moods cinematic and wistful, not bleak',
@@ -1328,7 +1384,17 @@ var MIS_AVOID = {
   color_tacky: 'Oversaturated, tacky or muddy color grading (heavy orange/teal, harsh filters)',
   mood_off: 'Mood that does not match 글반장 — quiet, reflective, lived-in warmth',
   composition: 'Awkward framing, cramped angle, tilted horizon or static centered shot',
-  duplicate: 'Near-duplicate scenes already covered in the archive — vary location, subject and time'
+  duplicate: 'Near-duplicate scenes already covered in the archive — vary location, subject and time',
+  person_broken: 'Broken or deformed anatomy — extra fingers, melted hands, distorted faces or awkward limbs',
+  same_person_repeat: 'The same person type repeated across images (e.g., the same lone male back-view) — vary age, gender, outfit and pose per PEOPLE DIVERSITY',
+  dull_muddy: 'Dull, muddy, murky tones with low clarity — keep shadows deep but clean and colors rich',
+  over_hdr: 'Over-processed HDR look, heavy clarity boost or artificial glow — keep natural 35mm film tonality',
+  flat_boring: 'Flat, bland and forgettable scenes without mood, story or layered light',
+  subject_clutter: 'Large or busy foreground objects that pull attention away from the quiet mood and the text zone',
+  light_shadow_off: 'Unnatural or wrong-direction lighting and shadows that do not fit the scene or time of day',
+  not_korean: 'Western or generic foreign-feeling scenes that do not match Korean sensibilities — keep Korean places, objects and atmosphere',
+  low_quality: 'Low image quality: heavy noise, blur, compression artifacts or soft detail',
+  season_off: 'Season or weather that does not match the intended mood or time of day'
 };
 var PRIOR_K = 1.5;
 var PILLAR_SHORT = {
@@ -1679,6 +1745,41 @@ function clearEval(id){
   else delete fb.items[id];
   saveFb(); pushFb(); toast('평가 해제'); renderEvalUI();
 }
+/* ── v9: 방향 안 맞음 선택 → 새로 올라온(기본 화면)에서 즉시 숨김 + 실행 취소 + 방향 안 맞음 탭으로 이동 ── */
+function snapFbItem(id){
+  var e = fb.items[id]; if(!e) return null;
+  try{ return JSON.parse(JSON.stringify(e)); }catch(err){ return null; }
+}
+function restoreFbSnapshot(id, snap, prevCat, prevRv){
+  if(snap) fb.items[id] = snap; else delete fb.items[id];
+  saveFb(); pushFb();
+  if(prevCat != null){ ui.cat = prevCat; ui.rv = prevRv || 'all'; }
+  renderEvalUI();
+  if(!$('modal').hidden){ reindexModalToVisible(id); syncModalEval(); }
+  toast('방향 안 맞음 되돌림');
+}
+function reindexModalToVisible(id){
+  if($('modal').hidden) return;
+  var list = sortedList(visibleList());
+  var i = idxIn(list, id);
+  if(i < 0){ list = sortedList(ITEMS.slice()); i = idxIn(list, id); }
+  if(i >= 0){ mList = list; mIdx = i; $('mCount').textContent = (mIdx + 1) + ' / ' + mList.length; $('modal').setAttribute('aria-label', '이미지 크게 보기 ' + (mIdx + 1) + ' / ' + mList.length + ' — ' + no2(itemById[id].no) + ' ' + itemById[id].title); }
+}
+function chooseMismatch(id, opts){
+  if(!id) return false;
+  var cur = fb.items[id];
+  var already = !!(cur && normVal(cur.v || '') === 'mismatch');
+  if(already) return true;
+  opts = opts || {};
+  var snap = snapFbItem(id), prevCat = ui.cat, prevRv = ui.rv;
+  ui.cat = 'mismatch'; ui.rv = 'all';
+  setEval(id, 'mismatch', '', true);
+  if(!$('modal').hidden){ reindexModalToVisible(id); syncModalEval(); }
+  if(!opts.noToast){
+    toast('방향 안 맞음 — 새로 올라온에서 숨김 · 방향 안 맞음 탭으로 이동', { label:'실행 취소', fn:function(){ restoreFbSnapshot(id, snap, prevCat, prevRv); } });
+  }
+  return true;
+}
 
 /* ───────────────────────── 3. 필터 상태 ───────────────────────── */
 var ui = { q:'', tags:[], mode:'and', ai:'all', round:'all', status:'all', ov:false, guide:true, zoom:null, panelOpen:false, showCat:{},
@@ -1736,6 +1837,12 @@ function reasonPenaltyByAxis(it, r){
   if((r === 'busy' || r === 'text_space') && it.measured_top35_std >= 14) out.tone_bucket = (out.tone_bucket || 0) - 0.3;
   if(r === 'color_tacky' && it.measured_sat_p90 > 0.5) out.tone_bucket = (out.tone_bucket || 0) - 0.15;
   if(r === 'composition' && it.has_human_silhouette) out.has_human_silhouette = (out.has_human_silhouette || 0) - 0.2;
+  if((r === 'person_broken' || r === 'same_person_repeat') && it.has_human_silhouette) out.has_human_silhouette = (out.has_human_silhouette || 0) - 0.3;
+  if(r === 'dull_muddy' && (it.tone_bucket === 'dark_lowkey' || it.measured_sat_p90 < 0.2)) out.tone_bucket = (out.tone_bucket || 0) - 0.2;
+  if(r === 'over_hdr' && it.measured_sat_p90 > 0.45) out.tone_bucket = (out.tone_bucket || 0) - 0.15;
+  if(r === 'flat_boring' && it.tone_bucket === 'bright_clean' && !it.has_human_silhouette){ out.tone_bucket = (out.tone_bucket || 0) - 0.25; out.has_human_silhouette = (out.has_human_silhouette || 0) - 0.25; }
+  if(r === 'subject_clutter' && it.measured_top35_std >= 14) out.tone_bucket = (out.tone_bucket || 0) - 0.25;
+  if(r === 'light_shadow_off' && it.tone_bucket === 'dark_lowkey') out.tone_bucket = (out.tone_bucket || 0) - 0.15;
   return out;
 }
 /* ── v7: 학습 가드레일 정책 — 좋아요 <10 선호 강화 금지 · 방향 안 맞음 <10 AVOID 자동 추가 금지 · 전체 <30 톤 1:1:1 고정 · 사유 칩 선택률 <50% 속성 학습 중단 · 사유 미선택 건은 속성 감점 금지 ── */
@@ -1814,7 +1921,7 @@ function evalCounts(){
     var rev = hasReviseObj(e);
     if(v){ c[v]++; c.total++; }
     if(rv) c.reviewed++;
-    if(v !== 'hide'){ c.all++; if(rv) c.done++; else c.unrev++; }
+    if(v !== 'hide'){ c.all++; if(rv) c.done++; else if(v !== 'mismatch') c.unrev++; }
     if(v === 'like'){ if(rv) c.likeDone++; else c.likeUnrev++; }
     if(v === 'mismatch'){ if(rv) c.misDone++; else c.misUnrev++; }
     if(rev){ c.revise++; if(rv) c.revDone++; else c.revUnrev++; }
@@ -1829,6 +1936,28 @@ function reasonCounts(){
     ch.forEach(function(c){ rc[c] = (rc[c] || 0) + 1; });
   });
   return rc;
+}
+/* v9: 사유 칩·수정 요청 칩을 전체 누적 피드백(feedback_v1)에서 많이 선택된 순(동률은 기본 순서)으로 앞쪽 자동 정렬 */
+function misChipCounts(){ return reasonCounts(); }
+function sortedMisChips(){
+  var rc = reasonCounts();
+  return MIS_CHIPS.map(function(c, i){ return { c:c, i:i, n: rc[c.code] || 0 }; })
+    .sort(function(a, b){ return (b.n - a.n) || (a.i - b.i); })
+    .map(function(x){ return x.c; });
+}
+function reviseChipCounts(){
+  var rc = {};
+  Object.keys(fb.items).forEach(function(id){
+    var e = fb.items[id]; if(!e || !e.revise || !Array.isArray(e.revise.chips)) return;
+    e.revise.chips.forEach(function(c){ rc[c] = (rc[c] || 0) + 1; });
+  });
+  return rc;
+}
+function sortedRevChips(){
+  var rc = reviseChipCounts();
+  return REV_CHIPS.map(function(c, i){ return { c:c, i:i, n: rc[c] || 0 }; })
+    .sort(function(a, b){ return (b.n - a.n) || (a.i - b.i); })
+    .map(function(x){ return x.c; });
 }
 
 function flattenTags(it){
@@ -1865,7 +1994,7 @@ function visibleList(){
     var raw = fb.items[it.id] || null;
     var v = raw ? normVal(raw.v || '') : '';
     var rv = !!(raw && raw.reviewed);
-    if(ui.cat === 'unrev'){ if(rv || v === 'hide') return false; }
+    if(ui.cat === 'unrev'){ if(rv || v === 'hide' || v === 'mismatch') return false; }
     else if(ui.cat === 'done'){ if(!rv || v === 'hide') return false; }
     else if(ui.cat === 'like'){ if(v !== 'like') return false; }
     else if(ui.cat === 'mismatch'){ if(v !== 'mismatch') return false; }
@@ -1873,7 +2002,7 @@ function visibleList(){
     else if(ui.cat === 'revise'){ if(!hasReviseObj(raw)) return false; }
     else if(ui.cat === 'all'){ if(v === 'hide') return false; }
     if(ui.rv !== 'all' && (ui.cat === 'like' || ui.cat === 'mismatch' || ui.cat === 'revise' || ui.cat === 'all')){
-      if(ui.rv === 'unrev' && rv) return false;
+      if(ui.rv === 'unrev' && (rv || v === 'mismatch')) return false;
       if(ui.rv === 'done' && !rv) return false;
     }
     return true;
@@ -2035,7 +2164,7 @@ function shotHTML(it, withCreator){
     +   '<p class="oq">'+QUOTE.q+'</p>'
     +   '<span class="oa">'+esc(QUOTE.a)+'</span>'
     + '</div>'
-    + (withCreator ? '<span class="who">'+esc(creatorLabel(it.ai))+'</span>' : '');
+    + (withCreator ? '<span class="who '+creatorClass(it.ai)+'">'+esc(creatorLabel(it.ai))+'</span>' : '');
 }
 function driveDl(id){ return 'https://drive.google.com/uc?export=download&id=' + id; }
 
@@ -2076,12 +2205,13 @@ function renderBatchChips(){
 function renderEvalChips(){
   if(!META) return;
   var c = evalCounts();
+  /* v9: 상단 카테고리 탭 — 새로 올라온(기본 = 미확인, 방향 안 맞음·숨기기 제외) → 확인 완료 → 좋아요 → 수정 요청 → 방향 안 맞음 → 숨기기 → 전체 */
   var defs = [
-    ['unrev','미확인', c.unrev], ['done','확인 완료', c.done], ['like','좋아요', c.like],
-    ['mismatch','방향 안 맞음', c.mismatch], ['revise','수정 요청', c.revise], ['hide','숨기기', c.hide], ['all','전체', c.all]
+    ['unrev','새로 올라온', c.unrev], ['done','확인 완료', c.done], ['like','좋아요', c.like],
+    ['revise','수정 요청', c.revise], ['mismatch','방향 안 맞음', c.mismatch], ['hide','숨기기', c.hide], ['all','전체', c.all]
   ];
-  $('evChips').innerHTML = '<span class="slead">상태</span>' + defs.map(function(d){
-    return '<button type="button" class="chip'+(ui.cat===d[0]?' on':'')+'" data-ev="'+d[0]+'" aria-pressed="'+(ui.cat===d[0]?'true':'false')+'">'+esc(d[1])+'<span class="n">'+d[2]+'</span></button>';
+  $('evChips').innerHTML = defs.map(function(d){
+    return '<button type="button" role="tab" class="chip'+(ui.cat===d[0]?' on':'')+'" data-ev="'+d[0]+'" aria-selected="'+(ui.cat===d[0]?'true':'false')+'">'+esc(d[1])+'<span class="n">'+d[2]+'</span></button>';
   }).join('');
   var cross = (ui.cat === 'like' || ui.cat === 'mismatch' || ui.cat === 'revise' || ui.cat === 'all');
   var rvRow = $('rvChips');
@@ -2114,7 +2244,7 @@ function renderCounts(list){
   $('ovBtn').classList.toggle('on', ui.ov);
   $('ovBtn').setAttribute('aria-pressed', ui.ov ? 'true' : 'false');
   document.body.classList.toggle('ovon', ui.ov);
-  $('gHeadTitle').textContent = (ui.cat === 'revise' ? '수정 요청 · ' : ui.cat === 'mismatch' ? '방향 안 맞음 · ' : '')
+  $('gHeadTitle').textContent = (ui.cat === 'unrev' ? '새로 올라온 · ' : ui.cat === 'revise' ? '수정 요청 · ' : ui.cat === 'mismatch' ? '방향 안 맞음 · ' : '')
     + (ui.batch === 'newPhoto' ? ('신규 실사 ' + list.length) : ui.batch === 'all' ? '전체 이미지' : batchLabel(ui.batch));
   renderRevBar();
   syncSortUI();
@@ -2218,7 +2348,7 @@ function cardHTML(it, W){
   return '<article class="card'+(hasRev?' has-rev':'')+(v==='mismatch'?' has-mis':'')+'" data-id="'+esc(it.id)+'">'
     + '<figure class="shot" data-act="zoom" role="button" tabindex="0" aria-label="'+esc(no2(it.no)+' '+it.title+' — 크게 보기')+'">'
     +   shotHTML(it)
-    +   '<span class="tll"><span class="no">'+esc(no2(it.no))+'</span><span class="who">'+esc(creatorLabel(it.ai))+'</span></span>'
+    +   '<span class="tll"><span class="no">'+esc(no2(it.no))+'</span><span class="who '+creatorClass(it.ai)+'">'+esc(creatorLabel(it.ai))+'</span></span>'
     +   '<span class="rd">'+esc(it.round)+'</span>'
     + '</figure>'
     + '<div class="meta">'
@@ -2350,7 +2480,7 @@ function buildPrompts(W){
     'No harsh HDR, no oversaturated neon, no glossy plastic AI skin or sheen'
   ];
   if(!illustrationOK) avoid.push('No illustration, no pen-and-ink, no watercolor, no visible AI look');
-  Object.keys(rc).forEach(function(code){ if(REASON_AVOID[code]) avoid.push(REASON_AVOID[code] + ' ×' + rc[code]); });
+  Object.keys(rc).forEach(function(code){ var av = REASON_AVOID[code] || MIS_AVOID[code]; if(av) avoid.push(av + ' ×' + rc[code]); });
   /* AVOID 자동 추가 금지: 방향 안 맞음<10 또는 전체<30 또는 사유 칩 선택률<50%면 학습 기반 AVOID를 넣지 않는다 */
   if(!pol.needs && pol.mismatchLearn) LEARNED_NEG.forEach(function(x){ if(x.cond(W)) avoid.push(x.text + ' (learned)'); });
   var lighting = (W.tone_bucket.dark_lowkey.mean >= W.tone_bucket.midtone.mean)
@@ -2504,7 +2634,8 @@ function renderEvalUI(){
 }
 
 /* ───────────────────────── 7. 수정 요청 · 방향 안 맞음 피드백 시트 · AI 개선 요청서 ───────────────────────── */
-var SH = { revId:null, misId:null, revChips:{}, misChips:{}, reqMode:'all' };
+var SH = { revId:null, misId:null, revChips:{}, misChips:{}, revOrder:null, misOrder:null, reqMode:'all' };
+var MODAL_MIS_ORDER = null;
 function copyObj(o){ var n = {}, k; for(k in o) if(Object.prototype.hasOwnProperty.call(o,k)) n[k] = o[k]; return n; }
 function hasReviseObj(e){ return !!(e && e.revise && ((e.revise.chips && e.revise.chips.length) || (e.revise.memo && String(e.revise.memo).trim()))); }
 function hasRevise(id){ return hasReviseObj(fb.items[id]); }
@@ -2549,15 +2680,18 @@ function syncBodyLock(){
 /* ── 수정 요청 시트 ── */
 function renderRevChips(){
   var html = '';
-  REV_CHIPS.forEach(function(label){
+  var order = SH.revOrder || (SH.revOrder = sortedRevChips());
+  var cnt = reviseChipCounts();
+  order.forEach(function(label){
     var on = !!SH.revChips[label];
-    html += '<button type="button" class="qchip' + (on ? ' on' : '') + '" data-rchip="' + esc(label) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>';
+    var n = cnt[label] || 0;
+    html += '<button type="button" class="qchip' + (on ? ' on' : '') + '" data-rchip="' + esc(label) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(label) + (n ? ' · 누적 ' + n + '회 선택' : '') + '">' + esc(label) + (n ? '<span class="qcnt">' + n + '+</span>' : '') + '</button>';
   });
   $('revChipRow').innerHTML = html;
 }
 function openRevModal(id){
   var it = itemById[id]; if(!it) return;
-  SH.revId = id; SH.revChips = {};
+  SH.revId = id; SH.revChips = {}; SH.revOrder = sortedRevChips();
   var rvz = reviseOf(id);
   if(rvz && rvz.chips) rvz.chips.forEach(function(c){ if(REV_CHIPS.indexOf(c) >= 0) SH.revChips[c] = 1; });
   $('revTitle').textContent = '수정 요청 — ' + no2(it.no) + ' · ' + it.title;
@@ -2569,7 +2703,7 @@ function openRevModal(id){
   setTimeout(function(){ try{ $('revClose').focus({ preventScroll:true }); }catch(e){} }, 30);
 }
 function revzPresent(id){ var rvz = reviseOf(id); return !!(rvz && ((rvz.chips && rvz.chips.length) || (rvz.memo && String(rvz.memo).trim()))); }
-function closeRevModal(){ $('revModal').hidden = true; SH.revId = null; syncBodyLock(); }
+function closeRevModal(){ $('revModal').hidden = true; SH.revId = null; SH.revOrder = null; syncBodyLock(); }
 function saveRevFromSheet(){
   var id = SH.revId; if(!id) return;
   var chips = Object.keys(SH.revChips).filter(function(k){ return SH.revChips[k]; });
@@ -2582,9 +2716,12 @@ function saveRevFromSheet(){
 /* ── 방향 안 맞음 (원치 않는 이미지·스타일) 피드백 시트 ── */
 function renderMisChips(){
   var html = '';
-  MIS_CHIPS.forEach(function(c){
+  var order = SH.misOrder || (SH.misOrder = sortedMisChips());
+  var cnt = misChipCounts();
+  order.forEach(function(c){
     var on = !!SH.misChips[c.code];
-    html += '<button type="button" class="qchip' + (on ? ' on' : '') + '" data-mchip="' + esc(c.code) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(c.label) + '</button>';
+    var n = cnt[c.code] || 0;
+    html += '<button type="button" class="qchip' + (on ? ' on' : '') + '" data-mchip="' + esc(c.code) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(c.label) + (n ? ' · 누적 ' + n + '회 선택' : '') + '">' + esc(c.label) + (n ? '<span class="qcnt">' + n + '+</span>' : '') + '</button>';
   });
   REASONS.forEach(function(r){
     if(SH.misChips[r.code]){
@@ -2598,7 +2735,7 @@ function renderMisChips(){
 function openMisModal(id){
   var it = itemById[id]; if(!it) return;
   if(!(fb.items[id] && normVal(fb.items[id].v || '') === 'mismatch')) setEval(id, 'mismatch', '', true);
-  SH.misId = id; SH.misChips = {};
+  SH.misId = id; SH.misChips = {}; SH.misOrder = sortedMisChips();
   misChipsOf(id).forEach(function(c){ SH.misChips[c] = 1; });
   $('misTitle').textContent = '방향 안 맞음 — ' + no2(it.no) + ' · ' + it.title;
   $('misMeta').textContent = '원치 않는 이미지·스타일 피드백 — ' + creatorLabel(it.ai) + ' · ' + it.round + ' · 상단 ' + it.measured_top35_hex + ' · ' + toneName(it.tone_bucket) + '/' + tempName(it.color_temp) + (it.has_human_silhouette ? ' · 인물' : '');
@@ -2607,7 +2744,7 @@ function openMisModal(id){
   $('misModal').hidden = false; syncBodyLock();
   setTimeout(function(){ try{ $('misClose').focus({ preventScroll:true }); }catch(e){} }, 30);
 }
-function closeMisModal(){ $('misModal').hidden = true; SH.misId = null; syncBodyLock(); }
+function closeMisModal(){ $('misModal').hidden = true; SH.misId = null; SH.misOrder = null; syncBodyLock(); }
 function saveMisFromSheet(){
   var id = SH.misId; if(!id) return;
   var chips = Object.keys(SH.misChips).filter(function(k){ return SH.misChips[k]; });
@@ -2968,7 +3105,7 @@ $('grid').addEventListener('click', function(e){
     var v = evEl.getAttribute('data-eval');
     var cur = evOf(id);
     if(v === 'mismatch'){
-      if(!(cur && cur.v === 'mismatch')) setEval(id, 'mismatch', '', true);
+      chooseMismatch(id);
       openMisModal(id);
       return;
     }
@@ -3079,9 +3216,12 @@ function syncModalEval(){
     } else { rn.hidden = true; rn.innerHTML = ''; }
   }
   var mChips = misChipsOf(id);
-  var mArr = MIS_CHIPS.map(function(c2){
+  var mCnt = misChipCounts();
+  var mOrder = MODAL_MIS_ORDER || (MODAL_MIS_ORDER = sortedMisChips());
+  var mArr = mOrder.map(function(c2){
     var on2 = mChips.indexOf(c2.code) >= 0;
-    return '<button type="button" class="rchip' + (on2 ? ' on' : '') + '" data-mrc="' + esc(c2.code) + '" aria-pressed="' + (on2 ? 'true' : 'false') + '">' + esc(c2.label) + '</button>';
+    var n2 = mCnt[c2.code] || 0;
+    return '<button type="button" class="rchip' + (on2 ? ' on' : '') + '" data-mrc="' + esc(c2.code) + '" aria-pressed="' + (on2 ? 'true' : 'false') + '" title="' + esc(c2.label) + (n2 ? ' · 누적 ' + n2 + '회 선택' : '') + '">' + esc(c2.label) + (n2 ? '<span class="qcnt">' + n2 + '+</span>' : '') + '</button>';
   });
   REASONS.forEach(function(r){
     if(mChips.indexOf(r.code) >= 0){
@@ -3103,8 +3243,12 @@ function applyModalItem(it){
   $('mMeta').textContent = '상단 35% ' + it.measured_top35_hex + ' · ' + (it.textColor === 'dark' ? '짙은 글자' : '흰 글자') + ' · L ' + it.measured_full_lum + ' · sat P90 ' + it.measured_sat_p90;
   $('mCount').textContent = (mIdx + 1) + ' / ' + mList.length;
   $('modal').setAttribute('aria-label', '이미지 크게 보기 ' + (mIdx + 1) + ' / ' + mList.length + ' — ' + no2(it.no) + ' ' + it.title);
-  $('mChips').innerHTML = '<span class="tchip">'+esc(no2(it.no))+'</span><span class="tchip grp">'+esc(batchLabel(it.batch))+'</span><span class="tchip">'+esc(GROUP_LABEL[it.group]||'')+'</span><span class="tchip">'+esc(creatorLabel(it.ai))+' · '+esc(it.round)+'</span><span class="tchip">'+esc(it.added)+'</span>';
-  $('mDesc').textContent = it.desc + (it.note ? ' ' + it.note : '');
+  /* v9: 최상단 — 제작 AI 큰 배지 + 생성 날짜(파일명 날짜, 없으면 added 폴백) */
+  var madeDate = String(madeInfo(it).date || '').slice(0, 10);
+  $('mHero').innerHTML = '<span class="mwho ' + creatorClass(it.ai) + '">' + esc(creatorLabel(it.ai)) + '</span>'
+    + '<span class="mdate"><small>생성 날짜</small><b>' + esc(madeDate || '—') + '</b></span>';
+  $('mChips').innerHTML = '<span class="tchip">'+esc(no2(it.no))+'</span><span class="tchip grp">'+esc(batchLabel(it.batch))+'</span><span class="tchip">'+esc(GROUP_LABEL[it.group]||'')+'</span><span class="tchip">'+esc(it.round)+'</span>';
+  if($('mTagN')) $('mTagN').textContent = it._tags.length ? (it._tags.length + '개') : '';
   $('mTags').innerHTML = groupTagsHTML(it);
   $('mPrompt').textContent = it.prompt;
   $('mFile').textContent = '파일 ' + it.file + ' · ' + it.size + ' · WebP ' + it.img.replace('img/','') + ' · ' + (it.is_photo?'실사':'일러스트') + (it.has_human_silhouette?' · 인물 실루엣':'');
@@ -3123,6 +3267,8 @@ function openModal(id){
   if(mIdx < 0){ mList = sortedList(ITEMS.slice()); mIdx = idxIn(mList, id); }
   if(mIdx < 0) mIdx = 0;
   mGen++; mBusy = false; mDrag = null;
+  MODAL_MIS_ORDER = sortedMisChips();
+  document.querySelectorAll('#mInfo details.mfold').forEach(function(d){ d.open = false; });
   var ms = $('mShot'), card = $('mCard');
   ms.style.transition = ''; ms.style.transform = ''; ms.style.opacity = '';
   card.style.transition = ''; card.style.transform = ''; card.style.opacity = '';
@@ -3138,7 +3284,7 @@ function closeModal(){
   ms.style.transition = ''; ms.style.transform = ''; ms.style.opacity = '';
   card.style.transition = ''; card.style.transform = ''; card.style.opacity = '';
   $('mStage').classList.remove('dragging');
-  $('modal').hidden = true; ui.zoom = null; syncBodyLock();
+  $('modal').hidden = true; ui.zoom = null; MODAL_MIS_ORDER = null; syncBodyLock();
 }
 function syncModal(){
   var ms = $('mShot');
@@ -3276,7 +3422,7 @@ $('mEval').addEventListener('click', function(e){
   var v = b.getAttribute('data-mev');
   var cur = evOf(id);
   if(v === 'mismatch'){
-    if(!(cur && cur.v === 'mismatch')) setEval(id, 'mismatch', '', true);
+    chooseMismatch(id);
     openMisModal(id);
     return;
   }
@@ -3322,7 +3468,7 @@ function initFocusDone(){
 function openFocus(){
   if(!META) return;
   FX.ids = sortedList(visibleList()).map(function(it){ return it.id; });
-  FX.i = 0; FX.busy = false; FX.drag = null;
+  FX.i = 0; FX.busy = false; FX.drag = null; FX.order = sortedMisChips();
   if(!FX.ids.length){ toast('평가할 이미지가 없습니다'); return; }
   $('focusModal').hidden = false; document.body.style.overflow = 'hidden';
   showFocus();
@@ -3363,8 +3509,10 @@ function showFocus(){
   $('fMeta').textContent = creatorLabel(it.ai) + ' · ' + batchLabel(it.batch) + ' · ' + toneName(it.tone_bucket) + ' · ' + (it.is_photo ? '실사' : '일러스트') + (it.has_human_silhouette ? ' · 인물' : '') + ' · 추천 ' + Math.round(recScore(it, W));
   $('fTitle').textContent = no2(it.no) + ' · ' + it.title;
   $('fDesc').textContent = it.desc;
-  $('fReasons').innerHTML = REASONS.map(function(r){
-    return '<button type="button" class="fr" data-fr="'+r.code+'">'+esc(r.label)+'</button>';
+  var fCnt = misChipCounts();
+  $('fReasons').innerHTML = (FX.order || sortedMisChips()).map(function(c){
+    var n = fCnt[c.code] || 0;
+    return '<button type="button" class="fr" data-fr="'+esc(c.code)+'">'+esc(c.label)+(n ? '<span class="qcnt">'+n+'+</span>' : '')+'</button>';
   }).join('');
   card.style.transition = 'none'; card.style.transform = ''; card.style.opacity = '1'; void card.offsetWidth;
   card.style.transition = ''; card.style.transform = ''; card.style.opacity = '';
@@ -3390,7 +3538,19 @@ function focusAct(v, r, dir){
   else { card.style.transform = 'scale(.9)'; card.style.opacity = '.2'; }
   card.style.opacity = card.style.opacity || '0';
   if(dir !== 'down') card.style.opacity = '0';
+  /* v9: 방향 안 맞음 → 새로 올라온에서 즉시 숨김 + 방향 안 맞음 탭으로 이동 + 실행 취소 */
+  var didMis = false, prevSnap = null, prevCat = ui.cat, prevRv = ui.rv;
+  if(v === 'mismatch'){
+    var c0 = fb.items[id];
+    if(!(c0 && normVal(c0.v || '') === 'mismatch')){
+      didMis = true; prevSnap = snapFbItem(id);
+      ui.cat = 'mismatch'; ui.rv = 'all';
+    }
+  }
   setEval(id, v, r, true);
+  if(didMis){
+    toast('방향 안 맞음 — 새로 올라온에서 숨김 · 방향 안 맞음 탭으로 이동', { label:'실행 취소', fn:function(){ restoreFbSnapshot(id, prevSnap, prevCat, prevRv); } });
+  }
   setTimeout(function(){
     FX.i++; FX.busy = false; FX.drag = null;
     card.style.transition = 'none'; card.style.transform = ''; card.style.opacity = '1';
@@ -3481,7 +3641,12 @@ document.addEventListener('keydown', function(e){
     /* S 는 예전 스킵 습관 호환 — H 와 같이 숨기기 */
     var v = k === 'l' ? 'like' : (k === 's' || k === 'h') ? 'hide' : 'mismatch';
     var cur = evOf(id);
-    if(v === 'mismatch' && cur && cur.v === 'mismatch'){ syncModalEval(); return; }
+    if(v === 'mismatch'){
+      if(cur && cur.v === 'mismatch'){ syncModalEval(); return; }
+      chooseMismatch(id);
+      syncModalEval();
+      return;
+    }
     setEval(id, v, v === 'mismatch' ? '' : undefined);
     syncModalEval();
   } else if(k === 'c' || k === 'v'){

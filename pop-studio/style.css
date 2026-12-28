@@ -1,5 +1,5 @@
 /* ============================================================
-   POP 글씨 스튜디오 — style.css
+   POP 글씨 메이커 — style.css
    라이트 기본 · 다크 토글 · Pretendard · 저채도 슬레이트
    PC 1440 우선 · 모바일 390 대응 (가로 넘침 0)
    ============================================================ */
@@ -967,3 +967,86 @@ table.quote .cc { text-align: center; color: var(--sub); font-variant-numeric: t
   .g14-acts .btn { flex: 1 1 auto; }
 }
 #g14View { scroll-margin-top: 116px; }
+
+/* ============================================================
+   v4 (2026-12-28) — POP 글씨 메이커: 건너뛰기(방향 안 맞음) · 피드백 탭 · AI 개선 요청서
+   ============================================================ */
+/* 피드백 필터 탭 + 상단 배지 */
+.refs-fbrow { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; justify-content: space-between; }
+.refs-fbtabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--surface2); border: 1px solid var(--line); border-radius: 99px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.refs-fbtabs::-webkit-scrollbar { display: none; }
+.fb-tab { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 13px; border-radius: 99px; border: 1px solid transparent; background: transparent; font-size: 13px; font-weight: 700; color: var(--sub); white-space: nowrap; }
+.fb-tab:hover { color: var(--ink); }
+.fb-tab[aria-selected="true"] { background: var(--surface); color: var(--a-d); border-color: var(--a); box-shadow: var(--shadow); }
+.fb-tab .chip-n { font-size: 11px; font-weight: 800; opacity: .72; font-variant-numeric: tabular-nums; }
+.fb-tab.skip[aria-selected="true"] { background: var(--bad-s); border-color: var(--bad); color: var(--bad); }
+.fb-summary { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
+.fb-counter { font-size: 12.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fb-sample { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--warn-s, #FBF1DE); color: var(--warn, #9A6A12); border: 1px solid rgba(180, 130, 30, .35); white-space: nowrap; }
+.fb-sample.ok { background: var(--ok-s, #E7F4EC); color: var(--ok, #1C7A4B); border-color: rgba(28, 122, 75, .3); }
+.panel-refs.view-g14 > :not(.refs-head):not(.refs-viewtabs):not(.refs-fbrow):not(#g14View) { display: none !important; }
+.panel-refs.view-g14 > .refs-fbrow { display: flex; }
+/* 카드 액션 — 건너뛰기 */
+.ref-act.skip[aria-pressed="true"] { background: var(--bad-s); border-color: var(--bad); color: var(--bad); }
+.ref-skipnote { margin-top: 2px; padding: 5px 8px; border-radius: 8px; background: var(--bad-s); border: 1px solid rgba(192, 57, 43, .28); font-size: 11.5px; font-weight: 600; color: var(--ink); line-height: 1.4; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ref-skipnote b { color: var(--bad); font-weight: 800; margin-right: 4px; }
+.ref-card.is-skipped { opacity: .96; border-style: dashed; }
+/* 해외 벤치마킹 카드 피드백 버튼 */
+.g14-fbacts { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.g14-fb { flex: 1 1 auto; min-height: 30px; padding: 0 7px; font-size: 11px; font-weight: 700; border-radius: 8px; border: 1px solid var(--line2); background: var(--surface2); color: var(--ink); white-space: nowrap; }
+.g14-fb:hover { background: var(--surface3); }
+.g14-fb.like.on { background: var(--bad-s); border-color: var(--bad); color: var(--bad); }
+.g14-fb.skip.on { background: var(--bad-s); border-color: var(--bad); color: var(--bad); }
+.g14-fb.note { flex: 0 0 auto; border-color: rgba(192, 57, 43, .35); }
+/* 제작 탭 DO/AVOID 옵션 */
+.fb-opt-row { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin: 0 0 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface2); }
+.fb-opt-label { font-size: 12.5px; font-weight: 800; color: var(--a-d); white-space: nowrap; }
+.fb-opt-row .switch.small { min-height: 30px; font-size: 12.5px; }
+.fb-opt-note { font-size: 11.5px; }
+/* 토스트 실행 취소 버튼 */
+.toast .tact { pointer-events: auto; cursor: pointer; margin-left: 10px; padding: 3px 9px; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; font-size: 13px; font-weight: 800; }
+.toast .tact:hover { opacity: .8; }
+/* 건너뛰기 피드백 시트 */
+.fb-sheet-back { position: fixed; inset: 0; z-index: 88; background: rgba(10, 13, 18, .58); display: flex; align-items: flex-end; justify-content: center; }
+.fb-sheet { width: min(560px, 100%); max-height: 92vh; background: var(--surface); border: 1px solid var(--line); border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0, 0, 0, .3); display: flex; flex-direction: column; overflow: hidden; }
+.fb-sheet-grab { width: 42px; height: 4px; border-radius: 99px; background: var(--line2); margin: 8px auto 2px; flex: none; }
+.fb-sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 6px 16px 10px; }
+.fb-sheet-head h3 { font-size: 16px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+.fb-sheet-sub { font-size: 11.5px; color: var(--sub); line-height: 1.5; margin-top: 3px; }
+.fb-sheet-body { padding: 0 16px 6px; overflow: auto; min-height: 0; }
+.fb-sheet-label { font-size: 12px; font-weight: 800; color: var(--ink); margin: 12px 0 6px; display: flex; align-items: baseline; gap: 6px; }
+.fb-sheet-label span { font-size: 11px; font-weight: 600; color: var(--sub); }
+.fb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fb-chip { min-height: 34px; padding: 0 11px; border-radius: 99px; border: 1px solid var(--line2); background: var(--surface); font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.fb-chip:hover { border-color: var(--a); }
+.fb-chip.on { background: var(--bad-s); border-color: var(--bad); color: var(--bad); font-weight: 800; }
+.fb-chip .fb-cnt { display: inline-block; margin-left: 4px; font-size: 10px; font-weight: 800; opacity: .72; font-variant-numeric: tabular-nums; }
+.fb-memo { width: 100%; min-height: 86px; border: 1px solid var(--line2); border-radius: 10px; background: var(--surface); padding: 9px 10px; font-size: 13px; line-height: 1.55; resize: vertical; }
+.fb-sheet-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface2); }
+@media (min-width: 640px) {
+  .fb-sheet-back { align-items: center; padding: 20px; }
+  .fb-sheet { border-radius: 16px; max-height: min(88vh, 760px); }
+}
+/* AI 개선 요청서 모달 */
+.fb-req-back { position: fixed; inset: 0; z-index: 86; background: rgba(10, 13, 18, .58); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.fb-req-card { width: min(900px, 100%); max-height: calc(100vh - 32px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); display: flex; flex-direction: column; padding: 14px 16px; gap: 8px; overflow: hidden; }
+.fb-req-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.fb-req-head h3 { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+.fb-req-sub { font-size: 11.5px; color: var(--sub); line-height: 1.5; margin-top: 2px; }
+.fb-req-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.fb-req-badge { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: var(--surface2); border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+.fb-req-badge.warn { background: var(--warn-s, #FBF1DE); border-color: rgba(180, 130, 30, .35); color: var(--warn, #9A6A12); }
+.fb-req-badge.ok { background: var(--ok-s, #E7F4EC); border-color: rgba(28, 122, 75, .3); color: var(--ok, #1C7A4B); }
+.fb-req-pre { flex: 1 1 auto; min-height: 220px; overflow: auto; margin: 0; padding: 12px; background: var(--surface2); border: 1px solid var(--line); border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; line-height: 1.62; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+.fb-req-foot { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .fb-req-back { padding: 0; align-items: flex-end; }
+  .fb-req-card { border-radius: 18px 18px 0 0; max-height: 92vh; padding: 12px; }
+  .fb-req-pre { font-size: 11px; }
+  .fb-sheet-head { padding: 6px 13px 8px; }
+  .fb-sheet-body { padding: 0 13px 4px; }
+  .fb-sheet-foot { padding: 10px 13px calc(12px + env(safe-area-inset-bottom)); }
+  .refs-fbrow { gap: 6px; }
+  .fb-tab { min-height: 34px; padding: 0 11px; font-size: 12.5px; }
+  .fb-counter { font-size: 12px; }
+}

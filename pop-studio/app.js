@@ -1,5 +1,5 @@
 /* ============================================================
-   POP 글씨 스튜디오 — app.js (v2 · 2026-12-26)
+   POP 글씨 메이커 — app.js (v4 · 2026-12-28)
    4탭: 제작·프롬프트 작업대 / 작업 회차(목록·칸반·썸네일 보드 + 편집 드로어) / 단가·견적표(시장 벤치마킹·패키지·전환 카피) / 스타일·출력 가이드
    상단: 컴팩트 KPI 요약 스트립
    저장: localStorage (popStudio.*) · 폰·PC 동기화 없음
@@ -15,7 +15,7 @@
   var LS = {
     theme: 'popStudio.theme', builder: 'popStudio.builder', rounds: 'popStudio.rounds',
     quote: 'popStudio.quote', view: 'popStudio.roundView', genKey: 'popStudio.geminiKey',
-    refs: 'popStudio.refs'
+    refs: 'popStudio.refs', fb: 'popStudio.feedback'
   };
   var PRS_KEY = 'prs-gemini-key'; // 프롬프트 분석 스튜디오(prompt-reverse-studio)가 쓰는 키 — 읽기 전용으로만 본다
 
@@ -30,12 +30,18 @@
 
   /* ---------- 토스트 ---------- */
   var toastTimer = null;
-  function showToast(msg) {
+  function showToast(msg, act) {
     var t = $('#toast');
     t.textContent = msg;
+    if (act && act.label) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tact'; b.textContent = act.label;
+      b.addEventListener('click', function () { t.classList.remove('on'); if (act.fn) act.fn(); });
+      t.appendChild(b);
+    }
     t.classList.add('on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2100);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, act ? 4200 : 2100);
   }
 
   /* ---------- 복사 ---------- */
@@ -90,7 +96,7 @@
   var DEFAULT_BUILDER = {
     preset: 'yeonhui', title: '연희김치 / 음식백화점', sub: '', badge: '',
     icons: [], customIcons: [], bg: 'white', ratio: 'a4l', paletteId: '', sparkle: true, heart: true,
-    refPalette: null, refId: ''
+    refPalette: null, refId: '', fbDo: true, fbAvoid: true
   };
   var state = {
     builder: (function () {
@@ -390,6 +396,7 @@
     if (b.badge) L.push('· 가격·강조 뱃지: "' + b.badge + '" — 별/리본 뱃지에 흰 글씨');
     L.push('· 스타일 DNA (' + p.name + '): ' + dnaKo());
     L.push('· 색: ' + paletteKo());
+    fbPromptLines('ko').forEach(function (ln) { L.push('· ' + ln); });
     if (iconsOf().length) L.push('· 소재 일러스트: ' + iconsKo() + ' — 작은 2D 손그림');
     if (decorKo()) L.push('· 장식: ' + decorKo());
     L.push('· 배경: ' + bgKo());
@@ -415,6 +422,7 @@
     L.push('■ 글씨 스타일 DNA (' + p.name + ')');
     L.push('- ' + dnaKo());
     L.push('- 색: ' + paletteKo());
+    fbPromptLines('ko').forEach(function (ln) { L.push('- ' + ln); });
     if (iconsOf().length) L.push('- 소재 일러스트: ' + iconsKo() + ' (귀여운 2D 손그림)');
     if (decorKo()) L.push('- 장식: ' + decorKo());
     L.push('');
@@ -438,6 +446,7 @@
     if (b.badge) L.push('Price / emphasis badge: "' + b.badge + '" in a starburst or ribbon badge with white lettering.');
     L.push('Style DNA (' + p.name + '): ' + p.enDna + '.');
     L.push('Palette: ' + paletteEn() + '.');
+    fbPromptLines('en').forEach(function (ln) { L.push(ln); });
     if (iconsOf().length) L.push('Small flat 2D hand-drawn accents: ' + iconsEn() + '.');
     if (decorEn()) L.push('Decor: ' + decorEn() + '.');
     L.push('Background: ' + bgEn() + '.');
@@ -458,6 +467,7 @@
     L.push('[스타일 DNA]');
     p.dna.forEach(function (d) { L.push('  · ' + d[0] + ': ' + d[1]); });
     L.push('  · 색: ' + paletteKo());
+    fbPromptLines('ko').forEach(function (ln) { L.push('  · ' + ln); });
     if (iconsOf().length) L.push('  · 소재 일러스트: ' + iconsKo() + ' — 귀여운 2D 손그림');
     if (decorKo()) L.push('  · 장식: ' + decorKo());
     L.push('[구성·출력]');
@@ -477,6 +487,7 @@
   function renderPrompt() {
     $('#promptOut').value = currentPrompt();
     $('#aiNote').textContent = AI_NOTE[state.ai] || '';
+    if (typeof renderFbOptNote === 'function') renderFbOptNote();
   }
   $$('.ai-tab').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -491,6 +502,8 @@
     var ai = b.getAttribute('data-copy-ai');
     copyText(promptFor(ai), AI_LABEL[ai] + ' 프롬프트를 복사했습니다');
   });
+  if ($('#optFbDo')) $('#optFbDo').addEventListener('change', function (e) { state.builder.fbDo = e.target.checked; saveBuilder(); renderPrompt(); });
+  if ($('#optFbAvoid')) $('#optFbAvoid').addEventListener('change', function (e) { state.builder.fbAvoid = e.target.checked; saveBuilder(); renderPrompt(); });
 
   function askSentence() {
     var r = curRatio(), p = curPreset();
@@ -1616,10 +1629,196 @@
   ];
   var REGION_LABEL = { kr: '한국', jp: '일본', us: '미국', eu: '유럽', tw: '대만·중화권' };
   var refsState = {
-    likes: {}, memos: {}, region: 'all', sort: 'recommend', likeOnly: false, style: 'all', tasteLang: 'ko', shuffle: null
+    likes: {}, memos: {}, region: 'all', sort: 'recommend', likeOnly: false, style: 'all', tasteLang: 'ko', shuffle: null, fbFilter: 'all'
   };
   var dsync = null;
-  try { if (window.DSync && !window.POP_DISABLE_SYNC) dsync = window.DSync.open('pop-studio'); } catch (e) { dsync = null; }
+  /* v4: dsync 새 키 — app='pop_studio', key='feedback_v1' */
+  try { if (window.DSync && !window.POP_DISABLE_SYNC) dsync = window.DSync.open('pop_studio'); } catch (e) { dsync = null; }
+
+  /* ============================================================
+     v4 피드백 — 좋아요·건너뛰기(방향 안 맞음) + 사유 16칩 + AI 개선 요청서
+     저장: localStorage(popStudio.feedback) + dsync app='pop_studio' key='feedback_v1'
+     항목 = { v:'like'|'skip'|'', at:ms, chips:[code…], memo:'', mat:ms }
+     ============================================================ */
+  var FB_REASONS = [
+    { code:'font_off', label:'글씨체 안 맞음', ko:'상품·브랜드에 맞지 않는 글씨체 — 둥근 POP 손글씨 자형과 굵기를 브랜드 톤에 맞춘다', en:'lettering style that clashes with the product or brand — use bold rounded Korean POP brush lettering that fits the brand tone' },
+    { code:'old_fashioned', label:'촌스러움·올드함', ko:'촌스럽고 올드한 간판 느낌 — 요즘 한국 POP 손글씨의 깔끔한 제한 팔레트로', en:'dated, tacky or old-fashioned sign-painting look (90s clip-art, muddy gradients)' },
+    { code:'hard_read', label:'가독성 떨어짐', ko:'가독성 떨어지는 글자 — 모든 한글 음절을 또렷하게, 글자와 배경 대비를 강하게', en:'hard-to-read lettering: distorted Hangul, broken strokes, low text-background contrast' },
+    { code:'color_loud', label:'색감 과함·난잡', ko:'과포화·형광 충돌 색 — 주색 1 + 강조색 1로 3~4색 제한, 조화로운 팔레트로', en:'oversaturated, clashing neon colors and busy multi-color backgrounds' },
+    { code:'too_decor', label:'장식 과다', ko:'반짝이·하트·스티커 남발 — 장식은 최소화하고 글씨를 주인공으로', en:'excessive sparkles, hearts, stickers and decorative clutter that crowd the lettering' },
+    { code:'too_plain', label:'너무 단순·밋밋', ko:'평면적이고 밋밋한 글자 — 3D 입체 그림자·흰 2중 외곽선·광택 하이라이트를 더한다', en:'flat, plain lettering with no 3D depth, outline or highlight' },
+    { code:'weak_pop', label:'POP 느낌 약함', ko:'POP 느낌이 약한 일반 서체 — 굵은 붓글씨, 통통 튀는 자형, 살아있는 색으로 손그림 간판 느낌을 살린다', en:'generic typography or ordinary poster font without hand-painted POP energy' },
+    { code:'not_korean', label:'한국 정서 안 맞음', ko:'서양·일본풍 간판 — 한국 동네 가게·시장의 따뜻한 POP 정서와 한국적 모티프로', en:'Western or Japanese sign style that does not feel like a Korean neighborhood shop' },
+    { code:'ai_look', label:'AI 티·부자연스러움', ko:'AI 티 나는 뒤틀린 글자·플라스틱 광택 — 펜 압력이 일정하고 손그림 느낌의 자연스러운 선으로', en:'visible AI artifacts: wobbly glyphs, misspelled Hangul, plastic gloss, inconsistent stroke thickness' },
+    { code:'hard_to_sell', label:'상업 활용 어려움', ko:'상업 활용이 어려운 디자인 — 출력 여백 충분·순백 #FFFFFF 컷팅 배경·A4 가로 비율로', en:'designs that are hard to use commercially (cropped text, busy background, missing white margin, wrong ratio)' },
+    { code:'layout_off', label:'구도·배치 아쉬움', ko:'치우치거나 균형 없는 구도 — 메인 글씨를 중심에 두고 위계·여백을 분명히', en:'unbalanced composition, off-center lettering or awkward hierarchy' },
+    { code:'duplicate', label:'비슷한 사례 중복', ko:'이미 있는 사례 반복 — 새 구도·팔레트·모티프로 차별화', en:'repeating a look already covered by previous references' },
+    { code:'low_quality', label:'화질·사진 불량', ko:'저해상도·흐림·노이즈 — 고해상도, 선명하고 잘 밝힌 이미지로', en:'low-resolution, blurry, noisy or badly cropped images' },
+    { code:'cost_high', label:'예산·제작 난이도 높음', ko:'제작 비용·난이도가 높은 복잡한 디자인 — 소량 인쇄와 빠른 제작이 가능한 실용 구성으로', en:'over-complex designs that are expensive or slow to produce' },
+    { code:'industry_off', label:'업종·상품 안 맞음', ko:'업종·상품과 안 맞는 분위기 — 대상 업종(음식·카페·소매)에 맞는 글씨 무드로', en:'style that does not suit the target industry or product' },
+    { code:'copy_weak', label:'문구 강조 약함', ko:'메인 문구·가격 뱃지 강조가 약함 — 핵심 문구와 가격 뱃지를 분명한 초점으로', en:'weak emphasis on the main message or price badge' }
+  ];
+  var FB_REASON_BY_CODE = {};
+  FB_REASONS.forEach(function (c) { FB_REASON_BY_CODE[c.code] = c; });
+  var FB_GUARD = { likeMin: 5, skipMin: 5 };
+  var fb = (function () {
+    try {
+      var o = JSON.parse(localStorage.getItem(LS.fb) || 'null');
+      if (o && o.items && typeof o.items === 'object') return { items: o.items };
+    } catch (e) {}
+    return { items: {} };
+  })();
+  function normFbItem(e) {
+    if (!e || typeof e !== 'object') return null;
+    var v = (e.v === 'like' || e.v === 'skip') ? e.v : '';
+    if (!v) return null;
+    var out = { v: v, at: Number(e.at) || 0 };
+    if (v === 'skip') {
+      var ch = [], seen = {};
+      if (Array.isArray(e.chips)) e.chips.forEach(function (c) { if (typeof c === 'string' && c && !seen[c]) { seen[c] = 1; ch.push(c); } });
+      if (ch.length) out.chips = ch;
+      var memo = typeof e.memo === 'string' ? e.memo.trim() : '';
+      if (memo) out.memo = memo;
+      if (ch.length || memo) { var m = Number(e.mat) || 0; out.mat = m || out.at; }
+    }
+    return out;
+  }
+  function mergeFbItem(a, b) {
+    if (!a) return b;
+    if (!b) return a;
+    var aAt = Number(a.at) || 0, bAt = Number(b.at) || 0;
+    var vSrc = (bAt >= aAt) ? b : a;
+    var out = { v: vSrc.v || '', at: vSrc === b ? bAt : aAt };
+    if (out.v === 'skip') {
+      var aM = Number(a.mat) || ((a.chips && a.chips.length) || a.memo ? aAt : 0);
+      var bM = Number(b.mat) || ((b.chips && b.chips.length) || b.memo ? bAt : 0);
+      var mSrc = (bM >= aM) ? b : a, mAt = Math.max(aM, bM);
+      if (mSrc.v === 'skip') {
+        if (mSrc.chips && mSrc.chips.length) out.chips = mSrc.chips.slice();
+        if (mSrc.memo) out.memo = mSrc.memo;
+      }
+      if (mAt) out.mat = mAt;
+    }
+    return out;
+  }
+  function saveFb() { lsSet(LS.fb, { items: fb.items }); }
+  function pushFb() {
+    if (!dsync || dsync.status() !== 'on') return;
+    try { dsync.put('feedback_v1', { items: fb.items, memos: refsState.memos || {}, updatedAt: Date.now() }); } catch (e) {}
+  }
+  function fbSnapshot(id) { var e = fb.items[id]; return e ? JSON.parse(JSON.stringify(e)) : null; }
+  function isLiked(id) { var e = fb.items[id]; return !!(e && e.v === 'like'); }
+  function isSkipped(id) { var e = fb.items[id]; return !!(e && e.v === 'skip'); }
+  function allCardIds() {
+    var ids = [];
+    if (R && R.refs) R.refs.forEach(function (r) { ids.push(r.id); });
+    if (G && G.cases) G.cases.forEach(function (c) { ids.push(c.id); });
+    return ids;
+  }
+  function countFb(v) { var n = 0; allCardIds().forEach(function (id) { var e = fb.items[id]; if (e && e.v === v) n++; }); return n; }
+  function likedCount() { return countFb('like'); }
+  function skippedCount() { return countFb('skip'); }
+  function skipChipCounts() {
+    var rc = {};
+    Object.keys(fb.items).forEach(function (id) {
+      var e = fb.items[id]; if (!e || e.v !== 'skip' || !Array.isArray(e.chips)) return;
+      e.chips.forEach(function (c) { rc[c] = (rc[c] || 0) + 1; });
+    });
+    return rc;
+  }
+  /* v4: 사유 칩을 전체 누적 선택 횟수 내림차순(동률은 기본 순서)으로 앞쪽 자동 배치 */
+  function sortedFbReasons() {
+    var rc = skipChipCounts();
+    return FB_REASONS.map(function (c, i) { return { c: c, i: i, n: rc[c.code] || 0 }; })
+      .sort(function (a, b) { return (b.n - a.n) || (a.i - b.i); })
+      .map(function (x) { return x.c; });
+  }
+  function skipItemsWithReason() {
+    var n = 0;
+    Object.keys(fb.items).forEach(function (id) {
+      var e = fb.items[id]; if (!e || e.v !== 'skip') return;
+      if ((e.chips && e.chips.length) || e.memo) n++;
+    });
+    return n;
+  }
+  function fbGuard() {
+    var likes = likedCount(), skips = skippedCount(), withR = skipItemsWithReason();
+    return { likes: likes, skips: skips, withReason: withR, rate: skips ? withR / skips : 0, needs: likes < FB_GUARD.likeMin || skips < FB_GUARD.skipMin };
+  }
+  function fbEntries(v) {
+    var out = [];
+    allCardIds().forEach(function (id) {
+      var e = fb.items[id]; if (!e || e.v !== v) return;
+      var r = refById(id); if (!r) return;
+      out.push({ id: id, r: r, e: e });
+    });
+    return out;
+  }
+  function likedEntries() { return fbEntries('like'); }
+  function skippedEntries() { return fbEntries('skip'); }
+  function refreshFbUi(keepSheet) {
+    if (state.tab === 'refs') {
+      renderRefGrid();
+      renderRefsCount();
+      if (G) { renderG14Grid(); updateG14Counts(); }
+      renderTaste();
+    }
+    renderFbTabs(); renderFbSummary(); renderFbOptNote();
+    renderPrompt();
+    if (!keepSheet && !$('#fbReqModal').hidden) renderFbReqModal();
+  }
+  function fbSnapshotRestore(id, snap) {
+    if (snap) fb.items[id] = snap; else delete fb.items[id];
+    saveFb(); pushFb(); refreshFbUi();
+  }
+  function toggleLike(id) {
+    if (isLiked(id)) {
+      var snap = fbSnapshot(id);
+      delete fb.items[id];
+      saveFb(); pushFb(); refreshFbUi();
+      showToast('좋아요를 취소했습니다', { label: '실행 취소', fn: function () { fbSnapshotRestore(id, snap); showToast('좋아요 복원'); } });
+    } else {
+      var snap2 = fbSnapshot(id);
+      fb.items[id] = { v: 'like', at: Date.now() };
+      saveFb(); pushFb(); refreshFbUi();
+      showToast('♥ 좋아요 — 취향 가중치에 반영했습니다 (좋아요 ' + likedCount() + ' · 건너뛰기 ' + skippedCount() + ')', { label: '실행 취소', fn: function () { fbSnapshotRestore(id, snap2); showToast('좋아요 취소됨'); } });
+    }
+  }
+  function skipItem(id) {
+    if (!refById(id)) return;
+    if (isSkipped(id)) { openFbSheet(id); return; }
+    var snap = fbSnapshot(id);
+    fb.items[id] = { v: 'skip', at: Date.now() };
+    saveFb(); pushFb(); refreshFbUi();
+    showToast('건너뛰기 — 기본 목록에서 숨김 (좋아요 ' + likedCount() + ' · 건너뛰기 ' + skippedCount() + ')', { label: '실행 취소', fn: function () { fbSnapshotRestore(id, snap); showToast('건너뛰기 되돌림'); } });
+    openFbSheet(id);
+  }
+  function restoreSkip(id) {
+    if (!isSkipped(id)) return;
+    var snap = fbSnapshot(id);
+    delete fb.items[id];
+    saveFb(); pushFb(); refreshFbUi();
+    showToast('건너뛰기 해제 — 목록에 복귀', { label: '실행 취소', fn: function () { fbSnapshotRestore(id, snap); showToast('건너뛰기 복원'); } });
+  }
+  function setSkipFeedback(id, chips, memo) {
+    var cur = fb.items[id]; if (!cur || cur.v !== 'skip') return;
+    var clean = [];
+    (chips || []).forEach(function (c) { if (FB_REASON_BY_CODE[c] && clean.indexOf(c) < 0) clean.push(c); });
+    if (clean.length) cur.chips = clean; else delete cur.chips;
+    var m = String(memo || '').trim();
+    if (m) cur.memo = m; else delete cur.memo;
+    cur.mat = Date.now();
+    saveFb(); pushFb(); refreshFbUi();
+  }
+  function migrateLegacyLikes() {
+    var changed = 0;
+    Object.keys(refsState.likes || {}).forEach(function (id) {
+      var lk = refsState.likes[id]; if (!lk || !lk.v) return;
+      if (!fb.items[id]) { fb.items[id] = { v: 'like', at: Number(lk.t) || 0 }; changed++; }
+    });
+    if (changed) saveFb();
+    return changed;
+  }
 
   function loadRefsState() {
     var s = lsGet(LS.refs, null);
@@ -1631,19 +1830,16 @@
       refsState.likeOnly = !!s.likeOnly;
       if (typeof s.style === 'string') refsState.style = s.style;
       if (s.tasteLang === 'en' || s.tasteLang === 'ko') refsState.tasteLang = s.tasteLang;
+      if (s.fbFilter === 'all' || s.fbFilter === 'like' || s.fbFilter === 'skip') refsState.fbFilter = s.fbFilter;
     }
   }
   function refsLocalSnapshot() {
-    return { likes: refsState.likes, memos: refsState.memos, region: refsState.region, sort: refsState.sort, likeOnly: refsState.likeOnly, style: refsState.style, tasteLang: refsState.tasteLang };
+    return { likes: refsState.likes, memos: refsState.memos, region: refsState.region, sort: refsState.sort, likeOnly: refsState.likeOnly, style: refsState.style, tasteLang: refsState.tasteLang, fbFilter: refsState.fbFilter };
   }
   function saveRefsState(skipPush) {
     lsSet(LS.refs, refsLocalSnapshot());
-    if (!skipPush && dsync && dsync.status() === 'on') {
-      try { dsync.put('feedback_v1', { likes: refsState.likes, memos: refsState.memos, updatedAt: Date.now() }); } catch (e) {}
-    }
+    if (!skipPush) pushFb();
   }
-  function isLiked(id) { var e = refsState.likes[id]; return !!(e && e.v); }
-  function likedCount() { return (R && R.refs || []).filter(function (r) { return isLiked(r.id); }).length; }
   function refById(id) {
     var f = (R && R.refs || []).filter(function (r) { return r.id === id; })[0];
     if (f) return f;
@@ -1664,7 +1860,7 @@
     var gl = total - kr;
     var parts = {}; R.refs.forEach(function (r) { if (r.region !== 'kr') parts[r.region] = (parts[r.region] || 0) + 1; });
     var shown = refsFiltered().length;
-    el.textContent = '실제 레퍼런스 국내 ' + kr + '장 · 해외 ' + gl + '장(일본 ' + (parts.jp || 0) + ' · 미국 ' + (parts.us || 0) + ' · 유럽 ' + (parts.eu || 0) + ' · 대만·중화권 ' + (parts.tw || 0) + ') · 지과장 12스타일 · 뮤대리 레시피 6 · ♥ 좋아요 ' + likedCount() + '장 · 표시 ' + shown + '장';
+    el.textContent = '실제 레퍼런스 국내 ' + kr + '장 · 해외 ' + gl + '장(일본 ' + (parts.jp || 0) + ' · 미국 ' + (parts.us || 0) + ' · 유럽 ' + (parts.eu || 0) + ' · 대만·중화권 ' + (parts.tw || 0) + ') · 지과장 12스타일 · 뮤대리 레시피 6 · ♥ 좋아요 ' + likedCount() + ' · ⊘ 건너뛰기 ' + skippedCount() + ' · 표시 ' + shown + '장';
   }
   function renderRegionChips() {
     if (!R) return;
@@ -1690,6 +1886,10 @@
     if (refsState.region !== 'all') list = list.filter(function (r) { return r.region === refsState.region; });
     if (refsState.style !== 'all') list = list.filter(function (r) { return r.styleId === refsState.style; });
     if (refsState.likeOnly) list = list.filter(function (r) { return isLiked(r.id); });
+    /* v4: 피드백 필터 — 전체(건너뛰기 제외 기본 목록) / 좋아요 / 건너뛰기 */
+    if (refsState.fbFilter === 'like') list = list.filter(function (r) { return isLiked(r.id); });
+    else if (refsState.fbFilter === 'skip') list = list.filter(function (r) { return isSkipped(r.id); });
+    else list = list.filter(function (r) { return !isSkipped(r.id); });
     var sort = refsState.sort;
     if (sort === 'liked') {
       list.sort(function (a, b) { return (isLiked(b.id) ? 1 : 0) - (isLiked(a.id) ? 1 : 0); });
@@ -1712,10 +1912,16 @@
     return list;
   }
   function refCardHtml(r) {
-    var liked = isLiked(r.id);
+    var liked = isLiked(r.id), skipped = isSkipped(r.id);
     var memo = (refsState.memos[r.id] && refsState.memos[r.id].text) || '';
     var cap = r.title + ' · ' + r.source + ' · ' + (REGION_LABEL[r.region] || '') + ' · ' + r.srcUrl;
-    return '<article class="ref-card' + (liked ? ' is-liked' : '') + '" data-ref="' + esc(r.id) + '" data-region="' + esc(r.region) + '">' +
+    var skipE = fb.items[r.id];
+    var skipSum = '';
+    if (skipped && skipE) {
+      var lbls = (skipE.chips || []).map(function (c) { return FB_REASON_BY_CODE[c] ? FB_REASON_BY_CODE[c].label : c; });
+      skipSum = lbls.join(' · ') + (skipE.memo ? (lbls.length ? ' — ' : '') + skipE.memo : '');
+    }
+    return '<article class="ref-card' + (liked ? ' is-liked' : '') + (skipped ? ' is-skipped' : '') + '" data-ref="' + esc(r.id) + '" data-region="' + esc(r.region) + '">' +
       '<button type="button" class="ref-img" data-lb="' + esc(r.img) + '" data-cap="' + esc(cap) + '" aria-label="' + esc(r.title) + ' 크게 보기">' +
         '<img src="' + esc(r.img) + '" alt="' + esc(r.title) + '" loading="lazy" decoding="async">' +
         '<span class="ref-region-badge r-' + esc(r.region) + '">' + esc(REGION_LABEL[r.region] || '') + '</span>' +
@@ -1728,9 +1934,11 @@
         '<a class="ref-src" href="' + esc(r.srcUrl) + '" target="_blank" rel="noopener">' + esc(r.source) + ' ↗</a>' +
         '<div class="ref-acts">' +
           '<button type="button" class="ref-act like" data-ref-act="like" aria-pressed="' + liked + '">♥ 좋아요</button>' +
+          '<button type="button" class="ref-act skip" data-ref-act="skip" aria-pressed="' + skipped + '" aria-label="' + (skipped ? '건너뛰기 해제 · 복구' : '건너뛰기(방향 안 맞음)') + '" title="건너뛰기(방향 안 맞음) — 기본 목록에서 숨김 · 사유 선택">' + (skipped ? '↺ 복구' : '⊘ 건너뛰기(방향 안 맞음)') + '</button>' +
           '<button type="button" class="ref-act" data-ref-act="memo" aria-expanded="false">✎ 메모' + (memo ? ' ✓' : '') + '</button>' +
           '<button type="button" class="ref-act primary" data-ref-act="apply">스타일 적용하기</button>' +
         '</div>' +
+        (skipped ? '<div class="ref-skipnote" data-ref-act="skip-edit" role="button" tabindex="0" title="건너뛰기 사유 편집"><b>⊘ 건너뜀</b>' + (skipSum ? esc(skipSum) : '사유 선택 · 편집') + '</div>' : '') +
         '<div class="ref-memo" hidden><textarea rows="2" data-memo-input="' + esc(r.id) + '" placeholder="이 레퍼런스 메모 (예: 가격 버스트 형태 참고)">' + esc(memo) + '</textarea></div>' +
       '</div></article>';
   }
@@ -1751,8 +1959,36 @@
     renderRefsCount();
     renderTaste();
     renderPhraseQuick();
+    renderFbTabs();
+    renderFbSummary();
+    renderFbOptNote();
     var _p = $('#tab-refs');
     if (_p && _p.classList.contains('view-g14')) updateG14Counts();
+  }
+
+  /* ---------- v4: 피드백 상단 탭(전체·좋아요·건너뛰기) + 배지(좋아요 N · 건너뛰기 M) ---------- */
+  function renderFbTabs() {
+    var el = $('#refsFbTabs'); if (!el) return;
+    var total = ((R && R.refs) ? R.refs.length : 0) + ((G && G.cases) ? G.cases.length : 0);
+    var likeN = likedCount(), skipN = skippedCount();
+    var defs = [ ['all', '전체', total - skipN], ['like', '♥ 좋아요', likeN], ['skip', '⊘ 건너뛰기', skipN] ];
+    el.innerHTML = defs.map(function (d) {
+      var on = refsState.fbFilter === d[0];
+      return '<button type="button" role="tab" class="fb-tab' + (d[0] === 'skip' ? ' skip' : '') + '" data-fb="' + d[0] + '" aria-selected="' + on + '">' + d[1] + ' <span class="chip-n">' + d[2] + '</span></button>';
+    }).join('');
+  }
+  function renderFbSummary() {
+    var c = $('#fbCounter'); if (!c) return;
+    var g = fbGuard();
+    c.textContent = '좋아요 ' + g.likes + ' · 건너뛰기 ' + g.skips;
+    var b = $('#fbSampleBadge');
+    if (b) { b.hidden = !g.needs; }
+  }
+  function renderFbOptNote() {
+    var el = $('#fbOptNote'); if (!el) return;
+    var g = fbGuard();
+    if (!g.likes && !g.skips) { el.textContent = '피드백 없음 — 레퍼런스에서 좋아요·건너뛰기를 누르면 DO/AVOID가 자동으로 붙습니다'; return; }
+    el.textContent = '좋아요 ' + g.likes + ' · 건너뛰기 ' + g.skips + ' · 사유 ' + g.withReason + '건' + (g.needs ? ' · 표본 부족 · 참고용' : ' · 표본 충분');
   }
 
   /* ---------- 좋아요 취향 가중치 → 맞춤 POP 프롬프트 ---------- */
@@ -1906,6 +2142,9 @@
     [['mainTitle', 'title'], ['subCopy', 'sub'], ['badgeText', 'badge']].forEach(function (pair) { var el = $('#' + pair[0]); if (el) el.value = b[pair[1]] || ''; });
     if ($('#togSparkle')) $('#togSparkle').checked = !!b.sparkle;
     if ($('#togHeart')) $('#togHeart').checked = !!b.heart;
+    if ($('#optFbDo')) $('#optFbDo').checked = b.fbDo !== false;
+    if ($('#optFbAvoid')) $('#optFbAvoid').checked = b.fbAvoid !== false;
+    if (typeof renderFbOptNote === 'function') renderFbOptNote();
     renderPresets(); renderIcons(); renderBgSeg(); renderRatioSeg(); renderPalettes();
     if (typeof renderStyleLib === 'function') renderStyleLib();
     renderAppliedRef(); onBuilderChange();
@@ -2051,8 +2290,10 @@
     this.textContent = f.hidden ? '안내·필터 ▾' : '안내·필터 ▴';
   });
   if ($('#refResetBtn')) $('#refResetBtn').addEventListener('click', function () {
-    refsState.region = 'all'; refsState.style = 'all'; refsState.likeOnly = false; refsState.sort = 'recommend'; refsState.likes = {}; refsState.shuffle = null;
-    saveRefsState(); renderRefs(); showToast('필터와 좋아요를 초기화했습니다');
+    refsState.region = 'all'; refsState.style = 'all'; refsState.likeOnly = false; refsState.sort = 'recommend'; refsState.likes = {}; refsState.shuffle = null; refsState.fbFilter = 'all';
+    fb.items = {};
+    saveFb(); saveRefsState(); renderRefs(); renderPrompt();
+    showToast('필터와 좋아요·건너뛰기를 초기화했습니다');
   });
   if ($('#refGrid')) {
     $('#refGrid').addEventListener('click', function (e) {
@@ -2063,10 +2304,11 @@
       var id = card.getAttribute('data-ref'); var r = refById(id); if (!r) return;
       var kind = act.getAttribute('data-ref-act');
       if (kind === 'like') {
-        var now = !isLiked(id);
-        refsState.likes[id] = { v: now ? 1 : 0, t: Date.now() };
-        saveRefsState(); renderRefGrid(); renderRefsCount(); renderTaste();
-        showToast(now ? '♥ 좋아요 — 취향 가중치에 반영했습니다 (좋아요 ' + likedCount() + '장)' : '좋아요를 취소했습니다');
+        toggleLike(id);
+      } else if (kind === 'skip') {
+        if (isSkipped(id)) restoreSkip(id); else skipItem(id);
+      } else if (kind === 'skip-edit') {
+        if (isSkipped(id)) openFbSheet(id);
       } else if (kind === 'memo') {
         var box = card.querySelector('.ref-memo'); if (!box) return;
         box.hidden = !box.hidden; act.setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
@@ -2084,6 +2326,13 @@
       if (btn) btn.textContent = '✎ 메모' + (v ? ' ✓' : '');
     });
     $('#refGrid').addEventListener('change', function (e) { if (e.target.closest('[data-memo-input]')) saveRefsState(); });
+    $('#refGrid').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var sn = e.target.closest && e.target.closest('.ref-skipnote');
+      if (!sn) return;
+      e.preventDefault();
+      var card = sn.closest('.ref-card'); if (card) openFbSheet(card.getAttribute('data-ref'));
+    });
   }
   if ($('#styleLib')) {
     $('#styleLib').addEventListener('click', function (e) {
@@ -2128,32 +2377,51 @@
     if (pf) { setBuilderField(pf.getAttribute('data-fill-field'), pf.getAttribute('data-fill-val')); return; }
   });
 
-  /* ---------- dsync (폰·PC 동기화, key 'feedback_v1') ---------- */
-  function applyRemoteRefs(v) {
+  /* ---------- dsync (폰·PC 동기화, app 'pop_studio' · key 'feedback_v1') ---------- */
+  function applyRemoteFb(v) {
     if (!v || !dsync || !window.DSync) return;
-    refsState.likes = window.DSync.mergeFlags(refsState.likes, v.likes || {});
-    var memos = refsState.memos || {};
+    var before = JSON.stringify(fb.items);
+    if (v.items && typeof v.items === 'object') {
+      Object.keys(v.items).forEach(function (id) {
+        var b = normFbItem(v.items[id]); if (!b) return;
+        fb.items[id] = mergeFbItem(fb.items[id], b);
+      });
+    }
+    /* 옛 'pop-studio' 형식(likes·memos)이 섞여 들어와도 그대로 읽는다 */
+    if (v.likes && typeof v.likes === 'object') {
+      Object.keys(v.likes).forEach(function (id) {
+        var lk = v.likes[id]; if (!lk || !lk.v) return;
+        var t = Number(lk.t) || 0, cur = fb.items[id];
+        if (!cur) fb.items[id] = { v: 'like', at: t };
+        else if (!cur.v && t >= (Number(cur.at) || 0)) { cur.v = 'like'; cur.at = t; }
+      });
+    }
+    var memos = refsState.memos || {}, mChanged = false;
     Object.keys(v.memos || {}).forEach(function (id) {
       var a = memos[id], b = v.memos[id];
-      if (!a || (b && (Number(b.t) || 0) > (Number(a.t) || 0))) memos[id] = b;
+      if (!a || (b && (Number(b.t) || 0) > (Number(a.t) || 0))) { memos[id] = b; mChanged = true; }
     });
     refsState.memos = memos;
-    lsSet(LS.refs, refsLocalSnapshot());
-    if (state.tab === 'refs') { renderRefGrid(); renderRefsCount(); renderTaste(); }
+    if (JSON.stringify(fb.items) !== before || mChanged) {
+      saveFb(); lsSet(LS.refs, refsLocalSnapshot());
+      if (state.tab === 'refs') { renderRefGrid(); renderRefsCount(); if (G) { renderG14Grid(); updateG14Counts(); } renderTaste(); }
+      renderFbTabs(); renderFbSummary(); renderFbOptNote(); renderPrompt();
+    }
   }
   function initRefsSync() {
     if (!dsync) return;
     try {
-      dsync.on(function (key, value) { if (key === 'feedback_v1') applyRemoteRefs(value); });
+      dsync.on(function (key, value) { if (key === 'feedback_v1') applyRemoteFb(value); });
       dsync.start().then(function (ok) {
         if (!ok) return;
-        if (!dsync.value('feedback_v1')) saveRefsState();
+        if (!dsync.value('feedback_v1')) { saveFb(); pushFb(); }
       });
     } catch (e) {}
   }
   function initRefs() {
     if (!R) return;
     loadRefsState();
+    if (migrateLegacyLikes()) renderPrompt();
     if ($('#refsNote')) $('#refsNote').textContent = (R.note || '') + ' 수집 ' + R.checkedOn + ' · 국내 ' + R.krCount + '장 · 해외 ' + R.globalCount + '장.';
     if ($('#uncollectedNote')) $('#uncollectedNote').textContent = '미수집(솔직 표기): ' + (R.uncollected || []).map(function (u) { return u.src + ' — ' + u.reason; }).join(' / ');
     renderInsights();
@@ -2163,6 +2431,269 @@
     renderAppliedRef();
     initG14();
     initRefsSync();
+  }
+
+  /* ============================================================
+     v4 피드백 시트 · AI 개선 요청서 · 제작 탭 DO/AVOID 연결
+     ============================================================ */
+  var fbSheetId = null, fbSheetChips = {}, fbSheetOrder = null;
+  function fbReasonLabel(code) { return FB_REASON_BY_CODE[code] ? FB_REASON_BY_CODE[code].label : code; }
+  function renderFbSheetChips() {
+    var el = $('#fbChipRow'); if (!el) return;
+    var order = fbSheetOrder || (fbSheetOrder = sortedFbReasons());
+    var cnt = skipChipCounts();
+    el.innerHTML = order.map(function (c) {
+      var on = !!fbSheetChips[c.code];
+      var n = cnt[c.code] || 0;
+      return '<button type="button" class="fb-chip' + (on ? ' on' : '') + '" data-fchip="' + esc(c.code) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(c.label) + (n ? ' · 누적 ' + n + '회 선택' : '') + '">' + esc(c.label) + (n ? '<span class="fb-cnt">' + n + '+</span>' : '') + '</button>';
+    }).join('');
+  }
+  function openFbSheet(id) {
+    var r = refById(id); if (!r) return;
+    fbSheetId = id; fbSheetChips = {}; fbSheetOrder = sortedFbReasons();
+    var e = fb.items[id] || {};
+    (e.chips || []).forEach(function (c) { fbSheetChips[c] = 1; });
+    $('#fbSheetTitle').textContent = '건너뛰기 — ' + r.title;
+    $('#fbSheetMeta').textContent = (REGION_LABEL[r.region] || r.region || '') + ' · ' + refStyleLabel(r.styleId) + ' · 방향 안 맞음 사유를 고르면 AI 개선 요청서에 반영됩니다';
+    renderFbSheetChips();
+    $('#fbMemo').value = e.memo || '';
+    $('#fbRestore').hidden = !isSkipped(id);
+    $('#fbSheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { $('#fbSheetClose').focus({ preventScroll: true }); } catch (err) {}
+  }
+  function closeFbSheet() {
+    $('#fbSheet').hidden = true; fbSheetId = null; fbSheetOrder = null;
+    if ($('#lightbox').hidden && ($('#g14Modal') && $('#g14Modal').hidden) && ($('#fbReqModal') && $('#fbReqModal').hidden)) document.body.style.overflow = '';
+  }
+  function saveFbSheet() {
+    var id = fbSheetId; if (!id) return;
+    var order = fbSheetOrder || sortedFbReasons();
+    var chips = order.filter(function (c) { return fbSheetChips[c.code]; }).map(function (c) { return c.code; });
+    var memo = ($('#fbMemo').value || '').trim();
+    if (!isSkipped(id)) { closeFbSheet(); return; }
+    setSkipFeedback(id, chips, memo);
+    closeFbSheet();
+    showToast(chips.length || memo ? ('건너뛰기 사유 저장' + (chips.length ? ' · ' + chips.length + '개 칩' : '') + (memo ? ' · 메모' : '')) : '건너뛰기 사유 지움');
+  }
+  function restoreFromFbSheet() {
+    var id = fbSheetId; if (!id) return;
+    closeFbSheet();
+    restoreSkip(id);
+  }
+
+  /* ---------- 제작 탭 프롬프트 DO / AVOID 자동 연결 ---------- */
+  function fbPromptLines(lang) {
+    var out = [];
+    if (lang === 'en') {
+      if (state.builder.fbDo !== false && likedCount()) {
+        var t = null; try { t = computeTaste(); } catch (err) { t = null; }
+        if (t && R && R.axes) {
+          var A = R.axes;
+          out.push('Feedback DO (from ' + likedCount() + ' likes): ' + A.pen.promptEn[t.top.pen] + '; ' + A.outline.promptEn[t.top.outline] + '; ' + A.contrast.promptEn[t.top.contrast] + '; ' + A.bg.promptEn[t.top.bg] + '; ' + A.density.promptEn[t.top.density] + '; palette ' + t.palette.main + ' / ' + t.palette.sub + ' / ' + t.palette.badge + '.');
+        } else {
+          out.push('Feedback DO (from ' + likedCount() + ' likes): follow the mood of ' + likedEntries().slice(0, 5).map(function (x) { return x.r.title; }).join(', ') + '.');
+        }
+      }
+      if (state.builder.fbAvoid !== false) {
+        var cnt = skipChipCounts();
+        var picked = sortedFbReasons().filter(function (c) { return cnt[c.code]; });
+        if (picked.length) out.push('Feedback AVOID (from skips): ' + picked.slice(0, 6).map(function (c) { return c.en + ' (×' + cnt[c.code] + ')'; }).join('; ') + '.');
+      }
+      return out;
+    }
+    if (state.builder.fbDo !== false && likedCount()) {
+      var t2 = null; try { t2 = computeTaste(); } catch (err2) { t2 = null; }
+      if (t2 && R && R.axes) {
+        var A2 = R.axes;
+        out.push('피드백 DO(좋아요 ' + likedCount() + ' 기준): 글씨체 ' + A2.pen.promptKo[t2.top.pen] + ' · 외곽선 ' + A2.outline.promptKo[t2.top.outline] + ' · 채도 ' + A2.contrast.promptKo[t2.top.contrast] + ' · 배경 ' + A2.bg.promptKo[t2.top.bg] + ' · 대표색 ' + t2.palette.main + '/' + t2.palette.sub);
+      } else {
+        out.push('피드백 DO(좋아요 ' + likedCount() + '): ' + likedEntries().slice(0, 5).map(function (x) { return x.r.title; }).join(', ') + ' 스타일의 톤·구성을 참고한다.');
+      }
+    }
+    if (state.builder.fbAvoid !== false) {
+      var cnt2 = skipChipCounts();
+      var picked2 = sortedFbReasons().filter(function (c) { return cnt2[c.code]; });
+      if (picked2.length) out.push('피드백 AVOID(건너뛰기 사유): ' + picked2.slice(0, 6).map(function (c) { return c.label + ' ×' + cnt2[c.code] + ' → ' + c.ko; }).join(' / '));
+    }
+    return out;
+  }
+
+  /* ---------- AI 개선 요청서 (DO / AVOID / 다음 POP 리소스 탐색·프롬프트 가이드) ---------- */
+  function fbKstNow() {
+    try { return new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).slice(0, 16); } catch (e) { return ''; }
+  }
+  function fbLikeTasteLines() {
+    var t = null; try { t = computeTaste(); } catch (err) { t = null; }
+    if (!t || !R || !R.axes) return [];
+    var A = R.axes;
+    return [
+      '- 스타일: ' + t.styleTop.slice(0, 3).map(function (sid) { return refStyleLabel(sid) + ' (' + t.styleCount[sid] + ')'; }).join(' · '),
+      '- 글씨체: ' + (A.pen.names[t.top.pen] || t.top.pen) + ' (' + t.weights.pen.pct + '%)',
+      '- 외곽선: ' + (A.outline.names[t.top.outline] || t.top.outline) + ' (' + t.weights.outline.pct + '%)',
+      '- 채도·대비: ' + (A.contrast.names[t.top.contrast] || t.top.contrast) + ' (' + t.weights.contrast.pct + '%)',
+      '- 배경: ' + (A.bg.names[t.top.bg] || t.top.bg) + ' (' + t.weights.bg.pct + '%)',
+      '- 장식 밀도: ' + (A.density.names[t.top.density] || t.top.density) + ' (' + t.weights.density.pct + '%)',
+      '- 업종 톤: ' + (A.tone.names[t.top.tone] || t.top.tone) + ' (' + t.weights.tone.pct + '%)',
+      '- 대표 색감: 주조 ' + t.palette.main + ' · 보조 ' + t.palette.sub + ' · 배지 ' + t.palette.badge
+    ];
+  }
+  function buildFbRequestMd() {
+    var g = fbGuard(), likes = likedEntries(), skips = skippedEntries();
+    var cnt = skipChipCounts();
+    var picked = sortedFbReasons().filter(function (c) { return cnt[c.code]; });
+    var L = [];
+    L.push('# POP 글씨 메이커 — AI 개선 요청서');
+    L.push('');
+    L.push('- 생성: ' + fbKstNow() + ' (KST)');
+    L.push('- 대상: 레퍼런스 보드 38장 + 해외 벤치마킹 14건 = ' + allCardIds().length + '건');
+    L.push('- 피드백: 좋아요 ' + g.likes + ' · 건너뛰기(방향 안 맞음) ' + g.skips + ' · 사유 선택 ' + g.withReason + '/' + g.skips + ' (' + Math.round(g.rate * 100) + '%)');
+    L.push('- 표본: ' + (g.needs ? ('⚠ 표본 부족 · 참고용 (좋아요 ' + g.likes + '/' + FB_GUARD.likeMin + ' · 건너뛰기 ' + g.skips + '/' + FB_GUARD.skipMin + ')') : '표본 충분'));
+    L.push('- 저장: app=\'pop_studio\' · key=\'feedback_v1\'');
+    L.push('- 수신: 제미나이(지과장) · 뮤즈(뮤대리) · 피클 · 챗GPT');
+    L.push('');
+    L.push('## 0. 가드레일');
+    if (g.needs) L.push('- ⚠ 좋아요 < ' + FB_GUARD.likeMin + ' 또는 건너뛰기 < ' + FB_GUARD.skipMin + ' — 아래 DO·AVOID는 **참고용**으로만 반영하고, 확정 스타일 DNA(연희김치 3D 둥근 손글씨 POP · 굵은 둥근 매직펜 · 흰 2중 외곽선 · 입체 그림자 · 순백 배경)를 우선한다.');
+    else L.push('- 표본 충분 — 아래 DO·AVOID를 다음 POP 프롬프트·리소스 탐색에 반영한다.');
+    L.push('- 사유를 고르지 않은 건너뛰기 건(' + (g.skips - g.withReason) + '건)은 특정 사유 감점·AVOID에 쓰지 않는다.');
+    L.push('');
+    L.push('## 1. ✅ 좋아요 — 유지·강화할 스타일 (' + likes.length + ')');
+    L.push('');
+    L.push('### 좋아요 공통 특징 (국내 레퍼런스 기준)');
+    var tl = fbLikeTasteLines();
+    if (tl.length) tl.forEach(function (x) { L.push(x); }); else L.push('- 국내 레퍼런스 좋아요 없음 — 해외 벤치마킹 좋아요 목록 기준으로 참고');
+    if (likes.length) {
+      L.push('');
+      L.push('### 좋아요 항목');
+      likes.forEach(function (x) {
+        L.push('- **' + x.r.title + '** · ' + (REGION_LABEL[x.r.region] || x.r.region || '') + ' · ' + refStyleLabel(x.r.styleId));
+      });
+    }
+    L.push('');
+    L.push('## 2. 🚫 건너뛰기(방향 안 맞음) — 피해야 할 스타일 (' + skips.length + ')');
+    L.push('');
+    L.push('### 사유 칩 집계');
+    L.push(picked.length ? '- ' + picked.map(function (c) { return c.label + ' ×' + cnt[c.code]; }).join(' · ') : '- 선택된 사유 칩 없음');
+    if (skips.length - g.withReason) L.push('- 사유 미선택(감점 제외): ' + (skips.length - g.withReason) + '건');
+    L.push('');
+    L.push('### 피해야 할 패턴 (AVOID 초안)');
+    if (picked.length) picked.forEach(function (c) { L.push('- [' + c.label + ' ×' + cnt[c.code] + '] ' + c.en); });
+    else L.push('- (선택 칩 없음 — 자유 메모만 기준)');
+    L.push('');
+    L.push('### 건너뛰기 항목');
+    if (!skips.length) L.push('- 없음');
+    skips.forEach(function (x) {
+      var e = x.e; var chs = (e.chips || []).map(fbReasonLabel);
+      L.push('- **' + x.r.title + '** · ' + (REGION_LABEL[x.r.region] || x.r.region || '') + ' · ' + refStyleLabel(x.r.styleId));
+      L.push('  - 사유 칩: ' + (chs.length ? chs.join(', ') : '(미선택)'));
+      L.push('  - 자유 메모: ' + (e.memo ? '"' + String(e.memo).replace(/\n/g, ' ') + '"' : '(없음)'));
+    });
+    L.push('');
+    L.push('## 3. DO — 다음 POP 프롬프트에 반영');
+    var dos = [];
+    if (likes.length) {
+      var t = null; try { t = computeTaste(); } catch (err) { t = null; }
+      if (t && R && R.axes) {
+        var A = R.axes;
+        dos.push('글씨체: ' + A.pen.promptKo[t.top.pen] + ' · 외곽선: ' + A.outline.promptKo[t.top.outline] + ' · 채도·대비: ' + A.contrast.promptKo[t.top.contrast]);
+        dos.push('배경: ' + A.bg.promptKo[t.top.bg] + ' · 장식 밀도: ' + A.density.promptKo[t.top.density] + ' · 업종 톤: ' + A.tone.promptKo[t.top.tone]);
+        dos.push('대표 색감: 주조 ' + t.palette.main + ' · 보조 ' + t.palette.sub + ' · 배지 ' + t.palette.badge + ' — 좋아요 상위 스타일: ' + t.styleTop.slice(0, 3).map(function (sid) { return refStyleLabel(sid); }).join(', '));
+      } else {
+        dos.push('좋아요한 해외 사례(' + likes.slice(0, 3).map(function (x) { return x.r.title; }).join(', ') + ')의 톤·배색·구성을 참고한다.');
+      }
+    }
+    picked.slice(0, 6).forEach(function (c) { dos.push('[' + c.label + ' 보완] ' + c.ko); });
+    if (!dos.length) L.push('- 좋아요·건너뛰기 피드백이 없습니다.');
+    else dos.forEach(function (x) { L.push('- ' + x); });
+    L.push('');
+    L.push('## 4. AVOID — 다음 POP 프롬프트에서 피할 것');
+    var av = picked.map(function (c) { return '[' + c.label + ' ×' + cnt[c.code] + '] ' + c.en; });
+    if (!av.length) av.push('generic typography without hand-painted POP energy; distorted Hangul; plastic AI gloss');
+    av.push('watermark, blurry text, misspelled Hangul, cropped text, no print margin');
+    av.forEach(function (x) { L.push('- ' + x); });
+    L.push('');
+    L.push('## 5. 다음 POP 리소스 탐색 · 프롬프트 생성 가이드');
+    var explore = [];
+    if (picked.some(function (c) { return c.code === 'font_off' || c.code === 'weak_pop'; })) explore.push('글씨체: 굵은 붓·매직 손글씨, 둥근 매직펜, 사각촉 평붓 등 국내 POP 간판 실사 사례를 추가 수집');
+    if (picked.some(function (c) { return c.code === 'color_loud' || c.code === 'old_fashioned'; })) explore.push('색감: 3~4색 제한 팔레트의 현대적 한국 POP 사례(카페·베이커리·반찬가게) 위주로 탐색');
+    if (picked.some(function (c) { return c.code === 'not_korean'; })) explore.push('정서: 한국 시장·동네 가게·전통시장 간판 POP 실사 사례 우선 조사');
+    if (picked.some(function (c) { return c.code === 'layout_off' || c.code === 'hard_to_sell'; })) explore.push('구도: A4 가로·흰 여백 15% 이상·가격 뱃지가 분명한 상업용 사례 위주로 탐색');
+    if (picked.some(function (c) { return c.code === 'duplicate'; })) explore.push('중복 회피: 기존 38장 + 해외 14건 목록을 빼고 새 국가·업종·모티프 탐색');
+    if (!explore.length && g.likes) explore.push('좋아요 상위 스타일과 가까운 사례를 같은 국가·업종에서 깊게 탐색 — 좋아요 ' + likes.slice(0, 3).map(function (x) { return x.r.title; }).join(', '));
+    if (!explore.length) explore.push('국내 POP 손글씨 실사 레퍼런스 10장 추가 수집 — 업종·색감·글씨체를 골고루');
+    explore.forEach(function (x) { L.push('- ' + x); });
+    L.push('- 프롬프트 생성: 제작 탭 「AI별 완성 프롬프트」의 피드백 반영 옵션(DO·AVOID)을 켜고 복사한다. 철자 잠금 문구는 그대로 유지.');
+    L.push('- 표본 목표: 좋아요 ' + FB_GUARD.likeMin + ' · 건너뛰기 ' + FB_GUARD.skipMin + ' 이상이 되면 「표본 부족 · 참고용」 배지가 사라지고 가중치가 확정된다.');
+    return L.join('\n');
+  }
+  function buildFbRequestJson() {
+    var g = fbGuard(), cnt = skipChipCounts();
+    var picked = sortedFbReasons().filter(function (c) { return cnt[c.code]; }).map(function (c) { return { code: c.code, label: c.label, n: cnt[c.code], en: c.en, ko: c.ko }; });
+    return {
+      app: 'pop_studio', key: 'feedback_v1', kind: 'ai_request', exportedAt: new Date().toISOString(),
+      counts: { like: g.likes, skip: g.skips, skipWithReason: g.withReason, total: allCardIds().length },
+      guardrail: { sampleSufficient: !g.needs, likeMin: FB_GUARD.likeMin, skipMin: FB_GUARD.skipMin, line: g.needs ? '표본 부족 · 참고용' : '표본 충분' },
+      reasonVocab: FB_REASONS.map(function (c) { return { code: c.code, label: c.label }; }),
+      skipReasons: picked,
+      likes: likedEntries().map(function (x) { return { id: x.id, title: x.r.title, region: REGION_LABEL[x.r.region] || x.r.region || '', style: refStyleLabel(x.r.styleId), at: x.e.at }; }),
+      skips: skippedEntries().map(function (x) {
+        return { id: x.id, title: x.r.title, region: REGION_LABEL[x.r.region] || x.r.region || '', style: refStyleLabel(x.r.styleId), chips: (x.e.chips || []).slice(), chipLabels: (x.e.chips || []).map(fbReasonLabel), memo: x.e.memo || '', at: x.e.at, mat: x.e.mat || 0 };
+      }),
+      feedback: fb.items
+    };
+  }
+  function renderFbReqModal() {
+    var g = fbGuard();
+    $('#fbReqSub').textContent = '좋아요 ' + g.likes + ' · 건너뛰기 ' + g.skips + ' (사유 ' + g.withReason + '건 · 선택률 ' + Math.round(g.rate * 100) + '%) · ' + fbKstNow() + ' KST';
+    $('#fbReqBadges').innerHTML = '<span class="fb-req-badge ' + (g.needs ? 'warn' : 'ok') + '">' + (g.needs ? '표본 부족 · 참고용' : '표본 충분') + '</span>'
+      + '<span class="fb-req-badge">♥ 좋아요 ' + g.likes + '</span><span class="fb-req-badge">⊘ 건너뛰기 ' + g.skips + '</span>'
+      + '<span class="fb-req-badge">사유 칩 ' + g.withReason + '/' + g.skips + '</span>'
+      + '<span class="fb-req-badge">가드레일 좋아요 ≥' + FB_GUARD.likeMin + ' · 건너뛰기 ≥' + FB_GUARD.skipMin + '</span>';
+    $('#fbReqPre').textContent = buildFbRequestMd();
+    $('#fbReqPre').scrollTop = 0;
+  }
+  function openFbReqModal() {
+    $('#fbReqModal').hidden = false;
+    renderFbReqModal();
+    document.body.style.overflow = 'hidden';
+    try { $('#fbReqClose').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeFbReqModal() {
+    $('#fbReqModal').hidden = true;
+    if ($('#lightbox').hidden && $('#fbSheet').hidden && ($('#g14Modal').hidden)) document.body.style.overflow = '';
+  }
+
+  if ($('#refsFbTabs')) {
+    $('#refsFbTabs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fb]'); if (!b) return;
+      refsState.fbFilter = b.getAttribute('data-fb');
+      saveRefsState(true);
+      renderRefGrid();
+      renderRefsCount();
+      if (G) { renderG14Grid(); updateG14Counts(); }
+      renderFbTabs(); renderFbSummary(); renderFbOptNote();
+    });
+  }
+  if ($('#fbReqBtn')) $('#fbReqBtn').addEventListener('click', openFbReqModal);
+  if ($('#fbSheet')) {
+    $('#fbSheet').addEventListener('click', function (e) { if (e.target === $('#fbSheet')) closeFbSheet(); });
+    $('#fbSheetClose').addEventListener('click', closeFbSheet);
+    $('#fbCancel').addEventListener('click', closeFbSheet);
+    $('#fbSave').addEventListener('click', saveFbSheet);
+    $('#fbRestore').addEventListener('click', restoreFromFbSheet);
+    $('#fbChipRow').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fchip]'); if (!b) return;
+      var k = b.getAttribute('data-fchip');
+      if (fbSheetChips[k]) delete fbSheetChips[k]; else fbSheetChips[k] = 1;
+      renderFbSheetChips();
+    });
+  }
+  if ($('#fbReqModal')) {
+    $('#fbReqModal').addEventListener('click', function (e) { if (e.target === $('#fbReqModal')) closeFbReqModal(); });
+    $('#fbReqClose').addEventListener('click', closeFbReqModal);
+    $('#fbReqCopy').addEventListener('click', function () { copyText(buildFbRequestMd(), 'AI 개선 요청서 전체 복사됨'); });
+    $('#fbReqMd').addEventListener('click', function () { downloadFile('pop-maker-ai-request-' + stampDay() + '.md', buildFbRequestMd(), 'text/markdown;charset=utf-8'); showToast('.md 다운로드 — AI 개선 요청서'); });
+    $('#fbReqJson').addEventListener('click', function () { downloadFile('pop-maker-ai-request-' + stampDay() + '.json', JSON.stringify(buildFbRequestJson(), null, 1), 'application/json'); showToast('.json 다운로드 — AI 개선 요청서'); });
   }
 
   /* ============================================================
@@ -2190,6 +2721,10 @@
     if (!G) return [];
     var list = G.cases.slice();
     if (g14State.region !== 'all') list = list.filter(function (c) { return c.region === g14State.region; });
+    /* v4: 피드백 필터 적용 — 전체(건너뛰기 제외) / 좋아요 / 건너뛰기 */
+    if (refsState.fbFilter === 'like') list = list.filter(function (c) { return isLiked(c.id); });
+    else if (refsState.fbFilter === 'skip') list = list.filter(function (c) { return isSkipped(c.id); });
+    else list = list.filter(function (c) { return !isSkipped(c.id); });
     return list;
   }
   function g14PhotoTotal() {
@@ -2247,6 +2782,11 @@
         '<p class="g14-one">' + esc(c.oneLiner) + '</p>' +
         g14PalHtml(c) +
         '<div class="g14-foot"><span class="g14-style-tag">' + esc(c.styleTag) + '</span><span class="g14-more">①~⑤ 자세히 →</span></div>' +
+        '<div class="g14-fbacts">' +
+          '<button type="button" class="g14-fb like' + (isLiked(c.id) ? ' on' : '') + '" data-g14-fb="like" aria-pressed="' + isLiked(c.id) + '">♥ 좋아요</button>' +
+          '<button type="button" class="g14-fb skip' + (isSkipped(c.id) ? ' on' : '') + '" data-g14-fb="skip" aria-pressed="' + isSkipped(c.id) + '" aria-label="' + (isSkipped(c.id) ? '건너뛰기 해제 · 복구' : '건너뛰기(방향 안 맞음)') + '" title="건너뛰기(방향 안 맞음) — 기본 목록에서 숨김 · 사유 선택">' + (isSkipped(c.id) ? '↺ 복구' : '⊘ 건너뛰기(방향 안 맞음)') + '</button>' +
+          (isSkipped(c.id) ? '<button type="button" class="g14-fb note" data-g14-fb="edit" title="건너뛰기 사유 편집">사유</button>' : '') +
+        '</div>' +
       '</div></article>';
   }
   function renderG14Grid() {
@@ -2402,6 +2942,16 @@
     });
     if ($('#g14View')) {
       $('#g14View').addEventListener('click', function (e) {
+        var fbb = e.target.closest('[data-g14-fb]');
+        if (fbb) {
+          var fcard = fbb.closest('.g14-card'); if (!fcard) return;
+          var fid = fcard.getAttribute('data-g14');
+          var fk = fbb.getAttribute('data-g14-fb');
+          if (fk === 'like') toggleLike(fid);
+          else if (fk === 'skip') { if (isSkipped(fid)) restoreSkip(fid); else skipItem(fid); }
+          else if (fk === 'edit') { if (isSkipped(fid)) openFbSheet(fid); }
+          return;
+        }
         var rc = e.target.closest('[data-g14-region]');
         if (rc) { g14State.region = rc.getAttribute('data-g14-region'); renderG14ChipsAndCount(); return; }
         var sa = e.target.closest('[data-g14-style-apply]');
@@ -2467,6 +3017,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if ($('#fbSheet') && !$('#fbSheet').hidden) { closeFbSheet(); return; }
+    if ($('#fbReqModal') && !$('#fbReqModal').hidden) { closeFbReqModal(); return; }
     if (!$('#lightbox').hidden) { closeLightbox(); return; }
     if ($('#g14Modal') && !$('#g14Modal').hidden) { closeG14(); return; }
     if ($('#roundDrawer').classList.contains('open')) closeDrawer();
