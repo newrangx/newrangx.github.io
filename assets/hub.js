@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v61 (12-29: POP 글씨 기원 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) · 빈티지 캘린더 35건·추가 이미지 67장·쇼핑몰 22건·무채색·3분류 개편 · 초등학교 교표 '2곳 비교' 잔여 문구 제거 · UPDATED_BAKED 갱신) */
+/* 메인 허브 · hub.js · v62 (12-29: 뱃지 72편 검수 보드 카드 추가 — 72편 · 오타 5건 · bgts 79장 교체 · 완료 숨김 · UPDATED_BAKED 갱신) */
 (() => {
   'use strict';
 
@@ -350,6 +350,13 @@
       name: '한국관광 원형 배지',
       url: 'https://newrangx.github.io/korea-tour-badges/',
       desc: '40종 정원·투명 배경 · 사유 12개 누적순 · 핀터레스트 3보드 + 그림 작가 스터디 화풍 축 6종(찜하기 4인·관심 없음 16건) · 프롬프트 5종·AI 개선 요청서 5탭/JSON',
+      locked: false
+    },
+    {
+      id: 'badge72review',
+      name: '뱃지 72편 검수 보드',
+      url: 'https://newrangx.github.io/badge-72-review/',
+      desc: '72편 · 오타 5건 · bgts 79장 교체 · 완료 숨김',
       locked: false
     },
     {
@@ -757,6 +764,7 @@
     ,schoolemblems: '<circle cx="12" cy="12" r="8.4"/><path d="m12 7.2 1.4 2.9 3.2.4-2.3 2.2.6 3.2-2.9-1.6-2.9 1.6.6-3.2-2.3-2.2 3.2-.4z"/>'
     ,illustratorsgallery: '<path d="M15.5 4.5l4 4-8.2 8.2-4-4z"/><path d="M7.3 12.7 4.5 19.5l6.8-2.8"/><path d="m13.5 6.5 4 4"/>'
     ,vintagecalendar: '<rect x="3.5" y="5.5" width="17" height="14.5" rx="2.5"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/><path d="M8.5 14h2M13.5 14h2M8.5 17h2"/>'
+    ,badge72review: '<rect x="4" y="3.5" width="16" height="17" rx="2.2"/><path d="M8 8.5h8M8 12h8M8 15.5h4.5"/><path d="m14.8 16.6 1.6 1.6 2.7-2.9"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -768,7 +776,7 @@
     minicert: 'sage', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
     illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber', taxcheck: 'sand', popstudio: 'amber', gbsnspreview: 'lilac', koreatourbadges: 'rose', bloggroup: 'mist', snsgroup: 'rose',
-    schoolemblems: 'sage', illustratorsgallery: 'lilac', vintagecalendar: 'amber'
+    schoolemblems: 'sage', illustratorsgallery: 'lilac', vintagecalendar: 'amber', badge72review: 'amber'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -817,6 +825,7 @@
     'https://newrangx.github.io/school-emblems/': ['newrangx/school-emblems', ''],
     'https://newrangx.github.io/illustrators-gallery/': ['newrangx/illustrators-gallery', ''],
     'https://newrangx.github.io/vintage-calendar-board/': ['newrangx/vintage-calendar-board', ''],
+    'https://newrangx.github.io/badge-72-review/': ['newrangx/newrangx.github.io', 'badge-72-review'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -859,7 +868,8 @@
     'https://newrangx.github.io/korea-tour-badges/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/school-emblems/': '2026-12-29T13:04:41+09:00',
     'https://newrangx.github.io/illustrators-gallery/': '2026-12-29T13:38:00+09:00',
-    'https://newrangx.github.io/vintage-calendar-board/': '2026-12-29T13:13:52+09:00'
+    'https://newrangx.github.io/vintage-calendar-board/': '2026-12-29T13:13:52+09:00',
+    'https://newrangx.github.io/badge-72-review/': '2026-12-29T21:20:00+09:00'
   };
   let statusMap = readStatus();
 

@@ -12,7 +12,7 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-29 기준 27곳)
+## 수록 사이트 (2026-12-29 기준 28곳)
 
 | 사이트 | 주소 |
 |---|---|
@@ -36,6 +36,7 @@
 | 핀 배지 스튜디오 | https://newrangx.github.io/circle-badge-lab/ |
 | POP 글씨 메이커 | https://newrangx.github.io/pop-studio/ |
 | 한국관광 원형 배지 | https://newrangx.github.io/korea-tour-badges/ |
+| 뱃지 72편 검수 보드 | https://newrangx.github.io/badge-72-review/ |
 | 초등학교 교표 리디자인 | https://newrangx.github.io/school-emblems/ |
 | 글반장 배경 이미지 | https://newrangx.github.io/banjang-bg-lab/ |
 | 그림 작가 스터디 | https://newrangx.github.io/illustrators-gallery/ |
@@ -46,6 +47,12 @@
 
 사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
 홈페이지 관련 3곳·학습·전화영어·수학 놀이터 8곳·블로그 3곳·SNS 4곳은 각각 `홈페이지`·`Study`·`블로그 포스팅`·`SNS 캐러셀 · 릴스` 묶음 카드로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`). 카드 배지의 `3곳`·`8곳`·`3곳`·`4곳`을 누르지 않고 **카드 자체를 누르면** 세부 링크 시트가 열리고, 각 링크는 기존처럼 `data-track`으로 클릭을 셉니다. `12월 말 세무 체크리스트`는 별도 카드에서 내렸지만 사이트·URL(`tax-checklist-2026/`)은 그대로 두고 `뉴랑마켓 인사이트` 카드의 바로가기 칩(`CARD_QUICK`)으로 엽니다. `취업 에이전트`(`job-agent-dashboard/`)는 2026-12-28 `RETIRED`로 허브 카드에서만 내렸고 사이트·URL·파일은 그대로 보존합니다.
+
+## v62 변경 (2026-12-29)
+- **`뱃지 72편 검수 보드` 카드 신규**: `https://newrangx.github.io/badge-72-review/` · 설명 `72편 · 오타 5건 · bgts 79장 교체 · 완료 숨김` · `한국관광 원형 배지` 바로 아래에 배치 · 아이콘·톤(`amber`)·`REPO_OF`·`UPDATED_BAKED` 등록.
+- **`badge-72-review` 보드 포스팅 완료 구분**: 카드 하단·상세 모달에 `포스팅 완료` 토글 추가(OK/수정/보류·메모와 별도 `localStorage` 키 `badge72_posted_v1`). 완료 체크 시 메인(미완료 작업 목록)과 오타 섹션에서 즉시 숨기고 하단 `포스팅 완료 (n건)` 접힌 아코디언으로 이동(펼쳐서 확인·해제 복구). 헤더 `미완료 n · 포스팅 완료 n`, 포스팅 필터 `미완료만(기본)/포스팅 완료/전체`, 요약 복사에 포스팅 완료 목록 포함.
+- **`#69` 문구 정정**: `안성 농막골 빙어축제` → `안성 동막골 빙어축제` (이미지 `b69_01.jpg` 육안 재확인).
+- **`UPDATED_BAKED`**: `badge-72-review` `2026-12-29T21:20:00+09:00`(이번 커밋 시각). `index.html` 최종 업데이트 `2026.12.29 21:20` · `assets/hub.js?v=62` · `assets/hub.css?v=25`.
 
 ## v61 변경 (2026-12-29)
 - **`POP 글씨 기원` 업로드용 안전 버전**: `pop-origin/safe.html` 신규 — PD/CC 실사 15장(미국 의회도서관 7 + Wikimedia PD 도판 2 + Wikimedia CC 6) + AI 연출 6장 = 21장, 저작권 위험 21장 0장. 간결·이미지 우선 블로그 원고 + 캐러셀 안전 교체본 8장(`carousel_safe/`) + 출처·체크리스트. `index.html` 상단에 ‘✅ 업로드용 안전 버전’ 버튼 추가(기존 파일 덮어쓰기 없음).

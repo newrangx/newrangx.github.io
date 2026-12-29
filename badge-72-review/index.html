@@ -262,6 +262,30 @@ select.sel:focus{border-color:#9AA5B1}
 .mtext hr{border:0; border-top:1px solid var(--line); margin:12px 0}
 .mtext .mtable{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; white-space:pre-wrap; background:var(--surface-2); padding:6px 8px; border-radius:6px; margin:0 0 8px; overflow-x:auto; border:1px solid var(--line)}
 
+/* ---------- post toggle / done accordion ---------- */
+.cpost{margin-top:5px}
+.postbtn{display:inline-flex; align-items:center; justify-content:center; gap:5px; width:100%; height:29px; padding:0 8px; border:1px solid var(--line-2); border-radius:7px; background:transparent; color:var(--ink-2); font-size:11.5px; font-weight:650; letter-spacing:-.01em; white-space:nowrap; transition:background .1s,border-color .1s,color .1s}
+.postbtn:hover{background:var(--surface-2); color:var(--ink)}
+.postbtn .pmk{flex:0 0 auto; width:13px; height:13px; border:1.5px solid var(--ink-3); border-radius:3px; display:inline-block; position:relative}
+.postbtn.on{background:var(--ok-soft); border-color:var(--ok-line); color:var(--ok)}
+.postbtn.on .pmk{border-color:var(--ok); background:var(--ok)}
+.postbtn.on .pmk::after{content:""; position:absolute; left:3px; top:.5px; width:4px; height:7px; border:solid #fff; border-width:0 1.8px 1.8px 0; transform:rotate(45deg)}
+.mrev .postbtn{height:34px; font-size:12.5px; margin-bottom:8px}
+.done-sec{margin-top:28px; padding-top:18px; border-top:1px solid var(--line)}
+.done-acc{background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+.done-acc > summary{display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; padding:13px 16px; cursor:pointer; list-style:none; user-select:none}
+.done-acc > summary::-webkit-details-marker{display:none}
+.done-acc > summary:hover{background:var(--surface-2)}
+.done-acc > summary:focus-visible{outline:2px solid var(--solid); outline-offset:-2px}
+.done-caret{display:inline-block; width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:7px solid var(--ink-3); transform:rotate(-90deg); transition:transform .15s}
+.done-acc[open] .done-caret{transform:none}
+.done-h{margin:0; display:inline-flex; align-items:baseline; gap:6px; font-size:15.5px; font-weight:800; letter-spacing:-.02em}
+.done-cnt{font-weight:750; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.done-note{margin-left:auto; font-size:12px; color:var(--ink-3)}
+.done-body{padding:2px 16px 18px; border-top:1px solid var(--line)}
+.done-body .grid{padding-top:14px}
+.done-empty{padding:26px 0 8px; text-align:center; color:var(--ink-3); font-size:12.5px}
+
 /* ---------- toast / footer ---------- */
 #toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%, 10px); background:#1F2937; color:#fff; font-size:13px; font-weight:600; padding:9px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:200; max-width:calc(100vw - 32px); text-align:center; box-shadow:0 6px 20px rgba(0,0,0,.22)}
 #toast.on{opacity:1; transform:translate(-50%,0)}
@@ -299,6 +323,12 @@ select.sel:focus{border-color:#9AA5B1}
   .cmeta{font-size:10.5px; gap:3px}
   .cact{gap:4px}
   .stbtn{height:27px; font-size:11px}
+  .postbtn{height:27px; font-size:10.5px; padding:0 4px; gap:4px}
+  .postbtn .pmk{width:12px; height:12px}
+  .done-acc > summary{padding:11px 12px}
+  .done-h{font-size:14.5px}
+  .done-note{margin-left:0; flex-basis:100%; padding-left:15px; font-size:11.5px}
+  .done-body{padding:2px 12px 14px}
   .wmsec{padding:12px 12px 13px}
   .wmkeep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .galhead{margin:18px 0 9px}
@@ -331,6 +361,7 @@ select.sel:focus{border-color:#9AA5B1}
       <p class="sub">네이버 블로그 「뱃지 디자인」 72편 원문 추출 · 2026-12-29 · 이미지 220장 WebP</p>
     </div>
     <div class="top-actions">
+      <span class="prog" id="postProg">미완료 <b id="progTodo">72</b> · 포스팅 완료 <b id="progPosted">0</b></span>
       <span class="prog">검수 완료 <b id="progDone">0</b> / 72</span>
       <button type="button" class="btn solid" id="copyBtn">검수 결과 요약 복사</button>
       <button type="button" class="btn ghost" id="themeBtn" aria-label="다크 모드 전환">다크</button>
@@ -348,6 +379,11 @@ select.sel:focus{border-color:#9AA5B1}
   <div class="tabs" id="tabs" role="tablist" aria-label="글 분류 필터"></div>
   <div class="tools">
     <input type="search" class="search" id="search" placeholder="제목·본문·태그·번호 검색" aria-label="검색" autocomplete="off">
+    <select class="sel" id="postSel" aria-label="포스팅 완료 필터">
+      <option value="todo">미완료만</option>
+      <option value="posted">포스팅 완료</option>
+      <option value="all">전체</option>
+    </select>
     <select class="sel" id="statusSel" aria-label="검수 상태 필터">
       <option value="all">상태 전체</option>
       <option value="none">미확인</option>
@@ -392,12 +428,26 @@ select.sel:focus{border-color:#9AA5B1}
 
   <section class="sec" id="galSec">
     <div class="galhead">
-      <h2 id="galTitle">72편 갤러리</h2>
+      <h2 id="galTitle">미완료 작업 목록</h2>
       <span id="resultCount">72편</span>
-      <span class="hint">카드를 누르면 모든 이미지와 본문이 열립니다 · OK/수정/보류는 이 브라우저에 자동 저장</span>
+      <span class="hint">카드를 누르면 모든 이미지와 본문이 열립니다 · OK/수정/보류·포스팅 완료는 이 브라우저에 자동 저장</span>
     </div>
     <div class="grid" id="gallery"></div>
     <div class="empty" id="empty" hidden>조건에 맞는 글이 없습니다.</div>
+  </section>
+
+  <section class="done-sec" id="doneSec" aria-label="포스팅 완료">
+    <details class="done-acc" id="doneAcc">
+      <summary id="doneSummary">
+        <span class="done-caret" aria-hidden="true"></span>
+        <h2 class="done-h">포스팅 완료 <span class="done-cnt">(<b id="doneCount">0</b>건)</span></h2>
+        <span class="done-note">접힘 · 눌러서 펼치기 — 확인·복구(해제)할 수 있습니다</span>
+      </summary>
+      <div class="done-body" id="doneBody">
+        <div class="grid" id="doneGrid"></div>
+        <div class="done-empty" id="doneEmpty" hidden>포스팅 완료로 표시된 글이 없습니다.</div>
+      </div>
+    </details>
   </section>
 </main>
 
@@ -438,13 +488,16 @@ var BY_NO = {};
 POSTS.forEach(function(p){ BY_NO[p.no] = p; });
 var BATCH_ORDER = ['A1','A2','A3','B1','B2','B3','B4','B5','B6','B7','B8','B9','C1'];
 var STORE_KEY = 'badge72_review_v1';
+var POSTED_KEY = 'badge72_posted_v1';
 var THEME_KEY = 'badge72_theme';
 var STATUS_LABEL = {ok:'OK', fix:'수정', hold:'보류'};
 var STATUS_PILL = {ok:'OK', fix:'수정', hold:'보류'};
 
-var state = { filter:'all', q:'', status:'all', sort:'batch' };
+var state = { filter:'all', q:'', status:'all', sort:'batch', post:'todo' };
 var review = loadReview();
+var posted = loadPosted();
 var curList = [];
+var modalList = [];
 var curNo = null;
 
 /* ---------- storage ---------- */
@@ -462,6 +515,20 @@ function setRev(no, patch){
   if(patch.m !== undefined) r.m = patch.m;
   if(!r.s && !r.m){ delete review[no]; } else { review[no] = r; }
   saveReview();
+  updateProgress();
+}
+/* 포스팅 완료 — OK/수정/보류·메모(review)와 별도 저장 */
+function loadPosted(){
+  try{ var o = JSON.parse(localStorage.getItem(POSTED_KEY) || '{}'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; }
+  catch(e){ return {}; }
+}
+function savePosted(){
+  try{ localStorage.setItem(POSTED_KEY, JSON.stringify(posted)); }catch(e){}
+}
+function isPosted(no){ return !!posted[no]; }
+function setPosted(no, on){
+  if(on) posted[no] = true; else delete posted[no];
+  savePosted();
   updateProgress();
 }
 
@@ -501,6 +568,9 @@ function matchFilter(p, f){
 function filterCount(f){ return POSTS.filter(function(p){ return matchFilter(p, f); }).length; }
 function match(p){
   if(!matchFilter(p, state.filter)) return false;
+  var po = isPosted(p.no);
+  if(state.post === 'todo' && po) return false;
+  if(state.post === 'posted' && !po) return false;
   var st = getRev(p.no).s || 'none';
   if(state.status !== 'all' && st !== state.status) return false;
   var q = state.q.trim().toLowerCase();
@@ -543,6 +613,7 @@ function renderTypos(){
   order.forEach(function(no){
     var p = BY_NO[no];
     if(!p || !p.typo) return;
+    if(isPosted(no)) return;  /* 포스팅 완료 — 기본 숨김(완료 아코디언에 포함) */
     var t = p.typo;
     var img = p.images.filter(function(im){ return im.file === t.file; })[0] || p.images[0];
     var issue = esc(t.issue).replace(/「[^」]+」/g, function(m){ return '<b>' + m + '</b>'; });
@@ -596,6 +667,13 @@ function actionsHtml(no){
     return '<button type="button" class="stbtn ' + s + (st === s ? ' on' : '') + '" data-st="' + s + '" aria-pressed="' + (st === s) + '">' + STATUS_LABEL[s] + '</button>';
   }).join('');
 }
+function postBtnHtml(no, extraCls, id){
+  var on = isPosted(no);
+  return '<button type="button" class="postbtn' + (extraCls ? ' ' + extraCls : '') + (on ? ' on' : '') + '"' +
+    (id ? ' id="' + id + '"' : '') +
+    ' data-post="' + no + '" aria-pressed="' + on + '" aria-label="포스팅 완료' + (on ? ' 해제' : ' 표시') + '">' +
+    '<span class="pmk" aria-hidden="true"></span>포스팅 완료</button>';
+}
 function cardHtml(p){
   var st = getRev(p.no).s;
   var im = p.images[0];
@@ -611,44 +689,65 @@ function cardHtml(p){
       '<div class="cmeta"><span>' + dotDate(p.date) + '</span><span class="dot">·</span><span>이미지 ' + p.images.length + '</span><span class="dot">·</span><span>' + p.chars + '자</span></div>' +
       '<div class="cchips">' + chipHtml(p) + '</div>' +
       '<div class="cact" role="group" aria-label="검수 상태">' + actionsHtml(p.no) + '</div>' +
+      '<div class="cpost">' + postBtnHtml(p.no) + '</div>' +
     '</div></article>';
 }
 function render(){
+  renderTypos();
   curList = POSTS.filter(match);
   curList.sort(state.sort === 'date' ? cmpDate : cmpBatch);
   var g = $('gallery');
   g.innerHTML = curList.map(cardHtml).join('');
   $('resultCount').textContent = curList.length + '편';
   $('empty').hidden = curList.length > 0;
-  var showTypo = state.filter === 'all' && !state.q.trim() && state.status === 'all';
+  var hasTypo = POSTS.some(function(p){ return p.typo && !isPosted(p.no); });
+  var showTypo = state.filter === 'all' && !state.q.trim() && state.status === 'all' && state.post !== 'posted' && hasTypo;
   $('typoSec').hidden = !showTypo;
   var f = FILTERS.filter(function(x){ return x.k === state.filter; })[0];
-  $('galTitle').textContent = (f && f.k !== 'all' ? f.label : '72편 갤러리');
+  var ttl = '미완료 작업 목록';
+  if(f && f.k !== 'all') ttl = f.label;
+  else if(state.post === 'posted') ttl = '포스팅 완료';
+  else if(state.post === 'all') ttl = '전체 72편 갤러리';
+  $('galTitle').textContent = ttl;
   Array.prototype.forEach.call($('tabs').children, function(b){
     var on = b.getAttribute('data-f') === state.filter;
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
+  renderDone();
+}
+function renderDone(){
+  var list = POSTS.filter(function(p){ return isPosted(p.no); });
+  list.sort(state.sort === 'date' ? cmpDate : cmpBatch);
+  $('doneCount').textContent = list.length;
+  $('doneGrid').innerHTML = list.map(cardHtml).join('');
+  $('doneEmpty').hidden = list.length > 0;
+  $('doneSec').hidden = state.post !== 'todo';
 }
 
 function updateProgress(){
-  var done = 0;
-  POSTS.forEach(function(p){ if(getRev(p.no).s) done++; });
+  var done = 0, postedN = 0;
+  POSTS.forEach(function(p){ if(getRev(p.no).s) done++; if(isPosted(p.no)) postedN++; });
   $('progDone').textContent = done;
+  $('progTodo').textContent = POSTS.length - postedN;
+  $('progPosted').textContent = postedN;
+  $('doneCount').textContent = postedN;
 }
 function updateCard(no){
-  var el = document.querySelector('#gallery .card[data-no="' + no + '"]');
-  if(!el) return;
-  var st = getRev(no).s;
-  el.classList.remove('st-ok','st-fix','st-hold');
-  if(st) el.classList.add('st-' + st);
-  var pill = el.querySelector('.bst');
-  if(st){
-    if(!pill){ pill = document.createElement('span'); pill.className = 'bst'; el.querySelector('.thumb').appendChild(pill); }
-    pill.className = 'bst ' + st; pill.textContent = STATUS_PILL[st];
-  } else if(pill){ pill.remove(); }
-  Array.prototype.forEach.call(el.querySelectorAll('.cact .stbtn'), function(b){
-    var on = b.getAttribute('data-st') === st;
-    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  var els = document.querySelectorAll('.card[data-no="' + no + '"]');
+  if(!els.length) return;
+  Array.prototype.forEach.call(els, function(el){
+    var st = getRev(no).s;
+    el.classList.remove('st-ok','st-fix','st-hold');
+    if(st) el.classList.add('st-' + st);
+    var pill = el.querySelector('.bst');
+    if(st){
+      if(!pill){ pill = document.createElement('span'); pill.className = 'bst'; el.querySelector('.thumb').appendChild(pill); }
+      pill.className = 'bst ' + st; pill.textContent = STATUS_PILL[st];
+    } else if(pill){ pill.remove(); }
+    Array.prototype.forEach.call(el.querySelectorAll('.cact .stbtn'), function(b){
+      var on = b.getAttribute('data-st') === st;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   });
 }
 
@@ -734,6 +833,7 @@ function modalHtml(p){
         return '<button type="button" class="stbtn ' + s + (r.s === s ? ' on' : '') + '" data-st="' + s + '" aria-pressed="' + (r.s === s) + '">' + lbl + '</button>';
       }).join('') +
     '</div>' +
+    postBtnHtml(p.no, 'mpost', 'mPost') +
     '<textarea id="memo" placeholder="메모 (입력하면 이 브라우저에 자동 저장)" aria-label="검수 메모">' + esc(r.m || '') + '</textarea>' +
   '</div>';
 
@@ -746,13 +846,13 @@ function modalHtml(p){
 function renderModal(focusFile){
   var p = BY_NO[curNo];
   if(!p) return;
-  var idx = curList.findIndex(function(x){ return x.no === curNo; });
+  var idx = modalList.findIndex(function(x){ return x.no === curNo; });
   $('mNo').innerHTML = '#' + pad(p.no) + ' · ' + p.batch + ' <span class="mb">' + esc(p.group) + '</span>' +
       (p.typo ? ' <span class="mtypo' + (p.typo.level === 'fix' ? ' fix' : '') + '">' + esc(p.typo.label) + '</span>' : '');
   $('mTitle').textContent = p.title;
-  $('mIdx').textContent = (idx >= 0 ? (idx + 1) + ' / ' + curList.length + '편' : '') + ' · ' + dotDate(p.date) + ' · ' + p.chars + '자';
+  $('mIdx').textContent = (idx >= 0 ? (idx + 1) + ' / ' + modalList.length + '편' : '') + ' · ' + dotDate(p.date) + ' · ' + p.chars + '자';
   $('mPrev').disabled = idx <= 0;
-  $('mNext').disabled = idx < 0 || idx >= curList.length - 1;
+  $('mNext').disabled = idx < 0 || idx >= modalList.length - 1;
   $('mBody').innerHTML = modalHtml(p);
   $('mSaved').textContent = r0(p.no);
 
@@ -779,6 +879,13 @@ function renderModal(focusFile){
       flashSaved(next ? (STATUS_LABEL[next] + ' 표시됨') : '표시 해제됨');
     });
   });
+  var mpost = $('mPost');
+  if(mpost){
+    mpost.addEventListener('click', function(){
+      togglePosted(p.no);
+      flashSaved(isPosted(p.no) ? '포스팅 완료 — 숨김' : '미완료로 복구');
+    });
+  }
 
   var panel = modal.querySelector('.panel');
   panel.scrollTop = 0;
@@ -804,9 +911,28 @@ function flashSaved(msg){
   flashSaved._t = setTimeout(function(){ var e = $('mSaved'); if(e) e.textContent = r0(curNo); }, 1400);
 }
 
+function syncModalPost(){
+  var b = $('mPost'); if(!b || curNo == null) return;
+  var on = isPosted(curNo);
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  b.setAttribute('aria-label', '포스팅 완료' + (on ? ' 해제' : ' 표시'));
+}
+function togglePosted(no){
+  var next = !isPosted(no);
+  setPosted(no, next);
+  render();
+  syncModalPost();
+  toast(next ? ('#' + pad(no) + ' 포스팅 완료 — 아래 「포스팅 완료」로 숨김') : ('#' + pad(no) + ' 포스팅 완료 해제 — 미완료로 복구'));
+}
 function openModal(no, focusFile){
   if(!BY_NO[no]) return;
   curNo = no;
+  if(curList.some(function(x){ return x.no === no; })) modalList = curList.slice();
+  else {
+    modalList = POSTS.filter(function(p){ return isPosted(p.no) === isPosted(no); });
+    modalList.sort(state.sort === 'date' ? cmpDate : cmpBatch);
+  }
   renderModal(focusFile || null);
   modal.hidden = false;
   document.body.classList.add('mo');
@@ -820,18 +946,18 @@ function closeModal(){
   render();   // 상태 필터·진행률 반영
 }
 function stepModal(d){
-  var idx = curList.findIndex(function(x){ return x.no === curNo; });
+  var idx = modalList.findIndex(function(x){ return x.no === curNo; });
   if(idx < 0) return;
   var n = idx + d;
-  if(n < 0 || n >= curList.length) return;
-  curNo = curList[n].no;
+  if(n < 0 || n >= modalList.length) return;
+  curNo = modalList[n].no;
   renderModal(null);
 }
 
 /* ---------- summary copy ---------- */
 function buildSummary(){
   var done = 0, cnt = {ok:0, fix:0, hold:0};
-  var rows = {fix:[], hold:[], memo:[]};
+  var rows = {fix:[], hold:[], memo:[], posted:[]};
   var ordered = POSTS.slice().sort(cmpBatch);
   ordered.forEach(function(p){
     var r = getRev(p.no);
@@ -840,14 +966,16 @@ function buildSummary(){
     if(r.s === 'fix') rows.fix.push(line);
     else if(r.s === 'hold') rows.hold.push(line);
     else if(r.m && r.m.trim()) rows.memo.push((r.s === 'ok' ? '[OK] ' : '') + line);
+    if(isPosted(p.no)) rows.posted.push('- #' + pad(p.no) + ' · ' + p.batch + ' · ' + p.title);
   });
   var L = [];
   L.push('## 뱃지 디자인 72편 검수 결과 (' + D.generated + ')');
-  L.push('검수 완료 ' + done + ' / 72 · OK ' + cnt.ok + ' · 수정 ' + cnt.fix + ' · 보류 ' + cnt.hold);
+  L.push('미완료 ' + (POSTS.length - rows.posted.length) + ' · 포스팅 완료 ' + rows.posted.length + ' · 검수 완료 ' + done + ' / 72 · OK ' + cnt.ok + ' · 수정 ' + cnt.fix + ' · 보류 ' + cnt.hold);
   if(rows.fix.length){ L.push(''); L.push('### 수정 필요 (' + rows.fix.length + ')'); L.push.apply(L, rows.fix); }
   if(rows.hold.length){ L.push(''); L.push('### 보류 (' + rows.hold.length + ')'); L.push.apply(L, rows.hold); }
   if(rows.memo.length){ L.push(''); L.push('### 메모 있음 (' + rows.memo.length + ')'); L.push.apply(L, rows.memo); }
-  if(!rows.fix.length && !rows.hold.length && !rows.memo.length){ L.push(''); L.push('- 수정·보류·메모 표시 없음'); }
+  if(rows.posted.length){ L.push(''); L.push('### 포스팅 완료 (' + rows.posted.length + ')'); L.push.apply(L, rows.posted); }
+  if(!rows.fix.length && !rows.hold.length && !rows.memo.length && !rows.posted.length){ L.push(''); L.push('- 수정·보류·메모 표시 없음'); }
   return L.join('\n');
 }
 function copyText(text){
@@ -893,6 +1021,10 @@ $('search').addEventListener('input', function(){
   state.q = this.value;
   render();
 });
+$('postSel').addEventListener('change', function(){
+  state.post = this.value;
+  render();
+});
 $('statusSel').addEventListener('change', function(){
   state.status = this.value;
   render();
@@ -901,7 +1033,12 @@ $('sortSel').addEventListener('change', function(){
   state.sort = this.value;
   render();
 });
-$('gallery').addEventListener('click', function(e){
+function onCardClick(e){
+  var pb = e.target.closest('.postbtn');
+  if(pb){
+    togglePosted(+pb.getAttribute('data-post'));
+    return;
+  }
   var st = e.target.closest('.stbtn');
   if(st){
     var card = st.closest('.card'); var no = +card.getAttribute('data-no');
@@ -913,7 +1050,9 @@ $('gallery').addEventListener('click', function(e){
   }
   var op = e.target.closest('[data-open]');
   if(op){ openModal(+op.getAttribute('data-open')); }
-});
+}
+$('gallery').addEventListener('click', onCardClick);
+$('doneGrid').addEventListener('click', onCardClick);
 $('typoGrid').addEventListener('click', function(e){
   var op = e.target.closest('[data-open]'); if(!op) return;
   openModal(+op.getAttribute('data-open'), op.getAttribute('data-focus'));
@@ -927,7 +1066,7 @@ $('typoGrid').addEventListener('keydown', function(e){
 document.addEventListener('click', function(e){
   var op = e.target.closest('[data-open]');
   if(!op) return;
-  if(e.target.closest('#gallery') || e.target.closest('#typoGrid')) return;
+  if(e.target.closest('#gallery') || e.target.closest('#typoGrid') || e.target.closest('#doneGrid')) return;
   if(op.tagName === 'A') e.preventDefault();
   openModal(+op.getAttribute('data-open'));
 });
