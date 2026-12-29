@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v60 (12-29: 그림 작가 스터디 165인 · 441장 전원 확보 · 초등학교 교표 흰색 배경·핵심 정보·홍보 포인트 강조 · 수학 놀이터 익명 체험판(demo)+따라 만들기 캐러셀 8장 · 실습 랩 v2(초급·중급·실무 시크릿 팁) · 핀 배지 상단 접기 · 한국관광 그림 작가 스타일 축 · 검색 광고 간격 정리 · UPDATED_BAKED 갱신) */
+/* 메인 허브 · hub.js · v61 (12-29: POP 글씨 기원 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) · 빈티지 캘린더 35건·추가 이미지 67장·쇼핑몰 22건·무채색·3분류 개편 · 초등학교 교표 '2곳 비교' 잔여 문구 제거 · UPDATED_BAKED 갱신) */
 (() => {
   'use strict';
 
@@ -199,7 +199,16 @@
       to: '40종 정원·투명 배경 · 사유 12개 누적순 · 핀터레스트 3보드 + 그림 작가 스터디 화풍 축 6종(찜하기 4인·관심 없음 16건) · 프롬프트 5종·AI 개선 요청서 5탭/JSON' },
     { url: 'https://newrangx.github.io/ad-dashboard/',
       from: '네이버 검색광고 API 실연동 (비즈머니 10,000원 · ELIGIBLE 노출가능 · 키워드·제외어·7/30일 통계 · 매일 08:35 자동 갱신 등록)',
-      to: '네이버 검색광고 API 실연동 (비즈머니 10,000원 · ELIGIBLE 노출가능 · 키워드·제외어·7/30일 통계 · 매일 08:35 자동 갱신) · 카드 간격 정리' }
+      to: '네이버 검색광고 API 실연동 (비즈머니 10,000원 · ELIGIBLE 노출가능 · 키워드·제외어·7/30일 통계 · 매일 08:35 자동 갱신) · 카드 간격 정리' },
+    { url: 'https://newrangx.github.io/school-emblems/',
+      from: '서울·경기 75곳 · 흰색 배경 · 핵심 정보·홍보 포인트 강조 · 전교생 2026 배지 · 폐교 위험 19곳 제외 · 2곳 비교',
+      to: '서울·경기 75곳 · 흰색 배경 · 핵심 정보·홍보 포인트 강조 · 전교생 2026 배지 · 폐교 위험 19곳 제외' },
+    { url: 'https://newrangx.github.io/vintage-calendar-board/',
+      from: '75건 · 해외 베스트셀러 17건(Amazon US/JP·라쿠텐·Etsy) · 판매처·평점·리뷰·순위 · 2개 비교',
+      to: '35건 · 추가 이미지 67장 · 쇼핑몰 22건 · 무채색·3분류 개편' },
+    { url: 'https://newrangx.github.io/pop-origin/',
+      from: 'POP 글씨 기원 · 해외사례 + 글반장 운세·타로 · 수학 놀이터 블로그 원고',
+      to: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고' }
   ];
 
   const DEFAULT_SITES = [
@@ -305,7 +314,7 @@
       id: 'bloggroup',
       name: '블로그 포스팅',
       url: 'https://newrangx.github.io/pop-origin/',
-      desc: 'POP 글씨 기원 · 해외사례 + 글반장 운세·타로 · 수학 놀이터 블로그 원고',
+      desc: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고',
       locked: false
     },
     {
@@ -347,7 +356,7 @@
       id: 'schoolemblems',
       name: '초등학교 교표 리디자인',
       url: 'https://newrangx.github.io/school-emblems/',
-      desc: '서울·경기 75곳 · 흰색 배경 · 핵심 정보·홍보 포인트 강조 · 전교생 2026 배지 · 폐교 위험 19곳 제외 · 2곳 비교',
+      desc: '서울·경기 75곳 · 흰색 배경 · 핵심 정보·홍보 포인트 강조 · 전교생 2026 배지 · 폐교 위험 19곳 제외',
       locked: false
     },
     {
@@ -375,7 +384,7 @@
       id: 'vintagecalendar',
       name: '빈티지 캘린더 무드보드',
       url: 'https://newrangx.github.io/vintage-calendar-board/',
-      desc: '75건 · 해외 베스트셀러 17건(Amazon US/JP·라쿠텐·Etsy) · 판매처·평점·리뷰·순위 · 2개 비교',
+      desc: '35건 · 추가 이미지 67장 · 쇼핑몰 22건 · 무채색·3분류 개편',
       locked: false
     },
     {
@@ -843,14 +852,14 @@
     'https://newrangx.github.io/procreate-lab/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/english-kids/': '2026-12-22T22:45:51+09:00',
     'https://newrangx.github.io/english-adult/': '2026-12-24T00:36:38+09:00',
-    'https://newrangx.github.io/pop-origin/': '2026-12-28T00:58:39+09:00',
+    'https://newrangx.github.io/pop-origin/': '2026-12-29T14:00:00+09:00',
     'https://newrangx.github.io/gb-sns-preview/': '2026-12-27T23:45:38+09:00',
     'https://newrangx.github.io/banjang-bg-lab/': '2026-12-28T23:13:00+09:00',
     'https://newrangx.github.io/pop-studio/': '2026-12-28T22:15:04+09:00',
     'https://newrangx.github.io/korea-tour-badges/': '2026-12-29T13:38:00+09:00',
-    'https://newrangx.github.io/school-emblems/': '2026-12-29T13:38:00+09:00',
+    'https://newrangx.github.io/school-emblems/': '2026-12-29T13:04:41+09:00',
     'https://newrangx.github.io/illustrators-gallery/': '2026-12-29T13:38:00+09:00',
-    'https://newrangx.github.io/vintage-calendar-board/': '2026-12-29T00:56:29+09:00'
+    'https://newrangx.github.io/vintage-calendar-board/': '2026-12-29T13:13:52+09:00'
   };
   let statusMap = readStatus();
 
@@ -1693,6 +1702,11 @@
   /* 카드 안 바로가기 칩 — 여러 AI에게 함께 시킨 사이트는 3안(최종·지과장·뮤대리·피클)을,
      나머지는 서브 페이지로 한 번에 갈 수 있게 한다. 카드 본체를 누르면 메인으로 열린다. */
   const CARD_QUICK = {
+    'https://newrangx.github.io/pop-origin/': [
+      { label: '통합 보드', url: 'https://newrangx.github.io/pop-origin/', name: 'POP 글씨 기원 — 통합 보드' },
+      { label: '업로드용 안전 버전', url: 'https://newrangx.github.io/pop-origin/safe.html', name: 'POP 글씨 기원 — 업로드용 안전 버전' },
+      { label: '안전 캐러셀 8장', url: 'https://newrangx.github.io/pop-origin/safe.html#carousel', name: 'POP 글씨 기원 — 캐러셀 안전 교체본 8장' }
+    ],
     'https://newrangx.github.io/newrang-market-insight/': [
       { label: '인사이트', url: 'https://newrangx.github.io/newrang-market-insight/', name: '뉴랑마켓 인사이트' },
       { label: '12월 세무 체크리스트', url: 'https://newrangx.github.io/tax-checklist-2026/', name: '12월 세무 체크리스트' }
@@ -1752,10 +1766,12 @@
     ],
     bloggroup: [
       { label: 'POP 글씨 기원 · 해외사례', sub: 'pop-origin', url: 'https://newrangx.github.io/pop-origin/', name: 'POP 글씨 기원 · 해외사례' },
+      { label: '업로드용 안전 버전 (PD/CC 15 + AI 연출 6)', sub: 'pop-origin/safe.html', url: 'https://newrangx.github.io/pop-origin/safe.html', name: 'POP 글씨 기원 — 업로드용 안전 버전' },
       { label: '글반장 운세·타로 · 수학 놀이터', sub: 'blog-preview', url: 'https://newrangx.github.io/blog-preview/', name: '글반장 운세·타로 · 수학 놀이터' }
     ],
     snsgroup: [
       { label: 'POP 글씨 기원 · 캐러셀 8장 (3인)', sub: 'pop-origin#carousel', url: 'https://newrangx.github.io/pop-origin/#carousel', name: 'POP 글씨 기원 — SNS 캐러셀 8장' },
+      { label: '캐러셀 안전 교체본 8장 (PD/CC + AI 연출)', sub: 'pop-origin/safe.html#carousel', url: 'https://newrangx.github.io/pop-origin/safe.html#carousel', name: 'POP 글씨 기원 — 캐러셀 안전 교체본 8장' },
       { label: '글반장 SNS 카드뉴스 (A·B안 · 3인)', sub: 'gb-sns-preview', url: 'https://newrangx.github.io/gb-sns-preview/', name: '글반장 SNS 카드뉴스 (A·B안 · 3인)' },
       { label: '글반장 SNS 인기글 큐레이터', sub: 'quote-curation-board', url: 'https://newrangx.github.io/quote-curation-board/', name: '글반장 SNS 인기글 큐레이터' }
     ]

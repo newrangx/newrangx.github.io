@@ -73,3 +73,24 @@
 
 - 지과장(Gemini, newrangx@gmail.com) 채팅 응답 텍스트만 회수(2026-12-28 00:35 KST). **이미지 0장** — 계정 ‘한도에 도달했습니다’ 표시·이미지 생성 거부 응답으로 시안 미생성.
 - 4번 탭 지과장 캐러셀 8컷 옆 썸네일은 지과장 이미지가 아니라 대응하는 **피클 캐러셀**(`carousel/01.png`~`08.png`)을 재사용한 것이다.
+
+## 6. 업로드용 안전 버전 (`safe.html`, 2026-12-29)
+
+`index.html`의 위험 이미지 21장(아이디어스·크몽·언론·블로그·포트폴리오)은 `safe.html`에서 쓰지 않는다. 안전 15장은 위 1·2의 퍼블릭 도메인 9장(미국 의회도서관 7 + Wikimedia PD 도판 2) + Wikimedia Commons CC 6장(`h_kr_1959_namdaemun` CC BY 4.0 · `eu_borough_blackboard` CC BY-SA 2.0 · `hk_cst_plate` CC BY-SA 4.0 · `hk_cct_slip` CC BY-SA 3.0 · `hk_cct_board` CC0 · `hk_cake_shop` CC BY-SA 4.0)을 그대로 쓰며, 캡션에 저작자·라이선스를 표기한다.
+
+### AI 연출 6장 (`assets/safe/*.webp`) — 이해를 돕기 위한 연출 이미지
+실존 매장·브랜드·역사 사진을 위조하지 않은 일반화된 연출 컷. 실존 로고 없음.
+| 파일 | 내용 | 생성 | 처리 |
+|---|---|---|---|
+| `safe_01_korean_bunsik.webp` | 한국 분식집 손글씨 메뉴 POP (김밥 3,000 · 떡볶이 4,000 · 라면 4,500 · 튀김 3,000 · “포장 가능”) | 지과장(Gemini Pro) | 원본 흰 여백(좌 43·상 54·우 42·하 54px) 크롭 · 우하단 ✦ 워터마크 제거 |
+| `safe_02_korean_market.webp` | 한국 전통시장 반찬 코너 입체 가격표 (김치 5,000 · 멸치볶음 6,000 · 콩나물 3,000) | 지과장(Gemini Pro) | ✦ 워터마크 제거 |
+| `safe_03_us_grocery_chalkboard.webp` | 미국 식료품점 수제 초크보드 (FARM FRESH · APPLES 99¢ lb · ORANGE JUICE $4.99 · TOMATOES $2.49) | 뮤대리(Muse) | 무워터마크 원본 그대로 |
+| `safe_04_japan_variety_pop.webp` | 일본 잡화점 손글씨 POP 진열대 (新商品 · おすすめ · ¥300 · ¥500) | 지과장(Gemini Pro) | ✦ 워터마크 제거 |
+| `safe_05_paris_bistro_ardoise.webp` | 프랑스 파리 비스트로 흑판 메뉴 (Menu du jour · Soupe à l’oignon 8€ · Steak frites 16€ · Tarte aux pommes 6€) | 뮤대리(Muse) | 무워터마크 원본 그대로 |
+| `safe_06_taiwan_brush_woodsign.webp` | 대만 전통시장 번체 붓글씨 간판 (手工水餃 60元 · 古早味豆花 45元) | 지과장(Gemini Pro) | ✦ 워터마크 제거 |
+
+원본: `downloads/pop_origin_safe_20261229/POP기원_안전_01~06.png` · `후보_뮤대리_03·05.png` (드라이브 `POP 글씨 기원·해외사례 (2026-12-28)` 또는 2026-12-29 로컬 회수분). 생성 경위·검수는 `downloads/pop_origin_safe_20261229/POP기원_안전_6장_검수노트_2026-12-29.md`.
+
+### 캐러셀 안전 교체본 (`carousel_safe/01.png`~`08.png`)
+- 1080×1350 PNG 8장. 02·03은 위 퍼블릭 도메인 사진 유지, 01·04~08은 AI 연출 6장 + `eu_borough_blackboard`·`hk_cct_slip`으로 교체.
+- 모든 AI 컷 캡션에 ‘AI 연출 이미지’ 표기. 원본은 `downloads/pop_origin_safe_carousel_20261229/` 및 드라이브 `업로드용_안전버전_20261229` (`1upkKvqqJxrIQ4GN96ZnG8aMXO-mbZ6m1`).

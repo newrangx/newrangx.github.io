@@ -1,6 +1,6 @@
 # POP 글씨의 기원 — 3인 통합 보드 (`pop-origin/`)
 
-배포: https://newrangx.github.io/pop-origin/ · **피클안 + 지과장(제미나이)안 + 뮤대리(뮤즈) 시안 (2026-12-28)**
+배포: https://newrangx.github.io/pop-origin/ · https://newrangx.github.io/pop-origin/safe.html (업로드용 안전 버전) · **피클안 + 지과장(제미나이)안 + 뮤대리(뮤즈) 시안 (2026-12-28)**
 
 POP 글씨(Point of Purchase)의 정의·기원·해외 사례(미국·일본·유럽·대만·홍콩)·한국 유행사를 1차·언론·학술 출처로 정리한 스터디 보드다. 피클안은 1~3번 탭에 그대로 두고, 4번 탭에서 지과장·뮤대리 실제 산출물과 3인 비교를 붙였다.
 
@@ -17,7 +17,10 @@ POP 글씨(Point of Purchase)의 정의·기원·해외 사례(미국·일본·�
 | `img/` | 실사 WebP 36장 (역사 사진·도판 10 + pop-studio 재사용 26) |
 | `carousel/01.png`~`08.png` | 피클 캐러셀 8장 (1080×1350) |
 | `assets/mu/01.png`~`08.png` | 뮤대리 시안 8장 (1080×1350 RGB, 텍스트형 레이아웃 베이스) |
-| `CREDITS.md` | 이미지·시안 출처·라이선스 |
+| `safe.html` | **업로드용 안전 버전 (2026-12-29)** — 간결·이미지 우선 블로그 원고(사진 21장 = PD/CC 15 + AI 연출 6) + 캐러셀 안전 교체본 8장 + 이미지 21장 내역 + 출처·체크리스트. 4탭, 다크 토글, 라이트박스(ESC·바깥 클릭 닫기) |
+| `assets/safe/safe_01~06_*.webp` | AI 연출 6장 (최대 1200px WebP) — 01·02·04·06 ✦ 워터마크 제거, 01 흰 여백 크롭 |
+| `carousel_safe/01.png`~`08.png` | SNS 캐러셀 안전 교체본 8장 (1080×1350) — 02·03 PD 유지, 01·04~08 AI 연출 6 + Wikimedia CC 2 |
+| `CREDITS.md` | 이미지·시안 출처·라이선스 (6. 안전 버전 항목 포함) |
 | `README.md` | 이 문서 |
 
 ## 기준
@@ -31,3 +34,12 @@ POP 글씨(Point of Purchase)의 정의·기원·해외 사례(미국·일본·�
 - 4번 탭 패치 빌더: `tmp/origin_build/build_tab4.py` — 커밋 기준 `index.html`을 복원한 뒤 실행하면 4번 탭·CSS·복사용 textarea를 다시 채운다. 검증: `tmp/origin_build/test_tab4_local.py` · `test_tab4_live.py`.
 - Drive 정리(2026-12-28): 지과장 md · 뮤대리 md · 뮤대리 캐러셀 PNG 8장 = 10개 파일을 `05 AI 협업·대화기록`에서 `20 AI 에이전트 > POP 글씨 기원·해외사례 (2026-12-28)`(`1vw0qeaeJkcZmd6IRiy7_Vs1JyMmHkFpJ`)로 이동 완료.
 - 지과장 원본: Gemini 채팅 응답(00:35 KST 회수) — 계정 한도 도달로 이미지 0장, Canvas 미생성. 뮤대리 원본: Muse 응답 + 캐러셀 PNG 8장.
+
+## 업로드용 안전 버전 (`safe.html`, 2026-12-29)
+- **목적**: 저작권 위험 21장(아이디어스 4 · 크몽 1 · 언론 5 · 개인 블로그 6 · 포트폴리오·기업 블로그 5)을 전면 제외하고, **퍼블릭 도메인·CC 실사 15장 + AI 연출 6장 = 21장**만으로 올리는 버전. 기존 `index.html`·`img/`·`carousel/`는 덮어쓰지 않았다(상단 ‘✅ 업로드용 안전 버전’ 버튼으로 이동).
+- **AI 연출 6장** (`assets/safe/`, 최대 1200px WebP): 01 한국 분식집 메뉴 POP(흰 여백 크롭) · 02 한국 전통시장 반찬 가격표 · 03 미국 식료품점 초크보드(무워터마크) · 04 일본 잡화점 손글씨 POP · 05 파리 비스트로 흑판(무워터마크) · 06 대만 전통시장 붓글씨 간판. 01·02·04·06은 우하단 ✦ 워터마크를 주변 질감 클론으로 제거했다.
+- **안전 15장**: 퍼블릭 도메인 9장(미국 의회도서관 7 + Wikimedia PD 도판 2) + Wikimedia Commons CC 6장(CC0 · CC BY 4.0 · CC BY-SA 2.0/3.0/4.0). 캡션에 저작자·라이선스 표기.
+- **블로그 원고**: 핵심 1~3줄/문단 8섹션 + 큰 이미지 + 짧은 캡션. ‘블로그 본문 복사’ · ‘태그 복사’ · ‘이미지 출처 표기 복사’ · 사진별 WebP/PNG 저장 · 원문 링크.
+- **SNS 캐러셀 8장** (`carousel_safe/01.png`~`08.png`, 1080×1350): 02·03은 퍼블릭 도메인 유지, 01·04~08은 AI 연출 6장 + Wikimedia CC 2장(버로우 흑판·차찬텡 슬립)으로 교체. 캡션 복사 버튼 포함.
+- **드라이브**: `20 AI 에이전트 > POP 글씨 기원·해외사례 (2026-12-28) > 업로드용_안전버전_20261229` (폴더 ID `1upkKvqqJxrIQ4GN96ZnG8aMXO-mbZ6m1`)에 캐러셀 PNG 8장 업로드. 로컬 원본은 `downloads/pop_origin_safe_carousel_20261229/`.
+- 빌더: `tmp/pop_safe_work/build_safe.py` · 캐러셀 렌더 `tmp/pop_safe_work/render_carousel_safe.py` (원본 `tmp/origin_build/carousel.html` 대비 사진·캡션·출처만 교체). 검수 시트 `browser/pop_safe_01_06_sheet.png`.
