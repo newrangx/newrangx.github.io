@@ -479,6 +479,15 @@ table.tbl tr:last-child td{border-bottom:0}
 .pt-prev summary{cursor:pointer; font-size:11.5px; font-weight:800; color:var(--ink-2)}
 .pt-pre{margin:7px 0 0; padding:9px 10px; border-radius:9px; border:1px solid var(--line); background:var(--surface); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; line-height:1.6; white-space:pre-wrap; word-break:break-word; color:var(--ink-2); max-height:230px; overflow:auto}
 .pt-acts{display:flex; gap:6px; flex-wrap:wrap; margin-top:7px}
+/* ── 그림 작가 스터디 스타일 축 (2026-12-29) ── */
+.ig-host{display:flex; flex-direction:column; gap:9px; margin:8px 0 10px; padding:11px 12px; border:1px solid var(--line-strong); border-radius:13px; background:var(--surface)}
+.ig-host.pt-inmodal{margin:0 18px 10px; flex:0 0 auto; max-height:31vh; overflow:auto}
+.ig-chip-src{font-size:9.5px; font-weight:800; color:var(--accent-strong); background:var(--accent-soft); padding:1px 6px; border-radius:999px}
+.ig-pref{font-size:11px; color:var(--ink-2); line-height:1.55; margin:0}
+.ig-pref b{color:var(--ink); font-weight:800}
+@media (max-width:679px){
+  .ig-host.pt-inmodal{margin:0 14px 8px; max-height:34vh}
+}
 @media (max-width:679px){
   .pt-inmodal{margin:0 14px 8px; max-height:34vh}
   .pt-chip{height:33px; padding:0 10px; font-size:12px}
@@ -680,6 +689,7 @@ table.tbl tr:last-child td{border-bottom:0}
       <button type="button" class="chip" data-rvfmt="json" role="tab" aria-selected="false">JSON</button>
     </div>
     <div class="pt-host pt-inmodal" id="rvPtAxis"></div>
+    <div class="ig-host pt-inmodal" id="rvIgAxis"></div>
     <div class="rv-body">
       <pre class="rv-pre" id="rvPre"></pre>
     </div>
@@ -1861,6 +1871,10 @@ function rvMarkdown(fmt){
     L.push('');
     Array.prototype.push.apply(L, ptAxisMaLines());
   }
+  if(igSelected().length){
+    L.push('');
+    Array.prototype.push.apply(L, igAxisMaLines());
+  }
   L.push('');
   L.push('---');
   L.push('');
@@ -1892,6 +1906,14 @@ function buildReviseJson(){
       selected: ptSelected().map(function(a){ return { key:a.key, label:a.label, board:a.board, access:a.access, url:a.url, ko:a.ko, en:a.en, palette:a.palette.slice() }; }),
       promptEn: ptAxisEnSuffix(),
       prompt: ptMainPrompt()
+    },
+    igAxis: {
+      source: 'illustratorsGallery dashboard_state (read-only) · class_v2/favs 2026-12-29',
+      feedback: IG_FEEDBACK,
+      selected: igSelected().map(function(a){ return { key:a.key, label:a.label, src:a.src, url:a.url, ko:a.ko, en:a.en, palette:a.palette.slice() }; }),
+      promptEn: igAxisEnSuffix(),
+      prompt: igMainPrompt(),
+      do: IG_DO, avoid: IG_AVOID
     },
     mismatchSummary: {
       total: M.total, withChips: M.chipItems, noReason: M.noReason, memo: M.memoItems, reasonRate: M.guard.rate,
@@ -2041,6 +2063,7 @@ function renderRevModal(){
   $('rvPre').textContent = txt;
   $('rvMeta').textContent = txt.length.toLocaleString() + '자 · ' + (ui.revFmt === 'json' ? 'JSON' : 'Markdown') + ' · ' + RV_FMT_LABEL[ui.revFmt];
   refreshPtAxis();
+  refreshIgAxis();
 }
 function openRevModal(fmt){
   var E = reviseEntries(), MI = mismatchInsights();
@@ -2159,6 +2182,120 @@ function ptAxisMaLines(){
   L.push('');
   return L;
 }
+/* ── 그림 작가 스터디 스타일 축 (2026-12-29) — illustratorsGallery 실제 찜하기·관심 없음 읽기 결과 반영 ── */
+var IG_KEY = 'korea-tour-badges-ig-axis-v1';
+/* 읽기 전용 참고값 (dashboard_state · app 'illustratorsGallery' · key class_v2/favs · 2026-12-29 12:21 KST 기준) */
+var IG_FEEDBACK = {
+  likes: 4, likeNames: ['노리타케', '이수지', '장 자크 상페', '장 줄리앙'],
+  nopes: 16, topReasons: '어둡다 3 · 유아용 3 · 색 과함 3 · 소재 편중 2 · CG/AI 1 · 선 거침 1 · 장식 과다 1'
+};
+var IG_AXES = [
+  { key:'ig_ink', label:'흑백 잉크 미니멀 선화', src:'찜하기 · 노리타케 / 장 줄리앙', board:'그림 작가 스터디', access:'찜하기 4인 기반', url:'https://newrangx.github.io/illustrators-gallery/',
+    ko:'흑백 2색(먹+흰 바탕) · 둥근·굵은 윤곽선 · 검은 머리 면 · 여백 60~70% · 사람 1~2명 · 한 장면 개그 · 최소 색면 1개',
+    en:'minimal black-and-white ink line art, thick rounded outline, solid black hair shape, 60–70% empty white space, 1–2 tiny figures, single flat spot-color accent, one-scene gag',
+    palette:['#FFFFFF','#111111','#F4F4F4','#E4572E'] },
+  { key:'ig_water', label:'순백 여백 수채', src:'찜하기 · 이수지', board:'그림 작가 스터디', access:'찜하기 4인 기반', url:'https://newrangx.github.io/illustrators-gallery/',
+    ko:'순백 여백 60% 이상 · 수채 번짐 두 색(코발트블루·먹색) · 작고 단순한 인물 · 바람·소리를 가는 선으로',
+    en:'pure white negative space 60%+, watercolor bleed in two colors (cobalt blue + ink black), tiny simple figure, wind and sound drawn as thin lines',
+    palette:['#F6F4EE','#1F4E9C','#0D1B2A','#7FA9D8','#E9B84A'] },
+  { key:'ig_sempe', label:'잔선 + 옅은 수채 에디토리얼', src:'찜하기 · 장 자크 상페', board:'그림 작가 스터디', access:'찜하기 4인 기반', url:'https://newrangx.github.io/illustrators-gallery/',
+    ko:'잔선 펜 드로잉 + 옅은 수채 · 넓은 여백 · 산책하는 작은 인물 · 따뜻한 유머 · 손글씨 캡션',
+    en:'fine pen line + pale watercolor wash, wide cream margins, small strolling figure, gentle humor, tiny handwritten caption',
+    palette:['#F4EFE4','#1F1F1F','#7A9E9F','#E8C547','#C0392B'] },
+  { key:'ig_litho', label:'목판·리소그래피 색면 풍경', src:'가와세 하스이 · 요시다 히로시 계열', board:'그림 작가 스터디', access:'대표 화풍 축', url:'https://newrangx.github.io/illustrators-gallery/',
+    ko:'2~3도 목판·리소그래피 인쇄 질감 · 거친 잉크 그레인 · 대담한 색면 풍경 · 넓은 하늘 여백',
+    en:'woodblock / lithograph landscape print, 2–3 ink color planes, visible ink grain, bold layered color shapes, wide sky margin',
+    palette:['#1B3A5C','#E8D9B5','#C65A2E','#6E8B74','#F2EAD8'] },
+  { key:'ig_gouache', label:'과슈 질감 풍경·동화', src:'베아트리체 알레마냐 계열', board:'그림 작가 스터디', access:'대표 화풍 축', url:'https://newrangx.github.io/illustrators-gallery/',
+    ko:'불투명 과슈 붓터치 · 따뜻한 저채도 팔레트 · 질감 있는 종이 · 넓은 하늘 여백 · 작은 인물',
+    en:'opaque gouache texture, warm low-saturation palette, visible brush strokes and paper grain, wide sky margin, small storybook figure',
+    palette:['#E9DCC3','#3F5B4C','#C97B4A','#41586E','#F4EEE0'] },
+  { key:'ig_deco', label:'아르데코 · 빈티지 포스터', src:'조르주 르파프 · 자크 & 리즈 계열', board:'그림 작가 스터디', access:'대표 화풍 축', url:'https://newrangx.github.io/illustrators-gallery/',
+    ko:'1920 아르데코 기하 장식 · 굽은 선과 직선의 대칭 대비 · 빈티지 포스터 판형 · 3~4색 제한',
+    en:'1920s art-deco geometric ornament, bold curve vs straight contrast, vintage poster layout, 3–4 limited colors',
+    palette:['#1E2A44','#E8B04B','#C9453A','#F1E5CF'] }
+];
+var IG_DO = 'DO (찜하기 4인 — 노리타케·이수지·상페·장 줄리앙): white or off-white paper ground with 50–70% negative space; one tiny simple figure; 1–2 ink or pale watercolor colors; fine pen or rounded single-weight outline; calm editorial mood';
+var IG_AVOID = 'AVOID (관심 없음 16건 사유): dark/black background (too_dark ×3); loud saturated color (color_loud ×3); childish mascot proportions and kids-character look (childish ×3); CG / AI glossy 3D render look and doll photos (cg_ai ×1 · 메모); over-decorated ornament (too_decor ×1); rough scratchy linework (line_rough ×1); single narrow subject only (narrow_topic ×2); off-model figure anatomy (figure_off ×1)';
+var IG_SEL = {};
+try{ var igRaw = JSON.parse(localStorage.getItem(IG_KEY) || '{}'); if(igRaw && typeof igRaw === 'object') IG_SEL = igRaw; }catch(e){}
+function igAxisByKey(k){ for(var i=0;i<IG_AXES.length;i++) if(IG_AXES[i].key===k) return IG_AXES[i]; return null; }
+function igSelected(){ return IG_AXES.filter(function(a){ return !!IG_SEL[a.key]; }); }
+function igAxisEnSuffix(){
+  var list = igSelected(); if(!list.length) return '';
+  return list.map(function(a){ return a.en + (a.palette.length ? ' — palette: ' + a.palette.join(' ') : ''); }).join(' ; ');
+}
+function igMainPrompt(){
+  var list = igSelected();
+  var L = ['[한국관광 원형 배지 — 그림 작가 스터디 스타일 축 적용 프롬프트]'];
+  if(!list.length){
+    L.push('선택된 스타일 축이 없습니다. 칩에서 그림 작가 스타디 화풍 축을 골라 주세요.');
+  } else {
+    L.push('선택 축 ' + list.length + '개: ' + list.map(function(a){ return a.label + ' (' + a.src + ')'; }).join(' · '));
+    L.push('');
+    list.forEach(function(a, i){
+      L.push((i+1) + '. ' + a.label + ' — ' + a.src);
+      L.push('   KO: ' + a.ko);
+      L.push('   EN: ' + a.en);
+      if(a.palette.length) L.push('   PALETTE: ' + a.palette.join(' '));
+    });
+    L.push('');
+    L.push('[EN PROMPT] ' + igAxisEnSuffix());
+  }
+  L.push('');
+  L.push(IG_DO);
+  L.push(IG_AVOID);
+  L.push('');
+  L.push('고정 규칙: 1:1 정원(1000×1000 · 림 r466) · 중앙 정렬 · 림 바깥 투명 알파 배경 · 원 밖 돌출 없음 · 타인 이미지 복제 금지(화풍 축·HEX·선·여백 규칙만 반영).');
+  return L.join('\n');
+}
+function igCardHTML(a){
+  var sw = a.palette.length ? '<div class="pt-sw">' + a.palette.map(function(h){ return '<i style="--c:' + esc(h) + '">' + esc(h) + '</i>'; }).join('') + '</div>' : '';
+  return '<div class="pt-card"><h4>' + esc(a.label) + '</h4><span class="pt-board">' + esc(a.src) + '</span>'
+    + '<p>' + esc(a.ko) + '</p><p class="en">' + esc(a.en) + '</p>' + sw
+    + '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">그림 작가 스터디에서 보기 ↗</a></div>';
+}
+function igBlockHTML(){
+  var sel = igSelected();
+  var chips = IG_AXES.map(function(a){
+    var on = !!IG_SEL[a.key];
+    return '<button type="button" class="pt-chip' + (on ? ' on' : '') + '" data-igax="' + esc(a.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="ig-chip-src">' + (a.key.indexOf('ig_') === 0 && (a.key === 'ig_ink' || a.key === 'ig_water' || a.key === 'ig_sempe') ? '찜' : '축') + '</span>' + (on ? '✓ ' : '') + esc(a.label) + '</button>';
+  }).join('');
+  return '<div class="pt-h"><b>✎ 그림 작가 스터디 스타일 축</b><span>illustratorsGallery 실제 읽기 전용 — 찜하기 ' + IG_FEEDBACK.likes + '인(' + IG_FEEDBACK.likeNames.join('·') + ') · 관심 없음 ' + IG_FEEDBACK.nopes + '건 사유 반영 · 선택 즉시 프롬프트 5종·AI 개선 요청서에 DO/AVOID 조합</span></div>'
+    + '<p class="ig-pref"><b>읽은 취향</b> — 밝은 흰 바탕 · 넓은 여백 · 선화 · 작은 인물 · 저채도 잉크/수채 · <b>피할 것</b> — ' + esc(IG_FEEDBACK.topReasons) + '</p>'
+    + '<div class="pt-chips" role="group" aria-label="그림 작가 스터디 스타일 축">' + chips + '</div>'
+    + (sel.length ? '<div class="pt-cards">' + sel.map(igCardHTML).join('') + '</div>' : '<p class="pt-empty">아직 선택한 축이 없습니다. 칩을 누르면 프롬프트 5종과 AI 개선 요청서에 그림 작가 스터디 화풍 지시문·DO/AVOID가 즉시 붙습니다.</p>')
+    + '<details class="pt-prev" open><summary>선택 축 적용 프롬프트 미리보기 (한/영 · DO/AVOID)</summary><pre class="pt-pre">' + esc(igMainPrompt()) + '</pre><div class="pt-acts"><button type="button" class="btn sm" data-igcopy="1">프롬프트 복사</button></div></details>';
+}
+function refreshIgAxis(){
+  var hosts = document.querySelectorAll('.ig-host');
+  for(var i=0;i<hosts.length;i++) hosts[i].innerHTML = igBlockHTML();
+}
+function toggleIgAxis(k){
+  if(!igAxisByKey(k)) return;
+  if(IG_SEL[k]) delete IG_SEL[k]; else IG_SEL[k] = 1;
+  try{ localStorage.setItem(IG_KEY, JSON.stringify(IG_SEL)); }catch(e){}
+  if(ui.tab === 'trend' && $('pane-trend') && !$('pane-trend').hidden) renderTrend();
+  else refreshIgAxis();
+  if(ui.revOpen) renderRevModal();
+}
+function igAxisMaLines(){
+  var list = igSelected(); if(!list.length) return [];
+  var L = ['## 그림 작가 스터디 스타일 축 (선택 ' + list.length + ')', ''];
+  list.forEach(function(a, i){
+    L.push('### ' + (i+1) + '. ' + a.label + ' — ' + a.src);
+    L.push('- KO: ' + a.ko);
+    L.push('- EN: ' + a.en);
+    if(a.palette.length) L.push('- PALETTE: ' + a.palette.join(' '));
+    L.push('');
+  });
+  L.push('```text');
+  L.push(igMainPrompt());
+  L.push('```');
+  L.push('');
+  return L;
+}
+
 function learnedSummary(W){
   var rows = [];
   AXES.forEach(function(ax){
@@ -2198,11 +2335,14 @@ function buildPrompts(W){
   var ptEn = ptAxisEnSuffix();
   var ptLine = ptEn ? ('\nSTYLE AXIS (Pinterest 3 boards — style rules only): ' + ptEn) : '';
   var ptKo = ptSelected().length ? ('\n스타일 축(핀터레스트 3보드): ' + ptSelected().map(function(a){ return a.label + ' — ' + a.ko; }).join(' / ')) : '';
-  var pickle = '[피클 images 도구 — 1:1 정원 배지 1종]\n' + filled + ptLine + '\n' + avoid + doLine + guardLine + '\n' + sig + '\n출력: 1024×1024 PNG → 배지 중심 1:1 크롭 → 720×720 WebP(q84)';
-  var gemini = '[제미나이 — 8종 세트 기획 + 이미지 프롬프트]\nYou are a Korean tourism souvenir pin-badge art director. Create 8 round enamel pin badge concepts covering 8 different regions of Korea (Seoul, Busan, Jeju, Gyeongju, Jeonju, Gangneung, Andong, Suwon) in the style most-liked by the reviewer: ' + (STYLE_LABEL[st] || st) + ' (' + sd.dna + ').\nFor each: Korean landmark, 2 local motifs, palette, and a ready-to-run image prompt using this master:\n' + filled + ptLine + '\n' + avoid + doLine + guardLine + '\n' + sig + '\nOutput: table (지역 | 랜드마크 | 스타일 | 프롬프트) + 1024×1024 PNG, badge centered on #F2F2EF.';
-  var muse = '[뮤즈 — 6종 세트, 워터마크 없음 · 1024×1024]\nCreate 6 round enamel pin badges for Korean regional tourism (제주·부산·강릉·전주·경주·대구). Visual direction: ' + (STYLE_LABEL[st] || st) + ' — ' + sd.dna + '.\n' + filled + ptLine + '\n' + avoid + doLine + guardLine + '\n' + sig + '\nKeep every badge 1:1 circular, badge edge at ~78% of frame, no text on the badge face.';
-  var chatgpt = '[챗GPT — 반박·검수용]\n한국관광 원형 배지 40종 세트를 기획 중이다. 좋아요 1위 스타일은 "' + (STYLE_LABEL[st] || st) + '"이다. 아래 기준으로 (1) 다른 스타일 2종이 더 나은 이유, (2) 랜드마크가 안 읽히는 위험작 3종, (3) 38mm 금속 에나멜 제작 시 선 두께·최소 글자 크기·색 수 제한을 근거와 함께 지적하라.\n기준: ' + filled + ptLine + ptKo + '\n' + sig + (MI.picked.length ? '\n' + MI.promptBlock : '');
-  return { st:st, sd:sd, ups:ups, dns:dns, pickle:pickle, gemini:gemini, muse:muse, chatgpt:chatgpt, neg:avoid, doLine:doLine, guardLine:guardLine, sig:sig, filled:filled, ptLine:ptLine, mi:MI };
+  var igEn = igAxisEnSuffix();
+  var igLine = igEn ? ('\nILLUSTRATOR-STYLE AXIS (그림 작가 스터디 — style rules only): ' + igEn + '\n' + IG_DO + '\n' + IG_AVOID) : '';
+  var igKo = igSelected().length ? ('\n스타일 축(그림 작가 스터디): ' + igSelected().map(function(a){ return a.label + ' — ' + a.ko; }).join(' / ')) : '';
+  var pickle = '[피클 images 도구 — 1:1 정원 배지 1종]\n' + filled + ptLine + igLine + '\n' + avoid + doLine + guardLine + '\n' + sig + '\n출력: 1024×1024 PNG → 배지 중심 1:1 크롭 → 720×720 WebP(q84)';
+  var gemini = '[제미나이 — 8종 세트 기획 + 이미지 프롬프트]\nYou are a Korean tourism souvenir pin-badge art director. Create 8 round enamel pin badge concepts covering 8 different regions of Korea (Seoul, Busan, Jeju, Gyeongju, Jeonju, Gangneung, Andong, Suwon) in the style most-liked by the reviewer: ' + (STYLE_LABEL[st] || st) + ' (' + sd.dna + ').\nFor each: Korean landmark, 2 local motifs, palette, and a ready-to-run image prompt using this master:\n' + filled + ptLine + igLine + '\n' + avoid + doLine + guardLine + '\n' + sig + '\nOutput: table (지역 | 랜드마크 | 스타일 | 프롬프트) + 1024×1024 PNG, badge centered on #F2F2EF.';
+  var muse = '[뮤즈 — 6종 세트, 워터마크 없음 · 1024×1024]\nCreate 6 round enamel pin badges for Korean regional tourism (제주·부산·강릉·전주·경주·대구). Visual direction: ' + (STYLE_LABEL[st] || st) + ' — ' + sd.dna + '.\n' + filled + ptLine + igLine + '\n' + avoid + doLine + guardLine + '\n' + sig + '\nKeep every badge 1:1 circular, badge edge at ~78% of frame, no text on the badge face.';
+  var chatgpt = '[챗GPT — 반박·검수용]\n한국관광 원형 배지 40종 세트를 기획 중이다. 좋아요 1위 스타일은 "' + (STYLE_LABEL[st] || st) + '"이다. 아래 기준으로 (1) 다른 스타일 2종이 더 나은 이유, (2) 랜드마크가 안 읽히는 위험작 3종, (3) 38mm 금속 에나멜 제작 시 선 두께·최소 글자 크기·색 수 제한을 근거와 함께 지적하라.\n기준: ' + filled + ptLine + igLine + ptKo + igKo + '\n' + sig + (MI.picked.length ? '\n' + MI.promptBlock : '');
+  return { st:st, sd:sd, ups:ups, dns:dns, pickle:pickle, gemini:gemini, muse:muse, chatgpt:chatgpt, neg:avoid, doLine:doLine, guardLine:guardLine, sig:sig, filled:filled, ptLine:ptLine, igLine:igLine, mi:MI };
 }
 function barRow(r, cls){
   var pct = Math.max(4, Math.min(100, Math.abs(r.learned) / 0.6 * 100));
@@ -2286,6 +2426,7 @@ function renderTrend(){
     + '<p class="allocheck">지금 좋아요 1위 스타일 <b>' + esc(STYLE_LABEL[P.st] || P.st) + '</b> · 림 메탈 <b>' + esc(P.sd.metal) + '</b> · ' + (c.like ? '좋아요 ' + c.like + '건 반영' : '좋아요 0건 — 시장조사 기본값(레트로 에나멜)') + (P.mi.total ? ' · 방향 안 맞음 ' + P.mi.total + '건 → AVOID ' + P.mi.avoid.length + ' · DO ' + P.mi.dos.length + ' 반영' : '') + '</p>'
     + '<div id="misAuto"></div>'
     + '<div class="pt-host" id="trendPtAxis"></div>'
+    + '<div class="ig-host" id="trendIgAxis"></div>'
     + '<div class="pgroup"><div class="ph"><h4>① 피클 images 도구용 (실제 이 배지 제작에 쓴 마스터)</h4><button type="button" class="btn sm" data-copy="pickle">복사</button></div><pre class="prompt-pre" id="pPickle"></pre></div>'
     + '<div class="pgroup"><div class="ph"><h4>② 제미나이(지과장) — 8종 세트 기획 + 이미지 프롬프트</h4><button type="button" class="btn sm" data-copy="gemini">복사</button></div><pre class="prompt-pre" id="pGemini"></pre></div>'
     + '<div class="pgroup"><div class="ph"><h4>③ 뮤즈(뮤대리) — 6종 세트 · 워터마크 없음</h4><button type="button" class="btn sm" data-copy="muse">복사</button></div><pre class="prompt-pre" id="pMuse"></pre></div>'
@@ -2298,6 +2439,7 @@ function renderTrend(){
     + '</div></div>');
   $('trendBody').innerHTML = h.join('');
   refreshPtAxis();
+  refreshIgAxis();
   $('pPickle').textContent = P.pickle;
   $('pGemini').textContent = P.gemini;
   $('pMuse').textContent = P.muse;
@@ -2314,7 +2456,7 @@ function copyPrompt(part){
   else if(part === 'muse') copyText(P.muse, '뮤즈 프롬프트 복사됨');
   else if(part === 'chatgpt') copyText(P.chatgpt, '챗GPT 프롬프트 복사됨');
   else if(part === 'neg') copyText(P.neg + '\n' + P.sig, '네거티브 리스트 복사됨');
-  else if(part === 'all') copyText('[① 피클 images]\n' + P.pickle + '\n\n[② 제미나이]\n' + P.gemini + '\n\n[③ 뮤즈]\n' + P.muse + '\n\n[④ 챗GPT]\n' + P.chatgpt + '\n\n[⑤ 네거티브]\n' + P.neg + '\n' + P.sig + '\n\n[⑥ 방향 안 맞음 → 프롬프트 자동 개선]\n' + P.mi.promptBlock, '전체 프롬프트 복사됨');
+  else if(part === 'all') copyText('[① 피클 images]\n' + P.pickle + '\n\n[② 제미나이]\n' + P.gemini + '\n\n[③ 뮤즈]\n' + P.muse + '\n\n[④ 챗GPT]\n' + P.chatgpt + '\n\n[⑤ 네거티브]\n' + P.neg + '\n' + P.sig + '\n\n[⑥ 방향 안 맞음 → 프롬프트 자동 개선]\n' + P.mi.promptBlock + (igSelected().length ? '\n\n[⑦ 그림 작가 스터디 스타일 축]\n' + igMainPrompt() : ''), '전체 프롬프트 복사됨');
 }
 function exportFb(){
   var c = evalCounts();
@@ -2369,6 +2511,8 @@ document.addEventListener('click', function(ev){
   var el;
   if((el = t.closest('[data-ptax]'))){ togglePtAxis(el.getAttribute('data-ptax')); return; }
   if(t.closest('[data-ptcopy]')){ copyText(ptMainPrompt(), '스타일 축 프롬프트 복사됨'); return; }
+  if((el = t.closest('[data-igax]'))){ toggleIgAxis(el.getAttribute('data-igax')); return; }
+  if(t.closest('[data-igcopy]')){ copyText(igMainPrompt(), '그림 작가 스터디 스타일 축 프롬프트 복사됨'); return; }
   if((el = t.closest('[data-tab]'))){ setTab(el.getAttribute('data-tab')); return; }
   if((el = t.closest('[data-eval]'))){
     var card = el.closest('.card'); var id = card ? card.getAttribute('data-id') : ui.modalId;

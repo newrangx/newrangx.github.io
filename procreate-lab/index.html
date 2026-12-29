@@ -9,6 +9,127 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
+<style id="v2lab-style">
+/* ── 실습 랩 v2 (2026-12-29) ── */
+.v2lab{padding-top:22px}
+.v2-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin-bottom:14px}
+.v2-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--point-ink);background:var(--point-soft);padding:3px 10px;border-radius:999px}
+.v2-head h2{font-size:24px;font-weight:800;letter-spacing:-.03em;margin:8px 0 4px}
+.v2-head p{font-size:13.5px;color:var(--text-2);line-height:1.55;max-width:780px}
+.v2-head p b{color:var(--text)}
+.v2-tabs{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:2px;flex:0 0 auto}
+.v2-tab{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;font-size:14px;font-weight:800;color:var(--text-2);white-space:nowrap;min-height:40px}
+.v2-tab small{font-size:11px;font-weight:600;color:var(--text-3)}
+.v2-tab.on{background:var(--point);color:#fff}
+.v2-tab.on small{color:rgba(255,255,255,.86)}
+.v2-pane[hidden]{display:none}
+.v2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.v2-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.v2-card.wide{grid-column:1/-1}
+.v2-ct{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v2-ct h3{font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin:0}
+.v2-badge{font-size:11px;font-weight:800;color:var(--point-ink);background:var(--point-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.v2-hint{font-size:12px;color:var(--text-3)}
+.v2-desc{font-size:12.5px;color:var(--text-2);line-height:1.55;margin:0}
+.v2-desc b{color:var(--text)}
+.v2-skip{font-size:12.5px;color:var(--text-3);margin:0 0 10px}
+.v2-skip b{color:var(--text-2)}
+.v2-chips{display:flex;gap:6px;flex-wrap:wrap}
+.v2-chip{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:700;color:var(--text-2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.v2-chip:hover{border-color:var(--point);color:var(--text)}
+.v2-chip.on{background:var(--point-soft);border-color:var(--point);color:var(--point-ink)}
+.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;background:var(--surface-2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--text);white-space:nowrap}
+/* 초급 미니 카드 */
+.v2-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.v2-mini .v2-card{padding:12px}
+.mba{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:9px;overflow:hidden;aspect-ratio:16/10;background:var(--surface-2)}
+.mba img{width:100%;height:100%;object-fit:cover;display:block}
+.mba-one{grid-template-columns:1fr}
+.mba-one img.b{display:none}
+/* Before / After */
+.ba{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111;user-select:none;touch-action:none;cursor:ew-resize;--x:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-after{clip-path:inset(0 0 0 var(--x));filter:brightness(1.12) contrast(1.2) saturate(1.26) sepia(.1) hue-rotate(-6deg)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.28);pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:var(--x);transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:15px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
+.ba-lb{position:absolute;top:10px;font-size:11px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:rgba(10,12,16,.55);color:#fff;pointer-events:none}
+.ba-lb.l{left:10px}.ba-lb.r{right:10px}
+/* 블렌딩 */
+.bl-stage{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#000}
+.bl-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bl-top{position:absolute;inset:0;background:linear-gradient(135deg,#ff8a3d 0%,#ff5c7a 42%,#2e4bff 100%);mix-blend-mode:overlay}
+/* 색보정 */
+.ca-stage{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#000}
+.ca-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.ca-tint{position:absolute;inset:0;background:linear-gradient(135deg,#ff9a4d,#ffd9a0 55%,#ff8a3d);mix-blend-mode:soft-light;opacity:0;pointer-events:none}
+.ca-tint.cool{background:linear-gradient(135deg,#4d8dff,#a0d2ff 55%,#4d6dff)}
+.v2-sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.v2-range{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--text-2);min-width:0}
+.v2-range input[type=range]{flex:1;min-width:0;accent-color:var(--point);height:28px}
+.v2-range b{min-width:40px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text);font-weight:800}
+/* 마스크 */
+.ms-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.ms-stage{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.ms-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:block}
+.ms-side{display:flex;flex-direction:column;gap:9px;min-width:0}
+/* 시크릿 팁 */
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tip{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.tip .n{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--point-ink)}
+.tip h4{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.tip p{margin:0;font-size:12px;color:var(--text-2);line-height:1.55}
+.tip p b{color:var(--text)}
+.tip .sc{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+/* 유튜브 */
+.ytlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.yt{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);min-width:0}
+.yt:hover{border-color:var(--point)}
+.yt .play{width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none;color:#e62117;font-size:12px}
+.yt span{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.yt b{font-size:12.5px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yt small{font-size:11px;color:var(--text-3)}
+.v2-credit{font-size:11.5px;color:var(--text-3);margin:0}
+@media (max-width:1100px){
+  .v2-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .v2-grid{grid-template-columns:1fr}
+  .ms-row{grid-template-columns:1fr}
+  .v2-sliders{grid-template-columns:1fr}
+  .ytlist{grid-template-columns:1fr}
+  .v2-head h2{font-size:21px}
+  .v2-tabs{width:100%;overflow-x:auto}
+  .v2-tab{padding:8px 11px;font-size:13px}
+  .v2-tab small{display:none}
+}
+@media (max-width:560px){
+  .v2-mini{grid-template-columns:1fr}
+  .tips{grid-template-columns:1fr}
+}
+/* 프로크리에이트 실습 전용 */
+html[data-theme="dark"] .v2-tab.on{color:#12131A}
+html[data-theme="dark"] .v2-tab.on small{color:#12131A}
+.pad-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.pad-stage{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#FBFAF7;border:1px solid var(--line)}
+.pad-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:block}
+.pad-side{display:flex;flex-direction:column;gap:9px;min-width:0}
+.pr-swatch{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--c);padding:0;flex:0 0 auto}
+.pr-swatch.on{border-color:var(--point);box-shadow:0 0 0 2px var(--point-soft)}
+.strokes-row{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:10px}
+.strokes-t{font-size:12px;font-weight:800;color:var(--text-2);white-space:nowrap}
+#prStrokes{flex:1;height:66px;min-width:0;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);display:block;width:100%}
+.lock-stage,.gm-stage{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#FBFAF7}
+.lock-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:block}
+.gm-stage svg{display:block;width:100%;height:100%}
+.cd-wrap{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#FBFAF7;touch-action:none}
+#prDrop{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.cd-dot{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.28);cursor:grab;touch-action:none;z-index:3}
+.cd-dot:active{cursor:grabbing}
+@media (max-width:820px){.pad-row{grid-template-columns:1fr}}
+@media print{.v2lab{display:none}}
+</style>
+
 </head>
 <body>
 
@@ -39,6 +160,221 @@
 <nav class="stages" aria-label="4단계 커리큘럼">
   <div class="stages-in" id="stageTabs"></div>
 </nav>
+
+<section class="wrap v2lab" id="v2lab" aria-label="직접 해보는 실습 랩 v2">
+  <div class="v2-head">
+    <div>
+      <span class="v2-kicker">실습 랩 v2 · 직접 만져보는</span>
+      <h2>프로그램 켜기 전에, 손으로 먼저 익히는 프로크리에이트</h2>
+      <p>이미 프로크리에이트를 켜서 작업한다면 <b>초급은 건너뛰고 중급 · 실무 시크릿 팁</b>부터. 브러시·알파 잠금·클리핑 마스크·ColorDrop을 여기서 먼저 해 보고, 아래 4단계 커리큘럼에서 복습합니다.</p>
+    </div>
+    <div class="v2-tabs" role="tablist" aria-label="난이도">
+      <button type="button" role="tab" class="v2-tab" data-v2tab="basic" aria-selected="false">초급 <small>빠른 복습</small></button>
+      <button type="button" role="tab" class="v2-tab on" data-v2tab="mid" aria-selected="true">중급 <small>실습 4종</small></button>
+      <button type="button" role="tab" class="v2-tab" data-v2tab="secret" aria-selected="false">실무 시크릿 팁 <small>12</small></button>
+    </div>
+  </div>
+
+  <!-- 초급 -->
+  <div class="v2-pane" data-v2pane="basic" hidden>
+    <p class="v2-skip">이미 아시는 내용이면 <b>중급</b> 탭부터 보세요. 완성 그림 예시 4종(직접 그린 벡터·그라디언트)을 함께 둡니다.</p>
+    <div class="v2-mini">
+      <article class="v2-card">
+        <div class="sample-svg" role="img" aria-label="선셋 언덕 그림 예시">
+          <svg viewBox="0 0 200 130">
+            <defs><linearGradient id="prS1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F2B5C"/><stop offset=".55" stop-color="#E76F51"/><stop offset="1" stop-color="#F6C67B"/></linearGradient></defs>
+            <rect width="200" height="130" fill="url(#prS1)"/>
+            <circle cx="78" cy="76" r="24" fill="#FFF1C9"/>
+            <path d="M0 108 Q50 78 100 100 T200 96 V130 H0Z" fill="#3B2440"/>
+            <path d="M0 120 Q60 100 120 116 T200 112 V130 H0Z" fill="#22152A"/>
+          </svg>
+        </div>
+        <div class="v2-ct"><h3>캔버스 · 제스처</h3></div>
+        <p class="v2-desc">두 손가락 탭 = 실행취소 · 두 손가락 오른쪽 스와이프 = 알파 잠금 · 세 손가락 아래 = 복사/붙여넣기.</p>
+      </article>
+      <article class="v2-card">
+        <div class="sample-svg" role="img" aria-label="밤하늘 그림 예시">
+          <svg viewBox="0 0 200 130">
+            <defs><linearGradient id="prS2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1230"/><stop offset="1" stop-color="#27437A"/></linearGradient></defs>
+            <rect width="200" height="130" fill="url(#prS2)"/>
+            <circle cx="150" cy="34" r="15" fill="#F2F0D8"/>
+            <circle cx="40" cy="24" r="1.8" fill="#fff"/><circle cx="70" cy="42" r="1.4" fill="#fff"/><circle cx="104" cy="20" r="1.6" fill="#fff"/><circle cx="120" cy="56" r="1.2" fill="#fff"/><circle cx="22" cy="58" r="1.3" fill="#fff"/>
+            <path d="M0 118 L50 66 L86 104 L122 74 L200 120 V130 H0Z" fill="#0A0F22"/>
+          </svg>
+        </div>
+        <div class="v2-ct"><h3>레이어 기본</h3></div>
+        <p class="v2-desc">선화 · 밑색 · 그림자 · 하이라이트를 <b>레이어로 따로</b>. 레이어 = 겹쳐 놓는 투명 종이.</p>
+      </article>
+      <article class="v2-card">
+        <div class="sample-svg" role="img" aria-label="바다 일출 그림 예시">
+          <svg viewBox="0 0 200 130">
+            <defs><linearGradient id="prS3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BEE6EA"/><stop offset=".55" stop-color="#F7D9A8"/><stop offset=".56" stop-color="#3B8FAE"/><stop offset="1" stop-color="#1D4F73"/></linearGradient></defs>
+            <rect width="200" height="130" fill="url(#prS3)"/>
+            <circle cx="140" cy="52" r="18" fill="#FFD27D"/>
+            <path d="M20 84h40M60 94h56M34 106h72M110 112h54" stroke="#D6F0F5" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="v2-ct"><h3>브러시 고르기</h3></div>
+        <p class="v2-desc">스케치 = 연필·6B · 채색 = 수채/과슈 · 밑색 = 플랫 브러시. <b>한 그림에 3개면 충분</b>합니다.</p>
+      </article>
+      <article class="v2-card">
+        <div class="sample-svg" role="img" aria-label="수채 숲 그림 예시">
+          <svg viewBox="0 0 200 130">
+            <defs><linearGradient id="prS4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF2D8"/><stop offset="1" stop-color="#9CBE7A"/></linearGradient></defs>
+            <rect width="200" height="130" fill="url(#prS4)"/>
+            <rect x="34" y="34" width="8" height="80" rx="4" fill="#4E6B3A"/>
+            <rect x="86" y="22" width="10" height="92" rx="5" fill="#3C5730"/>
+            <rect x="146" y="40" width="8" height="74" rx="4" fill="#4E6B3A"/>
+            <circle cx="38" cy="34" r="26" fill="#6E9A53" opacity=".85"/>
+            <circle cx="94" cy="24" r="30" fill="#4F7C3E" opacity=".9"/>
+            <circle cx="150" cy="40" r="24" fill="#7CA85E" opacity=".85"/>
+            <rect x="0" y="112" width="200" height="18" fill="#5D7E44"/>
+          </svg>
+        </div>
+        <div class="v2-ct"><h3>내보내기</h3></div>
+        <p class="v2-desc">공유 → JPEG(사진) · PNG(투명) · PSD. 원본은 <b>Procreate 파일</b>로 따로 저장해 두세요.</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- 중급 -->
+  <div class="v2-pane" data-v2pane="mid">
+    <div class="v2-grid">
+
+      <!-- 1. 캔버스 드로잉 미니 패드 -->
+      <article class="v2-card wide">
+        <div class="v2-ct"><span class="v2-badge">실습 1</span><h3>실제 캔버스 드로잉 미니 패드</h3><span class="v2-hint">마우스·터치로 그려 보세요 — 굵기 · 불투명도 · 질감(브러시)</span></div>
+        <div class="pad-row">
+          <div class="pad-stage">
+            <canvas id="prPad" aria-label="드로잉 미니 패드 캔버스"></canvas>
+          </div>
+          <div class="pad-side">
+            <div class="v2-chips" role="group" aria-label="브러시 종류">
+              <button type="button" class="v2-chip on" data-brush="pen">펜</button>
+              <button type="button" class="v2-chip" data-brush="pencil">연필 (질감)</button>
+              <button type="button" class="v2-chip" data-brush="marker">마커 (소프트)</button>
+            </div>
+            <label class="v2-range">굵기 <input type="range" min="2" max="56" value="14" id="prSize"><b id="prSizeOut">14</b></label>
+            <label class="v2-range">불투명도 <input type="range" min="10" max="100" value="100" id="prOpa"><b id="prOpaOut">100</b></label>
+            <div class="v2-chips" id="prColors" role="group" aria-label="색상">
+              <button type="button" class="pr-swatch on" data-col="#1C2330" style="--c:#1C2330" aria-label="먹색"></button>
+              <button type="button" class="pr-swatch" data-col="#E4572E" style="--c:#E4572E" aria-label="주홍"></button>
+              <button type="button" class="pr-swatch" data-col="#F2C14E" style="--c:#F2C14E" aria-label="노랑"></button>
+              <button type="button" class="pr-swatch" data-col="#2E86AB" style="--c:#2E86AB" aria-label="파랑"></button>
+              <button type="button" class="pr-swatch" data-col="#5B8C5A" style="--c:#5B8C5A" aria-label="초록"></button>
+              <button type="button" class="pr-swatch" data-col="#FFFFFF" style="--c:#FFFFFF" aria-label="흰색"></button>
+            </div>
+            <div class="v2-chips"><button type="button" class="v2-chip" id="prClear">캔버스 지우기</button></div>
+            <p class="v2-desc"><b>불투명도 100% + 굵기 하나</b>로 스케치 → 불투명도를 40%로 낮춰 어두운 색으로 명암. 브러시는 3개면 충분합니다.</p>
+          </div>
+        </div>
+        <div class="strokes-row">
+          <span class="strokes-t">브러시별 스트로크 샘플</span>
+          <canvas id="prStrokes" aria-label="브러시별 스트로크 샘플"></canvas>
+        </div>
+      </article>
+
+      <!-- 2. 알파 잠금 / 클리핑 마스크 -->
+      <article class="v2-card">
+        <div class="v2-ct"><span class="v2-badge">실습 2</span><h3>알파 잠금 · 클리핑 마스크 실시간 비교</h3></div>
+        <div class="lock-stage">
+          <canvas id="prLock" aria-label="알파 잠금·클리핑 마스크 실습 캔버스"></canvas>
+        </div>
+        <div class="v2-chips" role="group" aria-label="보호 모드">
+          <button type="button" class="v2-chip" data-lock="none">제한 없음</button>
+          <button type="button" class="v2-chip on" data-lock="alpha">알파 잠금 ON</button>
+          <button type="button" class="v2-chip" data-lock="clip">클리핑 마스크 ON</button>
+        </div>
+        <p class="v2-desc" id="prLockDesc"><b>알파 잠금</b>은 지금 레이어에 이미 있는 픽셀 안에서만 칠해집니다. 모양 밖으로 나가는 획이 잘리고, 실행 취소 외에는 되돌리기 어렵습니다.</p>
+        <div class="v2-chips"><button type="button" class="v2-chip" id="prLockClear">획 지우기</button></div>
+      </article>
+
+      <!-- 3. ColorDrop -->
+      <article class="v2-card">
+        <div class="v2-ct"><span class="v2-badge">실습 3</span><h3>ColorDrop 시뮬레이터 — 임계값과 닫힌 선</h3></div>
+        <div class="cd-wrap">
+          <canvas id="prDrop" aria-label="ColorDrop 실습 캔버스"></canvas>
+          <div class="cd-dot" id="cdDot" style="--c:#E4572E" title="색을 캔버스로 끌어다 놓으세요"></div>
+        </div>
+        <label class="v2-range">임계값 <input type="range" min="0" max="100" value="55" id="prThr"><b id="prThrOut">55</b></label>
+        <div class="v2-chips" id="cdColors" role="group" aria-label="ColorDrop 색">
+          <button type="button" class="pr-swatch on" data-col="#E4572E" style="--c:#E4572E" aria-label="주홍"></button>
+          <button type="button" class="pr-swatch" data-col="#F2C14E" style="--c:#F2C14E" aria-label="노랑"></button>
+          <button type="button" class="pr-swatch" data-col="#2E86AB" style="--c:#2E86AB" aria-label="파랑"></button>
+          <button type="button" class="pr-swatch" data-col="#5B8C5A" style="--c:#5B8C5A" aria-label="초록"></button>
+          <button type="button" class="pr-swatch" data-col="#8E6BBF" style="--c:#8E6BBF" aria-label="보라"></button>
+        </div>
+        <p class="v2-desc"><b>색 원을 캔버스로 끌어 놓거나, 안을 클릭</b>해 보세요. 임계값이 낮으면 선 옆에 흰 테두리가 남고, 높이면 선까지 깔끔하게 찹니다. <b>오른쪽 위 꽃잎은 일부러 선을 열어 두었습니다</b> — 닫히지 않은 선은 색이 밖으로 쏟아집니다.</p>
+        <div class="v2-chips"><button type="button" class="v2-chip" id="prDropReset">선화 초기화</button></div>
+      </article>
+
+      <!-- 4. 그라디언트 맵 -->
+      <article class="v2-card">
+        <div class="v2-ct"><span class="v2-badge">실습 4</span><h3>그라디언트 맵 — 명암을 팔레트로 바꾸기</h3></div>
+        <div class="gm-stage">
+          <svg viewBox="0 0 420 220" role="img" aria-label="그라디언트 맵 실습 장면">
+            <defs>
+              <linearGradient id="gmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0B0B"/><stop offset="1" stop-color="#9A9A9A"/></linearGradient>
+            </defs>
+            <rect width="420" height="220" fill="url(#gmSky)"/>
+            <circle cx="300" cy="70" r="34" fill="#F2F2F2"/>
+            <path d="M0 190 L80 110 L150 170 L220 120 L330 200 L420 160 L420 220 L0 220 Z" fill="#303030"/>
+            <path d="M0 208 L70 168 L140 204 L230 174 L340 210 L420 190 L420 220 L0 220 Z" fill="#121212"/>
+            <g fill="#D8D8D8"><circle cx="60" cy="40" r="2.4"/><circle cx="130" cy="28" r="1.8"/><circle cx="190" cy="52" r="2"/><circle cx="244" cy="30" r="1.6"/></g>
+          </svg>
+        </div>
+        <div class="v2-chips" role="group" aria-label="그라디언트 맵 팔레트">
+          <button type="button" class="v2-chip on" data-gm="sunset">선셋</button>
+          <button type="button" class="v2-chip" data-gm="ocean">오션</button>
+          <button type="button" class="v2-chip" data-gm="sepia">세피아</button>
+          <button type="button" class="v2-chip" data-gm="mint">민트</button>
+        </div>
+        <p class="v2-desc">조정(마술봉) → <b>그라디언트 맵</b> → 레이어. 회색 명암을 색으로 바꿔 <b>한 장의 그림 팔레트를 통일</b>합니다.</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- 실무 시크릿 팁 -->
+  <div class="v2-pane" data-v2pane="secret" hidden>
+    <div class="v2-grid">
+      <article class="v2-card wide">
+        <div class="v2-ct"><span class="v2-badge">실무 시크릿 12</span><h3>프로크리에이트에서 시간을 줄여 주는 숨은 기능</h3></div>
+        <div class="tips">
+          <div class="tip"><span class="n">01</span><h4>ColorDrop 임계값</h4><p>색을 끌어다 놓고 <b>손가락을 떼지 않고 좌우로 밀면</b> 임계값이 올라갑니다. 흰 테두리가 사라질 만큼만.</p><span class="sc"><span class="kbd">드래그 유지</span></span></div>
+          <div class="tip"><span class="n">02</span><h4>Reference 레이어</h4><p>선화 레이어를 <b>Reference</b>로 켜면 다른 레이어에 ColorDrop해도 선 안쪽에만 채워집니다. 다 칠한 뒤 꼭 끄기.</p><span class="sc"><span class="kbd">레이어 → Reference</span></span></div>
+          <div class="tip"><span class="n">03</span><h4>알파 잠금(Alpha Lock)</h4><p>레이어를 두 손가락으로 <b>오른쪽 스와이프</b>. 기존 픽셀 안에서만 칠해집니다. 빠른 색 변경·명암에 최고.</p><span class="sc"><span class="kbd">2손가락 →</span></span></div>
+          <div class="tip"><span class="n">04</span><h4>클리핑 마스크</h4><p>위 레이어 탭 → 클리핑 마스크. 아래 모양 안에만 보이고 <b>나중에 숨기기·이동·블렌드</b>가 됩니다.</p><span class="sc"><span class="kbd">Clipping Mask</span></span></div>
+          <div class="tip"><span class="n">05</span><h4>레이어 마스크</h4><p>레이어 탭 → 마스크. <b>검정으로 칠하면 숨김</b>, 흰색으로 되돌림 — 지우개와 달리 복원됩니다.</p><span class="sc"><span class="kbd">Mask</span></span></div>
+          <div class="tip"><span class="n">06</span><h4>퀵셰이프</h4><p>선을 그리다 펜을 <b>멈추면</b> 원·사각·삼각으로 스냅. 한 손가락으로 화면을 누른 채 놓으면 정원/정사각.</p><span class="sc"><span class="kbd">펜 멈춤</span></span></div>
+          <div class="tip"><span class="n">07</span><h4>그라디언트 맵</h4><p>조정 → 그라디언트 맵 → 레이어. 명암을 색으로 매핑해 <b>팔레트를 통일</b>하거나 분위기를 바꿉니다.</p><span class="sc"><span class="kbd">Gradient Map</span></span></div>
+          <div class="tip"><span class="n">08</span><h4>가우시안 블러 그라디언트</h4><p>두 색을 레이어로 나눠 칠하고 <b>가우시안 블러 → 레이어</b>로 부드러운 그라디언트. 병합하면 배경 완성.</p><span class="sc"><span class="kbd">Gaussian Blur</span></span></div>
+          <div class="tip"><span class="n">09</span><h4>브러시 스튜디오</h4><p>브러시 라이브러리 → <b>+</b>로 복제 후 Stream·Jitter·Taper 조절. 나만의 브러시 세트 저장.</p><span class="sc"><span class="kbd">Brush Studio</span></span></div>
+          <div class="tip"><span class="n">10</span><h4>제스처 3종</h4><p>두 손가락 탭 = 실행취소 · <b>세 손가락 아래로</b> = 복사/붙여넣기 메뉴 · 네 손가락 탭 = 전체 화면.</p><span class="sc"><span class="kbd">2·3·4손가락</span></span></div>
+          <div class="tip"><span class="n">11</span><h4>대칭 · 애니메이션 어시스트</h4><p>작업실의 <b>대칭</b>으로 좌우/방사형 패턴. 애니메이션 어시스트는 <b>이전 프레임</b>을 반투명으로 보여 줍니다.</p><span class="sc"><span class="kbd">Drawing Assist</span></span></div>
+          <div class="tip"><span class="n">12</span><h4>레퍼런스 창</h4><p>사진을 <b>Reference Window</b>로 띄워 놓고 그리기. 색 추출도 창에서 바로.</p><span class="sc"><span class="kbd">Reference Window</span></span></div>
+        </div>
+      </article>
+
+      <article class="v2-card wide">
+        <div class="v2-ct"><span class="v2-badge">유튜브 검증</span><h3>실제 열리는 튜토리얼 — 2026-12-29 oEmbed 존재 확인</h3></div>
+        <div class="ytlist">
+          <a class="yt" href="https://www.youtube.com/watch?v=Vn8bj0YpZg4" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Procreate Beginners Series: Part One | The Fundamentals</b><small>Procreate 공식 · 16분</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=e5F7em-hGwc" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Procreate Beginners Series: Part Two | Painting Tools</b><small>Procreate 공식 · 18분</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=kMDaTsRkhFg" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Wait... Are you still coloring like this in Procreate? (Reference Layer)</b><small>Genevieve's Design Studio · 2:37</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=RN27Hy_KH6c" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Clipping Masks vs Alpha Lock in Procreate — What's the DIFFERENCE?!</b><small>Peggy Dean</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=S7ARZLFNoqc" target="_blank" rel="noopener"><span class="play">▶</span><span><b>How to Use Alpha Lock, Clipping Mask &amp; Layer Mask in Procreate</b><small>Ghost Paper</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=4X-rJNvLwkg" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Procreate Tips #6: Color Drop Threshold!</b><small>Let's Draw with BeeJayDeL · 0:31</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=7j33F3R_Sdc" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Procreate and Gradients - Maps, Overlays, and Masks</b><small>Liz Ness · 7:11</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=4HlFHUWf7XA" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Your First Procreate Drawing – Easy &amp; Fun Beginner Tutorial</b><small>Art with Flo · 44:12</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=9YuqNLz5AUs" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Procreate for Beginners: The Ultimate Introduction</b><small>Bardot Brush · 35분</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=KQAEBK2t6Ac" target="_blank" rel="noopener"><span class="play">▶</span><span><b>프로크리에이트 기초 강좌 1편 (한국어)</b><small>ENSEE 엔시 · 57분</small></span></a>
+        </div>
+        <p class="v2-credit">실습 캔버스와 완성 예시는 모두 이 페이지에서 HTML5 Canvas·SVG로 직접 렌더링했습니다(외부 이미지 0 · AI 일러스트 0). 튜토리얼 링크는 2026-12-29 oEmbed로 존재를 확인했습니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 
 <main class="wrap">
 
@@ -118,5 +454,422 @@
 <script src="dsync.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
+<script id="v2lab-script">
+(function(){
+  'use strict';
+  var root = document.getElementById('v2lab');
+  if (!root) return;
+
+  /* ── 난이도 탭 ── */
+  var tabs = root.querySelectorAll('[data-v2tab]');
+  var panes = root.querySelectorAll('[data-v2pane]');
+  function showTab(name){
+    for (var i = 0; i < tabs.length; i++){
+      var on = tabs[i].getAttribute('data-v2tab') === name;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    for (var j = 0; j < panes.length; j++){
+      panes[j].hidden = panes[j].getAttribute('data-v2pane') !== name;
+    }
+    try { localStorage.setItem('procreate_lab_v2_tab', name); } catch(e){}
+    if (name === 'mid') { requestAnimationFrame(function(){ resizeAll(); }); }
+  }
+  for (var t = 0; t < tabs.length; t++){
+    tabs[t].addEventListener('click', function(){ showTab(this.getAttribute('data-v2tab')); });
+  }
+  try {
+    var savedTab = localStorage.getItem('procreate_lab_v2_tab');
+    if (savedTab === 'basic' || savedTab === 'mid' || savedTab === 'secret') showTab(savedTab);
+  } catch(e){}
+
+  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  function fitCanvas(cv){
+    var r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    var w = Math.round(r.width * DPR), h = Math.round(r.height * DPR);
+    if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; return true; }
+    return false;
+  }
+
+  /* ═══════ 실습 1. 드로잉 미니 패드 ═══════ */
+  var pad = document.getElementById('prPad');
+  var padCtx = pad ? pad.getContext('2d') : null;
+  var brush = 'pen', brushSize = 14, brushOpa = 1, brushColor = '#1C2330';
+  var padDrawing = false, padLast = null;
+  var prSize = document.getElementById('prSize'), prSizeOut = document.getElementById('prSizeOut');
+  var prOpa = document.getElementById('prOpa'), prOpaOut = document.getElementById('prOpaOut');
+
+  function padFillBg(){
+    if (!padCtx) return;
+    padCtx.save();
+    padCtx.globalCompositeOperation = 'source-over';
+    padCtx.fillStyle = '#FBFAF7';
+    padCtx.fillRect(0, 0, pad.width, pad.height);
+    padCtx.restore();
+  }
+  function padStamp(x, y){
+    var r = Math.max(0.8, brushSize / 2 * DPR);
+    var c = padCtx;
+    c.save();
+    c.fillStyle = brushColor;
+    if (brush === 'pen'){
+      c.globalAlpha = brushOpa;
+      c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    } else if (brush === 'pencil'){
+      for (var i = 0; i < 8; i++){
+        c.globalAlpha = brushOpa * 0.26;
+        var ox = (Math.random() - 0.5) * r * 1.25, oy = (Math.random() - 0.5) * r * 1.25;
+        c.beginPath(); c.arc(x + ox, y + oy, Math.max(0.7 * DPR, r * 0.32), 0, Math.PI * 2); c.fill();
+      }
+    } else {
+      for (var k = 0; k < 3; k++){
+        c.globalAlpha = brushOpa * 0.2;
+        c.beginPath(); c.arc(x, y, r * (1 + k * 0.45), 0, Math.PI * 2); c.fill();
+      }
+    }
+    c.restore();
+  }
+  function padPt(e){
+    var r = pad.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width * pad.width, y: (e.clientY - r.top) / r.height * pad.height };
+  }
+  function padLine(a, b){
+    var dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy);
+    var step = Math.max(1.5 * DPR, brushSize / 2 * DPR * 0.4);
+    if (d <= 0){ padStamp(b.x, b.y); return; }
+    for (var s = 0; s < d; s += step) padStamp(a.x + dx * s / d, a.y + dy * s / d);
+    padStamp(b.x, b.y);
+  }
+  if (pad){
+    pad.addEventListener('pointerdown', function(e){
+      padDrawing = true; try { pad.setPointerCapture(e.pointerId); } catch(err){}
+      padLast = padPt(e); padStamp(padLast.x, padLast.y); e.preventDefault();
+    });
+    pad.addEventListener('pointermove', function(e){
+      if (!padDrawing) return;
+      var p = padPt(e); padLine(padLast, p); padLast = p;
+    });
+    function padEnd(){ padDrawing = false; }
+    pad.addEventListener('pointerup', padEnd);
+    pad.addEventListener('pointercancel', padEnd);
+  }
+  var bBtns = root.querySelectorAll('[data-brush]');
+  for (var b = 0; b < bBtns.length; b++){
+    bBtns[b].addEventListener('click', function(){
+      brush = this.getAttribute('data-brush');
+      for (var q = 0; q < bBtns.length; q++) bBtns[q].classList.toggle('on', bBtns[q] === this);
+    });
+  }
+  if (prSize) prSize.addEventListener('input', function(){ brushSize = +prSize.value; if (prSizeOut) prSizeOut.textContent = prSize.value; });
+  if (prOpa) prOpa.addEventListener('input', function(){ brushOpa = +prOpa.value / 100; if (prOpaOut) prOpaOut.textContent = prOpa.value; });
+  var padCols = document.querySelectorAll('#prColors .pr-swatch');
+  for (var pc = 0; pc < padCols.length; pc++){
+    padCols[pc].addEventListener('click', function(){
+      brushColor = this.getAttribute('data-col');
+      for (var q = 0; q < padCols.length; q++) padCols[q].classList.toggle('on', padCols[q] === this);
+    });
+  }
+  var prClear = document.getElementById('prClear');
+  if (prClear) prClear.addEventListener('click', padFillBg);
+
+  /* 브러시별 스트로크 샘플 */
+  function drawStrokes(){
+    var cv = document.getElementById('prStrokes'); if (!cv) return;
+    var r = cv.getBoundingClientRect(); if (!r.width) return;
+    var w = Math.round(r.width * DPR), h = Math.round(r.height * DPR);
+    cv.width = w; cv.height = h;
+    var c = cv.getContext('2d');
+    c.clearRect(0, 0, w, h);
+    var names = ['펜', '연필', '마커'];
+    var kinds = ['pen', 'pencil', 'marker'];
+    var seg = w / 3;
+    for (var i = 0; i < 3; i++){
+      var x0 = seg * i + seg * 0.08, x1 = seg * (i + 1) - seg * 0.08;
+      var y0 = h * 0.66;
+      c.save();
+      c.fillStyle = '#1C2330';
+      c.globalAlpha = 1;
+      c.font = '700 ' + Math.round(11 * DPR) + 'px Pretendard, sans-serif';
+      c.fillText(names[i], x0, h * 0.24);
+      c.restore();
+      for (var s = 0; s <= 60; s++){
+        var tt = s / 60, x = x0 + (x1 - x0) * tt;
+        var y = y0 - Math.sin(tt * Math.PI) * h * 0.24;
+        var rad = (i === 0 ? 2.2 : i === 1 ? 2.6 : 3.4) * DPR;
+        c.save(); c.fillStyle = '#1C2330';
+        if (kinds[i] === 'pen'){ c.globalAlpha = 0.95; c.beginPath(); c.arc(x, y, rad, 0, Math.PI * 2); c.fill(); }
+        else if (kinds[i] === 'pencil'){ for (var k = 0; k < 5; k++){ c.globalAlpha = 0.24; c.beginPath(); c.arc(x + (Math.random() - 0.5) * rad * 2, y + (Math.random() - 0.5) * rad * 2, rad * 0.4, 0, Math.PI * 2); c.fill(); } }
+        else { for (var m = 0; m < 3; m++){ c.globalAlpha = 0.16; c.beginPath(); c.arc(x, y, rad * (1 + m * 0.4), 0, Math.PI * 2); c.fill(); } }
+        c.restore();
+      }
+    }
+  }
+
+  /* ═══════ 실습 2. 알파 잠금 · 클리핑 마스크 ═══════ */
+  var lockCv = document.getElementById('prLock');
+  var lockMode = 'alpha';
+  var lockW = 0, lockH = 0;
+  var baseCv = document.createElement('canvas'), bctx = baseCv.getContext('2d');
+  var strokeCv = document.createElement('canvas'), sctx = strokeCv.getContext('2d');
+  var tmpCv = document.createElement('canvas'), tctx = tmpCv.getContext('2d');
+  var lockDesc = document.getElementById('prLockDesc');
+  var LOCK_TEXT = {
+    none: '<b>제한 없음</b> — 획이 모양 밖으로도 그대로 나갑니다.',
+    alpha: '<b>알파 잠금</b> — 지금 레이어에 이미 있는 픽셀 안에서만 칠해집니다. 모양 밖으로 나가는 획이 잘리고, 실행 취소 외에는 되돌리기 어렵습니다.',
+    clip: '<b>클리핑 마스크</b> — 획은 위 새 레이어에 칠하지만 아래 모양 안에서만 보입니다. 나중에 숨기기·이동·블렌드 변경이 자유롭습니다.'
+  };
+  function lockDrawBase(){
+    bctx.clearRect(0, 0, lockW, lockH);
+    var w = lockW, h = lockH;
+    // 부드러운 꽃잎/잎 모양 실루엣
+    bctx.save();
+    var g = bctx.createLinearGradient(w * 0.2, h * 0.15, w * 0.82, h * 0.85);
+    g.addColorStop(0, '#F2C14E'); g.addColorStop(0.55, '#E4572E'); g.addColorStop(1, '#B23A48');
+    bctx.fillStyle = g;
+    var cx = w * 0.5, cy = h * 0.5, rx = w * 0.19, ry = h * 0.3;
+    bctx.beginPath();
+    bctx.moveTo(cx, cy - ry);
+    bctx.bezierCurveTo(cx + rx * 1.35, cy - ry * 0.6, cx + rx * 1.35, cy + ry * 0.6, cx, cy + ry);
+    bctx.bezierCurveTo(cx - rx * 1.35, cy + ry * 0.6, cx - rx * 1.35, cy - ry * 0.6, cx, cy - ry);
+    bctx.fill();
+    bctx.restore();
+  }
+  function lockRender(){
+    if (!lockCv || !lockW) return;
+    var c = lockCv.getContext('2d');
+    c.clearRect(0, 0, lockW, lockH);
+    // 배경 종이
+    c.fillStyle = '#FBFAF7'; c.fillRect(0, 0, lockW, lockH);
+    // 안내 가이드(모양 위치)
+    c.save(); c.globalAlpha = 0.9; c.drawImage(baseCv, 0, 0); c.restore();
+    if (lockMode === 'none'){
+      c.drawImage(strokeCv, 0, 0);
+    } else {
+      tctx.clearRect(0, 0, lockW, lockH);
+      tctx.save();
+      tctx.drawImage(strokeCv, 0, 0);
+      tctx.globalCompositeOperation = 'destination-in';
+      tctx.drawImage(baseCv, 0, 0);
+      tctx.restore();
+      c.drawImage(tmpCv, 0, 0);
+    }
+  }
+  function lockResize(){
+    if (!lockCv) return;
+    var changed = fitCanvas(lockCv);
+    if (!lockCv.width || !lockCv.height) return;
+    lockW = lockCv.width; lockH = lockCv.height;
+    baseCv.width = lockW; baseCv.height = lockH;
+    strokeCv.width = lockW; strokeCv.height = lockH;
+    tmpCv.width = lockW; tmpCv.height = lockH;
+    lockDrawBase();
+    lockRender();
+  }
+  var lockDrawing = false, lockLast = null;
+  function lockPt(e){
+    var r = lockCv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width * lockW, y: (e.clientY - r.top) / r.height * lockH };
+  }
+  function lockStroke(a, b){
+    sctx.save();
+    sctx.globalCompositeOperation = 'source-over';
+    sctx.strokeStyle = '#2E86AB';
+    sctx.globalAlpha = 0.92;
+    sctx.lineWidth = 16 * DPR;
+    sctx.lineCap = 'round';
+    sctx.lineJoin = 'round';
+    sctx.beginPath(); sctx.moveTo(a.x, a.y); sctx.lineTo(b.x, b.y); sctx.stroke();
+    sctx.restore();
+  }
+  if (lockCv){
+    lockCv.addEventListener('pointerdown', function(e){
+      lockDrawing = true; try { lockCv.setPointerCapture(e.pointerId); } catch(err){}
+      lockLast = lockPt(e); lockStroke(lockLast, lockLast); lockRender(); e.preventDefault();
+    });
+    lockCv.addEventListener('pointermove', function(e){
+      if (!lockDrawing) return;
+      var p = lockPt(e); lockStroke(lockLast, p); lockLast = p; lockRender();
+    });
+    function lockEnd(){ lockDrawing = false; }
+    lockCv.addEventListener('pointerup', lockEnd);
+    lockCv.addEventListener('pointercancel', lockEnd);
+  }
+  var lockBtns = root.querySelectorAll('[data-lock]');
+  for (var lb = 0; lb < lockBtns.length; lb++){
+    lockBtns[lb].addEventListener('click', function(){
+      lockMode = this.getAttribute('data-lock');
+      for (var q = 0; q < lockBtns.length; q++) lockBtns[q].classList.toggle('on', lockBtns[q] === this);
+      if (lockDesc) lockDesc.innerHTML = LOCK_TEXT[lockMode] || '';
+      lockRender();
+    });
+  }
+  var prLockClear = document.getElementById('prLockClear');
+  if (prLockClear) prLockClear.addEventListener('click', function(){ if (sctx) sctx.clearRect(0, 0, lockW, lockH); lockRender(); });
+
+  /* ═══════ 실습 3. ColorDrop 시뮬레이터 ═══════ */
+  var dropCv = document.getElementById('prDrop');
+  var dropBg = '#FBFAF7', dropLine = '#2A2A2E';
+  var dropColor = '#E4572E';
+  var dropW = 0, dropH = 0;
+  function dropDrawLineArt(){
+    if (!dropCv) return;
+    var changed = fitCanvas(dropCv);
+    dropW = dropCv.width; dropH = dropCv.height;
+    var c = dropCv.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = dropBg; c.fillRect(0, 0, dropW, dropH);
+    // 꽃: 중앙 원 + 꽃잎 5장 (한 장은 일부러 선을 열어 둠)
+    var cx = dropW * 0.5, cy = dropH * 0.52;
+    var R = Math.min(dropW, dropH) * 0.085;
+    var pr = R * 1.55, dist = R * 2.5;
+    c.save();
+    c.strokeStyle = dropLine;
+    c.lineWidth = Math.max(2.5, 3.4 * DPR);
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    for (var i = 0; i < 5; i++){
+      var ang = (-90 + i * 72) * Math.PI / 180;
+      var px = cx + Math.cos(ang) * dist, py = cy + Math.sin(ang) * dist;
+      c.beginPath();
+      if (i === 1){
+        // 두 번째 꽃잎: 오른쪽 위 — 선에 작은 틈 (ColorDrop 쏟아짐 데모)
+        c.arc(px, py, pr, ang + 0.35, ang + Math.PI * 2 - 0.35);
+      } else {
+        c.arc(px, py, pr, 0, Math.PI * 2);
+      }
+      c.stroke();
+    }
+    c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+    // 줄기와 잎
+    c.beginPath();
+    c.moveTo(cx, cy + R);
+    c.quadraticCurveTo(cx - dropW * 0.02, cy + dropH * 0.26, cx + dropW * 0.03, dropH * 0.95);
+    c.stroke();
+    c.restore();
+  }
+  function floodFill(px, py){
+    if (!dropCv || !dropW) return;
+    px = Math.max(0, Math.min(dropW - 1, Math.round(px)));
+    py = Math.max(0, Math.min(dropH - 1, Math.round(py)));
+    var c = dropCv.getContext('2d');
+    var img = c.getImageData(0, 0, dropW, dropH);
+    var d = img.data;
+    var idx = (py * dropW + px) * 4;
+    var sr = d[idx], sg = d[idx + 1], sb = d[idx + 2];
+    // 선 위(어두운 픽셀)는 채우지 않음
+    if (sr * 0.299 + sg * 0.587 + sb * 0.114 < 95) return;
+    var col = dropColor;
+    var nr = parseInt(col.slice(1, 3), 16), ng = parseInt(col.slice(3, 5), 16), nb = parseInt(col.slice(5, 7), 16);
+    var thrEl = document.getElementById('prThr');
+    var tv = thrEl ? +thrEl.value : 55;
+    var tol = 10 + tv * 1.2;
+    var visited = new Uint8Array(dropW * dropH);
+    var stack = new Int32Array(dropW * dropH);
+    var sp = 0;
+    var start = py * dropW + px;
+    stack[sp++] = start; visited[start] = 1;
+    while (sp > 0){
+      var cur = stack[--sp];
+      var ci = cur * 4;
+      d[ci] = nr; d[ci + 1] = ng; d[ci + 2] = nb; d[ci + 3] = 255;
+      var cxp = cur % dropW, cyp = (cur - cxp) / dropW;
+      // 4방향
+      if (cxp > 0) { var ni = cur - 1; if (!visited[ni] && match(ni)) { visited[ni] = 1; stack[sp++] = ni; } }
+      if (cxp < dropW - 1) { var ni2 = cur + 1; if (!visited[ni2] && match(ni2)) { visited[ni2] = 1; stack[sp++] = ni2; } }
+      if (cyp > 0) { var ni3 = cur - dropW; if (!visited[ni3] && match(ni3)) { visited[ni3] = 1; stack[sp++] = ni3; } }
+      if (cyp < dropH - 1) { var ni4 = cur + dropW; if (!visited[ni4] && match(ni4)) { visited[ni4] = 1; stack[sp++] = ni4; } }
+    }
+    function match(ni){
+      var i4 = ni * 4;
+      var dr = Math.abs(d[i4] - sr), dg = Math.abs(d[i4 + 1] - sg), db = Math.abs(d[i4 + 2] - sb);
+      return (Math.max(dr, dg, db) <= tol);
+    }
+    c.putImageData(img, 0, 0);
+  }
+  if (dropCv){
+    dropCv.addEventListener('pointerdown', function(e){
+      var r = dropCv.getBoundingClientRect();
+      floodFill((e.clientX - r.left) / r.width * dropW, (e.clientY - r.top) / r.height * dropH);
+    });
+    var thrEl = document.getElementById('prThr'), thrOut = document.getElementById('prThrOut');
+    if (thrEl) thrEl.addEventListener('input', function(){ if (thrOut) thrOut.textContent = thrEl.value; });
+    var dropReset = document.getElementById('prDropReset');
+    if (dropReset) dropReset.addEventListener('click', function(){ dropDrawLineArt(); });
+    var cdCols = document.querySelectorAll('#cdColors .pr-swatch');
+    var cdDot = document.getElementById('cdDot');
+    for (var cc = 0; cc < cdCols.length; cc++){
+      cdCols[cc].addEventListener('click', function(){
+        dropColor = this.getAttribute('data-col');
+        for (var q = 0; q < cdCols.length; q++) cdCols[q].classList.toggle('on', cdCols[q] === this);
+        if (cdDot) cdDot.style.setProperty('--c', dropColor);
+      });
+    }
+    // 색 원 드래그 → 캔버스에 떨어뜨리기
+    if (cdDot){
+      var dDrag = false;
+      cdDot.addEventListener('pointerdown', function(e){
+        dDrag = true; try { cdDot.setPointerCapture(e.pointerId); } catch(err){}
+        e.preventDefault();
+      });
+      cdDot.addEventListener('pointermove', function(e){
+        if (!dDrag) return;
+        var wr = cdDot.parentNode.getBoundingClientRect();
+        cdDot.style.left = (e.clientX - wr.left - 17) + 'px';
+        cdDot.style.top = (e.clientY - wr.top - 17) + 'px';
+      });
+      cdDot.addEventListener('pointerup', function(e){
+        if (!dDrag) return; dDrag = false;
+        var r = dropCv.getBoundingClientRect();
+        if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom){
+          floodFill((e.clientX - r.left) / r.width * dropW, (e.clientY - r.top) / r.height * dropH);
+        }
+        cdDot.style.left = '12px'; cdDot.style.top = '12px';
+      });
+      cdDot.addEventListener('pointercancel', function(){ dDrag = false; cdDot.style.left = '12px'; cdDot.style.top = '12px'; });
+    }
+  }
+
+  /* ═══════ 실습 4. 그라디언트 맵 ═══════ */
+  var GM = {
+    sunset: ['#1A1033', '#7A2E63', '#E76F51', '#F6C67B'],
+    ocean:  ['#0B1E3A', '#1E4E79', '#3B8FAE', '#BDE7EA'],
+    sepia:  ['#2B1B0E', '#6B4A2E', '#B08D57', '#F1E3C6'],
+    mint:   ['#0F2B2A', '#2F6B5E', '#7FC8A9', '#E6F7EC']
+  };
+  function applyGm(key){
+    var p = GM[key]; if (!p) return;
+    var stage = root.querySelector('.gm-stage'); if (!stage) return;
+    var svg = stage.querySelector('svg');
+    var stops = svg.querySelectorAll('linearGradient stop');
+    if (stops.length >= 2){ stops[0].setAttribute('stop-color', p[0]); stops[1].setAttribute('stop-color', p[2]); }
+    var sun = svg.querySelector('circle[fill="#F2F2F2"]'); if (sun) sun.setAttribute('fill', p[3]);
+    var m1 = svg.querySelectorAll('path[fill="#303030"]'); for (var i = 0; i < m1.length; i++) m1[i].setAttribute('fill', p[1]);
+    var m2 = svg.querySelectorAll('path[fill="#121212"]'); for (var j = 0; j < m2.length; j++) m2[j].setAttribute('fill', p[0]);
+    var stars = svg.querySelectorAll('g[fill="#D8D8D8"] circle'); for (var k = 0; k < stars.length; k++) stars[k].setAttribute('fill', p[2]);
+    var btns = root.querySelectorAll('[data-gm]');
+    for (var b = 0; b < btns.length; b++) btns[b].classList.toggle('on', btns[b].getAttribute('data-gm') === key);
+  }
+  var gmBtns = root.querySelectorAll('[data-gm]');
+  for (var gb = 0; gb < gmBtns.length; gb++){
+    gmBtns[gb].addEventListener('click', function(){ applyGm(this.getAttribute('data-gm')); });
+  }
+
+  /* ═══════ 초기화 · 리사이즈 ═══════ */
+  var inited = false;
+  function resizeAll(){
+    if (!pad) return;
+    var r = pad.getBoundingClientRect();
+    if (!r.width) return;
+    if (fitCanvas(pad) || !inited){ padFillBg(); }
+    drawStrokes();
+    lockResize();
+    if (!dropW){ dropDrawLineArt(); } else { fitCanvas(dropCv); }
+    inited = true;
+  }
+  window.addEventListener('resize', function(){ resizeAll(); });
+  setTimeout(resizeAll, 60);
+  setTimeout(function(){ drawStrokes(); lockResize(); dropDrawLineArt(); padFillBg(); }, 300);
+})();
+</script>
 </body>
 </html>

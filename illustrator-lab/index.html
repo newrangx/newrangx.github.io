@@ -336,6 +336,128 @@ button:disabled{opacity:.45; cursor:not-allowed}
   .xp-pill{display:none}
 }
 </style>
+<style id="v2lab-style">
+/* ── 실습 랩 v2 (2026-12-29) ── */
+.v2lab{padding-top:22px}
+.v2-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin-bottom:14px}
+.v2-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--accent-ink);background:var(--accent-bg);padding:3px 10px;border-radius:999px}
+.v2-head h2{font-size:24px;font-weight:800;letter-spacing:-.03em;margin:8px 0 4px}
+.v2-head p{font-size:13.5px;color:var(--text2);line-height:1.55;max-width:780px}
+.v2-head p b{color:var(--text)}
+.v2-tabs{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:2px;flex:0 0 auto}
+.v2-tab{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;font-size:14px;font-weight:800;color:var(--text2);white-space:nowrap;min-height:40px}
+.v2-tab small{font-size:11px;font-weight:600;color:var(--sub)}
+.v2-tab.on{background:var(--accent);color:var(--on-accent)}
+.v2-tab.on small{color:var(--on-accent);opacity:.78}
+.v2-pane[hidden]{display:none}
+.v2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.v2-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.v2-card.wide{grid-column:1/-1}
+.v2-ct{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v2-ct h3{font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin:0}
+.v2-badge{font-size:11px;font-weight:800;color:var(--accent-ink);background:var(--accent-bg);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.v2-hint{font-size:12px;color:var(--sub)}
+.v2-desc{font-size:12.5px;color:var(--text2);line-height:1.55;margin:0}
+.v2-desc b{color:var(--text)}
+.v2-skip{font-size:12.5px;color:var(--sub);margin:0 0 10px}
+.v2-skip b{color:var(--text2)}
+.v2-chips{display:flex;gap:6px;flex-wrap:wrap}
+.v2-chip{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:700;color:var(--text2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.v2-chip:hover{border-color:var(--accent);color:var(--text)}
+.v2-chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-ink)}
+.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;background:var(--surface2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--text);white-space:nowrap}
+/* 초급 미니 카드 */
+.v2-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.v2-mini .v2-card{padding:12px}
+.mba{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:9px;overflow:hidden;aspect-ratio:16/10;background:var(--surface2)}
+.mba img{width:100%;height:100%;object-fit:cover;display:block}
+.mba-one{grid-template-columns:1fr}
+.mba-one img.b{display:none}
+/* Before / After */
+.ba{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111;user-select:none;touch-action:none;cursor:ew-resize;--x:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-after{clip-path:inset(0 0 0 var(--x));filter:brightness(1.12) contrast(1.2) saturate(1.26) sepia(.1) hue-rotate(-6deg)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.28);pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:var(--x);transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:15px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
+.ba-lb{position:absolute;top:10px;font-size:11px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:rgba(10,12,16,.55);color:#fff;pointer-events:none}
+.ba-lb.l{left:10px}.ba-lb.r{right:10px}
+/* 블렌딩 */
+.bl-stage{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#000}
+.bl-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bl-top{position:absolute;inset:0;background:linear-gradient(135deg,#ff8a3d 0%,#ff5c7a 42%,#2e4bff 100%);mix-blend-mode:overlay}
+/* 색보정 */
+.ca-stage{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#000}
+.ca-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.ca-tint{position:absolute;inset:0;background:linear-gradient(135deg,#ff9a4d,#ffd9a0 55%,#ff8a3d);mix-blend-mode:soft-light;opacity:0;pointer-events:none}
+.ca-tint.cool{background:linear-gradient(135deg,#4d8dff,#a0d2ff 55%,#4d6dff)}
+.v2-sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.v2-range{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--text2);min-width:0}
+.v2-range input[type=range]{flex:1;min-width:0;accent-color:var(--accent);height:28px}
+.v2-range b{min-width:40px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text);font-weight:800}
+/* 마스크 */
+.ms-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.ms-stage{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--surface2)}
+.ms-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:block}
+.ms-side{display:flex;flex-direction:column;gap:9px;min-width:0}
+/* 시크릿 팁 */
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tip{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.tip .n{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--accent-ink)}
+.tip h4{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.tip p{margin:0;font-size:12px;color:var(--text2);line-height:1.55}
+.tip p b{color:var(--text)}
+.tip .sc{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+/* 유튜브 */
+.ytlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.yt{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--surface2);min-width:0}
+.yt:hover{border-color:var(--accent)}
+.yt .play{width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none;color:#e62117;font-size:12px}
+.yt span{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.yt b{font-size:12.5px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yt small{font-size:11px;color:var(--sub)}
+.v2-credit{font-size:11.5px;color:var(--sub);margin:0}
+@media (max-width:1100px){
+  .v2-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .v2-grid{grid-template-columns:1fr}
+  .ms-row{grid-template-columns:1fr}
+  .v2-sliders{grid-template-columns:1fr}
+  .ytlist{grid-template-columns:1fr}
+  .v2-head h2{font-size:21px}
+  .v2-tabs{width:100%;overflow-x:auto}
+  .v2-tab{padding:8px 11px;font-size:13px}
+  .v2-tab small{display:none}
+}
+@media (max-width:560px){
+  .v2-mini{grid-template-columns:1fr}
+  .tips{grid-template-columns:1fr}
+}
+/* 일러스트레이터 실습 전용 */
+.pf-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:center}
+.pf-stage{aspect-ratio:460/260;border-radius:12px;background:var(--surface2);border:1px solid var(--line);color:var(--text);overflow:hidden}
+.pf-stage svg{width:100%;height:100%;display:block}
+.pf-side,.al-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.v2-chip small{font-size:10.5px;font-weight:700;color:var(--sub)}
+.v2-chip.on small{color:var(--accent-ink);opacity:.75}
+.pal-stage{border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:420/260}
+.pal-stage svg{display:block;width:100%;height:100%}
+.ratio{display:flex;height:10px;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.ratio i{display:block;height:100%}
+.ratio-lb{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);font-weight:700;margin-top:-4px}
+.bz-stage{border-radius:12px;background:var(--surface2);border:1px solid var(--line);aspect-ratio:460/240;color:var(--text);overflow:hidden}
+.bz-stage svg{width:100%;height:100%;display:block;touch-action:none}
+.bz-handle{cursor:grab}
+.al-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:center}
+.al-stage{border-radius:12px;background:var(--surface2);border:1px solid var(--line);aspect-ratio:460/160;color:var(--text);overflow:hidden}
+.al-stage svg{width:100%;height:100%;display:block}
+#alIcons g{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sample-svg{border-radius:10px;overflow:hidden;aspect-ratio:200/130;border:1px solid var(--line)}
+.sample-svg svg{display:block;width:100%;height:100%}
+@media (max-width:820px){.pf-row,.al-row{grid-template-columns:1fr}}
+@media print{.v2lab{display:none}}
+</style>
 </head>
 <body>
 
@@ -363,6 +485,276 @@ button:disabled{opacity:.45; cursor:not-allowed}
 <div class="wrap stages-wrap">
   <nav class="stages" id="stageTabs" aria-label="4단계 커리큘럼"></nav>
 </div>
+
+<section class="wrap v2lab" id="v2lab" aria-label="직접 해보는 실습 랩 v2">
+  <div class="v2-head">
+    <div>
+      <span class="v2-kicker">실습 랩 v2 · 직접 만져보는</span>
+      <h2>벡터는 눈보다 손이 먼저입니다 — 여기서 클릭·드래그로 익히세요</h2>
+      <p>이미 일러스트레이터를 쓰고 있다면 <b>초급은 건너뛰고 중급 · 실무 시크릿 팁</b>부터. 패스파인더·배색·베지어·정렬을 여기서 먼저 만져 보고, 아래 4단계 커리큘럼에서 복습합니다.</p>
+    </div>
+    <div class="v2-tabs" role="tablist" aria-label="난이도">
+      <button type="button" role="tab" class="v2-tab" data-v2tab="basic" aria-selected="false">초급 <small>빠른 복습</small></button>
+      <button type="button" role="tab" class="v2-tab on" data-v2tab="mid" aria-selected="true">중급 <small>실습 4종</small></button>
+      <button type="button" role="tab" class="v2-tab" data-v2tab="secret" aria-selected="false">실무 시크릿 팁 <small>12</small></button>
+    </div>
+  </div>
+
+  <!-- 초급 -->
+  <div class="v2-pane" data-v2pane="basic" hidden>
+    <p class="v2-skip">이미 아시는 내용이면 <b>중급</b> 탭부터 보세요. 벡터 완성 예시 4종을 함께 둡니다(모두 SVG로 직접 렌더링).</p>
+    <div class="v2-mini">
+      <article class="v2-card">
+        <div class="sample-svg" role="img" aria-label="로고 마크 예시">
+          <svg viewBox="0 0 200 130">
+            <rect width="200" height="130" rx="10" fill="#F4F1EA"/>
+            <circle cx="100" cy="54" r="30" fill="none" stroke="#1F3A5F" stroke-width="6"/>
+            <path d="M100 30 L108 48 L127 50 L113 63 L117 82 L100 72 L83 82 L87 63 L73 50 L92 48 Z" fill="#F08A00"/>
+            <rect x="66" y="98" width="68" height="8" rx="4" fill="#1F3A5F"/>
+            <rect x="80" y="111" width="40" height="5" rx="2.5" fill="#9AA3AD"/>
+          </svg>
+        </div>
+        <div class="v2-ct"><h3>도형 조립 → 로고</h3></div>
+        <p class="v2-desc">원·별·사각을 패스파인더(합치기/빼기)로 조합. 완성된 로고 마크 1안.</p>
+      </article>
+      <article class="v2-card">
+        <div class="sample-svg" role="img" aria-label="패턴 타일 예시">
+          <svg viewBox="0 0 200 130">
+            <defs>
+              <pattern id="exPat" width="28" height="28" patternUnits="userSpaceOnUse">
+                <rect width="28" height="28" fill="#1F3A5F"/>
+                <circle cx="14" cy="14" r="7" fill="#F08A00"/>
+                <circle cx="0" cy="0" r="5" fill="#F3E9D6"/>
+                <circle cx="28" cy="28" r="5" fill="#F3E9D6"/>
+              </pattern>
+            </defs>
+            <rect x="15" y="15" width="170" height="100" rx="10" fill="url(#exPat)"/>
+          </svg>
+        </div>
+        <div class="v2-ct"><h3>패턴 타일</h3></div>
+        <p class="v2-desc">Object → Pattern → Make. 모티프 하나로 타일 간격·겹침을 정합니다.</p>
+      </article>
+      <article class="v2-card">
+        <div class="sample-svg" role="img" aria-label="포스터 예시">
+          <svg viewBox="0 0 200 130">
+            <defs>
+              <linearGradient id="exSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2B4262"/><stop offset="0.6" stop-color="#E78A4E"/><stop offset="1" stop-color="#F4D7A4"/>
+              </linearGradient>
+            </defs>
+            <rect width="200" height="130" rx="10" fill="url(#exSky)"/>
+            <circle cx="140" cy="46" r="18" fill="#F7E9C8"/>
+            <path d="M0 118 L52 66 L92 104 L128 78 L200 122 L200 130 L0 130 Z" fill="#1E2B3A"/>
+            <path d="M0 124 L40 98 L86 122 L140 100 L200 126 L200 130 L0 130 Z" fill="#0F1822"/>
+            <text x="16" y="32" font-family="Pretendard,Pretendard Variable,sans-serif" font-size="16" font-weight="800" fill="#FFF6E6" letter-spacing="-0.5">SEOUL</text>
+          </svg>
+        </div>
+        <div class="v2-ct"><h3>그라디언트 · 타이포 포스터</h3></div>
+        <p class="v2-desc">그라디언트 그물망·패스 위 문자·어피어런스로 A3 포스터 한 장.</p>
+      </article>
+      <article class="v2-card">
+        <div class="sample-svg" role="img" aria-label="아이콘 세트 예시">
+          <svg viewBox="0 0 200 130">
+            <rect width="200" height="130" rx="10" fill="#F4F1EA"/>
+            <g fill="none" stroke="#1F3A5F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="30" y="34" width="46" height="46" rx="11"/>
+              <path d="M40 62l8-10 7 8 10-14"/>
+              <circle cx="124" cy="57" r="23"/>
+              <path d="M124 42v15l10 7"/>
+              <rect x="30" y="86" width="30" height="22" rx="5" fill="#F08A00" stroke="none"/>
+              <path d="M74 99h26M74 92h20" stroke="#9AA3AD" stroke-width="3"/>
+              <path d="M124 88l9 22 5-9 10-2z" fill="none"/>
+            </g>
+          </svg>
+        </div>
+        <div class="v2-ct"><h3>아이콘 세트</h3></div>
+        <p class="v2-desc">24px 그리드 · 2px 선 · 같은 둥글기. 세트로 보이게 하는 규칙.</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- 중급 -->
+  <div class="v2-pane" data-v2pane="mid">
+    <div class="v2-grid">
+
+      <!-- 1. 패스파인더 -->
+      <article class="v2-card wide">
+        <div class="v2-ct"><span class="v2-badge">실습 1</span><h3>패스파인더 실시간 체험 — 두 도형을 합치고 빼고 교차·제외</h3><span class="v2-hint">점선 = 합치기 전 원본 두 도형(원 + 둥근 사각)</span></div>
+        <div class="pf-row">
+          <div class="pf-stage">
+            <svg id="pfSvg" viewBox="0 0 460 260" role="img" aria-label="패스파인더 결과 도형">
+              <defs>
+                <mask id="pfMinusMask">
+                  <rect x="0" y="0" width="460" height="260" fill="#fff"/>
+                  <rect x="185" y="75" width="120" height="120" rx="14" fill="#000"/>
+                </mask>
+                <clipPath id="pfIntersectClip">
+                  <rect x="185" y="75" width="120" height="120" rx="14"/>
+                </clipPath>
+                <mask id="pfExcludeMask">
+                  <g fill="#fff">
+                    <circle cx="150" cy="135" r="72"/>
+                    <rect x="185" y="75" width="120" height="120" rx="14"/>
+                  </g>
+                  <circle cx="150" cy="135" r="72" fill="#000" clip-path="url(#pfIntersectClip)"/>
+                </mask>
+              </defs>
+              <g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 5" stroke-width="1.6">
+                <circle cx="150" cy="135" r="72"/>
+                <rect x="185" y="75" width="120" height="120" rx="14"/>
+              </g>
+              <g fill="var(--accent)">
+                <g data-pf="unite"><circle cx="150" cy="135" r="72"/><rect x="185" y="75" width="120" height="120" rx="14"/></g>
+                <g data-pf="minus" style="display:none"><circle cx="150" cy="135" r="72" mask="url(#pfMinusMask)"/></g>
+                <g data-pf="intersect" style="display:none"><circle cx="150" cy="135" r="72" clip-path="url(#pfIntersectClip)"/></g>
+                <g data-pf="exclude" style="display:none"><circle cx="150" cy="135" r="72" mask="url(#pfExcludeMask)"/><rect x="185" y="75" width="120" height="120" rx="14" mask="url(#pfExcludeMask)"/></g>
+              </g>
+            </svg>
+          </div>
+          <div class="pf-side">
+            <div class="v2-chips" role="group" aria-label="패스파인더 모양 모드">
+              <button type="button" class="v2-chip on" data-pf="unite">합치기 <small>Unite</small></button>
+              <button type="button" class="v2-chip" data-pf="minus">앞면 빼기 <small>Minus Front</small></button>
+              <button type="button" class="v2-chip" data-pf="intersect">교차 <small>Intersect</small></button>
+              <button type="button" class="v2-chip" data-pf="exclude">제외 <small>Exclude</small></button>
+            </div>
+            <p class="v2-desc" id="pfDesc"><b>합치기(Unite)</b>는 두 도형을 하나로 합칩니다. 결과 색은 위에 있는 오브젝트의 색을 따라갑니다.</p>
+            <p class="v2-desc"><b>실무 팁</b> — 모양 모드 버튼을 <span class="kbd">Alt</span>로 클릭하면 결과가 <b>컴파운드 모양</b>으로 남아 나중에 원형을 다시 움직일 수 있습니다(비파괴). 패스파인더 패널의 아래 6개(나누기·자르기·병합 등)는 그다음 단계.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 60-30-10 배색 + 스타일 슬라이더 -->
+      <article class="v2-card">
+        <div class="v2-ct"><span class="v2-badge">실습 2</span><h3>60-30-10 배색 · 선 굵기 · 모서리 · 패턴 간격</h3></div>
+        <div class="pal-stage" id="palStage" style="--v2-c1:#F3EAD8;--v2-c2:#E07A1F;--v2-c3:#1E4E79;--v2-sw:4px;--v2-rx:16px">
+          <svg viewBox="0 0 420 260" role="img" aria-label="배색 실습 포스터">
+            <defs>
+              <pattern id="palPat" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r="3.2" fill="var(--v2-c3)"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="420" height="260" fill="var(--v2-c1)"/>
+            <rect x="0" y="0" width="420" height="120" fill="url(#palPat)" opacity=".75"/>
+            <circle cx="300" cy="92" r="52" fill="var(--v2-c2)"/>
+            <path d="M0 236 L92 130 L168 206 L232 152 L420 246 L420 260 L0 260 Z" fill="var(--v2-c2)"/>
+            <path d="M0 254 L70 196 L140 244 L220 202 L330 250 L420 224 L420 260 L0 260 Z" fill="var(--v2-c3)"/>
+            <rect class="pal-frame" x="14" y="14" width="392" height="232" rx="16" fill="none" stroke="var(--v2-c3)" stroke-width="4"/>
+            <rect x="30" y="28" width="120" height="12" rx="6" fill="var(--v2-c3)"/>
+            <rect x="30" y="48" width="72" height="7" rx="3.5" fill="var(--v2-c3)" opacity=".55"/>
+          </svg>
+        </div>
+        <div class="ratio"><i style="width:60%;background:var(--v2-c1)"></i><i style="width:30%;background:var(--v2-c2)"></i><i style="width:10%;background:var(--v2-c3)"></i></div>
+        <div class="ratio-lb"><span>기본 60%</span><span>주색 30%</span><span>포인트 10%</span></div>
+        <div class="v2-chips" role="group" aria-label="배색 규칙">
+          <button type="button" class="v2-chip on" data-pal="comp">보색</button>
+          <button type="button" class="v2-chip" data-pal="analog">유사</button>
+          <button type="button" class="v2-chip" data-pal="triad">삼각</button>
+          <button type="button" class="v2-chip" data-pal="mono">단색+포인트</button>
+        </div>
+        <div class="v2-sliders">
+          <label class="v2-range">선 굵기 <input type="range" min="0" max="12" value="4" id="palSw"><b id="palSwOut">4</b></label>
+          <label class="v2-range">모서리 라운드 <input type="range" min="0" max="48" value="16" id="palRx"><b id="palRxOut">16</b></label>
+          <label class="v2-range">패턴 간격 <input type="range" min="10" max="44" value="20" id="palGap"><b id="palGapOut">20</b></label>
+        </div>
+      </article>
+
+      <!-- 3. 베지어 -->
+      <article class="v2-card">
+        <div class="v2-ct"><span class="v2-badge">실습 3</span><h3>베지어 곡선 — 핸들을 끌어 곡률을 바꿔 보세요</h3></div>
+        <div class="bz-stage">
+          <svg id="bzSvg" viewBox="0 0 460 240" role="img" aria-label="베지어 곡선 실습">
+            <rect x="0" y="0" width="460" height="240" fill="none"/>
+            <line x1="60" y1="190" x2="60" y2="190" stroke="currentColor" stroke-opacity=".15"/>
+            <g stroke="currentColor" stroke-opacity=".28" stroke-width="1.5">
+              <line id="bzL1" x1="60" y1="190" x2="170" y2="50"/>
+              <line id="bzL2" x1="400" y1="190" x2="290" y2="50"/>
+            </g>
+            <path id="bzPath" d="M60 190 C170 50 290 50 400 190" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <rect x="53" y="183" width="14" height="14" rx="3" fill="var(--text)"/>
+            <rect x="393" y="183" width="14" height="14" rx="3" fill="var(--text)"/>
+            <circle id="bzH1" cx="170" cy="50" r="11" fill="var(--surface)" stroke="var(--accent)" stroke-width="4" class="bz-handle"/>
+            <circle id="bzH2" cx="290" cy="50" r="11" fill="var(--surface)" stroke="var(--accent)" stroke-width="4" class="bz-handle"/>
+            <circle cx="60" cy="190" r="4" fill="var(--accent)"/>
+            <circle cx="400" cy="190" r="4" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <p class="v2-desc">앵커는 2개인데 곡선이 매끄럽습니다. <b>핸들 길이 = 기울기 세기, 핸들 방향 = 곡선이 꺾이는 방향</b>. 펜툴(<span class="kbd">P</span>)에서 클릭=직선 앵커, 드래그=곡선 앵커.</p>
+        <p class="v2-desc" id="bzOut">핸들 1: (170, 50) · 핸들 2: (290, 50)</p>
+      </article>
+
+      <!-- 4. 정렬/분배 -->
+      <article class="v2-card wide">
+        <div class="v2-ct"><span class="v2-badge">실습 4</span><h3>정렬 · 등간격 분배 — 흐트러진 아이콘을 한 번에 정렬</h3><span class="v2-hint">정렬 패널(Shift+F7)의 가로 균등 분배와 같은 원리</span></div>
+        <div class="al-row">
+          <div class="al-stage">
+            <svg id="alSvg" viewBox="0 0 460 160" role="img" aria-label="아이콘 정렬 실습">
+              <g class="al-grid" stroke="currentColor" stroke-opacity=".14" stroke-width="1" stroke-dasharray="3 4">
+                <line x1="30" y1="0" x2="30" y2="160"/><line x1="115" y1="0" x2="115" y2="160"/>
+                <line x1="200" y1="0" x2="200" y2="160"/><line x1="285" y1="0" x2="285" y2="160"/>
+                <line x1="370" y1="0" x2="370" y2="160"/><line x1="440" y1="0" x2="440" y2="160"/>
+              </g>
+              <g id="alIcons">
+                <g data-al="0" style="transform:translate(24px,18px)"><rect width="44" height="44" rx="11" fill="#F08A00"/><path d="M12 30l8-10 7 8 8-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <g data-al="1" style="transform:translate(300px,84px)"><rect width="44" height="44" rx="11" fill="#1E4E79"/><circle cx="22" cy="22" r="10" fill="none" stroke="#fff" stroke-width="3.2"/></g>
+                <g data-al="2" style="transform:translate(140px,102px)"><rect width="44" height="44" rx="11" fill="#3D7A5B"/><path d="M14 22h16M14 28h10M14 16h16" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></g>
+                <g data-al="3" style="transform:translate(388px,26px)"><rect width="44" height="44" rx="11" fill="#C2462C"/><path d="M22 12l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/></g>
+                <g data-al="4" style="transform:translate(206px,10px)"><rect width="44" height="44" rx="11" fill="#6B5BD6"/><rect x="13" y="13" width="18" height="18" rx="4" fill="none" stroke="#fff" stroke-width="3.2"/></g>
+              </g>
+            </svg>
+          </div>
+          <div class="al-side">
+            <div class="v2-chips">
+              <button type="button" class="v2-chip on" id="alAlign">가로 균등 분배</button>
+              <button type="button" class="v2-chip" id="alScatter">다시 흐트리기</button>
+            </div>
+            <p class="v2-desc"><b>정렬 = 기준을 정하고 붙이기, 분배 = 간격을 같게 나누기.</b> 아이콘 세트는 24/32px 그리드에 맞추고 <b>키 오브젝트</b>를 기준으로 정렬해야 들쭉날쭉하지 않습니다.</p>
+            <p class="v2-desc">단축키: 정렬 패널 <span class="kbd">Shift+F7</span> · 스마트 가이드 <span class="kbd">Ctrl+U</span> · 픽셀에 맞추기 <span class="kbd">Shift+Ctrl+'</span></p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- 실무 시크릿 팁 -->
+  <div class="v2-pane" data-v2pane="secret" hidden>
+    <div class="v2-grid">
+      <article class="v2-card wide">
+        <div class="v2-ct"><span class="v2-badge">실무 시크릿 12</span><h3>초급을 건너뛰고 바로 쓰는 일러스트레이터 실무 팁</h3></div>
+        <div class="tips">
+          <div class="tip"><span class="n">01</span><h4>Appearance 다중 선 · 채우기</h4><p>한 오브젝트에 <b>선 여러 개·채우기 여러 개</b>를 얹고 효과를 선에만 적용. 글자 테두리·네온·입체 로고의 정답.</p><span class="sc"><span class="kbd">Shift+F6</span></span></div>
+          <div class="tip"><span class="n">02</span><h4>글로벌 스와치</h4><p>스와치 더블클릭 → <b>전역(Global)</b>. 색 하나를 고치면 같은 색을 쓴 모든 오브젝트가 한 번에 바뀝니다.</p><span class="sc"><span class="kbd">스와치 패널</span></span></div>
+          <div class="tip"><span class="n">03</span><h4>라이브 페인트 + 간극 옵션</h4><p>선으로 나뉜 영역을 <span class="kbd">K</span>로 클릭 채색. 닫히지 않은 작은 틈은 Object → Live Paint → Gap Options에서 무시.</p><span class="sc"><span class="kbd">K</span><span class="kbd">Gap Options</span></span></div>
+          <div class="tip"><span class="n">04</span><h4>옵셋 패스(Offset Path)</h4><p>Effect → Path → Offset Path. <b>라이브 효과</b>라서 나중에 수치를 바꾸거나 선 두께를 다시 조절할 수 있습니다.</p><span class="sc"><span class="kbd">Effect</span></span></div>
+          <div class="tip"><span class="n">05</span><h4>모양 모드 vs 패스파인더</h4><p>모양 모드는 <b>라이브(비파괴)</b>, 패스파인더는 결과가 확정됩니다. 모양 모드 + <span class="kbd">Alt</span> 클릭 = 컴파운드 모양.</p><span class="sc"><span class="kbd">Alt+클릭</span></span></div>
+          <div class="tip"><span class="n">06</span><h4>이미지 트레이스 다듬기</h4><p>트레이스 후 Object → Path → Simplify + 불필요한 점 삭제. <b>원본보다 단순하게</b> 정리해야 벡터가 예뻐집니다.</p><span class="sc"><span class="kbd">Simplify</span></span></div>
+          <div class="tip"><span class="n">07</span><h4>클리핑 마스크</h4><p>위 오브젝트가 아래를 자릅니다. <span class="kbd">Ctrl+7</span> 만들기 · <span class="kbd">Ctrl+Alt+7</span> 해제. 사진·패턴을 도형 안에 넣을 때.</p><span class="sc"><span class="kbd">Ctrl+7</span></span></div>
+          <div class="tip"><span class="n">08</span><h4>블렌드 도구</h4><p><span class="kbd">W</span>로 두 오브젝트를 블렌드 — 지정 스텝/간격. 줄무늬 그라디언트·반복 형태를 벡터로 만듭니다.</p><span class="sc"><span class="kbd">W</span></span></div>
+          <div class="tip"><span class="n">09</span><h4>그래픽 스타일 등록</h4><p>자주 쓰는 선·채우기·효과 묶음을 <b>그래픽 스타일</b>(Shift+F5)에 등록 → 다른 오브젝트에 원클릭 적용.</p><span class="sc"><span class="kbd">Shift+F5</span></span></div>
+          <div class="tip"><span class="n">10</span><h4>패스 위 문자 · 엔벨롭</h4><p>원형·곡선 위에 글자를 얹고 Effect → Warp → Arc/Flag. <b>아웃라인은 복사본만</b> 하고 원본 텍스트는 남겨 둡니다.</p><span class="sc"><span class="kbd">T</span><span class="kbd">Type on Path</span></span></div>
+          <div class="tip"><span class="n">11</span><h4>인쇄 마감 세팅</h4><p>문서 설정에서 <b>블리드 3mm</b> · CMYK · ICC 프로필. 재단선·접는선은 별도 레이어, PDF 저장 시 <b>재단 표시</b> 켜기.</p><span class="sc"><span class="kbd">Alt+Ctrl+P</span></span></div>
+          <div class="tip"><span class="n">12</span><h4>변수 데이터 · 일괄 내보내기</h4><p>명찰·상장·배지처럼 반복되는 납품은 Variables(CSV) + 액션 + Export for Screens로 한 번에 뽑습니다.</p><span class="sc"><span class="kbd">Export for Screens</span></span></div>
+        </div>
+      </article>
+
+      <article class="v2-card wide">
+        <div class="v2-ct"><span class="v2-badge">유튜브 검증</span><h3>실제 열리는 튜토리얼 — 2026-12-29 oEmbed 존재 확인</h3></div>
+        <div class="ytlist">
+          <a class="yt" href="https://www.youtube.com/watch?v=sNXN0lOlh2E" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Illustrator Tutorial - Create and combine shapes</b><small>LinkedIn Learning · 12:48</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=x6Y5-Fph8gs" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Illustrate by Building with Shapes | Adobe Illustrator Essentials</b><small>Animation Explained · 4:30</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=vQQZV5xr6D8" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Multiple Strokes &amp; Effects on Single Objects in Illustrator</b><small>Hammad Sayed · 14:43</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=vS3mLTrByGU" target="_blank" rel="noopener"><span class="play">▶</span><span><b>How to Use the Appearance Panel in Adobe Illustrator Pt. 2</b><small>Laura Coyle Illustrator</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=1s6Vn3_uI2E" target="_blank" rel="noopener"><span class="play">▶</span><span><b>STOP manually filling in your outlines in Illustrator — do this instead!</b><small>School of Motion · Live Paint</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=jfSUTNOSSzY" target="_blank" rel="noopener"><span class="play">▶</span><span><b>How To Create Special Outlines For Live Text in Adobe Illustrator</b><small>Vektorgarten · 6:09</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=w8i3Wb-D3vo" target="_blank" rel="noopener"><span class="play">▶</span><span><b>How to design custom icons in Illustrator</b><small>Dansky · Offset Path</small></span></a>
+          <a class="yt" href="https://www.youtube.com/watch?v=Ib8UBwu3yGA" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Adobe Illustrator for Beginners | FREE COURSE</b><small>Envato Tuts+</small></span></a>
+        </div>
+        <p class="v2-credit">완성 예시 4종과 실습 도형은 모두 이 페이지에서 SVG로 직접 렌더링했습니다(외부 이미지 0 · AI 일러스트 0). 튜토리얼 링크는 2026-12-29 oEmbed로 존재를 확인했습니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 
 <main class="wrap" id="app"></main>
 
@@ -1224,6 +1616,173 @@ button:disabled{opacity:.45; cursor:not-allowed}
   }
   render();
   initSync();
+})();
+</script>
+<script id="v2lab-script">
+(function(){
+  'use strict';
+  var root = document.getElementById('v2lab');
+  if (!root) return;
+
+  /* ── 난이도 탭 ── */
+  var tabs = root.querySelectorAll('[data-v2tab]');
+  var panes = root.querySelectorAll('[data-v2pane]');
+  function showTab(name){
+    for (var i = 0; i < tabs.length; i++){
+      var on = tabs[i].getAttribute('data-v2tab') === name;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    for (var j = 0; j < panes.length; j++){
+      panes[j].hidden = panes[j].getAttribute('data-v2pane') !== name;
+    }
+    try { localStorage.setItem('ai_lab_v2_tab', name); } catch(e){}
+  }
+  for (var t = 0; t < tabs.length; t++){
+    tabs[t].addEventListener('click', function(){ showTab(this.getAttribute('data-v2tab')); });
+  }
+  try {
+    var savedTab = localStorage.getItem('ai_lab_v2_tab');
+    if (savedTab === 'basic' || savedTab === 'mid' || savedTab === 'secret') showTab(savedTab);
+  } catch(e){}
+
+  /* ── 실습 1. 패스파인더 ── */
+  var pfSvg = document.getElementById('pfSvg');
+  var pfDesc = document.getElementById('pfDesc');
+  var PF_TEXT = {
+    unite: '<b>합치기(Unite)</b>는 두 도형을 하나로 합칩니다. 결과 색은 위에 있는 오브젝트의 색을 따라갑니다.',
+    minus: '<b>앞면 빼기(Minus Front)</b>는 위에 있는 도형 모양만큼 아래 도형을 깎아 냅니다. 위/아래 순서가 결과를 바꿉니다.',
+    intersect: '<b>교차(Intersect)</b>는 두 도형이 겹치는 부분만 남깁니다.',
+    exclude: '<b>제외(Exclude)</b>는 겹치는 부분을 비우고 나머지를 남깁니다. 겹친 구멍이 뚫린 모양(컴파운드 패스)에 유용합니다.'
+  };
+  var pfBtns = root.querySelectorAll('[data-pf]');
+  function showPf(mode){
+    for (var i = 0; i < pfBtns.length; i++){
+      var btn = pfBtns[i];
+      if (btn.tagName !== 'BUTTON') continue;
+      btn.classList.toggle('on', btn.getAttribute('data-pf') === mode);
+    }
+    if (pfSvg){
+      var gs = pfSvg.querySelectorAll('g[data-pf]');
+      for (var k = 0; k < gs.length; k++){
+        gs[k].style.display = gs[k].getAttribute('data-pf') === mode ? '' : 'none';
+      }
+    }
+    if (pfDesc) pfDesc.innerHTML = PF_TEXT[mode] || '';
+  }
+  for (var pi = 0; pi < pfBtns.length; pi++){
+    if (pfBtns[pi].tagName !== 'BUTTON') continue;
+    pfBtns[pi].addEventListener('click', function(){ showPf(this.getAttribute('data-pf')); });
+  }
+
+  /* ── 실습 2. 배색 + 스타일 슬라이더 ── */
+  var palStage = document.getElementById('palStage');
+  if (palStage){
+    var PALETTES = {
+      comp:   { c1: '#F3EAD8', c2: '#E07A1F', c3: '#1E4E79' },
+      analog: { c1: '#FDF1E0', c2: '#F0A030', c3: '#D95D1E' },
+      triad:  { c1: '#EFF2E8', c2: '#3D7A5B', c3: '#C2462C' },
+      mono:   { c1: '#F4F4F2', c2: '#2B3440', c3: '#F08A00' }
+    };
+    var palBtns = root.querySelectorAll('[data-pal]');
+    for (var pb = 0; pb < palBtns.length; pb++){
+      palBtns[pb].addEventListener('click', function(){
+        var key = this.getAttribute('data-pal');
+        var p = PALETTES[key]; if (!p) return;
+        for (var q = 0; q < palBtns.length; q++) palBtns[q].classList.toggle('on', palBtns[q] === this);
+        palStage.style.setProperty('--v2-c1', p.c1);
+        palStage.style.setProperty('--v2-c2', p.c2);
+        palStage.style.setProperty('--v2-c3', p.c3);
+        var ratio = palStage.parentNode.querySelector('.ratio');
+        if (ratio){
+          var its = ratio.querySelectorAll('i');
+          if (its.length === 3){ its[0].style.background = p.c1; its[1].style.background = p.c2; its[2].style.background = p.c3; }
+        }
+      });
+    }
+    var sw = document.getElementById('palSw'), swOut = document.getElementById('palSwOut');
+    var rx = document.getElementById('palRx'), rxOut = document.getElementById('palRxOut');
+    var gap = document.getElementById('palGap'), gapOut = document.getElementById('palGapOut');
+    var frame = palStage.querySelector('.pal-frame');
+    var pat = document.getElementById('palPat');
+    function applyPalStyle(){
+      if (sw && frame){ frame.setAttribute('stroke-width', sw.value); if (swOut) swOut.textContent = sw.value; }
+      if (rx && frame){ frame.setAttribute('rx', rx.value); if (rxOut) rxOut.textContent = rx.value; }
+      if (gap && pat){
+        var g = +gap.value;
+        pat.setAttribute('width', g); pat.setAttribute('height', g);
+        var c = pat.querySelector('circle');
+        if (c){ c.setAttribute('cx', g / 2); c.setAttribute('cy', g / 2); c.setAttribute('r', Math.max(2, g * 0.16)); }
+        if (gapOut) gapOut.textContent = gap.value;
+      }
+    }
+    if (sw) sw.addEventListener('input', applyPalStyle);
+    if (rx) rx.addEventListener('input', applyPalStyle);
+    if (gap) gap.addEventListener('input', applyPalStyle);
+    applyPalStyle();
+  }
+
+  /* ── 실습 3. 베지어 곡선 ── */
+  var bzSvg = document.getElementById('bzSvg');
+  if (bzSvg){
+    var H1 = document.getElementById('bzH1'), H2 = document.getElementById('bzH2');
+    var L1 = document.getElementById('bzL1'), L2 = document.getElementById('bzL2');
+    var bzPath = document.getElementById('bzPath');
+    var bzOut = document.getElementById('bzOut');
+    var st = { x1: 170, y1: 50, x2: 290, y2: 50 };
+    function bzUpdate(){
+      if (H1){ H1.setAttribute('cx', st.x1); H1.setAttribute('cy', st.y1); }
+      if (H2){ H2.setAttribute('cx', st.x2); H2.setAttribute('cy', st.y2); }
+      if (L1){ L1.setAttribute('x2', st.x1); L1.setAttribute('y2', st.y1); }
+      if (L2){ L2.setAttribute('x2', st.x2); L2.setAttribute('y2', st.y2); }
+      if (bzPath){ bzPath.setAttribute('d', 'M60 190 C' + st.x1 + ' ' + st.y1 + ' ' + st.x2 + ' ' + st.y2 + ' 400 190'); }
+      if (bzOut){ bzOut.textContent = '핸들 1: (' + Math.round(st.x1) + ', ' + Math.round(st.y1) + ') · 핸들 2: (' + Math.round(st.x2) + ', ' + Math.round(st.y2) + ')'; }
+    }
+    function toVb(e){
+      var r = bzSvg.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / r.width * 460, y: (e.clientY - r.top) / r.height * 240 };
+    }
+    function bindHandle(el, key){
+      if (!el) return;
+      var drag = false;
+      el.addEventListener('pointerdown', function(e){
+        drag = true; try { el.setPointerCapture(e.pointerId); } catch(err){}
+        e.preventDefault(); e.stopPropagation();
+      });
+      el.addEventListener('pointermove', function(e){
+        if (!drag) return;
+        var p = toVb(e);
+        var x = Math.max(20, Math.min(440, p.x));
+        var y = Math.max(10, Math.min(225, p.y));
+        if (key === 1){ st.x1 = x; st.y1 = y; } else { st.x2 = x; st.y2 = y; }
+        bzUpdate();
+      });
+      function up(){ drag = false; }
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', up);
+    }
+    bindHandle(H1, 1);
+    bindHandle(H2, 2);
+    bzUpdate();
+  }
+
+  /* ── 실습 4. 정렬 · 균등 분배 ── */
+  var alIcons = document.getElementById('alIcons');
+  if (alIcons){
+    var SCATTER = [[24,18],[300,84],[140,102],[388,26],[206,10]];
+    var groups = alIcons.querySelectorAll('g[data-al]');
+    function placeAl(mode){
+      for (var i = 0; i < groups.length; i++){
+        var idx = +(groups[i].getAttribute('data-al') || i);
+        var pos = mode === 'align' ? [30 + idx * 85, 58] : SCATTER[idx];
+        groups[i].style.transform = 'translate(' + pos[0] + 'px,' + pos[1] + 'px)';
+      }
+    }
+    var alA = document.getElementById('alAlign'), alS = document.getElementById('alScatter');
+    if (alA) alA.addEventListener('click', function(){ placeAl('align'); alA.classList.add('on'); if (alS) alS.classList.remove('on'); });
+    if (alS) alS.addEventListener('click', function(){ placeAl('scatter'); alS.classList.add('on'); if (alA) alA.classList.remove('on'); });
+    placeAl('scatter');
+  }
 })();
 </script>
 </body>
