@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v63 (12-29: `뉴랑 작업실` 카드 추가 — https://newrangx.github.io/note/ · 디자인 · 제작 노트 · 기록 (10편) · Pages CMS · blog-preview 아코디언 개편 반영 · UPDATED_BAKED 갱신) */
+/* 메인 허브 · hub.js · v64 (12-30: `북마크` 카드 최신 수치 반영 — 고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · UPDATED_BAKED 갱신) */
 (() => {
   'use strict';
 
@@ -208,7 +208,10 @@
       to: '35건 · 추가 이미지 67장 · 쇼핑몰 22건 · 무채색·3분류 개편' },
     { url: 'https://newrangx.github.io/pop-origin/',
       from: 'POP 글씨 기원 · 해외사례 + 글반장 운세·타로 · 수학 놀이터 블로그 원고',
-      to: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고' }
+      to: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고' },
+    { url: 'https://newrangx.github.io/bookmark-dashboard/',
+      from: '인스타·스레드·X 저장 글을 위젯 카드로 정리',
+      to: '인스타·스레드·X·텔레그램 저장 글 · 고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집' }
   ];
 
   const DEFAULT_SITES = [
@@ -251,7 +254,7 @@
       id: 'bookmark',
       name: '북마크',
       url: 'https://newrangx.github.io/bookmark-dashboard/',
-      desc: '인스타·스레드·X 저장 글을 위젯 카드로 정리',
+      desc: '인스타·스레드·X·텔레그램 저장 글 · 고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집',
       locked: false
     },
     {
@@ -854,7 +857,7 @@
     'https://newrangx.github.io/hanwha-interview.html': '2026-12-21T11:27:23+09:00',
     'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-26T23:54:33+09:00',
     'https://newrangx.github.io/morning-briefing-dashboard/': '2026-12-18T22:34:14+09:00',
-    'https://newrangx.github.io/bookmark-dashboard/': '2026-12-25T18:56:20+09:00',
+    'https://newrangx.github.io/bookmark-dashboard/': '2026-12-30T00:48:15+09:00',
     'https://newrangx.github.io/geulbanjang-home/': '2026-12-12T22:50:44+09:00',
     'https://newrangx.github.io/banjang/routine/': '2026-12-25T22:31:48+09:00',
     'https://newrangx.github.io/projects/drive-hub/': '2026-12-25T23:26:58+09:00',
