@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v64 (12-30: `북마크` 카드 최신 수치 반영 — 고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · UPDATED_BAKED 갱신) */
+/* 메인 허브 · hub.js · v65 (12-30: `북마크` 카드 최신 수치 반영 — 고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · UPDATED_BAKED 갱신 · 설명 숫자 앞으로) */
 (() => {
   'use strict';
 
@@ -211,7 +211,10 @@
       to: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고' },
     { url: 'https://newrangx.github.io/bookmark-dashboard/',
       from: '인스타·스레드·X 저장 글을 위젯 카드로 정리',
-      to: '인스타·스레드·X·텔레그램 저장 글 · 고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집' }
+      to: '고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집' },
+    { url: 'https://newrangx.github.io/bookmark-dashboard/',
+      from: '인스타·스레드·X·텔레그램 저장 글 · 고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집',
+      to: '고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집' }
   ];
 
   const DEFAULT_SITES = [
@@ -254,7 +257,7 @@
       id: 'bookmark',
       name: '북마크',
       url: 'https://newrangx.github.io/bookmark-dashboard/',
-      desc: '인스타·스레드·X·텔레그램 저장 글 · 고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집',
+      desc: '고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집',
       locked: false
     },
     {
