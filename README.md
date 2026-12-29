@@ -12,7 +12,7 @@
 - 설정 백업: 관리 → **내보내기** / **불러오기**
 - 폰 홈 화면 추가: 브라우저 메뉴 → 홈 화면에 추가 (manifest 지원)
 
-## 수록 사이트 (2026-12-28 기준 27곳)
+## 수록 사이트 (2026-12-29 기준 27곳)
 
 | 사이트 | 주소 |
 |---|---|
@@ -38,7 +38,7 @@
 | 한국관광 원형 배지 | https://newrangx.github.io/korea-tour-badges/ |
 | 초등학교 교표 리디자인 | https://newrangx.github.io/school-emblems/ |
 | 글반장 배경 이미지 | https://newrangx.github.io/banjang-bg-lab/ |
-| 일러스트레이터 화풍 갤러리 | https://newrangx.github.io/illustrators-gallery/ |
+| 그림 작가 스터디 | https://newrangx.github.io/illustrators-gallery/ |
 | 100대 명산 배지 · 마그넷 | https://newrangx.github.io/mountain-goods/ |
 | 빈티지 캘린더 무드보드 | https://newrangx.github.io/vintage-calendar-board/ |
 | 둘레길 인증상장 | https://newrangx.github.io/completion-certs/ |
@@ -46,6 +46,13 @@
 
 사이트를 새로 만들면 상단 **관리**에서 **사이트 추가**로 등록하면 됩니다.
 홈페이지 관련 3곳·학습·전화영어·수학 놀이터 6곳·블로그 2곳·SNS 3곳은 각각 `홈페이지`·`Study`·`블로그 포스팅`·`SNS 캐러셀 · 릴스` 묶음 카드로 들어 있습니다(`assets/hub.js`의 `GROUP_LINKS`). 카드 배지의 `3곳`·`6곳`·`2곳`·`3곳`을 누르지 않고 **카드 자체를 누르면** 세부 링크 시트가 열리고, 각 링크는 기존처럼 `data-track`으로 클릭을 셉니다. `12월 말 세무 체크리스트`는 별도 카드에서 내렸지만 사이트·URL(`tax-checklist-2026/`)은 그대로 두고 `뉴랑마켓 인사이트` 카드의 바로가기 칩(`CARD_QUICK`)으로 엽니다. `취업 에이전트`(`job-agent-dashboard/`)는 2026-12-28 `RETIRED`로 허브 카드에서만 내렸고 사이트·URL·파일은 그대로 보존합니다.
+
+## v59 변경 (2026-12-29)
+- **`일러스트레이터 화풍 갤러리` → `그림 작가 스터디`**: 카드 이름·설명 갱신(`165인 · 420장 · 4분류·랜덤·기사형 프로필`, URL 동일). `RENAMED`·`DESC_UPDATES`에 옛 이름·옛 설명 마이그레이션 추가.
+- **`빈티지 캘린더 무드보드` 설명 최신화**: `75건 · 해외 베스트셀러 17건(Amazon US/JP·라쿠텐·Etsy) · 판매처·평점·리뷰·순위 · 2개 비교` (`vintage-calendar-board` 커밋 `291c1e0`).
+- **`매출 현황` 카드 설명 최신화**: `v7.4 · 총액·부가세10%·3.3% 분리 · 구글 시트 동기화 · 100일 실행` (`DESC_UPDATES` 포함 · `ops-dashboard` 커밋 `148f987`).
+- **`UPDATED_BAKED`**: `ops-dashboard` `2026-12-29T11:56:22+09:00`(커밋 `148f987`) · `illustrators-gallery` `2026-12-29T12:03:05+09:00`(커밋 `04eff5e`) · `vintage-calendar-board` `2026-12-29T00:56:29+09:00`(커밋 `291c1e0`). `index.html` 최종 업데이트 `2026.12.29 12:03` · `assets/hub.js?v=59` · `assets/hub.css?v=25`.
+- **`repo/` 하위 사이트 모달·팝업 ESC·바깥 클릭 닫기 전수 점검**: `math4` 본체·`math4/muse` 결과 모달, `link-bio` 편집 패널, `newr-redesign` 모바일 메뉴에 닫기 보강. 나머지 사이트는 기존 동작 확인(자세한 표는 작업 보고 참조).
 
 ## v58 변경 (2026-12-29)
 - **`초등 교표 복원 갤러리` → `초등학교 교표 리디자인`**: 카드 이름·설명을 `school-emblems` 커밋 `b3a676f` 기준으로 갱신(`서울·경기 75곳 실제 교표(75/75 확보 · 저화질 64곳) · 전교생 2026 배지 · 폐교 위험 19곳 제외 · 2곳 비교 · 복원 큐`). `RENAMED`·`DESC_UPDATES`에 옛 이름·옛 설명 마이그레이션 추가.

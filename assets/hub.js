@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v58 (12-29: 초등 교표 복원 갤러리 → 초등학교 교표 리디자인 이름·설명 갱신 — 75곳 · 폐교 위험 19곳 제외 · 전교생 2026 배지 · UPDATED_BAKED schoolemblems 갱신) */
+/* 메인 허브 · hub.js · v59 (12-29: 그림 작가 스터디 이름·설명 갱신 — 165인 · 420장 · 4분류·랜덤·기사형 프로필 · 빈티지 캘린더 75건 · 해외 베스트셀러 17건 · 매출 현황 v7.4 총액·부가세10%·3.3% 분리 · UPDATED_BAKED 갱신) */
 (() => {
   'use strict';
 
@@ -40,7 +40,9 @@
     { url: 'https://newrangx.github.io/completion-certs/', from: '전국 완주·인증 상장·뱃지 사례', to: '둘레길 인증상장' },
     { url: 'https://newrangx.github.io/pop-studio/', from: 'POP 글씨 스튜디오', to: 'POP 글씨 메이커' },
     { url: 'https://newrangx.github.io/mountain-goods/', from: '정상석·등산 굿즈 조사', to: '100대 명산 배지 · 마그넷' },
-    { url: 'https://newrangx.github.io/school-emblems/', from: '초등 교표 복원 갤러리', to: '초등학교 교표 리디자인' }
+    { url: 'https://newrangx.github.io/school-emblems/', from: '초등 교표 복원 갤러리', to: '초등학교 교표 리디자인' },
+    { url: 'https://newrangx.github.io/illustrators-gallery/', from: '일러스트레이터 화풍 갤러리', to: '그림 작가 스터디' },
+    { url: 'https://newrangx.github.io/illustrators-gallery/', from: '일러스트레이터 스터디', to: '그림 작가 스터디' }
   ];
   /* 하나로 묶은 카드 — 저장본에 옛 기본 카드가 남아 있으면 묶음 카드 하나로 바꾼다. */
   const MERGED_INTO = [
@@ -167,7 +169,16 @@
       to: '디자인 3안 2개 나란히 비교 · 형태 3종(44/58/정사각/직사각, 75mm 중단) · 시장 레퍼런스 25종 비교 · 파일럿 10산 · 100대 명산 체크리스트' },
     { url: 'https://newrangx.github.io/school-emblems/',
       from: '서울·경기 오래된 초등학교 34곳 실제 교표(34/34 확보 · 실측 저화질 31곳) · 2곳 비교 · 복원 큐',
-      to: '서울·경기 75곳 실제 교표(75/75 확보 · 저화질 64곳) · 전교생 2026 배지 · 폐교 위험 19곳 제외 · 2곳 비교 · 복원 큐' }
+      to: '서울·경기 75곳 실제 교표(75/75 확보 · 저화질 64곳) · 전교생 2026 배지 · 폐교 위험 19곳 제외 · 2곳 비교 · 복원 큐' },
+    { url: 'https://newrangx.github.io/illustrators-gallery/',
+      from: '유명 일러스트레이터 71인 · 대표작 143장(꼭 알아야 할 작가 21인) · 2인 비교 · 그림 보드 취향 축',
+      to: '165인 · 420장 · 4분류·랜덤·기사형 프로필' },
+    { url: 'https://newrangx.github.io/vintage-calendar-board/',
+      from: '국내·일본·해외·PD 아카이브 51건(실사 51/51) · 가격·형태 필터 · 2개 비교 · 2027 개편 후보',
+      to: '75건 · 해외 베스트셀러 17건(Amazon US/JP·라쿠텐·Etsy) · 판매처·평점·리뷰·순위 · 2개 비교' },
+    { url: 'https://newrangx.github.io/ops-dashboard/',
+      from: '5채널 매출 장부 · 구글 시트 동기화 · 100일 실행',
+      to: 'v7.4 · 총액·부가세10%·3.3% 분리 · 구글 시트 동기화 · 100일 실행' }
   ];
 
   const DEFAULT_SITES = [
@@ -175,7 +186,7 @@
       id: 'ops',
       name: '매출 현황',
       url: 'https://newrangx.github.io/ops-dashboard/',
-      desc: '5채널 매출 장부 · 구글 시트 동기화 · 100일 실행',
+      desc: 'v7.4 · 총액·부가세10%·3.3% 분리 · 구글 시트 동기화 · 100일 실행',
       locked: true
     },
     {
@@ -327,9 +338,9 @@
     },
     {
       id: 'illustratorsgallery',
-      name: '일러스트레이터 화풍 갤러리',
+      name: '그림 작가 스터디',
       url: 'https://newrangx.github.io/illustrators-gallery/',
-      desc: '유명 일러스트레이터 71인 · 대표작 143장(꼭 알아야 할 작가 21인) · 2인 비교 · 그림 보드 취향 축',
+      desc: '165인 · 420장 · 4분류·랜덤·기사형 프로필',
       locked: false
     },
     {
@@ -343,7 +354,7 @@
       id: 'vintagecalendar',
       name: '빈티지 캘린더 무드보드',
       url: 'https://newrangx.github.io/vintage-calendar-board/',
-      desc: '국내·일본·해외·PD 아카이브 51건(실사 51/51) · 가격·형태 필터 · 2개 비교 · 2027 개편 후보',
+      desc: '75건 · 해외 베스트셀러 17건(Amazon US/JP·라쿠텐·Etsy) · 판매처·평점·리뷰·순위 · 2개 비교',
       locked: false
     },
     {
@@ -782,7 +793,7 @@
   /* 카드에 처음부터 보여 줄 갱신 시각 — 허브를 고칠 때마다 저장소 마지막 커밋 시각으로 맞춰 둔다.
      (GitHub API가 막혀도 빈 칸 대신 이 값이 남고, 받아 오면 더 새 값으로 바뀐다) */
   const UPDATED_BAKED = {
-    'https://newrangx.github.io/ops-dashboard/': '2026-12-25T23:18:56+09:00',
+    'https://newrangx.github.io/ops-dashboard/': '2026-12-29T11:56:22+09:00',
     'https://newrangx.github.io/newrang-market-insight/': '2026-12-26T23:21:21+09:00',
     'https://newrangx.github.io/job-agent-dashboard/': '2026-12-27T09:16:38+09:00',
     'https://newrangx.github.io/hanwha-interview.html': '2026-12-21T11:27:23+09:00',
@@ -817,8 +828,8 @@
     'https://newrangx.github.io/pop-studio/': '2026-12-28T22:15:04+09:00',
     'https://newrangx.github.io/korea-tour-badges/': '2026-12-28T23:13:00+09:00',
     'https://newrangx.github.io/school-emblems/': '2026-12-29T00:50:27+09:00',
-    'https://newrangx.github.io/illustrators-gallery/': '2026-12-28T23:27:56+09:00',
-    'https://newrangx.github.io/vintage-calendar-board/': '2026-12-28T23:27:18+09:00'
+    'https://newrangx.github.io/illustrators-gallery/': '2026-12-29T12:03:05+09:00',
+    'https://newrangx.github.io/vintage-calendar-board/': '2026-12-29T00:56:29+09:00'
   };
   let statusMap = readStatus();
 

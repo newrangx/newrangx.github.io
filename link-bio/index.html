@@ -720,6 +720,10 @@ main{flex:1}
     if (DS) { DS.put('layout', state); pushClicks(); }
   }
 
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && editOpen) closeEdit();
+  });
+
   /* ---------- 시작 ---------- */
   renderTopctl();
   render();

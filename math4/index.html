@@ -2318,13 +2318,17 @@ function onLevelUp(lv) {
 /* ---------- 모달 ---------- */
 function openModal(html, opts = {}) {
   const root = document.getElementById('modalRoot');
-  root.innerHTML = `<div class="modal-back" data-act="${opts.persistent ? 'noop' : 'close-modal-back'}"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
+  root.innerHTML = `<div class="modal-back" data-act="close-modal-back"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
   document.body.style.overflow = 'hidden';
 }
 function closeModal() {
   document.getElementById('modalRoot').innerHTML = '';
   document.body.style.overflow = '';
 }
+/* ESC 로도 열린 모달 닫기 (2026-12-29) */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.querySelector('#modalRoot .modal-back')) { e.preventDefault(); closeModal(); }
+});
 
 /* ---------- 테마 토글 버튼, 전역 클릭 ---------- */
 document.addEventListener('click', (e) => {
@@ -3118,6 +3122,8 @@ function nextOrResult() {
   loadQuestion();
 }
 function showResult() {
+  if (play.resultShown) { show('home'); return; }
+  play.resultShown = true;
   const u = UNIT_BY_ID[play.unitId]; const lm = LEVEL_META[play.lv];
   const stars = play.wrong === 0 ? 3 : play.wrong <= 2 ? 2 : 1;
   const rec = getLevelRecord(play.unitId, play.lv);

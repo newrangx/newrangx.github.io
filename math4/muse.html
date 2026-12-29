@@ -674,8 +674,18 @@ function finishUnit(){
   document.getElementById("overlay").classList.add("show");
   burst(46);
   const close=()=>document.getElementById("overlay").classList.remove("show");
-  document.getElementById("homeBtn").onclick=()=>{close();renderHome();};
+  const dismiss=()=>{close();renderHome();};
+  const ov=document.getElementById("overlay");
+  ov.onclick=(e)=>{ if(e.target===ov) dismiss(); };
+  document.getElementById("homeBtn").onclick=dismiss;
   document.getElementById("againBtn").onclick=()=>{close();startUnit(unit.id);};
+  if(!window.__museResultEsc){
+    window.__museResultEsc=true;
+    document.addEventListener("keydown",(e)=>{
+      const o=document.getElementById("overlay");
+      if(e.key==="Escape" && o && o.classList.contains("show")){ o.classList.remove("show"); renderHome(); }
+    });
+  }
 }
 function burst(n){
   const colors=["#5b9a7d","#e8b64c","#7aa7c7","#c97b84","#9a8ac2"];
