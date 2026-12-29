@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v62 (12-29: 뱃지 72편 검수 보드 카드 추가 — 72편 · 오타 5건 · bgts 79장 교체 · 완료 숨김 · UPDATED_BAKED 갱신) */
+/* 메인 허브 · hub.js · v63 (12-29: `뉴랑 작업실` 카드 추가 — https://newrangx.github.io/note/ · 디자인 · 제작 노트 · 기록 (10편) · Pages CMS · blog-preview 아코디언 개편 반영 · UPDATED_BAKED 갱신) */
 (() => {
   'use strict';
 
@@ -318,6 +318,13 @@
       locked: false
     },
     {
+      id: 'note',
+      name: '뉴랑 작업실',
+      url: 'https://newrangx.github.io/note/',
+      desc: '디자인 · 제작 노트 · 기록 (10편) · Pages CMS',
+      locked: false
+    },
+    {
       id: 'addash',
       name: '검색 광고',
       url: 'https://newrangx.github.io/ad-dashboard/',
@@ -481,10 +488,17 @@
       else s.sites.push(clone(def));
     });
 
-    // 새 기본 사이트가 생기면 기존 저장본에도 이어 붙인다. 사용자가 지운 것은 되살리지 않는다.
+    // 새 기본 사이트가 생기면 기존 저장본에도 DEFAULT_SITES 순서의 자리에 넣는다. 사용자가 지운 것은 되살리지 않는다.
     const known = new Set(s.sites.map((x) => x.url));
-    DEFAULT_SITES.forEach((d) => {
-      if (!known.has(d.url) && !s.removed.includes(d.url)) s.sites.push(clone(d));
+    DEFAULT_SITES.forEach((d, di) => {
+      if (known.has(d.url) || s.removed.includes(d.url)) return;
+      let at = -1;
+      for (let k = di - 1; k >= 0 && at < 0; k--) {
+        const prevIdx = s.sites.findIndex((x) => x.url === DEFAULT_SITES[k].url);
+        if (prevIdx >= 0) at = prevIdx + 1;
+      }
+      if (at < 0) s.sites.push(clone(d)); else s.sites.splice(at, 0, clone(d));
+      known.add(d.url);
     });
     return s;
   }
@@ -765,6 +779,7 @@
     ,illustratorsgallery: '<path d="M15.5 4.5l4 4-8.2 8.2-4-4z"/><path d="M7.3 12.7 4.5 19.5l6.8-2.8"/><path d="m13.5 6.5 4 4"/>'
     ,vintagecalendar: '<rect x="3.5" y="5.5" width="17" height="14.5" rx="2.5"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/><path d="M8.5 14h2M13.5 14h2M8.5 17h2"/>'
     ,badge72review: '<rect x="4" y="3.5" width="16" height="17" rx="2.2"/><path d="M8 8.5h8M8 12h8M8 15.5h4.5"/><path d="m14.8 16.6 1.6 1.6 2.7-2.9"/>'
+    ,note: '<rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8 4v16"/><path d="M11 8.5h5M11 12h5M11 15.5h3.2"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -776,7 +791,7 @@
     minicert: 'sage', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
     illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber', taxcheck: 'sand', popstudio: 'amber', gbsnspreview: 'lilac', koreatourbadges: 'rose', bloggroup: 'mist', snsgroup: 'rose',
-    schoolemblems: 'sage', illustratorsgallery: 'lilac', vintagecalendar: 'amber', badge72review: 'amber'
+    schoolemblems: 'sage', illustratorsgallery: 'lilac', vintagecalendar: 'amber', badge72review: 'amber', note: 'sage'
   };
   function cardIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -826,6 +841,7 @@
     'https://newrangx.github.io/illustrators-gallery/': ['newrangx/illustrators-gallery', ''],
     'https://newrangx.github.io/vintage-calendar-board/': ['newrangx/vintage-calendar-board', ''],
     'https://newrangx.github.io/badge-72-review/': ['newrangx/newrangx.github.io', 'badge-72-review'],
+    'https://newrangx.github.io/note/': ['newrangx/note', ''],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -848,7 +864,7 @@
     'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-25T22:24:55+09:00',
     'https://newrangx.github.io/mini-cert-studio/': '2026-12-25T22:12:15+09:00',
     'https://newrangx.github.io/badge-insight-web/': '2026-12-25T22:24:49+09:00',
-    'https://newrangx.github.io/blog-preview/': '2026-12-25T23:18:53+09:00',
+    'https://newrangx.github.io/blog-preview/': '2026-12-29T22:21:00+09:00',
     'https://newrangx.github.io/ad-dashboard/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/circle-badge-lab/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/link-bio/': '2026-12-24T02:34:29+09:00',
@@ -869,7 +885,8 @@
     'https://newrangx.github.io/school-emblems/': '2026-12-29T13:04:41+09:00',
     'https://newrangx.github.io/illustrators-gallery/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/vintage-calendar-board/': '2026-12-29T13:13:52+09:00',
-    'https://newrangx.github.io/badge-72-review/': '2026-12-29T21:20:00+09:00'
+    'https://newrangx.github.io/badge-72-review/': '2026-12-29T21:20:00+09:00',
+    'https://newrangx.github.io/note/': '2026-12-29T20:18:44+09:00'
   };
   let statusMap = readStatus();
 
