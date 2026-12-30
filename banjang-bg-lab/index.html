@@ -781,7 +781,7 @@ body.ovon .shot .gline{display:block}
 <main class="wrap">
 
   <nav class="tabs" role="tablist" aria-label="화면 전환">
-    <button type="button" role="tab" data-tab="gallery" class="on" aria-selected="true">갤러리 <span class="tn" id="tabCount">140</span></button>
+    <button type="button" role="tab" data-tab="gallery" class="on" aria-selected="true">갤러리 <span class="tn" id="tabCount">332</span></button>
     <button type="button" role="tab" data-tab="algo" aria-selected="false">알고리즘 · 프롬프트</button>
     <button type="button" role="tab" data-tab="guide" aria-selected="false">프롬프트 비교 가이드</button>
   </nav>
@@ -866,7 +866,7 @@ body.ovon .shot .gline{display:block}
       <p class="note">갤러리·검색·태그 필터·누적 현황·선호 학습은 전부 <code>images.json</code> 하나에서 나옵니다. 원본 폴더: <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">20 AI 에이전트 &gt; 글반장_배경이미지</a></p>
     </details>
 
-    <p class="foot-note">글반장 배경 이미지 v10 (2026-12-28) · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (140장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
+    <p class="foot-note">글반장 배경 이미지 v11 (2026-12-30) · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (332장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
   </section>
 
   <!-- ══════════ 알고리즘 · 프롬프트 탭 ══════════ -->
@@ -1203,7 +1203,7 @@ body.ovon .shot .gline{display:block}
       <div class="modal-head">
         <h3 id="mTitle"></h3>
         <div class="mhead-r">
-          <span id="mCount" class="mcount" aria-live="polite" aria-label="현재 위치">1 / 140</span>
+          <span id="mCount" class="mcount" aria-live="polite" aria-label="현재 위치">1 / 332</span>
           <button type="button" id="mClose" class="icon-btn" aria-label="닫기">✕</button>
         </div>
       </div>
@@ -1373,14 +1373,14 @@ var PILLAR_SHORT = {
   '1_dusk_silhouette':'황혼·실루엣', '2_dark_interior':'어둠·야경', '3_nature_journey':'자연·여정',
   '4_bw_drama':'흑백 드라마', '5_object_metaphor':'오브제 은유', '6_illustration':'일러스트'
 };
-var BATCH_SHORT = { photo30_r1:'실사30 r1', muse_photo4_r1:'실사4 r1', photo30_v2:'실사30 v2', muse_photo4_v2:'실사 v2', photo30:'실사대량', photo9:'실사판', muse_photo4:'뮤대리 실사', round5:'5차 DNA', round4:'4차 미니멀', round3:'3차', legacy:'기존 1~2차' };
+var BATCH_SHORT = { ji_r2:'실사10 r2', muse_r2:'뮤대리 r2 4', photo30_r1:'실사30 r1', ji_r3:'실사20 r3', ji_r4:'실사20 r4', muse_photo4_r1:'실사4 r1', photo30_v2:'실사30 v2', muse_photo4_v2:'실사 v2', photo30:'실사대량', photo9:'실사판', muse_photo4:'뮤대리 실사', round5:'5차 DNA', round4:'4차 미니멀', round3:'3차', legacy:'기존 1~2차', ji_r5:'실사20 r5', ji_r6:'실사20 r6', ji_r7:'실사20 r7', ji_r8:'실사20 r8', ji_r9:'실사20 r9', list48:'목록 48장' };
 var AXES = [
   { key:'tone_bucket', label:'밝기', weight:18, vals:['dark_lowkey','midtone','bright_clean'], names:{dark_lowkey:'다크·저조도', midtone:'중간톤', bright_clean:'밝음'} },
   { key:'color_temp', label:'색온도', weight:8, vals:['warm','neutral_bw','cool'], names:{warm:'웜', neutral_bw:'뉴트럴·흑백', cool:'쿨'} },
   { key:'has_human_silhouette', label:'인물 실루엣', weight:12, vals:['true','false'], names:{'true':'인물 있음', 'false':'인물 없음'} },
   { key:'is_photo', label:'실사/일러스트', weight:20, vals:['true','false'], names:{'true':'실사', 'false':'일러스트'} },
   { key:'story_pillar', label:'6대 기둥', weight:10, vals:['1_dusk_silhouette','2_dark_interior','3_nature_journey','4_bw_drama','5_object_metaphor','6_illustration'], names:PILLAR_SHORT },
-  { key:'batch', label:'배치·AI', weight:6, vals:['photo30_r1','muse_photo4_r1','photo30_v2','muse_photo4_v2','photo30','photo9','muse_photo4','round5','round4','round3','legacy'], names:BATCH_SHORT }
+  { key:'batch', label:'배치·AI', weight:6, vals:['ji_r2','muse_r2','photo30_r1','ji_r3','ji_r4','muse_photo4_r1','photo30_v2','muse_photo4_v2','photo30','photo9','muse_photo4','round5','round4','round3','legacy','ji_r5','ji_r6','ji_r7','ji_r8','ji_r9','list48'], names:BATCH_SHORT }
 ];
 var PRIOR = {
   tone_bucket: { dark_lowkey:0.30, midtone:0.20, bright_clean:0.05 },
@@ -1388,7 +1388,7 @@ var PRIOR = {
   has_human_silhouette: { 'true':0.25, 'false':-0.10 },
   is_photo: { 'true':0.50, 'false':-0.50 },
   story_pillar: { '1_dusk_silhouette':0.20, '2_dark_interior':0.15, '3_nature_journey':0.20, '4_bw_drama':0.10, '5_object_metaphor':0.08, '6_illustration':-0.30 },
-  batch: { photo30_r1:0.15, muse_photo4_r1:0.10, photo30_v2:0.15, muse_photo4_v2:0.10, photo30:0.15, photo9:0.12, muse_photo4:0.10, round5:0.02, round4:-0.10, round3:-0.15, legacy:-0.05 }
+  batch: { ji_r2:0.12, muse_r2:0.10, photo30_r1:0.15, ji_r3:0.14, ji_r4:0.12, muse_photo4_r1:0.10, photo30_v2:0.15, muse_photo4_v2:0.10, photo30:0.15, photo9:0.12, muse_photo4:0.10, round5:0.02, round4:-0.10, round3:-0.15, legacy:-0.05, ji_r5:0.14, ji_r6:0.14, ji_r7:0.14, ji_r8:0.14, ji_r9:0.14, list48:0.08 }
 };
 /* ── v7: 인물 다양성 필수 규칙 (2026-12-27 한성 님 지시 — 지과장·뮤대리·피클 공통) ── */
 var PEOPLE_RULE = {

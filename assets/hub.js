@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v65 (12-30: `북마크` 카드 최신 수치 반영 — 고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · UPDATED_BAKED 갱신 · 설명 숫자 앞으로) */
+/* 메인 허브 · hub.js · v66 (12-30: 상단 `우선 처리` 섹션·`홈 화면 앱` 안내 제거 · 글반장 배경 이미지 v11 반영 · UPDATED_BAKED 갱신) */
 (() => {
   'use strict';
 
@@ -215,6 +215,13 @@
     { url: 'https://newrangx.github.io/bookmark-dashboard/',
       from: '인스타·스레드·X·텔레그램 저장 글 · 고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집',
       to: '고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집' }
+,
+    { url: 'https://newrangx.github.io/banjang-bg-lab/',
+      from: 'v10 · 140장 · AI 팀 진행 보드·개선·승인 메모 정리 · 좋아요 이미지 = 10년 원본 톤 신규 생성·3인 프롬프트 고도화(✦ 인페인팅 제거) · 사유 20개 누적순 · 제작 AI·날짜 큰 배지',
+      to: 'v11 · 332장 (r2~r9 +140 · 뮤대리 r2 4 · 목록 48장 신규) · 제미나이 290·뮤즈 20·피클 22 · ✦ 워터마크 인페인팅 제거 · 사유 20개 누적순 · 제작 AI·날짜 큰 배지' },
+    { url: 'https://newrangx.github.io/pop-origin/',
+      from: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고',
+      to: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고 + 치매 배지 HTML 미리보기(실판매 14건·공식 통계·A/B/C 사양 탭)' }
   ];
 
   const DEFAULT_SITES = [
@@ -320,7 +327,7 @@
       id: 'bloggroup',
       name: '블로그 포스팅',
       url: 'https://newrangx.github.io/pop-origin/',
-      desc: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고',
+      desc: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고 + 치매 배지 HTML 미리보기(실판매 14건·공식 통계·A/B/C 사양 탭)',
       locked: false
     },
     {
@@ -383,7 +390,7 @@
       id: 'banjangbglab',
       name: '글반장 배경 이미지',
       url: 'https://newrangx.github.io/banjang-bg-lab/',
-      desc: 'v10 · 140장 · AI 팀 진행 보드·개선·승인 메모 정리 · 좋아요 이미지 = 10년 원본 톤 신규 생성·3인 프롬프트 고도화(✦ 인페인팅 제거) · 사유 20개 누적순 · 제작 AI·날짜 큰 배지',
+      desc: 'v11 · 332장 (r2~r9 +140 · 뮤대리 r2 4 · 목록 48장 신규) · 제미나이 290·뮤즈 20·피클 22 · ✦ 워터마크 인페인팅 제거 · 사유 20개 누적순 · 제작 AI·날짜 큰 배지',
       locked: false
     },
     {
@@ -569,19 +576,10 @@
         }
         return;
       }
-      if (key === 'priorityHidden' || key === 'priorityMuted' || key === 'priorityRemoved') {
-        syncPriorityFlagKey(key, value);
-      }
     });
     hubSync.start().then((ok) => {
       if (!ok) return;
       if (hubSync.value('layout') === undefined) pushLayout();
-      ['priorityHidden', 'priorityMuted', 'priorityRemoved'].forEach((k) => {
-        if (hubSync.value(k) === undefined) {
-          const map = priorityMapOf(k);
-          if (Object.keys(map).length) hubSync.put(k, map);
-        }
-      });
     });
   }
 
@@ -883,9 +881,9 @@
     'https://newrangx.github.io/procreate-lab/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/english-kids/': '2026-12-22T22:45:51+09:00',
     'https://newrangx.github.io/english-adult/': '2026-12-24T00:36:38+09:00',
-    'https://newrangx.github.io/pop-origin/': '2026-12-29T14:00:00+09:00',
+    'https://newrangx.github.io/pop-origin/': '2026-12-30T13:45:00+09:00',
     'https://newrangx.github.io/gb-sns-preview/': '2026-12-27T23:45:38+09:00',
-    'https://newrangx.github.io/banjang-bg-lab/': '2026-12-28T23:13:00+09:00',
+    'https://newrangx.github.io/banjang-bg-lab/': '2026-12-30T13:45:00+09:00',
     'https://newrangx.github.io/pop-studio/': '2026-12-28T22:15:04+09:00',
     'https://newrangx.github.io/korea-tour-badges/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/school-emblems/': '2026-12-29T13:04:41+09:00',
@@ -1016,226 +1014,10 @@
     if (changed) paintStatus();
   }
 
-  /* ---------- 우선 처리 · 컨펌·검토 필요 (data/priority.json) ---------- */
-  /* 정적 JSON 한 장만 읽어서 표시한다. 지과장·뮤대리가 내용을 모아 PR로 올리면
-     허브 코드는 손대지 않고 파일만 바꿔 합치면 된다. 접기 상태는 이 기기에 저장한다.
-     상태는 세 가지다 — done(완료·보관함으로 접기) · muted(숨기기) · removed(삭제). */
-  const PRIORITY_FILE = 'data/priority.json';
-  const PRIORITY_KEY = 'newrang-hub-priority-open';
-  const PRIORITY_HIDE_KEY = 'newrang-hub-priority-hidden';
-  const PRIORITY_MUTE_KEY = 'newrang-hub-priority-muted';
-  const PRIORITY_DEL_KEY = 'newrang-hub-priority-removed';
-  const PRIORITY_META_KEY = 'newrang-hub-priority-meta';
-  const PRIORITY_KINDS = { deadline: '마감', interview: '면접', confirm: '컨펌', check: '확인', review: '검토' };
-  let priority = null;
-  let priorityOpen = true;
-  let priorityHidden = {};
-  let priorityMuted = {};
-  let priorityRemoved = {};
-  let priorityMeta = {};
-  try { priorityOpen = localStorage.getItem(PRIORITY_KEY) !== '0'; } catch (e) {}
-
-  function readFlagStore(k) {
-    try {
-      const raw = JSON.parse(localStorage.getItem(k) || '{}');
-      if (raw && typeof raw === 'object' && !Array.isArray(raw)) return raw;
-    } catch (e) {}
-    return {};
-  }
-  priorityHidden = readFlagStore(PRIORITY_HIDE_KEY);
-  priorityMuted = readFlagStore(PRIORITY_MUTE_KEY);
-  priorityRemoved = readFlagStore(PRIORITY_DEL_KEY);
-  try {
-    const raw = JSON.parse(localStorage.getItem(PRIORITY_META_KEY) || '{}');
-    if (raw && typeof raw === 'object' && !Array.isArray(raw)) priorityMeta = raw;
-  } catch (e) { priorityMeta = {}; }
-
-  function priorityItems() {
-    return priority && Array.isArray(priority.items) ? priority.items : [];
-  }
-  function priorityMapOf(key) {
-    if (key === 'priorityMuted') return priorityMuted;
-    if (key === 'priorityRemoved') return priorityRemoved;
-    return priorityHidden;
-  }
-  function savePriorityFlags() {
-    try {
-      localStorage.setItem(PRIORITY_HIDE_KEY, JSON.stringify(priorityHidden));
-      localStorage.setItem(PRIORITY_MUTE_KEY, JSON.stringify(priorityMuted));
-      localStorage.setItem(PRIORITY_DEL_KEY, JSON.stringify(priorityRemoved));
-      localStorage.setItem(PRIORITY_META_KEY, JSON.stringify(priorityMeta));
-    } catch (e) {}
-  }
-  function pushPriorityFlags() {
-    if (!hubSync || hubSync.status() !== 'on') return;
-    hubSync.put('priorityHidden', priorityHidden);
-    hubSync.put('priorityMuted', priorityMuted);
-    hubSync.put('priorityRemoved', priorityRemoved);
-  }
-  function isPriorityFlag(map, id) {
-    const e = map && map[String(id)];
-    return !!(e && e.v);
-  }
-  function isPriorityDone(id) { return isPriorityFlag(priorityHidden, id); }
-  function isPriorityMuted(id) { return isPriorityFlag(priorityMuted, id); }
-  function isPriorityRemoved(id) { return isPriorityFlag(priorityRemoved, id); }
-  function isPriorityActive(id) { return !isPriorityDone(id) && !isPriorityMuted(id) && !isPriorityRemoved(id); }
-
-  /* 상태 값 — { id: { v: 0|1, t: 시각 } }. dsync 'hub' 앱의 priorityHidden(done)·priorityMuted·priorityRemoved 키로
-     폰·PC가 합쳐진다. 세 키 모두 같은 시각 t로 함께 적어 마지막 조작이 이긴다. */
-  function setPriorityStatus(id, status) {
-    const t = Date.now();
-    const apply = (map, on) => (window.DSync ? DSync.setFlag(map, id, on, t) : Object.assign({}, map, { [String(id)]: { v: on ? 1 : 0, t: t } }));
-    priorityHidden = apply(priorityHidden, status === 'done');
-    priorityMuted = apply(priorityMuted, status === 'muted');
-    priorityRemoved = apply(priorityRemoved, status === 'removed');
-    if (status === 'removed') {
-      const it = priorityItems().find((x) => String(x.id) === String(id));
-      if (it) priorityMeta[String(id)] = { title: it.title || '', kind: it.kind || 'review', note: it.note || '', removedAt: t };
-    }
-    savePriorityFlags();
-    pushPriorityFlags();
-  }
-
-  function syncPriorityFlagKey(key, value) {
-    const remote = value && typeof value === 'object' ? value : {};
-    const local = priorityMapOf(key);
-    const merged = window.DSync ? DSync.mergeFlags(local, remote) : remote;
-    if (!DSync.sameJSON(merged, local)) {
-      if (key === 'priorityMuted') priorityMuted = merged;
-      else if (key === 'priorityRemoved') priorityRemoved = merged;
-      else priorityHidden = merged;
-      savePriorityFlags();
-      renderPriority();
-      renderArchive();
-      renderTrash();
-    }
-    if (!DSync.sameJSON(merged, remote)) hubSync.put(key, merged);
-  }
-
-  /* 오늘(KST)과 기한 날짜의 차이 — 오늘 0, 내일 1, 지남 -1 */
-  function priorityDayDiff(due) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(due || ''));
-    if (!m) return null;
-    const dueDay = Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000;
-    const n = kstParts(new Date());
-    const today = Date.UTC(+n.year, +n.month - 1, +n.day) / 86400000;
-    return Math.round(dueDay - today);
-  }
-  function priorityDueText(due) {
-    const diff = priorityDayDiff(due);
-    if (diff === null) return '';
-    const p = String(due).split('-');
-    const md = (+p[1]) + '.' + (+p[2]);
-    if (diff < 0) return md + ' · 기한 지남';
-    if (diff === 0) return md + ' · 오늘 마감';
-    if (diff === 1) return md + ' · 내일 마감';
-    return md + ' · D-' + diff;
-  }
-
-  function renderPriority() {
-    const sec = $('#priority');
-    if (!sec) return;
-    const items = priorityItems();
-    if (!items.length) { sec.hidden = true; return; }
-    sec.hidden = false;
-
-    const kindRank = { deadline: 0, interview: 1, confirm: 2, check: 3, review: 4 };
-    const sorted = items.slice().sort((a, b) => {
-      const da = priorityDayDiff(a.due), db = priorityDayDiff(b.due);
-      const ua = da === null ? 9999 : da, ub = db === null ? 9999 : db;
-      if (ua !== ub) return ua - ub;
-      return (kindRank[a.kind] == null ? 9 : kindRank[a.kind]) - (kindRank[b.kind] == null ? 9 : kindRank[b.kind]);
-    });
-    const visible = sorted.filter((it) => isPriorityActive(it.id));
-
-    $('#priorityCount').textContent = String(visible.length);
-    const updated = priority && priority.updated ? fmtUpdated(priority.updated) : '';
-    $('#prioritySub').textContent = updated ? updated + ' 기준' : '';
-
-    $('#priorityList').innerHTML = visible.length ? visible.map((it) => {
-      const kind = PRIORITY_KINDS[it.kind] ? it.kind : 'review';
-      const diff = priorityDayDiff(it.due);
-      const due = priorityDueText(it.due);
-      const link = it.link
-        ? `<a class="p-link" href="${esc(it.link)}">${esc(it.linkLabel || '열기')} →</a>` : '';
-      const iid = esc(it.id || '');
-      return `
-        <li class="p-item" data-kind="${kind}" data-id="${iid}">
-          <span class="p-kind">${esc(PRIORITY_KINDS[kind])}</span>
-          <div class="p-main">
-            <p class="p-title">${esc(it.title || '')}</p>
-            ${it.note ? `<p class="p-note">${esc(it.note)}</p>` : ''}
-          </div>
-          <div class="p-side">
-            ${due ? `<span class="p-due${diff !== null && diff <= 1 ? ' is-urgent' : ''}">${esc(due)}</span>` : ''}
-            ${link}
-          </div>
-          <div class="p-act">
-            <button class="p-done" type="button" data-priority-done="${iid}" aria-label="${esc((it.title || '항목') + ' 완료·보관함으로 옮기기')}" title="완료 처리하고 완료·보관함으로 옮기기">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>완료</span>
-            </button>
-            <button class="p-more" type="button" data-priority-more="${iid}" aria-label="${esc((it.title || '항목') + ' 관리')}" title="관리 — 완료·접기 · 숨기기 · 삭제">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>
-            </button>
-          </div>
-        </li>`;
-    }).join('') : '<li class="p-empty">표시할 우선 처리 항목이 없습니다. 완료·숨김·삭제한 항목은 보관함이나 숨김·삭제 관리에서 되돌릴 수 있습니다.</li>';
-
-    sec.classList.toggle('collapsed', !priorityOpen);
-    const btn = $('#priorityToggle');
-    if (btn) btn.setAttribute('aria-expanded', String(priorityOpen));
-  }
-
-  function loadPriority() {
-    if (location.protocol === 'file:') return;
-    fetch(PRIORITY_FILE, { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
-      .then((data) => { priority = data; renderPriority(); renderArchive(); renderTrash(); })
-      .catch(() => { /* 파일이 없거나 오프라인이면 섹션을 숨긴다 */ });
-  }
-
-  const priorityToggle = $('#priorityToggle');
-  if (priorityToggle) {
-    priorityToggle.addEventListener('click', () => {
-      priorityOpen = !priorityOpen;
-      try { localStorage.setItem(PRIORITY_KEY, priorityOpen ? '1' : '0'); } catch (e) {}
-      renderPriority();
-    });
-  }
-
-  const priorityList = $('#priorityList');
-  if (priorityList) {
-    priorityList.addEventListener('click', (ev) => {
-      const more = ev.target.closest('button[data-priority-more]');
-      if (more) { openItemDlg('priority', more.getAttribute('data-priority-more')); return; }
-      const btn = ev.target.closest('button[data-priority-done]');
-      if (!btn) return;
-      const id = btn.getAttribute('data-priority-done');
-      if (!id) return;
-      setPriorityStatus(id, 'done');
-      renderPriority();
-      renderArchive();
-      renderTrash();
-      toast('완료·보관함으로 옮겼습니다');
-    });
-  }
-
   /* ---------- 숨김 처리 (숨긴 사이트 · 접은 사이트) — 바깥 접기 + 안쪽 사이트 아코디언 ---------- */
-  /* 우선 처리 항목은 보관함에 넣지 않는다(2026-12-28 지시). 숨긴 사이트·접은 사이트만 모은다. */
   const ARCHIVE_KEY = 'newrang-hub-archive-open';
   let archiveOpen = false;
   try { archiveOpen = localStorage.getItem(ARCHIVE_KEY) === '1'; } catch (e) {}
-
-  function sortedPriorityItems() {
-    const kindRank = { deadline: 0, interview: 1, confirm: 2, check: 3, review: 4 };
-    return priorityItems().slice().sort((a, b) => {
-      const da = priorityDayDiff(a.due), db = priorityDayDiff(b.due);
-      const ua = da === null ? 9999 : da, ub = db === null ? 9999 : db;
-      if (ua !== ub) return ua - ub;
-      return (kindRank[a.kind] == null ? 9 : kindRank[a.kind]) - (kindRank[b.kind] == null ? 9 : kindRank[b.kind]);
-    });
-  }
 
   function archiveItems() {
     const out = [];
@@ -1343,9 +1125,7 @@
   function trashCounts() {
     const hiddenSites = state.sites.filter((s) => s.hidden);
     const deletedSites = deletedSitesList();
-    const muted = priorityItems().filter((it) => isPriorityMuted(it.id));
-    const removed = priorityItems().filter((it) => isPriorityRemoved(it.id));
-    return { hiddenSites, deletedSites, muted, removed, total: hiddenSites.length + deletedSites.length + muted.length + removed.length };
+    return { hiddenSites, deletedSites, total: hiddenSites.length + deletedSites.length };
   }
 
   function trashRowHTML(title, sub, act, key, btnLabel) {
@@ -1366,26 +1146,9 @@
     </section>`;
   }
 
-  function removedPriorityList() {
-    const out = [];
-    const seen = new Set();
-    priorityItems().filter((it) => isPriorityRemoved(it.id)).forEach((it) => {
-      seen.add(String(it.id));
-      out.push(it);
-    });
-    Object.keys(priorityRemoved).forEach((id) => {
-      const e = priorityRemoved[id];
-      if (!e || !e.v || seen.has(String(id))) return;
-      const m = priorityMeta[id] || {};
-      out.push({ id: id, title: m.title || id, kind: m.kind || 'review', note: m.note || '' });
-    });
-    return out;
-  }
-
   function renderTrash() {
     const c = trashCounts();
-    const removedP = removedPriorityList();
-    const total = c.hiddenSites.length + c.deletedSites.length + c.muted.length + removedP.length;
+    const total = c.total;
     const countEl = $('#trashCount');
     if (countEl) countEl.textContent = String(total);
     const mc = $('#manageTrashCount');
@@ -1394,9 +1157,7 @@
     if (!list) return;
     const secs = [
       trashSectionHTML('숨긴 사이트', c.hiddenSites.map((s) => trashRowHTML(s.name, prettyUrl(s.url), 'show-site', s.id, '표시'))),
-      trashSectionHTML('삭제한 사이트', c.deletedSites.map((d) => trashRowHTML(d.name, d.sub, 'restore-site', d.url, '되돌리기'))),
-      trashSectionHTML('숨긴 우선 처리', c.muted.map((it) => trashRowHTML(it.title || '', PRIORITY_KINDS[it.kind] || '', 'show-priority', it.id, '표시'))),
-      trashSectionHTML('삭제한 우선 처리', removedP.map((it) => trashRowHTML(it.title || '', PRIORITY_KINDS[it.kind] || '', 'restore-priority', it.id, '되돌리기')))
+      trashSectionHTML('삭제한 사이트', c.deletedSites.map((d) => trashRowHTML(d.name, d.sub, 'restore-site', d.url, '되돌리기')))
     ];
     list.innerHTML = secs.filter(Boolean).join('') || '<p class="trash-empty">숨기거나 삭제한 항목이 없습니다.</p>';
   }
@@ -1476,15 +1237,11 @@
           save(); render(); renderArchive(); renderTrash();
           toast('삭제한 사이트를 되돌렸습니다');
         }
-      } else if (act === 'show-priority' || act === 'restore-priority') {
-        setPriorityStatus(key, 'active');
-        renderPriority(); renderArchive(); renderTrash();
-        toast(act === 'show-priority' ? '우선 처리 항목을 다시 표시했습니다' : '삭제한 우선 처리 항목을 되돌렸습니다');
       }
     });
   }
 
-  /* ---------- 카드·우선 처리 항목 관리 (완료·접기 · 숨기기 · 삭제) ---------- */
+  /* ---------- 카드 항목 관리 (완료·접기 · 숨기기 · 삭제) ---------- */
   const itemDlg = $('#itemDlg');
   let itemTarget = null;
 
@@ -1496,25 +1253,14 @@
   }
 
   function openItemDlg(type, id) {
-    if (!itemDlg) return;
-    let name = '', desc = '', kindLabel = '', confirmText = '';
-    if (type === 'site') {
-      const s = state.sites.find((x) => x.id === id);
-      if (!s) return;
-      itemTarget = { type: 'site', id: s.id };
-      kindLabel = '사이트';
-      name = s.name;
-      desc = s.desc || prettyUrl(s.url);
-      confirmText = `"${s.name}"을(를) 목록에서 삭제할까요? 숨긴·삭제 항목 관리에서 언제든지 되돌릴 수 있습니다.`;
-    } else {
-      const it = priorityItems().find((x) => String(x.id) === String(id));
-      if (!it) return;
-      itemTarget = { type: 'priority', id: String(it.id) };
-      kindLabel = '우선 처리 · ' + (PRIORITY_KINDS[it.kind] || '검토');
-      name = it.title || '';
-      desc = it.note || priorityDueText(it.due) || '';
-      confirmText = `"${it.title || '항목'}"을(를) 우선 처리 목록에서 삭제할까요? 숨긴·삭제 항목 관리에서 되돌릴 수 있습니다.`;
-    }
+    if (!itemDlg || type !== 'site') return;
+    const s = state.sites.find((x) => x.id === id);
+    if (!s) return;
+    itemTarget = { type: 'site', id: s.id };
+    const kindLabel = '사이트';
+    const name = s.name;
+    const desc = s.desc || prettyUrl(s.url);
+    const confirmText = `"${s.name}"을(를) 목록에서 삭제할까요? 숨긴·삭제 항목 관리에서 언제든지 되돌릴 수 있습니다.`;
     $('#itemDlgKind').textContent = kindLabel;
     $('#itemDlgName').textContent = name;
     const descEl = $('#itemDlgDesc');
@@ -1523,36 +1269,26 @@
     $('#itemConfirmDesc').textContent = confirmText;
     resetItemView();
     const renameBtn = $('#itemActions') ? $('#itemActions').querySelector('button[data-item-act="rename"]') : null;
-    if (renameBtn) renameBtn.hidden = type !== 'site';
+    if (renameBtn) renameBtn.hidden = false;
     if (!itemDlg.open) itemDlg.showModal();
   }
 
   function foldTarget() {
     if (!itemTarget) return;
-    if (itemTarget.type === 'site') {
-      const s = state.sites.find((x) => x.id === itemTarget.id);
-      if (!s) return;
-      s.folded = true; s.hidden = false; s.foldedAt = new Date().toISOString();
-      save(); render(); renderArchive(); renderTrash();
-    } else {
-      setPriorityStatus(itemTarget.id, 'done');
-      renderPriority(); renderArchive(); renderTrash();
-    }
+    const s = state.sites.find((x) => x.id === itemTarget.id);
+    if (!s) return;
+    s.folded = true; s.hidden = false; s.foldedAt = new Date().toISOString();
+    save(); render(); renderArchive(); renderTrash();
     if (itemDlg.open) itemDlg.close();
     toast('완료·보관함으로 옮겼습니다');
   }
 
   function hideTarget() {
     if (!itemTarget) return;
-    if (itemTarget.type === 'site') {
-      const s = state.sites.find((x) => x.id === itemTarget.id);
-      if (!s) return;
-      s.hidden = true; s.folded = false; s.foldedAt = '';
-      save(); render(); renderArchive(); renderTrash();
-    } else {
-      setPriorityStatus(itemTarget.id, 'muted');
-      renderPriority(); renderArchive(); renderTrash();
-    }
+    const s = state.sites.find((x) => x.id === itemTarget.id);
+    if (!s) return;
+    s.hidden = true; s.folded = false; s.foldedAt = '';
+    save(); render(); renderArchive(); renderTrash();
     if (itemDlg.open) itemDlg.close();
     toast('숨겼습니다. 숨김·삭제 관리에서 다시 표시할 수 있습니다');
   }
@@ -1583,13 +1319,8 @@
   if (itemConfirmYes) {
     itemConfirmYes.addEventListener('click', () => {
       if (!itemTarget) return;
-      if (itemTarget.type === 'site') {
-        const s = state.sites.find((x) => x.id === itemTarget.id);
-        if (s) deleteSite(s);
-      } else {
-        setPriorityStatus(itemTarget.id, 'removed');
-        renderPriority(); renderArchive(); renderTrash();
-      }
+      const s = state.sites.find((x) => x.id === itemTarget.id);
+      if (s) deleteSite(s);
       if (itemDlg.open) itemDlg.close();
       toast('삭제했습니다. 숨김·삭제 관리에서 되돌릴 수 있습니다');
     });
@@ -1800,7 +1531,8 @@
     bloggroup: [
       { label: 'POP 글씨 기원 · 해외사례', sub: 'pop-origin', url: 'https://newrangx.github.io/pop-origin/', name: 'POP 글씨 기원 · 해외사례' },
       { label: '업로드용 안전 버전 (PD/CC 15 + AI 연출 6)', sub: 'pop-origin/safe.html', url: 'https://newrangx.github.io/pop-origin/safe.html', name: 'POP 글씨 기원 — 업로드용 안전 버전' },
-      { label: '글반장 운세·타로 · 수학 놀이터', sub: 'blog-preview', url: 'https://newrangx.github.io/blog-preview/', name: '글반장 운세·타로 · 수학 놀이터' }
+      { label: '글반장 운세·타로 · 수학 놀이터', sub: 'blog-preview', url: 'https://newrangx.github.io/blog-preview/', name: '글반장 운세·타로 · 수학 놀이터' },
+      { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' }
     ],
     snsgroup: [
       { label: 'POP 글씨 기원 · 캐러셀 8장 (3인)', sub: 'pop-origin#carousel', url: 'https://newrangx.github.io/pop-origin/#carousel', name: 'POP 글씨 기원 — SNS 캐러셀 8장' },
@@ -2405,10 +2137,6 @@
     try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {}
   });
 
-  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
-    $('#standaloneNote').hidden = false;
-  }
-
   /* ---------- 설정 내보내기 · 불러오기 (기기 간 이동) ---------- */
   $('#exportBtn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -2752,7 +2480,6 @@
   render();
   renderArchive();
   renderTrash();
-  loadPriority();
   loadCollab();
   loadStats();
   initSync();

@@ -51,24 +51,8 @@
   <p class="updated">
     <span class="u-dot" aria-hidden="true"></span>
     <span>최종 업데이트</span>
-    <time id="updatedAt" datetime="2026-12-30T00:55+09:00">2026.12.30 00:55</time>
+    <time id="updatedAt" datetime="2026-12-30T13:45+09:00">2026.12.30 13:45</time>
   </p>
-
-  <!-- 우선 처리 · 컨펌·검토 필요 (data/priority.json) -->
-  <section class="priority" id="priority" aria-label="우선 처리 및 컨펌·검토 필요" hidden>
-    <div class="priority-head">
-      <button class="priority-toggle" id="priorityToggle" type="button" aria-expanded="true" aria-controls="priorityBody">
-        <svg class="p-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.5 7v4.5c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V7z"/><path d="m9 12 2.2 2.2 4.1-4.2"/></svg>
-        <span class="priority-title">우선 처리 · 컨펌·검토 필요</span>
-        <span class="priority-count num" id="priorityCount">0</span>
-        <span class="priority-sub" id="prioritySub"></span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-    </div>
-    <div class="priority-body" id="priorityBody">
-      <ul class="priority-list" id="priorityList"></ul>
-    </div>
-  </section>
 
   <section class="intro" id="intro">
     <span class="intro-dot" aria-hidden="true"></span>
@@ -77,8 +61,6 @@
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </section>
-
-  <p class="standalone-note" id="standaloneNote" hidden>홈 화면 앱에서는 사이트가 앱 밖으로 열릴 수 있습니다. 그때는 폰 브라우저로 열면 뒤로 가기 한 번으로 돌아옵니다.</p>
 
   <div class="toolbar">
     <div class="search-wrap">
@@ -270,7 +252,7 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<!-- 카드·우선 처리 항목 관리 (완료·접기 · 숨기기 · 삭제) -->
+<!-- 카드 항목 관리 (완료·접기 · 숨기기 · 삭제) -->
 <dialog id="itemDlg" class="sheet-dlg" aria-labelledby="itemDlgTitle">
   <div class="dlg-head">
     <h2 id="itemDlgTitle">항목 관리</h2>
@@ -367,7 +349,7 @@
     <h2 id="trashTitle">숨긴·삭제 항목 관리</h2>
   </div>
   <div class="dlg-body">
-    <p class="trash-note">숨기거나 삭제한 사이트와 우선 처리 항목이 여기 모입니다. 되돌리면 목록에 다시 나타납니다.</p>
+    <p class="trash-note">숨기거나 삭제한 사이트가 여기 모입니다. 되돌리면 목록에 다시 나타납니다.</p>
     <div class="trash-list" id="trashList"></div>
   </div>
   <div class="dlg-foot">
@@ -400,6 +382,6 @@
 </dialog>
 
 <script src="dsync.js?v=1"></script>
-<script src="assets/hub.js?v=65"></script>
+<script src="assets/hub.js?v=66"></script>
 </body>
 </html>
