@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="글반장 배경 이미지">
 <meta name="robots" content="noindex, nofollow">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json?v=12">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -294,6 +294,12 @@ body.ovon .shot .gline{display:block}
 .mdesc{margin:0 0 10px; font-size:13px; color:var(--ink); line-height:1.6; word-break:keep-all}
 .minfo-sec{padding:10px 0; border-top:1px solid var(--line)}
 .minfo-sec h4{margin:0 0 6px; font-size:11.5px; font-weight:800; color:var(--ink-3); letter-spacing:-.01em}
+/* v12: 평가 섹션 최상단 · 부가 도구는 평가 아래 */
+#mEvalSec{border-top:0; padding-top:0}
+#mExtraSec .modal-foot{margin-top:0}
+#mFoldInfo .mhero{margin:0 0 8px}
+.mhelp{font-weight:800}
+#mHint{margin:8px 0 0; text-align:left}
 .mtagrow{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:5px}
 .mtagrow .tgl{font-size:10.5px; color:var(--ink-3); font-weight:700; padding-top:3px; min-width:48px}
 .mtagrow .tag{font-size:11.5px; padding:3px 8px}
@@ -315,6 +321,9 @@ body.ovon .shot .gline{display:block}
   .mcol-img{padding:10px; overflow:visible}
   .mcol-info{border-left:0; border-top:1px solid var(--line); max-height:none; overflow:visible; padding:12px}
   .mstage{width:min(100%, calc((100dvh - 230px) * 2 / 3)); min-width:150px}
+  /* v12: 모바일에서는 단축키 안내·? 버튼 숨김 (평가 버튼이 이미지 바로 아래에 오도록) */
+  .mhelp{display:none!important}
+  .mhint{display:none!important}
 }
 @media (max-width:760px){
   .wrap{padding:0 12px 36px}
@@ -866,7 +875,7 @@ body.ovon .shot .gline{display:block}
       <p class="note">갤러리·검색·태그 필터·누적 현황·선호 학습은 전부 <code>images.json</code> 하나에서 나옵니다. 원본 폴더: <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">20 AI 에이전트 &gt; 글반장_배경이미지</a></p>
     </details>
 
-    <p class="foot-note">글반장 배경 이미지 v11 (2026-12-30) · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (332장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
+    <p class="foot-note">글반장 배경 이미지 v12 (2026-12-30) · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (332장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
   </section>
 
   <!-- ══════════ 알고리즘 · 프롬프트 탭 ══════════ -->
@@ -1212,20 +1221,10 @@ body.ovon .shot .gline{display:block}
         <button type="button" id="mPrev" class="mnav mprev" aria-label="이전 이미지" title="이전 이미지 (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" id="mNext" class="mnav mnext" aria-label="다음 이미지" title="다음 이미지 (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="modal-foot">
-        <button type="button" id="mOv" class="chip toggle">텍스트 오버레이</button>
-        <button type="button" id="mGuide" class="chip toggle">35% 기준선</button>
-        <a id="mDl" class="btn sm icon-only" href="#" target="_blank" rel="noopener" aria-label="원본 다운로드" title="원본 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
-        <span class="spacer"></span>
-        <span id="mMeta" class="bcount"></span>
-      </div>
-      <p class="mhint">좌우로 밀거나 <kbd>←</kbd> <kbd>→</kbd> 키로 넘겨 보기 · <kbd>L</kbd> 좋아요 · <kbd>H</kbd> 숨기기 · <kbd>X</kbd> 방향 안 맞음 · <kbd>C</kbd> 확인 완료 · <kbd>Esc</kbd> 또는 아래로 밀어 닫기</p>
     </div>
     <aside class="mcol-info" id="mInfo">
-      <!-- v9: 최상단 — 제작 AI 큰 배지 + 생성 날짜 (평가 영역 바로 위) -->
-      <div class="mhero" id="mHero"></div>
-      <div class="minfo-head" id="mChips"></div>
-      <div class="minfo-sec mEvalSec"><h4>평가</h4>
+      <!-- v12: 평가 버튼을 정보 영역 최상단(이미지 바로 아래)으로 -->
+      <div class="minfo-sec mEvalSec" id="mEvalSec"><h4>평가</h4>
         <div class="meval" id="mEval" role="group" aria-label="평가">
           <button type="button" class="ic" data-mev="like" aria-label="좋아요" title="좋아요"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
           <button type="button" data-mev="hide">숨기기</button>
@@ -1237,6 +1236,24 @@ body.ovon .shot .gline{display:block}
         <div class="mmemo-row" style="justify-content:flex-start"><button type="button" id="mMisMore" class="btn sm" hidden>이유 · 메모 편집 시트 열기</button></div>
         <p class="mkeyhint" id="mEvalState"></p>
       </div>
+      <!-- v12: 부가 도구·단축키 안내는 평가 아래로 (단축키는 PC에서 ? 버튼으로 열고, 모바일에서는 숨김) -->
+      <div class="minfo-sec mExtraSec" id="mExtraSec">
+        <div class="modal-foot">
+          <button type="button" id="mOv" class="chip toggle">텍스트 오버레이</button>
+          <button type="button" id="mGuide" class="chip toggle">35% 기준선</button>
+          <a id="mDl" class="btn sm icon-only" href="#" target="_blank" rel="noopener" aria-label="원본 다운로드" title="원본 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
+          <span class="spacer"></span>
+          <button type="button" id="mHelp" class="btn sm icon-only mhelp" aria-label="단축키 안내" aria-expanded="false" aria-controls="mHint" title="단축키 보기">?</button>
+        </div>
+        <p class="mhint" id="mHint" hidden>좌우로 밀거나 <kbd>←</kbd> <kbd>→</kbd> 키로 넘겨 보기 · <kbd>L</kbd> 좋아요 · <kbd>H</kbd> 숨기기 · <kbd>X</kbd> 방향 안 맞음 · <kbd>C</kbd> 확인 완료 · <kbd>Esc</kbd> 또는 아래로 밀어 닫기</p>
+      </div>
+      <!-- v12: 제작 AI 배지는 이미지 좌상단에 이미 표시 — 여기서는 중복 제거. 생성 날짜·태그·수치·파일은 접힘 -->
+      <details class="minfo-sec mfold" id="mFoldInfo"><summary><span>이미지 정보 · 생성 날짜</span><span class="msum-n" id="mInfoSum"></span></summary>
+        <div class="mhero" id="mHero"></div>
+        <div class="minfo-head" id="mChips"></div>
+        <p class="mmeta-line" id="mMeta"></p>
+        <p class="mmeta-line" id="mFile"></p>
+      </details>
       <details class="minfo-sec mfold" id="mFoldTags"><summary><span>태그 목록</span><span class="msum-n" id="mTagN"></span></summary><div id="mTags"></div></details>
       <details class="minfo-sec mfold" id="mFoldReview"><summary>검토(채택·수정·보류) · 검토 메모</summary>
         <div class="mrev" id="mRev" role="group" aria-label="검토 상태">
@@ -1250,7 +1267,6 @@ body.ovon .shot .gline{display:block}
       <details class="minfo-sec mfold" id="mFoldPrompt"><summary>영문 이미지 프롬프트</summary><p class="mprompt" id="mPrompt"></p>
         <div class="mpivot"><button type="button" id="mCopyPrompt" class="btn sm">프롬프트 복사</button></div>
       </details>
-      <p class="mmeta-line" id="mFile"></p>
     </aside>
   </div>
 </div>
@@ -1283,7 +1299,7 @@ body.ovon .shot .gline{display:block}
   </div>
 </div>
 
-<script src="dsync.js"></script>
+<script src="dsync.js?v=12"></script>
 <script>
 (function(){
 'use strict';
@@ -1717,7 +1733,9 @@ function clearEval(id){
   else delete fb.items[id];
   saveFb(); pushFb(); toast('평가 해제'); renderEvalUI();
 }
-/* ── v9: 방향 안 맞음 선택 → 새로 올라온(기본 화면)에서 즉시 숨김 + 실행 취소 + 방향 안 맞음 탭으로 이동 ── */
+/* ── v12: 방향 안 맞음 선택 → 보던 목록(기본 = 새로 올라온)은 그대로 두고 그 이미지만 즉시 제외 ──
+   v9의 '방향 안 맞음 탭으로 강제 이동'은 제거했다. 탭을 바꾸면 후속 선택이 방향 안 맞음 이미지들 사이에서만 이뤄져
+   다음 미검수 이미지로 넘어가지 못했기 때문(2026-12-30 사용자 지적). 모달이 열려 있으면 다음 미검수 이미지로 자동 이동한다. */
 function snapFbItem(id){
   var e = fb.items[id]; if(!e) return null;
   try{ return JSON.parse(JSON.stringify(e)); }catch(err){ return null; }
@@ -1727,7 +1745,17 @@ function restoreFbSnapshot(id, snap, prevCat, prevRv){
   saveFb(); pushFb();
   if(prevCat != null){ ui.cat = prevCat; ui.rv = prevRv || 'all'; }
   renderEvalUI();
-  if(!$('modal').hidden){ reindexModalToVisible(id); syncModalEval(); }
+  if(!$('modal').hidden && itemById[id]){
+    var list = sortedList(visibleList());
+    var i = idxIn(list, id);
+    if(i < 0){ list = sortedList(ITEMS.slice()); i = idxIn(list, id); }
+    if(i >= 0){
+      mGen++; mBusy = false; mDrag = null;
+      mList = list; mIdx = i; ui.zoom = id;
+      applyModalItem(itemById[id]);
+      var mc = $('mCard'), mi = $('mInfo'); if(mc) mc.scrollTop = 0; if(mi) mi.scrollTop = 0;
+    }
+  }
   toast('방향 안 맞음 되돌림');
 }
 function reindexModalToVisible(id){
@@ -1737,6 +1765,32 @@ function reindexModalToVisible(id){
   if(i < 0){ list = sortedList(ITEMS.slice()); i = idxIn(list, id); }
   if(i >= 0){ mList = list; mIdx = i; $('mCount').textContent = (mIdx + 1) + ' / ' + mList.length; $('modal').setAttribute('aria-label', '이미지 크게 보기 ' + (mIdx + 1) + ' / ' + mList.length + ' — ' + no2(itemById[id].no) + ' ' + itemById[id].title); }
 }
+/* v12: 분류한 이미지를 현재 목록에서 빼고 다음 이미지로. 남은 이미지가 없으면 모달을 닫고 false */
+function advanceModalAfterClassify(id){
+  var prev = (mList || []).slice();
+  var list = sortedList(visibleList());
+  if(!list.length){ closeModal(); return false; }
+  var nextId = null, start = idxIn(prev, id);
+  if(start >= 0){
+    for(var k = 1; k < prev.length; k++){
+      var cand = prev[(start + k) % prev.length];
+      if(!cand || cand.id === id) continue;
+      if(idxIn(list, cand.id) >= 0){ nextId = cand.id; break; }
+    }
+  }
+  if(!nextId) nextId = list[0].id;
+  mGen++; mBusy = false; mDrag = null;
+  var ms = $('mShot'), card = $('mCard');
+  ms.style.transition = ''; ms.style.transform = ''; ms.style.opacity = '';
+  card.style.transition = ''; card.style.transform = ''; card.style.opacity = '';
+  $('mStage').classList.remove('dragging');
+  mList = list; mIdx = idxIn(list, nextId);
+  if(mIdx < 0) mIdx = 0;
+  applyModalItem(mList[mIdx]);
+  var mc = $('mCard'), mi = $('mInfo'); if(mc) mc.scrollTop = 0; if(mi) mi.scrollTop = 0;
+  return true;
+}
+var MIS_PENDING = { fromModal:false, exhausted:false };
 function chooseMismatch(id, opts){
   if(!id) return false;
   var cur = fb.items[id];
@@ -1744,11 +1798,15 @@ function chooseMismatch(id, opts){
   if(already) return true;
   opts = opts || {};
   var snap = snapFbItem(id), prevCat = ui.cat, prevRv = ui.rv;
-  ui.cat = 'mismatch'; ui.rv = 'all';
   setEval(id, 'mismatch', '', true);
-  if(!$('modal').hidden){ reindexModalToVisible(id); syncModalEval(); }
+  var modalOpen = !$('modal').hidden, more = true;
+  if(modalOpen && opts.advance !== false){ more = advanceModalAfterClassify(id); }
+  else if(modalOpen){ reindexModalToVisible(id); syncModalEval(); }
+  MIS_PENDING = { fromModal: modalOpen, exhausted: modalOpen && !more };
   if(!opts.noToast){
-    toast('방향 안 맞음 — 새로 올라온에서 숨김 · 방향 안 맞음 탭으로 이동', { label:'실행 취소', fn:function(){ restoreFbSnapshot(id, snap, prevCat, prevRv); } });
+    var msg = more ? (modalOpen ? '방향 안 맞음 — 새로 올라온에서 빼고 다음 이미지로' : '방향 안 맞음 — 새로 올라온에서 숨김')
+                   : '방향 안 맞음 — 지금 조건의 새로 올라온 이미지를 모두 확인했습니다';
+    toast(msg, { label:'실행 취소', fn:function(){ restoreFbSnapshot(id, snap, prevCat, prevRv); } });
   }
   return true;
 }
@@ -2343,6 +2401,17 @@ function renderGallery(){
   var list = sortedList(visibleList());
   $('grid').innerHTML = list.map(function(it){ return cardHTML(it, W); }).join('');
   $('empty').hidden = list.length > 0;
+  /* v12: 새로 올라온(미검수)이 0장일 때만 명확한 완료 안내 */
+  var ep = $('empty').querySelector('p');
+  if(ep){
+    var unrevEmpty = (ui.cat === 'unrev' && !ui.q.trim() && !ui.tags.length && ui.ai === 'all' && ui.round === 'all' && ui.status === 'all');
+    if(unrevEmpty){
+      var ec = evalCounts();
+      ep.textContent = (ui.batch !== 'newPhoto' && ui.batch !== 'all' ? '지금 배치의 ' : '') + '새로 올라온 이미지를 모두 확인했습니다 — 확인 완료 ' + ec.done + ' · 좋아요 ' + ec.like + ' · 방향 안 맞음 ' + ec.mismatch + ' · 숨기기 ' + ec.hide + '건';
+    } else {
+      ep.textContent = '조건에 맞는 이미지가 없습니다.';
+    }
+  }
   renderCounts(list);
   /* v10: 개선·승인 메모 섹션 제거 — noteCard가 없으면 건너뛴다 */
   var sel = $('noteCard');
@@ -2614,7 +2683,7 @@ function renderEvalUI(){
 }
 
 /* ───────────────────────── 7. 수정 요청 · 방향 안 맞음 피드백 시트 · AI 개선 요청서 ───────────────────────── */
-var SH = { revId:null, misId:null, revChips:{}, misChips:{}, revOrder:null, misOrder:null, reqMode:'all' };
+var SH = { revId:null, misId:null, misUndo:null, revChips:{}, misChips:{}, revOrder:null, misOrder:null, reqMode:'all' };
 var MODAL_MIS_ORDER = null;
 function copyObj(o){ var n = {}, k; for(k in o) if(Object.prototype.hasOwnProperty.call(o,k)) n[k] = o[k]; return n; }
 function hasReviseObj(e){ return !!(e && e.revise && ((e.revise.chips && e.revise.chips.length) || (e.revise.memo && String(e.revise.memo).trim()))); }
@@ -2724,12 +2793,23 @@ function openMisModal(id){
   $('misModal').hidden = false; syncBodyLock();
   setTimeout(function(){ try{ $('misClose').focus({ preventScroll:true }); }catch(e){} }, 30);
 }
-function closeMisModal(){ $('misModal').hidden = true; SH.misId = null; SH.misOrder = null; syncBodyLock(); }
+function closeMisModal(){
+  var undo = SH.misUndo;
+  $('misModal').hidden = true; SH.misId = null; SH.misOrder = null; SH.misUndo = null; syncBodyLock();
+  /* v12: 모달에서 방향 안 맞음으로 분류한 뒤 시트를 그냥 닫아도 실행 취소를 남긴다 */
+  if(undo) toast(MIS_PENDING.exhausted ? '방향 안 맞음 — 새로 올라온 이미지를 모두 확인했습니다' : '방향 안 맞음 — 새로 올라온에서 빼고 다음 이미지로', { label:'실행 취소', fn: undo });
+}
 function saveMisFromSheet(){
   var id = SH.misId; if(!id) return;
   var chips = Object.keys(SH.misChips).filter(function(k){ return SH.misChips[k]; });
-  setMisFeedback(id, chips, $('misMemo').value.trim());
+  var memo = $('misMemo').value.trim();
+  var undo = SH.misUndo;
+  setMisFeedback(id, chips, memo, !!undo);
+  SH.misUndo = null;
   closeMisModal();
+  var tail = MIS_PENDING.fromModal ? (MIS_PENDING.exhausted ? '새로 올라온 이미지를 모두 확인했습니다' : '다음 이미지로') : '';
+  var msg = '이유 저장' + (chips.length ? ' · ' + chips.length + '개 칩' : '') + (memo ? ' · 메모' : '') + (tail ? ' — ' + tail : '');
+  toast(msg, undo ? { label:'실행 취소', fn: undo } : undefined);
 }
 function bindSheetSwipe(cardId, closeFn){
   var card = $(cardId), d = null;
@@ -2982,7 +3062,7 @@ $('revCopy').addEventListener('click', function(){
 $('misClose').addEventListener('click', closeMisModal);
 $('misModal').addEventListener('click', function(e){ if(e.target === $('misModal')) closeMisModal(); });
 $('misSave').addEventListener('click', saveMisFromSheet);
-$('misClear').addEventListener('click', function(){ var id = SH.misId; if(!id) return; clearEval(id); closeMisModal(); });
+$('misClear').addEventListener('click', function(){ var id = SH.misId; if(!id) return; SH.misUndo = null; clearEval(id); closeMisModal(); });
 bindSheetSwipe('revSheet', closeRevModal);
 bindSheetSwipe('misSheet', closeMisModal);
 
@@ -3087,8 +3167,11 @@ $('grid').addEventListener('click', function(e){
     var v = evEl.getAttribute('data-eval');
     var cur = evOf(id);
     if(v === 'mismatch'){
+      var gWasNew = !(cur && normVal(cur.v || '') === 'mismatch');
+      var gSnap = gWasNew ? snapFbItem(id) : null, gCat = ui.cat, gRv = ui.rv;
       chooseMismatch(id);
       openMisModal(id);
+      SH.misUndo = gWasNew ? function(){ restoreFbSnapshot(id, gSnap, gCat, gRv); } : null;
       return;
     }
     setEval(id, v, undefined);
@@ -3215,7 +3298,7 @@ function syncModalEval(){
   var mmb = $('mMisMore'); if(mmb) mmb.hidden = (ev !== 'mismatch');
   var W = W_CUR || computeWeights();
   var sc = Math.round(recScore(it, W));
-  $('mEvalState').textContent = (ev ? ('현재 평가: ' + EVAL_LABEL[ev] + (e.r ? ' · ' + reasonLabel(e.r) : '')) : '아직 평가 없음') + ' · ' + (rv ? '확인 완료' : '미확인') + ' · 추천 점수 ' + sc + ' · 상단 ' + it.measured_top35_hex + ' / L ' + it.measured_full_lum + ' (' + toneName(it.tone_bucket) + ')';
+  $('mEvalState').textContent = (ev ? ('현재 평가: ' + EVAL_LABEL[ev] + (e.r ? ' · ' + reasonLabel(e.r) : '')) : '아직 평가 없음') + ' · ' + (rv ? '확인 완료' : '미확인') + ' · 추천 점수 ' + sc;
 }
 function applyModalItem(it){
   ui.zoom = it.id;
@@ -3225,11 +3308,15 @@ function applyModalItem(it){
   $('mMeta').textContent = '상단 35% ' + it.measured_top35_hex + ' · ' + (it.textColor === 'dark' ? '짙은 글자' : '흰 글자') + ' · L ' + it.measured_full_lum + ' · sat P90 ' + it.measured_sat_p90;
   $('mCount').textContent = (mIdx + 1) + ' / ' + mList.length;
   $('modal').setAttribute('aria-label', '이미지 크게 보기 ' + (mIdx + 1) + ' / ' + mList.length + ' — ' + no2(it.no) + ' ' + it.title);
-  /* v9: 최상단 — 제작 AI 큰 배지 + 생성 날짜(파일명 날짜, 없으면 added 폴백) */
+  /* v12: 제작 AI 배지는 이미지 좌상단에 이미 표시 → 정보 영역의 중복 배지는 제거하고 생성 날짜만 남긴다 */
   var madeDate = String(madeInfo(it).date || '').slice(0, 10);
-  $('mHero').innerHTML = '<span class="mwho ' + creatorClass(it.ai) + '">' + esc(creatorLabel(it.ai)) + '</span>'
-    + '<span class="mdate"><small>생성 날짜</small><b>' + esc(madeDate || '—') + '</b></span>';
-  $('mChips').innerHTML = '<span class="tchip">'+esc(no2(it.no))+'</span><span class="tchip grp">'+esc(batchLabel(it.batch))+'</span><span class="tchip">'+esc(GROUP_LABEL[it.group]||'')+'</span><span class="tchip">'+esc(it.round)+'</span>';
+  $('mHero').innerHTML = '<span class="mdate"><small>생성 날짜</small><b>' + esc(madeDate || '—') + '</b></span>';
+  if($('mInfoSum')) $('mInfoSum').textContent = madeDate || '';
+  /* v12: 같은 문구의 중복 칩 제거 (배치 라벨과 차수 라벨이 같은 배치가 있음 — 실사30 r1 등) */
+  var chipHtml = [], chipSeen = {};
+  (function(){ var list = [[no2(it.no), ''], [batchLabel(it.batch), 'grp'], [GROUP_LABEL[it.group] || '', ''], [it.round, '']];
+    list.forEach(function(p){ var t = String(p[0] == null ? '' : p[0]).trim(); if(!t || chipSeen[t]) return; chipSeen[t] = 1; chipHtml.push('<span class="tchip' + (p[1] ? ' ' + p[1] : '') + '">' + esc(t) + '</span>'); }); })();
+  $('mChips').innerHTML = chipHtml.join('');
   if($('mTagN')) $('mTagN').textContent = it._tags.length ? (it._tags.length + '개') : '';
   $('mTags').innerHTML = groupTagsHTML(it);
   $('mPrompt').textContent = it.prompt;
@@ -3251,9 +3338,12 @@ function openModal(id){
   mGen++; mBusy = false; mDrag = null;
   MODAL_MIS_ORDER = sortedMisChips();
   document.querySelectorAll('#mInfo details.mfold').forEach(function(d){ d.open = false; });
+  if($('mHint')) $('mHint').hidden = true;
+  if($('mHelp')) $('mHelp').setAttribute('aria-expanded', 'false');
   var ms = $('mShot'), card = $('mCard');
   ms.style.transition = ''; ms.style.transform = ''; ms.style.opacity = '';
   card.style.transition = ''; card.style.transform = ''; card.style.opacity = '';
+  card.scrollTop = 0; $('mInfo').scrollTop = 0;
   $('mStage').classList.remove('dragging');
   applyModalItem(mList[mIdx]);
   $('modal').hidden = false;
@@ -3279,7 +3369,27 @@ function syncModal(){
 }
 function modalStep(dir){
   if($('modal').hidden || mBusy) return;
-  if(mList.length < 2) return;
+  /* v12: 확인 완료·분류로 목록이 바뀌었으면 현재 보이는 목록 기준으로 다시 맞춘다 (방금 확인한 이미지는 건너뜀) */
+  var fresh = sortedList(visibleList());
+  if(fresh.length){
+    var ci = idxIn(fresh, ui.zoom);
+    if(ci >= 0){
+      mList = fresh; mIdx = ci;
+      if(mList.length < 2) return;
+    } else {
+      var prevList = mList, start = idxIn(prevList, ui.zoom), nextId = null;
+      if(start >= 0){
+        for(var k = 1; k < prevList.length; k++){
+          var cand = prevList[((start + dir * k) % prevList.length + prevList.length) % prevList.length];
+          if(cand && cand.id !== ui.zoom && idxIn(fresh, cand.id) >= 0){ nextId = cand.id; break; }
+        }
+      }
+      if(!nextId) nextId = fresh[0].id;
+      var ni = idxIn(fresh, nextId);
+      mList = fresh;
+      mIdx = ((ni - dir) % mList.length + mList.length) % mList.length;
+    }
+  } else if(mList.length < 2) return;
   var ms = $('mShot');
   var gen = mGen;
   mBusy = true;
@@ -3384,6 +3494,11 @@ $('mClose').addEventListener('click', closeModal);
 $('modal').addEventListener('click', function(e){ if(e.target === $('modal')) closeModal(); });
 $('mOv').addEventListener('click', function(){ ui.ov = !ui.ov; renderCounts(sortedList(visibleList())); syncModal(); });
 $('mGuide').addEventListener('click', function(){ ui.guide = (ui.guide === false) ? true : false; syncModal(); });
+if($('mHelp')) $('mHelp').addEventListener('click', function(){
+  var h = $('mHint'); if(!h) return;
+  var show = h.hidden; h.hidden = !show;
+  this.setAttribute('aria-expanded', show ? 'true' : 'false');
+});
 $('mRev').addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('[data-mstatus]') : null; if(!b) return;
   var id = ui.zoom; if(!id) return;
@@ -3404,8 +3519,12 @@ $('mEval').addEventListener('click', function(e){
   var v = b.getAttribute('data-mev');
   var cur = evOf(id);
   if(v === 'mismatch'){
+    /* v12: 클릭 즉시 mismatch 저장 + 모달은 다음 미검수 이미지로 이동, 시트는 방금 그 이미지 기준으로 연다 */
+    var mWasNew = !(cur && normVal(cur.v || '') === 'mismatch');
+    var mSnap = mWasNew ? snapFbItem(id) : null, mCat = ui.cat, mRv = ui.rv;
     chooseMismatch(id);
     openMisModal(id);
+    SH.misUndo = mWasNew ? function(){ restoreFbSnapshot(id, mSnap, mCat, mRv); } : null;
     return;
   }
   setEval(id, v, undefined);
@@ -3520,18 +3639,17 @@ function focusAct(v, r, dir){
   else { card.style.transform = 'scale(.9)'; card.style.opacity = '.2'; }
   card.style.opacity = card.style.opacity || '0';
   if(dir !== 'down') card.style.opacity = '0';
-  /* v9: 방향 안 맞음 → 새로 올라온에서 즉시 숨김 + 방향 안 맞음 탭으로 이동 + 실행 취소 */
+  /* v12: 방향 안 맞음 → 보던 목록(새로 올라온)은 그대로, 그 이미지만 제외하고 다음 이미지로 (탭 강제 이동 제거) */
   var didMis = false, prevSnap = null, prevCat = ui.cat, prevRv = ui.rv;
   if(v === 'mismatch'){
     var c0 = fb.items[id];
     if(!(c0 && normVal(c0.v || '') === 'mismatch')){
       didMis = true; prevSnap = snapFbItem(id);
-      ui.cat = 'mismatch'; ui.rv = 'all';
     }
   }
   setEval(id, v, r, true);
   if(didMis){
-    toast('방향 안 맞음 — 새로 올라온에서 숨김 · 방향 안 맞음 탭으로 이동', { label:'실행 취소', fn:function(){ restoreFbSnapshot(id, prevSnap, prevCat, prevRv); } });
+    toast('방향 안 맞음 — 새로 올라온에서 숨김', { label:'실행 취소', fn:function(){ restoreFbSnapshot(id, prevSnap, prevCat, prevRv); } });
   }
   setTimeout(function(){
     FX.i++; FX.busy = false; FX.drag = null;
@@ -3701,7 +3819,7 @@ function buildBalancedRank(){
 function boot(){
   setTopH(); initFocusDone(); renderTeam(); renderNotes(); updateSync(); applyPrefs();
   try{ var t = localStorage.getItem(TABKEY); if(t === 'algo' || t === 'guide' || t === 'gallery') switchTab(t, true); }catch(e){}
-  fetch('images.json', { cache:'no-store' }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(data){
+  fetch('images.json?v=12', { cache:'no-store' }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(data){
     META = data;
     TAG_GROUPS = data.tagGroups || [];
     GROUP_LABEL = data.groupLabels || {};
