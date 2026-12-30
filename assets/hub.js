@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v66 (12-30: 상단 `우선 처리` 섹션·`홈 화면 앱` 안내 제거 · 글반장 배경 이미지 v11 반영 · UPDATED_BAKED 갱신) */
+/* 메인 허브 · hub.js · v67 (12-30: 블로그 포스팅에 초등학교 교표 기원·역사·리디자인 HTML 미리보기 추가) */
 (() => {
   'use strict';
 
@@ -1532,7 +1532,8 @@
       { label: 'POP 글씨 기원 · 해외사례', sub: 'pop-origin', url: 'https://newrangx.github.io/pop-origin/', name: 'POP 글씨 기원 · 해외사례' },
       { label: '업로드용 안전 버전 (PD/CC 15 + AI 연출 6)', sub: 'pop-origin/safe.html', url: 'https://newrangx.github.io/pop-origin/safe.html', name: 'POP 글씨 기원 — 업로드용 안전 버전' },
       { label: '글반장 운세·타로 · 수학 놀이터', sub: 'blog-preview', url: 'https://newrangx.github.io/blog-preview/', name: '글반장 운세·타로 · 수학 놀이터' },
-      { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' }
+      { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' },
+      { label: '초등학교 교표 기원·역사·리디자인 HTML', sub: 'blog-preview/school-emblem-history-20261230.html', url: 'https://newrangx.github.io/blog-preview/school-emblem-history-20261230.html', name: '초등학교 교표 기원·역사·리디자인 HTML — 전·후 비교 6쌍 · 사례 15건 · 서양 문장·일본 校章' }
     ],
     snsgroup: [
       { label: 'POP 글씨 기원 · 캐러셀 8장 (3인)', sub: 'pop-origin#carousel', url: 'https://newrangx.github.io/pop-origin/#carousel', name: 'POP 글씨 기원 — SNS 캐러셀 8장' },
