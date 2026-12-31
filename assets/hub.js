@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v68 (12-31: 블로그 포스팅에 신규 5주제 미리보기(핀버튼·상장/스티커·스탬프 투어·간판/POP·포춘쿠키 교차 검증) HTML 미리보기 추가) */
+/* 메인 허브 · hub.js · v70 (12-31: 블로그 포스팅 신규 6주제 미리보기 — 핀버튼·상장/스티커·스탬프 투어·간판/POP·포춘쿠키·새해 연하장 6편, 이미지 74장) */
 (() => {
   'use strict';
 
@@ -1534,7 +1534,7 @@
       { label: '글반장 운세·타로 · 수학 놀이터', sub: 'blog-preview', url: 'https://newrangx.github.io/blog-preview/', name: '글반장 운세·타로 · 수학 놀이터' },
       { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' },
       { label: '초등학교 교표 기원·역사·리디자인 HTML', sub: 'blog-preview/school-emblem-history-20261230.html', url: 'https://newrangx.github.io/blog-preview/school-emblem-history-20261230.html', name: '초등학교 교표 기원·역사·리디자인 HTML — 전·후 비교 6쌍 · 사례 15건 · 서양 문장·일본 校章' },
-      { label: '신규 5주제 미리보기 (교차 검증)', sub: 'blog-preview/topics5-20261231', url: 'https://newrangx.github.io/blog-preview/topics5-20261231/', name: '신규 5주제 미리보기 (교차 검증) — 핀버튼·상장/스티커·스탬프 투어·간판/POP·포춘쿠키 교차 검증 (이미지 60장)' }
+      { label: '신규 6주제 미리보기 (교차 검증)', sub: 'blog-preview/topics5-20261231', url: 'https://newrangx.github.io/blog-preview/topics5-20261231/', name: '신규 6주제 미리보기 (교차 검증) — 핀버튼·상장/스티커·스탬프 투어·간판/POP·포춘쿠키·새해 연하장 (이미지 74장)' }
     ],
     snsgroup: [
       { label: 'POP 글씨 기원 · 캐러셀 8장 (3인)', sub: 'pop-origin#carousel', url: 'https://newrangx.github.io/pop-origin/#carousel', name: 'POP 글씨 기원 — SNS 캐러셀 8장' },

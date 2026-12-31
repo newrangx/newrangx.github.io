@@ -257,7 +257,7 @@ main{flex:1}
       { id: 'market',  label: '뉴랑마켓 스마트스토어', sub: '배지 · 미니 상장 · 굿즈',          url: 'https://smartstore.naver.com/badgeters', tile: 'green',  on: true },
       { id: 'banjang', label: '글반장 문장 수집',      sub: '2,898문장 · 카테고리 8 · 검색',      url: 'https://newrangx.github.io/banjang/',    tile: 'indigo', on: true },
       { id: 'design',  label: '뉴랑 디자인',           sub: '브랜드 · 인쇄 · 상세페이지 외주',    url: 'https://newr.kr/',                        tile: 'ink',    on: true },
-      { id: 'contact', label: '문의하기',              sub: 'hi@newr.kr · 견적·일정 문의',        url: 'mailto:hi@newr.kr',                       tile: 'rose',   on: true },
+      { id: 'contact', label: '문의하기',              sub: '카카오톡 채널 · 견적·일정 문의',     url: 'https://pf.kakao.com/_yyHZX/chat',        tile: 'rose',   on: true },
       { id: 'fortune', label: '오늘의 운세 × 문장',    sub: '타로 78장 · 9:16 결과 이미지',       url: 'https://newrangx.github.io/banjang/',    tile: 'amber',  on: true },
       { id: 'home',    label: '뉴랑 디자인 홈페이지',  sub: '포트폴리오 · 크몽 리뷰 189건',       url: 'https://newrangx.github.io/newr-redesign/', tile: 'stone', on: true }
     ],
@@ -300,6 +300,11 @@ main{flex:1}
           tile: TILES.indexOf(l.tile) >= 0 ? l.tile : TILES[out.length % TILES.length],
           on: l.on !== false
         });
+      });
+      /* 예전 기본값(이메일 문의)으로 저장된 폰·PC 동기화본만 카카오톡 채널 기본값으로 옮긴다 */
+      var contactDef = clone(DEFAULT_STATE).links.filter(function (x) { return x.id === 'contact'; })[0];
+      out.forEach(function (l) {
+        if (contactDef && l.id === 'contact' && /^mailto/i.test(l.url)) { l.url = contactDef.url; l.sub = contactDef.sub; }
       });
       d.links = out;
     }
@@ -585,6 +590,8 @@ main{flex:1}
         if (JSON.stringify(incoming) !== JSON.stringify(state)) {
           state = incoming; saveState(); render(); if (editOpen) buildEdit();
         }
+        var staleContact = value.links.some(function (x) { return x && x.id === 'contact' && /^mailto/i.test(String(x.url || '')); });
+        if (staleContact) DS.put('layout', incoming);
       }
       if (key === 'clicks' && value && Array.isArray(value.events)) {
         if (mergeClicks(value)) { if (editOpen) buildEdit(); }
