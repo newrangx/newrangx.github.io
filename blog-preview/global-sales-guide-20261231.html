@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>해외 판매 시작 준비 가이드 v2 — 가입 순서·수수료·통관·세무 (2026년 12월 31일 교차 검증판)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4e79'/%3E%3Ccircle cx='32' cy='30' r='15' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cellipse cx='32' cy='30' rx='6.5' ry='15' fill='none' stroke='%23ffffff' stroke-width='2.4'/%3E%3Cpath d='M17 30h30M19.5 21.5h25M19.5 38.5h25' stroke='%23ffffff' stroke-width='2.4' fill='none'/%3E%3Cpath d='M20 52h24' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta name="description" content="한국 1인 디자인 스튜디오·굿즈 셀러가 해외 판매를 시작할 때 필요한 가입 순서, 판매 채널별 수수료·정산, 미국 DDP·EU GPSR·영세율 0% 세무, 실행 체크리스트와 영문 CS 템플릿. v2 · 2026-12-31 지과장·뮤대리 교차 검증 반영, 공식 자료 기준." />
+<style>
+:root{
+  --bg:#fbf8f2; --surface:#f5f0e6; --surface2:#ece6d9; --card:#fffdf9;
+  --text:#1b1d22; --muted:#4c525c; --subtle:#6c727c; --border:#e2dacb;
+  --accent:#1f4e79; --accent-2:#2f6a9e; --accent-soft:#e3edf6;
+  --terra:#9a3b2a; --terra-soft:#f6e4dc;
+  --ok:#2f6b4f; --okbg:#eef6ee; --okbd:#5c8a5c;
+  --warnbg:#fdf3df; --warnbd:#c98a1c;
+  --deny:#b23a2e; --denybg:#fbebe8;
+  --shadow:0 1px 0 var(--border);
+  --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14161a; --surface:#1c1f25; --surface2:#242831; --card:#1a1d22;
+    --text:#eef0f3; --muted:#b9c0ca; --subtle:#8f97a3; --border:#2b3039;
+    --accent:#7fb2e3; --accent-2:#9cc4ec; --accent-soft:#1b2a3a;
+    --terra:#f0a087; --terra-soft:#33211c;
+    --ok:#8fc79f; --okbg:#16241a; --okbd:#3f7a4b;
+    --warnbg:#2a2113; --warnbd:#d09a35;
+    --deny:#f09080; --denybg:#2c1916; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  font-size:16.5px;line-height:1.78;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ── top bar ── */
+.topbar{border-bottom:1px solid var(--border);background:var(--bg)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
+.brand svg{width:26px;height:26px;flex:0 0 auto}
+.brand span{font-weight:400;color:var(--subtle);margin-left:2px;font-size:13px}
+.topdate{font-size:12.5px;color:var(--subtle);white-space:nowrap}
+
+/* ── hero ── */
+.hero{padding:34px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);padding:4px 11px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(27px,4.8vw,42px);line-height:1.24;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
+.deck{font-size:17px;color:var(--muted);line-height:1.7;margin:0;max-width:800px}
+.deck strong{color:var(--text);font-weight:700}
+
+/* ── KPI ── */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+.kpi .k{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow);position:relative;min-width:0}
+.kpi .k::before{content:"";position:absolute;left:16px;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+.kpi .k.terra::before{background:var(--terra)}
+.kpi .k.ok::before{background:var(--ok)}
+.kpi .kl{font-size:12px;font-weight:700;color:var(--subtle);letter-spacing:.02em;margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.kpi .kv{font-size:clamp(19px,2vw,23px);font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:0 0 4px}
+.kpi .kd{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+
+/* ── nav chips ── */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.toc a{display:inline-block;text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 12px;line-height:1.5}
+.toc a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ── sections ── */
+section{margin-top:52px;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.sec-no{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.06em;background:var(--accent-soft);border-radius:6px;padding:2px 8px;white-space:nowrap}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.32;letter-spacing:-.02em;margin:0;font-weight:800}
+.lead{color:var(--muted);font-size:15.5px;line-height:1.72;margin:0 0 18px;max-width:860px}
+h3{font-size:18px;line-height:1.4;letter-spacing:-.01em;margin:30px 0 10px;font-weight:800}
+
+/* ── boxes ── */
+.box{border-radius:14px;padding:16px 18px;margin:18px 0;border:1px solid var(--border);background:var(--card)}
+.box h4{margin:0 0 6px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:7px}
+.box p{margin:0 0 6px;font-size:14.5px;line-height:1.68;color:var(--text)}
+.box ul{margin:4px 0 0;padding-left:18px}
+.box li{font-size:14.5px;line-height:1.66;margin-bottom:5px}
+.box.warn{background:var(--warnbg);border-color:var(--warnbd)}
+.box.deny{background:var(--denybg);border-color:var(--deny)}
+.box.ok{background:var(--okbg);border-color:var(--okbd)}
+.box.info{background:var(--accent-soft);border-color:var(--accent)}
+.box.grey{background:var(--surface)}
+
+/* ── start list ── */
+.start{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 4px}
+.start .s{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.start .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
+.start h4{margin:0 0 5px;font-size:16px;font-weight:800;line-height:1.4}
+.start p{margin:0;font-size:14px;color:var(--muted);line-height:1.62}
+
+/* ── flow (signup order) ── */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:18px 0 6px;border:1px solid var(--border);border-radius:16px;background:var(--card);overflow:hidden}
+.flow .f{padding:16px 14px 14px;position:relative;border-right:1px solid var(--border);min-width:0}
+.flow .f:last-child{border-right:0}
+.flow .fn{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.flow .fnum{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.flow .freq{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.flow .freq.sel{background:var(--surface2);color:var(--subtle)}
+.flow .freq.cond{background:var(--warnbg);color:#8a5a00}
+.flow h4{margin:0 0 4px;font-size:14.5px;font-weight:800;line-height:1.4}
+.flow p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.flow .f::after{content:"";position:absolute;right:-7px;top:26px;width:13px;height:13px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg);background:var(--card);z-index:2}
+.flow .f:last-child::after{display:none}
+
+/* ── step cards ── */
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0 4px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.step .sh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.step .num{font-size:12px;font-weight:800;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;letter-spacing:.02em}
+.step h4{margin:0;font-size:16.5px;font-weight:800;line-height:1.35}
+.step .tag{font-size:11px;font-weight:800;padding:1px 7px;border-radius:4px;border:1px solid var(--border);color:var(--muted);background:var(--surface)}
+.step .tag.must{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+.step .tag.opt{color:var(--subtle);background:var(--surface)}
+.step dl{margin:6px 0 10px;display:grid;grid-template-columns:76px 1fr;gap:4px 10px}
+.step dt{font-size:12.5px;font-weight:700;color:var(--subtle);line-height:1.6;padding-top:1px}
+.step dd{margin:0;font-size:13.8px;color:var(--text);line-height:1.62}
+.step .go{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:8px;padding:6px 12px;line-height:1.4}
+.step .go:hover{background:var(--accent-2)}
+.step .go.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.step .go .ar{font-size:12px}
+
+/* ── tables ── */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:14px;background:var(--card);margin:14px 0 6px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.6px;line-height:1.55}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+thead th{background:var(--surface);font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+td strong{font-weight:700}
+.tname{font-weight:800;white-space:nowrap}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;white-space:nowrap;line-height:1.6}
+.pill.must{background:var(--accent-soft);color:var(--accent)}
+.pill.opt{background:var(--surface2);color:var(--subtle)}
+.pill.cond{background:var(--warnbg);color:#8a5a00}
+.pill.no{background:var(--denybg);color:var(--deny)}
+.small{font-size:12.4px;color:var(--subtle)}
+.src-note{font-size:12.5px;color:var(--subtle);line-height:1.6;margin:6px 0 0}
+.tbl-wrap td a{white-space:nowrap}
+
+/* ── figures ── */
+.fig{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 16px 12px;margin:18px 0 8px;box-shadow:var(--shadow)}
+.fig h4{margin:0 0 2px;font-size:15.5px;font-weight:800}
+.fig .fsub{margin:0 0 8px;font-size:12.8px;color:var(--subtle);line-height:1.55}
+.svg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.svg-scroll svg{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.svg-scroll svg.only-m{display:none}
+@media (max-width:760px){ .svg-scroll svg.only-d{display:none} .svg-scroll svg.only-m{display:block} .svg-scroll{overflow-x:visible} .svg-scroll svg{max-width:480px} }
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ── country cards ── */
+.ccards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0 4px}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.cc .ch{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.cc .flag{height:24px;min-width:34px;padding:0 7px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;letter-spacing:.01em;white-space:nowrap;flex:0 0 auto}
+.cc .flag.us{background:#2b4a7a}.cc .flag.eu{background:#1f3a8a}.cc .flag.uk{background:#7a2b3a}.cc .flag.dg{background:#2f6b4f}
+.cc h4{margin:0;font-size:16.5px;font-weight:800}
+.cc ul{margin:0;padding-left:17px}
+.cc li{font-size:14px;line-height:1.66;margin-bottom:5px}
+.cc p{margin:0 0 6px;font-size:14px;line-height:1.66}
+.cc .upd{font-size:11.8px;color:var(--subtle);margin-top:6px}
+
+/* ── tax cards ── */
+.tax{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0 4px}
+.tx{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.tx h4{margin:0 0 6px;font-size:15.5px;font-weight:800;display:flex;gap:8px;align-items:center}
+.tx h4 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.tx p,.tx li{font-size:14px;line-height:1.66;margin:0 0 5px}
+.tx ul{margin:0;padding-left:17px}
+
+/* ── checklist ── */
+.clwrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin:16px 0 4px}
+.cltop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.clpct{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--accent);line-height:1;min-width:86px}
+.clpct small{font-size:13px;font-weight:700;color:var(--subtle);margin-left:2px}
+.clbar{flex:1 1 240px;height:12px;border-radius:999px;background:var(--surface2);overflow:hidden;min-width:160px}
+.clbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.clbtn{border:1px solid var(--border);background:var(--surface);color:var(--muted);font:inherit;font-size:12.8px;font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;line-height:1.4}
+.clbtn:hover{color:var(--accent);border-color:var(--accent)}
+.clstatus{font-size:12.5px;color:var(--subtle)}
+.clgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:4px}
+.clstep{border:1px solid var(--border);border-radius:12px;padding:13px 14px;background:var(--bg)}
+.clstep h4{margin:0 0 2px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.clstep h4 em{font-style:normal;font-size:12px;font-weight:700;color:var(--subtle);white-space:nowrap}
+.clstep .csub{font-size:12.2px;color:var(--subtle);margin:0 0 8px;line-height:1.5}
+.chk{display:flex;align-items:flex-start;gap:9px;padding:5px 0;cursor:pointer;font-size:14px;line-height:1.55;color:var(--text);border-bottom:1px dashed transparent}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk .bx{width:19px;height:19px;border-radius:5px;border:1.6px solid var(--border);background:var(--card);flex:0 0 auto;margin-top:3px;position:relative;transition:all .12s ease}
+.chk input:checked + .bx{background:var(--accent);border-color:var(--accent)}
+.chk input:checked + .bx::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.chk input:focus-visible + .bx{outline:2px solid var(--accent);outline-offset:2px}
+.chk input:checked ~ .tx2{color:var(--subtle);text-decoration:line-through;text-decoration-color:var(--border)}
+.chk .step-tag{font-size:10.5px;font-weight:800;color:var(--subtle);background:var(--surface2);border-radius:4px;padding:0 5px;margin-right:5px;white-space:nowrap;vertical-align:1px}
+
+/* ── templates ── */
+.tpls{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 4px}
+.tpl{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.tpl .th{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.tpl .th strong{font-size:14.5px;font-weight:800}
+.tpl .th .when{font-size:12px;color:var(--subtle);font-weight:400;margin-left:6px}
+.copy{border:0;background:var(--accent);color:#fff;font:inherit;font-size:12.8px;font-weight:700;border-radius:8px;padding:6px 13px;cursor:pointer;line-height:1.4;min-width:74px}
+.copy:hover{background:var(--accent-2)}
+.copy.done{background:var(--ok)}
+.tpl pre{margin:0;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Mono CJK KR",monospace;font-size:13.2px;line-height:1.62;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;color:var(--text);background:var(--card)}
+
+/* ── sources ── */
+.srcbox{margin:22px 0 0;padding:18px 18px 10px;background:var(--surface);border-radius:14px;border:1px solid var(--border)}
+.srcbox h3{margin:0 0 10px;font-size:15.5px}
+.srcbox ol{margin:0;padding-left:20px}
+.srcbox li{font-size:13px;line-height:1.6;margin-bottom:6px;color:var(--muted)}
+.srcbox a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;overflow-wrap:anywhere}
+.srcbox a:hover{border-bottom-color:var(--accent)}
+.srcbox .sd{color:var(--subtle)}
+
+footer{margin-top:44px;border-top:1px solid var(--border);padding:20px 0 44px;font-size:12.5px;color:var(--subtle);line-height:1.65}
+
+/* ── responsive ── */
+@media (max-width:980px){
+  .kpi{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .flow .f:nth-child(3){border-right:0}
+  .flow .f:nth-child(3)::after{display:none}
+  .flow .f:nth-child(-n+3){border-bottom:1px solid var(--border)}
+  .start{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .hero{padding-top:24px}
+  .kpi{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi .k{padding:13px 12px 12px}
+  .kpi .kv{font-size:18px}
+  .kpi .kd{font-size:12.2px}
+  .steps,.ccards,.tax,.clgrid{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .flow .f{border-right:0;border-bottom:1px solid var(--border);padding:13px 14px}
+  .flow .f:last-child{border-bottom:0}
+  .flow .f::after{display:none}
+  .flow p{font-size:13px}
+  .step dl{grid-template-columns:68px 1fr}
+  .clpct{font-size:26px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:6px}
+  section{margin-top:44px}
+  .tpl .th{padding:10px 12px}
+  .tpl pre{font-size:12.6px;padding:12px 13px}
+  .topbar .wrap{flex-wrap:wrap;row-gap:2px;padding-top:10px;padding-bottom:10px}
+  .brand{font-size:13.5px;white-space:nowrap}
+  .brand span{display:none}
+  .topdate{font-size:11.5px}
+  /* tables become stacked cards on mobile */
+  .tbl-wrap{overflow:visible;border:0;background:transparent;border-radius:0;margin-top:10px}
+  table{display:block;min-width:0;font-size:13.6px}
+  thead{display:none}
+  tbody{display:block}
+  tbody tr{display:block;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:10px 13px 6px;margin:0 0 10px;box-shadow:var(--shadow)}
+  tbody td{display:block;position:relative;border-bottom:1px dashed var(--border);padding:6px 0 6px 86px;min-height:30px}
+  tbody tr:last-child td{border-bottom:1px dashed var(--border)}
+  tbody td:last-child{border-bottom:0}
+  tbody td::before{content:attr(data-label);position:absolute;left:0;top:8px;width:78px;font-size:11.5px;font-weight:700;color:var(--subtle);line-height:1.5}
+  tbody td:first-child{padding:0 0 6px;border-bottom:1px solid var(--border);margin-bottom:2px;font-size:15.5px;font-weight:800}
+  tbody td:first-child::before{display:none}
+  .tname{white-space:normal}
+}
+@media print{
+  .toc,.clbtn,.copy{display:none}
+  body{background:#fff}
+  section{break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="맨 위로">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f4e79"/><circle cx="32" cy="30" r="15" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="32" cy="30" rx="6.5" ry="15" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M17 30h30M19.5 21.5h25M19.5 38.5h25" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M20 52h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      해외 판매 시작 준비 가이드 <span>뉴랑 디자인 · 뉴랑마켓</span>
+    </a>
+    <span class="topdate">v2 · 2026-12-31 지과장·뮤대리 교차 검증 반영 · 공식 출처 65건 확인</span>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <span class="eyebrow">실무 가이드 · 2026년 12월판 v2</span>
+    <h1>해외 판매, 무엇부터 준비하나</h1>
+    <p class="deck">한국에서 <strong>디지털 디자인과 소형 굿즈</strong>를 해외에 파는 데 필요한 <strong>가입 순서, 사이트, 수수료·정산, 통관·규제, 세무</strong>를 한 화면에 정리했다. <strong>v2는 지과장·뮤대리 조사 2건을 기존 가이드와 교차 검증해</strong> 사실과 다른 내용은 반박·삭제하고, 확인된 실무 정보를 합친 판이다. 수치는 2026년 12월 31일 공식 페이지에서 확인했고, 확인하지 못한 항목은 <strong>미확인</strong>으로 표시했다.</p>
+  </div>
+
+  <div class="kpi" aria-label="핵심 요약">
+    <div class="k">
+      <p class="kl">① 초기 비용</p>
+      <p class="kv">Etsy 개설비 1회 · 화면 표시</p>
+      <p class="kd">Gumroad·BOOTH는 개설비 0원. Etsy는 공식 금액표가 없고 가입 화면에 뜨는 금액이 최종(한국 $15~$19 보고, 면제될 수 있음). 등록비 $0.20/건 별도.</p>
+    </div>
+    <div class="k ok">
+      <p class="kl">② 추천 1순위</p>
+      <p class="kv">디지털 상품 → Gumroad·Etsy</p>
+      <p class="kd">배송·관세·파손·반품이 사실상 0. 실물 굿즈는 미국 DDP 관세를 가격에 넣은 뒤 Etsy·Qoo10 Japan.</p>
+    </div>
+    <div class="k terra">
+      <p class="kl">③ 필수 계좌</p>
+      <p class="kv">Payoneer (한국 셀러 필수)</p>
+      <p class="kd">Etsy·eBay·Shopee 한국 셀러 정산 통로. 한국 은행 계좌 직결은 안 된다. 원화 출금 때 환전 1.2~4% · 비현지 통화 수취 1%.</p>
+    </div>
+    <div class="k">
+      <p class="kl">④ 세금 핵심</p>
+      <p class="kv">부가세 영세율 0%</p>
+      <p class="kd">수출실적명세서(소포는 소포수령증)·외화입금증명서·플랫폼 정산서를 모아 1·7월 신고에 붙인다. 영세율은 면세가 아니다.</p>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="목차">
+    <a href="#start">먼저 할 3가지</a>
+    <a href="#flow">가입 순서 6단계</a>
+    <a href="#sites">가입 사이트 표</a>
+    <a href="#compare">판매 채널 비교</a>
+    <a href="#fees">수수료 계산</a>
+    <a href="#shipping">배송·통관·규제</a>
+    <a href="#tax">한국 세무</a>
+    <a href="#checklist">실행 체크리스트</a>
+    <a href="#templates">영문 CS 템플릿</a>
+    <a href="#sources">출처</a>
+  </nav>
+
+  <!-- 01 시작 -->
+  <section id="start">
+    <div class="sec-head"><span class="sec-no">01</span><h2>먼저 할 3가지</h2></div>
+    <p class="lead">전부 시작하지 말고, 돈이 가장 적게 드는 순서로 연다. 아래 3가지는 이번 주 안에 끝낼 수 있다.</p>
+    <div class="start">
+      <div class="s">
+        <span class="n">1</span>
+        <h4>디지털 상품 1종을 정해 Gumroad와 Etsy에 올린다</h4>
+        <p>템플릿·인쇄용 디자인·상장 템플릿처럼 파일로 보내는 상품. 배송비·관세·파손이 없어 첫 테스트에 맞다.</p>
+      </div>
+      <div class="s">
+        <span class="n">2</span>
+        <h4>영문 사업자등록증명과 Payoneer를 미리 만든다</h4>
+        <p>홈택스에서 무료·즉시 발급. Payoneer는 Etsy·eBay·Shopee 한국 셀러 정산에 필수이고 심사에 1~3영업일이 걸린다.</p>
+      </div>
+      <div class="s">
+        <span class="n">3</span>
+        <h4>실물 굿즈는 가격부터 다시 계산한다</h4>
+        <p>미국은 $800 면세가 없어졌다. K-Packet 운임(미국 300g 11,060원)과 DDP 관세(한국산 최소 12.5%)를 판매가에 넣는다.</p>
+      </div>
+    </div>
+
+    <div class="box deny">
+      <h4>⛔ 주의: 흔한 구버전 오정보 — v2 교차 검증에서 반박·삭제한 내용</h4>
+      <ul>
+        <li><strong>Stripe 한국 사업자 직접 가입 불가.</strong> Stripe 지원 국가 51곳에 한국은 없다(2026-12 확인). Stripe가 한국 결제수단(카카오페이 등)을 지원한다는 말은 <em>해외 사업자가 한국 고객에게 파는 경우</em>다.</li>
+        <li><strong>미국 $800 소액 면세는 없다.</strong> 2025-08-29 모든 국가에 대해 폐지됐고, 2026-06-24 규정으로 우편물까지 무기한 정지가 못 박혔다. 2026-07-24부터는 우편 간이통관(2,500달러 이하)이 적용된다.</li>
+        <li><strong>Lemon Squeezy는 신규 가입이 닫혔다.</strong> 2026-11-16 새 가게 가입 종료, 2027-03-31 결제 중단 예고. 새로 시작할 채널로 권하지 않는다.</li>
+        <li><strong>Etsy는 한국 은행 계좌로 바로 정산되지 않는다.</strong> Payoneer 연결이 필수다. 개설비를 “한국도 $15 고정”으로 적은 자료는 구버전이다 — 금액은 가입 화면에 뜨고($15~$19 보고), 면제될 수도 있다.</li>
+        <li><strong>Gumroad는 Payoneer·Wise로 받을 수 없다.</strong> 한국은 국내 은행 원화 계좌로 직접 받는다. 또 <strong>Gumroad 최소 정산액은 ₩130,000</strong>이다(₩40,000은 Stripe 은행 송금 하한이라 다른 숫자다).</li>
+        <li><strong>수출신고는 “200만원 이하도 간이신고”가 아니다.</strong> FOB 200만원 이하(환급 비대상)는 목록통관으로 신고를 생략하고, 200만~500만원 전자상거래 물품이 간이수출신고, 500만원 초과가 정식 신고다(2026-06-26 시행).</li>
+        <li><strong>일본 면세 한도는 “16,666엔”이 아니다.</strong> 일본 관세 공식 기준은 관세가격 합계 <strong>¥10,000 이하</strong>다(가죽가방·니트 의류·가죽신발 등 제외 품목 있음).</li>
+        <li><strong>Shopify Basic은 “월 $29”가 아니다.</strong> 월 결제 $39, 연간 결제일 때 월 $29다. <strong>PayPal 요율 “1.9~4.9%”도 구버전</strong> — 한국 계정 해외 상용거래는 4.40% + 고정($0.30 USD), 환전 3.00%다.</li>
+        <li><strong>Qoo10 Japan은 “출금 신청”이 아니라 자동 출금이다.</strong> 정산금이 Q통장에 들어온 뒤 7일·14일·매월 마지막 수요일 중 고른 주기에 자동 송금된다(회당 ¥150, 최소 JPY 150·KRW 2,000·USD 100).</li>
+        <li><strong>Shopee 대만 판매수수료 “12.35%”는 2026-12-11 인상 전 숫자다.</strong> 현재 SLS 14.15%, 거래 수수료는 마켓별 2.00~6.00%다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 흐름 -->
+  <section id="flow">
+    <div class="sec-head"><span class="sec-no">02</span><h2>가입 순서 6단계</h2></div>
+    <p class="lead">①번 서류가 있어야 ②③⑤가 진행된다. ④는 실물을 팔 때만 필요하다.</p>
+
+    <div class="flow" role="list" aria-label="가입 순서 흐름도">
+      <div class="f" role="listitem"><div class="fn"><span class="fnum">1</span><span class="freq">필수</span></div><h4>영문 사업자등록증명</h4><p>홈택스에서 무료·즉시. 영문 상호·주소·대표자명을 여권 표기와 맞춘다.</p></div>
+      <div class="f" role="listitem"><div class="fn"><span class="fnum">2</span><span class="freq">Etsy면 필수</span></div><h4>Payoneer</h4><p>신분증·사업자등록증으로 가입, 1~3영업일 심사. 국내 계좌 등록.</p></div>
+      <div class="f" role="listitem"><div class="fn"><span class="fnum">3</span><span class="freq">필수</span></div><h4>판매 채널</h4><p>디지털은 Gumroad·Etsy, 실물은 Etsy·Qoo10 Japan·Shopee·eBay.</p></div>
+      <div class="f" role="listitem"><div class="fn"><span class="fnum">4</span><span class="freq cond">실물일 때</span></div><h4>우체국 국제우편</h4><p>EMS·국제소포·K-Packet. 미국행은 발송 시 DDP(관세 선납).</p></div>
+      <div class="f" role="listitem"><div class="fn"><span class="fnum">5</span><span class="freq cond">200만원 초과</span></div><h4>관세청 유니패스</h4><p>200만원 이하 목록통관, 500만원 이하 간이수출신고, 초과분 정식 신고.</p></div>
+      <div class="f" role="listitem"><div class="fn"><span class="fnum">6</span><span class="freq sel">선택</span></div><h4>영문 CS·정책·번역</h4><p>배송·환불 정책 5줄과 답장 템플릿 3종을 미리 만들어 둔다.</p></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="sh"><span class="num">STEP 1</span><h4>영문 사업자등록증명 (Certificate of Business Registration)</h4><span class="tag must">필수</span></div>
+        <dl>
+          <dt>준비물</dt><dd>홈택스 공동·금융인증서 또는 간편인증, 대표자 영문 이름(여권 표기), 영문 상호·주소</dd>
+          <dt>소요 시간</dt><dd>5분 · 즉시 발급 · 수수료 없음</dd>
+          <dt>주의점</dt><dd>해외 계약서·인보이스·플랫폼 계정에 적는 영문 상호·주소와 표기가 같아야 반려되지 않는다. 제출처가 "최근 1개월 내" 발급을 요구하는 경우가 많아 제출 직전에 다시 뽑는다.</dd>
+        </dl>
+        <a class="go" href="https://hometax.go.kr" target="_blank" rel="noopener">홈택스 열기 <span class="ar">↗</span></a>
+      </div>
+
+      <div class="step">
+        <div class="sh"><span class="num">STEP 2</span><h4>Payoneer (페이오니아)</h4><span class="tag must">Etsy·eBay·Shopee 필수</span></div>
+        <dl>
+          <dt>준비물</dt><dd>여권 또는 신분증, 사업자 계정이면 사업자등록증, 본인 명의 국내 은행 계좌</dd>
+          <dt>소요 시간</dt><dd>가입 15분 + 심사 1~3영업일</dd>
+          <dt>주의점</dt><dd>개인 계정과 사업자 계정은 가입 후 변경이 안 된다. Etsy·eBay 정산을 받을 계정이면 <strong>사업자 계정</strong>으로 시작. 12개월 수취 $6,000 미만이면 연회비 $29.95, 원화 출금 환전 1.2~4%, 비현지 통화 수취는 1%. 주소증명·신분증 심사에 1~3영업일이 걸린다.</dd>
+        </dl>
+        <a class="go" href="https://www.payoneer.com/ko/" target="_blank" rel="noopener">Payoneer 열기 <span class="ar">↗</span></a>
+      </div>
+
+      <div class="step">
+        <div class="sh"><span class="num">STEP 3</span><h4>Etsy Seller (한국 셀러)</h4><span class="tag must">디지털·실물</span></div>
+        <dl>
+          <dt>준비물</dt><dd>Payoneer 계정, 해외 결제 가능한 카드(개설비·등록비 결제용), 2단계 인증 수단</dd>
+          <dt>소요 시간</dt><dd>계정 15분 + 상점 세팅 1~2시간</dd>
+          <dt>주의점</dt><dd>국가를 한국으로 고르면 Payoneer 연결만 뜬다. 개설비 1회(공식 금액표 없음 — 가입 화면에 표시, 한국 $15~$19 보고, 면제 가능), 상품 등록 $0.20/건(4개월 후 자동 갱신 때 재과금). 상품 통화를 USD로 두면 Etsy 2.5% 환전 수수료를 피한다. 신규 샵은 2단계 인증을 설정하고 백업 코드를 따로 저장해 둔다.</dd>
+        </dl>
+        <a class="go" href="https://www.etsy.com/sell" target="_blank" rel="noopener">Etsy Seller 열기 <span class="ar">↗</span></a>
+      </div>
+
+      <div class="step">
+        <div class="sh"><span class="num">STEP 4</span><h4>Gumroad (디지털 파일 직판)</h4><span class="tag must">디지털 추천</span></div>
+        <dl>
+          <dt>준비물</dt><dd>신분증, 본인 명의 국내 은행 계좌(원화 정산)</dd>
+          <dt>소요 시간</dt><dd>가입·상품 등록 30분</dd>
+          <dt>주의점</dt><dd>한국은 국내 은행 원화 계좌로 직접 정산된다(수요일 지급, 최소 <strong>₩130,000</strong>; 주/월/분기 지급 주기 선택). Payoneer·Wise로는 받을 수 없다. 해외 판매에선 2027-02-01부터 표시가에 포함된 VAT가 내 수익에서 빠진다.</dd>
+        </dl>
+        <a class="go" href="https://gumroad.com/" target="_blank" rel="noopener">Gumroad 열기 <span class="ar">↗</span></a>
+      </div>
+
+      <div class="step">
+        <div class="sh"><span class="num">STEP 5</span><h4>우체국 국제우편 (e-Post · K-Packet · EMS)</h4><span class="tag cond">실물 판매 시</span></div>
+        <dl>
+          <dt>준비물</dt><dd>K-Packet은 우체국과 이용계약(온라인 전용, 2kg 이하), EMS·소포는 창구 접수</dd>
+          <dt>소요 시간</dt><dd>계약 문의 1주 내외, 창구 접수는 당일</dd>
+          <dt>주의점</dt><dd>미국행은 <strong>발송인이 접수 때 관세를 선납(DDP)</strong>한다. 2026-07-21 미국행 발송분부터 USD 2,500 이하 국제우편물이 DDP 의무이고, 2026-07-24 도착분부터 품목별 관세(한국산 기본+301 합산 최소 12.5%)가 적용된다. 세관신고서에 영문 품명·수량·가격(USD)·HTSUS 10자리·원산지를 구체적으로 적는다. K-Packet 미국 300g 11,060원·1kg 23,430원(2026-07 요금표).</dd>
+        </dl>
+        <a class="go" href="https://ems.epost.go.kr" target="_blank" rel="noopener">우체국 EMS 열기 <span class="ar">↗</span></a>
+      </div>
+
+      <div class="step">
+        <div class="sh"><span class="num">STEP 6</span><h4>관세청 유니패스 (수출신고)</h4><span class="tag cond">200만원 초과 시</span></div>
+        <dl>
+          <dt>준비물</dt><dd>사업자등록번호, 수출신고인부호(직접 신고 시), 송품장·인보이스</dd>
+          <dt>소요 시간</dt><dd>1시간(첫 신고), 이후 건당 수 분</dd>
+          <dt>주의점</dt><dd>FOB 200만원 이하(환급 비대상) 우편물은 우체국 우편물목록 제출로 수출신고를 생략한다. 200만~500만원 전자상거래 물품은 <strong>간이수출신고</strong>(2026-06-26 상향), 500만원 초과는 정식 신고.</dd>
+        </dl>
+        <a class="go" href="https://unipass.customs.go.kr" target="_blank" rel="noopener">유니패스 열기 <span class="ar">↗</span></a>
+      </div>
+    </div>
+
+    <div class="box info">
+      <h4>📌 가입 전에 세무사에게 먼저 물어볼 것 (뮤대리 조사 채택)</h4>
+      <ul>
+        <li><strong>현재 과세유형과 업종코드</strong>: 간이과세자인지 일반과세자인지, 디자인·전자상거래 업종코드가 무엇인지 확인한다. 간이과세자 기준은 직전연도 공급대가 <strong>1억 400만원 미만</strong>이다.</li>
+        <li><strong>디지털 템플릿이 영세율 대상인지</strong>: 파일 판매가 “국외 제공 용역”으로 보이는지, 아니면 재화로 보이는지는 개별 판단이라 세무사 서면 답변을 먼저 받아 둔다.</li>
+        <li><strong>특송·소포 증빙</strong>: 우체국 소포수령증, 수출실적명세서, 외화입금증명서 중 무엇을 어떤 주기로 모을지 정한다.</li>
+      </ul>
+    </div>
+  </section>
+  <!-- 03 사이트 표 -->
+  <section id="sites">
+    <div class="sec-head"><span class="sec-no">03</span><h2>가입 사이트 · 서류 · 걸리는 시간</h2></div>
+    <p class="lead">표의 링크는 모두 공식 페이지다. <span class="pill must">필수</span>는 무조건, <span class="pill cond">조건부</span>는 실물 판매·금액 초과 때, <span class="pill opt">선택</span>은 있으면 편한 것.</p>
+
+    <h3>계정 · 정산</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>사이트</th><th>역할</th><th>필요도</th><th>준비물</th><th>걸리는 시간</th><th>비용</th><th>공식 링크</th></tr></thead>
+        <tbody>
+          <tr><td class="tname">홈택스 (국세청)</td><td>영문 사업자등록증명 발급</td><td><span class="pill must">필수</span></td><td>공동·금융인증서 또는 간편인증, 여권 영문명</td><td>5분 · 즉시</td><td>무료</td><td><a href="https://hometax.go.kr" target="_blank" rel="noopener">hometax.go.kr ↗</a></td></tr>
+          <tr><td class="tname">Payoneer</td><td>해외 정산금 수취 · 원화 출금</td><td><span class="pill must">필수</span> <span class="small">Etsy·eBay·Shopee</span></td><td>여권/신분증, 사업자등록증(사업자 계정), 본인 명의 국내 계좌</td><td>가입 15분 + 심사 1~3영업일</td><td>가입 무료 · 원화 출금 환전 1.2~4% · 비현지 통화 수취 1% · 연 $29.95(연 수취 $6,000 미만)</td><td><a href="https://www.payoneer.com/ko/" target="_blank" rel="noopener">payoneer.com/ko ↗</a></td></tr>
+          <tr><td class="tname">Wise</td><td>다통화 수취 계좌(22개 통화)</td><td><span class="pill opt">선택</span></td><td>신분증·셀피, 사업자 정보(비즈니스)</td><td>10분</td><td>한국 사업자 계좌 상세 1회 21 GBP · USD Swift 수취 $6.11/건</td><td><a href="https://wise.com/kr/" target="_blank" rel="noopener">wise.com/kr ↗</a></td></tr>
+          <tr><td class="tname">PayPal</td><td>일부 플랫폼 정산(예: BOOTH·Creative Market·Payhip)</td><td><span class="pill opt">선택</span></td><td>사업자 정보, 국내 은행 계좌, 해외 결제 가능 카드</td><td>30분</td><td>해외 상용거래 수취 4.40% + 고정($0.30 USD 등) · 환전 3.00%</td><td><a href="https://www.paypal.com/kr/" target="_blank" rel="noopener">paypal.com/kr ↗</a></td></tr>
+          <tr><td class="tname">Stripe</td><td>해외 카드 결제 수취</td><td><span class="pill no">가입 불가</span></td><td>—</td><td>—</td><td>지원 국가 51곳에 한국 없음(2026-10 확인)</td><td><a href="https://stripe.com/global" target="_blank" rel="noopener">stripe.com/global ↗</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>판매 채널</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>채널</th><th>한국 셀러</th><th>잘 맞는 상품</th><th>개설·등록비</th><th>수수료</th><th>정산</th><th>공식 링크</th></tr></thead>
+        <tbody>
+          <tr><td class="tname">Etsy</td><td>가능 · Payoneer 필수</td><td>디지털 + 실물(핸드메이드)</td><td>개설 1회<span class="small">(화면 표시, $15~$19 보고)</span> + 등록 $0.20/건</td><td>거래 6.5% + 결제 6.5% + $0.30</td><td>매주 월요일 USD → Payoneer</td><td><a href="https://www.etsy.com/sell" target="_blank" rel="noopener">etsy.com/sell ↗</a></td></tr>
+          <tr><td class="tname">Gumroad</td><td>가능 · Payoneer·Wise 불가</td><td>디지털 파일</td><td>0원</td><td>10% + $0.50 + 카드 2.9% + $0.30 <span class="small">(Discover 경유 30%)</span></td><td>매주 수요일 KRW → 국내 은행 · 최소 ₩130,000</td><td><a href="https://gumroad.com/" target="_blank" rel="noopener">gumroad.com ↗</a></td></tr>
+          <tr><td class="tname">Creative Market</td><td>가능 · 심사제</td><td>디자인 에셋·템플릿</td><td>0원</td><td>판매액의 50% 지급(수수료 50%)</td><td>월 1회 신청 · 최소 $20 · PayPal(한국 수수료 면제)/와이어</td><td><a href="https://creativemarket.com/" target="_blank" rel="noopener">creativemarket.com ↗</a></td></tr>
+          <tr><td class="tname">BOOTH</td><td>가능 · 해외 정산은 PayPal만</td><td>일본향 디지털·굿즈</td><td>0원</td><td>5.6% + 45엔 <span class="small">(2025-10-28 개정)</span></td><td>익월 20일~ · PayPal(수수료 0) 또는 일본 은행</td><td><a href="https://booth.pm/" target="_blank" rel="noopener">booth.pm ↗</a></td></tr>
+          <tr><td class="tname">Qoo10 Japan</td><td>가능 · 사업자번호 입력 시 수수료 소비세 면제</td><td>실물 굿즈(일본)</td><td>0원</td><td>카테고리 6~10% + 해외(출고·계좌) 2% + 메가와리 1% 등 + 출금 150엔</td><td>배송완료 15일 뒤 수요일(일반) → 자동 출금(7·14일·월 1회)</td><td><a href="https://qsm.qoo10.jp/" target="_blank" rel="noopener">qsm.qoo10.jp ↗</a></td></tr>
+          <tr><td class="tname">Shopee</td><td>가능 · Payoneer</td><td>실물(동남아·대만)</td><td>0원</td><td>판매수수료 10.01~21.77% + 거래 2.00~6.00% <span class="small">(2026-12-17 기준·VAT 포함)</span></td><td>구매확정 후 주간 → Payoneer USD <span class="small">[미확인]</span></td><td><a href="https://shopee.kr/" target="_blank" rel="noopener">shopee.kr ↗</a></td></tr>
+          <tr><td class="tname">eBay</td><td>가능 · Payoneer</td><td>실물(미국·유럽)</td><td>0원(월 250건 무료, 초과 $0.35/건)</td><td>대부분 13.6%($7,500까지) + $0.30/$0.40 + 국제 1.45%</td><td>매일/주/격주/월 → Payoneer <span class="small">(지급 개시 약 2영업일 [미확인])</span></td><td><a href="https://krportal.ebay.com/start_selling" target="_blank" rel="noopener">krportal.ebay.com ↗</a></td></tr>
+          <tr><td class="tname">Shopify</td><td>가능(자사몰)</td><td>브랜드몰</td><td>월 $39(Basic 월 결제) / 연간 결제 시 월 $29</td><td>외부 PG 수수료 + Shopify 거래 2%(Basic)</td><td>PG 정산(영업일 1~3일)</td><td><a href="https://www.shopify.com/kr" target="_blank" rel="noopener">shopify.com/kr ↗</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src-note">출처: Etsy 도움말(수수료·결제·입점·Payoneer), Gumroad Pricing·Help, Creative Market Shop Terms·Payout 안내, BOOTH 헬프, Qoo10 Japan 수수료 안내·Qoo10大学, Shopee KR Seller Education Hub(2026-12-17 갱신), eBay 수수료·국제수수료 도움말, Shopify 요금 페이지 — 모두 2026-12-31 확인. 요율은 바뀔 수 있어 결제 전 공식 페이지를 다시 본다.</p>
+
+    <h3>추가로 검토할 채널 (v2 보강)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>채널</th><th>한국 셀러</th><th>잘 맞는 상품</th><th>비용·수수료</th><th>정산</th><th>유의점</th></tr></thead>
+        <tbody>
+          <tr><td class="tname">Amazon Handmade</td><td><span class="pill cond">실가입 화면 확인 필요</span></td><td>핸드메이드·오리지널 디자인(미국·캐나다·멕시코·영국·독일·프랑스·이탈리아·스페인 8개국, 일본 없음)</td><td>프로페셔널 플랜 첫 달 $39.99 후 승인되면 월회비 면제 · 판매 15% 또는 $0.30 중 큰 금액</td><td>미국 계좌/Payoneer 등 <span class="small">[미확인]</span></td><td>제작 과정·사진 심사(승인제), 아마존 프로페셔널 플랜 필요. 대량 생산·외주 제조 불가</td></tr>
+          <tr><td class="tname">Amazon Japan</td><td>가능(글로벌 셀러)</td><td>실물·일본어 상품명</td><td>대구(大口) 월 ¥4,900 또는 소구(小口) 건당 ¥100 + 카테고리 5~15.4%(최소 ¥30)</td><td>2주마다 일본 은행 계좌 <span class="small">(해외 셀러 수취 경로 [미확인])</span></td><td>2026-12-14 발표로 2027-01-14·04-01 수수료 개편 예고. 일본어 CS·반품 주소 필요</td></tr>
+          <tr><td class="tname">Payhip</td><td>가능 · Stripe 한국 불가라 PayPal 필수</td><td>디지털 파일 직판</td><td>Free 5% / Plus $29·월 2% / Pro $99·월 0% + 결제사 수수료</td><td>본인 PayPal 입금 <span class="small">(최소액 없음 [미확인])</span></td><td>자체 유입(포트폴리오·SNS) 연결용</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src-note">출처: sell.amazon.com/programs/handmade, sell.amazon.co.jp/pricing, help.payhip.com/article/102 — 2026-12-31 확인. Amazon Handmade는 북미·유럽 8개국만 운영하며 한국 사업자의 신청 가능 여부는 공개 페이지에 없어 실가입 화면에서 확인해야 한다.</p>
+
+    <h3>배송 · 통관 · 도구</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>사이트</th><th>역할</th><th>필요도</th><th>준비물</th><th>걸리는 시간</th><th>비용</th><th>공식 링크</th></tr></thead>
+        <tbody>
+          <tr><td class="tname">우체국 국제우편 (e-Post)</td><td>EMS · 국제소포 · K-Packet 접수</td><td><span class="pill cond">실물 판매 시</span></td><td>K-Packet은 계약(2kg 이하 온라인 전용), EMS는 창구</td><td>계약 1주 내외</td><td>K-Packet 미국 300g 11,060원 · 1kg 23,430원</td><td><a href="https://ems.epost.go.kr" target="_blank" rel="noopener">ems.epost.go.kr ↗</a></td></tr>
+          <tr><td class="tname">관세청 유니패스</td><td>수출신고(간이수출신고)</td><td><span class="pill cond">200만원 초과</span></td><td>사업자등록번호, 수출신고인부호, 송품장</td><td>1시간(첫 신고)</td><td>무료</td><td><a href="https://unipass.customs.go.kr" target="_blank" rel="noopener">unipass.customs.go.kr ↗</a></td></tr>
+          <tr><td class="tname">DeepL · 파파고</td><td>영문 상품문·답장 번역</td><td><span class="pill opt">선택</span></td><td>—</td><td>—</td><td>무료(유료 플랜 별도)</td><td><a href="https://www.deepl.com/translator" target="_blank" rel="noopener">deepl.com ↗</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src-note">운임은 과학기술정보통신부 고시 「국제우편에 관한 요금」(2026-07-01 시행) 별표 4 K-Packet 기준. 추가운송수수료·부피중량(가로×세로×높이÷6,000)에 따라 달라질 수 있다.</p>
+  </section>
+
+  <!-- 04 채널 비교 핵심 -->
+  <section id="compare">
+    <div class="sec-head"><span class="sec-no">04</span><h2>판매 채널 한눈에 비교</h2></div>
+    <p class="lead">한국 셀러 기준으로 <strong>가입 가능 여부·비용·정산 통화</strong>가 갈린다. 디지털은 Gumroad와 Etsy, 실물은 Etsy와 Qoo10 Japan이 첫 후보다.</p>
+    <div class="ccards">
+      <div class="cc">
+        <div class="ch"><span class="flag us">DIGITAL</span><h4>디지털 파일 — Gumroad, Etsy</h4></div>
+        <ul>
+          <li><strong>Gumroad</strong>: 개설 0원, 수수료 12.9% + $0.80(10%+$0.50 + 카드 2.9%+$0.30). 한국은 원화 계좌로 직접 정산(최소 ₩130,000, 수요일).</li>
+          <li><strong>Etsy</strong>: 개설비 1회(화면 표시) + 등록 $0.20 + 약 13% + $0.30. 트래픽이 크지만 Payoneer·USD 설정이 필요. 연 매출 $10,000 미만이면 Offsite Ads(15%)를 뺄 수 있다.</li>
+          <li><strong>Creative Market</strong>: 수수료 50%로 높지만 디자인 에셋을 찾는 구매자가 모여 있다. 세금양식 승인 전에는 30% 원천징수 보류.</li>
+          <li><strong>BOOTH·Payhip</strong>: 일본향·직판 보조 채널. BOOTH는 5.6%+45엔, PayPal 출금 수수료 0원.</li>
+        </ul>
+      </div>
+      <div class="cc">
+        <div class="ch"><span class="flag dg">PHYSICAL</span><h4>실물 굿즈 — Etsy, Qoo10 Japan, Shopee, eBay</h4></div>
+        <ul>
+          <li><strong>Qoo10 Japan</strong>: 수수료 6~10% + 해외 2%, 국내 계좌로 엔화 정산(자동 출금).</li>
+          <li><strong>eBay</strong>: 미국·유럽 실물. 대부분 카테고리 13.6% + $0.30/$0.40 + 국제 1.45%.</li>
+          <li><strong>Shopee</strong>: 동남아·대만. 판매수수료 10.01~21.77% + 거래 2~6%로 높고 마켓별 차이가 크다.</li>
+          <li><strong>Amazon Handmade·Japan</strong>: 심사·일본어 대응이 필요하지만 트래픽이 크다. Handmade는 월회비 면제(첫 달 $39.99).</li>
+          <li><strong>Shopify</strong>: 자사몰. Shopify Payments가 한국에서 안 돼 국내 PG를 따로 계약해야 한다(월 $39, 연간 $29).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 수수료 계산 -->
+  <section id="fees">
+    <div class="sec-head"><span class="sec-no">05</span><h2>수수료 계산 — $10 디지털, $20 실물</h2></div>
+    <p class="lead">같은 $10을 팔아도 채널마다 남는 돈이 다르다. 실물은 운임과 미국 관세를 얹으면 절반 가까이 빠진다.</p>
+
+    <div class="fig">
+      <h4>① 디지털 $10 판매 — 채널별 실수령</h4>
+      <p class="fsub">상품 1개 · 배송비 없음 · 환율 1,340원/US$ 가정 · Payoneer 원화 출금 환전료(1.2~4%)와 세금 전 금액</p>
+      <div class="svg-scroll">
+        <svg class="only-d" viewBox="0 0 900 300" role="img" aria-label="디지털 10달러 판매 시 Etsy 8.20달러, Gumroad 7.91달러, Creative Market 5.00달러가 남는다는 막대 그래프">
+          <rect x="160" y="41" width="660" height="34" rx="6" fill="#ece6d9"/>
+          <rect x="160" y="41" width="541.2" height="34" rx="6" fill="#1f4e79"/>
+          <text x="150" y="63" text-anchor="end" font-size="16" font-weight="700" fill="#1b1d22">Etsy</text>
+          <text x="691" y="63" text-anchor="end" font-size="15" font-weight="800" fill="#ffffff">$8.20</text>
+          <text x="710" y="63" font-size="14" font-weight="700" fill="#1f4e79">82.0%</text>
+
+          <rect x="160" y="121" width="660" height="34" rx="6" fill="#ece6d9"/>
+          <rect x="160" y="121" width="522.1" height="34" rx="6" fill="#2f6a9e"/>
+          <text x="150" y="143" text-anchor="end" font-size="16" font-weight="700" fill="#1b1d22">Gumroad</text>
+          <text x="672" y="143" text-anchor="end" font-size="15" font-weight="800" fill="#ffffff">$7.91</text>
+          <text x="691" y="143" font-size="14" font-weight="700" fill="#2f6a9e">79.1%</text>
+
+          <rect x="160" y="201" width="660" height="34" rx="6" fill="#ece6d9"/>
+          <rect x="160" y="201" width="330" height="34" rx="6" fill="#9a3b2a"/>
+          <text x="150" y="223" text-anchor="end" font-size="16" font-weight="700" fill="#1b1d22">Creative Market</text>
+          <text x="480" y="223" text-anchor="end" font-size="15" font-weight="800" fill="#ffffff">$5.00</text>
+          <text x="499" y="223" font-size="14" font-weight="700" fill="#9a3b2a">50.0%</text>
+
+          <line x1="160" y1="256" x2="820" y2="256" stroke="#c9bfae" stroke-width="1.5"/>
+          <g font-size="12.5" fill="#6c727c" text-anchor="middle">
+            <text x="160" y="276">$0</text><text x="292" y="276">$2</text><text x="424" y="276">$4</text><text x="556" y="276">$6</text><text x="688" y="276">$8</text><text x="820" y="276">$10</text>
+          </g>
+          <text x="490" y="296" font-size="12" fill="#6c727c" text-anchor="middle">한 막대 = $10 · 진한 부분이 판매자가 가져가는 돈</text>
+        </svg>
+        <svg class="only-m" viewBox="0 0 360 282" role="img" aria-label="디지털 10달러 판매 시 Etsy 8.20달러, Gumroad 7.91달러, Creative Market 5.00달러가 남는다는 모바일용 막대 그래프">
+          <g font-size="13.5" font-weight="800" fill="#1b1d22">
+            <text x="12" y="18">Etsy</text><text x="12" y="98">Gumroad</text><text x="12" y="178">Creative Market</text>
+          </g>
+          <rect x="12" y="26" width="336" height="30" rx="6" fill="#ece6d9"/><rect x="12" y="26" width="275.5" height="30" rx="6" fill="#1f4e79"/>
+          <text x="279.5" y="46" text-anchor="end" font-size="12.8" font-weight="800" fill="#ffffff">$8.20 · 82.0%</text>
+          <rect x="12" y="106" width="336" height="30" rx="6" fill="#ece6d9"/><rect x="12" y="106" width="265.8" height="30" rx="6" fill="#2f6a9e"/>
+          <text x="269.8" y="126" text-anchor="end" font-size="12.8" font-weight="800" fill="#ffffff">$7.91 · 79.1%</text>
+          <rect x="12" y="186" width="336" height="30" rx="6" fill="#ece6d9"/><rect x="12" y="186" width="168" height="30" rx="6" fill="#9a3b2a"/>
+          <text x="172" y="206" text-anchor="end" font-size="12.8" font-weight="800" fill="#ffffff">$5.00 · 50.0%</text>
+          <line x1="12" y1="230" x2="348" y2="230" stroke="#c9bfae" stroke-width="1.5"/>
+          <g font-size="11.5" fill="#6c727c"><text x="12" y="248">$0</text><text x="180" y="248" text-anchor="middle">$5</text><text x="348" y="248" text-anchor="end">$10</text></g>
+          <text x="180" y="270" font-size="11.5" fill="#6c727c" text-anchor="middle">한 막대 = $10 · 진한 부분이 판매자 몫</text>
+        </svg>
+      </div>
+      <div class="legend"><span><i style="background:#1f4e79"></i>Etsy: 수수료 $1.80 = 등록 $0.20 + 거래 6.5%($0.65) + 결제 6.5%+$0.30($0.95)</span><span><i style="background:#2f6a9e"></i>Gumroad: 수수료 $2.09 = 10%+$0.50($1.50) + 카드 2.9%+$0.30($0.59)</span><span><i style="background:#9a3b2a"></i>Creative Market: 수수료 $5.00 = 판매액의 50%</span></div>
+    </div>
+    <p class="src-note">이 계산에 없는 것 — Etsy Offsite Ads 경유 주문은 15%(연 매출 $10,000 이상 샵은 12%, 주문당 최대 $100; 매출 $10,000 미만이면 참여 안 함 선택 가능), Etsy Plus 월 $10(선택). Shopify 수수료는 $10 판매 기준 2%+결제 대행료. BOOTH는 ¥1,000 기준 5.6%+¥45 = ¥101 차감, ¥899 남음(PayPal 원화 환전 별도).</p>
+
+    <div class="fig">
+      <h4>② 실물 $20 + 배송비 $8 — $28이 어디로 가나</h4>
+      <p class="fsub">Etsy 판매 · 미국 300g 소포 · 환율 1,340원/US$ 가정 · 상품 원가 전 금액</p>
+      <div class="svg-scroll">
+        <svg class="only-d" viewBox="0 0 900 250" role="img" aria-label="28달러 중 Etsy 수수료 4.14달러, K-Packet 8.25달러, 미국 DDP 관세 3.79달러, Payoneer 0.24달러가 빠지고 11.58달러가 남는다는 누적 막대">
+          <text x="40" y="34" font-size="14" font-weight="800" fill="#1b1d22">구매자 결제 총액 $28.00 (상품 $20 + 배송비 $8)</text>
+          <rect x="40" y="50" width="121.2" height="46" fill="#1f4e79"/>
+          <rect x="161.2" y="50" width="241.6" height="46" fill="#2f6a9e"/>
+          <rect x="402.8" y="50" width="111" height="46" fill="#9a3b2a"/>
+          <rect x="513.8" y="50" width="7.1" height="46" fill="#c98a1c"/>
+          <rect x="520.9" y="50" width="339.1" height="46" rx="6" fill="#2f6b4f"/>
+          <rect x="40" y="50" width="820" height="46" rx="6" fill="none" stroke="#c9bfae" stroke-width="1"/>
+          <text x="100.6" y="79" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">$4.14</text>
+          <text x="282" y="79" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">$8.25</text>
+          <text x="458.3" y="79" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">$3.79</text>
+          <text x="690" y="79" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">남는 돈 $11.58 (41.4%)</text>
+
+          <line x1="40" y1="118" x2="860" y2="118" stroke="#e2dacb" stroke-width="1"/>
+          <g font-size="13" fill="#1b1d22">
+            <rect x="40" y="132" width="12" height="12" rx="3" fill="#1f4e79"/><text x="58" y="143">Etsy 수수료 $4.14 — 거래 6.5%($1.82) + 결제 6.5%+$0.30($2.12) + 등록 $0.20</text>
+            <rect x="40" y="156" width="12" height="12" rx="3" fill="#2f6a9e"/><text x="58" y="167">K-Packet 미국 300g 11,060원 = $8.25 (2026-07 요금표 · 추가운송수수료 별도)</text>
+            <rect x="40" y="180" width="12" height="12" rx="3" fill="#9a3b2a"/><text x="58" y="191">미국 DDP 관세 $3.79 — 한국산 최소 12.5%($2.50) + 우체국 신고수수료 약 $1.29(추정)</text>
+            <rect x="40" y="204" width="12" height="12" rx="3" fill="#c98a1c"/><text x="58" y="215">Payoneer 원화 출금 환전 2% 가정 $0.24 (실제 1.2~4%)</text>
+          </g>
+        </svg>
+        <svg class="only-m" viewBox="0 0 360 232" role="img" aria-label="28달러 중 수수료·운임·관세·환전을 빼면 11.58달러가 남는다는 모바일용 막대와 목록">
+          <text x="12" y="18" font-size="13.5" font-weight="800" fill="#1b1d22">구매자 결제 총액 $28.00</text>
+          <text x="12" y="36" font-size="11.5" fill="#6c727c">상품 $20 + 배송비 $8</text>
+          <rect x="12" y="46" width="49.6" height="26" fill="#1f4e79"/>
+          <rect x="61.6" y="46" width="99" height="26" fill="#2f6a9e"/>
+          <rect x="160.6" y="46" width="45.5" height="26" fill="#9a3b2a"/>
+          <rect x="206.1" y="46" width="3.4" height="26" fill="#c98a1c"/>
+          <rect x="209.5" y="46" width="138.5" height="26" rx="5" fill="#2f6b4f"/>
+          <g font-size="12.5" fill="#1b1d22">
+            <rect x="12" y="88" width="11" height="11" rx="3" fill="#1f4e79"/><text x="30" y="98">Etsy 수수료</text><text x="348" y="98" text-anchor="end" font-weight="700">$4.14</text>
+            <rect x="12" y="114" width="11" height="11" rx="3" fill="#2f6a9e"/><text x="30" y="124">K-Packet 미국 300g 운임</text><text x="348" y="124" text-anchor="end" font-weight="700">$8.25</text>
+            <rect x="12" y="140" width="11" height="11" rx="3" fill="#9a3b2a"/><text x="30" y="150">미국 DDP 관세 + 신고수수료(추정)</text><text x="348" y="150" text-anchor="end" font-weight="700">$3.79</text>
+            <rect x="12" y="166" width="11" height="11" rx="3" fill="#c98a1c"/><text x="30" y="176">Payoneer 원화 환전 2% 가정</text><text x="348" y="176" text-anchor="end" font-weight="700">$0.24</text>
+            <rect x="12" y="192" width="11" height="11" rx="3" fill="#2f6b4f"/><text x="30" y="208" font-weight="800">남는 돈 (41.4%)</text><text x="348" y="208" text-anchor="end" font-weight="800" fill="#2f6b4f">$11.58</text>
+          </g>
+        </svg>
+      </div>
+      <p class="src-note">가정: 환율 1,340원/US$(2026-12-22 1,338.88원 기준) · 배송비 $8은 구매자 부담 · 300g · 관세는 MFN+Section 301 합산 최소 12.5%(품목별 상이, 의류 13~16.5%) · 우체국 신고수수료는 2025-10 공지의 $1.04+관세의 10%를 그대로 적용한 추정치(2026년 현행 금액은 접수 창구에서 확인). 상품 원가·포장재·광고비는 빼지 않았다.</p>
+    </div>
+
+    <div class="fig">
+      <h4>③ 정산 흐름 — 돈이 통장에 들어오기까지</h4>
+      <p class="fsub">Etsy는 달러로 Payoneer에, Gumroad는 원화로 국내 은행에 바로 보낸다</p>
+      <div class="svg-scroll">
+        <svg class="only-d" viewBox="0 0 900 300" role="img" aria-label="Etsy 정산은 고객 결제에서 Etsy 결제 계좌, 매주 월요일 Payoneer, 국내 은행 순서로 흐르고, Gumroad는 고객 결제에서 Gumroad 잔액, 매주 수요일 원화 지급, 국내 은행으로 흐른다는 흐름도">
+          <defs>
+            <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker>
+          </defs>
+          <text x="16" y="26" font-size="14.5" font-weight="800" fill="#1f4e79">Etsy (한국 셀러) — USD 정산</text>
+          <g font-size="12.6" fill="#1b1d22">
+            <rect x="16" y="42" width="158" height="76" rx="10" fill="#e3edf6" stroke="#1f4e79" stroke-width="1.2"/>
+            <text x="95" y="72" text-anchor="middle" font-weight="800">고객 결제</text><text x="95" y="93" text-anchor="middle" fill="#4c525c">카드·PayPal 등</text>
+            <rect x="194" y="42" width="158" height="76" rx="10" fill="#ffffff" stroke="#c9bfae"/>
+            <text x="273" y="66" text-anchor="middle" font-weight="800">Etsy 결제 계좌</text><text x="273" y="86" text-anchor="middle" fill="#4c525c">6.5% + 6.5%+$0.30</text><text x="273" y="105" text-anchor="middle" fill="#9a3b2a" font-weight="700">−$4.14 ($28 기준)</text>
+            <rect x="372" y="42" width="158" height="76" rx="10" fill="#ffffff" stroke="#c9bfae"/>
+            <text x="451" y="66" text-anchor="middle" font-weight="800">매주 월요일 지급</text><text x="451" y="86" text-anchor="middle" fill="#4c525c">USD로 Payoneer에</text><text x="451" y="105" text-anchor="middle" fill="#4c525c">자동 지급</text>
+            <rect x="550" y="42" width="158" height="76" rx="10" fill="#fdf3df" stroke="#c98a1c"/>
+            <text x="629" y="66" text-anchor="middle" font-weight="800">Payoneer</text><text x="629" y="86" text-anchor="middle" fill="#4c525c">원화 출금 환전 1.2~4%</text><text x="629" y="105" text-anchor="middle" fill="#4c525c">연 $6,000 미만 $29.95</text>
+            <rect x="728" y="42" width="156" height="76" rx="10" fill="#eef6ee" stroke="#2f6b4f"/>
+            <text x="806" y="66" text-anchor="middle" font-weight="800">국내 은행</text><text x="806" y="86" text-anchor="middle" fill="#4c525c">원화 입금</text><text x="806" y="105" text-anchor="middle" fill="#4c525c">2~5영업일</text>
+          </g>
+          <g stroke="#1f4e79" stroke-width="2" marker-end="url(#arw)">
+            <line x1="175" y1="80" x2="191" y2="80"/><line x1="353" y1="80" x2="369" y2="80"/><line x1="531" y1="80" x2="547" y2="80"/><line x1="709" y1="80" x2="725" y2="80"/>
+          </g>
+
+          <text x="16" y="166" font-size="14.5" font-weight="800" fill="#2f6a9e">Gumroad (한국 셀러) — KRW 정산</text>
+          <g font-size="12.6" fill="#1b1d22">
+            <rect x="16" y="182" width="196" height="76" rx="10" fill="#e3edf6" stroke="#1f4e79" stroke-width="1.2"/>
+            <text x="114" y="212" text-anchor="middle" font-weight="800">고객 결제</text><text x="114" y="233" text-anchor="middle" fill="#4c525c">카드 등</text>
+            <rect x="232" y="182" width="196" height="76" rx="10" fill="#ffffff" stroke="#c9bfae"/>
+            <text x="330" y="206" text-anchor="middle" font-weight="800">Gumroad 잔액</text><text x="330" y="226" text-anchor="middle" fill="#4c525c">10%+$0.50 · 카드 2.9%+$0.30</text><text x="330" y="245" text-anchor="middle" fill="#9a3b2a" font-weight="700">−$2.09 ($10 기준)</text>
+            <rect x="448" y="182" width="196" height="76" rx="10" fill="#ffffff" stroke="#c9bfae"/>
+            <text x="546" y="206" text-anchor="middle" font-weight="800">매주 수요일 지급</text><text x="546" y="226" text-anchor="middle" fill="#4c525c">Stripe가 USD→KRW 환전</text><text x="546" y="245" text-anchor="middle" fill="#4c525c">최소 ₩130,000</text>
+            <rect x="664" y="182" width="220" height="76" rx="10" fill="#eef6ee" stroke="#2f6b4f"/>
+            <text x="774" y="212" text-anchor="middle" font-weight="800">국내 은행 (원화)</text><text x="774" y="233" text-anchor="middle" fill="#4c525c">2~7영업일</text>
+          </g>
+          <g stroke="#2f6a9e" stroke-width="2" marker-end="url(#arw)">
+            <line x1="213" y1="220" x2="229" y2="220"/><line x1="429" y1="220" x2="445" y2="220"/><line x1="645" y1="220" x2="661" y2="220"/>
+          </g>
+        </svg>
+        <svg class="only-m" viewBox="0 0 360 464" role="img" aria-label="Etsy는 고객 결제, Etsy 결제 계좌, 매주 월요일 Payoneer, 국내 은행 순서이고 Gumroad는 고객 결제, Gumroad 잔액, 매주 수요일 원화 지급, 국내 은행 순서라는 모바일용 세로 흐름도">
+          <defs><marker id="arw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker></defs>
+          <text x="12" y="18" font-size="14" font-weight="800" fill="#1f4e79">Etsy (한국 셀러) — USD 정산</text>
+          <g font-size="12.2" fill="#1b1d22" text-anchor="middle">
+            <rect x="12" y="28" width="336" height="32" rx="8" fill="#e3edf6" stroke="#1f4e79" stroke-width="1.2"/><text x="180" y="49" font-weight="700">① 고객 결제 — 카드·PayPal 등</text>
+            <rect x="12" y="74" width="336" height="32" rx="8" fill="#ffffff" stroke="#c9bfae"/><text x="180" y="95">② Etsy 결제 계좌 — 6.5%+6.5%+$0.30, 등록 $0.20</text>
+            <rect x="12" y="120" width="336" height="32" rx="8" fill="#ffffff" stroke="#c9bfae"/><text x="180" y="141">③ 매주 월요일 — USD로 Payoneer에 지급</text>
+            <rect x="12" y="166" width="336" height="32" rx="8" fill="#fdf3df" stroke="#c98a1c"/><text x="180" y="187">④ Payoneer — 원화 출금 환전 1.2~4%</text>
+            <rect x="12" y="212" width="336" height="32" rx="8" fill="#eef6ee" stroke="#2f6b4f"/><text x="180" y="233">⑤ 국내 은행 — 원화 입금 2~5영업일</text>
+          </g>
+          <g stroke="#1f4e79" stroke-width="1.8" marker-end="url(#arw2)">
+            <line x1="180" y1="61" x2="180" y2="72"/><line x1="180" y1="107" x2="180" y2="118"/><line x1="180" y1="153" x2="180" y2="164"/><line x1="180" y1="199" x2="180" y2="210"/>
+          </g>
+          <text x="12" y="272" font-size="14" font-weight="800" fill="#2f6a9e">Gumroad (한국 셀러) — KRW 정산</text>
+          <g font-size="12.2" fill="#1b1d22" text-anchor="middle">
+            <rect x="12" y="282" width="336" height="32" rx="8" fill="#e3edf6" stroke="#1f4e79" stroke-width="1.2"/><text x="180" y="303" font-weight="700">① 고객 결제 — 카드 등</text>
+            <rect x="12" y="328" width="336" height="32" rx="8" fill="#ffffff" stroke="#c9bfae"/><text x="180" y="349">② Gumroad 잔액 — 10%+$0.50, 카드 2.9%+$0.30</text>
+            <rect x="12" y="374" width="336" height="32" rx="8" fill="#ffffff" stroke="#c9bfae"/><text x="180" y="395">③ 매주 수요일 — Stripe가 USD→KRW, 최소 ₩130,000</text>
+            <rect x="12" y="420" width="336" height="32" rx="8" fill="#eef6ee" stroke="#2f6b4f"/><text x="180" y="441">④ 국내 은행 — 원화 입금 2~7영업일</text>
+          </g>
+          <g stroke="#2f6a9e" stroke-width="1.8" marker-end="url(#arw2)">
+            <line x1="180" y1="315" x2="180" y2="326"/><line x1="180" y1="361" x2="180" y2="372"/><line x1="180" y1="407" x2="180" y2="418"/>
+          </g>
+        </svg>
+      </div>
+      <p class="src-note">출처: Etsy Help 「How Do I Use a Payoneer Account With Etsy Payments?」(매주 월요일 지급, USD만, 원화 입금 2~5영업일), Gumroad Help 「Getting paid by Gumroad」(한국 은행 원화 지급·수요일·최소 ₩130,000·Stripe 환전; ₩40,000은 Stripe 은행 송금 하한), Payoneer Pricing(2026-01-01). Gumroad의 환전 스프레드율은 공식 표기 미확인.</p>
+    </div>
+  </section>
+  <!-- 06 배송·통관·규제 -->
+  <section id="shipping">
+    <div class="sec-head"><span class="sec-no">06</span><h2>국가별 배송 · 통관 · 규제</h2></div>
+    <p class="lead">2025~2026년에 미국·EU의 소액 수입 규정이 바뀌었다. 실물을 보내기 전에 목적지별로 확인한다.</p>
+
+    <div class="ccards">
+      <div class="cc">
+        <div class="ch"><span class="flag us">US</span><h4>미국 — $800 면세 폐지, DDP 선납</h4></div>
+        <ul>
+          <li><strong>소액 면세 없음</strong>: 2025-08-29 모든 국가에 대해 $800 이하 면세가 폐지됐고, 2026-06-24 CBP 규정으로 무기한 정지가 못 박혔다. 우편물도 예외가 아니다.</li>
+          <li><strong>우체국 DDP</strong>: 2026-07-24 도착분(한국 발송 7-21)부터 $2,500 이하 EMS·국제소포·K-Packet은 <strong>발송인이 접수 때 관세·수수료 선납</strong>이 의무다. 받는 사람은 추가 부담이 없다.</li>
+          <li><strong>세율</strong>: 품목별 HTSUS 10자리 기준. 한국산은 MFN+Section 301 합산 <strong>최소 12.5%</strong>(2026-07-24 이후 수입분). 기본세율이 12.5%보다 높으면 그 세율을 적용한다(예: 면 티셔츠 16.5%).</li>
+          <li><strong>선물 면세는 개인 간만</strong>: $100 이하 진짜 선물은 면세지만, 사업자 명의·새 상품·기업 로고 포장은 선물로 인정되지 않는다.</li>
+          <li><strong>CPSC</strong>: 어린이·유아 제품, 전원 어댑터·배터리 제품 등 특정 제품은 2026-10-22 도착분부터 적합성 인증 데이터 제출이 필요하다.</li>
+          <li><strong>신고서</strong>: 영문 품명(예: enamel pin, not clothes), 수량, 가격(USD), HTSUS, 원산지(South Korea)를 구체적으로 적는다. 누락·허위는 반송·폐기되고 환불되지 않는다.</li>
+        </ul>
+        <p class="upd">근거: CBP 전자상거래 FAQ(2026-11-06), 우정사업본부 공지 1411(2026-07-20)·공지 1343(2025-10-22), eBay 코리아 미국 관세 안내(2026-07).</p>
+      </div>
+
+      <div class="cc">
+        <div class="ch"><span class="flag eu">EU</span><h4>EU — 플랫폼 VAT 대납 + GPSR 책임자</h4></div>
+        <ul>
+          <li><strong>VAT(€150 이하)</strong>: Etsy 같은 온라인 마켓플레이스가 판매 시점에 EU 부가세를 징수해 대납(IOSS)한다. 구매자는 VAT 포함 가격을 본다.</li>
+          <li><strong>IOSS 번호</strong>: 발송사가 세관신고서에 Etsy의 IOSS 번호를 전산 전송해야 한다. 우체국 접수 시 번호를 전달한다.</li>
+          <li><strong>2026-07-01부터 €3 관세</strong>: €150 이하 주문(거리판매)에도 품목당 €3 임시 관세가 붙는다(2028-07-01까지, 이후 정상 세율).</li>
+          <li><strong>2026-11-01부터 €2 Union handling fee</strong>: 통관신고서에 적힌 <em>품목 1종당 €2</em>가 금액과 관계없이 부과된다. 배송사가 운임에 포함하거나 통관·배달 때 받는다.</li>
+          <li><strong>GPSR (2024-12-13 시행)</strong>: EU 밖에서 파는 소비자 상품은 EU 또는 북아일랜드에 <strong>책임자(responsible person)</strong>가 있어야 판매할 수 있다. 그 상호·연락처(우편주소 포함)를 제품·포장·동봉서류·온라인 상품명세에 표시한다.</li>
+          <li><strong>€150 초과</strong>: VAT·관세를 수입 시점에 부담하므로, DDP 배송을 쓰거나 초과 주문을 나눈다.</li>
+        </ul>
+        <p class="upd">근거: Etsy Help 「Custom Fees and Physical VAT Collection」(2026), EU Safety Gate 「Obligations for businesses」, GPSR 2023/988 제16·19조(2024-12-13 적용), EU 이사회 €2 handling fee(2026-11-01)·EU 집행위 €3 관세 안내(2026-07-01).</p>
+      </div>
+
+      <div class="cc">
+        <div class="ch"><span class="flag uk">UK</span><h4>영국 — £135 이하 플랫폼 VAT 대납</h4></div>
+        <ul>
+          <li><strong>£135 이하</strong>: EU 밖에서 보내는 물품은 Etsy가 판매 시점에 영국 VAT를 징수·납부한다. 플랫폼 대납 건은 판매자가 HMRC에 따로 VAT 등록을 하지 않는다.</li>
+          <li><strong>£135 초과</strong>: 플랫폼이 VAT를 걷지 않고, 수입 시점에 VAT·관세가 붙는다.</li>
+          <li><strong>포장 전표</strong>: £135 이하·Etsy 대납 문구와 필요 시 Etsy UK VAT 번호(370 6004 28)를 포장 겉면에 적는다.</li>
+          <li><strong>주의</strong>: EU GPSR은 잉글랜드·스코틀랜드·웨일스(GB)에는 적용되지 않는다(북아일랜드는 적용). GB는 별도 일반제품안전 체계다 — 세부 요건은 미확인.</li>
+        </ul>
+        <p class="upd">근거: Etsy Help 「Custom Fees and Physical VAT Collection」, GOV.UK 「VAT and overseas goods sold to customers in the UK using online marketplaces」.</p>
+      </div>
+
+      <div class="cc">
+        <div class="ch"><span class="flag dg">DIGITAL</span><h4>디지털 상품 — 배송·관세 부담이 사실상 0</h4></div>
+        <ul>
+          <li>배송비·국제운임 없음, 통관·관세 없음, 파손·분실 없음, 반품 운임 없음.</li>
+          <li><strong>미국 DDP·EU €3 관세·Union handling fee·GPSR 물리적 표시</strong>는 실물에만 해당한다. EU VAT는 플랫폼이 대납한다.</li>
+          <li>파일은 정적 PDF·PNG·ZIP 링크로 보내고, 구매자 이름·주문번호 워터마크를 넣으면 무단 공유를 줄일 수 있다.</li>
+          <li>상품명세에 <strong>라이선스 범위</strong>(개인용/상업용, 수정 가능 여부, 재판매 금지)를 영문으로 적는다.</li>
+          <li>플랫폼별 디지털 상품 허용 범위·금지 품목은 등록 전에 확인한다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 세무 -->
+  <section id="tax">
+    <div class="sec-head"><span class="sec-no">07</span><h2>한국 세무 핵심</h2></div>
+    <p class="lead">해외 판매 수입도 국내 매출과 똑같이 부가세 신고와 종합소득세에 들어간다. 다른 점은 <strong>영세율 0%</strong>를 적용받는다는 것과, 그 증빙을 모아야 한다는 것뿐이다.</p>
+
+    <div class="tax">
+      <div class="tx">
+        <h4><span class="dot"></span>부가세 영세율 0% — 무엇을 붙이나</h4>
+        <ul>
+          <li><strong>수출실적명세서</strong>: 부가가치세법 시행령 제101조 제1항 제1호. 소포우편으로 수출한 경우에는 우체국장이 발행하는 <strong>소포수령증</strong>으로 갈음한다.</li>
+          <li><strong>외화입금증명서</strong>: 외국환은행이 발급. 외화로 대금을 받은 경우(국외 제공 용역 등)에 붙인다.</li>
+          <li><strong>플랫폼 정산서·인보이스·배송 증빙</strong>: 법정 첨부서류는 아니지만 거래 사실을 입증하므로 월별 폴더에 보관한다.</li>
+          <li>디지털 파일 판매는 '국외에서 제공한 용역'으로 보아 영세율 대상이 될 수 있다 — 개별 판단이라 세무사 확인.</li>
+          <li><strong>영세율은 면세가 아니다.</strong> 첨부서류가 없는 부분은 신고하지 않은 것으로 보므로(시행령 제101조·국세청 규정), 서류를 반드시 붙인다.</li>
+          <li><strong>간이과세자인지 일반과세자인지</strong>에 따라 매입세액 환급이 갈린다. 간이과세자 기준은 직전연도 공급대가 1억 400만원 미만이고, 간이도 영세율 신고는 되지만 매입 환급은 없다.</li>
+        </ul>
+      </div>
+      <div class="tx">
+        <h4><span class="dot"></span>신고 일정과 종합소득세</h4>
+        <ul>
+          <li><strong>부가세</strong>: 1기 예정(4월)·확정(7월 25일), 2기 예정(10월)·확정(다음 해 1월 25일) 신고에 영세율 매출을 반영한다.</li>
+          <li><strong>종합소득세</strong>: 다음 해 5월에 국내 수입과 <strong>합산</strong>해 신고. 수수료·국제운임·관세·원가·환전 수수료는 필요경비 증빙으로 남긴다.</li>
+          <li><strong>환차</strong>: 입금 시점 환율로 원화 환산. 플랫폼 정산서의 USD 금액과 은행 입금액을 함께 둔다.</li>
+          <li>개인사업자 간이과세 여부(직전연도 공급대가 1억 400만원 미만), 면세 사업 겸영 등은 개별 판단이라 세무사 확인.</li>
+          <li><strong>매출과 비용 분리</strong>: 수수료를 뺀 금액을 매출로 적지 말고, 수수료 차감 전 판매대금 전액을 매출로 잡은 뒤 플랫폼 수수료·국제운임·관세·환전 수수료를 필요경비로 따로 기록한다.</li>
+        </ul>
+      </div>
+      <div class="tx">
+        <h4><span class="dot"></span>수출신고 금액별 정리 (유니패스)</h4>
+        <ul>
+          <li><strong>FOB 200만원 이하</strong>(환급 대상 아님): 수출신고 생략. 우체국이 우편물목록을 세관에 제출(반출사유·가격 기재).</li>
+          <li><strong>200만원 초과 ~ 500만원 이하</strong>(전자상거래 물품): <strong>간이수출신고</strong>. 2026-06-26부터 400만원에서 500만원으로 상향됐다.</li>
+          <li><strong>500만원 초과</strong>: 정식 수출신고. 관세사 대행 가능.</li>
+          <li>수출실적 인정이 필요하면 운송장·우편물목록에 <strong>사업자등록번호와 HS 10자리</strong>를 적는다.</li>
+        </ul>
+      </div>
+      <div class="tx">
+        <h4><span class="dot"></span>W-8BEN · 1042-S — 광고 수익과 구분</h4>
+        <ul>
+          <li><strong>상품 판매</strong>: 미국 밖에서 보내는 실물·디지털 상품 판매 대금은 미국 원천 고정소득(FDAP)이 아니라서 <strong>미국 원천징수 대상이 아니다</strong>. W-8BEN은 플랫폼이 외국인 신분 확인을 위해 요청할 때 제출한다(법인은 W-8BEN-E).
+            <ul>
+              <li><strong>Etsy</strong>: 미국 주소이거나 USD로 정산받으면 Etsy가 “미국 셀러”로 보아 1099-K를 발급한다. 해당되면 Etsy 고객센터에 W-8BEN 제출을 요청한다(Track1099 메일).</li>
+              <li><strong>Creative Market</strong>: 세금양식(Tipalti)이 승인되기 전까지 최대 30%를 원천징수해 보류한다.</li>
+              <li><strong>Gumroad·Shopee 등</strong>: 가입 후 세금·신원 인터뷰가 나오면 그대로 완료하고 결과 화면을 캡처해 둔다.</li>
+            </ul>
+          </li>
+          <li><strong>1042-S</strong>: 미국 원천 소득(로열티·광고·콘텐츠 수익 등)에 대해 미국 지급자가 발급하는 명세서. 플랫폼 광고 수익(예: Meta 콘텐츠 수익)과 상품 판매 수익을 섞지 말고 따로 기록한다.</li>
+          <li>어느 쪽이든 한국에서는 <strong>부가세 영세율 신고 + 5월 종소세 합산</strong> 대상이다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box warn">
+      <h4>⚠ 영세율 증빙 보관 원칙</h4>
+      <p>월이 바뀔 때마다 ① 플랫폼 정산서(PDF) ② 우체국 소포수령증·EMS 영수증 ③ Payoneer·은행 입금 내역 ④ 외화입금증명서를 한 폴더에 모은다. 소포수령증은 우체국 접수 때 받아 두고, 분실하면 발급이 번거롭다. 수수료·운임·관세는 플랫폼 월별 정산서와 인보이스를 근거로 필요경비에 올린다.</p>
+    </div>
+  </section>
+
+  <!-- 08 로드맵 -->
+  <section id="roadmap">
+    <div class="sec-head"><span class="sec-no">08</span><h2>4단계 실행 로드맵</h2></div>
+    <p class="lead">디지털로 첫 정산을 확인한 뒤 실물 굿즈로 넓힌다. 단계마다 끝에 확인할 한 가지를 정해 두었다.</p>
+    <div class="fig">
+      <h4>1주 → 2~3주 → 1~2개월 → 3개월~</h4>
+      <p class="fsub">각 단계의 할 일은 아래 체크리스트(09)와 같은 순서다</p>
+      <div class="svg-scroll">
+        <svg class="only-d" viewBox="0 0 900 320" role="img" aria-label="1단계 기반 만들기, 2단계 디지털 첫 판매, 3단계 실물 굿즈, 4단계 세무와 확장으로 이어지는 4단계 로드맵">
+          <line x1="40" y1="84" x2="860" y2="84" stroke="#c9bfae" stroke-width="3" stroke-linecap="round"/>
+          <line x1="40" y1="84" x2="300" y2="84" stroke="#1f4e79" stroke-width="3" stroke-linecap="round"/>
+          <g font-size="12.5" font-weight="800" fill="#1f4e79">
+            <text x="40" y="30">1단계 · 1주</text><text x="255" y="30">2단계 · 2~3주</text><text x="470" y="30">3단계 · 1~2개월</text><text x="658" y="30">4단계 · 3개월~</text>
+          </g>
+          <g font-size="17" font-weight="800" fill="#1b1d22">
+            <text x="40" y="56">기반 만들기</text><text x="255" y="56">디지털 첫 판매</text><text x="470" y="56">실물 굿즈</text><text x="658" y="56">세무 · 확장</text>
+          </g>
+          <g>
+            <circle cx="52" cy="84" r="9" fill="#1f4e79"/><circle cx="267" cy="84" r="9" fill="#1f4e79"/><circle cx="482" cy="84" r="9" fill="#9a3b2a"/><circle cx="672" cy="84" r="9" fill="#2f6b4f"/>
+          </g>
+          <g font-size="13.5" fill="#1b1d22">
+            <text x="40" y="124">· 영문 사업자등록증명 발급</text>
+            <text x="40" y="150">· Payoneer 가입·인증</text>
+            <text x="40" y="176">· 영문 상호·주소 통일</text>
+            <text x="40" y="202">· 배송·환불 정책 5줄</text>
+            <text x="40" y="228">· 첫 디지털 상품 1종</text>
+
+            <text x="255" y="124">· Gumroad 가입·계좌 등록</text>
+            <text x="255" y="150">· Etsy 가입·Payoneer 연결</text>
+            <text x="255" y="176">· 상품 등록(USD 가격)</text>
+            <text x="255" y="202">· CS 템플릿 3종 저장</text>
+            <text x="255" y="228">· 첫 주문·정산 확인</text>
+
+            <text x="470" y="124">· K-Packet 계약·EMS 창구</text>
+            <text x="470" y="150">· 권역별 고정 배송비 표</text>
+            <text x="470" y="176">· HTSUS·원산지 신고</text>
+            <text x="470" y="202">· 미국 DDP 관세 반영</text>
+            <text x="470" y="228">· 포장·파손 대응 기준</text>
+
+            <text x="658" y="124">· 수출실적명세서·소포수령증</text>
+            <text x="658" y="150">· 외화입금증명서</text>
+            <text x="658" y="176">· 영세율 0% 신고(1·7월)</text>
+            <text x="658" y="202">· 5월 종소세 합산</text>
+            <text x="658" y="228">· Qoo10·Shopee·eBay 검토</text>
+          </g>
+          <g font-size="12.5" font-weight="700">
+            <rect x="40" y="258" width="190" height="36" rx="8" fill="#e3edf6"/><text x="135" y="281" text-anchor="middle" fill="#1f4e79">확인: 계정·서류 준비 완료</text>
+            <rect x="255" y="258" width="190" height="36" rx="8" fill="#e3edf6"/><text x="350" y="281" text-anchor="middle" fill="#1f4e79">확인: 첫 정산 입금</text>
+            <rect x="470" y="258" width="190" height="36" rx="8" fill="#f6e4dc"/><text x="565" y="281" text-anchor="middle" fill="#9a3b2a">확인: 관세 포함 이익</text>
+            <rect x="658" y="258" width="206" height="36" rx="8" fill="#eef6ee"/><text x="761" y="281" text-anchor="middle" fill="#2f6b4f">확인: 영세율 증빙 완비</text>
+          </g>
+        </svg>
+        <svg class="only-m" viewBox="0 0 360 556" role="img" aria-label="1단계 기반 만들기, 2단계 디지털 첫 판매, 3단계 실물 굿즈, 4단계 세무와 확장으로 이어지는 모바일용 세로 로드맵">
+          <line x1="20" y1="16" x2="20" y2="530" stroke="#c9bfae" stroke-width="3" stroke-linecap="round"/>
+          <line x1="20" y1="16" x2="20" y2="130" stroke="#1f4e79" stroke-width="3" stroke-linecap="round"/>
+          <g font-size="11.5" font-weight="800" fill="#1f4e79">
+            <text x="42" y="22">1단계 · 1주</text><text x="42" y="160">2단계 · 2~3주</text>
+          </g>
+          <g font-size="11.5" font-weight="800" fill="#9a3b2a"><text x="42" y="298">3단계 · 1~2개월</text></g>
+          <g font-size="11.5" font-weight="800" fill="#2f6b4f"><text x="42" y="436">4단계 · 3개월~</text></g>
+          <g font-size="14.5" font-weight="800" fill="#1b1d22">
+            <text x="42" y="41">기반 만들기</text><text x="42" y="179">디지털 첫 판매</text><text x="42" y="317">실물 굿즈</text><text x="42" y="455">세무 · 확장</text>
+          </g>
+          <g font-size="12.5" fill="#1b1d22">
+            <text x="42" y="62">· 영문 사업자등록증명 발급</text><text x="42" y="79">· Payoneer 가입·인증</text><text x="42" y="96">· 영문 상호·주소 통일</text><text x="42" y="113">· 배송·환불 정책 5줄</text><text x="42" y="130">· 첫 디지털 상품 1종</text>
+            <text x="42" y="200">· Gumroad 가입·계좌 등록</text><text x="42" y="217">· Etsy 가입·Payoneer 연결</text><text x="42" y="234">· 상품 등록(USD 가격)</text><text x="42" y="251">· CS 템플릿 3종 저장</text><text x="42" y="268">· 첫 주문·정산 확인</text>
+            <text x="42" y="338">· K-Packet 계약·EMS 창구</text><text x="42" y="355">· 권역별 고정 배송비 표</text><text x="42" y="372">· HTSUS·원산지 신고</text><text x="42" y="389">· 미국 DDP 관세 반영</text><text x="42" y="406">· 포장·파손 대응 기준</text>
+            <text x="42" y="476">· 수출실적명세서·소포수령증</text><text x="42" y="493">· 외화입금증명서</text><text x="42" y="510">· 영세율 0% 신고(1·7월)</text><text x="42" y="527">· 5월 종소세 합산</text><text x="42" y="544">· Qoo10·Shopee·eBay 검토</text>
+          </g>
+          <circle cx="20" cy="18" r="8" fill="#1f4e79"/><circle cx="20" cy="156" r="8" fill="#1f4e79"/><circle cx="20" cy="294" r="8" fill="#9a3b2a"/><circle cx="20" cy="432" r="8" fill="#2f6b4f"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="box info">
+      <h4>🗓 단계별 통과 기준 — 지과장·뮤대리 조사에서 채택한 실행 순서</h4>
+      <ul>
+        <li><strong>0주:</strong> 현재 과세유형·업종코드 확인, 세무사에게 디지털 영세율·특송 증빙 질문 — 서면 답변 확보.</li>
+        <li><strong>1~2주:</strong> 디지털 템플릿 5~10개 영문 등록(Etsy·Gumroad), 정산·세금 인터뷰 완료 — 테스트 정산서 확인. 번들은 $12~$25, 단품 $5 이하는 고정비 비중이 커 피한다.</li>
+        <li><strong>3~4주:</strong> 주문별 증빙 폴더, 월말 매출·정산 대사 — 누락 0건.</li>
+        <li><strong>병행:</strong> 실물 대표상품 3종(핀버튼·포토마그넷·자석상장류) 배송비·반품비 계산 → 2개국 손익표 완성.</li>
+        <li><strong>5주~:</strong> 실물 테스트 판매 — 발송 10건 증빙 누락 0건이 통과 기준. 일본(Qoo10 Japan)을 먼저 열고, 미국은 DDP 관세를 넣은 $25~$35 세트로 테스트, EU는 GPSR 책임자 확정 전까지 배송을 막는다.</li>
+      </ul>
+    </div>
+  </section>
+  <!-- 09 체크리스트 -->
+  <section id="checklist">
+    <div class="sec-head"><span class="sec-no">09</span><h2>실행 체크리스트 (자동 저장)</h2></div>
+    <p class="lead">체크하면 진행률이 올라가고 이 브라우저에 기억된다. 같은 기기에서 다시 열면 체크 상태가 그대로 남는다.</p>
+
+    <div class="clwrap">
+      <div class="cltop">
+        <div class="clpct"><span id="clpct">0</span><small>%</small></div>
+        <div class="clbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="clbarwrap"><i id="clbar"></i></div>
+        <button class="clbtn" id="clreset" type="button">전체 초기화</button>
+        <span class="clstatus" id="clstatus">0 / 25 완료 · 브라우저에 자동 저장</span>
+      </div>
+      <div class="clgrid">
+        <div class="clstep">
+          <h4>1단계 · 기반 만들기 <em id="cnt-1">0/6</em></h4>
+          <p class="csub">이번 주 안에</p>
+          <label class="chk"><input type="checkbox" data-k="1-1"><span class="bx"></span><span class="tx2">홈택스에서 영문 사업자등록증명 발급·PDF 보관</span></label>
+          <label class="chk"><input type="checkbox" data-k="1-2"><span class="bx"></span><span class="tx2">Payoneer 사업자 계정 가입·본인·사업자 인증 완료</span></label>
+          <label class="chk"><input type="checkbox" data-k="1-3"><span class="bx"></span><span class="tx2">영문 상호·주소·대표자 영문명을 모든 서류에서 동일하게 통일</span></label>
+          <label class="chk"><input type="checkbox" data-k="1-4"><span class="bx"></span><span class="tx2">영문 배송·환불·문의 정책 5줄 작성</span></label>
+          <label class="chk"><input type="checkbox" data-k="1-5"><span class="bx"></span><span class="tx2">첫 판매 상품(디지털 1종) 확정 · 가격 USD로 책정</span></label>
+          <label class="chk"><input type="checkbox" data-k="1-6"><span class="bx"></span><span class="tx2">현재 과세유형·업종코드 확인, 세무사에게 디지털 영세율·특송 증빙 질문</span></label>
+        </div>
+
+        <div class="clstep">
+          <h4>2단계 · 디지털 첫 판매 <em id="cnt-2">0/7</em></h4>
+          <p class="csub">2~3주</p>
+          <label class="chk"><input type="checkbox" data-k="2-1"><span class="bx"></span><span class="tx2">Gumroad 가입 · 국내 은행 계좌(원화) 정산 등록</span></label>
+          <label class="chk"><input type="checkbox" data-k="2-2"><span class="bx"></span><span class="tx2">Etsy 가입 · Payoneer 연결 · 개설비 결제</span></label>
+          <label class="chk"><input type="checkbox" data-k="2-3"><span class="bx"></span><span class="tx2">상품 등록: 영문 제목·설명·이미지 5장·가격(USD)</span></label>
+          <label class="chk"><input type="checkbox" data-k="2-4"><span class="bx"></span><span class="tx2">등록비 $0.20/건·4개월 자동 갱신 구조를 확인하고 리스팅 수 정하기</span></label>
+          <label class="chk"><input type="checkbox" data-k="2-5"><span class="bx"></span><span class="tx2">영문 CS 템플릿 3종 저장(아래 10번 섹션에서 복사)</span></label>
+          <label class="chk"><input type="checkbox" data-k="2-6"><span class="bx"></span><span class="tx2">정산서·영수증 폴더 만들기(플랫폼 정산서 월별 저장)</span></label>
+          <label class="chk"><input type="checkbox" data-k="2-7"><span class="bx"></span><span class="tx2">플랫폼 세금 인터뷰 완료 · W-8BEN 요청 시 제출 결과 저장(Etsy 1099-K·Creative Market 30% 보류 대비)</span></label>
+        </div>
+
+        <div class="clstep">
+          <h4>3단계 · 실물 굿즈 준비 <em id="cnt-3">0/6</em></h4>
+          <p class="csub">1~2개월</p>
+          <label class="chk"><input type="checkbox" data-k="3-1"><span class="bx"></span><span class="tx2">우체국 K-Packet 계약 또는 EMS 창구 접수 방법 확인</span></label>
+          <label class="chk"><input type="checkbox" data-k="3-2"><span class="bx"></span><span class="tx2">권역별 고정 배송비 표 만들기(미국·EU·영국·일본·동남아)</span></label>
+          <label class="chk"><input type="checkbox" data-k="3-3"><span class="bx"></span><span class="tx2">미국용 HTSUS 코드·원산지·영문 품명 신고서 작성법 익히기</span></label>
+          <label class="chk"><input type="checkbox" data-k="3-4"><span class="bx"></span><span class="tx2">미국 DDP 관세(한국산 최소 12.5%)·수수료를 판매가에 반영</span></label>
+          <label class="chk"><input type="checkbox" data-k="3-5"><span class="bx"></span><span class="tx2">포장·파손·반품 대응 기준(사진 증빙 요청) 정하기</span></label>
+          <label class="chk"><input type="checkbox" data-k="3-6"><span class="bx"></span><span class="tx2">EU GPSR 책임자(역내 대리인) 확정 전까지 EU·북아일랜드 실물 배송 차단</span></label>
+        </div>
+
+        <div class="clstep">
+          <h4>4단계 · 세무·확장 <em id="cnt-4">0/6</em></h4>
+          <p class="csub">3개월~</p>
+          <label class="chk"><input type="checkbox" data-k="4-1"><span class="bx"></span><span class="tx2">수출실적명세서·우체국 소포수령증 월별 보관</span></label>
+          <label class="chk"><input type="checkbox" data-k="4-2"><span class="bx"></span><span class="tx2">외화입금증명서(외국환은행) 발급 확인</span></label>
+          <label class="chk"><input type="checkbox" data-k="4-3"><span class="bx"></span><span class="tx2">부가세 신고(1월·7월)에 영세율 0% 매출 반영</span></label>
+          <label class="chk"><input type="checkbox" data-k="4-4"><span class="bx"></span><span class="tx2">5월 종합소득세에 해외 판매 수입 합산</span></label>
+          <label class="chk"><input type="checkbox" data-k="4-5"><span class="bx"></span><span class="tx2">두 번째 채널 검토(Qoo10 Japan·Shopee·eBay·BOOTH)</span></label>
+          <label class="chk"><input type="checkbox" data-k="4-6"><span class="bx"></span><span class="tx2">수수료 차감 전 판매대금 전액을 매출로, 수수료·운임·관세는 비용으로 분리 기록</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 템플릿 -->
+  <section id="templates">
+    <div class="sec-head"><span class="sec-no">10</span><h2>영문 고객 메시지 템플릿 6종</h2></div>
+    <p class="lead">대괄호 [ ] 부분만 바꿔 쓴다. <strong>복사</strong> 버튼을 누르면 전문이 클립보드에 들어간다. v2에서 뮤대리 제안(주문 확인·시안 확인·발송·송장·배송 지연·파손·환불)과 지과장 템플릿을 합쳐 3종을 더했다.</p>
+
+    <div class="tpls">
+      <div class="tpl">
+        <div class="th"><strong>① 주문 감사 · 제작 시작<span class="when">주문 직후</span></strong><button class="copy" type="button" data-target="tplA">복사</button></div>
+        <pre id="tplA">Subject: Your order [Order #] is confirmed — thank you!
+
+Hi [Customer name],
+
+Thank you so much for your order from Newrang Design. We are a small studio in Korea, so every order means a lot to us.
+
+Your order [Order #] is confirmed and production has started. Here is what happens next:
+- Production time: 2–3 business days (made to order)
+- Shipping: Korea Post tracked service, 7–14 business days depending on destination
+- Tracking: I will send your tracking number as soon as your parcel leaves Korea
+
+If you have any questions in the meantime, just reply to this message and I will get back to you within one business day.
+
+Thank you again for supporting a small Korean studio.
+
+Best regards,
+[Your name]
+Newrang Design</pre>
+      </div>
+
+      <div class="tpl">
+        <div class="th"><strong>② 배송 지연 · 통관 안내<span class="when">발송 후 7일 이상 지연될 때</span></strong><button class="copy" type="button" data-target="tplB">복사</button></div>
+        <pre id="tplB">Subject: A quick update on your order [Order #] — customs clearance
+
+Hi [Customer name],
+
+I am writing to give you a quick update on your order [Order #].
+
+Your parcel left Korea on [date] and is currently in transit (tracking number: [tracking number]). International parcels are sometimes held at customs for a few extra days, especially for orders shipped to the EU, the UK and the US. This is a routine inspection and your order is on its way.
+
+A few things to know:
+- Import duties or taxes, if any, are set by your local customs office. For US orders, duties are prepaid by us (DDP), so you will not be asked to pay anything extra on delivery.
+- If your tracking has not moved for more than 10 business days, reply to this message and I will open an inquiry with Korea Post right away.
+- Estimated delivery: [new estimated date]
+
+I am sorry for the wait, and thank you for your patience.
+
+Best regards,
+[Your name]
+Newrang Design</pre>
+      </div>
+
+      <div class="tpl">
+        <div class="th"><strong>③ 디지털 파일 다운로드 안내<span class="when">디지털 상품 구매 직후</span></strong><button class="copy" type="button" data-target="tplC">복사</button></div>
+        <pre id="tplC">Subject: Your download is ready — [Product name]
+
+Hi [Customer name],
+
+Thank you for your purchase of [Product name]! Your files are ready.
+
+How to download:
+1. Open the order confirmation email and click "Download" (or go to your Etsy Purchases / Gumroad Library).
+2. Save the files to your computer before editing. The download link stays active for [30] days.
+3. Included: [file list, e.g. 3 PDF files + 1 editable template].
+
+Good to know:
+- These files are for personal or small-business use as described in the listing. Reselling or sharing the files is not allowed.
+- If the link has expired or the files will not open, reply to this message and I will send them to you again within one business day.
+
+Thank you for supporting a small Korean design studio.
+
+Best regards,
+[Your name]
+Newrang Design</pre>
+      </div>
+
+      <div class="tpl">
+        <div class="th"><strong>④ 개인화 시안 확인<span class="when">이름·문구를 넣는 상품, 제작 전</span></strong><button class="copy" type="button" data-target="tplD">복사</button></div>
+        <pre id="tplD">Subject: Please check your proof for order [Order #]
+
+Hi [Customer name],
+
+Thank you for your order! Before I make your item, please check the proof below and reply with "Approved" or any changes you would like.
+
+- Name / text: [text exactly as it will be printed]
+- Size: [size in mm / inches]
+- Placement: [e.g. centered, top line in script font]
+
+I will not start production until you confirm, so please take a moment to check spelling and spacing. One round of small changes is included at no charge.
+
+Best regards,
+[Your name]
+Newrang Design</pre>
+      </div>
+
+      <div class="tpl">
+        <div class="th"><strong>⑤ 발송 완료·송장 안내<span class="when">포장을 부친 날</span></strong><button class="copy" type="button" data-target="tplE">복사</button></div>
+        <pre id="tplE">Subject: Your order [Order #] has shipped — tracking [tracking number]
+
+Hi [Customer name],
+
+Your order [Order #] is on its way!
+
+- Carrier: Korea Post [K-Packet / EMS]
+- Tracking number: [tracking number]
+- Track here: [tracking link]
+- Estimated delivery: 7–14 business days after dispatch (customs can add a few days)
+
+For US orders, import duties are prepaid by us (DDP), so you will not be asked to pay anything on delivery. For other countries, any import tax set by your local customs office is the buyer's responsibility.
+
+If the tracking does not move for more than 10 business days, just reply to this message and I will open an inquiry with Korea Post right away.
+
+Thank you again for supporting a small Korean studio.
+
+Best regards,
+[Your name]
+Newrang Design</pre>
+      </div>
+
+      <div class="tpl">
+        <div class="th"><strong>⑥ 파손·오제작·환불 대응<span class="when">사진 증빙을 받은 뒤</span></strong><button class="copy" type="button" data-target="tplF">복사</button></div>
+        <pre id="tplF">Subject: About your order [Order #] — we will make it right
+
+Hi [Customer name],
+
+I am very sorry your order arrived [damaged / with the wrong item]. Thank you for sending the photos.
+
+Here is how I will handle it:
+- [Option A] I will send a replacement at no charge. It will ship within [2–3] business days with a new tracking number.
+- [Option B] If you prefer a refund, I can refund the item price once the parcel is returned (return shipping is paid by [us / the buyer] depending on the case).
+
+For made-to-order and personalized items, I can refund or remake when the item is damaged, defective, or differs from the approved proof. Change-of-mind returns on personalized items are not accepted, as stated in the listing.
+
+Please reply with which option you prefer, and I will take care of it today.
+
+Best regards,
+[Your name]
+Newrang Design</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 출처 -->
+  <section id="sources">
+    <div class="sec-head"><span class="sec-no">11</span><h2>출처와 미확인 항목</h2></div>
+    <p class="lead">모든 수치는 2026년 12월 31일 공식 페이지에서 확인했다. v2는 지과장 문서·뮤대리 문서·v1의 주장을 하나씩 대조해 반박·수정·채택한 결과를 반영했다. 수수료·요율·규정은 예고 없이 바뀔 수 있어 결제·발송 전에 다시 확인한다.</p>
+
+    <div class="box ok">
+      <h4>🔎 v2 교차 검증 반영 요약</h4>
+      <ul>
+        <li><strong>지과장 조사</strong>: 삭제·반박 8건 / 수정 6건 / 채택·보완 14건. Wise 한도·UNI-PASS 구간·일본 면세 기준·PayPal·Payoneer 요율 등 사실과 다른 수치를 고쳤다.</li>
+        <li><strong>뮤대리 조사</strong>: 삭제·반박 1건 / 수정 5건 / 채택·보완 14건. Gumroad 한국 최소 정산액(₩130,000)을 바로잡고, 0주~5주 실행 순서와 영세율 주의사항을 채택했다.</li>
+        <li><strong>v1 정정</strong>: 7건(Etsy 개설비·Wise 비용·Shopee 요율·eBay 고정료·PayPal·Payoneer 요율·Gumroad 정산 문구·버전/출처). 체크리스트는 기존 21항목과 저장 키를 그대로 두고 4항목만 추가해 25항목이 됐다. 공식 출처는 40건에서 65건으로 늘고 CS 템플릿은 3종에서 6종으로 늘었다.</li>
+      </ul>
+    </div>
+
+    <div class="srcbox">
+      <h3>공식 출처</h3>
+      <ol>
+        <li>Etsy Help — What are Payment Processing Fees for Selling on Etsy (South Korea 6.5% + $0.30 USD) <a href="https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/115015628847</a></li>
+        <li>Etsy Help — Etsy Fee Basics (등록 $0.20, 거래 6.5%) <a href="https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/360035902374</a></li>
+        <li>Etsy Help — What are the Fees and Taxes for Selling on Etsy (통화 환전 2.5%, 개설비) <a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/115014483627</a></li>
+        <li>Etsy Help — How Do I Use a Payoneer Account With Etsy Payments? (매주 월요일 USD 지급, 원화 입금 2~5영업일) <a href="https://help.etsy.com/hc/en-us/articles/16999319005207-How-Do-I-Use-a-Payoneer-Account-With-Etsy-Payments" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/16999319005207</a></li>
+        <li>Etsy Help — Countries Eligible for Etsy Payments (한국 *Payoneer) <a href="https://help.etsy.com/hc/en-us/articles/115015710408-Countries-Eligible-for-Etsy-Payments" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/115015710408</a></li>
+        <li>Etsy Help — What is a Regulatory Operating Fee? (한국은 해당 없음) <a href="https://help.etsy.com/hc/en-us/articles/1500011073202-What-is-a-Regulatory-Operating-Fee" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/1500011073202</a></li>
+        <li>Etsy Help — Custom Fees and Physical VAT Collection (UK £135, EU €150, €3 관세 2026-07-01, €2 Union handling fee 2026-11-01) <a href="https://help.etsy.com/hc/en-gb/articles/360000337247-Custom-Fees-and-Physical-VAT-Collection" target="_blank" rel="noopener">help.etsy.com/hc/en-gb/articles/360000337247</a></li>
+        <li>Etsy Help — How to Open an Etsy Shop <a href="https://help.etsy.com/hc/en-us/articles/115015672808-How-to-Open-an-Etsy-Shop" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/115015672808</a></li>
+        <li>Gumroad — Pricing (10% + $0.50, Discover 30%, Merchant of Record) <a href="https://gumroad.com/pricing" target="_blank" rel="noopener">gumroad.com/pricing</a></li>
+        <li>Gumroad Help — Gumroad's fees (카드 처리 2.9% + $0.30, 2027-02-01 VAT 표시가 포함) <a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener">gumroad.com/help/article/66-gumroads-fees</a></li>
+        <li>Gumroad Help — Getting paid by Gumroad (한국 KRW 지급·수요일·최소 ₩130,000) <a href="https://gumroad.com/help/article/13-getting-paid" target="_blank" rel="noopener">gumroad.com/help/article/13-getting-paid</a></li>
+        <li>Creative Market — Shop Terms (2026-09-22, 순매출의 50% 지급) <a href="https://creativemarket.com/terms/shops" target="_blank" rel="noopener">creativemarket.com/terms/shops</a></li>
+        <li>Creative Market Help — Shop Owner Guide to Taxes &amp; Payouts (최소 $20, PayPal·와이어·2.5% FX) <a href="https://support.creativemarket.com/hc/en-us/articles/115004015634-Shop-Owner-Guide-to-Taxes-Payouts" target="_blank" rel="noopener">support.creativemarket.com/hc/en-us/articles/115004015634</a></li>
+        <li>Creative Market Help — Which payout methods are available in my country (한국: PayPal·Wire, PayPal 수수료 면제) <a href="https://support.creativemarket.com/hc/en-us/articles/115004067573-Which-payout-methods-are-available-in-my-country" target="_blank" rel="noopener">support.creativemarket.com/hc/en-us/articles/115004067573</a></li>
+        <li>BOOTH Help — 海外でショップを開設する際の注意 (PayPal 또는 일본 은행만) <a href="https://booth.pixiv.help/hc/ja/articles/360001199594" target="_blank" rel="noopener">booth.pixiv.help/hc/ja/articles/360001199594</a></li>
+        <li>BOOTH Help — 振込手数料 (PayPal 무료) <a href="https://booth.pixiv.help/hc/ja/articles/231284808" target="_blank" rel="noopener">booth.pixiv.help/hc/ja/articles/231284808</a></li>
+        <li>Qoo10 Japan — 販売手数料 (카테고리 6~10%, 해외상품 +2%, 외부광고 +1%, 소비세) <a href="https://www.qoo10.jp/gmkt.inc/Popup/PopupGoodsCategoryFee.aspx" target="_blank" rel="noopener">qoo10.jp/gmkt.inc/Popup/PopupGoodsCategoryFee.aspx</a></li>
+        <li>Qoo10 University — 費用 (출금 수수료 150엔) <a href="https://university.qoo10.jp/cost/" target="_blank" rel="noopener">university.qoo10.jp/cost</a></li>
+        <li>Shopee KR Seller Education Hub — 쇼피 마켓별 수수료 안내 <a href="https://shopee.kr/edu/article/10624" target="_blank" rel="noopener">shopee.kr/edu/article/10624</a></li>
+        <li>eBay — International fees for eBay global sellers (South Korea 1.45%) <a href="https://www.ebay.com/help/selling/fees-credits-invoices/international-fees-ebay-global-sellers?id=5224" target="_blank" rel="noopener">ebay.com/help/.../id=5224</a></li>
+        <li>eBay 코리아 — 미국 소액면세제도 폐지 대응 (2026-07 DDP·HTSUS) <a href="https://www.ebay.co.kr/news/us-deminimis" target="_blank" rel="noopener">ebay.co.kr/news/us-deminimis</a></li>
+        <li>eBay 코리아 — 미국 관세 정책 최신 업데이트 (Section 301, 한국산 합산 최소 12.5%) <a href="https://www.ebay.co.kr/news/us-tariffs" target="_blank" rel="noopener">ebay.co.kr/news/us-tariffs</a></li>
+        <li>Shopify Korea — Pricing (Basic 월 $39·연 $29, 제3자 거래 수수료 2%) <a href="https://www.shopify.com/kr/pricing" target="_blank" rel="noopener">shopify.com/kr/pricing</a></li>
+        <li>Shopify 한국 블로그 — 쇼피파이 튜토리얼 (한국은 Shopify Payments 미지원, 토스페이먼츠 등 국내 PG) <a href="https://www.shopify.com/kr/blog/shopify-tutorial" target="_blank" rel="noopener">shopify.com/kr/blog/shopify-tutorial</a></li>
+        <li>Stripe — Global availability (지원국 51곳, 한국 없음) <a href="https://stripe.com/global" target="_blank" rel="noopener">stripe.com/global</a></li>
+        <li>Lemon Squeezy 신규 가입 종료·2027-03-31 결제 중단 공지 인용 (2026-11-16) <a href="https://getpaidatlas.com/guides/lemon-squeezy-payout-methods" target="_blank" rel="noopener">getpaidatlas.com/guides/lemon-squeezy-payout-methods</a></li>
+        <li>Payoneer — Pricing (2026-01-01, 원화 출금 환전 1.2~4%, 연 $29.95) <a href="https://www.payoneer.com/pricing/" target="_blank" rel="noopener">payoneer.com/pricing</a></li>
+        <li>PayPal KR — 판매자 수수료 (2026-05-28, 해외 수취 4.40% + $0.30, 환전 3%) <a href="https://www.paypalobjects.com/marketing/ua/pdf/KR/ko/kr-ko-merchant-fees-28-may-2026.pdf" target="_blank" rel="noopener">paypalobjects.com/.../kr-ko-merchant-fees-28-may-2026.pdf</a></li>
+        <li>Wise — Feature availability checker (KR) <a href="https://wise.com/kr/availability/" target="_blank" rel="noopener">wise.com/kr/availability</a></li>
+        <li>우정사업본부 — 미국행 국제우편 접수 재개 안내 (2025-10-22, DDP) <a href="https://ems.epost.go.kr/front.EmsNewsDetail.postal?db=notice&amp;seq=1343" target="_blank" rel="noopener">ems.epost.go.kr/...seq=1343</a></li>
+        <li>우정사업본부 — 미국 관세정책 변경에 따른 고객 안내 (2026-07-20, 공지 1411) <a href="https://ems.epost.go.kr/front.EmsNewsDetail.postal?db=notice&amp;seq=1411" target="_blank" rel="noopener">ems.epost.go.kr/...seq=1411</a></li>
+        <li>과기정통부 고시 — 국제우편에 관한 요금 (2026-06-30, 2026-07-01 시행, 별표4 K-Packet) <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=166636743" target="_blank" rel="noopener">law.go.kr/...flSeq=166636743</a></li>
+        <li>U.S. CBP — E-Commerce Frequently Asked Questions (de minimis 무기한 정지, 우편 비공식 통관) <a href="https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs" target="_blank" rel="noopener">cbp.gov/.../e-commerce/faqs</a></li>
+        <li>Federal Register — Indefinite Suspension of the De Minimis Exemption for Mail Shipments (2026-06-24) <a href="https://www.federalregister.gov/documents/2026/06/24/2026-12669/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry" target="_blank" rel="noopener">federalregister.gov/.../2026-12669</a></li>
+        <li>EU Safety Gate — Obligations for businesses (GPSR 책임자·목록 표시) <a href="https://ec.europa.eu/safety-gate/screen/pages/obligationsForBusinesses" target="_blank" rel="noopener">ec.europa.eu/safety-gate/screen/pages/obligationsForBusinesses</a></li>
+        <li>GOV.UK — VAT and overseas goods sold to customers in the UK using online marketplaces <a href="https://www.gov.uk/guidance/vat-and-overseas-goods-sold-to-customers-in-the-uk-using-online-marketplaces" target="_blank" rel="noopener">gov.uk/guidance/vat-and-overseas-goods...</a></li>
+        <li>관세청 고시 — 수출 및 반송통관에 관한 고시 (제43조 간이수출신고 500만원·제55조 목록통관 200만원, 2026-06-26 시행) <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=159839871" target="_blank" rel="noopener">law.go.kr/...flSeq=159839871</a></li>
+        <li>부가가치세법 시행령 제101조 (영세율 첨부서류, 2026-04-01 시행) <a href="https://lawtrack.kr/law/003666/010100" target="_blank" rel="noopener">lawtrack.kr/law/003666/010100</a></li>
+        <li>국세청 홈택스 — 사업자등록증명(영문) 발급 / 정부24 민원 안내 <a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12100000016" target="_blank" rel="noopener">gov.kr 사업자등록증명</a></li>
+        <li>IRS — Instructions for Form W-8BEN / Publication 515 (미국 원천징수 대상 소득) <a href="https://www.irs.gov/instructions/iw8ben" target="_blank" rel="noopener">irs.gov/instructions/iw8ben</a></li>
+        <li>Etsy Help — How to Open an Etsy Shop (한국 Payoneer 연결, 개설비는 가입 화면에 표시) <a href="https://help.etsy.com/hc/en-us/articles/115015672808-How-to-Open-an-Etsy-Shop" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/115015672808</a></li>
+        <li>Etsy Help — How Etsy's Offsite Ads Work (15%, $10,000 이상 12%, 주문당 최대 $100, $10,000 미만 opt-out) <a href="https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/360000338367</a></li>
+        <li>Etsy Help — How to Create a Listing (제목 140자) <a href="https://help.etsy.com/hc/en-us/articles/115015628707-How-to-Create-a-Listing" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/115015628707</a></li>
+        <li>Etsy Help — How to Use Tags to Get Found in Search (태그 13개·20자) <a href="https://help.etsy.com/hc/en-us/articles/360000336307-How-to-Use-Tags-to-Get-Found-in-Search" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/360000336307</a></li>
+        <li>Etsy Help — What Do I Need to Know About My 1099-K Tax Form (미국 주소·USD 정산 시 1099-K, W-8BEN 절차) <a href="https://help.etsy.com/hc/en-us/articles/360000336447-What-Do-I-Need-to-Know-About-My-1099-K-Tax-Form" target="_blank" rel="noopener">help.etsy.com/hc/en-us/articles/360000336447</a></li>
+        <li>Etsy Legal — Fees &amp; Payments Policy (2026-10-05, set-up fee 비환불·면제 가능) <a href="https://www.etsy.com/legal/fees/" target="_blank" rel="noopener">etsy.com/legal/fees</a></li>
+        <li>Gumroad Help — Getting paid by Gumroad (한국 ₩130,000·수요일·주/월/분기 지급, Payoneer·Wise 불가, Stripe 은행 송금 하한 ₩40,000) <a href="https://gumroad.com/help/article/13-getting-paid" target="_blank" rel="noopener">gumroad.com/help/article/13-getting-paid</a></li>
+        <li>Payhip Help — Billing and Upgrading (2026-11-04, Free 5% / Plus $29·2% / Pro $99·0%) <a href="https://help.payhip.com/article/102-payhip-pricing-plans" target="_blank" rel="noopener">help.payhip.com/article/102</a></li>
+        <li>Qoo10 — 販売手数料のご案内 (2025-10-21, 해외 2%, 메가와리 +1% 등, KR 사업자번호 입력 시 수수료 소비세 면제) <a href="https://www.qoo10.jp/gmkt.inc/Popup/PopupGoodsCategoryFee.aspx" target="_blank" rel="noopener">qoo10.jp/gmkt.inc/Popup/PopupGoodsCategoryFee.aspx</a></li>
+        <li>Qoo10 University — 정산 구조·출금 주기 (배송완료 15일 후 수요일, 7·14일·월 1회, 150엔) <a href="https://article-university.qoo10.jp/entry/130" target="_blank" rel="noopener">article-university.qoo10.jp/entry/130</a></li>
+        <li>Qoo10 J·QSM — 정산·출금 안내 (최소 출금 JPY 150·KRW 2,000·USD 100) <a href="https://doc.image-qoo10.jp/sqm/JP/guide_seisannonagaretoseisanbi_KR.pdf" target="_blank" rel="noopener">doc.image-qoo10.jp/.../guide_seisannonagaretoseisanbi_KR.pdf</a></li>
+        <li>Amazon Handmade — Sell on Amazon (북미·유럽 8개국, 판매 15% 또는 $0.30, 프로페셔널 첫 달 $39.99 후 월회비 면제) <a href="https://sell.amazon.com/programs/handmade" target="_blank" rel="noopener">sell.amazon.com/programs/handmade</a></li>
+        <li>Amazon Japan — 出品サービスの料金 (대구 ¥4,900/월, 소구 ¥100/건, 카테고리 5~15.4%) <a href="https://sell.amazon.co.jp/pricing" target="_blank" rel="noopener">sell.amazon.co.jp/pricing</a></li>
+        <li>BOOTH Help — 海外でショップを開設する際の注意 (정산은 PayPal 또는 일본 은행) <a href="https://booth.pixiv.help/hc/ja/articles/360001199594" target="_blank" rel="noopener">booth.pixiv.help/hc/ja/articles/360001199594</a></li>
+        <li>BOOTH Help — 振込申請について (익월 20일부터 5영업일 이내, 5,000엔 미만은 1~19일 신청) <a href="https://booth.pixiv.help/hc/ja/articles/230690647" target="_blank" rel="noopener">booth.pixiv.help/hc/ja/articles/230690647</a></li>
+        <li>Creative Market Help — Which payout methods are available in my country (한국: PayPal·Wire, PayPal 수수료 면제) <a href="https://support.creativemarket.com/hc/en-us/articles/115004067573" target="_blank" rel="noopener">support.creativemarket.com/hc/en-us/articles/115004067573</a></li>
+        <li>eBay Seller Center — Seller fees (월 250건 무료, 대부분 13.6%($7,500까지)·초과 2.35%, $0.30/$0.40) <a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" target="_blank" rel="noopener">ebay.com/sellercenter/.../seller-fees</a></li>
+        <li>EU Council — EU action on the influx of small parcels (2026-11-01부터 품목당 €2 handling fee) <a href="https://www.consilium.europa.eu/en/policies/eu-action-influx-of-small-parcels/" target="_blank" rel="noopener">consilium.europa.eu/en/policies/eu-action-influx-of-small-parcels</a></li>
+        <li>European Commission — Customs Guidance on EUR 3 customs duty (2026-10-05, €3 임시 관세 2028-07-01까지, UHF €2) <a href="https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en" target="_blank" rel="noopener">taxation-customs.ec.europa.eu (PDF)</a></li>
+        <li>Japan Customs — 1006 Duty exemption for goods at a total customs value of 10,000 yen or less (제외 품목) <a href="https://www.customs.go.jp/english/c-answer_e/imtsukan/1006_e.htm" target="_blank" rel="noopener">customs.go.jp/english/c-answer_e/imtsukan/1006_e.htm</a></li>
+        <li>우체국 EMS — K-Packet 이용계약안내·요금표 (미국 300g 11,060원·1kg 23,430원, 월 50만원 초과 감면) <a href="https://ems.epost.go.kr/front.Join02.postal" target="_blank" rel="noopener">ems.epost.go.kr/front.Join02.postal</a></li>
+        <li>우정사업본부 — 미국 관세정책 변경에 따른 고객 안내 (2026-07-20 공지 1411, 7-24 도착분 기준) <a href="https://ems.epost.go.kr/front.EmsNewsDetail.postal?seq=1411&amp;db=notice" target="_blank" rel="noopener">ems.epost.go.kr/front.EmsNewsDetail.postal?seq=1411</a></li>
+        <li>Wise — Fees for getting paid (South Korea business: 22개 통화 계좌 상세 1회 21 GBP, USD Swift $6.11/건) <a href="https://wise.com/kr/pricing/business/receive" target="_blank" rel="noopener">wise.com/kr/pricing/business/receive</a></li>
+        <li>국세청 — 2026년 제1기 부가가치세 신고안내 매뉴얼 (간이과세 기준 1억 400만원) <a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=46d636c4ff6b4f035a82ab518eabc553" target="_blank" rel="noopener">nts.go.kr (PDF)</a></li>
+        <li>국가법령정보센터 — 수출 및 반송통관에 관한 고시 제43조(간이수출신고 500만원)·제55조(목록통관 200만원), 2026-06-26 시행 <a href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000270440&amp;chrClsCd=010201" target="_blank" rel="noopener">law.go.kr (관세청 고시)</a></li>
+      </ol>
+    </div>
+
+    <div class="box warn">
+      <h4>미확인 · 추정으로 표시한 항목</h4>
+      <ul>
+        <li><strong>Etsy 한국 개설비</strong>: Etsy 공식 금액표 없음(국가별 가입 화면에 표시). 2026-09 한국 화면 <strong>$19</strong> 보고, 2026-12 한국 셀러 <strong>$15</strong> 보고가 있어 <strong>가입 화면 금액이 최종</strong>이다. 면제될 수도 있다.</li>
+        <li><strong>Etsy 한국 셀러(USD Payoneer 정산)의 1099-K·W-8BEN 대상 분류</strong>: Etsy 고객센터에 문의해 확인 필요.</li>
+        <li><strong>Etsy 한국 계산 배송(calculated shipping)</strong> 사용 가능 여부: 미확인. 실물은 권역별 고정 배송비 권장.</li>
+        <li><strong>Gumroad 원화 정산 환전 스프레드율</strong>: 공식 표기 없음(Stripe 환전). 이익 계산에 없음.</li>
+        <li><strong>우체국 미국 신고수수료 현행 금액</strong>: 2025-10 공지의 $1.04 + 관세의 10%를 추정에 사용. 2026년 현행 금액은 접수 때 확인.</li>
+        <li><strong>K-Packet 최대 규격(가로 60cm·합 90cm)</strong>: 우체국 K-Packet 계약 페이지에서 확인되지 않아 미확인.</li>
+        <li><strong>Etsy 신규 샵 지급 보류 약 14일</strong>, <strong>eBay 지급 개시 약 2영업일</strong>, <strong>Shopee 주 단위 송금</strong>, <strong>Payhip 최소 지급액 없음</strong>: 2차 자료 주장이라 공식 페이지로 확인하지 못함.</li>
+        <li><strong>Amazon Handmade 한국 신청 가능 여부</strong>, <strong>Amazon Japan 해외 셀러 JPY 수취 경로</strong>: 공개 페이지에 없어 <strong>[실가입 화면 확인 필요]</strong>.</li>
+        <li><strong>동남아(태국·베트남·인도네시아) 소액면세 폐지</strong>: 공식 원문을 확보하지 못해 미확인. 소액면세를 전제로 가격을 짜지 않는다.</li>
+        <li><strong>영국(GB) 일반제품안전 요건 상세</strong>: 미확인(EU GPSR은 GB 미적용, 북아일랜드는 적용).</li>
+        <li><strong>BOOTH 자금이동업자(AML) 규제 경위</strong>: BOOTH 공식 공지 확인 안 됨 — 공식 헬프의 “PayPal 또는 일본 은행만” 사실만 반영.</li>
+        <li><strong>Shopee 마켓별 판매수수료</strong>: 2026-12-17 공식 표 기준이며 자주 바뀐다.</li>
+        <li><strong>디지털 템플릿의 영세율 업종 분류, 간이과세자·면세 사업 겸영 시 영세율</strong>: 개별 판단이라 세무사 확인.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div>해외 판매 시작 준비 가이드 <strong>v2</strong> · 2026년 12월 31일 작성 · 지과장·뮤대리 교차 검증 반영 · 뉴랑 디자인 · 뉴랑마켓</div>
+    <div>이 문서는 일반 정보로, 개별 사안의 세무·법률 자문이 아니다. 수수료·요율·관세·규정은 수시로 바뀌므로 결제·발송 전에 각 공식 페이지를 다시 확인한다.</div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'globalSalesGuide2026.v1';
+
+  // label table cells so the stacked mobile cards show field names
+  Array.prototype.slice.call(document.querySelectorAll('table')).forEach(function(t){
+    var ths = Array.prototype.map.call(t.querySelectorAll('thead th'), function(th){ return th.textContent.replace(/\s+/g, ' ').trim(); });
+    Array.prototype.slice.call(t.querySelectorAll('tbody tr')).forEach(function(tr){
+      Array.prototype.slice.call(tr.children).forEach(function(td, i){ if(ths[i]) td.setAttribute('data-label', ths[i]); });
+    });
+  });
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.chk input[type="checkbox"]'));
+  var bar = document.getElementById('clbar');
+  var barwrap = document.getElementById('clbarwrap');
+  var pct = document.getElementById('clpct');
+  var status = document.getElementById('clstatus');
+  var reset = document.getElementById('clreset');
+
+  function load(){
+    try{ var raw = localStorage.getItem(KEY); if(!raw) return {}; var o = JSON.parse(raw); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; }
+  }
+  function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+
+  var state = load();
+  boxes.forEach(function(b){ if(state[b.getAttribute('data-k')]) b.checked = true; });
+
+  function update(){
+    var n = 0;
+    boxes.forEach(function(b){ if(b.checked) n++; });
+    var total = boxes.length;
+    var p = total ? Math.round(n / total * 100) : 0;
+    bar.style.width = p + '%';
+    if(barwrap) barwrap.setAttribute('aria-valuenow', String(p));
+    pct.textContent = String(p);
+    status.textContent = n + ' / ' + total + ' 완료 · 브라우저에 자동 저장';
+    for(var s = 1; s <= 4; s++){
+      var list = boxes.filter(function(b){ return b.getAttribute('data-k').indexOf(s + '-') === 0; });
+      var dn = list.filter(function(b){ return b.checked; }).length;
+      var el = document.getElementById('cnt-' + s);
+      if(el) el.textContent = dn + '/' + list.length;
+    }
+  }
+
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      var st = load();
+      if(b.checked){ st[b.getAttribute('data-k')] = 1; } else { delete st[b.getAttribute('data-k')]; }
+      save(st);
+      update();
+    });
+  });
+
+  reset.addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    save({}); update();
+  });
+
+  update();
+
+  Array.prototype.slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-target'));
+      if(!el) return;
+      var text = el.textContent.replace(/^\s+/, '').replace(/\s+$/, '');
+      var label = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', label);
+      function done(){
+        btn.textContent = '복사됨 ✓';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = label; btn.classList.remove('done'); }, 1600);
+      }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); }catch(e){}
+        document.body.removeChild(ta);
+        done();
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
