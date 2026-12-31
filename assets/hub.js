@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v71 (12-31: 블로그 포스팅에 달력의 역사 v2(이미지 29장) · 해외판매 준비 가이드 v2(출처 65건) HTML 미리보기 2편 추가) */
+/* 메인 허브 · hub.js · v72 (01-01: 블로그 포스팅 — 국내 마켓 15곳 비교 가이드(출처 52건) 추가, 발행 완료 4곳(pop-origin·안전 버전·글반장 운세/타로/수학·초등 교표) 목록에서 제외해 5곳) */
 (() => {
   'use strict';
 
@@ -50,6 +50,11 @@
     { id: 'study', from: ['photoshoplab', 'illustratorlab', 'procreatelab', 'englishkids', 'englishadult', 'math4'] },
     { id: 'bloggroup', from: ['blogpreview'] },
     { id: 'snsgroup', from: ['gbsnspreview', 'quotecurator'] }
+  ];
+  /* 주소가 바뀐 기본 카드 — 저장본 카드의 옛 주소를 새 주소로 옮긴다(같은 카드가 둘로 늘지 않게).
+     설명(DESC_UPDATES)은 저장본에 남은 옛 주소 기준으로 먼저 바꾸고, 그다음에 주소를 옮긴다. */
+  const URL_UPDATES = [
+    { id: 'bloggroup', from: 'https://newrangx.github.io/pop-origin/', to: 'https://newrangx.github.io/blog-preview/topics5-20261231/' }
   ];
   /* 설명이 바뀐 사이트 — 저장본의 옛 기본 설명만 새 설명으로 바꾼다(사용자가 직접 쓴 설명은 둔다). */
   const DESC_UPDATES = [
@@ -221,7 +226,11 @@
       to: 'v11 · 332장 (r2~r9 +140 · 뮤대리 r2 4 · 목록 48장 신규) · 제미나이 290·뮤즈 20·피클 22 · ✦ 워터마크 인페인팅 제거 · 사유 20개 누적순 · 제작 AI·날짜 큰 배지' },
     { url: 'https://newrangx.github.io/pop-origin/',
       from: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고',
-      to: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고 + 치매 배지 HTML 미리보기(실판매 14건·공식 통계·A/B/C 사양 탭)' }
+      to: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고 + 치매 배지 HTML 미리보기(실판매 14건·공식 통계·A/B/C 사양 탭)' },
+    /* 블로그 포스팅 — 주소를 옮기기(URL_UPDATES) 전, 옛 주소(pop-origin/) 기준으로 설명을 바꾼다 */
+    { url: 'https://newrangx.github.io/pop-origin/',
+      from: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고 + 치매 배지 HTML 미리보기(실판매 14건·공식 통계·A/B/C 사양 탭)',
+      to: '신규 6주제(74장) · 달력의 역사 v2(29장) · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2' }
   ];
 
   const DEFAULT_SITES = [
@@ -326,8 +335,8 @@
     {
       id: 'bloggroup',
       name: '블로그 포스팅',
-      url: 'https://newrangx.github.io/pop-origin/',
-      desc: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고 + 치매 배지 HTML 미리보기(실판매 14건·공식 통계·A/B/C 사양 탭)',
+      url: 'https://newrangx.github.io/blog-preview/topics5-20261231/',
+      desc: '신규 6주제(74장) · 달력의 역사 v2(29장) · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2',
       locked: false
     },
     {
@@ -488,6 +497,10 @@
     });
     DESC_UPDATES.forEach((d) => {
       s.sites.forEach((x) => { if (x.url === d.url && x.desc === d.from) x.desc = d.to; });
+    });
+    URL_UPDATES.forEach((u) => {
+      s.sites.forEach((x) => { if (x.id === u.id && x.url === u.from) x.url = u.to; });
+      s.removed = s.removed.map((url) => (url === u.from ? u.to : url));
     });
     // 홈페이지·Study 카드는 묶음 카드 하나로 합친다(처음 나오던 자리에 둔다).
     MERGED_INTO.forEach((m) => {
@@ -824,6 +837,7 @@
     'https://newrangx.github.io/mini-cert-studio/': ['newrangx/mini-cert-studio', ''],
     'https://newrangx.github.io/badge-insight-web/': ['newrangx/badge-insight-web', ''],
     'https://newrangx.github.io/blog-preview/': ['newrangx/newrangx.github.io', 'blog-preview'],
+    'https://newrangx.github.io/blog-preview/topics5-20261231/': ['newrangx/newrangx.github.io', 'blog-preview/topics5-20261231'],
     'https://newrangx.github.io/photoshop-lab/': ['newrangx/newrangx.github.io', 'photoshop-lab'],
     'https://newrangx.github.io/illustrator-lab/': ['newrangx/newrangx.github.io', 'illustrator-lab'],
     'https://newrangx.github.io/procreate-lab/': ['newrangx/newrangx.github.io', 'procreate-lab'],
@@ -869,6 +883,7 @@
     'https://newrangx.github.io/mini-cert-studio/': '2026-12-25T22:12:15+09:00',
     'https://newrangx.github.io/badge-insight-web/': '2026-12-25T22:24:49+09:00',
     'https://newrangx.github.io/blog-preview/': '2026-12-29T22:21:00+09:00',
+    'https://newrangx.github.io/blog-preview/topics5-20261231/': '2026-12-31T16:55:10+09:00',
     'https://newrangx.github.io/ad-dashboard/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/circle-badge-lab/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/link-bio/': '2026-12-24T02:34:29+09:00',
@@ -1529,13 +1544,10 @@
       { label: '따라 만들기 캐러셀 8장', sub: 'math4/carousel', url: 'https://newrangx.github.io/math4/carousel.html', name: '수학 놀이터 따라 만들기 캐러셀' }
     ],
     bloggroup: [
-      { label: 'POP 글씨 기원 · 해외사례', sub: 'pop-origin', url: 'https://newrangx.github.io/pop-origin/', name: 'POP 글씨 기원 · 해외사례' },
-      { label: '업로드용 안전 버전 (PD/CC 15 + AI 연출 6)', sub: 'pop-origin/safe.html', url: 'https://newrangx.github.io/pop-origin/safe.html', name: 'POP 글씨 기원 — 업로드용 안전 버전' },
-      { label: '글반장 운세·타로 · 수학 놀이터', sub: 'blog-preview', url: 'https://newrangx.github.io/blog-preview/', name: '글반장 운세·타로 · 수학 놀이터' },
-      { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' },
-      { label: '초등학교 교표 기원·역사·리디자인 HTML', sub: 'blog-preview/school-emblem-history-20261230.html', url: 'https://newrangx.github.io/blog-preview/school-emblem-history-20261230.html', name: '초등학교 교표 기원·역사·리디자인 HTML — 전·후 비교 6쌍 · 사례 15건 · 서양 문장·일본 校章' },
       { label: '신규 6주제 미리보기 (교차 검증)', sub: 'blog-preview/topics5-20261231', url: 'https://newrangx.github.io/blog-preview/topics5-20261231/', name: '신규 6주제 미리보기 (교차 검증) — 핀버튼·상장/스티커·스탬프 투어·간판/POP·포춘쿠키·새해 연하장 (이미지 74장)' },
       { label: '달력의 역사 v2 (이미지 29장 · 교차 검증)', sub: 'blog-preview/calendar-history-20261231.html', url: 'https://newrangx.github.io/blog-preview/calendar-history-20261231.html', name: '달력의 역사 v2 — 뼈·스톤헨지부터 스마트폰 캘린더까지 (AI 도판 6 + 사료·사진 23, 이미지 29장)' },
+      { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' },
+      { label: '국내 마켓 15곳 비교 가이드 (출처 52건)', sub: 'blog-preview/korea-markets-guide-20270101.html', url: 'https://newrangx.github.io/blog-preview/korea-markets-guide-20270101.html', name: '국내 마켓 15곳 비교 가이드 — 스마트스토어·쿠팡·아이디어스 등 수수료·정산·입점 조건 (2027-01-01 확인, 출처 52건)' },
       { label: '해외판매 준비 가이드 v2 (출처 65건)', sub: 'blog-preview/global-sales-guide-20261231.html', url: 'https://newrangx.github.io/blog-preview/global-sales-guide-20261231.html', name: '해외판매 준비 가이드 v2 — 가입 순서·수수료·통관·세무 (지과장·뮤대리 교차 검증 55건, 출처 65건, 체크리스트 25항목, 영문 CS 6종)' }
     ],
     snsgroup: [
