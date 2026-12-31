@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v72 (01-01: 블로그 포스팅 — 국내 마켓 15곳 비교 가이드(출처 52건) 추가, 발행 완료 4곳(pop-origin·안전 버전·글반장 운세/타로/수학·초등 교표) 목록에서 제외해 5곳) */
+/* 메인 허브 · hub.js · v73 (01-01: 박스 카드 그리드 → 섹션 가로 아코디언 리스트 개편 · 묶음은 그 자리에서 펼치는 중첩 아코디언 · 블로그 포스팅 6곳(자잘한 정리 체크리스트 15건 추가) · 열림/접힘 상태 저장 newrang-hub-acc-v1) */
 (() => {
   'use strict';
 
@@ -230,7 +230,11 @@
     /* 블로그 포스팅 — 주소를 옮기기(URL_UPDATES) 전, 옛 주소(pop-origin/) 기준으로 설명을 바꾼다 */
     { url: 'https://newrangx.github.io/pop-origin/',
       from: 'POP 글씨 기원 · 해외사례 + 업로드용 안전 버전(PD/CC 15 + AI 연출 6 · 간결 블로그·캐러셀 8장) + 글반장 운세·타로 · 수학 놀이터 블로그 원고 + 치매 배지 HTML 미리보기(실판매 14건·공식 통계·A/B/C 사양 탭)',
-      to: '신규 6주제(74장) · 달력의 역사 v2(29장) · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2' }
+      to: '신규 6주제(74장) · 달력의 역사 v2 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건' },
+    /* v72 저장본(주소가 이미 topics5로 옮겨진 뒤) — 정리 체크리스트 15건이 붙은 6곳 설명으로 바꾼다 */
+    { url: 'https://newrangx.github.io/blog-preview/topics5-20261231/',
+      from: '신규 6주제(74장) · 달력의 역사 v2(29장) · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2',
+      to: '신규 6주제(74장) · 달력의 역사 v2 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건' }
   ];
 
   const DEFAULT_SITES = [
@@ -336,7 +340,7 @@
       id: 'bloggroup',
       name: '블로그 포스팅',
       url: 'https://newrangx.github.io/blog-preview/topics5-20261231/',
-      desc: '신규 6주제(74장) · 달력의 역사 v2(29장) · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2',
+      desc: '신규 6주제(74장) · 달력의 역사 v2 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건',
       locked: false
     },
     {
@@ -443,6 +447,35 @@
      아직 저장소·주소가 없으므로 카드에 넣지 않는다. 배포되면 아래 형식으로 DEFAULT_SITES 끝에 넣고
      ICONS·ICON_TONE·REPO_OF·CARD_QUICK·README를 함께 채운다.
      { id: 'english-phone-kids', name: '전화 영어 (초4)', url: 'https://newrangx.github.io/<repo>/', desc: '...', locked: false } */
+
+  /* ---------- 섹션 — 가로 아코디언 리스트의 묶음 (v73) ----------
+     사이트 id로 어느 섹션에 들어가는지 정한다. 목록에 없는 사이트(직접 추가한 사이트)는 'etc'로 간다.
+     open: 처음 열었을 때 펼쳐 둘 섹션 — 상단 두 섹션(핵심·운영·콘텐츠)만 펼치고 나머지는 접는다. */
+  const SECTIONS = [
+    { id: 'core', title: '핵심', sub: '매일 여는 대시보드', open: true,
+      icon: '<path d="M12 3.5 14.6 9l6 .9-4.3 4.2 1 5.9L12 17.2 6.7 20l1-5.9L3.4 9.9l6-.9z"/>',
+      ids: ['ops', 'morningbrief', 'routine', 'aicollab', 'hanwha'] },
+    { id: 'ops', title: '운영 · 콘텐츠', sub: '인사이트 · 홈페이지 · 블로그 · SNS · 광고', open: true,
+      icon: '<path d="M12 3.5 4 8l8 4.5L20 8z"/><path d="m4 12.5 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/>',
+      ids: ['marketinsight', 'homes', 'bloggroup', 'note', 'snsgroup', 'linkbio', 'addash'] },
+    { id: 'studio', title: '제작 스튜디오', sub: '배지 · 상장 · 굿즈 · 시안', open: false,
+      icon: '<path d="M12 3.5 4.5 8v8l7.5 4.5 7.5-4.5V8z"/><path d="M12 12v8.5"/><path d="m4.5 8 7.5 4 7.5-4"/>',
+      ids: ['promptreverse', 'minicert', 'badgeinsight', 'popstudio', 'badgelab', 'koreatourbadges', 'mountaingoods', 'schoolemblems', 'vintagecalendar', 'completioncerts', 'banjangbglab', 'illustratorsgallery', 'badge72review', 'banjangbpreview'] },
+    { id: 'study', title: '스터디 · 자료', sub: '실습 랩 · 북마크 · 드라이브', open: false,
+      icon: '<path d="M5 4.5h11a2.5 2.5 0 0 1 2.5 2.5v13H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15h11"/>',
+      ids: ['study', 'bookmark', 'drivehub'] },
+    { id: 'etc', title: '기타', sub: '직접 추가한 사이트', open: false,
+      icon: '<circle cx="6" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.7" fill="currentColor" stroke="none"/>',
+      ids: [] }
+  ];
+  const SECTION_OF = (() => {
+    const m = {};
+    SECTIONS.forEach((sec) => sec.ids.forEach((id) => { m[id] = sec.id; }));
+    return m;
+  })();
+  function sectionOf(s) {
+    return SECTION_OF[s.id] || 'etc';
+  }
 
   /* ---------- state ---------- */
   const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -583,7 +616,7 @@
         const at = hubSync.at('layout') || '';
         if (DSync.sameJSON(value, layoutDoc(state))) { setSyncedAt(at); return; }
         if (at && at > syncedAt()) {
-          if (applyLayout(value)) { setSyncedAt(at); toast('다른 기기의 카드 순서로 맞췄습니다'); }
+          if (applyLayout(value)) { setSyncedAt(at); toast('다른 기기의 순서로 맞췄습니다'); }
         } else {
           pushLayout();
         }
@@ -726,12 +759,20 @@
   let filter = { q: '' };
   let editing = false;
 
+  /* 검색어가 이름·설명·주소 중 하나에 걸리는지. 묶음 줄은 세부 링크의 이름·경로·주소도 함께 본다. */
+  function siteMatches(s, q) {
+    if ((s.name + ' ' + s.desc + ' ' + s.url).toLowerCase().includes(q)) return true;
+    const g = groupOf(s);
+    if (!g) return false;
+    return g.some((l) => (l.label + ' ' + (l.sub || '') + ' ' + (l.name || '') + ' ' + l.url).toLowerCase().includes(q));
+  }
+
   function visibleSites() {
     const q = filter.q.trim().toLowerCase();
     const list = state.sites.filter((s) => {
       if (s.hidden || s.folded) return false;
       if (!q) return true;
-      return (s.name + ' ' + s.desc + ' ' + s.url).toLowerCase().includes(q);
+      return siteMatches(s, q);
     });
     if (sortMode === 'freq') {
       const order = new Map(list.map((s, i) => [s.id, i]));
@@ -810,10 +851,10 @@
     illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber', taxcheck: 'sand', popstudio: 'amber', gbsnspreview: 'lilac', koreatourbadges: 'rose', bloggroup: 'mist', snsgroup: 'rose',
     schoolemblems: 'sage', illustratorsgallery: 'lilac', vintagecalendar: 'amber', badge72review: 'amber', note: 'sage'
   };
-  function cardIcon(s) {
+  function rowIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
     const tone = ICON_TONE[s.id] || 'mist';
-    return `<span class="card-ico tone-${tone}" aria-hidden="true"><svg viewBox="0 0 24 24">${body}</svg></span>`;
+    return `<span class="row-ico tone-${tone}" aria-hidden="true"><svg viewBox="0 0 24 24">${body}</svg></span>`;
   }
 
   /* ---------- 카드 하단 · 마지막 갱신 시각 ---------- */
@@ -971,14 +1012,6 @@
     }
     if (REPO_OF[url] && !statusMap.at && !statusMap.map[url]) return '갱신 확인 중';
     return fmtLastOpen(stats[url] && stats[url].last) || '갱신 정보 없음';
-  }
-  function statusLineHTML(s) {
-    return `<div class="card-footrow">
-          <p class="card-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.1 1.9"/></svg><span data-status-url="${esc(s.url)}">${esc(statusTextOf(s.url))}</span></p>
-          <button class="card-more" type="button" data-site-more="${esc(s.id)}" aria-label="${esc(s.name)} 관리" title="관리 — 이름 변경 · 완료·접기 · 숨기기 · 삭제">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>
-          </button>
-        </div>`;
   }
   function paintStatus() {
     document.querySelectorAll('[data-status-url]').forEach((el) => {
@@ -1355,45 +1388,6 @@
     }, { passive: true });
   }
 
-  /* ---------- 묶음 카드(홈페이지 · Study) 세부 링크 시트 ---------- */
-  const groupDlg = $('#groupDlg');
-  let groupTargetId = null;
-
-  function openGroupDlg(id) {
-    const s = state.sites.find((x) => x.id === id);
-    const group = s ? groupOf(s) : null;
-    if (!group || !groupDlg) return;
-    groupTargetId = id;
-    $('#groupDlgTitle').textContent = s.name;
-    $('#groupDlgNote').textContent = `링크 ${group.length}곳 · 누르면 바로 열립니다`;
-    $('#groupList').innerHTML = group.map((q) => `
-      <a class="group-link" href="${esc(q.url)}" data-track data-track-name="${esc(q.name)}" title="${esc(q.name)}">
-        <span class="gl-main">
-          <span class="gl-label">${esc(q.label)}</span>
-          <span class="gl-sub">${esc(q.sub || prettyUrl(q.url))}</span>
-        </span>
-        ${LINK_ARROW}
-      </a>`).join('');
-    if (!groupDlg.open) groupDlg.showModal();
-  }
-
-  if (groupDlg) {
-    /* 배경을 누르면 닫기 (ESC는 dialog 기본 동작) */
-    groupDlg.addEventListener('click', (ev) => { if (ev.target === groupDlg) groupDlg.close(); });
-    groupDlg.addEventListener('close', () => { groupTargetId = null; });
-    /* 폰에서는 아래로 밀어 닫기 */
-    let gsX = 0, gsY = 0;
-    groupDlg.addEventListener('touchstart', (ev) => {
-      if (ev.touches.length === 1) { gsX = ev.touches[0].clientX; gsY = ev.touches[0].clientY; }
-    }, { passive: true });
-    groupDlg.addEventListener('touchend', (ev) => {
-      if (!ev.changedTouches.length) return;
-      const dx = ev.changedTouches[0].clientX - gsX, dy = ev.changedTouches[0].clientY - gsY;
-      const body = groupDlg.querySelector('.dlg-body');
-      if (dy > 70 && Math.abs(dx) < 60 && (!body || body.scrollTop <= 0)) groupDlg.close();
-    }, { passive: true });
-  }
-
   /* ---------- 카드 이름 변경 (⋯ → 이름 변경) ---------- */
   const renameDlg = $('#renameDlg');
   let renameId = null;
@@ -1450,7 +1444,7 @@
       if (!v) { err.textContent = '제목을 비울 수 없습니다. 이름을 입력해 주세요.'; err.hidden = false; $('#fRename').focus(); return; }
       err.hidden = true;
       if (v === s.name) { renameDlg.close(); return; }
-      commitRename(v, '카드 이름을 바꿨습니다');
+      commitRename(v, '이름을 바꿨습니다');
     });
   }
   const renameResetBtn = $('#renameReset');
@@ -1548,7 +1542,8 @@
       { label: '달력의 역사 v2 (이미지 29장 · 교차 검증)', sub: 'blog-preview/calendar-history-20261231.html', url: 'https://newrangx.github.io/blog-preview/calendar-history-20261231.html', name: '달력의 역사 v2 — 뼈·스톤헨지부터 스마트폰 캘린더까지 (AI 도판 6 + 사료·사진 23, 이미지 29장)' },
       { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' },
       { label: '국내 마켓 15곳 비교 가이드 (출처 52건)', sub: 'blog-preview/korea-markets-guide-20270101.html', url: 'https://newrangx.github.io/blog-preview/korea-markets-guide-20270101.html', name: '국내 마켓 15곳 비교 가이드 — 스마트스토어·쿠팡·아이디어스 등 수수료·정산·입점 조건 (2027-01-01 확인, 출처 52건)' },
-      { label: '해외판매 준비 가이드 v2 (출처 65건)', sub: 'blog-preview/global-sales-guide-20261231.html', url: 'https://newrangx.github.io/blog-preview/global-sales-guide-20261231.html', name: '해외판매 준비 가이드 v2 — 가입 순서·수수료·통관·세무 (지과장·뮤대리 교차 검증 55건, 출처 65건, 체크리스트 25항목, 영문 CS 6종)' }
+      { label: '해외판매 준비 가이드 v2 (출처 65건)', sub: 'blog-preview/global-sales-guide-20261231.html', url: 'https://newrangx.github.io/blog-preview/global-sales-guide-20261231.html', name: '해외판매 준비 가이드 v2 — 가입 순서·수수료·통관·세무 (지과장·뮤대리 교차 검증 55건, 출처 65건, 체크리스트 25항목, 영문 CS 6종)' },
+      { label: '자잘한 정리 체크리스트 (15건 · 이미지 크롭)', sub: 'blog-preview/cleanup-checklist-20270101.html', url: 'https://newrangx.github.io/blog-preview/cleanup-checklist-20270101.html', name: '자잘한 정리 체크리스트 — 15건 · 이미지 크롭 · 2027-01-01' }
     ],
     snsgroup: [
       { label: 'POP 글씨 기원 · 캐러셀 8장 (3인)', sub: 'pop-origin#carousel', url: 'https://newrangx.github.io/pop-origin/#carousel', name: 'POP 글씨 기원 — SNS 캐러셀 8장' },
@@ -1559,64 +1554,243 @@
   };
   const LINK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 
-  /* 묶음 카드(홈페이지 · Study)는 카드 안에 링크를 펼치지 않는다. 카드를 누르면 시트에서 고른다. */
+  /* 묶음 줄(홈페이지 · Study · 블로그 포스팅 · SNS)은 그 줄을 누르면 그 자리 아래로 세부 링크가 펼쳐진다(중첩 아코디언). */
   function groupOf(s) {
     const g = GROUP_LINKS[s.id];
     return g && g.length ? g : null;
   }
 
-  function cardLinksHTML(s) {
+  function quickLinksHTML(s) {
     if (groupOf(s)) return '';
     const list = CARD_QUICK[s.url];
     if (!list || !list.length) return '';
     return `
-        <div class="card-quick" role="group" aria-label="${esc(s.name)} 바로가기">
-          ${list.map((q) => `<a class="q-chip" href="${esc(q.url)}" data-track data-track-name="${esc(q.name)}" title="${esc(q.name)}">${esc(q.label)}</a>`).join('')}
+            <div class="row-quick" role="group" aria-label="${esc(s.name)} 바로가기">
+              ${list.map((q) => `<a class="q-chip" href="${esc(q.url)}" data-track data-track-name="${esc(q.name)}" title="${esc(q.name)}">${esc(q.label)}</a>`).join('')}
+            </div>`;
+  }
+
+  /* ---------- 아코디언 열림/접힘 상태 (newrang-hub-acc-v1) ----------
+     섹션 열림은 처음에 SECTIONS[].open을 따르고, 사용자가 접고 편 값만 이 기기에 저장한다.
+     묶음(홈페이지·Study·블로그 포스팅·SNS)은 기본 접힘. 검색 중에는 일시적으로만 접는다. */
+  const ACC_KEY = 'newrang-hub-acc-v1';
+  const accState = { sec: {}, grp: {} };
+  try {
+    const raw = JSON.parse(localStorage.getItem(ACC_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      if (raw.sec && typeof raw.sec === 'object') Object.assign(accState.sec, raw.sec);
+      if (raw.grp && typeof raw.grp === 'object') Object.assign(accState.grp, raw.grp);
+    }
+  } catch (e) {}
+  const searchClosed = { sec: new Set(), grp: new Set() };
+
+  function saveAcc() {
+    try { localStorage.setItem(ACC_KEY, JSON.stringify(accState)); } catch (e) {}
+  }
+  function searching() {
+    return !!filter.q.trim();
+  }
+  function secDefaultOpen(id) {
+    const d = SECTIONS.find((x) => x.id === id);
+    return !!(d && d.open);
+  }
+  function isSecOpen(id) {
+    if (editing) return true;
+    if (searching()) return !searchClosed.sec.has(id);
+    if (typeof accState.sec[id] === 'boolean') return accState.sec[id];
+    return secDefaultOpen(id);
+  }
+  function isGrpOpen(id) {
+    if (editing) return false;
+    if (searching()) return !searchClosed.grp.has(id);
+    return accState.grp[id] === true;
+  }
+
+  /* 검색 중에는 묶음 안에서 검색어에 걸린 링크만 보여 준다(묶음 자체가 걸렸으면 전부). */
+  function groupLinksFor(s, group) {
+    const q = filter.q.trim().toLowerCase();
+    if (!q) return group;
+    if ((s.name + ' ' + s.url).toLowerCase().includes(q)) return group;
+    const hit = group.filter((g) => (g.label + ' ' + (g.sub || '') + ' ' + (g.name || '') + ' ' + g.url).toLowerCase().includes(q));
+    return hit.length ? hit : group;
+  }
+
+  function rowHTML(s, i, total) {
+    const group = groupOf(s);
+    const links = group ? groupLinksFor(s, group) : null;
+    const pin = s.locked ? `<span class="pin">${LOCK_ICON}PIN</span>` : '';
+    const countBadge = group ? `<span class="row-count">${links.length}곳</span>` : '';
+    const when = group ? '' : `<span class="row-when" data-status-url="${esc(s.url)}">${esc(statusTextOf(s.url))}</span>`;
+    const desc = `<p class="row-desc" title="${esc(s.desc)}">${esc(s.desc)}</p>`;
+
+    let hit = '';
+    let more = '';
+    let chev = '';
+    if (editing) {
+      /* 순서 편집 중에는 줄을 누르면 안 열리고, 줄 자체를 끌어 옮긴다 */
+    } else if (group) {
+      const open = isGrpOpen(s.id);
+      hit = `<button class="row-hit" type="button" data-acc-group="${esc(s.id)}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="grp-${esc(s.id)}" aria-label="${esc(s.name)} 링크 ${links.length}곳 ${open ? '접기' : '펼치기'}" title="${open ? '접기' : '링크 ' + links.length + '곳 펼치기'}"></button>`;
+      chev = `<span class="row-chev" aria-hidden="true">${LINK_ARROW}</span>`;
+    } else {
+      hit = `<a class="row-hit" href="${esc(s.url)}" data-track data-track-name="${esc(s.name)}" aria-label="${esc(s.name)} 열기"></a>`;
+      chev = `<span class="row-chev" aria-hidden="true">${LINK_ARROW}</span>`;
+    }
+    if (!editing) {
+      more = `<button class="row-more" type="button" data-site-more="${esc(s.id)}" aria-label="${esc(s.name)} 관리" title="관리 — 이름 변경 · 완료·접기 · 숨기기 · 삭제">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>
+            </button>`;
+    }
+    const editCtl = editing ? `
+            <div class="row-edit">
+              <span class="grip" aria-hidden="true">${GRIP_ICON}</span>
+              <button class="ed-btn" type="button" data-move="-1" aria-label="앞으로 이동" ${i === 0 ? 'disabled' : ''}>${LEFT_ICON}<span>앞</span></button>
+              <button class="ed-btn" type="button" data-move="1" aria-label="뒤로 이동" ${i === total - 1 ? 'disabled' : ''}><span>뒤</span>${RIGHT_ICON}</button>
+            </div>` : '';
+    const isOpenGrp = !!group && !editing && isGrpOpen(s.id);
+    const row = `
+        <article class="row${editing ? ' is-editing' : ''}${group ? ' is-group' : ''}${isOpenGrp ? ' is-open' : ''}" data-id="${esc(s.id)}">
+          ${hit}
+          ${rowIcon(s)}
+          <div class="row-main">
+            <div class="row-head">
+              <h3 class="row-name" title="${esc(s.name)}">${esc(s.name)}</h3>
+              ${countBadge}
+              ${pin}
+            </div>
+            <div class="row-subline">
+              ${desc}
+              ${when}
+            </div>
+            ${editing ? '' : quickLinksHTML(s)}
+          </div>
+          <div class="row-act">${editCtl}${more}${chev}</div>
+        </article>`;
+
+    if (!group || editing) return row;
+    const sub = links.map((q) => `
+              <li><a class="sub-link" href="${esc(q.url)}" data-track data-track-name="${esc(q.name)}" title="${esc(q.name)}">
+                <span class="sl-main">
+                  <span class="sl-label">${esc(q.label)}</span>
+                  <span class="sl-sub">${esc(q.sub || prettyUrl(q.url))}</span>
+                </span>
+                ${LINK_ARROW}
+              </a></li>`).join('');
+    return row + `
+        <div class="acc-panel row-sub${isOpenGrp ? ' is-open' : ''}" id="grp-${esc(s.id)}"${isOpenGrp ? '' : ' inert'}>
+          <div class="acc-inner">
+            <ul class="sub-list">${sub}
+            </ul>
+          </div>
         </div>`;
   }
 
-  function cardHTML(s, i, total) {
-    const pin = s.locked ? `<span class="pin">${LOCK_ICON}PIN</span>` : '';
-    const urlLine = isGitHubHost(s.url) ? '' : `<span class="card-url">${esc(prettyUrl(s.url))}</span>`;
-    const editBar = editing ? `
-        <div class="card-edit">
-          <button class="ed-btn" type="button" data-move="-1" aria-label="앞으로 이동" ${i === 0 ? 'disabled' : ''}>${LEFT_ICON}<span>앞</span></button>
-          <button class="ed-btn" type="button" data-move="1" aria-label="뒤로 이동" ${i === total - 1 ? 'disabled' : ''}><span>뒤</span>${RIGHT_ICON}</button>
-        </div>` : '';
-    const group = groupOf(s);
-    const corner = editing
-      ? `<span class="grip" aria-hidden="true">${GRIP_ICON}</span>`
-      : group
-        ? `<span class="card-go" aria-hidden="true">${LINK_ARROW}</span>`
-        : `<a class="newtab" href="${esc(s.url)}" target="_blank" rel="noopener" data-track data-track-name="${esc(s.name)}"
-             aria-label="${esc(s.name)} 새 탭으로 열기" title="새 탭으로 열기">${NEWTAB_ICON}</a>`;
-    const hit = editing
-      ? ''
-      : group
-        ? `<button class="card-hit" type="button" data-open-group="${esc(s.id)}" aria-label="${esc(s.name)} 링크 ${group.length}곳 보기" title="눌러서 링크 ${group.length}곳 보기"></button>`
-        : `<a class="card-hit" href="${esc(s.url)}" data-track data-track-name="${esc(s.name)}" aria-label="${esc(s.name)} 열기"></a>`;
-    const badge = group ? `<span class="group-count">${group.length}곳</span>` : '';
+  function secHTML(sec, items) {
+    const open = isSecOpen(sec.id);
+    const bodyId = 'sec-' + sec.id;
+    const rows = items.map((s, i) => rowHTML(s, i, items.length)).join('');
     return `
-      <article class="card${editing ? ' is-editing' : ''}" data-id="${esc(s.id)}">
-        ${hit}
-        <div class="card-top">
-          ${cardIcon(s)}
-          <h3 class="card-title">${esc(s.name)}</h3>
-          ${badge}
-          ${pin}
-          ${corner}
+      <section class="sec${open ? ' open' : ''}" data-sec="${esc(sec.id)}" aria-labelledby="h-${esc(sec.id)}">
+        <h2 class="sec-head" id="h-${esc(sec.id)}">
+          <button class="sec-toggle" type="button" data-acc-sec="${esc(sec.id)}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="${bodyId}">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${sec.icon}</svg></span>
+            <span class="sec-title">${esc(sec.title)}</span>
+            <span class="sec-count num">${items.length}</span>
+            <span class="sec-sub">${esc(sec.sub || '')}</span>
+            <svg class="sec-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </h2>
+        <div class="acc-panel${open ? ' is-open' : ''}" id="${bodyId}"${open ? '' : ' inert'}>
+          <div class="acc-inner">
+            <div class="sec-list">${rows}
+            </div>
+          </div>
         </div>
-        <p class="card-desc">${esc(s.desc)}</p>
-        ${urlLine}
-        ${editing ? '' : cardLinksHTML(s)}
-        ${editBar}
-        ${editing ? '' : statusLineHTML(s)}
-      </article>`;
+      </section>`;
+  }
+
+  function accPanels() {
+    return [...document.querySelectorAll('#sites .acc-panel')];
+  }
+
+  /* 모두 펼치기 / 모두 접기 버튼 — 지금 화면의 모든 섹션과 묶음이 펼쳐져 있으면 '모두 접기'로 바뀐다. */
+  function updateAccAll() {
+    const btn = $('#accAllBtn');
+    if (!btn) return;
+    const panels = accPanels();
+    btn.hidden = panels.length === 0 || editing;
+    const allOpen = panels.length > 0 && panels.every((p) => p.classList.contains('is-open'));
+    btn.querySelector('.et-label').textContent = allOpen ? '모두 접기' : '모두 펼치기';
+    btn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+    btn.title = allOpen ? '모든 섹션과 묶음을 접습니다' : '모든 섹션과 묶음을 펼칩니다';
+  }
+
+  function setPanelOpen(panel, open) {
+    panel.classList.toggle('is-open', open);
+    if (open) panel.removeAttribute('inert'); else panel.setAttribute('inert', '');
+  }
+
+  function toggleSec(btn) {
+    const sec = btn.closest('.sec');
+    if (!sec) return;
+    const id = sec.dataset.sec;
+    const panel = sec.querySelector('.acc-panel');
+    if (!panel) return;
+    const open = !panel.classList.contains('is-open');
+    if (searching()) { if (open) searchClosed.sec.delete(id); else searchClosed.sec.add(id); }
+    else { accState.sec[id] = open; saveAcc(); }
+    setPanelOpen(panel, open);
+    sec.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    updateAccAll();
+  }
+
+  function toggleGrp(btn) {
+    const id = btn.getAttribute('data-acc-group');
+    const row = btn.closest('.row');
+    if (!row) return;
+    const panel = row.nextElementSibling;
+    if (!panel || !panel.classList.contains('row-sub')) return;
+    const open = !panel.classList.contains('is-open');
+    if (searching()) { if (open) searchClosed.grp.delete(id); else searchClosed.grp.add(id); }
+    else { accState.grp[id] = open; saveAcc(); }
+    setPanelOpen(panel, open);
+    row.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    updateAccAll();
+  }
+
+  function toggleAllAcc() {
+    const panels = accPanels();
+    const allOpen = panels.length > 0 && panels.every((p) => p.classList.contains('is-open'));
+    const open = !allOpen;
+    if (searching()) {
+      if (open) { searchClosed.sec.clear(); searchClosed.grp.clear(); }
+      else {
+        SECTIONS.forEach((sec) => searchClosed.sec.add(sec.id));
+        Object.keys(GROUP_LINKS).forEach((id) => searchClosed.grp.add(id));
+      }
+      render();
+      return;
+    }
+    SECTIONS.forEach((sec) => { accState.sec[sec.id] = open; });
+    Object.keys(GROUP_LINKS).forEach((id) => { accState.grp[id] = open; });
+    saveAcc();
+    render();
+    toast(open ? '모두 펼쳤습니다' : '모두 접었습니다');
   }
 
   function render() {
     const list = visibleSites();
-    $('#sites').innerHTML = list.map((s, i) => cardHTML(s, i, list.length)).join('');
+    const buckets = new Map(SECTIONS.map((sec) => [sec.id, []]));
+    list.forEach((s) => {
+      const sid = sectionOf(s);
+      (buckets.get(sid) || buckets.get('etc')).push(s);
+    });
+    $('#sites').innerHTML = SECTIONS.map((sec) => {
+      const items = buckets.get(sec.id) || [];
+      return items.length ? secHTML(sec, items) : '';
+    }).join('');
     $('#empty').hidden = list.length > 0;
     $('#sites').classList.toggle('is-editing', editing);
 
@@ -1637,35 +1811,43 @@
     if (note) note.title = serverStats ? 'Supabase에 쌓인 PC·모바일 클릭 합산' : 'Supabase 연동 전에는 이 브라우저에서 연 횟수만 셉니다';
     renderArchive();
     renderTrash();
+    updateAccAll();
   }
 
-  /* 순서가 바뀔 때 카드가 제자리에서 미끄러지듯 이동한다(FLIP). */
+  /* 순서가 바뀔 때 줄이 제자리에서 미끄러지듯 이동한다(FLIP). */
   function moveSiteAnimated(id, dir) {
     const first = new Map();
-    document.querySelectorAll('#sites .card').forEach((c) => first.set(c.dataset.id, c.getBoundingClientRect()));
+    document.querySelectorAll('#sites .row').forEach((r) => first.set(r.dataset.id, r.getBoundingClientRect()));
     const ok = moveSite(id, dir);
     if (!ok) return;
-    document.querySelectorAll('#sites .card').forEach((c) => {
-      const f = first.get(c.dataset.id);
+    document.querySelectorAll('#sites .row').forEach((r) => {
+      const f = first.get(r.dataset.id);
       if (!f) return;
-      const l = c.getBoundingClientRect();
+      const l = r.getBoundingClientRect();
       const dx = f.left - l.left, dy = f.top - l.top;
       if (!dx && !dy) return;
-      c.style.transition = 'none';
-      c.style.transform = `translate(${dx}px, ${dy}px)`;
+      r.style.transition = 'none';
+      r.style.transform = `translate(${dx}px, ${dy}px)`;
       requestAnimationFrame(() => {
-        c.style.transition = 'transform 200ms cubic-bezier(.2,0,0,1)';
-        c.style.transform = 'translate(0,0)';
+        r.style.transition = 'transform 200ms cubic-bezier(.2,0,0,1)';
+        r.style.transform = 'translate(0,0)';
       });
     });
   }
 
+  /* 순서는 같은 섹션 안에서만 바꾼다 — 이웃한 같은 섹션 사이트와 state.sites의 자리를 맞바꾼다. */
   function moveSite(id, dir) {
-    const i = state.sites.findIndex((x) => x.id === id);
-    if (i < 0) return false;
-    const j = i + dir;
-    if (j < 0 || j >= state.sites.length) return false;
-    [state.sites[i], state.sites[j]] = [state.sites[j], state.sites[i]];
+    const s = state.sites.find((x) => x.id === id);
+    if (!s) return false;
+    const sid = sectionOf(s);
+    const peers = visibleSites().filter((x) => sectionOf(x) === sid);
+    const k = peers.findIndex((x) => x.id === id);
+    const j = k + dir;
+    if (k < 0 || j < 0 || j >= peers.length) return false;
+    const a = state.sites.indexOf(peers[k]);
+    const b = state.sites.indexOf(peers[j]);
+    if (a < 0 || b < 0) return false;
+    [state.sites[a], state.sites[b]] = [state.sites[b], state.sites[a]];
     save();
     render();
     return true;
@@ -1790,29 +1972,37 @@
   /* ---------- manage dialog ---------- */
   const manageDlg = $('#manageDlg');
 
+  /* 사이트 관리 목록도 허브 화면과 같은 섹션 순서로 묶어 보여 주고, 위아래 화살표는 같은 섹션 안에서만 움직인다. */
   function renderManager() {
     const total = state.sites.length;
     $('#manageCount').textContent = `${total}곳`;
     $('#fHubTitle').value = state.title;
 
-    $('#manageList').innerHTML = state.sites.map((s, i) => `
+    const html = [];
+    SECTIONS.forEach((sec) => {
+      const items = state.sites.filter((s) => sectionOf(s) === sec.id);
+      if (!items.length) return;
+      html.push(`<div class="m-sec"><span>${esc(sec.title)}</span><em>${items.length}</em></div>`);
+      items.forEach((s, k) => html.push(`
       <div class="m-row" data-id="${esc(s.id)}" data-hidden="${!!s.hidden || !!s.folded}">
         <div class="m-main">
           <div class="m-name">${esc(s.name)}${s.hidden ? '<span class="m-hidden">숨김</span>' : ''}${s.folded ? '<span class="m-hidden">보관함</span>' : ''}</div>
           ${isGitHubHost(s.url) ? '' : `<div class="m-url">${esc(prettyUrl(s.url))}</div>`}
         </div>
         <div class="m-actions">
-          <button class="m-btn" type="button" data-act="up" aria-label="위로" ${i === 0 ? 'disabled' : ''}>
+          <button class="m-btn" type="button" data-act="up" aria-label="위로" ${k === 0 ? 'disabled' : ''}>
             <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
           </button>
-          <button class="m-btn" type="button" data-act="down" aria-label="아래로" ${i === total - 1 ? 'disabled' : ''}>
+          <button class="m-btn" type="button" data-act="down" aria-label="아래로" ${k === items.length - 1 ? 'disabled' : ''}>
             <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
           </button>
           <button class="m-btn text" type="button" data-act="edit">수정</button>
           <button class="m-btn text" type="button" data-act="hide">${s.hidden ? '보이기' : '숨기기'}</button>
         </div>
       </div>
-    `).join('');
+    `));
+    });
+    $('#manageList').innerHTML = html.join('');
   }
 
   function openManage() {
@@ -1832,10 +2022,16 @@
     if (idx < 0) return;
     const act = btn.dataset.act;
 
-    if (act === 'up' && idx > 0) {
-      [state.sites[idx - 1], state.sites[idx]] = [state.sites[idx], state.sites[idx - 1]];
-    } else if (act === 'down' && idx < state.sites.length - 1) {
-      [state.sites[idx + 1], state.sites[idx]] = [state.sites[idx], state.sites[idx + 1]];
+    if (act === 'up' || act === 'down') {
+      /* 같은 섹션 안의 이웃과 자리를 맞바꾼다 */
+      const sec = sectionOf(state.sites[idx]);
+      const peers = state.sites.filter((x) => sectionOf(x) === sec);
+      const k = peers.findIndex((x) => x.id === id);
+      const j = k + (act === 'up' ? -1 : 1);
+      if (k < 0 || j < 0 || j >= peers.length) return;
+      const a = state.sites.indexOf(peers[k]);
+      const b = state.sites.indexOf(peers[j]);
+      [state.sites[a], state.sites[b]] = [state.sites[b], state.sites[a]];
     } else if (act === 'edit') {
       openEdit(id);
       return;
@@ -1880,12 +2076,16 @@
   /* ---------- filters ---------- */
   $('#search').addEventListener('input', (ev) => {
     filter.q = ev.target.value;
+    searchClosed.sec.clear();
+    searchClosed.grp.clear();
     render();
   });
 
   $('#emptyReset').addEventListener('click', () => {
     filter = { q: '' };
     $('#search').value = '';
+    searchClosed.sec.clear();
+    searchClosed.grp.clear();
     render();
   });
 
@@ -1895,7 +2095,7 @@
     if (!on) filter.q = $('#search').value = '';
     document.body.classList.toggle('is-editing', on);
     render();
-    if (on) toast('카드를 길게 눌러 끌면 바로 옮겨집니다');
+    if (on) toast('줄을 길게 눌러 끌면 같은 섹션 안에서 자리를 옮깁니다');
   }
 
   $('#editToggle').addEventListener('click', () => {
@@ -1913,16 +2113,27 @@
       sortMode = sortMode === 'freq' ? 'custom' : 'freq';
       try { localStorage.setItem(SORT_KEY, sortMode); } catch (e) {}
       if (sortMode === 'freq' && editing) setEditing(false);
+      /* 많이 연 순서로 보는 동안에는 접혀 있던 섹션도 펼쳐 보여 준다 */
+      if (sortMode === 'freq') { SECTIONS.forEach((sec) => { accState.sec[sec.id] = true; }); saveAcc(); }
       render();
       toast(sortMode === 'freq' ? '많이 연 순서로 봅니다' : '직접 정한 순서로 봅니다');
     });
   }
 
+  const accAllBtn = $('#accAllBtn');
+  if (accAllBtn) accAllBtn.addEventListener('click', toggleAllAcc);
+
   $('#sites').addEventListener('click', (ev) => {
-    const go = ev.target.closest('button[data-open-group]');
-    if (go) {
+    const secBtn = ev.target.closest('button[data-acc-sec]');
+    if (secBtn) {
       ev.preventDefault();
-      openGroupDlg(go.getAttribute('data-open-group'));
+      toggleSec(secBtn);
+      return;
+    }
+    const grpBtn = ev.target.closest('button[data-acc-group]');
+    if (grpBtn) {
+      ev.preventDefault();
+      toggleGrp(grpBtn);
       return;
     }
     const more = ev.target.closest('button[data-site-more]');
@@ -1934,17 +2145,17 @@
     const btn = ev.target.closest('button[data-move]');
     if (!btn) return;
     ev.preventDefault();
-    const card = btn.closest('.card');
-    if (card) moveSiteAnimated(card.dataset.id, Number(btn.dataset.move));
+    const row = btn.closest('.row');
+    if (row) moveSiteAnimated(row.dataset.id, Number(btn.dataset.move));
   });
 
   /* ---------- 끌어서 순서 바꾸기 (터치·마우스 공통 · Pointer Events) ---------- */
   const HOLD_MS = 190;
   let drag = null;
 
-  function cardAt(x, y) {
+  function rowAt(x, y) {
     const el = document.elementFromPoint(x, y);
-    return el ? el.closest('#sites .card') : null;
+    return el ? el.closest('#sites .row') : null;
   }
 
   function beginDrag(ev) {
@@ -1957,8 +2168,9 @@
     drag.lastY = ev.clientY;
 
     const ph = document.createElement('div');
-    ph.className = 'card-ph';
+    ph.className = 'row-ph';
     ph.style.height = Math.round(r.height) + 'px';
+    drag.list = el.parentNode;
     el.parentNode.insertBefore(ph, el);
     drag.ph = ph;
 
@@ -1979,11 +2191,12 @@
   function placePh(x, y) {
     const ph = drag.ph;
     if (!ph) return;
-    const over = cardAt(x, y);
+    const over = rowAt(x, y);
     if (!over || over === drag.el) return;
+    if (over.parentNode !== drag.list) return;          /* 같은 섹션 안에서만 자리를 바꾼다 */
     const r = over.getBoundingClientRect();
-    if (x > r.left + r.width / 2) over.parentNode.insertBefore(ph, over.nextSibling);
-    else over.parentNode.insertBefore(ph, over);
+    if (y > r.top + r.height / 2) drag.list.insertBefore(ph, over.nextSibling);
+    else drag.list.insertBefore(ph, over);
   }
 
   function autoScroll() {
@@ -2026,18 +2239,21 @@
   }
 
   function commitOrder() {
-    const domIds = [...document.querySelectorAll('#sites .card')].map((c) => c.dataset.id);
-    const visiblePos = [];
-    state.sites.forEach((s, i) => { if (!s.hidden && !s.folded) visiblePos.push(i); });
-    if (domIds.length !== visiblePos.length) return false;
+    const lists = [...document.querySelectorAll('#sites .sec-list')];
+    if (!lists.length) return false;
     const byId = new Map(state.sites.map((s) => [s.id, s]));
     const next = state.sites.slice();
     let changed = false;
-    visiblePos.forEach((pos, k) => {
-      const s = byId.get(domIds[k]);
-      if (!s) return;
-      if (next[pos] !== s) changed = true;
-      next[pos] = s;
+    lists.forEach((list) => {
+      const domIds = [...list.querySelectorAll(':scope > .row')].map((r) => r.dataset.id);
+      if (!domIds.length) return;
+      const positions = domIds.map((id) => state.sites.findIndex((s) => s.id === id)).filter((n) => n >= 0).sort((a, b) => a - b);
+      domIds.forEach((id, k) => {
+        const s = byId.get(id);
+        if (!s || positions[k] == null) return;
+        if (next[positions[k]] !== s) changed = true;
+        next[positions[k]] = s;
+      });
     });
     if (!changed) return false;
     state.sites = next;
@@ -2101,12 +2317,12 @@
 
   $('#sites').addEventListener('pointerdown', (ev) => {
     if (!editing || ev.button > 0) return;
-    const card = ev.target.closest('.card');
-    if (!card || ev.target.closest('button')) return;
+    const row = ev.target.closest('.row');
+    if (!row || ev.target.closest('button')) return;
     if (drag) return;
     drag = {
-      el: card,
-      id: card.dataset.id,
+      el: row,
+      id: row.dataset.id,
       sx: ev.clientX,
       sy: ev.clientY,
       pointerId: ev.pointerId,
@@ -2218,7 +2434,7 @@
       GROUP_LINKS[id].forEach((x) => {
         if (seen.has(x.url)) return;
         seen.add(x.url);
-        rows.push({ url: x.url, name: x.name, tag: '카드 링크', st: statFor(x), order: rows.length });
+        rows.push({ url: x.url, name: x.name, tag: '묶음 링크', st: statFor(x), order: rows.length });
       });
     });
     EXTRA_LINKS.forEach((x) => {
@@ -2295,21 +2511,21 @@
     });
   }
 
-  /* ---------- 뒤로 가기 복귀: 스크롤 위치 · 직전 카드 표시 ---------- */
+  /* ---------- 뒤로 가기 복귀: 스크롤 위치 · 직전 줄 표시 ---------- */
   const SCROLL_KEY = 'newrang-hub-scroll';
 
-  /* 카드 · 새 탭 · 작은 바로가기까지 모든 이동 링크를 한곳에서 기록한다. */
+  /* 줄 · 세부 링크 · 작은 바로가기까지 모든 이동 링크를 한곳에서 기록한다. */
   document.addEventListener('click', (ev) => {
     const a = ev.target.closest('a[data-track]');
     if (!a) return;
-    const card = a.closest('.card');
+    const row = a.closest('.row');
     recordClick({
       url: a.getAttribute('href') || '',
       name: a.getAttribute('data-track-name') || '',
-      id: card ? card.dataset.id : ''
+      id: row ? row.dataset.id : ''
     });
     try {
-      sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ y: window.scrollY, id: card ? card.dataset.id : '' }));
+      sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ y: window.scrollY, id: row ? row.dataset.id : '' }));
     } catch (e) {}
   }, true);
 
@@ -2323,10 +2539,10 @@
     requestAnimationFrame(() => {
       if (saved.y > 0) window.scrollTo(0, saved.y);
       if (!saved.id) return;
-      const card = document.querySelector('.card[data-id="' + saved.id.replace(/"/g, '') + '"]');
-      if (!card) return;
-      card.classList.add('is-return');
-      setTimeout(() => card.classList.remove('is-return'), 1400);
+      const row = document.querySelector('.row[data-id="' + saved.id.replace(/"/g, '') + '"]');
+      if (!row) return;
+      row.classList.add('is-return');
+      setTimeout(() => row.classList.remove('is-return'), 1400);
     });
   });
 

@@ -81,7 +81,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
   border-bottom:1px solid transparent;
 }
 .topbar-inner{
-  max-width:1180px;margin:0 auto;
+  max-width:1040px;margin:0 auto;
   padding:14px 24px;
   display:flex;align-items:center;gap:10px;
 }
@@ -130,7 +130,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .btn .ico{width:20px;height:20px;stroke-width:2.2}
 
 /* ---------- layout ---------- */
-.wrap{max-width:1180px;margin:0 auto;padding:18px 24px 64px}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 24px 64px}
 
 .updated{
   display:flex;align-items:center;gap:7px;
@@ -259,57 +259,69 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .search::placeholder{color:var(--ink-3)}
 .search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 
-/* ---------- grid & card ---------- */
-.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
-@media (min-width:900px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px} }
+/* ---------- 섹션 아코디언 리스트 (v73) ---------- */
+.list{display:flex;flex-direction:column;gap:14px}
 
-.card{
-  position:relative;
-  display:flex;flex-direction:column;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--r-lg);
-  padding:22px 22px 20px;
-  min-height:164px;
-  box-shadow:var(--shadow-card);
-  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+.sec{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-card);overflow:hidden;
 }
-.card:hover{border-color:var(--line-strong);box-shadow:var(--shadow-lift)}
-.card:active{transform:scale(.985);transition-duration:90ms}
-@media (prefers-reduced-motion:reduce){ .card,.card:active{transform:none!important} }
-.card.is-return{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-
-.card-hit{
-  position:absolute;inset:0;border-radius:var(--r-lg);z-index:1;
-  display:block;background:none;border:0;padding:0;margin:0;cursor:pointer;
-  -webkit-appearance:none;appearance:none;
+.sec-head{margin:0;font:inherit;font-weight:inherit}
+.sec-toggle{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:60px;
+  padding:0 18px;text-align:left;color:var(--ink);
 }
-.card-hit:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-/* 묶음 카드(홈페이지 · Study) — 일반 카드와 같은 크기, 링크 수 배지 + 펼침 표시 */
-.group-count{
-  flex:0 0 auto;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;
+.sec-toggle:hover .sec-title{color:var(--accent-strong)}
+.sec-ico{
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:var(--surface-3);color:var(--ink-2);
+}
+.sec-ico svg{width:17px;height:17px;stroke-width:2}
+.sec-title{flex:0 0 auto;font-size:17.5px;font-weight:800;letter-spacing:-.028em;line-height:1.3;white-space:nowrap}
+.sec-count{
+  flex:0 0 auto;min-width:24px;height:24px;padding:0 8px;border-radius:999px;
+  display:inline-grid;place-items:center;
   background:var(--accent-soft);color:var(--accent-strong);
-  font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;
 }
-.card-go{
-  position:absolute;top:0;right:0;width:34px;height:34px;margin:-5px -5px 0 0;
-  display:grid;place-items:center;color:var(--ink-3);pointer-events:none;
+.sec-sub{
+  flex:1;min-width:0;padding-left:2px;
+  font-size:12.5px;font-weight:600;letter-spacing:-.005em;color:var(--ink-3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.card-go svg{width:17px;height:17px;stroke-width:2.2;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
-.card.is-editing .group-count{display:none}
+.sec-chev{flex:0 0 auto;margin-left:auto;width:20px;height:20px;color:var(--ink-3);transition:transform .2s ease}
+.sec-toggle[aria-expanded="true"] .sec-chev{transform:rotate(180deg)}
 
-.card-top{
-  display:flex;align-items:center;gap:11px;
-  position:relative;z-index:2;pointer-events:none;
-  padding-right:34px;
+/* 접고 펴는 본문 — grid-template-rows 0fr↔1fr 로 높이가 부드럽게 바뀐다 */
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s cubic-bezier(.2,0,0,1)}
+.acc-panel.is-open{grid-template-rows:1fr}
+.acc-inner{overflow:hidden;min-height:0}
+.sec-list{border-top:1px solid var(--line)}
+
+/* 한 줄 = 파스텔 원형 아이콘 + 이름/설명 + 갱신 · ⋯ · › */
+.row{
+  position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  column-gap:12px;padding:12px 16px 12px 18px;min-height:66px;cursor:pointer;
+  transition:background .14s ease;
 }
-/* 카드 아이콘 — 저채도 파스텔 원형 배지 + 단색 라인 아이콘 */
-.card-ico{
-  flex:0 0 auto;display:grid;place-items:center;
-  width:40px;height:40px;border-radius:50%;
+.sec-list>.row + .row{border-top:1px solid var(--line)}
+.row:hover{background:var(--surface-2)}
+.row.is-open{background:var(--surface-2)}
+.row.is-return{background:var(--accent-soft)}
+
+.row-hit{
+  position:absolute;inset:0;z-index:1;display:block;margin:0;padding:0;
+  border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;
+}
+.row-hit:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:16px}
+
+.row-ico{
+  position:relative;z-index:2;flex:0 0 auto;display:grid;place-items:center;
+  width:36px;height:36px;border-radius:50%;
   background:var(--ico-bg,#EAEEF1);color:var(--ico-fg,#4A5666);
+  pointer-events:none;
 }
-.card-ico svg{width:20px;height:20px;stroke-width:2}
+.row-ico svg{width:18px;height:18px;stroke-width:2}
 .tone-sage{--ico-bg:#E3EDE5;--ico-fg:#486A53}
 .tone-sand{--ico-bg:#F1E9DC;--ico-fg:#77603F}
 .tone-mist{--ico-bg:#E1EAF2;--ico-fg:#3F5C78}
@@ -324,104 +336,110 @@ html[data-theme="dark"] .tone-lilac{--ico-bg:#2C2938;--ico-fg:#C4BADD}
 html[data-theme="dark"] .tone-rose{--ico-bg:#342926;--ico-fg:#E2B6A9}
 html[data-theme="dark"] .tone-sky{--ico-bg:#213133;--ico-fg:#A6D2D4}
 html[data-theme="dark"] .tone-amber{--ico-bg:#3A2B16;--ico-fg:#E6BC7E}
-.card-title{
-  font-size:19px;line-height:1.36;font-weight:800;letter-spacing:-.028em;
-  flex:1;min-width:0;
+
+.row-main{position:relative;z-index:2;min-width:0;pointer-events:none;display:flex;flex-direction:column;gap:3px}
+.row-head{display:flex;align-items:center;gap:7px;min-width:0}
+.row-name{
+  min-width:0;font-size:16.5px;font-weight:750;line-height:1.34;letter-spacing:-.022em;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .14s ease;
+}
+.row:hover .row-name{color:var(--accent-strong)}
+.row-count{
+  flex:0 0 auto;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-strong);
+  font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
 }
 .pin{
   display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
-  height:24px;padding:0 8px;border-radius:999px;
+  height:22px;padding:0 8px;border-radius:999px;
   background:var(--surface-3);color:var(--ink-3);
-  font-size:11.5px;font-weight:800;letter-spacing:0;
+  font-size:11px;font-weight:800;letter-spacing:-.01em;
 }
-.pin svg{width:12px;height:12px;stroke-width:2.4}
+.pin svg{width:11px;height:11px;stroke-width:2.4}
 
-.newtab{
-  position:absolute;top:0;right:0;z-index:3;pointer-events:auto;
-  width:34px;height:34px;border-radius:9px;margin:-5px -5px 0 0;
-  display:grid;place-items:center;color:var(--ink-3);
-  transition:background .15s ease,color .15s ease;
+.row-subline{display:flex;align-items:baseline;gap:12px;min-width:0}
+.row-desc{
+  flex:1;min-width:0;font-size:13.5px;line-height:1.42;font-weight:500;letter-spacing:-.005em;
+  color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.newtab:hover{background:var(--surface-3);color:var(--ink)}
-.newtab svg{width:17px;height:17px;stroke-width:2}
+.row-when{
+  flex:none;font-size:12px;line-height:1.42;font-weight:600;letter-spacing:-.005em;
+  color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;
+}
 
-.card-desc{
-  margin-top:9px;font-size:15.5px;line-height:1.6;color:var(--ink-2);
-  position:relative;z-index:2;pointer-events:none;flex:1;
+.row-quick{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:5px}
+.row-quick .q-chip{height:28px;padding:0 10px;font-size:12px;gap:4px;background:var(--surface-2);pointer-events:auto}
+.row-quick .q-chip:hover{background:var(--accent-soft)}
+
+.row-act{position:relative;z-index:3;display:flex;align-items:center;pointer-events:none}
+.row-more{
+  flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--ink-3);
+  pointer-events:auto;transition:background .14s ease,color .14s ease,transform .1s ease;
 }
-.card-url{
-  margin-top:14px;display:block;
-  font-size:13px;line-height:1.4;color:var(--ink-3);font-weight:600;
+.row-more:hover{background:var(--surface-3);color:var(--ink)}
+.row-more:active{transform:scale(.95)}
+.row-more svg{width:18px;height:18px;stroke-width:2.2}
+.row-chev{
+  flex:0 0 auto;display:grid;place-items:center;width:18px;height:18px;margin-left:2px;
+  color:var(--ink-3);opacity:.8;transition:transform .2s ease;
+}
+.row-chev svg{width:16px;height:16px;stroke-width:2.3}
+.row.is-open .row-chev{transform:rotate(90deg)}
+
+/* 묶음 줄 아래 펼쳐지는 세부 링크 (중첩 아코디언) */
+.row-sub{background:var(--surface-2)}
+.sub-list{list-style:none;margin:0;padding:2px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sub-list li{margin:0 16px 0 66px}
+.sub-list li + li{border-top:1px solid var(--line)}
+.sub-link{
+  display:flex;align-items:center;gap:10px;min-height:52px;padding:9px 2px;
+  color:var(--ink);transition:color .14s ease;
+}
+.sub-link:hover{color:var(--accent-strong)}
+.sl-main{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.sl-label{font-size:15px;font-weight:750;letter-spacing:-.02em;line-height:1.36}
+.sl-sub{
+  font-size:12px;font-weight:500;color:var(--ink-3);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  position:relative;z-index:2;pointer-events:none;
   font-family:"Pretendard Variable",ui-monospace,SFMono-Regular,monospace;
 }
-
-.card-foot{
-  margin-top:auto;padding-top:12px;
-  display:flex;align-items:center;gap:6px;
-  position:relative;z-index:2;pointer-events:none;
-  font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink-3);
-}
-.card-foot svg{width:14px;height:14px;stroke-width:1.9;flex:0 0 auto;opacity:.9}
-.card-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card-footrow{
-  margin-top:auto;padding-top:12px;
-  display:flex;align-items:center;gap:6px;
-  position:relative;z-index:3;pointer-events:none;
-}
-.card-footrow .card-foot{margin-top:0;padding-top:0;flex:1;min-width:0}
-.card-more{
-  flex:0 0 auto;width:36px;height:36px;margin:-8px -6px -8px 0;border-radius:10px;
-  display:grid;place-items:center;color:var(--ink-3);
-  pointer-events:auto;transition:background .15s ease,color .15s ease,transform .12s ease;
-}
-.card-more:hover{background:var(--surface-3);color:var(--ink)}
-.card-more:active{transform:scale(.95)}
-.card-more svg{width:18px;height:18px;stroke-width:2.2}
-
-/* 카드 안 3안·서브 페이지 바로가기 칩 */
-.card-quick{
-  position:relative;z-index:3;
-  display:flex;align-items:center;flex-wrap:wrap;gap:5px;
-  margin-top:11px;
-}
-.card-quick .q-chip{height:28px;padding:0 10px;font-size:12px;gap:4px;background:var(--surface-2)}
-.card-quick .q-chip:hover{background:var(--accent-soft)}
-.card.is-editing .card-quick{display:none}
-
-/*순서 편집*/
+.sub-link > svg{flex:0 0 auto;width:17px;height:17px;stroke-width:2.2;opacity:.45}
+/* 순서 편집 */
 .edit-toggle{height:52px;flex:0 0 auto;border-radius:14px}
-.freq-toggle[aria-pressed="true"]{background:var(--solid);border-color:transparent;color:var(--solid-ink)}
-.freq-toggle[aria-pressed="true"]:hover{background:var(--solid-hover);border-color:transparent;color:var(--solid-ink)}
-.is-editing .card{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.card.is-editing{border-style:dashed;border-color:var(--line-strong);min-height:104px}
-.card.is-editing .card-top{padding-right:0}
-.card.is-editing .card-desc,.card.is-editing .card-url,.card.is-editing .card-foot,.card.is-editing .card-footrow{display:none}
-.card.is-editing:hover{border-color:var(--accent);box-shadow:var(--shadow-card)}
-.card.is-dragging{
-  z-index:70;cursor:grabbing;pointer-events:none;
-  border:1px solid var(--accent);border-style:solid;
-  box-shadow:0 18px 44px rgba(17,24,39,.22),0 0 0 4px var(--accent-soft);
+.freq-toggle[aria-pressed="true"],.acc-all[aria-pressed="true"]{background:var(--solid);border-color:transparent;color:var(--solid-ink)}
+.freq-toggle[aria-pressed="true"]:hover,.acc-all[aria-pressed="true"]:hover{background:var(--solid-hover);border-color:transparent;color:var(--solid-ink)}
+.is-editing .sec-list{display:flex;flex-direction:column;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.is-editing .sec-list>.row + .row{border-top:1px dashed var(--line-strong)}
+.is-editing .row{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.row.is-editing{
+  border:1px dashed var(--line-strong);border-radius:14px;background:var(--surface);
+  padding:8px 10px 8px 12px;min-height:58px;
 }
-html[data-theme="dark"] .card.is-dragging{box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 4px var(--accent-soft)}
-.card.is-dragging .grip{color:var(--accent);background:var(--accent-soft)}
-.card-ph{background:var(--accent-soft);border:1.5px dashed var(--accent);border-radius:var(--r-lg)}
+.row.is-editing:hover{border-color:var(--accent);background:var(--surface)}
+.row.is-editing .row-subline,.row.is-editing .row-more,.row.is-editing .row-chev{display:none}
+.row-edit{display:flex;align-items:center;gap:6px;pointer-events:auto}
 .grip{
-  flex:0 0 auto;width:34px;height:34px;border-radius:10px;margin:-2px 0 0 0;
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;
   display:grid;place-items:center;color:var(--ink-3);background:var(--surface-3);
 }
-.grip svg{width:18px;height:18px;stroke-width:2.2}
-.card-edit{display:flex;gap:6px;margin-top:auto;padding-top:14px;position:relative;z-index:3}
+.grip svg{width:16px;height:16px;stroke-width:2.2}
 .ed-btn{
-  flex:1;min-width:0;height:42px;border-radius:11px;
-  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  flex:0 0 auto;min-width:0;height:36px;padding:0 11px;border-radius:10px;
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;
   border:1px solid var(--line-strong);background:var(--surface-2);
-  font-size:14px;font-weight:750;color:var(--ink-2);cursor:pointer;
+  font-size:13.5px;font-weight:750;color:var(--ink-2);cursor:pointer;
 }
 .ed-btn:hover{background:var(--surface-3);color:var(--ink)}
 .ed-btn:disabled{opacity:.3}
-.ed-btn svg{width:16px;height:16px;stroke-width:2.2}
+.ed-btn svg{width:15px;height:15px;stroke-width:2.2}
+.row.is-dragging{
+  z-index:70;cursor:grabbing;pointer-events:none;
+  border:1px solid var(--accent);border-radius:14px;background:var(--surface);
+  box-shadow:0 18px 44px rgba(17,24,39,.22),0 0 0 4px var(--accent-soft);
+}
+html[data-theme="dark"] .row.is-dragging{box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 4px var(--accent-soft)}
+.row.is-dragging .grip{color:var(--accent);background:var(--accent-soft)}
+.row-ph{flex:0 0 auto;background:var(--accent-soft);border:1.5px dashed var(--accent);border-radius:14px}
 
 .edit-bar{
   position:fixed;left:0;right:0;bottom:0;z-index:60;
@@ -643,26 +661,7 @@ body:has(.edit-bar:not([hidden])) .wrap{padding-bottom:96px}
 .item-act.danger .ia-title{color:var(--danger)}
 .item-act.danger .ia-ico{background:rgba(226,59,75,.09);color:var(--danger)}
 html[data-theme="dark"] .item-act.danger .ia-ico{background:rgba(255,122,133,.14)}
-/* ---------- 묶음 카드 세부 링크 시트 · 이름 변경 ---------- */
-.group-note{margin:0;font-size:13.5px;font-weight:600;color:var(--ink-3)}
-.group-list{display:flex;flex-direction:column;margin-top:12px;border-top:1px solid var(--line)}
-.group-link{
-  display:flex;align-items:center;gap:10px;min-height:62px;padding:13px 2px;
-  border-top:1px solid var(--line);text-decoration:none;color:var(--ink);
-  transition:color .15s ease,transform .12s ease;
-}
-.group-link:first-child{border-top:0}
-.group-link:hover{color:var(--accent-strong)}
-.group-link:active{transform:scale(.99)}
-.gl-main{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.gl-label{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
-.gl-sub{
-  font-size:12.5px;font-weight:500;color:var(--ink-3);
-  font-family:"Pretendard Variable",ui-monospace,SFMono-Regular,monospace;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.group-link:hover .gl-sub{color:var(--accent-strong)}
-.group-link svg{flex:0 0 auto;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+/* ---------- 이름 변경 · 삭제 확인 ---------- */
 .rename-target{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--ink-3)}
 #renameForm{display:flex;flex-direction:column;flex:1;min-height:0}
 .item-confirm{margin-top:14px;padding:14px 2px 2px;border-top:1px solid var(--line)}
@@ -803,6 +802,9 @@ dialog[open]{display:flex;flex-direction:column}
   padding:12px 12px 12px 16px;border:1px solid var(--line);border-radius:16px;
   background:var(--surface);
 }
+.m-sec{display:flex;align-items:center;gap:6px;margin:6px 2px -2px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink-3)}
+.m-sec:first-child{margin-top:0}
+.m-sec em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
 .m-row[data-hidden="true"]{opacity:.55}
 .m-main{min-width:0;flex:1}
 .m-name{font-size:16px;font-weight:750;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
@@ -868,38 +870,50 @@ dialog[open]{display:flex;flex-direction:column}
   .intro{padding:0 0 16px}
   .intro p{font-size:15.5px}
   .intro-dot{margin-top:8px}
-  .toolbar{gap:10px;margin-bottom:16px}
-  .search-wrap{flex:1 1 auto;min-width:0}
+  .toolbar{gap:8px;margin-bottom:16px}
+  .search-wrap{flex:1 1 100%;min-width:0}
   .search{height:48px;font-size:15.5px}
-  .edit-toggle{height:48px;padding:0 14px;font-size:15px}
-  .freq-toggle{padding:0 12px}
+  .toolbar .edit-toggle{flex:1 1 auto;height:46px;padding:0 10px;font-size:14.5px;gap:6px;border-radius:13px}
+  .toolbar .edit-toggle .ico{width:18px;height:18px}
+  .freq-toggle{padding:0 8px}
   .freq-toggle .et-label{display:none}
   .freq-toggle::after{content:"자주 연 순";font-size:14px;font-weight:700}
   .freq-toggle[aria-pressed="true"]::after{content:"많이 연 순"}
-  .card{padding:15px 14px 13px;border-radius:15px;min-height:0;gap:0}
-  .card-top{padding-right:0;gap:8px;flex-wrap:wrap;row-gap:9px}
-  .card-ico{width:34px;height:34px}
-  .card-ico svg{width:17px;height:17px;stroke-width:2}
-  .card-title{font-size:15.5px;line-height:1.38;letter-spacing:-.02em;flex:1 1 100%;order:3;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .pin{height:18px;padding:0 5px;font-size:10px}
+  .list{gap:12px}
+  .sec-toggle{min-height:56px;padding:0 14px;gap:8px}
+  .sec-ico{width:28px;height:28px;border-radius:8px}
+  .sec-ico svg{width:16px;height:16px}
+  .sec-title{font-size:16.5px}
+  .sec-count{min-width:22px;height:22px;padding:0 7px;font-size:11.5px}
+  .sec-sub{display:none}
+  .sec-chev{width:19px;height:19px}
+  .row{column-gap:10px;padding:11px 8px 11px 13px;min-height:64px}
+  .row-ico{width:34px;height:34px}
+  .row-ico svg{width:17px;height:17px}
+  .row-name{font-size:15.5px;letter-spacing:-.02em}
+  .row-desc{font-size:12.5px}
+  .row-when{font-size:11px}
+  .row-count{height:19px;padding:0 7px;font-size:10.5px}
+  .pin{height:19px;padding:0 6px;font-size:10px}
   .pin svg{width:10px;height:10px}
-  .card-desc{margin-top:7px;font-size:13px;line-height:1.45;color:var(--ink-3);flex:0 0 auto;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:2.9em}
-  .card-url,.newtab{display:none}
-  .card-foot{font-size:11.5px;padding-top:9px;gap:5px}
-  .card-footrow{padding-top:9px;gap:2px}
-  .card-footrow .card-foot{padding-top:0}
-  .card-more{width:36px;height:36px;margin:-8px -8px -8px 0}
-  .card-more svg{width:17px;height:17px}
-  .card-foot svg{width:12.5px;height:12.5px}
-  .card.is-editing .card-edit{padding-top:10px}
-  .card.is-editing{min-height:0}
-  .card-edit{padding-top:8px;gap:4px}
-  .ed-btn{height:38px;font-size:13px;border-radius:9px}
+  .row-more{width:36px;height:36px}
+  .row-more svg{width:17px;height:17px}
+  .row-chev{width:16px;height:16px;margin-left:0}
+  .row-chev svg{width:14px;height:14px}
+  .row-quick{gap:4px;margin-top:4px}
+  .row-quick .q-chip{height:26px;padding:0 8px;font-size:11.5px}
+  .sub-list{padding:2px 0 4px}
+  .sub-list li{margin:0 10px 0 57px}
+  .sub-link{min-height:54px;padding:9px 2px;gap:8px}
+  .sl-label{font-size:14.5px}
+  .sl-sub{font-size:11.5px}
+  .sub-link > svg{width:15px;height:15px}
+  .is-editing .sec-list{padding:8px;gap:6px}
+  .row.is-editing{min-height:52px;padding:7px 8px 7px 10px;column-gap:8px}
+  .row-edit{gap:4px}
+  .grip{display:none}
+  .ed-btn{height:36px;padding:0 10px;font-size:13px}
   .ed-btn svg{width:14px;height:14px}
-  .grip{width:30px;height:30px;border-radius:9px;margin-top:1px}
-  .grip svg{width:15px;height:15px}
   .edit-bar{padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px}
   .edit-bar .eb-text{font-size:13.5px}
   .is-editing .toasts{bottom:88px}
@@ -924,15 +938,6 @@ dialog[open]{display:flex;flex-direction:column}
   .q-label{font-size:12px}
   .q-chip{height:30px;padding:0 11px;font-size:12.5px;gap:5px}
   .q-chip svg{width:13px;height:13px}
-  .card-quick{gap:4px;margin-top:8px}
-  .card-quick .q-chip{height:26px;padding:0 8px;font-size:11.5px}
-  .group-count{height:20px;padding:0 7px;font-size:11px}
-  .card-go{width:30px;height:30px;margin:-2px -4px 0 0}
-  .card-go svg{width:15px;height:15px}
-  .group-link{min-height:64px;padding:14px 2px}
-  .gl-label{font-size:17px}
-  .gl-sub{font-size:12.5px}
-  .group-link svg{width:17px;height:17px}
   .ss-num{font-size:30px}
   .s-row{padding:8px 10px;gap:8px;grid-template-columns:20px minmax(0,1fr) auto}
   .s-name{font-size:14.5px}
