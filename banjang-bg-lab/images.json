@@ -1,7 +1,7 @@
 {
  "schema": 3,
  "title": "글반장 배경 이미지",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "ratio": "2:3",
  "size": "720×1080 WebP (원본 지과장 832×1248~1664×2496 · 뮤대리 1280×1920)",
  "webSize": "720×1080 WebP",
@@ -150,6 +150,11 @@
    "key": "list48",
    "label": "목록 48장",
    "round": "목록48"
+  },
+  {
+   "key": "ji_r14",
+   "label": "실사20 r14",
+   "round": "r14"
   }
  ],
  "newPhotoBatches": [
@@ -169,7 +174,8 @@
   "ji_r7",
   "ji_r8",
   "ji_r9",
-  "list48"
+  "list48",
+  "ji_r14"
  ],
  "pillars": [
   {
@@ -20787,6 +20793,1238 @@
    "color_temp": "neutral_bw",
    "tone_bucket": "midtone",
    "note": "제작 AI 표기 없는 2026-12-26 목록 문서 배치 — 우하단 Gemini ✦ 워터마크로 제미나이(지과장) 생성분 확인 후 반영(목록 문서 무드 그룹 공란)"
+  },
+  {
+   "id": "bg333",
+   "no": 333,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "season",
+   "title": "밤 겨울 들판 홀로 선 느티나무",
+   "desc": "어두운 밤하늘 아래 겨울 들판 한가운데 홀로 서 있는 잎 진 큰 느티나무 실루엣",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "뉴트럴"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "들판",
+     "하늘"
+    ],
+    "subject": [
+     "느티나무",
+     "들판",
+     "겨울",
+     "실루엣"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_333.webp",
+   "file": "지과장_실사20_r14_01.png",
+   "driveId": "1qYnqhBfsYaG1JzkQO3orOAWYJglvZyS9",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#1A1C24",
+   "textColor": "light",
+   "std": 8.3,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.017,
+   "measured_top35_hex": "#1A1C24",
+   "measured_top35_lum": 0.0125,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 16.8,
+   "measured_sat_p90": 0.364,
+   "measured_top35_std": 8.3,
+   "rb_diff": -5.7,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg334",
+   "no": 334,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "city",
+   "title": "밤 돌담 골목 끝 여성 실루엣",
+   "desc": "깊은 밤 어촌 돌담 골목 끝자락에 서서 어두운 밤바다를 바라보는 50대 여성 실루엣",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "뉴트럴"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "골목",
+     "바다",
+     "돌담"
+    ],
+    "subject": [
+     "돌담",
+     "골목",
+     "바다",
+     "실루엣"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_334.webp",
+   "file": "지과장_실사20_r14_02.png",
+   "driveId": "1e3LJ3cWMbc8dkLKqUXKMWgzkKBA88rJ2",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#1E2D3F",
+   "textColor": "light",
+   "std": 10.5,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.0249,
+   "measured_top35_hex": "#1E2D3F",
+   "measured_top35_lum": 0.0267,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 13.7,
+   "measured_sat_p90": 0.607,
+   "measured_top35_std": 10.5,
+   "rb_diff": -7.3,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg335",
+   "no": 335,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "still",
+   "title": "밤 처마 아래 나무 의자와 담요",
+   "desc": "깊은 밤 시골집 어두운 처마 아래 낡은 나무 의자에 단정히 접어 둔 무지 울 담요",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "뉴트럴"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "야외"
+    ],
+    "subject": [
+     "담요",
+     "처마",
+     "일상"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_335.webp",
+   "file": "지과장_실사20_r14_03.png",
+   "driveId": "1gz1YsKhvyM3Se-PxAgLdi-wjSzgKX0NP",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#0E0D08",
+   "textColor": "light",
+   "std": 6.0,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0307,
+   "measured_top35_hex": "#0E0D08",
+   "measured_top35_lum": 0.0043,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 19.34,
+   "measured_sat_p90": 0.625,
+   "measured_top35_std": 6.0,
+   "rb_diff": 8.8,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg336",
+   "no": 336,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "city",
+   "title": "밤 강변 계단 남성 실루엣",
+   "desc": "비 갠 밤 젖은 강변 콘크리트 계단에 앉아 어두운 수면을 바라보는 20대 남성 실루엣",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "뉴트럴"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "강가",
+     "계단"
+    ],
+    "subject": [
+     "강변",
+     "계단",
+     "실루엣"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_336.webp",
+   "file": "지과장_실사20_r14_04.png",
+   "driveId": "1FTAGOa8M8aa5Vgt_38KG2H63fxUYFpRm",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#272D35",
+   "textColor": "light",
+   "std": 8.1,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.0228,
+   "measured_top35_hex": "#272D35",
+   "measured_top35_lum": 0.0267,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 13.69,
+   "measured_sat_p90": 0.431,
+   "measured_top35_std": 8.1,
+   "rb_diff": -4.1,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg337",
+   "no": 337,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "window",
+   "title": "흐린 아침 창턱 옹기 종지",
+   "desc": "흐린 오전 낡은 나무 창턱에 홀로 놓인 투박한 옹기 종지와 창밖 회색빛 여백",
+   "tags": {
+    "mood": [
+     "차분한",
+     "서정적인"
+    ],
+    "color": [
+     "뉴트럴"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "창가"
+    ],
+    "subject": [
+     "흐림",
+     "창턱",
+     "옹기",
+     "시골",
+     "일상"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_337.webp",
+   "file": "지과장_실사20_r14_05.png",
+   "driveId": "1aOT-kV_onCARGZgRfPLEK9apPxeUGQlk",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#D7DFE5",
+   "textColor": "dark",
+   "std": 10.1,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4208,
+   "measured_top35_hex": "#D7DFE5",
+   "measured_top35_lum": 0.7305,
+   "textHex": "#111111",
+   "wcag_contrast": 14.04,
+   "measured_sat_p90": 0.609,
+   "measured_top35_std": 10.1,
+   "rb_diff": 5.0,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg338",
+   "no": 338,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "nature",
+   "title": "흐린 오후 억새밭 흙길 남성 뒷모습",
+   "desc": "흐린 날 겨울 억새밭 옆 조용한 흙길을 걸어가는 30대 남성의 뒷모습",
+   "tags": {
+    "mood": [
+     "편안한",
+     "따뜻한"
+    ],
+    "color": [
+     "웜톤"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "억새밭"
+    ],
+    "subject": [
+     "흐림",
+     "억새밭",
+     "흙길",
+     "산책",
+     "뒷모습"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_338.webp",
+   "file": "지과장_실사20_r14_06.png",
+   "driveId": "1dFIkKn08rfxkmkzCYMB5eUsxwrdVZuqn",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#E3E6EC",
+   "textColor": "dark",
+   "std": 7.7,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.5118,
+   "measured_top35_hex": "#E3E6EC",
+   "measured_top35_lum": 0.7903,
+   "textHex": "#111111",
+   "wcag_contrast": 15.11,
+   "measured_sat_p90": 0.449,
+   "measured_top35_std": 7.7,
+   "rb_diff": 19.6,
+   "color_temp": "warm",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg339",
+   "no": 339,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "nature",
+   "title": "물안개 낀 시골 작은 연못",
+   "desc": "흐린 오전 옅은 물안개가 피어오르는 조용한 시골 연못과 갈대 수변",
+   "tags": {
+    "mood": [
+     "차분한",
+     "서정적인",
+     "사색적인"
+    ],
+    "color": [
+     "뉴트럴"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "연못"
+    ],
+    "subject": [
+     "흐림",
+     "연못",
+     "물안개",
+     "갈대"
+    ],
+    "season": [
+     "가을"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_339.webp",
+   "file": "지과장_실사20_r14_07.png",
+   "driveId": "1cqDRSbddfkGLNlk7OiojAW150bib7HEp",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#D9DEE5",
+   "textColor": "dark",
+   "std": 11.2,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4383,
+   "measured_top35_hex": "#D9DEE5",
+   "measured_top35_lum": 0.7284,
+   "textHex": "#111111",
+   "wcag_contrast": 14.0,
+   "measured_sat_p90": 0.662,
+   "measured_top35_std": 11.2,
+   "rb_diff": 6.3,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg340",
+   "no": 340,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "people",
+   "title": "겨울 아침 메타세쿼이아 길 여성 뒷모습",
+   "desc": "맑은 겨울 아침 잎 진 메타세쿼이아 가로수가 늘어선 둑방길을 걷는 40대 여성의 뒷모습",
+   "tags": {
+    "mood": [
+     "차분한",
+     "서정적인"
+    ],
+    "color": [
+     "뉴트럴"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "강가"
+    ],
+    "subject": [
+     "겨울",
+     "아침",
+     "메타세쿼이아",
+     "둑방길",
+     "뒷모습"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_340.webp",
+   "file": "지과장_실사20_r14_08.png",
+   "driveId": "1qJhn7VdqEJ5U9NgboxrTr4UN5jjDql28",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#A3C2DC",
+   "textColor": "dark",
+   "std": 15.2,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4313,
+   "measured_top35_hex": "#A3C2DC",
+   "measured_top35_lum": 0.5234,
+   "textHex": "#111111",
+   "wcag_contrast": 10.31,
+   "measured_sat_p90": 0.538,
+   "measured_top35_std": 15.2,
+   "rb_diff": 2.0,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg341",
+   "no": 341,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "season",
+   "title": "맑은 오전 서리 앉은 겨울 밭고랑",
+   "desc": "맑은 아침 햇볕을 받는 하얀 서리가 앉은 겨울 밭고랑과 트인 파란 하늘",
+   "tags": {
+    "mood": [
+     "차분한",
+     "서정적인"
+    ],
+    "color": [
+     "쿨톤"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "하늘"
+    ],
+    "subject": [
+     "아침",
+     "겨울",
+     "서리",
+     "밭고랑"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_341.webp",
+   "file": "지과장_실사20_r14_09.png",
+   "driveId": "1_3pedVtRCRcUlahaegLiuInfKBsTlEtN",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#90B7D5",
+   "textColor": "dark",
+   "std": 17.1,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4252,
+   "measured_top35_hex": "#90B7D5",
+   "measured_top35_lum": 0.4503,
+   "textHex": "#111111",
+   "wcag_contrast": 9.0,
+   "measured_sat_p90": 0.426,
+   "measured_top35_std": 17.1,
+   "rb_diff": -27.4,
+   "color_temp": "cool",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg342",
+   "no": 342,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "still",
+   "title": "맑은 아침 하얀 담장 위 빈 주전자",
+   "desc": "맑은 오전 파란 하늘을 배경으로 하얀 시멘트 담장 위에 놓인 낡은 알루미늄 주전자",
+   "tags": {
+    "mood": [
+     "차분한",
+     "서정적인"
+    ],
+    "color": [
+     "쿨톤"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "하늘"
+    ],
+    "subject": [
+     "아침",
+     "주전자",
+     "담장",
+     "시골",
+     "일상"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_342.webp",
+   "file": "지과장_실사20_r14_10.png",
+   "driveId": "1o1lRjRzngGAd5BruWccjuBjPRBV_-Lw0",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#4993C8",
+   "textColor": "dark",
+   "std": 13.6,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4292,
+   "measured_top35_hex": "#4993C8",
+   "measured_top35_lum": 0.2691,
+   "textHex": "#111111",
+   "wcag_contrast": 5.74,
+   "measured_sat_p90": 0.714,
+   "measured_top35_std": 13.6,
+   "rb_diff": -54.3,
+   "color_temp": "cool",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg343",
+   "no": 343,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "still",
+   "title": "밤 낮은 담장 앞 빈 양동이",
+   "desc": "짙은 밤하늘 아래 젖은 모래와 어두운 돌담 옆에 놓인 낡은 빈 철제 양동이",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "뉴트럴"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "돌담",
+     "하늘"
+    ],
+    "subject": [
+     "양동이",
+     "담장",
+     "일상"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_343.webp",
+   "file": "지과장_실사20_r14_11.png",
+   "driveId": "1R4tGzUr6l9XFgLJuzRDsNHxA4OWyVo6Y",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#1C212C",
+   "textColor": "light",
+   "std": 6.1,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "2_dark_interior",
+   "measured_full_lum": 0.0254,
+   "measured_top35_hex": "#1C212C",
+   "measured_top35_lum": 0.0157,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 15.99,
+   "measured_sat_p90": 0.5,
+   "measured_top35_std": 6.1,
+   "rb_diff": 2.8,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg344",
+   "no": 344,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "season",
+   "title": "밤안개 어촌 부두 남성 실루엣",
+   "desc": "밤안개 자욱한 텅 빈 어촌 부두 끝에서 바다를 바라보는 60대 남성 뒷모습 실루엣",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한",
+     "사색적인"
+    ],
+    "color": [
+     "쿨톤"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "바다",
+     "부두"
+    ],
+    "subject": [
+     "안개",
+     "부두",
+     "실루엣",
+     "뒷모습"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_344.webp",
+   "file": "지과장_실사20_r14_12.png",
+   "driveId": "17l2eRokOM4zJrhYAhIvg69n8QgCICHR5",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#1E2B39",
+   "textColor": "light",
+   "std": 13.0,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.0459,
+   "measured_top35_hex": "#1E2B39",
+   "measured_top35_lum": 0.0252,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 13.97,
+   "measured_sat_p90": 0.53,
+   "measured_top35_std": 13.0,
+   "rb_diff": -20.7,
+   "color_temp": "cool",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg345",
+   "no": 345,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "season",
+   "title": "밤 습지 갈대밭 실루엣",
+   "desc": "먹빛 밤하늘 아래 얼어붙은 겨울 습지와 어두운 갈대밭 실루엣",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "뉴트럴"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "갈대밭",
+     "하늘"
+    ],
+    "subject": [
+     "습지",
+     "갈대",
+     "겨울",
+     "실루엣"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_345.webp",
+   "file": "지과장_실사20_r14_13.png",
+   "driveId": "1hHhF3Pp4FvIrqLt987eEbKj1tvZdtj6v",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#101518",
+   "textColor": "light",
+   "std": 5.0,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.0133,
+   "measured_top35_hex": "#101518",
+   "measured_top35_lum": 0.0074,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 18.28,
+   "measured_sat_p90": 0.412,
+   "measured_top35_std": 5.0,
+   "rb_diff": -5.0,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg346",
+   "no": 346,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "nature",
+   "title": "밤 강변 산책로 여성 실루엣",
+   "desc": "심야 조용한 강변 산책로 난간 앞에 서서 어두운 물결을 바라보는 30대 여성 실루엣",
+   "tags": {
+    "mood": [
+     "고요한",
+     "쓸쓸한"
+    ],
+    "color": [
+     "뉴트럴"
+    ],
+    "time": [
+     "밤"
+    ],
+    "place": [
+     "강가",
+     "오솔길"
+    ],
+    "subject": [
+     "강변",
+     "산책로",
+     "실루엣"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "저조도"
+    ]
+   },
+   "img": "img/bg_346.webp",
+   "file": "지과장_실사20_r14_14.png",
+   "driveId": "1Y5uOum0dGTUDxY9MGI1SaWQeUkMI0Oua",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#0F1319",
+   "textColor": "light",
+   "std": 7.9,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "1_dusk_silhouette",
+   "measured_full_lum": 0.0238,
+   "measured_top35_hex": "#0F1319",
+   "measured_top35_lum": 0.0069,
+   "textHex": "#FFFFFF",
+   "wcag_contrast": 18.44,
+   "measured_sat_p90": 0.517,
+   "measured_top35_std": 7.9,
+   "rb_diff": -3.0,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "dark_lowkey"
+  },
+  {
+   "id": "bg347",
+   "no": 347,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "still",
+   "title": "흐린 오후 마루 위 무쇠 솥뚜껑",
+   "desc": "흐린 오후 낡은 회벽 앞 나무 마루에 기대어 놓인 검은 무쇠 솥뚜껑",
+   "tags": {
+    "mood": [
+     "차분한",
+     "서정적인"
+    ],
+    "color": [
+     "저채도",
+     "웜톤"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "야외"
+    ],
+    "subject": [
+     "흐림",
+     "솥뚜껑",
+     "마루",
+     "회벽",
+     "일상"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_347.webp",
+   "file": "지과장_실사20_r14_15.png",
+   "driveId": "1_v7OLTzDXGAU9hZi_fr13z2pv16SrlXI",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#98978F",
+   "textColor": "dark",
+   "std": 11.9,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.2854,
+   "measured_top35_hex": "#98978F",
+   "measured_top35_lum": 0.3096,
+   "textHex": "#111111",
+   "wcag_contrast": 6.47,
+   "measured_sat_p90": 0.222,
+   "measured_top35_std": 11.9,
+   "rb_diff": 10.3,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg348",
+   "no": 348,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "nature",
+   "title": "흐린 날 자작나무 길 여성 뒷모습",
+   "desc": "흐린 겨울날 잎 진 자작나무 숲 사이 흙길을 걷는 20대 여성의 뒷모습",
+   "tags": {
+    "mood": [
+     "차분한",
+     "서정적인"
+    ],
+    "color": [
+     "웜톤"
+    ],
+    "time": [
+     "흐린날"
+    ],
+    "place": [
+     "숲",
+     "오솔길"
+    ],
+    "subject": [
+     "흐림",
+     "자작나무",
+     "오솔길",
+     "겨울",
+     "뒷모습"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_348.webp",
+   "file": "지과장_실사20_r14_16.png",
+   "driveId": "1FLOR_tIGHEErPbtntslxzPRPC4CGQYQ2",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#D7D9DE",
+   "textColor": "dark",
+   "std": 26.7,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4067,
+   "measured_top35_hex": "#D7D9DE",
+   "measured_top35_lum": 0.71,
+   "textHex": "#111111",
+   "wcag_contrast": 13.67,
+   "measured_sat_p90": 0.39,
+   "measured_top35_std": 26.7,
+   "rb_diff": 11.5,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg349",
+   "no": 349,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "season",
+   "title": "흐린 오후 젖은 해변 모래톱",
+   "desc": "흐린 날 잔잔한 해무와 젖은 모래톱이 맞닿은 고요한 겨울 바다",
+   "tags": {
+    "mood": [
+     "차분한",
+     "서정적인"
+    ],
+    "color": [
+     "저채도",
+     "뉴트럴"
+    ],
+    "time": [
+     "오후"
+    ],
+    "place": [
+     "바다",
+     "해변"
+    ],
+    "subject": [
+     "흐림",
+     "모래톱",
+     "해무",
+     "바다"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_349.webp",
+   "file": "지과장_실사20_r14_17.png",
+   "driveId": "1ym3Gjg9wSwIq3DmFkl9UPsiBA-FoZZa5",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#D8DCE5",
+   "textColor": "dark",
+   "std": 10.3,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4949,
+   "measured_top35_hex": "#D8DCE5",
+   "measured_top35_lum": 0.7183,
+   "textHex": "#111111",
+   "wcag_contrast": 13.82,
+   "measured_sat_p90": 0.108,
+   "measured_top35_std": 10.3,
+   "rb_diff": -5.1,
+   "color_temp": "neutral_bw",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg350",
+   "no": 350,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "nature",
+   "title": "겨울 아침 시골 논길 남성 뒷모습",
+   "desc": "맑은 겨울 아침 햇살이 드는 황금빛 마른 논 사이 흙길을 걷는 40대 남성의 뒷모습",
+   "tags": {
+    "mood": [
+     "차분한",
+     "서정적인"
+    ],
+    "color": [
+     "웜톤"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "들판",
+     "논길"
+    ],
+    "subject": [
+     "겨울",
+     "아침",
+     "논길",
+     "들판",
+     "뒷모습"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광"
+    ]
+   },
+   "img": "img/bg_350.webp",
+   "file": "지과장_실사20_r14_18.png",
+   "driveId": "1lPS2PbA7ZStHwbIIcrA01N_COTH9qwU8",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#A1C6E2",
+   "textColor": "dark",
+   "std": 17.2,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": true,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.4518,
+   "measured_top35_hex": "#A1C6E2",
+   "measured_top35_lum": 0.5401,
+   "textHex": "#111111",
+   "wcag_contrast": 10.61,
+   "measured_sat_p90": 0.545,
+   "measured_top35_std": 17.2,
+   "rb_diff": 11.8,
+   "color_temp": "warm",
+   "tone_bucket": "midtone"
+  },
+  {
+   "id": "bg351",
+   "no": 351,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "season",
+   "title": "맑은 오전 옅은 눈 덮인 산 능선",
+   "desc": "맑은 아침 하늘 아래 하얀 눈이 얇게 내려앉은 낮고 부드러운 산 능선",
+   "tags": {
+    "mood": [
+     "편안한",
+     "따뜻한"
+    ],
+    "color": [
+     "쿨톤"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "산",
+     "능선",
+     "하늘"
+    ],
+    "subject": [
+     "아침",
+     "겨울",
+     "능선"
+    ],
+    "season": [
+     "겨울"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_351.webp",
+   "file": "지과장_실사20_r14_19.png",
+   "driveId": "14xMK5JIz8Ht-dfki9TtcOZhVJIwV1Rmv",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#8AAFCA",
+   "textColor": "dark",
+   "std": 13.6,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "3_nature_journey",
+   "measured_full_lum": 0.5054,
+   "measured_top35_hex": "#8AAFCA",
+   "measured_top35_lum": 0.4087,
+   "textHex": "#111111",
+   "wcag_contrast": 8.25,
+   "measured_sat_p90": 0.378,
+   "measured_top35_std": 13.6,
+   "rb_diff": -31.6,
+   "color_temp": "cool",
+   "tone_bucket": "bright_clean"
+  },
+  {
+   "id": "bg352",
+   "no": 352,
+   "ai": "지과장",
+   "round": "r14",
+   "batch": "ji_r14",
+   "group": "still",
+   "title": "맑은 아침 하얀 블록 담장 위 항아리",
+   "desc": "맑은 오전 푸른 하늘을 배경으로 하얀 블록 담장 위에 놓인 작은 질그릇 항아리",
+   "tags": {
+    "mood": [
+     "차분한",
+     "서정적인"
+    ],
+    "color": [
+     "쿨톤"
+    ],
+    "time": [
+     "아침"
+    ],
+    "place": [
+     "하늘"
+    ],
+    "subject": [
+     "아침",
+     "항아리",
+     "블록담장",
+     "시골",
+     "일상"
+    ],
+    "season": [
+     "사계절"
+    ],
+    "style": [
+     "35mm 필름",
+     "자연광",
+     "미니멀"
+    ]
+   },
+   "img": "img/bg_352.webp",
+   "file": "지과장_실사20_r14_20.png",
+   "driveId": "1VpxSuk3s7Y9KBmg3OSErf7OcPqjigd7-",
+   "prompt": "(원문 프롬프트 미제공 — 지과장 목록 문서에 제목·장면 설명만 있음)",
+   "topHex": "#68A2CA",
+   "textColor": "dark",
+   "std": 14.0,
+   "added": "2026-12-31",
+   "size": "1080×1620",
+   "is_photo": true,
+   "has_human_silhouette": false,
+   "story_pillar": "5_object_metaphor",
+   "measured_full_lum": 0.4856,
+   "measured_top35_hex": "#68A2CA",
+   "measured_top35_lum": 0.3343,
+   "textHex": "#111111",
+   "wcag_contrast": 6.91,
+   "measured_sat_p90": 0.545,
+   "measured_top35_std": 14.0,
+   "rb_diff": -38.8,
+   "color_temp": "cool",
+   "tone_bucket": "midtone"
   }
  ],
  "peopleRule": {

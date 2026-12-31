@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="글반장 배경 이미지">
 <meta name="robots" content="noindex, nofollow">
-<link rel="manifest" href="manifest.json?v=12">
+<link rel="manifest" href="manifest.json?v=13">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -790,7 +790,7 @@ body.ovon .shot .gline{display:block}
 <main class="wrap">
 
   <nav class="tabs" role="tablist" aria-label="화면 전환">
-    <button type="button" role="tab" data-tab="gallery" class="on" aria-selected="true">갤러리 <span class="tn" id="tabCount">332</span></button>
+    <button type="button" role="tab" data-tab="gallery" class="on" aria-selected="true">갤러리 <span class="tn" id="tabCount">352</span></button>
     <button type="button" role="tab" data-tab="algo" aria-selected="false">알고리즘 · 프롬프트</button>
     <button type="button" role="tab" data-tab="guide" aria-selected="false">프롬프트 비교 가이드</button>
   </nav>
@@ -875,7 +875,7 @@ body.ovon .shot .gline{display:block}
       <p class="note">갤러리·검색·태그 필터·누적 현황·선호 학습은 전부 <code>images.json</code> 하나에서 나옵니다. 원본 폴더: <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">20 AI 에이전트 &gt; 글반장_배경이미지</a></p>
     </details>
 
-    <p class="foot-note">글반장 배경 이미지 v12 (2026-12-30) · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (332장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
+    <p class="foot-note">글반장 배경 이미지 v13 (2026-12-31) · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (352장)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
   </section>
 
   <!-- ══════════ 알고리즘 · 프롬프트 탭 ══════════ -->
@@ -1212,7 +1212,7 @@ body.ovon .shot .gline{display:block}
       <div class="modal-head">
         <h3 id="mTitle"></h3>
         <div class="mhead-r">
-          <span id="mCount" class="mcount" aria-live="polite" aria-label="현재 위치">1 / 332</span>
+          <span id="mCount" class="mcount" aria-live="polite" aria-label="현재 위치">1 / 352</span>
           <button type="button" id="mClose" class="icon-btn" aria-label="닫기">✕</button>
         </div>
       </div>
@@ -1299,7 +1299,7 @@ body.ovon .shot .gline{display:block}
   </div>
 </div>
 
-<script src="dsync.js?v=12"></script>
+<script src="dsync.js?v=13"></script>
 <script>
 (function(){
 'use strict';
@@ -3819,7 +3819,7 @@ function buildBalancedRank(){
 function boot(){
   setTopH(); initFocusDone(); renderTeam(); renderNotes(); updateSync(); applyPrefs();
   try{ var t = localStorage.getItem(TABKEY); if(t === 'algo' || t === 'guide' || t === 'gallery') switchTab(t, true); }catch(e){}
-  fetch('images.json?v=12', { cache:'no-store' }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(data){
+  fetch('images.json?v=13', { cache:'no-store' }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(data){
     META = data;
     TAG_GROUPS = data.tagGroups || [];
     GROUP_LABEL = data.groupLabels || {};
