@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "api.searchad.naver.com",
-  "syncedAt": "2026-12-27T23:59:41+09:00",
-  "syncedAtKst": "2026-12-27 23:59 KST",
-  "stateDigest": "bc61550d78120f5a",
+  "syncedAt": "2027-01-01T08:04:42+09:00",
+  "syncedAtKst": "2027-01-01 08:04 KST",
+  "stateDigest": "af228e0a928caa90",
   "bizmoney": 10000,
   "budgetLock": false,
   "refundLock": false,
@@ -36,6 +36,36 @@
       "channelName": "뉴랑마켓",
       "channelUrl": "https://smartstore.naver.com/badgeters",
       "mediaSummary": "all"
+    },
+    {
+      "id": "grp-a001-01-000000078719471",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "name": "미니자석상장_최저가",
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "bidAmt": 70,
+      "useDailyBudget": true,
+      "dailyBudget": 500,
+      "budgetLock": false,
+      "userLock": false,
+      "channelName": "뉴랑마켓",
+      "channelUrl": "https://smartstore.naver.com/badgeters",
+      "mediaSummary": "all"
+    },
+    {
+      "id": "grp-a001-01-000000078719472",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "name": "핀버튼뱃지_최저가",
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "bidAmt": 70,
+      "useDailyBudget": true,
+      "dailyBudget": 500,
+      "budgetLock": false,
+      "userLock": false,
+      "channelName": "뉴랑마켓",
+      "channelUrl": "https://smartstore.naver.com/badgeters",
+      "mediaSummary": "all"
     }
   ],
   "keywords": [
@@ -44,6 +74,138 @@
       "adgroupId": "grp-a001-01-000000078420232",
       "campaignId": "cmp-a001-01-000000011520643",
       "keyword": "뉴랑마켓",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    },
+    {
+      "id": "nkw-a001-01-000009049641455",
+      "adgroupId": "grp-a001-01-000000078719471",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "미니상장",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    },
+    {
+      "id": "nkw-a001-01-000009049641456",
+      "adgroupId": "grp-a001-01-000000078719471",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "졸업상장",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    },
+    {
+      "id": "nkw-a001-01-000009049641457",
+      "adgroupId": "grp-a001-01-000000078719471",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "어린이상장",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    },
+    {
+      "id": "nkw-a001-01-000009049641458",
+      "adgroupId": "grp-a001-01-000000078719471",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "감사장제작",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    },
+    {
+      "id": "nkw-a001-01-000009049641459",
+      "adgroupId": "grp-a001-01-000000078719471",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "미니자석상장",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    },
+    {
+      "id": "nkw-a001-01-000009049641462",
+      "adgroupId": "grp-a001-01-000000078719472",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "핀버튼제작",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    },
+    {
+      "id": "nkw-a001-01-000009049641463",
+      "adgroupId": "grp-a001-01-000000078719472",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "뱃지소량제작",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    },
+    {
+      "id": "nkw-a001-01-000009049641464",
+      "adgroupId": "grp-a001-01-000000078719472",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "소량뱃지제작",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    },
+    {
+      "id": "nkw-a001-01-000009049641465",
+      "adgroupId": "grp-a001-01-000000078719472",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "단체뱃지",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    },
+    {
+      "id": "nkw-a001-01-000009049641466",
+      "adgroupId": "grp-a001-01-000000078719472",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "커스텀뱃지",
+      "bidAmt": 70,
+      "useGroupBidAmt": true,
+      "status": "ELIGIBLE",
+      "statusReason": "ELIGIBLE",
+      "inspectStatus": "APPROVED",
+      "qiGrade": 4
+    },
+    {
+      "id": "nkw-a001-01-000009049641467",
+      "adgroupId": "grp-a001-01-000000078719472",
+      "campaignId": "cmp-a001-01-000000011520643",
+      "keyword": "뱃지제작",
       "bidAmt": 70,
       "useGroupBidAmt": true,
       "status": "ELIGIBLE",
@@ -63,6 +225,28 @@
       "inspectStatus": "APPROVED",
       "status": "ELIGIBLE",
       "enable": true
+    },
+    {
+      "id": "nad-a001-01-000000647884767",
+      "adgroupId": "grp-a001-01-000000078719471",
+      "headline": "미니 자석상장 주문제작",
+      "description": "신용카드 사이즈 54x78mm. 1~99개 4,000원, 무료 시안 후 제작",
+      "url": "https://smartstore.naver.com/badgeters",
+      "type": "TEXT_45",
+      "inspectStatus": "APPROVED",
+      "status": "ELIGIBLE",
+      "enable": true
+    },
+    {
+      "id": "nad-a001-01-000000647884845",
+      "adgroupId": "grp-a001-01-000000078719472",
+      "headline": "핀버튼 뱃지 1개부터 제작",
+      "description": "1~99개 1,000원, 5천개+ 400원. 44/58mm 자석 변경, 무료 시안",
+      "url": "https://smartstore.naver.com/badgeters",
+      "type": "TEXT_45",
+      "inspectStatus": "APPROVED",
+      "status": "ELIGIBLE",
+      "enable": true
     }
   ],
   "excludedKeywords": [
@@ -74,6 +258,131 @@
     {
       "adgroupId": "grp-a001-01-000000078420232",
       "keyword": "노란마켓",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "무료",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "양식",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "도안",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "만들기",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "DIY",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "재료",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "부자재",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "기계",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "중고",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "알리",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "테무",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "A4",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719471",
+      "keyword": "케이스",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "무료",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "도안",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "만들기",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "DIY",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "재료",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "부자재",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "기계",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "프레스",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "중고",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "알리",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "테무",
+      "type": "KEYWORD_PLUS_RESTRICT"
+    },
+    {
+      "adgroupId": "grp-a001-01-000000078719472",
+      "keyword": "도매",
       "type": "KEYWORD_PLUS_RESTRICT"
     }
   ],
@@ -88,56 +397,26 @@
     }
   ],
   "stats7d": {
-    "impCnt": 0,
+    "impCnt": 53,
     "clkCnt": 0,
     "salesAmt": 0,
     "ctr": 0.0,
     "cpc": 0,
-    "hasData": false,
-    "since": "2026-12-21",
-    "until": "2026-12-27"
+    "hasData": true,
+    "since": "2026-12-26",
+    "until": "2027-01-01"
   },
   "stats30d": {
-    "impCnt": 0,
+    "impCnt": 53,
     "clkCnt": 0,
     "salesAmt": 0,
     "ctr": 0.0,
     "cpc": 0,
-    "hasData": false,
-    "since": "2026-11-28",
-    "until": "2026-12-27"
+    "hasData": true,
+    "since": "2026-12-03",
+    "until": "2027-01-01"
   },
   "daily": [
-    {
-      "date": "2026-11-28",
-      "impCnt": 0,
-      "clkCnt": 0,
-      "salesAmt": 0
-    },
-    {
-      "date": "2026-11-29",
-      "impCnt": 0,
-      "clkCnt": 0,
-      "salesAmt": 0
-    },
-    {
-      "date": "2026-11-30",
-      "impCnt": 0,
-      "clkCnt": 0,
-      "salesAmt": 0
-    },
-    {
-      "date": "2026-12-01",
-      "impCnt": 0,
-      "clkCnt": 0,
-      "salesAmt": 0
-    },
-    {
-      "date": "2026-12-02",
-      "impCnt": 0,
-      "clkCnt": 0,
-      "salesAmt": 0
-    },
     {
       "date": "2026-12-03",
       "impCnt": 0,
@@ -285,6 +564,36 @@
     {
       "date": "2026-12-27",
       "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-28",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-29",
+      "impCnt": 0,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-30",
+      "impCnt": 8,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2026-12-31",
+      "impCnt": 40,
+      "clkCnt": 0,
+      "salesAmt": 0
+    },
+    {
+      "date": "2027-01-01",
+      "impCnt": 5,
       "clkCnt": 0,
       "salesAmt": 0
     }
