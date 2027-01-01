@@ -46,7 +46,7 @@ button{font:inherit;cursor:pointer}
 .brand .mark{width:30px;height:30px;border-radius:8px;background:#1C3BB5;display:grid;place-items:center;color:#fff;font-size:9.5px;line-height:1.05;text-align:center;font-weight:800;letter-spacing:.02em}
 .brand small{font-weight:500;color:var(--subtle);font-size:12.5px;margin-left:2px}
 .top-actions{display:flex;align-items:center;gap:8px}
-.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4;white-space:nowrap}
 .tbtn:hover{border-color:var(--brand);color:var(--brand)}
 
 /* hero */
@@ -205,6 +205,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 @media (max-width:720px){
   body{font-size:16px}
+  .brand small{display:none}
+  .brand{font-size:14.5px}
+  .tbtn{padding:6px 11px;font-size:12.5px}
+  .top-actions{gap:6px}
+  section{scroll-margin-top:56px}
   section{margin-top:60px}
   .sym{grid-template-columns:1fr}
   .ai-grid{grid-template-columns:1fr}
