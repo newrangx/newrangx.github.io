@@ -887,6 +887,7 @@
     'https://newrangx.github.io/badge-insight-web/': ['newrangx/badge-insight-web', ''],
     'https://newrangx.github.io/blog-preview/': ['newrangx/newrangx.github.io', 'blog-preview'],
     'https://newrangx.github.io/blog-preview/topics5-20261231/': ['newrangx/newrangx.github.io', 'blog-preview/topics5-20261231'],
+    'https://newrangx.github.io/blog-preview/new6-longblack-20270101.html': ['newrangx/newrangx.github.io', 'blog-preview/new6-longblack-20270101.html'],
     'https://newrangx.github.io/photoshop-lab/': ['newrangx/newrangx.github.io', 'photoshop-lab'],
     'https://newrangx.github.io/illustrator-lab/': ['newrangx/newrangx.github.io', 'illustrator-lab'],
     'https://newrangx.github.io/procreate-lab/': ['newrangx/newrangx.github.io', 'procreate-lab'],
@@ -935,6 +936,7 @@
     'https://newrangx.github.io/badge-insight-web/': '2026-12-25T22:24:49+09:00',
     'https://newrangx.github.io/blog-preview/': '2026-12-29T22:21:00+09:00',
     'https://newrangx.github.io/blog-preview/topics5-20261231/': '2026-12-31T16:55:10+09:00',
+    'https://newrangx.github.io/blog-preview/new6-longblack-20270101.html': '2027-01-01T15:40:00+09:00',
     'https://newrangx.github.io/ad-dashboard/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/circle-badge-lab/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/link-bio/': '2026-12-24T02:34:29+09:00',
@@ -1548,6 +1550,8 @@
       { label: '따라 만들기 캐러셀 8장', sub: 'math4/carousel', url: 'https://newrangx.github.io/math4/carousel.html', name: '수학 놀이터 따라 만들기 캐러셀' }
     ],
     bloggroup: [
+      { label: '롱블랙판 신규 6주제 (문체 재작성)', sub: 'blog-preview/new6-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/new6-longblack-20270101.html', name: '신규 6주제 롱블랙 버전 — 핀버튼·상장/스티커·스탬프 투어·간판/POP·포춘쿠키·새해 연하장을 롱블랙 문체 지문에 맞춰 다시 쓴 압축 에디터 톤 (원본 링크·이미지 그대로)' },
+      { label: '롱블랙판 달력의 역사 (문체 재작성)', sub: 'blog-preview/calendar-history-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/calendar-history-longblack-20270101.html', name: '달력의 역사 롱블랙 버전 — 뼈·스톤헨지부터 스마트폰 캘린더까지, 롱블랙 문체로 다시 쓴 압축판 (이미지 29장·표·연표 그대로)' },
       { label: '신규 6주제 미리보기 (교차 검증)', sub: 'blog-preview/topics5-20261231', url: 'https://newrangx.github.io/blog-preview/topics5-20261231/', name: '신규 6주제 미리보기 (교차 검증) — 핀버튼·상장/스티커·스탬프 투어·간판/POP·포춘쿠키·새해 연하장 (이미지 74장)' },
       { label: '달력의 역사 v2 (이미지 29장 · 교차 검증)', sub: 'blog-preview/calendar-history-20261231.html', url: 'https://newrangx.github.io/blog-preview/calendar-history-20261231.html', name: '달력의 역사 v2 — 뼈·스톤헨지부터 스마트폰 캘린더까지 (AI 도판 6 + 사료·사진 23, 이미지 29장)' },
       { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' },
