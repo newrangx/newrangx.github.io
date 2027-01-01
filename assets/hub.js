@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v74 (01-01: AI티 · 문체 검사기(style-checker/) 추가 — PC 3열 비교(원문 | 내 일기 | 롱블랙) · 원클릭 대안 교체·되돌리기 · 운영·콘텐츠 섹션에 등록) */
+/* 메인 허브 · hub.js · v76 (01-01: 뉴랑 작업실을 본문 목록에서 빼고 하단 바로가기 버튼으로 이동 · 글반장 SNS 인기글 큐레이터 허브 목록에서 삭제) */
 (() => {
   'use strict';
 
@@ -22,7 +22,11 @@
     /* 12월 말 세무 체크리스트 — 뉴랑마켓 인사이트 카드 안 바로가기로 통합, 사이트·URL은 그대로 유지 (2026-12-28) */
     'https://newrangx.github.io/tax-checklist-2026/',
     /* 취업 에이전트 — 더 이상 업데이트하지 않고 허브에서 숨김. 사이트·URL·파일은 그대로 유지 (2026-12-28) */
-    'https://newrangx.github.io/job-agent-dashboard/'
+    'https://newrangx.github.io/job-agent-dashboard/',
+    /* 글반장 SNS 인기글 큐레이터 — 허브 목록에서 삭제. 사이트·URL·원본 파일은 그대로 유지 (2027-01-01) */
+    'https://newrangx.github.io/quote-curation-board/',
+    /* 뉴랑 작업실 — 본문 목록에서 빼고 하단 바로가기 버튼(문장 수집 옆)으로 옮김. 사이트·URL·원본 파일은 그대로 (2027-01-01) */
+    'https://newrangx.github.io/note/'
   ];
   /* 이름이 바뀐 사이트 — 저장본의 옛 이름만 새 이름으로 바꾼다(사용자가 직접 고친 이름은 둔다). */
   const RENAMED = [
@@ -32,7 +36,6 @@
     { url: 'https://newrangx.github.io/newr-redesign/', from: '뉴랑 디자인 홈페이지 3안', to: '뉴랑 디자인 홈페이지' },
     { url: 'https://newrangx.github.io/english-adult/', from: '뉴랑 전화영어', to: '한성 전화영어' },
     { url: 'https://newrangx.github.io/bookmark-dashboard/', from: '북마크 보드', to: '북마크' },
-    { url: 'https://newrangx.github.io/quote-curation-board/', from: '글반장 문장 큐레이터', to: '글반장 SNS 인기글 큐레이터' },
     { url: 'https://newrangx.github.io/banjang-bg-lab/', from: '글반장 배경 랩', to: '글반장 배경 이미지' },
     { url: 'https://newrangx.github.io/circle-badge-lab/', from: '원형 배지 랩', to: '핀 배지 스튜디오' },
     { url: 'https://newrangx.github.io/prompt-reverse-studio/', from: '프롬프트 리버스 스튜디오', to: '프롬프트 분석' },
@@ -67,12 +70,6 @@
     { url: 'https://newrangx.github.io/newr-redesign/',
       from: '탈-AI 리디자인 — Editorial · Swiss · Quiet Luxury 비교',
       to: '에버노트형 개편 — Unsplash 배경·크몽 리뷰 189건·전문 에이전시 톤' },
-    { url: 'https://newrangx.github.io/quote-curation-board/',
-      from: 'SNS·책·명언 새 문장 탐색·스킵·데이터 추출',
-      to: '새 문장 8세트 119건 · 스킵·담기 · 폰·PC 동기화 · 내보내기' },
-    { url: 'https://newrangx.github.io/quote-curation-board/',
-      from: '새 문장 8세트 119건 · 스킵·담기 · 폰·PC 동기화 · 내보내기',
-      to: 'SNS 좋아요·공유 많은 글 21건 · 채택·보류·제외 · 문구 다듬기 · 직접 추가 · 폰·PC 동기화' },
     { url: 'https://newrangx.github.io/math4/',
       from: '3·4·5학년 수학 놀이 · 개념 실험실 5곳·게이미피케이션',
       to: '3·4·5학년 수학 놀이 · 개념 실험실 5곳 · 폰·태블릿 풀이 동기화' },
@@ -234,7 +231,11 @@
     /* v72 저장본(주소가 이미 topics5로 옮겨진 뒤) — 정리 체크리스트 15건이 붙은 6곳 설명으로 바꾼다 */
     { url: 'https://newrangx.github.io/blog-preview/topics5-20261231/',
       from: '신규 6주제(74장) · 달력의 역사 v2(29장) · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2',
-      to: '신규 6주제(74장) · 달력의 역사 v2 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건' }
+      to: '신규 6주제(74장) · 달력의 역사 v2 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건' },
+    /* SNS 캐러셀 · 릴스 — 글반장 SNS 인기글 큐레이터를 허브에서 삭제해 설명에서 뺀다 (2027-01-01) */
+    { url: 'https://newrangx.github.io/gb-sns-preview/',
+      from: 'POP 글씨 기원 캐러셀 8장(3인) · 글반장 SNS 카드뉴스(A·B안·3인) · 글반장 SNS 인기글 큐레이터',
+      to: 'POP 글씨 기원 캐러셀 8장(3인) · 글반장 SNS 카드뉴스(A·B안·3인)' }
   ];
 
   const DEFAULT_SITES = [
@@ -305,7 +306,7 @@
       id: 'snsgroup',
       name: 'SNS 캐러셀 · 릴스',
       url: 'https://newrangx.github.io/gb-sns-preview/',
-      desc: 'POP 글씨 기원 캐러셀 8장(3인) · 글반장 SNS 카드뉴스(A·B안·3인) · 글반장 SNS 인기글 큐레이터',
+      desc: 'POP 글씨 기원 캐러셀 8장(3인) · 글반장 SNS 카드뉴스(A·B안·3인)',
       locked: false
     },
     {
@@ -348,13 +349,6 @@
       name: 'AI티 · 문체 검사기',
       url: 'https://newrangx.github.io/style-checker/',
       desc: 'PC 3열 비교(원문 | 내 일기 | 롱블랙) · 원클릭 대안 교체·되돌리기 · AI 상투어·어미 반복·맞춤법 사전 · 점수 게이지',
-      locked: false
-    },
-    {
-      id: 'note',
-      name: '뉴랑 작업실',
-      url: 'https://newrangx.github.io/note/',
-      desc: '디자인 · 제작 노트 · 기록 (10편) · Pages CMS',
       locked: false
     },
     {
@@ -464,7 +458,7 @@
       ids: ['ops', 'morningbrief', 'routine', 'aicollab', 'hanwha'] },
     { id: 'ops', title: '운영 · 콘텐츠', sub: '인사이트 · 홈페이지 · 블로그 · SNS · 광고', open: true,
       icon: '<path d="M12 3.5 4 8l8 4.5L20 8z"/><path d="m4 12.5 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/>',
-      ids: ['marketinsight', 'homes', 'bloggroup', 'stylechecker', 'note', 'snsgroup', 'linkbio', 'addash'] },
+      ids: ['marketinsight', 'homes', 'bloggroup', 'stylechecker', 'snsgroup', 'linkbio', 'addash'] },
     { id: 'studio', title: '제작 스튜디오', sub: '배지 · 상장 · 굿즈 · 시안', open: false,
       icon: '<path d="M12 3.5 4.5 8v8l7.5 4.5 7.5-4.5V8z"/><path d="M12 12v8.5"/><path d="m4.5 8 7.5 4 7.5-4"/>',
       ids: ['promptreverse', 'minicert', 'badgeinsight', 'popstudio', 'badgelab', 'koreatourbadges', 'mountaingoods', 'schoolemblems', 'vintagecalendar', 'completioncerts', 'banjangbglab', 'illustratorsgallery', 'badge72review', 'banjangbpreview'] },
@@ -530,8 +524,9 @@
       origName: x.origName ? String(x.origName) : ''
     }));
 
-    // 허브에서 내린 사이트는 저장본에서도 걸러낸다.
+    // 허브에서 내린 사이트는 저장본에서도 걸러낸다. '삭제한 사이트' 목록(removed)에서도 지운다.
     s.sites = s.sites.filter((x) => !RETIRED.includes(x.url));
+    s.removed = s.removed.filter((url) => !RETIRED.includes(url));
     RENAMED.forEach((r) => {
       s.sites.forEach((x) => { if (x.url === r.url && x.name === r.from) x.name = r.to; });
     });
@@ -652,6 +647,7 @@
 
   /* 카드가 아닌 작은 바로가기 — 카드와 똑같이 클릭 수를 센다. */
   const EXTRA_LINKS = [
+    { url: 'https://newrangx.github.io/note/', name: '뉴랑 작업실', tag: '바로가기' },
     { url: 'https://newrangx.github.io/banjang/', name: '글반장 문장 수집', tag: '바로가기' },
     { url: 'https://newrangx.github.io/banjang/admin.html', name: '글반장 관리자', tag: '바로가기' },
     { url: 'https://newrangx.github.io/banjang/about.html', name: '글반장 소개', tag: '바로가기' },
@@ -811,7 +807,6 @@
     routine: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3.5V6M16 3.5V6M3.5 9.5h17"/><path d="m9 14 2 2 4-4"/>',
     newr: '<path d="M12 3.5 4.5 8v8l7.5 4.5 7.5-4.5V8z"/><path d="M12 12v8.5"/><path d="m4.5 8 7.5 4 7.5-4"/>',
     drivehub: '<path d="M6.5 18.5h11a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.7-1.2A3.5 3.5 0 0 0 6.5 18.5Z"/>',
-    quotecurator: '<path d="M4.5 6.5h15"/><path d="M4.5 11h9"/><path d="M4.5 15.5h6"/><path d="m16.5 18 4-4"/>',
     hanwha: '<path d="M12 3.5 4.5 7v4.5c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V7z"/><path d="m9 11.8 2.2 2.2 4.1-4.2"/>',
     newrredesign: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M9.5 9.5v10"/>'
     ,math4: '<path d="M12 3.6 14.5 9l5.9.8-4.3 4.1 1 5.9L12 17l-5.1 2.8 1-5.9L3.6 9.8 9.5 9z"/>'
@@ -844,7 +839,6 @@
     ,illustratorsgallery: '<path d="M15.5 4.5l4 4-8.2 8.2-4-4z"/><path d="M7.3 12.7 4.5 19.5l6.8-2.8"/><path d="m13.5 6.5 4 4"/>'
     ,vintagecalendar: '<rect x="3.5" y="5.5" width="17" height="14.5" rx="2.5"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/><path d="M8.5 14h2M13.5 14h2M8.5 17h2"/>'
     ,badge72review: '<rect x="4" y="3.5" width="16" height="17" rx="2.2"/><path d="M8 8.5h8M8 12h8M8 15.5h4.5"/><path d="m14.8 16.6 1.6 1.6 2.7-2.9"/>'
-    ,note: '<rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8 4v16"/><path d="M11 8.5h5M11 12h5M11 15.5h3.2"/>'
     ,stylechecker: '<rect x="3.5" y="4.5" width="5" height="15" rx="1.4"/><rect x="9.5" y="4.5" width="5" height="15" rx="1.4"/><rect x="15.5" y="4.5" width="5" height="15" rx="1.4"/><path d="m5 14.2 1.5 1.5 2.4-2.8"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
@@ -852,12 +846,12 @@
   const ICON_TONE = {
     ops: 'sand', marketinsight: 'sage', jobagent: 'mist', hanwha: 'sage', aicollab: 'lilac',
     bookmark: 'rose', gbhome: 'sage', homes: 'sand', routine: 'mist',
-    newr: 'sand', drivehub: 'sky', quotecurator: 'lilac',
+    newr: 'sand', drivehub: 'sky',
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
     minicert: 'sage', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
     illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber', taxcheck: 'sand', popstudio: 'amber', gbsnspreview: 'lilac', koreatourbadges: 'rose', bloggroup: 'mist', snsgroup: 'rose',
-    schoolemblems: 'sage', illustratorsgallery: 'lilac', vintagecalendar: 'amber', badge72review: 'amber', note: 'sage', stylechecker: 'sky'
+    schoolemblems: 'sage', illustratorsgallery: 'lilac', vintagecalendar: 'amber', badge72review: 'amber', stylechecker: 'sky'
   };
   function rowIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -879,7 +873,6 @@
     'https://newrangx.github.io/geulbanjang-home/': ['newrangx/geulbanjang-home', ''],
     'https://newrangx.github.io/banjang/routine/': ['newrangx/banjang', ''],
     'https://newrangx.github.io/projects/drive-hub/': ['newrangx/newrangx.github.io', 'projects/drive-hub'],
-    'https://newrangx.github.io/quote-curation-board/': ['newrangx/quote-curation-board', ''],
     'https://newrangx.github.io/newr-redesign/': ['newrangx/newrangx.github.io', 'newr-redesign'],
     'https://newrangx.github.io/math4/': ['newrangx/newrangx.github.io', 'math4'],
     'https://newrangx.github.io/prompt-reverse-studio/': ['newrangx/newrangx.github.io', 'prompt-reverse-studio'],
@@ -909,7 +902,6 @@
     'https://newrangx.github.io/illustrators-gallery/': ['newrangx/illustrators-gallery', ''],
     'https://newrangx.github.io/vintage-calendar-board/': ['newrangx/vintage-calendar-board', ''],
     'https://newrangx.github.io/badge-72-review/': ['newrangx/newrangx.github.io', 'badge-72-review'],
-    'https://newrangx.github.io/note/': ['newrangx/note', ''],
     'https://newrangx.github.io/style-checker/': ['newrangx/newrangx.github.io', 'style-checker'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
@@ -928,7 +920,6 @@
     'https://newrangx.github.io/geulbanjang-home/': '2026-12-12T22:50:44+09:00',
     'https://newrangx.github.io/banjang/routine/': '2026-12-25T22:31:48+09:00',
     'https://newrangx.github.io/projects/drive-hub/': '2026-12-25T23:26:58+09:00',
-    'https://newrangx.github.io/quote-curation-board/': '2026-12-24T21:06:01+09:00',
     'https://newrangx.github.io/newr-redesign/': '2026-12-19T01:20:03+09:00',
     'https://newrangx.github.io/math4/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/prompt-reverse-studio/': '2026-12-25T22:24:55+09:00',
@@ -957,8 +948,7 @@
     'https://newrangx.github.io/school-emblems/': '2026-12-29T13:04:41+09:00',
     'https://newrangx.github.io/illustrators-gallery/': '2026-12-29T13:38:00+09:00',
     'https://newrangx.github.io/vintage-calendar-board/': '2026-12-29T13:13:52+09:00',
-    'https://newrangx.github.io/badge-72-review/': '2026-12-29T21:20:00+09:00',
-    'https://newrangx.github.io/note/': '2026-12-29T20:18:44+09:00'
+    'https://newrangx.github.io/badge-72-review/': '2026-12-29T21:20:00+09:00'
   };
   let statusMap = readStatus();
 
@@ -1562,8 +1552,7 @@
     snsgroup: [
       { label: 'POP 글씨 기원 · 캐러셀 8장 (3인)', sub: 'pop-origin#carousel', url: 'https://newrangx.github.io/pop-origin/#carousel', name: 'POP 글씨 기원 — SNS 캐러셀 8장' },
       { label: '캐러셀 안전 교체본 8장 (PD/CC + AI 연출)', sub: 'pop-origin/safe.html#carousel', url: 'https://newrangx.github.io/pop-origin/safe.html#carousel', name: 'POP 글씨 기원 — 캐러셀 안전 교체본 8장' },
-      { label: '글반장 SNS 카드뉴스 (A·B안 · 3인)', sub: 'gb-sns-preview', url: 'https://newrangx.github.io/gb-sns-preview/', name: '글반장 SNS 카드뉴스 (A·B안 · 3인)' },
-      { label: '글반장 SNS 인기글 큐레이터', sub: 'quote-curation-board', url: 'https://newrangx.github.io/quote-curation-board/', name: '글반장 SNS 인기글 큐레이터' }
+      { label: '글반장 SNS 카드뉴스 (A·B안 · 3인)', sub: 'gb-sns-preview', url: 'https://newrangx.github.io/gb-sns-preview/', name: '글반장 SNS 카드뉴스 (A·B안 · 3인)' }
     ]
   };
   const LINK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';

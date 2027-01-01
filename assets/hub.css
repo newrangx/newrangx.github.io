@@ -702,16 +702,17 @@ html[data-theme="dark"] .item-act.danger .ia-ico{background:rgba(255,122,133,.14
 .manage-trash-btn:hover{text-decoration:underline}
 .manage-trash-btn span{font-variant-numeric:tabular-nums}
 
-/* ---------- 작은 바로가기 (글반장) ---------- */
+/* ---------- 작은 바로가기 (뉴랑 작업실 · 글반장) ---------- */
 .quick{
   display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;
   margin:28px 0 -14px;
 }
 .q-label{font-size:12.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em;margin-right:2px}
+.q-sep{width:1px;height:16px;background:var(--line);margin:0 1px;flex:0 0 auto}
 .q-chip{
   display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;
   border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
-  font-size:13px;font-weight:700;letter-spacing:-.01em;
+  font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
   transition:background .15s ease,border-color .15s ease,color .15s ease,transform .12s ease;
 }
 .q-chip:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong)}
