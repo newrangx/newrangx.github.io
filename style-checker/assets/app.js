@@ -582,13 +582,16 @@
     renderHeader();
     renderHighlight();
     showHighlight();
+    // 추천 1순위 대안을 양쪽 열에 자동 적용 → 수정본 미리보기가 바로 보인다
+    applyAll('diary', true);
+    applyAll('longblack', true);
     renderColumn('diary');
     renderColumn('longblack');
     renderOutput();
     const n = state.issues.length;
     $('mtabDiaryN').textContent = n;
     $('mtabLongN').textContent = n;
-    toast(n ? `검사 완료 — 교정 항목 ${n}개 · 밑줄을 눌러 카드로 이동` : '검사 완료 — 잡힌 항목이 없습니다');
+    toast(n ? `검사 완료 — 교정 항목 ${n}개 · 추천 1순위 수정본을 양쪽 열에 바로 표시했습니다` : '검사 완료 — 잡힌 항목이 없습니다');
   }
 
   function showHighlight() {
@@ -664,6 +667,9 @@
     { key: 'ellipsis_sentence_share', label: '말줄임표 문장', pct: true }
   ];
 
+  const SCORE_FEATURES = {};
+  ((PROF.scoreModel || {}).features || []).forEach((f) => { SCORE_FEATURES[f.key] = f; });
+
   function colEls(col) {
     const d = col === 'diary';
     return {
@@ -671,7 +677,9 @@
       gauge: d ? 'diaryGauge' : 'longGauge', reasons: d ? 'diaryReasons' : 'longReasons',
       metrics: d ? 'diaryMetrics' : 'longMetrics', count: d ? 'diaryCount' : 'longCount',
       cards: d ? 'diaryCards' : 'longCards', undo: d ? 'diaryUndo' : 'longUndo',
-      applyAll: d ? 'diaryApplyAll' : 'longApplyAll'
+      applyAll: d ? 'diaryApplyAll' : 'longApplyAll', revert: d ? 'diaryRevert' : 'longRevert',
+      previewWrap: d ? 'diaryPreviewWrap' : 'longPreviewWrap', preview: d ? 'diaryPreview' : 'longPreview',
+      pvMeta: d ? 'diaryPvMeta' : 'longPvMeta', promptBtn: d ? 'diaryPromptBtn' : 'longPromptBtn'
     };
   }
 
@@ -689,9 +697,70 @@
     return out;
   }
 
+  function metricStatus(m, x, mu, dv) {
+    const sf = SCORE_FEATURES[m.key];
+    const floor = sf ? sf.sigma_floor : 0;
+    const sigma = Math.max((dv && dv[m.key] ? dv[m.key].std : 0), floor) || 1e-6;
+    const z = Math.abs(x - mu) / sigma;
+    if (z <= 0.5) return 'ok';
+    return x < mu ? 'under' : 'over';
+  }
+
+  function metricHTML(m, x, mu, status, styleLabel) {
+    const fmt = (v) => m.pct ? Math.round(v * 100) + '%' : v.toFixed(m.dec == null ? 0 : m.dec);
+    let diff;
+    if (m.pct) {
+      const d = Math.round((x - mu) * 100);
+      diff = (d > 0 ? '+' : d < 0 ? '-' : '') + Math.abs(d) + '%p';
+    } else {
+      const d = x - mu;
+      const dec = m.dec == null ? 0 : m.dec;
+      diff = (d > 0 ? '+' : d < 0 ? '-' : '') + Math.abs(d).toFixed(dec);
+    }
+    const stLabel = status === 'ok' ? '양호' : status === 'under' ? '부족' : '과다';
+    const full = Math.max(x, mu, m.pct ? 0.02 : 0.5) * 1.15;
+    const wFill = Math.max(0, Math.min(100, x / full * 100)).toFixed(1);
+    const wTick = Math.max(0, Math.min(100, mu / full * 100)).toFixed(1);
+    return `<div class="metric ${status}" data-key="${m.key}" title="${esc(m.label)} — 내 글 ${fmt(x)} · ${styleLabel} 목표 ${fmt(mu)} · 차이 ${diff} (${stLabel})">
+        <div class="m-top">
+          <span class="m-label">${esc(m.label)}</span>
+          <span class="m-vals"><span class="mv me">내 글 <b>${fmt(x)}</b></span><span class="mv sep">·</span><span class="mv tg">목표 <b>${fmt(mu)}</b></span><span class="mv sep">·</span><span class="mv df">차이 <b>${diff}</b> <em>(${stLabel})</em></span></span>
+        </div>
+        <div class="m-bar"><span class="m-fill" style="width:${wFill}%"></span><span class="m-tick" style="left:${wTick}%"></span></div>
+      </div>`;
+  }
+
+  function renderPreview(col, workA) {
+    const E = colEls(col);
+    const wrap = $(E.previewWrap), body = $(E.preview), meta = $(E.pvMeta);
+    if (!state.analyzed || !workA) { wrap.hidden = true; body.innerHTML = ''; meta.textContent = ''; return; }
+    wrap.hidden = false;
+    const edits = state.edits[col];
+    const applied = state.issues.filter((it) => edits.has(it.key)).sort((a, b) => a.start - b.start);
+    let html = '', cur = 0, nChg = 0;
+    for (const it of applied) {
+      if (it.start < cur) continue;
+      html += esc(state.source.slice(cur, it.start));
+      const rep = edits.get(it.key).text;
+      const orig = state.source.slice(it.start, it.end);
+      if (rep === '') html += `<del class="pv-del" title="삭제: ${esc(orig)}">${esc(orig)}</del>`;
+      else html += `<mark class="pv-chg" title="원문: ${esc(orig)}">${esc(rep)}</mark>`;
+      nChg++;
+      cur = it.end;
+    }
+    html += esc(state.source.slice(cur));
+    const st = body.scrollTop;
+    body.innerHTML = html || '<span class="pv-empty">원문이 비어 있습니다</span>';
+    body.scrollTop = st;
+    meta.textContent = nChg
+      ? `추천 ${nChg}곳 적용 · 강조 = 바뀐 곳`
+      : '원문 그대로 · 카드에서 대안을 누르면 바로 반영';
+  }
+
   function renderColumn(col) {
     const E = colEls(col);
     const styleName = col === 'diary' ? 'my_diary' : 'longblack';
+    const styleLabel = col === 'diary' ? '내 일기' : '롱블랙';
     const srcA = state.analysis;
     // 작업본 분석
     const text = workingText(col);
@@ -706,6 +775,8 @@
       $(E.count).textContent = '';
       $(E.undo).disabled = true;
       $(E.applyAll).disabled = true;
+      $(E.revert).disabled = true;
+      renderPreview(col, null);
       return;
     }
     const sc = workA.scores[col === 'diary' ? 'diary' : 'longblack'];
@@ -725,28 +796,28 @@
       ? '표본 부족(문장 8개·300자 미만) — 참고용 점수'
       : (top.length ? '점수 하락 축: ' + top.map((l) => `<b>${esc(l.label)}</b> −${Math.round(l.loss)}점`).join(' · ') : '모든 축이 목표 변동 폭 안에 있습니다');
 
-    // 미니 바: 실측 vs 지문 목표
+    // 지표 행: 내 글(실측) · 목표 · 차이(부족/과다/양호) + 색 막대
     const p = PROF.profiles[styleName];
+    const dv = p.document_variability || {};
     $(E.metrics).innerHTML = METRICS.map((m) => {
       const x = workA.features[m.key];
-      const tgt = muOf(p, m.key);
-      const full = Math.max(x, tgt, 1e-9) * 1.15;
-      const fmt = (v) => m.pct ? (v * 100).toFixed(0) + '%' : v.toFixed(m.dec == null ? 0 : m.dec);
-      return `<div class="metric" title="실측 ${fmt(x)} · ${col === 'diary' ? '내 일기' : '롱블랙'} 목표 ${fmt(tgt)}">
-        <div class="m-top"><span>${esc(m.label)}</span><span><b>${fmt(x)}</b> <span class="tgt">/ 목표 ${fmt(tgt)}</span></span></div>
-        <div class="m-bar"><span class="m-fill" style="width:${Math.min(100, x / full * 100).toFixed(1)}%"></span><span class="m-tick" style="left:${Math.min(100, tgt / full * 100).toFixed(1)}%"></span></div>
-      </div>`;
+      const mu = muOf(p, m.key);
+      const status = metricStatus(m, x, mu, dv);
+      return metricHTML(m, x, mu, status, styleLabel);
     }).join('');
+
+    renderPreview(col, workA);
 
     // 카드
     const appliedN = state.edits[col].size;
     $(E.count).textContent = `${state.issues.length}개 항목 · 적용 ${appliedN}곳`;
     $(E.undo).disabled = state.undo[col].length === 0;
+    $(E.revert).disabled = appliedN === 0;
     $(E.applyAll).disabled = state.issues.length === 0;
 
     const cards = $(E.cards);
     if (!state.issues.length) {
-      cards.innerHTML = `<div class="empty-cards">${workA.aiBadge && workA.aiBadge.signals && !workA.aiBadge.triggered && state.analyzed ? '잡힌 항목이 없습니다. 문장 호흡·어미는 점수 하락 축과 미니 바를 참고하세요.' : '검사하면 이 문체에 맞춘 교정 카드가 여기에 나타납니다.'}</div>`;
+      cards.innerHTML = `<div class="empty-cards">${workA.aiBadge && workA.aiBadge.signals && !workA.aiBadge.triggered && state.analyzed ? '잡힌 항목이 없습니다. 문장 호흡·어미는 점수 하락 축과 지표 행(내 글·목표·차이)을 참고하세요.' : '검사하면 이 문체에 맞춘 교정 카드가 여기에 나타납니다.'}</div>`;
       return;
     }
     cards.innerHTML = state.issues.map((it) => cardHTML(it, col)).join('');
@@ -835,9 +906,9 @@
     if (alt && alt.slice(1) === applies[0].slice(1)) return alt;
     return applies[0];
   }
-  function applyAll(col) {
-    if (!state.analyzed || !state.issues.length) return;
-    pushUndo(col);
+  function applyAll(col, silent) {
+    if (!state.analyzed || !state.issues.length) return 0;
+    if (!silent) pushUndo(col);
     let n = 0;
     state.issues.forEach((it) => {
       if (state.ignored.has(it.key)) return;
@@ -846,7 +917,15 @@
       state.edits[col].set(it.key, { text: smartPick(it, applies) });
       n++;
     });
-    afterEdit(col, n ? `전체 자동 제안 ${n}곳 적용(미리보기) — 되돌리기로 전체 취소` : '자동 적용할 대안이 없습니다');
+    if (silent) return n;
+    afterEdit(col, n ? `전체 제안 ${n}곳 적용 — 되돌리기로 취소할 수 있습니다` : '자동 적용할 대안이 없습니다');
+    return n;
+  }
+  function revertToOriginal(col) {
+    if (!state.analyzed || !state.edits[col].size) return;
+    pushUndo(col);
+    state.edits[col].clear();
+    afterEdit(col, '원문으로 되돌렸습니다 — [전체 제안 적용]으로 다시 추천안을 볼 수 있습니다');
   }
   function undo(col) {
     if (!state.undo[col].length) return;
@@ -896,23 +975,128 @@
     });
   }
 
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* 아래 textarea 폴백으로 */ }
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-9999px'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) { /* 무시 */ }
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
   async function copyOut() {
     const col = state.outTab;
     const text = state.analyzed ? workingText(col) : $('input').value;
     if (!text) { toast('복사할 내용이 없습니다'); return; }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); }
-      else throw new Error('no clipboard api');
-    } catch (e) {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-      document.body.removeChild(ta);
-      if (!ok) { toast('복사 권한이 없어 실패했습니다 — 본문을 직접 선택해 복사해 주세요'); return; }
-    }
+    const ok = await copyText(text);
+    if (!ok) { toast('복사 권한이 없어 실패했습니다 — 본문을 직접 선택해 복사해 주세요'); return; }
     toast(`복사했습니다 — ${text.replace(/\s/g, '').length}자(공백 제외)`);
+  }
+
+  /* ────────────────────────────────────────────────────────────
+     10-1. AI 변환 프롬프트 복사 (지과장·뮤대리용 · style_profiles.json 기반)
+     ──────────────────────────────────────────────────────────── */
+  const pct1 = (v) => (v * 100).toFixed(1).replace(/\.0+$/, '') + '%';
+  const n1 = (v) => Number(v).toFixed(1).replace(/\.0+$/, '');
+  const n2 = (v) => Number(v).toFixed(2).replace(/\.?0+$/, '');
+
+  function detectedLines(col, issues) {
+    if (!issues.length) return '- 없음 (규칙 사전에 걸린 항목이 없습니다. 위 목표 수치와 문체 지침만 적용해 주세요.)';
+    const seen = new Set();
+    const lines = [];
+    issues.forEach((it) => {
+      const id = `${it.cat}:${it.rule.id}:${it.surface}`;
+      if (seen.has(id)) return;
+      seen.add(id);
+      const ap = appliesFor(it, col).filter((x) => x !== '');
+      const why = String((it.cat === 'spell' ? it.rule.reason : it.cat === 'ending' ? (it.rule.note || '') : it.rule.reason) || '').replace(/\s+/g, ' ').slice(0, 90);
+      if (it.cat === 'spell') {
+        lines.push(`- "${it.surface}" [맞춤법] → "${it.rule.right}"${why ? ' — ' + why : ''}`);
+      } else if (it.cat === 'ending') {
+        lines.push(`- "${it.surface}" [어미 반복 ${it.runLen}문장 연속] → ${ap.length ? ap.slice(0, 3).join(' / ') : '어미를 바꿔 반복을 끊어 주세요'}`);
+      } else {
+        lines.push(`- "${it.surface}" [${it.rule.type}]${ap.length ? ' → ' + ap.slice(0, 3).join(' / ') : ' → 다른 표현으로'}${why ? ' — ' + why : ''}`);
+      }
+    });
+    return lines.join('\n');
+  }
+
+  function buildPrompt(col) {
+    const styleName = col === 'diary' ? 'my_diary' : 'longblack';
+    const styleLabel = col === 'diary' ? '내 일기' : '롱블랙';
+    const p = PROF.profiles[styleName];
+    const e = p.endings.ratios, t = p.terminal_punctuation.ratios, sl = p.sentence_length, pg = p.paragraph;
+    const fp = p.first_person_experience, ps = p.punctuation_style, er = p.ending_repetition;
+    const src = ($('input').value || state.source || '').replace(/\r\n/g, '\n').trim();
+    const issues = state.analyzed ? state.issues : buildIssues(src).issues;
+    const L = [];
+
+    L.push(`[${styleLabel}체 변환 요청 — AI티 · 문체 검사기 프롬프트]`);
+    L.push('');
+    L.push(`아래 [원문]을 '${styleLabel}' 문체(옵시디언 ${styleLabel} 글 30편 통계 지문 기반)로 자연스럽게 다시 써 줘.`);
+    L.push('- 뜻·사실·숫자·고유명사는 바꾸지 말고, 문장 구조·종결 어미·문단 호흡만 문체에 맞게 다듬어.');
+    L.push('- AI 상투어·번역투·보고서체 표현은 쓰지 말고, 같은 어미가 3문장 이상 이어지지 않게 해.');
+    L.push('- 결과는 완성된 본문만, 인사말·설명·제목 없이 출력해.');
+    L.push('');
+    L.push(`■ 목표 문체 수치 (${styleLabel} 30편 지문 · style_profiles.json)`);
+    L.push(`- 종결 어미: ~다/~했다 ${pct1(e.plain_da)} · ~요 ${pct1(e.polite_yo)} · ~습니다/~합니다 ${pct1(e.formal_polite)} · ~거든요/~네요/~죠 ${pct1(e.experiential_polite)} · 반말 평서 ${pct1(e.casual_plain)} · 명사형 ${pct1(e.noun_ending)} · 청유 ${pct1(e.hortative)} · 질문 ${pct1(t.question)}`);
+    L.push(`- 문장 길이: 평균 ${n1(sl.mean)}자 · 표준편차 ${n1(sl.std)}자 · 20자 이하 ${pct1(sl.short_le_20.ratio)} · 60자 이상 ${pct1(sl.long_ge_60.ratio)}`);
+    L.push(`- 문단: 문단당 평균 ${n2(pg.sentences_per_paragraph.mean)}문장 · 한 문장 문단 ${pct1(pg.sentences_per_paragraph.single_sentence_ratio)} · 문단당 평균 ${n1(pg.chars_per_paragraph.mean)}자`);
+    L.push(`- 접속·전환어: ${n2(p.connectors.core_per_1000_chars)}회/1,000자`);
+    L.push(`- 1인칭·경험 표현: ${n2(fp.combined_unique.per_1000_chars)}회/1,000자 (1인칭 대명사 ${n2(fp.first_person_pronoun.per_1000_chars)} · 시간부사 ${n2(fp.time_adverb.per_1000_chars)} · 직접 경험 ${n2(fp.direct_experience.per_1000_chars)})`);
+    L.push(`- 인용부호 문장 ${pct1(ps.quotes.sentence_share)} · 말줄임표 문장 ${pct1(ps.ellipsis.sentence_share)} · 숫자 쓴 문장 ${pct1(ps.digit_chars.sentence_share)} · 괄호 문장 ${pct1(ps.parentheses.sentence_share)}`);
+    L.push(`- 쉼표 ${n2(ps.comma.per_sentence)}개/문장`);
+    L.push(`- 같은 어미 3문장 연속 반복: 문장의 ${pct1(er.sentences_in_runs_share)} (run ${n1(er.runs_per_100_sentences)}회/100문장)`);
+    L.push('');
+    L.push('■ 문체 지침');
+    if (col === 'diary') {
+      L.push(`1) 한 문장씩 끊어 문단을 만들고(한 문장 문단 ${pct1(pg.sentences_per_paragraph.single_sentence_ratio)}), '~다/~했다' 평서형(${pct1(e.plain_da)})으로 끝내.`);
+      L.push(`2) '~요'(${pct1(e.polite_yo)})·'~습니다'(${pct1(e.formal_polite)})·'~거든요/~네요/~죠'(${pct1(e.experiential_polite)}) 종결은 거의 쓰지 마.`);
+      L.push(`3) 오늘·어제·지금·직접 같은 1인칭·경험 표현을 1,000자당 ${n2(fp.combined_unique.per_1000_chars)}회 수준으로 넣고, 구체적인 장면을 적어.`);
+      L.push(`4) '또한·따라서·결론적으로' 같은 접속·전환어는 1,000자당 ${n2(p.connectors.core_per_1000_chars)}회 이하로 줄여.`);
+      L.push(`5) 문장 길이는 평균 ${n1(sl.mean)}자 안팎(표준편차 ${n1(sl.std)}자)으로, 짧은 문장과 긴 문장을 섞어 리듬을 만들어.`);
+    } else {
+      L.push(`1) '~요' 해요체(${pct1(e.polite_yo)})·'~거든요/~네요/~죠' 경험·확인 종결(${pct1(e.experiential_polite)})·'~습니다' 합쇼체(${pct1(e.formal_polite)})를 섞고, '~다' 평서형은 ${pct1(e.plain_da)} 이하로 줄여.`);
+      L.push(`2) 문단당 평균 ${n2(pg.sentences_per_paragraph.mean)}문장·${n1(pg.chars_per_paragraph.mean)}자(한 문장 문단 ${pct1(pg.sentences_per_paragraph.single_sentence_ratio)})로 문단을 길게 묶어.`);
+      L.push(`3) 접속·전환어를 1,000자당 ${n2(p.connectors.core_per_1000_chars)}회 수준으로 쓰고, 인용부호 문장을 ${pct1(ps.quotes.sentence_share)} 수준으로 넣어 인용·수치로 읽히게 써.`);
+      L.push(`4) 질문(${pct1(t.question)})·말줄임표(${pct1(ps.ellipsis.sentence_share)})는 드물게, 1인칭·경험 표현은 1,000자당 ${n2(fp.combined_unique.per_1000_chars)}회로 절제해.`);
+      L.push(`5) 문장 길이는 평균 ${n1(sl.mean)}자 안팎(표준편차 ${n1(sl.std)}자), 20자 이하 짧은 문장 ${pct1(sl.short_le_20.ratio)}로 호흡을 짧게 가져가.`);
+    }
+    L.push('');
+    L.push(`■ 피해야 할 AI 상투어 (${(DICT.cliche || []).length}개 — 그대로 쓰지 말 것)`);
+    L.push((DICT.cliche || []).map((c) => c.pattern).join(' · '));
+    L.push('');
+    L.push(`■ 피해야 할 어미·반복 규칙 (${(DICT.endings || []).length}개)`);
+    L.push((DICT.endings || []).map((en) => {
+      const suf = (en.suffixes && en.suffixes[0]) || en.ending || '';
+      if (en.mode === 'contains') return `'${suf}' 3문장 연속 반복 금지`;
+      const ap = (col === 'diary' ? en.diaryApply : en.longApply) || [];
+      return ap.length ? `${suf} → ${ap.slice(0, 3).join(' / ')}` : suf;
+    }).join(' · '));
+    L.push('');
+    L.push(`■ 원문에서 발견된 교정 포인트 (${issues.length}곳)`);
+    L.push(detectedLines(col, issues));
+    L.push('');
+    L.push(`■ 원문 (전체 · ${src.replace(/\s/g, '').length}자, 공백 제외)`);
+    L.push(src);
+    return L.join('\n');
+  }
+
+  async function copyPrompt(col) {
+    const src = ($('input').value || state.source || '').trim();
+    if (!src) { toast('원문을 먼저 붙여넣어 주세요'); $('input').focus(); return; }
+    const text = buildPrompt(col);
+    const ok = await copyText(text);
+    if (ok) toast(`${col === 'diary' ? '내 일기체' : '롱블랙체'} 변환 프롬프트를 복사했습니다 — ${text.length.toLocaleString()}자 · 지과장·뮤대리에 붙여넣기`);
+    else toast('복사 권한이 없어 실패했습니다 — 버튼을 다시 한 번 눌러 주세요');
   }
   function stampNow() {
     const d = new Date();
@@ -1011,6 +1195,10 @@
   $('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
   $('diaryApplyAll').addEventListener('click', () => applyAll('diary'));
   $('longApplyAll').addEventListener('click', () => applyAll('longblack'));
+  $('diaryRevert').addEventListener('click', () => revertToOriginal('diary'));
+  $('longRevert').addEventListener('click', () => revertToOriginal('longblack'));
+  $('diaryPromptBtn').addEventListener('click', () => copyPrompt('diary'));
+  $('longPromptBtn').addEventListener('click', () => copyPrompt('longblack'));
   $('diaryUndo').addEventListener('click', () => undo('diary'));
   $('longUndo').addEventListener('click', () => undo('longblack'));
   document.querySelectorAll('.out-tabs button').forEach((b) => b.addEventListener('click', () => {
