@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v76 (01-01: 뉴랑 작업실을 본문 목록에서 빼고 하단 바로가기 버튼으로 이동 · 글반장 SNS 인기글 큐레이터 허브 목록에서 삭제) */
+/* 메인 허브 · hub.js · v77 (01-01: 뉴랑 작업실에 발행한 미등록 7편 — 달력의 역사·신규 6주제·롱블랙판 미리보기 링크를 블로그 포스팅 묶음에서 숨김) */
 (() => {
   'use strict';
 
@@ -1540,10 +1540,6 @@
       { label: '따라 만들기 캐러셀 8장', sub: 'math4/carousel', url: 'https://newrangx.github.io/math4/carousel.html', name: '수학 놀이터 따라 만들기 캐러셀' }
     ],
     bloggroup: [
-      { label: '롱블랙판 신규 6주제 (문체 재작성)', sub: 'blog-preview/new6-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/new6-longblack-20270101.html', name: '신규 6주제 롱블랙 버전 — 핀버튼·상장/스티커·스탬프 투어·간판/POP·포춘쿠키·새해 연하장을 롱블랙 문체 지문에 맞춰 다시 쓴 압축 에디터 톤 (원본 링크·이미지 그대로)' },
-      { label: '롱블랙판 달력의 역사 (문체 재작성)', sub: 'blog-preview/calendar-history-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/calendar-history-longblack-20270101.html', name: '달력의 역사 롱블랙 버전 — 뼈·스톤헨지부터 스마트폰 캘린더까지, 롱블랙 문체로 다시 쓴 압축판 (이미지 29장·표·연표 그대로)' },
-      { label: '신규 6주제 미리보기 (교차 검증)', sub: 'blog-preview/topics5-20261231', url: 'https://newrangx.github.io/blog-preview/topics5-20261231/', name: '신규 6주제 미리보기 (교차 검증) — 핀버튼·상장/스티커·스탬프 투어·간판/POP·포춘쿠키·새해 연하장 (이미지 74장)' },
-      { label: '달력의 역사 v2 (이미지 29장 · 교차 검증)', sub: 'blog-preview/calendar-history-20261231.html', url: 'https://newrangx.github.io/blog-preview/calendar-history-20261231.html', name: '달력의 역사 v2 — 뼈·스톤헨지부터 스마트폰 캘린더까지 (AI 도판 6 + 사료·사진 23, 이미지 29장)' },
       { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' },
       { label: '국내 마켓 15곳 비교 가이드 (출처 52건)', sub: 'blog-preview/korea-markets-guide-20270101.html', url: 'https://newrangx.github.io/blog-preview/korea-markets-guide-20270101.html', name: '국내 마켓 15곳 비교 가이드 — 스마트스토어·쿠팡·아이디어스 등 수수료·정산·입점 조건 (2027-01-01 확인, 출처 52건)' },
       { label: '해외판매 준비 가이드 v2 (출처 65건)', sub: 'blog-preview/global-sales-guide-20261231.html', url: 'https://newrangx.github.io/blog-preview/global-sales-guide-20261231.html', name: '해외판매 준비 가이드 v2 — 가입 순서·수수료·통관·세무 (지과장·뮤대리 교차 검증 55건, 출처 65건, 체크리스트 25항목, 영문 CS 6종)' },
