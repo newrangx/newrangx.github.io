@@ -1104,6 +1104,36 @@ function shuffle(a) {
 const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; };
 const lcm = (a, b) => a / gcd(a, b) * b;
 const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+/* ---------- 2027-01-01 오류 수정 보강 헬퍼 ---------- */
+const divisorsOf = (n) => { const a = []; for (let i = 1; i <= n; i++) if (n % i === 0) a.push(i); return a; };
+const redFrac = (n, d) => { const g = gcd(n, d) || 1; return [n / g, d / g]; };
+const timeTxt = (t) => { const hh = Math.floor(t / 60), mm = t % 60; return mm === 0 ? `${hh}시` : `${hh}시 ${mm}분`; };
+const digitIga = (dg) => [0, 1, 3, 6, 7, 8].includes(+dg) ? '이' : '가';
+const josaNum = (n, a, b) => [0, 1, 3, 6, 7, 8].includes(Math.abs(Number(n)) % 10) ? a : b;
+function _valKey(str) {
+  let t = String(str).trim(); if (!t) return null;
+  let unit = '';
+  const um = /^(.*?)\s*(cm²|cm|mm|km|L|°|원|명|개|권|일|자루|봉지|자|초|분|시간)$/.exec(t);
+  if (um) { t = um[1].trim(); unit = um[2]; }
+  const rat = (n, d) => { if (!isFinite(n) || !isFinite(d) || d === 0) return null; const g = gcd(Math.abs(n), Math.abs(d)) || 1; return `${n / g}/${d / g}`; };
+  let m = /^(\d+)\s*(?:과|와)\s*(\d+)\s*\/\s*(\d+)$/.exec(t);
+  if (m) { const r = rat(+m[1] * +m[3] + +m[2], +m[3]); return r ? `F:${r}|${unit}` : null; }
+  m = /^(\d+)\s*\/\s*(\d+)$/.exec(t);
+  if (m) { const r = rat(+m[1], +m[2]); return r ? `F:${r}|${unit}` : null; }
+  if (/^-?\d+(\.\d+)?$/.test(t)) return `N:${Number(t)}|${unit}`;
+  return null;
+}
+function pickWrongs(ans, cands, count = 3) {
+  const out = []; const seenT = new Set([String(ans).trim()]); const seenK = new Set(); const ak = _valKey(ans); if (ak) seenK.add(ak);
+  for (const c of cands || []) {
+    if (c === undefined || c === null) continue;
+    const s = String(c).trim(); if (!s || seenT.has(s)) continue;
+    const k = _valKey(s); if (k && seenK.has(k)) continue;
+    seenT.add(s); if (k) seenK.add(k); out.push(s);
+    if (out.length === count) break;
+  }
+  return out;
+}
 
 /* 한국어 수 읽기 (0 ~ 99,999,999) */
 function koNum(n) {
@@ -1130,9 +1160,26 @@ function koNum(n) {
 function choiceQ(prompt, ans, wrongs, o = {}) {
   const A = String(ans);
   const set = [A];
-  for (const w of wrongs) { const s = String(w); if (!set.includes(s)) set.push(s); if (set.length === 4) break; }
-  let k = 1;
-  while (set.length < 4) { const s = A + ' ' + '·'.repeat(k); if (!set.includes(s)) set.push(s); k++; }
+  const seenT = new Set([A.trim()]);
+  const seenK = new Set(); const ak = _valKey(A); if (ak) seenK.add(ak);
+  const addOpt = (raw) => {
+    if (raw === undefined || raw === null) return;
+    const s = String(raw).trim();
+    if (!s || seenT.has(s)) return;
+    const k = _valKey(s); if (k && seenK.has(k)) return;
+    seenT.add(s); if (k) seenK.add(k); set.push(s);
+  };
+  for (const w of (wrongs || [])) { if (set.length >= 4) break; addOpt(w); }
+  const numA = /^-?\d+(\.\d+)?$/.test(A.trim()) ? Number(A.trim()) : NaN;
+  if (set.length < 4 && Number.isFinite(numA) && Number.isInteger(numA)) {
+    for (const d of [1, -1, 2, -2, 3, 10, -10, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8, 9, -9]) {
+      if (set.length >= 4) break;
+      const v = numA + d; if (v < 0) continue; addOpt(String(v));
+    }
+    for (let d = 11; d <= 1000 && set.length < 4; d++) addOpt(String(numA + d));
+  }
+  const fb = ['정답 없음', '해당 없음', '알 수 없음', '모두 해당'];
+  for (const f of fb) { if (set.length >= 4) break; addOpt(f); }
   const arr = shuffle(set);
   return { type: 'choice', prompt, sub: o.sub || '', visual: o.visual || null, options: arr, answer: arr.indexOf(A), hints: o.hints || [], steps: o.steps || [] };
 }
@@ -1146,7 +1193,7 @@ function fracQ(prompt, n, d, o = {}) {
   return { type: 'fracinput', prompt, sub: o.sub || '', visual: o.visual || null, answer: { n: String(n), d: String(d) }, hints: o.hints || [], steps: o.steps || [] };
 }
 function matchQ(prompt, pairs, o = {}) {
-  return { type: 'match', prompt, sub: o.sub || '', pairs, hints: o.hints || [], steps: o.steps || [] };
+  return { type: 'match', prompt, sub: o.sub || '', visual: o.visual || null, pairs, hints: o.hints || [], steps: o.steps || [] };
 }
 function angleQ(prompt, target, tol = 3, o = {}) {
   return { type: 'angle', prompt, sub: o.sub || '', target, tol, showValue: o.showValue !== false, hints: o.hints || [], steps: o.steps || [] };
@@ -1205,9 +1252,9 @@ const g3_mul = [
     const box = ri(3, 8), each = ri(2, 4), total = box * each * 10;
     return [
       keyQ(`${a} × ${k} = ?`, ans, { hints: [`${a}은 10이 ${t}개예요. ${t} × ${k}를 먼저 계산해요.`, `${t} × ${k} = ${t * k}이므로 10이 ${t * k}개 → ${ans}이에요.`], steps: [`${a}은 10이 ${t}개인 수예요.`, `${t} × ${k} = ${t * k}`, `10이 ${t * k}개면 ${ans}이에요.`] }),
-      blankQ('빈칸에 알맞은 수를 넣어 보세요.', ['□ ×', String(k2), '=', B(ans2)], { hints: ['□ 안에는 10이 몇 개인지 생각해 봐요.', `${b2} × ${k2} = ${b2 * k2}이니 10을 곱하면 ${ans2}이에요.`], steps: [`□ = ${a2}`, `${a2} × ${k2} = ${ans2}`] }),
-      choiceQ(`${a2} × ${k2}와 값이 같은 것은?`, `${ans2}`, [`${a2} + ${k2}`, `${b2 + k2}0`, `${ans2 + 10}`], { hints: ['몇십 × 몇은 (몇 × 몇)을 먼저 계산해요.', `${b2} × ${k2} = ${b2 * k2}이므로 10이 ${b2 * k2}개예요.`], steps: [`${b2} × ${k2} = ${b2 * k2}`, `10이 ${b2 * k2}개 → ${ans2}`] }),
-      keyQ(`${c} × ${kc} = ?`, ansc, { hints: [`${c}을 십의 자리와 일의 자리로 나누어 계산해요.`, `${c * kc} — ${c}을 ${c - c % 10}과 ${c % 10}으로 나눠 각각 곱해 봐요.`], steps: [`${c} = ${c - c % 10} + ${c % 10}`, `${Math.floor(c / 10) * 10} × ${kc} = ${Math.floor(c / 10) * 10 * kc}, ${c % 10} × ${kc} = ${(c % 10) * kc}`, `합하면 ${ansc}`] }),
+      blankQ('빈칸에 알맞은 수를 넣어 보세요.', ['□ ×', String(k2), '=', B(ans2)], { hints: ['□는 10이 몇 개인 수일까요?', `${b2} × ${k2} = ${b2 * k2}이니 10을 곱하면 ${ans2}이에요.`], steps: [`□ = ${a2}`, `${a2} × ${k2} = ${ans2}`] }),
+      choiceQ(`${a2} × ${k2}와 값이 같은 것은?`, `${ans2}`, pickWrongs(ans2, [`${a2} + ${k2}`, `${b2 + k2}0`, `${ans2 + 10}`, `${ans2 - 10}`, `${ans2 + 20}`, `${ans2 + 100}`]), { hints: ['몇십 × 몇은 (몇 × 몇)을 먼저 계산해요.', `${b2} × ${k2} = ${b2 * k2}이므로 10이 ${b2 * k2}개예요.`], steps: [`${b2} × ${k2} = ${b2 * k2}`, `10이 ${b2 * k2}개 → ${ans2}`] }),
+      keyQ(`${c} × ${kc} = ?`, ansc, { hints: [`${c}을 십의 자리와 일의 자리로 나누어 계산해요.`, `${c}을 ${c - c % 10}과 ${c % 10}으로 나눠 각각 곱해 봐요.`], steps: [`${c} = ${c - c % 10} + ${c % 10}`, `${Math.floor(c / 10) * 10} × ${kc} = ${Math.floor(c / 10) * 10 * kc}, ${c % 10} × ${kc} = ${(c % 10) * kc}`, `합하면 ${ansc}`] }),
       keyQ(`한 상자에 ${each * 10}개씩 사과가 들어 있어요. ${box}상자에는 모두 몇 개일까요?`, total, { suffix: '개', hints: [`${each * 10} × ${box}를 계산해요.`, `${each} × ${box} = ${each * box}이므로 10이 ${each * box}개 → ${total}개예요.`], steps: [`${each * 10} × ${box}`, `${each} × ${box} = ${each * box}`, `10이 ${each * box}개 → ${total}개`] })
     ];
   },
@@ -1215,11 +1262,11 @@ const g3_mul = [
     let a, b, ans; do { a = ri(12, 48); b = ri(2, 4); ans = a * b; } while ((a % 10) === 0 || ans < 30);
     const m = ri(3, 9), e = ri(2, 9), prod = m * 10 + e; const f = ri(2, 4); const p2 = prod * f;
     const e1 = ri(2, 4), e2 = ri(3, 5); const est = e1 * 10 * e2 * 10;
-    const w1 = ri(2, 4), w2 = ri(2, 5); const wans = w1 * 12 * w2 * 3;
+    const w1 = ri(2, 4), w2 = ri(2, 5); const wans = (w1 * 10 + 2) * w2;
     return [
       keyQ(`${a} × ${b} = ?`, ans, { hints: ['십의 자리부터 곱하고, 일의 자리를 곱해 더해요.', `${a} = ${a - a % 10} + ${a % 10} → ${a - a % 10}×${b}=${(a - a % 10) * b}, ${a % 10}×${b}=${(a % 10) * b}`], steps: [`${a} = ${a - a % 10} + ${a % 10}`, `${(a - a % 10) * b} + ${(a % 10) * b} = ${ans}`] }),
       blankQ('빈칸에 알맞은 수를 넣어 보세요.', [String(prod), '×', String(f), '=', B(p2)], { hints: [`${prod}을 ${Math.floor(prod / 10) * 10}과 ${prod % 10}으로 나눠요.`, `${Math.floor(prod / 10) * 10}×${f}=${Math.floor(prod / 10) * 10 * f}, ${prod % 10}×${f}=${(prod % 10) * f}`], steps: [`${Math.floor(prod / 10) * 10} × ${f} = ${Math.floor(prod / 10) * 10 * f}`, `${prod % 10} × ${f} = ${(prod % 10) * f}`, `합하면 ${p2}`] }),
-      choiceQ(`어림해 보세요. ${e1}1 × ${e2}0은 대략 얼마일까요?`, est, [est / 10, est * 10, est + 100], { hints: [`${e1}1은 약 ${e1}0, ${e2}0은 그대로예요.`, `${e1}0 × ${e2}0 = ${est}이에요.`], steps: [`${e1}1 ≈ ${e1}0`, `${e1}0 × ${e2}0 = ${est}`] }),
+      choiceQ(`어림해 보세요. ${e1}1 × ${e2}0은 대략 얼마일까요?`, est, pickWrongs(est, [est / 10, est * 10, est + 200, est - 200, est + 1000]), { hints: [`${e1}1은 약 ${e1}0, ${e2}0은 그대로예요.`, `${e1}0 × ${e2}0 = ${est}이에요.`], steps: [`${e1}1 ≈ ${e1}0`, `${e1}0 × ${e2}0 = ${est}`] }),
       keyQ(`한 묶음에 연필이 ${w1 * 10 + 2}자루씩 들어 있어요. ${w2}묶음이면 모두 몇 자루일까요?`, wans, { suffix: '자루', hints: [`${w1 * 10 + 2} × ${w2}를 계산해요.`, `${w1 * 10}×${w2}=${w1 * 10 * w2}, 2×${w2}=${2 * w2}를 더해요.`], steps: [`${w1 * 10 + 2} × ${w2}`, `${w1 * 10 * w2} + ${2 * w2} = ${wans}자루`] }),
       matchQ('곱셈식과 알맞은 값을 짝지어 보세요.', [
         { l: `${24} × 2`, r: `${48}` }, { l: `15 × 3`, r: `45` }, { l: `13 × 4`, r: `52` }, { l: `32 × 2`, r: `64` }
@@ -1231,15 +1278,18 @@ const g3_mul = [
     const t = ri(2, 4) * 10 + ri(1, 4), u = ri(2, 6), ans2 = t * u;
     const box = ri(3, 9), target = box * 7, miss = target; // missing factor
     const f = ri(3, 6), c = ri(12, 29); const word = c * f;
-    const exprs = [[ri(2, 4) * 10 + 3, ri(2, 4)], [ri(2, 4) * 10 + 6, ri(2, 4)], [ri(2, 4) * 10 + 8, ri(2, 5)], [ri(2, 4) * 10 + 1, ri(2, 5)]];
-    const vals = exprs.map(([x, y]) => x * y);
-    const maxI = vals.indexOf(Math.max(...vals));
+    let exprs, vals, maxI;
+    do {
+      exprs = [[ri(2, 4) * 10 + 3, ri(2, 4)], [ri(2, 4) * 10 + 6, ri(2, 4)], [ri(2, 4) * 10 + 8, ri(2, 5)], [ri(2, 4) * 10 + 1, ri(2, 5)]];
+      vals = exprs.map(([x, y]) => x * y);
+      maxI = vals.indexOf(Math.max(...vals));
+    } while (vals.filter(v => v === Math.max(...vals)).length !== 1);
     const optsLabels = exprs.map(([x, y]) => `${x} × ${y}`);
     const ansLabel = optsLabels[maxI];
     return [
       keyQ(`${a} × ${b} = ?`, ans, { hints: ['백의 자리, 십의 자리, 일의 자리를 차례로 곱해요.', `${a} = ${Math.floor(a / 100) * 100} + ${a % 100} → 각각 곱해서 더해요.`], steps: [`${Math.floor(a / 100) * 100} × ${b} = ${Math.floor(a / 100) * 100 * b}`, `${a % 100} × ${b} = ${a % 100 * b}`, `합하면 ${ans}`] }),
       keyQ(`${t} × ${u} = ?`, ans2, { hints: ['십의 자리부터 곱하고 일의 자리를 더해요.', `${t - t % 10}×${u}=${(t - t % 10) * u}, ${t % 10}×${u}=${(t % 10) * u}`], steps: [`${t - t % 10} × ${u} = ${(t - t % 10) * u}`, `${t % 10} × ${u} = ${(t % 10) * u}`, `합하면 ${ans2}`] }),
-      blankQ('빈칸에 알맞은 수를 넣어 보세요.', [B(box), '× 7 =', String(target)], { hints: ['곱해서 63이 되는 수를 찾아요.', `7 × 9 = 63이에요.`], steps: ['□ = ' + box, `${box} × 7 = ${target}`] }),
+      blankQ('빈칸에 알맞은 수를 넣어 보세요.', [B(box), '× 7 =', String(target)], { hints: [`곱해서 ${target}이 되는 수를 찾아요.`, `7 × ${box} = ${target}이에요.`], steps: ['□ = ' + box, `${box} × 7 = ${target}`] }),
       keyQ(`사과 한 봉지에 ${c}개씩 ${f}봉지가 있어요. 사과는 모두 몇 개일까요?`, word, { suffix: '개', hints: [`${c} × ${f}를 계산해요.`, `${c - c % 10}×${f}=${(c - c % 10) * f}, ${c % 10}×${f}=${(c % 10) * f}`], steps: [`${c} × ${f}`, `${(c - c % 10) * f} + ${(c % 10) * f} = ${word}개`] }),
       choiceQ('계산 결과가 가장 큰 식은?', ansLabel, optsLabels.filter(l => l !== ansLabel), { hints: ['어림해서 각각의 곱을 비교해 봐요.', '몇십 × 몇의 결과를 먼저 어림해 보세요.'], steps: exprs.map(([x, y]) => `${x} × ${y} = ${x * y}`) })
     ];
@@ -1255,7 +1305,7 @@ const g3_div = [
     const people = ri(2, 5), each = ri(2, 6), total = people * each;
     return [
       keyQ(`${a} ÷ ${b} = ?`, q, { hints: [`${b}를 몇 번 더하면 ${a}가 되는지 찾아요.`, `${b} × ${q} = ${a}이므로 답은 ${q}이에요.`], steps: [`${b} × ${q} = ${a}`, `그래서 ${a} ÷ ${b} = ${q}`] }),
-      choiceQ(`${a2} ÷ ${b2}는 얼마일까요?`, q2, [q2 + 1, q2 - 1 > 0 ? q2 - 1 : q2 + 2, b2], { hints: ['곱셈구구를 거꾸로 생각해요.', `${b2} × ${q2} = ${a2}`], steps: [`${b2} × ${q2} = ${a2}`, `답은 ${q2}`] }),
+      choiceQ(`${a2} ÷ ${b2}${josaNum(b2, '은', '는')} 얼마일까요?`, q2, pickWrongs(q2, [q2 + 1, q2 - 1, q2 + 2, q2 - 2, q2 + 3, q2 - 3, b2].filter(v => v >= 1 && v <= 9)), { hints: ['곱셈구구를 거꾸로 생각해요.', `${b2} × ${q2} = ${a2}`], steps: [`${b2} × ${q2} = ${a2}`, `답은 ${q2}`] }),
       blankQ('빈칸에 알맞은 수를 넣어 보세요.', [B(ab), '÷', String(box), '=', String(qb)], { hints: ['몫과 나누는 수를 곱해요.', `${box} × ${qb} = ${ab}`], steps: [`□ = ${box} × ${qb}`, `□ = ${ab}`] }),
       keyQ(`사탕 ${total}개를 ${people}명이 똑같이 나누면 한 명당 몇 개일까요?`, each, { suffix: '개', hints: [`${total} ÷ ${people}를 계산해요.`, `${people} × ${each} = ${total}`], steps: [`${total} ÷ ${people} = ${each}`, `한 명당 ${each}개`] }),
       matchQ('나눗셈식과 알맞은 몫을 짝지어 보세요.', [
@@ -1271,7 +1321,7 @@ const g3_div = [
     return [
       blankQ(`나눗셈의 몫과 나머지를 구해 보세요.`, [String(a), '÷', String(b), '=', B(q), '…', B(r)], { hints: ['나누어지는 수 안에 나누는 수가 몇 번 들어가는지 세어요.', `${b} × ${q} = ${b * q}, ${a} − ${b * q} = ${r}`], steps: [`${b} × ${q} = ${b * q}`, `${a} − ${b * q} = ${r}`, `몫 ${q}, 나머지 ${r} (나머지 < ${b} ✓)`] }),
       keyQ(`${a2} ÷ ${b2}의 몫은 얼마일까요?`, q2, { hints: [`${b2} × ${q2} = ${b2 * q2}가 ${a2}보다 작고 가장 커요.`, `몫은 ${q2}, 나머지는 ${r2}이에요.`], steps: [`${b2} × ${q2} = ${b2 * q2}`, `몫은 ${q2}`] }),
-      choiceQ(`${a3} ÷ ${b3}의 나머지는?`, r3, [q3, r3 + 1 >= b3 ? r3 - 1 : r3 + 1, b3 - r3], { hints: ['몫을 먼저 구한 뒤 빼 보세요.', `${b3} × ${q3} = ${b3 * q3} → ${a3} − ${b3 * q3} = ${r3}`], steps: [`몫: ${q3}`, `${a3} − ${b3 * q3} = ${r3}`, `나머지 ${r3}`] }),
+      choiceQ(`${a3} ÷ ${b3}의 나머지는?`, r3, pickWrongs(r3, [r3 + 1, r3 - 1, r3 + 2, r3 - 2, r3 + 3, 0, 1, 2, 3, 4, 5, 6].filter(v => v >= 0 && v < b3)), { hints: ['몫을 먼저 구한 뒤 빼 보세요.', `${b3} × ${q3} = ${b3 * q3} → ${a3} − ${b3 * q3} = ${r3}`], steps: [`몫: ${q3}`, `${a3} − ${b3 * q3} = ${r3}`, `나머지 ${r3}`] }),
       keyQ(`귤 ${turt}개를 ${ppl}명에게 똑같이 나눌 때 남는 귤은 몇 개일까요?`, rp, { suffix: '개', hints: [`${turt} ÷ ${ppl}의 나머지를 구해요.`, `${ppl} × ${qp} = ${ppl * qp}, 남는 수는 ${rp}개예요.`], steps: [`${turt} ÷ ${ppl} = ${qp} … ${rp}`, `남는 귤은 ${rp}개`] }),
       blankQ('빈칸에 알맞은 수를 넣어 보세요.', [B(4 * 5 + 3), '÷ 4 = 5 … 3'], { hints: ['나누어지는 수 = 나누는 수 × 몫 + 나머지', `4 × 5 + 3 = ${4 * 5 + 3}`], steps: ['□ = 4 × 5 + 3', `□ = ${4 * 5 + 3}`] })
     ];
@@ -1317,13 +1367,13 @@ const g3_frac = [
     ];
   },
   () => {
-    const d = ri(5, 9), a = ri(1, 4); let b = ri(1, 4); while (b === a) b = ri(1, 4);
+    const d = ri(5, 9), a = ri(1, 4); let b = ri(1, 4); while (b === a) b = ri(1, 4); const lo = Math.min(a, b), hi = Math.max(a, b);
     const d1 = pick([6, 7, 8, 9, 10]); const n1 = ri(1, d1 - 2), n2 = ri(1, d1 - 1 - n1);
     const d2 = ri(5, 9), s1 = ri(2, d2 - 1), s2 = ri(1, s1 - 1);
     const p = ri(4, 8), eaten = ri(2, p - 2);
     return [
-      choiceQ('어느 분수가 더 클까요?', `${b}/${d}`, [`${a}/${d}`, '같아요', '알 수 없어요'], { visual: { kind: 'fracbars', bars: [{ n: d, filled: a, label: `${a}/${d}` }, { n: d, filled: b, label: `${b}/${d}` }] }, hints: ['분모가 같으면 분자가 큰 분수가 더 커요.', `${b} > ${a}이므로 ${b}/${d}가 더 커요.`], steps: [`분모가 ${d}로 같아요.`, `분자 ${b} > ${a}`, `→ ${b}/${d}가 더 커요.`] }),
-      fracQ(`${a}/${d1} + ${n2}/${d1} = ?`, a + n2, d1, { hints: ['분모가 같을 때는 분자끼리만 더해요.', `${a} + ${n2} = ${a + n2}, 분모 ${d1}은 그대로예요.`], steps: [`분모는 그대로 ${d1}`, `분자: ${a} + ${n2} = ${a + n2}`, `→ ${a + n2}/${d1}`] }),
+      choiceQ('어느 분수가 더 클까요?', `${hi}/${d}`, [`${lo}/${d}`, '같아요', '알 수 없어요'], { visual: { kind: 'fracbars', bars: [{ n: d, filled: lo, label: `${lo}/${d}` }, { n: d, filled: hi, label: `${hi}/${d}` }] }, hints: ['분모가 같으면 분자가 큰 분수가 더 커요.', `${hi} > ${lo}이므로 ${hi}/${d}${josaNum(hi, '이', '가')} 더 커요.`], steps: [`분모가 ${d}로 같아요.`, `분자 ${hi} > ${lo}`, `→ ${hi}/${d}${josaNum(hi, '이', '가')} 더 커요.`] }),
+      fracQ(`${n1}/${d1} + ${n2}/${d1} = ?`, n1 + n2, d1, { hints: ['분모가 같을 때는 분자끼리만 더해요.', `${n1} + ${n2} = ${n1 + n2}, 분모 ${d1}은 그대로예요.`], steps: [`분모는 그대로 ${d1}`, `분자: ${n1} + ${n2} = ${n1 + n2}`, `→ ${n1 + n2}/${d1}`] }),
       fracQ(`${s1}/${d2} − ${s2}/${d2} = ?`, s1 - s2, d2, { hints: ['분모는 그대로 두고 분자끼리 빼요.', `${s1} − ${s2} = ${s1 - s2}`], steps: [`분모는 그대로 ${d2}`, `분자: ${s1} − ${s2} = ${s1 - s2}`, `→ ${s1 - s2}/${d2}`] }),
       choiceQ('1 − 3/7의 값은?', '4/7', ['3/7', '4/4', '1과 3/7'], { hints: ['1은 7/7이에요.', `7/7 − 3/7 = ${4}/7`], steps: ['1 = 7/7', '7/7 − 3/7 = 4/7'] }),
       fracQ(`빵 한 개를 ${p}조각으로 똑같이 나누어 ${eaten}조각을 먹었어요. 남은 빵은 전체의 얼마일까요?`, p - eaten, p, { hints: [`전체 ${p}조각 중 ${p - eaten}조각이 남아요.`, `남은 조각 수가 분자, 전체가 분모예요.`], steps: [`남은 조각: ${p} − ${eaten} = ${p - eaten}`, `→ ${p - eaten}/${p}`] })
@@ -1360,39 +1410,25 @@ const g3_measure = [
   },
   () => {
     const h = ri(1, 4), mi = ri(1, 3) * 10;
-    const addM = ri(1, Math.floor((50 - mi) / 10)) * 10;
+    const addM = ri(1, Math.floor((70 - mi) / 10)) * 10;
+    const endTotal = h * 60 + mi + addM;
     const t1 = ri(1, 9), t2 = ri(1, 5) * 10;
     const sec = 60;
     return [
-      keyQ('1시간은 몇 분일까요?', 60, { suffix: '분', hints: ['시침이 한 바퀴 도는 동안 긴바늘은 60분을 가요.', '1시간 = 60분'], steps: ['1시간 = 60분'] }),
-      choiceQ(`오후 ${h}시 ${mi}분에 시작해서 ${addM}분 뒤에 끝났어요. 끝난 시각은?`, `${h}시 ${mi + addM}분`, [`${h}시 ${mi + addM + 10}분`, `${h + 1}시 ${mi + addM - 10}분`, `${h}시 ${Math.max(mi - addM, 0)}분`], { hints: ['분끼리 더해요. 60분이 넘으면 1시간으로 바꿔요.', `${mi} + ${addM} = ${mi + addM}분`], steps: [`${mi}분 + ${addM}분 = ${mi + addM}분`, `→ ${h}시 ${mi + addM}분`] }),
+      keyQ('1시간은 몇 분일까요?', 60, { suffix: '분', hints: ['긴바늘(분침)이 한 바퀴 도는 동안 60분이 지나요.', '1시간 = 60분'], steps: ['1시간 = 60분'] }),
+      choiceQ(`오후 ${h}시 ${mi}분에 시작해서 ${addM}분 뒤에 끝났어요. 끝난 시각은?`, timeTxt(endTotal), pickWrongs(timeTxt(endTotal), [timeTxt(endTotal + 10), timeTxt(endTotal - 10), timeTxt(endTotal + 20), timeTxt(endTotal - 20), timeTxt(h * 60 + addM)]), { hints: ['분끼리 더해요. 60분이 넘으면 1시간으로 바꿔요.', `${mi} + ${addM} = ${mi + addM}분`], steps: [`${mi}분 + ${addM}분 = ${mi + addM}분`].concat(mi + addM >= 60 ? [`${mi + addM}분 = 1시간 ${mi + addM - 60}분`] : []).concat([`→ ${timeTxt(endTotal)}`]) }),
       keyQ(`${h}시간 ${mi}분 + ${addM}분은 모두 몇 분일까요?`, h * 60 + mi + addM, { suffix: '분', hints: [`${h}시간을 분으로 바꿔요.`, `${h}시간 = ${h * 60}분, 여기에 ${mi + addM}분을 더해요.`], steps: [`${h}시간 = ${h * 60}분`, `${h * 60} + ${mi} + ${addM} = ${h * 60 + mi + addM}분`] }),
-      keyQ('1분은 몇 초일까요?', 60, { suffix: '초', hints: ['긴바늘이 한 칸(작은 눈금 1개) 움직이는 시간이 1초예요.', '1분 = 60초'], steps: ['1분 = 60초'] }),
+      keyQ('1분은 몇 초일까요?', 60, { suffix: '초', hints: ['초바늘이 작은 눈금 1칸 움직이는 시간이 1초예요.', '1분 = 60초'], steps: ['1분 = 60초'] }),
       choiceQ(`공원에서 ${h}시간 ${mi}분 놀고, ${60 - mi}분을 더 놀았어요. 모두 놀았던 시간은?`, `${h + 1}시간`, [`${h}시간`, `${h + 2}시간`, `${h}시간 30분`], { hints: [`${mi}분 + ${60 - mi}분 = 60분 = 1시간이에요.`, `${h}시간 + 1시간 = ${h + 1}시간`], steps: [`${mi} + ${60 - mi} = 60분 = 1시간`, `${h} + 1 = ${h + 1}시간`] })
     ];
   },
-  () => {
-    const m = ri(1, 9) * 100 + ri(1, 9) * 10 + ri(1, 9);
-    const h = ri(1, 2), mi = ri(1, 5) * 10;
-    const totalKm = ri(2, 3), rem = ri(3, 8) * 100;
-    const h1 = ri(7, 9), m1 = ri(10, 50), dur = ri(25, 45);
-    const m2 = m1 + dur; const endM = m2 % 60, endH = m2 >= 60 ? h1 + 1 : h1;
-    const minDiff = dur;
-    return [
-      keyQ(`${ri(1, 4)}m ${ri(1, 9)}cm는 몇 cm일까요?`, 0, { suffix: 'cm', hints: ['1m = 100cm', 'm에 100을 곱하고 cm를 더해요.'], steps: ['m를 cm로 바꿔 더해요.'] }).type ? (() => { const mm = ri(1, 9), cmm = ri(1, 9), mm2 = ri(2, 4); return keyQ(`${mm2}m ${cmm}cm는 모두 몇 cm일까요?`, mm2 * 100 + cmm, { suffix: 'cm', hints: ['1m = 100cm예요.', `${mm2}m = ${mm2 * 100}cm`], steps: [`${mm2}m = ${mm2 * 100}cm`, `${mm2 * 100} + ${cmm} = ${mm2 * 100 + cmm}cm`] }); })() : null,
-      blankQ('빈칸에 알맞은 수를 넣어 보세요.', [`${h}시간 ${mi}분 =`, B(h * 60 + mi), '분'], { hints: ['1시간 = 60분', `${h}시간 = ${h * 60}분`], steps: [`${h} × 60 = ${h * 60}`, `${h * 60} + ${mi} = ${h * 60 + mi}분`] }),
-      choiceQ(`${totalKm}km ${rem}m에서 ${rem}0m를 뺀 길이는?`, `${totalKm - 1}km ${rem * 10 - rem * 10}m`.replace('0m', `${(rem + 900) - 900}m`), ['1km', '2km 100m', '3km'], { hints: ['km를 m로 바꾸어 계산해요.', `${totalKm}km = ${totalKm * 1000}m`], steps: [`${totalKm}km = ${totalKm * 1000}m`, `${totalKm * 1000} + ${rem} − ${rem}0 = ${totalKm * 1000 - 900 + 100}m?`] }),
-      keyQ(`${h1}시 ${m1}분에 집을 나와 ${endH}시 ${endM}분에 도착했어요. 걸린 시간은 몇 분일까요?`, minDiff, { suffix: '분', hints: ['도착 시각에서 출발 시각을 빼요.', `${endH}시 ${endM}분 − ${h1}시 ${m1}분`], steps: [`${endH}시 ${endM}분 = ${endH * 60 + endM}분`, `${h1}시 ${m1}분 = ${h1 * 60 + m1}분`, `${endH * 60 + endM} − ${h1 * 60 + m1} = ${minDiff}분`] }),
-      matchQ('같은 크기를 나타내는 것끼리 짝지어 보세요.', [{ l: '1시간', r: '60분' }, { l: '1분', r: '60초' }, { l: '1m', r: '100cm' }, { l: '1km', r: '1000m' }], { hints: ['단위 사이의 관계를 떠올려요.', '1km는 1000m예요.'], steps: ['1시간=60분, 1분=60초, 1m=100cm, 1km=1000m'] })
-    ].filter(Boolean);
-  }
 ];
 /* 3-4 L3 q3 정리(명확한 값으로 교체) */
 g3_measure[2] = () => {
   const m2 = ri(2, 4), c2 = ri(1, 9), mm2 = ri(2, 4);
   const h = ri(1, 2), mi = ri(1, 5) * 10;
   const base = ri(2, 4) * 1000 + ri(2, 7) * 100; const sub = ri(3, 9) * 100; const ansM = base - sub;
-  const h1 = ri(8, 10), m1 = ri(10, 45), dur = ri(25, 50); const tot = h1 * 60 + m1 + dur; const endH = Math.floor(tot / 60), endM = tot % 60;
+  const h1 = ri(8, 10); let m1, dur, tot; do { m1 = ri(10, 45); dur = ri(25, 50); tot = h1 * 60 + m1 + dur; } while (tot % 60 === 0); const endH = Math.floor(tot / 60), endM = tot % 60;
   return [
     keyQ(`${mm2}m ${c2}cm는 모두 몇 cm일까요?`, mm2 * 100 + c2, { suffix: 'cm', hints: ['1m = 100cm예요.', `${mm2}m = ${mm2 * 100}cm에 ${c2}cm를 더해요.`], steps: [`${mm2}m = ${mm2 * 100}cm`, `${mm2 * 100} + ${c2} = ${mm2 * 100 + c2}cm`] }),
     blankQ('빈칸에 알맞은 수를 넣어 보세요.', [`${h}시간 ${mi}분 =`, B(h * 60 + mi), '분'], { hints: ['1시간 = 60분', `${h}시간 = ${h * 60}분`], steps: [`${h} × 60 = ${h * 60}`, `${h * 60} + ${mi} = ${h * 60 + mi}분`] }),
@@ -1410,8 +1446,8 @@ const g3_shape = [
     return [
       choiceQ('그림과 같은 각은 어떤 각일까요?', '직각', ['예각', '둔각', '평각'], { visual: { kind: 'angleOnly', deg: d1, arc: true }, hints: ['종이의 모서리처럼 반듯하게 꺾인 각이에요.', '90°인 각을 직각이라고 해요.'], steps: ['각의 크기가 90°', '→ 직각'] }),
       choiceQ('그림과 같은 각은 어떤 각일까요?', '예각', ['직각', '둔각', '평각'], { visual: { kind: 'angleOnly', deg: d2, arc: true }, hints: ['직각보다 좁은 각이에요.', '90°보다 작은 각을 예각이라고 해요.'], steps: [`각의 크기가 ${d2}°`, '90°보다 작으므로 예각'] }),
-      choiceQ('네 각이 모두 직각인 사각형은?', '직사각형', ['삼각형', '원', '마름모'], { hints: ['네 각이 모두 90°인 사각형이에요.', '직사각형의 네 각은 모두 직각이에요.'], steps: ['네 각이 모두 직각 → 직사각형'] }),
-      keyQ('정사각형의 네 각은 모두 몇 도일까요?', 90, { suffix: '°', hints: ['정사각형의 네 각은 모두 직각이에요.', '직각은 90°예요.'], steps: ['정사각형의 각 = 직각 = 90°'] }),
+      choiceQ('네 각이 모두 직각인 사각형은?', '직사각형', ['삼각형', '원', '오각형'], { hints: ['네 각이 모두 90°인 사각형이에요.', '직사각형의 네 각은 모두 직각이에요.'], steps: ['네 각이 모두 직각 → 직사각형'] }),
+      keyQ('정사각형의 한 각은 몇 도일까요?', 90, { suffix: '°', hints: ['정사각형의 네 각은 모두 직각이에요.', '직각은 90°예요.'], steps: ['정사각형의 각 = 직각 = 90°'] }),
       angleQ('각도기를 움직여 직각(90°)을 만들어 보세요.', 90, 3, { hints: ['직각은 90°예요.', '각도기의 90° 눈금에 바늘을 맞춰요.'], steps: ['직각 = 90°'] })
     ];
   },
@@ -1434,7 +1470,7 @@ const g3_shape = [
       angleQ('각도기를 움직여 120°를 만들어 보세요.', 120, 3, { hints: ['90°를 지나 120°까지 펼쳐요.', '둔각이에요. 120° 눈금에 맞춰요.'], steps: ['120°는 직각보다 큰 둔각'] }),
       choiceQ('시계가 3시 정각일 때, 긴바늘과 짧은바늘이 이루는 각은?', '90°', ['30°', '60°', '120°'], { hints: ['시계 한 칸은 30°예요.', '3시는 시계 칸으로 3칸 → 3 × 30° = 90°'], steps: ['시계 한 칸 = 30°', '3칸 = 90°', '→ 직각'] }),
       keyQ('직사각형에서 꼭짓점은 모두 몇 개일까요?', 4, { suffix: '개', hints: ['꼭짓점은 변과 변이 만나는 점이에요.', '직사각형은 변이 4개이므로 꼭짓점도 4개예요.'], steps: ['직사각형의 꼭짓점 = 4개'] }),
-      choiceQ('네 변의 길이가 모두 같고 네 각이 모두 직각인 도형은?', '정사각형', ['직사각형', '평행사변형', '원'], { hints: ['변도 같고 각도 모두 직각이어야 해요.', '정사각형이에요.'], steps: ['네 변 같음 + 네 각 직각 → 정사각형'] }),
+      choiceQ('네 변의 길이가 모두 같고 네 각이 모두 직각인 도형은?', '정사각형', ['삼각형', '원', '오각형'], { hints: ['변도 같고 각도 모두 직각이어야 해요.', '정사각형이에요.'], steps: ['네 변 같음 + 네 각 직각 → 정사각형'] }),
       choiceQ('그림과 같은 각은 어떤 각일까요?', '예각', ['직각', '둔각', '평각'], { visual: { kind: 'angleOnly', deg: 45, arc: true }, hints: ['직각보다 좁아요.', '45°는 90°보다 작아요.'], steps: ['45° < 90° → 예각'] })
     ];
   }
@@ -1449,13 +1485,13 @@ const g4_big = [
   () => {
     const th = ri(1, 9), h = ri(1, 9), t = ri(1, 9), o = ri(1, 9);
     const n = th * 1000 + h * 100 + t * 10 + o;
-    const pos = ri(0, 3); const digs = [th, h, t, o]; const placeName = ['천', '백', '십', '일'][pos];
+    const n2 = pick([3245, 4531, 2876, 6198, 7421, 8523]);
+    const pos = ri(0, 3); const s2 = String(n2); const dg2 = +s2[pos]; const placeName = ['천', '백', '십', '일'][pos];
     const placeVal = [1000, 100, 10, 1][pos];
-    const n2 = pick([3245, 4531, 2870, 6008]);
     const n3 = pick([83000, 12000, 40500, 70000]);
     return [
       keyQ('블록을 보고 알맞은 수를 써 보세요.', n, { visual: { kind: 'place', items: [['천', th], ['백', h], ['십', t], ['일', o]] }, hints: ['각 자리의 숫자를 차례로 이어 붙여요.', `천의 자리 ${th}, 백의 자리 ${h}, 십의 자리 ${t}, 일의 자리 ${o}`], steps: [`${th}천 + ${h}백 + ${t}십 + ${o}`, `= ${n}`] }),
-      choiceQ(`${n2}에서 ${digs[pos]}이(가) 나타내는 값은?`, String(digs[pos] * placeVal), [String(digs[pos]), String(digs[pos] * placeVal / 10), String(digs[pos] * placeVal * 10)], { hints: ['그 숫자가 어느 자리에 있는지 봐요.', `${digs[pos]}은 ${placeName}의 자리에 있어요.`], steps: [`${placeName}의 자리 → ${digs[pos]} × ${placeVal}`, `= ${digs[pos] * placeVal}`] }),
+      choiceQ(`${n2}에서 ${dg2}${digitIga(dg2)} 나타내는 값은?`, String(dg2 * placeVal), pickWrongs(dg2 * placeVal, [dg2, placeVal === 1 ? dg2 * 10 : dg2 * placeVal / 10, dg2 * placeVal * 10, dg2 * placeVal + 100, placeVal, dg2 * placeVal + 10, dg2 * placeVal - 1 > 0 ? dg2 * placeVal - 1 : dg2 * placeVal + 20]), { hints: ['그 숫자가 어느 자리에 있는지 봐요.', `그 숫자는 ${placeName}의 자리에 있어요.`], steps: [`${placeName}의 자리 → ${dg2} × ${placeVal}`, `= ${dg2 * placeVal}`] }),
       keyQ(`${koNum(n)}를 숫자로 쓰면?`, n, { hints: ['천, 백, 십, 일 자리에 숫자를 차례로 써요.', `${koNum(n)} → ${fmt(n)}`], steps: [`${koNum(n)}`, `= ${n}`] }),
       choiceQ(`${koNum(n3)}을 숫자로 바르게 나타낸 것은?`, String(n3), [String(n3 * 10), String(n3 / 10), String(n3 + 1000)], { hints: ['"만"이 있으면 만의 자리부터 써요.', `${koNum(n3)} → ${fmt(n3)}`], steps: [`${koNum(n3)} = ${n3}`] }),
       blankQ('빈칸에 알맞은 수를 넣어 보세요.', ['1000이 10개이면', B(10000)], { hints: ['1000이 10개 모이면 한 자리 올라가요.', '1000 × 10 = 10000'], steps: ['1000 × 10 = 10000', '10000은 만이라고 읽어요.'] })
@@ -1470,8 +1506,8 @@ const g4_big = [
     return [
       keyQ(`${koNum(n)}를 숫자로 쓰면?`, n, { hints: ['만의 자리 숫자와 나머지 부분을 나눠 써요.', `${koNum(n)} → ${fmt(n)}`], steps: [`${man}만 ${rest}`, `= ${n}`] }),
       keyQ(`${koNum(n2)}를 숫자로 쓰면?`, n2, { hints: ['"만" 앞의 수를 먼저 써요.', `${n2}`], steps: [`${man2}만 ${rest2}`, `= ${n2}`] }),
-      choiceQ('다음 중 가장 큰 수는?', String(cmpBig), cmp.filter(x => x !== cmpBig).map(String), { hints: ['자릿수가 많은 수부터 비교해요.', '만의 자리 숫자가 큰 수가 더 커요.'], steps: cmp.map(x => `${fmt(x)}`).concat([`가장 큰 수: ${fmt(cmpBig)}`]) }),
-      blankQ('1000씩 뛰어 세어 빈칸을 채워 보세요.', [fmt(base), ',', fmt(base + 1000), ',', B(fmt(base + 2000)), ',', fmt(base + 3000), ',', B(fmt(base + 4000))], { hints: ['1000씩 커지는 규칙이에요.', `${fmt(base + 1000)} 다음은 ${fmt(base + 2000)}`], steps: [`${fmt(base + 1000)} + 1000 = ${fmt(base + 2000)}`, `${fmt(base + 3000)} + 1000 = ${fmt(base + 4000)}`] }),
+      choiceQ('다음 중 가장 큰 수는?', String(cmpBig), cmp.filter(x => x !== cmpBig).map(String), { hints: ['자릿수가 많은 수부터 비교해요.', '자릿수가 같으면 높은 자리부터 차례로 비교해요.'], steps: cmp.map(x => `${fmt(x)}`).concat([`가장 큰 수: ${fmt(cmpBig)}`]) }),
+      blankQ('1000씩 뛰어 세어 빈칸을 채워 보세요.', [fmt(base), ',', fmt(base + 1000), ',', B(base + 2000), ',', fmt(base + 3000), ',', B(base + 4000)], { hints: ['1000씩 커지는 규칙이에요.', `${fmt(base + 1000)} 다음은 ${fmt(base + 2000)}`], steps: [`${fmt(base + 1000)} + 1000 = ${fmt(base + 2000)}`, `${fmt(base + 3000)} + 1000 = ${fmt(base + 4000)}`] }),
       matchQ('수와 읽는 방법을 짝지어 보세요.', [{ l: '12000', r: '일만 이천' }, { l: '23000', r: '이만 삼천' }, { l: '30040', r: '삼만 사십' }, { l: '45000', r: '사만 오천' }], { hints: ['만 앞의 수와 뒤의 수를 나눠 읽어요.', '30040은 삼만 사십이에요.'], steps: ['만 단위로 나누어 읽어요.'] })
     ];
   },
@@ -1520,7 +1556,7 @@ const g4_angle = [
     return [
       blankQ('삼각형의 세 각의 크기의 합은 몇 도일까요?', ['삼각형의 세 각의 합 =', B(180), '°'], { hints: ['삼각형의 세 각을 모두 더하면 평각이 돼요.', '세 각의 합은 180°예요.'], steps: ['삼각형의 세 각의 합 = 180°'] }),
       keyQ(`삼각형의 두 각이 ${x}°, ${y}°일 때, 나머지 한 각은 몇 도일까요?`, z, { suffix: '°', hints: ['세 각의 합은 180°예요.', `180 − ${x} − ${y} = ${z}`], steps: [`${x} + ${y} = ${x + y}`, `180 − ${x + y} = ${z}°`] }),
-      choiceQ(`시계가 ${hour}시를 가리킬 때, 시침과 분침이 이루는 작은 각은?`, `${small}°`, [`${clock}°`, `${Math.abs(clock - 60)}°`, `${Math.floor(small / 2)}°`], { hints: ['시계 한 칸은 30°예요.', `${hour} × 30° = ${clock}°`], steps: ['시계 한 칸 = 30°', `${hour}칸 = ${clock}°`, `작은 각 = ${small}°`] }),
+      choiceQ(`시계가 ${hour}시를 가리킬 때, 시침과 분침이 이루는 작은 각은?`, `${small}°`, pickWrongs(`${small}°`, [`${clock}°`, `${small + 30}°`, `${small - 30}°`, `${small + 10}°`, `${small - 10}°`, `${360 - small}°`, `${Math.abs(clock - 60)}°`, `${small + 20}°`, `${small - 20}°`].filter(x => { const v = parseInt(x, 10); return v > 0 && v < 360; })), { hints: ['시계 한 칸은 30°예요.', `${hour} × 30° = ${clock}°`], steps: ['시계 한 칸 = 30°', `${hour}칸 = ${clock}°`].concat(clock > 180 ? [`360° − ${clock}° = ${360 - clock}°`] : []).concat([`작은 각 = ${small}°`]) }),
       keyQ(`각도기 위에서 ${start}°인 각을 ${add}°만큼 더 벌리면 몇 도가 될까요?`, start + add, { suffix: '°', hints: ['각을 벌리면 각도가 커져요.', `${start} + ${add} = ${start + add}`], steps: [`${start}° + ${add}° = ${start + add}°`] }),
       angleQ('각도기를 움직여 75°를 만들어 보세요.', 75, 3, { hints: ['60°와 90° 사이예요.', '75°는 예각이에요.'], steps: ['75° = 예각'] })
     ];
@@ -1546,6 +1582,7 @@ const g4_muldiv = [
     const a = ri(12, 34), b = ri(12, 24), ans = a * b;
     const c = ri(21, 43), d = ri(11, 23), ans2 = c * d;
     const e1 = ri(3, 6) * 10 + ri(1, 3), e2 = ri(2, 4) * 10 + ri(1, 4); const est = e1 * e2;
+    const r1 = Math.round(e1 / 10) * 10, r2 = Math.round(e2 / 10) * 10, ansE = r1 * r2;
     const w = ri(15, 35), lines = ri(11, 19), tot = w * lines;
     const pairs = [];
     while (pairs.length < 4) {
@@ -1556,9 +1593,9 @@ const g4_muldiv = [
     return [
       keyQ(`${a} × ${b} = ?`, ans, { hints: ['두 자리 × 두 자리: 십의 자리 곱과 일의 자리 곱을 나눠 더해요.', `${a} × ${Math.floor(b / 10) * 10} = ${a * Math.floor(b / 10) * 10}, ${a} × ${b % 10} = ${a * (b % 10)}`], steps: [`${a} × ${Math.floor(b / 10) * 10} = ${a * Math.floor(b / 10) * 10}`, `${a} × ${b % 10} = ${a * (b % 10)}`, `합 ${ans}`] }),
       blankQ('빈칸에 알맞은 수를 넣어 보세요.', [String(c), '×', String(d), '=', B(ans2)], { hints: ['두 자리 × 두 자리', `${c} × ${d % 10} = ${c * (d % 10)}, ${c} × ${Math.floor(d / 10) * 10} = ${c * Math.floor(d / 10) * 10}`], steps: [`${c * (d % 10)} + ${c * Math.floor(d / 10) * 10} = ${ans2}`] }),
-      choiceQ(`어림해 보세요. ${e1} × ${e2}은 대략 얼마일까요?`, String(Math.round(e1 / 10) * 10 * Math.round(e2 / 10) * 10), [String(est), String(Math.round(e1 / 10) * 10 * Math.round(e2 / 10)), String(Math.round(e1 / 10) * 10 * Math.round(e2 / 10) * 100)], { hints: ['각 수를 편한 수로 어림해요.', `${Math.round(e1 / 10) * 10} × ${Math.round(e2 / 10) * 10}`], steps: [`${e1} ≈ ${Math.round(e1 / 10) * 10}, ${e2} ≈ ${Math.round(e2 / 10) * 10}`, `${Math.round(e1 / 10) * 10} × ${Math.round(e2 / 10) * 10} = ${Math.round(e1 / 10) * 10 * Math.round(e2 / 10) * 10}`] }),
+      choiceQ(`각 수를 반올림하여 어림해 보세요. ${e1} × ${e2}은 대략 얼마일까요?`, String(ansE), pickWrongs(ansE, [String(r1 * (r2 + 10)), String((r1 + 10) * r2), String(r1 * (r2 - 10)), String(ansE + 100), String(ansE / 10), String(ansE * 10)]), { hints: ['각 수를 일의 자리에서 반올림해요.', `${r1} × ${r2}`], steps: [`${e1} ≈ ${r1}, ${e2} ≈ ${r2}`, `${r1} × ${r2} = ${ansE}`] }),
       keyQ(`한 줄에 ${w}자씩 ${lines}줄이 있는 글판이 있어요. 모두 몇 자일까요?`, tot, { suffix: '자', hints: [`${w} × ${lines}`, `${w} × ${lines} = ${tot}`], steps: [`${w} × ${lines} = ${tot}자`] }),
-      matchQ('곱셈식과 알맞은 값를 짝지어 보세요.', pairs, { hints: ['십의 자리 곱과 일의 자리 곱을 나눠요.', `${pairs[0].l} = ${pairs[0].r}`], steps: pairs.map(p => `${p.l} = ${p.r}`) })
+      matchQ('곱셈식과 알맞은 값을 짝지어 보세요.', pairs, { hints: ['십의 자리 곱과 일의 자리 곱을 나눠요.', `${pairs[0].l} = ${pairs[0].r}`], steps: pairs.map(p => `${p.l} = ${p.r}`) })
     ];
   },
   () => {
@@ -1594,11 +1631,11 @@ const g4_move = [
       return { start, target };
     }
     const a = makeMove(2, 0), b = makeMove(0, -2), c = makeMove(-1, 2), d = makeMove(1, 1);
-    const dirName = (dx, dy) => dx > 0 ? `오른쪽으로 ${dx}칸` : dx < 0 ? `왼쪽으로 ${-dx}칸` : dy > 0 ? `아래로 ${dy}칸` : `위로 ${-dy}칸`;
+    const dirName = (dx, dy) => { const p = []; if (dx > 0) p.push(`오른쪽으로 ${dx}칸`); if (dx < 0) p.push(`왼쪽으로 ${-dx}칸`); if (dy > 0) p.push(`아래로 ${dy}칸`); if (dy < 0) p.push(`위로 ${-dy}칸`); return p.join(', '); };
     const mk = (q, dx, dy) => shapeQ('점선 자리로 도형을 옮겨 보세요. (밀기)', q.start, q.target, ['move'], { hints: [`${dirName(dx, dy)} 밀면 돼요.`, '방향 버튼을 누르거나 도형을 손가락으로 끌어 보세요.'], steps: [`${dirName(dx, dy)} 밀면 점선 자리와 똑같아져요.`] });
     return [
       mk(a, 2, 0), mk(b, 0, -2),
-      choiceQ('도형을 평면 위에서 밀었을 때 변하지 않는 것은?', '모양과 크기', ['위치', '방향', '색깔'], { hints: ['밀기는 위치만 옮기는 거예요.', '모양과 크기는 그대로예요.'], steps: ['밀기: 모양과 크기는 그대로, 위치만 바뀜'] }),
+      choiceQ('도형을 평면 위에서 밀었을 때 변하지 않는 것은?', '모양과 크기', ['위치', '도형이 놓인 곳', '도형의 자리'], { hints: ['밀기는 위치만 옮기는 거예요.', '모양과 크기는 그대로예요.'], steps: ['밀기: 모양과 크기는 그대로, 위치만 바뀜'] }),
       mk(c, -1, 2), mk(d, 1, 1)
     ];
   },
@@ -1672,15 +1709,15 @@ const g4_frac = [
   () => {
     const w = ri(1, 3), n = ri(1, 4), d = ri(5, 9);
     const imp = w * d + n;
-    const w2 = ri(1, 2), n2 = ri(1, 3), d2 = ri(4, 6); const add = ri(1, d2 - 1 - n2 > 0 ? d2 - 1 - n2 : 1);
-    const mw = ri(1, 3), mn = ri(1, 5), md = ri(4, 6); const tot = w2 * d2 + n2 + add; // 2와 3/8 + 1과 5/8 → 4
+    const w2 = ri(1, 2), n2 = ri(1, 3); const add = ri(1, d - 1 - n2);
+    const mw = ri(1, 3), mn = ri(1, 5), md = ri(4, 6); const tot = w2 * d + n2 + add;
     const aw = ri(1, 3), an = ri(1, 5) - 1, ad = ri(2, 4);
     return [
-      choiceQ(`1과 ${n}/${d}을 가분수로 바르게 나타낸 것은?`, `${d + n}/${d}`, [`${n}/${d + 1}`, `${1}/${d + n}`, `${d}/${d + n}`], { hints: ['1 = 분모와 분자가 같은 분수예요.', `1 = ${d}/${d}, ${d}/${d} + ${n}/${d} = ${d + n}/${d}`], steps: [`1 = ${d}/${d}`, `${d}/${d} + ${n}/${d} = ${d + n}/${d}`] }),
+      choiceQ(`${w}과 ${n}/${d}을 가분수로 바르게 나타낸 것은?`, `${w * d + n}/${d}`, pickWrongs(`${w * d + n}/${d}`, [`${n}/${d + 1}`, `${w}/${d + n}`, `${d}/${d + n}`, `${w * d + n}/${d + 1}`, `${w * d}/${d}`, `${w * d + n - 1}/${d}`, `${n}/${d}`, `${d}/${n}`]), { hints: [`${w} = ${w * d}/${d}${josaNum(w * d, '으로', '로')} 바꿔요.`, `${w * d}/${d} + ${n}/${d} = ${w * d + n}/${d}`], steps: [`${w} = ${w * d}/${d}`, `${w * d}/${d} + ${n}/${d} = ${w * d + n}/${d}`] }),
       fracQ(`1과 ${n2}/${d} + ${add}/${d} = ? (가분수로 답하세요)`, d + n2 + add, d, { hints: [`1과 ${n2}/${d} = ${d + n2}/${d}`, `분자끼리 더해요.`], steps: [`1과 ${n2}/${d} = ${d + n2}/${d}`, `${d + n2} + ${add} = ${d + n2 + add}`, `→ ${d + n2 + add}/${d}`] }),
-      choiceQ('2와 3/8 + 1과 5/8의 값은?', '4', ['3과 8/8', '4와 1/8', '3'], { hints: ['분수 부분 3/8 + 5/8 = 1이에요.', '2 + 1 + 1 = 4'], steps: ['3/8 + 5/8 = 8/8 = 1', '2 + 1 + 1 = 4'] }),
+      choiceQ('2와 3/8 + 1과 5/8의 값은?', '4', ['3과 7/8', '4와 1/8', '3'], { hints: ['분수 부분 3/8 + 5/8 = 1이에요.', '2 + 1 + 1 = 4'], steps: ['3/8 + 5/8 = 8/8 = 1', '2 + 1 + 1 = 4'] }),
       choiceQ('2와 3/5 − 1과 1/5의 값은?', '1과 2/5', ['1과 4/5', '1과 2/4', '3과 4/5'], { hints: ['정수끼리, 분수끼리 빼요.', '2−1=1, 3/5−1/5=2/5'], steps: ['2 − 1 = 1', '3/5 − 1/5 = 2/5', '→ 1과 2/5'] }),
-      choiceQ(`물 1과 1/2 L를 마시고, ${pick([1, 2])}/2 L를 더 마셨습니다. 모두 몇 L일까요?`, '2 L', ['1과 3/2 L', '1 L', '3 L'], { hints: ['1/2 L + 1/2 L = 1 L예요.', '1 + 1 = 2 L'], steps: ['1/2 + 1/2 = 1', '1과 1/2 + 1/2 = 2 L'] })
+      choiceQ('물 1과 1/2 L를 마시고, 1/2 L를 더 마셨습니다. 모두 몇 L일까요?', '2 L', ['1 L', '2와 1/2 L', '3 L'], { hints: ['1/2 L + 1/2 L = 1 L예요.', '1 + 1 = 2 L'], steps: ['1/2 + 1/2 = 1', '1과 1/2 + 1/2 = 2 L'] })
     ];
   },
   () => {
@@ -1707,7 +1744,7 @@ function bargraphQ(prompt, values, labels, o = {}) {
 const g4_graph = [
   () => {
     const labels = ['사과', '포도', '딸기', '바나나'];
-    const values = [ri(4, 9), ri(4, 9), ri(4, 9), ri(4, 9)];
+    const values = shuffle([4, 5, 6, 7, 8, 9]).slice(0, 4);
     const i = ri(0, 3); const maxI = values.indexOf(Math.max(...values)); const minI = values.indexOf(Math.min(...values));
     const g = (title) => ({ kind: 'bargraph', labels, values: values.slice(), max: Math.max(...values) + 1, title });
     return [
@@ -1726,20 +1763,30 @@ const g4_graph = [
     return [
       (() => { const g2 = () => ({ kind: 'bargraph', labels, values: values.slice(), max: Math.max(...values) + 1, title: '도서관에서 빌린 책' }); return keyQ(`${labels[j]}에 빌린 책은 ${values[j]}권, ${labels[jj]}에 빌린 책은 ${values[jj]}권이에요. 차이는 몇 권일까요?`, Math.abs(values[j] - values[jj]), { suffix: '권', visual: g2(), hints: ['큰 값에서 작은 값을 빼요.', `${Math.max(values[j], values[jj])} − ${Math.min(values[j], values[jj])}`], steps: [`${Math.max(values[j], values[jj])} − ${Math.min(values[j], values[jj])} = ${Math.abs(values[j] - values[jj])}권`] }); })(),
       (() => { const g2 = () => ({ kind: 'bargraph', labels, values: values.slice(), max: Math.max(...values) + 1, title: '도서관에서 빌린 책' }); return keyQ('나흘 동안 빌린 책은 모두 몇 권일까요?', values.reduce((a, b) => a + b, 0), { suffix: '권', visual: g2(), hints: ['네 막대의 높이를 모두 더해요.', values.join(' + ') + ' = ' + values.reduce((a, b) => a + b, 0)], steps: [`${values.join(' + ')} = ${values.reduce((a, b) => a + b, 0)}권`] }); })(),
-      choiceQ('빌린 책이 가장 많은 날과 가장 적은 날의 차이는?', `${Math.max(...values) - Math.min(...values)}권`, [`${Math.max(...values) + Math.min(...values)}권`, `${Math.max(...values)}권`, `${Math.min(...values)}권`], { visual: { kind: 'bargraph', labels, values: values.slice(), max: Math.max(...values) + 1, title: '도서관에서 빌린 책' }, hints: ['가장 높은 막대와 가장 낮은 막대를 찾아요.', `${Math.max(...values)} − ${Math.min(...values)}`], steps: [`가장 많은 날 ${Math.max(...values)}권`, `가장 적은 날 ${Math.min(...values)}권`, `차 ${Math.max(...values) - Math.min(...values)}권`] }),
+      choiceQ('빌린 책이 가장 많은 날과 가장 적은 날의 차이는?', `${Math.max(...values) - Math.min(...values)}권`, pickWrongs(`${Math.max(...values) - Math.min(...values)}권`, [`${Math.max(...values) + Math.min(...values)}권`, `${Math.max(...values)}권`, `${Math.min(...values)}권`, `${Math.max(...values) - Math.min(...values) + 1}권`, `${Math.max(...values) - Math.min(...values) + 2}권`, `${Math.max(...values) - Math.min(...values) + 3}권`, `${Math.max(...values) + 1}권`]), { visual: { kind: 'bargraph', labels, values: values.slice(), max: Math.max(...values) + 1, title: '도서관에서 빌린 책' }, hints: ['가장 높은 막대와 가장 낮은 막대를 찾아요.', `${Math.max(...values)} − ${Math.min(...values)}`], steps: [`가장 많은 날 ${Math.max(...values)}권`, `가장 적은 날 ${Math.min(...values)}권`, `차 ${Math.max(...values) - Math.min(...values)}권`] }),
       blankQ('막대그래프를 보고 빈칸을 채워 보세요.', [`${labels[i]}에 빌린 책은`, B(values[i]), '권이에요.'], { visual: { kind: 'bargraph', labels, values: values.slice(), max: Math.max(...values) + 1, title: '도서관에서 빌린 책' }, hints: ['해당 날의 막대 높이를 읽어요.', `${labels[i]} 막대의 높이는 ${values[i]}예요.`], steps: [`${labels[i]} = ${values[i]}권`] }),
-      matchQ('날짜와 빌린 책 권수를 짝지어 보세요.', labels.map((l, k) => ({ l, r: `${values[k]}권` })), { hints: ['막대의 높이를 차례로 읽어요.', `${labels[0]} → ${values[0]}권`], steps: labels.map((l, k) => `${l}: ${values[k]}권`) })
+      matchQ('날짜와 빌린 책 권수를 짝지어 보세요.', labels.map((l, k) => ({ l, r: `${values[k]}권` })), { visual: { kind: 'bargraph', labels, values: values.slice(), max: Math.max(...values) + 1, title: '도서관에서 빌린 책' }, hints: ['막대의 높이를 차례로 읽어요.', `${labels[0]} → ${values[0]}권`], steps: labels.map((l, k) => `${l}: ${values[k]}권`) })
     ];
   },
   () => {
     const labels = ['월', '화', '수', '목', '금'];
-    const values = [ri(5, 12), ri(5, 12), ri(5, 12), ri(5, 12), ri(5, 12)];
+    let values, sum, nearIdx;
+    do {
+      values = [ri(5, 12), ri(5, 12), ri(5, 12), ri(5, 12), ri(5, 12)];
+      sum = values.reduce((a, b) => a + b, 0);
+      const dist = values.map(v => Math.abs(5 * v - sum));
+      const m = Math.min(...dist);
+      const best = dist.map((d, i) => d === m ? i : -1).filter(i => i >= 0);
+      nearIdx = best.length === 1 ? best[0] : -1;
+    } while (nearIdx < 0);
+    const avgTxt = String(Math.round(sum / 5 * 10) / 10);
     const g = (title) => ({ kind: 'bargraph', labels, values: values.slice(), max: Math.max(...values) + 1, title });
-    const sum = values.reduce((a, b) => a + b, 0); const target = ri(2, 4) * 5;
+    const a3 = values[0] + values[1] + values[2], b2 = values[3] + values[4];
+    const target = ri(2, 4) * 5;
     return [
       keyQ('월요일부터 금요일까지 모두 몇 권의 책을 읽었을까요?', sum, { suffix: '권', visual: g('요일별 읽은 책 수'), hints: ['다섯 막대의 높이를 모두 더해요.', `${values.join(' + ')} = ${sum}`], steps: [`${values.join(' + ')} = ${sum}권`] }),
-      keyQ('수요일까지 읽은 책과 목요일부터 금요일까지 읽은 책의 차이는 몇 권일까요?', Math.abs((values[0] + values[1] + values[2]) - (values[3] + values[4])), { suffix: '권', visual: g('요일별 읽은 책 수'), hints: ['앞의 세 날과 뒤의 두 날을 각각 더해요.', `(${values[0]}+${values[1]}+${values[2]}) − (${values[3]}+${values[4]})`], steps: [`월~수: ${values[0] + values[1] + values[2]}권`, `목~금: ${values[3] + values[4]}권`, `차: ${Math.abs((values[0] + values[1] + values[2]) - (values[3] + values[4]))}권`] }),
-      choiceQ('하루 평균 읽은 책 수에 가장 가까운 날은?', labels[values.indexOf(Math.round(sum / 5))] || labels[0], labels.filter(l => l !== (labels[values.indexOf(Math.round(sum / 5))] || labels[0])).slice(0, 3), { visual: g('요일별 읽은 책 수'), hints: ['전체 합을 5로 나누면 하루 평균이에요.', `전체 ${sum}권 ÷ 5 = ${(sum / 5).toFixed(1)}권`], steps: [`합계 ${sum}권`, `평균 ${(sum / 5).toFixed(1)}권에 가장 가까운 막대 찾기`] }),
+      keyQ('수요일까지 읽은 책과 목요일부터 금요일까지 읽은 책의 차이는 몇 권일까요?', Math.abs(a3 - b2), { suffix: '권', visual: g('요일별 읽은 책 수'), hints: ['앞의 세 날과 뒤의 두 날을 각각 더해요.', `${Math.max(a3, b2)} − ${Math.min(a3, b2)} = ${Math.abs(a3 - b2)}`], steps: [`월~수: ${a3}권`, `목~금: ${b2}권`, `차: ${Math.abs(a3 - b2)}권`] }),
+      choiceQ('하루 평균 읽은 책 수에 가장 가까운 날은?', labels[nearIdx], labels.filter((_, k) => k !== nearIdx), { visual: g('요일별 읽은 책 수'), hints: ['전체 합을 5로 나누면 하루 평균이에요.', `전체 ${sum}권 ÷ 5 = ${avgTxt}권`], steps: [`합계 ${sum}권`, `평균 ${avgTxt}권`, `${labels[nearIdx]} 막대(${values[nearIdx]}권)가 평균 ${avgTxt}권에 가장 가까워요`] }),
       keyQ(`다음 주에는 이번 주보다 하루에 2권씩 더 읽으려 해요. 다섯 날 동안 모두 몇 권을 읽어야 할까요?`, sum + 10, { suffix: '권', visual: g('요일별 읽은 책 수'), hints: ['하루에 2권씩 5일이면 10권을 더 읽어요.', `${sum} + 10 = ${sum + 10}`], steps: [`2 × 5 = 10권`, `${sum} + 10 = ${sum + 10}권`] }),
       blankQ('가장 많이 읽은 날과 가장 적게 읽은 날의 차를 구해 보세요.', ['가장 많은 날 − 가장 적은 날 =', B(Math.max(...values) - Math.min(...values)), '권'], { visual: g('요일별 읽은 책 수'), hints: ['가장 높은 막대와 가장 낮은 막대를 찾아요.', `${Math.max(...values)} − ${Math.min(...values)} = ${Math.max(...values) - Math.min(...values)}`], steps: [`${Math.max(...values)} − ${Math.min(...values)} = ${Math.max(...values) - Math.min(...values)}권`] })
     ];
@@ -1759,7 +1806,7 @@ const g5_divmult = [
     const pairs = [{ l: '12의 약수의 개수', r: '6개' }, { l: '9의 약수의 개수', r: '3개' }, { l: '16의 약수의 개수', r: '5개' }, { l: '24의 약수의 개수', r: '8개' }];
     const k = pick([12, 15, 18, 20]); const kdivs = []; for (let i = 1; i <= k; i++) if (k % i === 0) kdivs.push(i);
     return [
-      choiceQ(`${n}의 약수가 아닌 것은?`, nonDiv, divs.slice(0, 3).filter(d => d !== nonDiv), { hints: [`${n}을 나누어떨어지게 하는 수가 약수예요.`, `${nonDiv}로 ${n}을 나누면 나머지가 생겨요.`], steps: [`${n}의 약수: ${divs.join(', ')}`, `${nonDiv}는 약수가 아니에요.`] }),
+      choiceQ(`${n}의 약수가 아닌 것은?`, nonDiv, shuffle(divs.filter(d => d !== nonDiv)).slice(0, 3), { hints: [`${n}을 나누어떨어지게 하는 수가 약수예요.`, `${nonDiv}로 ${n}을 나누면 나머지가 생겨요.`], steps: [`${n}의 약수: ${divs.join(', ')}`, `${nonDiv}는 약수가 아니에요.`] }),
       keyQ(`${n}의 약수는 모두 몇 개일까요?`, divs.length, { suffix: '개', hints: ['1부터 차례로 나누어떨어지는 수를 세어요.', `${n}의 약수: ${divs.join(', ')}`], steps: [`${n}의 약수: ${divs.join(', ')}`, `모두 ${divs.length}개`] }),
       choiceQ(`다음 중 ${m}의 배수는?`, mult, [nonMult, mult + m + 1, m - 1], { hints: [`${m}를 곱해서 나오는 수가 배수예요.`, `${m} × ${mult / m} = ${mult}`], steps: [`${m} × ${mult / m} = ${mult}`, `→ ${mult}는 ${m}의 배수`] }),
       matchQ('수와 약수의 개수를 짝지어 보세요.', pairs, { hints: ['1과 자기 자신도 약수예요.', '12의 약수는 1, 2, 3, 4, 6, 12로 6개예요.'], steps: ['12→6개, 9→3개, 16→5개, 24→8개'] }),
@@ -1767,13 +1814,13 @@ const g5_divmult = [
     ];
   },
   () => {
-    const a = pick([8, 12, 16, 20, 24]), b = pick([12, 18, 24, 30, 36]);
+    const a = pick([8, 12, 16, 20, 24]); let b; do { b = pick([12, 18, 24, 30, 36]); } while (b === a);
     const g = gcd(a, b), l = lcm(a, b);
     const x = pick([12, 16, 20]), y = pick([18, 24, 28, 30]);
     const g2 = gcd(x, y), l2 = lcm(x, y);
     const p1 = pick([4, 6]), p2 = pick([8, 9, 10, 12]); const L = lcm(p1, p2);
     return [
-      keyQ(`${a}와 ${b}의 최대공약수는?`, g, { hints: ['두 수의 공통된 약수 중 가장 큰 수예요.', `${a}의 약수와 ${b}의 약수를 비교해 가장 큰 공통 약수를 찾아요.`], steps: [`${a}의 약수: ${[1, 2, 4, 8].filter(d => a % d === 0).join(', ')}...`, `${b}의 약수와 비교하면 최대공약수는 ${g}`] }),
+      keyQ(`${a}와 ${b}의 최대공약수는?`, g, { hints: ['두 수의 공통된 약수 중 가장 큰 수예요.', `${a}의 약수와 ${b}의 약수를 비교해 가장 큰 공통 약수를 찾아요.`], steps: [`${a}의 약수: ${divisorsOf(a).join(', ')}`, `${b}의 약수: ${divisorsOf(b).join(', ')}`, `공약수 중 가장 큰 수 = ${g}`] }),
       keyQ(`${p1}과 ${p2}의 최소공배수는?`, L, { hints: ['두 수의 공통된 배수 중 가장 작은 수예요.', `${p1}, ${2 * p1}, ${3 * p1}…과 ${p2}, ${2 * p2}…를 비교해요.`], steps: [`${p1}의 배수와 ${p2}의 배수를 차례로 비교`, `가장 작은 공통 배수 = ${L}`] }),
       keyQ(`사과 ${x}개와 귤 ${y}개를 똑같이 나누어 줄 때, 최대 몇 명에게 나누어 줄 수 있을까요?`, gcd(x, y), { suffix: '명', hints: ['똑같이 나누어 줄 수 있는 가장 많은 사람 수는 두 수의 최대공약수예요.', `${x}와 ${y}의 최대공약수를 구해요.`], steps: [`최대공약수(${x}, ${y}) = ${gcd(x, y)}`, `최대 ${gcd(x, y)}명`] }),
       keyQ(`${a}와 ${b}의 최소공배수는?`, l, { hints: ['최소공배수 = 두 수의 곱 ÷ 최대공약수', `${a} × ${b} ÷ ${g} = ${l}`], steps: [`최대공약수 ${g}`, `${a} × ${b} ÷ ${g} = ${l}`] }),
@@ -1781,12 +1828,12 @@ const g5_divmult = [
     ];
   },
   () => {
-    const base = pick([12, 10, 8, 6]); const cnt = Math.floor(100 / base);
-    const p = pick([3, 4, 5, 6]), q = pick([4, 5, 6]) === p ? p + 1 : pick([4, 5, 6]); const L = lcm(p, q);
-    const a = pick([36, 48, 60]), b = pick([48, 60, 72]); const g = gcd(a, b);
+    const base = pick([12, 10, 8, 6]); const cnt = Math.floor(100 / base); const q100 = Math.floor(100 / base), r100 = 100 % base;
+    const p = pick([3, 4, 5, 6]); let q; do { q = pick([4, 5, 6]); } while (q === p); const L = lcm(p, q);
+    const a = pick([36, 48, 60]); let b; do { b = pick([48, 60, 72]); } while (b === a); const g = gcd(a, b);
     const pairs = [{ l: '8, 12의 최대공약수', r: '4' }, { l: '8, 12의 최소공배수', r: '24' }, { l: '10, 15의 최대공약수', r: '5' }, { l: '10, 15의 최소공배수', r: '30' }];
     return [
-      keyQ(`100 이하의 자연수 중 ${base}의 배수는 모두 몇 개일까요?`, cnt, { suffix: '개', hints: [`${base} × 1, ${base} × 2 … 가 100 이하인 것의 개수예요.`, `100 ÷ ${base} = ${Math.floor(100 / base)} …`], steps: [`100 ÷ ${base} = ${Math.floor(100 / base)}`, `→ ${cnt}개`] }),
+      keyQ(`100 이하의 자연수 중 ${base}의 배수는 모두 몇 개일까요?`, cnt, { suffix: '개', hints: [`${base} × 1, ${base} × 2 … 가 100 이하인 것의 개수예요.`, r100 === 0 ? `100 = ${base} × ${q100}` : `100 ÷ ${base} = ${q100} … ${r100}`], steps: [r100 === 0 ? `100 = ${base} × ${q100}` : `100 ÷ ${base} = ${q100} … ${r100}`, `→ ${cnt}개`] }),
       keyQ(`${p}일마다, ${q}일마다 만나는 두 친구가 오늘 만났어요. 다음에 다시 함께 만나는 날은 며칠 뒤일까요?`, L, { suffix: '일', hints: ['두 수의 최소공배수를 구해요.', `${p}와 ${q}의 최소공배수 = ${L}`], steps: [`최소공배수(${p}, ${q}) = ${L}`, `→ ${L}일 뒤`] }),
       choiceQ('약수가 2개뿐인 수를 무엇이라고 할까요?', '소수', ['합성수', '짝수', '배수'], { hints: ['1과 자기 자신만 약수인 수예요.', '2, 3, 5, 7처럼요.'], steps: ['약수가 2개뿐인 수 = 소수'] }),
       keyQ(`${a}와 ${b}의 최대공약수는?`, g, { hints: ['두 수를 나누는 공통된 수 중 가장 큰 수예요.', `${a} = ${a / g} × ${g}, ${b} = ${b / g} × ${g}`], steps: [`최대공약수(${a}, ${b}) = ${g}`] }),
@@ -1798,44 +1845,52 @@ const g5_divmult = [
 /* 5-2 분수의 덧셈과 뺄셈 */
 const g5_frac = [
   () => {
-    const g = pick([2, 3, 4]); const n = ri(2, 5) * g, d = ri(3, 6) * g; const gg = gcd(n, d);
-    const n2 = ri(2, 5), d2 = ri(4, 8); const gg2 = gcd(n2, d2); const num = n2 / gg2, den = d2 / gg2;
+    const g = pick([2, 3, 4]); const a1 = ri(2, 4); const b1 = ri(a1 + 1, 6); const n = a1 * g, d = b1 * g; const gg = gcd(n, d);
+    const qn = n / gg, qd = d / gg;
+    let n2, d2, gg2, num, den;
+    do { const f = pick([2, 3, 4]); const an = ri(1, 4), bn = an + ri(1, 4); n2 = an * f; d2 = bn * f; gg2 = gcd(n2, d2); num = n2 / gg2; den = d2 / gg2; } while (gg2 < 2 || n2 >= d2 || num >= den || num === n2 || den === d2);
     const n3 = ri(2, 7), d3 = ri(4, 9); const mult = ri(2, 4);
     const pairL = `${n3}/${d3}`, pairR = `${n3 * mult}/${d3 * mult}`;
     return [
-      fracQ(`${n}/${d}을 기약분수로 약분하면?`, num, den, { hints: ['분자와 분모의 최대공약수로 나눠요.', `${n}과 ${d}의 최대공약수는 ${gg}예요.`], steps: [`최대공약수 ${gg}`, `${n}÷${gg}=${num}, ${d}÷${gg}=${den}`, `→ ${num}/${den}`] }),
+      fracQ(`${n}/${d}${josaNum(n, '을', '를')} 기약분수로 약분하면?`, qn, qd, { hints: ['분자와 분모의 최대공약수로 나눠요.', `${n}과 ${d}의 최대공약수는 ${gg}예요.`], steps: [`최대공약수 ${gg}`, `${n}÷${gg}=${qn}, ${d}÷${gg}=${qd}`, `→ ${qn}/${qd}`] }),
       keyQ('1/2과 1/3을 통분할 때 공통분모로 알맞은 가장 작은 수는?', 6, { hints: ['두 분모의 최소공배수를 구해요.', '2와 3의 최소공배수는 6이에요.'], steps: ['최소공배수(2, 3) = 6'] }),
       choiceQ('3/4와 크기가 같은 분수는?', '6/8', ['4/3', '9/16', '3/8'], { hints: ['분자와 분모에 같은 수를 곱해요.', '3×2=6, 4×2=8'], steps: ['3/4 = 6/8'] }),
-      choiceQ(`${n2}/${d2}를 기약분수로 바르게 약분한 것은?`, `${num}/${den}`, [`${num + 1}/${den}`, `${num}/${den + 1}`, `${n2}/${d2 - 1}`], { hints: ['분자와 분모의 최대공약수로 나눠요.', `${n2}와 ${d2}의 최대공약수는 ${gg2}`], steps: [`최대공약수 ${gg2}`, `→ ${num}/${den}`].map((x, i) => i === 0 ? `분자·분모의 최대공약수 ${gg2}` : x) }),
+      choiceQ(`${n2}/${d2}${josaNum(n2, '을', '를')} 기약분수로 바르게 약분한 것은?`, `${num}/${den}`, pickWrongs(`${num}/${den}`, [`${num + 1}/${den}`, `${num}/${den + 1}`, `${n2}/${d2 - 1}`, `${num}/${den + 2}`, `${num - 1 > 0 ? num - 1 : num + 2}/${den}`, `${den}/${num}`, `${num}/${d2}`]), { hints: ['분자와 분모의 최대공약수로 나눠요.', `${n2}와 ${d2}의 최대공약수는 ${gg2}`], steps: [`최대공약수 ${gg2}`, `${n2} ÷ ${gg2} = ${num}, ${d2} ÷ ${gg2} = ${den}`, `→ ${num}/${den}`] }),
       blankQ('통분해 빈칸을 채워 보세요.', ['1/2 =', B(3), '/6'], { hints: ['분모 2를 6으로 만들려면 3을 곱해요.', '분자에도 3을 곱해요: 1 × 3 = 3'], steps: ['2 × 3 = 6', '1 × 3 = 3', '→ 3/6'] })
     ];
   },
   () => {
-    const d1 = pick([2, 3, 4]), d2 = pick([3, 4, 6, 8]); const L = lcm(d1, d2);
-    const a = ri(1, d1 - 1), b = ri(1, d2 - 1); const num = a * (L / d1) + b * (L / d2);
+    const d1 = pick([2, 3, 4]); let d2; do { d2 = pick([3, 4, 6, 8]); } while (d2 === d1); const L = lcm(d1, d2);
+    let a, b, num; do { a = ri(1, d1 - 1); b = ri(1, d2 - 1); num = a * (L / d1) + b * (L / d2); } while (num >= L);
+    const nQ1 = L / d1 + L / d2; const nQ1r = redFrac(nQ1, L)[0], dQ1r = redFrac(nQ1, L)[1];
+    const numR = redFrac(num, L)[0], Lr = redFrac(num, L)[1];
     const d3 = pick([5, 6]), d4 = d3 === 6 ? pick([4, 8]) : pick([3, 4]); const L2 = lcm(d3, d4); const c = 2, e = 1; const num2 = c * (L2 / d3) - e * (L2 / d4);
     const x1 = pick([2, 3]), x2 = pick([3, 4]); const L3 = lcm(x1, x2); const n1 = ri(1, x1 - 1), n2 = ri(1, x2 - 1);
     const wordD = pick([4, 5, 6, 8]); const part1 = 1, part2 = ri(1, Math.floor(wordD / 2));
     return [
-      fracQ(`1/${d1} + 1/${x2 === d2 ? d2 : d2} = ?`.replace(`1/${x2 === d2 ? d2 : d2}`, `1/${d2}`).replace('1/1/', '1/'), 1 * (L / d1) + 1 * (L / d2), L, { hints: ['분모가 다르면 통분한 뒤 더해요.', `${d1}과 ${d2}의 최소공배수 ${L}을 공통분모로 해요.`], steps: [`공통분모 ${L}`, `1/${d1} = ${L / d1}/${L}, 1/${d2} = ${L / d2}/${L}`, `${L / d1} + ${L / d2} = ${L / d1 + L / d2} → ${L / d1 + L / d2}/${L}`] }),
+      fracQ(`1/${d1} + 1/${d2} = ?`, nQ1r, dQ1r, { hints: ['분모가 다르면 통분한 뒤 더해요.', `${d1}과 ${d2}의 최소공배수 ${L}을 공통분모로 해요.`], steps: [`공통분모 ${L}`, `1/${d1} = ${L / d1}/${L}, 1/${d2} = ${L / d2}/${L}`, `${L / d1} + ${L / d2} = ${nQ1}/${L}`].concat(dQ1r < L ? [`약분 → ${nQ1r}/${dQ1r}`] : []) }),
       fracQ(`${c}/${d3} − 1/${d4} = ?`, num2, L2, { hints: ['분모가 다르면 통분한 뒤 빼요.', `${d3}과 ${d4}의 최소공배수는 ${L2}이에요.`], steps: [`공통분모 ${L2}`, `${c}/${d3} = ${c * (L2 / d3)}/${L2}, 1/${d4} = ${L2 / d4}/${L2}`, `${c * (L2 / d3)} − ${L2 / d4} = ${num2} → ${num2}/${L2}`] }),
-      fracQ(`${a}/${d1} + ${b}/${d2} = ?`, a * (L / d1) + b * (L / d2), L, { hints: ['통분한 뒤 분자끼리 더해요.', `공통분모 ${L}: ${a * (L / d1)}/${L} + ${b * (L / d2)}/${L}`], steps: [`공통분모 ${L}`, `${a * (L / d1)} + ${b * (L / d2)} = ${num}`, `→ ${num}/${L}`] }),
+      fracQ(`${a}/${d1} + ${b}/${d2} = ?`, numR, Lr, { hints: ['통분한 뒤 분자끼리 더해요.', `공통분모 ${L}: ${a * (L / d1)}/${L} + ${b * (L / d2)}/${L}`], steps: [`공통분모 ${L}`, `${a * (L / d1)} + ${b * (L / d2)} = ${num}`, `→ ${num}/${L}`].concat(Lr < L ? [`약분 → ${numR}/${Lr}`] : []) }),
       fracQ(`책의 1/4을 월요일에, 1/2을 화요일에 읽었어요. 모두 읽은 부분은 전체의 얼마일까요?`, 3, 4, { hints: ['1/4 + 1/2을 계산해요.', '1/2 = 2/4이므로 1/4 + 2/4 = 3/4'], steps: ['1/2 = 2/4', '1/4 + 2/4 = 3/4'] }),
       choiceQ('1/3 + 1/2과 크기가 같은 것은?', '5/6', ['2/5', '1/6', '4/5'], { hints: ['통분해서 더해요.', '1/3 = 2/6, 1/2 = 3/6 → 5/6'], steps: ['1/3 = 2/6, 1/2 = 3/6', '2/6 + 3/6 = 5/6'] })
     ];
   },
   () => {
-    const d1 = pick([3, 4, 5]), d2 = pick([6, 8, 10]); const L = lcm(d1, d2); const a = ri(1, d1 - 1), b = ri(1, d2 - 1); const num = a * (L / d1) + b * (L / d2);
+    const d1 = pick([3, 4, 5]); let d2; do { d2 = pick([6, 8, 10]); } while (d2 === d1); const L = lcm(d1, d2);
+    let a, b, num; do { a = ri(1, d1 - 1); b = ri(1, d2 - 1); num = a * (L / d1) + b * (L / d2); } while (num >= L);
+    const numR = redFrac(num, L)[0], Lr = redFrac(num, L)[1];
     const d3 = pick([5, 6]), d4 = d3 === 6 ? pick([4, 8]) : pick([3, 4]); const L2 = lcm(d3, d4); const num2 = 2 * (L2 / d3) - 1 * (L2 / d4);
-    const w = pick([1, 2]); const wd = pick([2, 4]); const w1 = w * wd + (wd - 1); const used = pick([1, 2]) + '/' + (pick([2, 4]) === wd ? wd * 2 : wd); // 1과 1/2 − 3/4
-    const totN = 3, totD = 2, subN = 3, subD = 4; const ansN = totN * subD - subN * totD; const ansD = totD * subD;
+    const totN = 3, totD = 2, subN = 3, subD = 4; const ansN = redFrac(totN * subD - subN * totD, totD * subD)[0], ansD = redFrac(totN * subD - subN * totD, totD * subD)[1];
     const pairs = [{ l: '1/2', r: '4/8' }, { l: '2/3', r: '8/12' }, { l: '3/5', r: '9/15' }, { l: '5/6', r: '10/12' }];
-    const big = pick([[3, 4, 2, 3], [5, 6, 3, 4], [2, 3, 5, 8]]);
+    const fracPool = [[3, 4], [2, 3], [5, 6], [3, 5], [4, 7], [5, 8], [7, 9], [3, 7], [5, 7], [4, 5], [2, 5], [7, 10]];
+    const big4 = shuffle(fracPool).slice(0, 4);
+    const bigTxt = big4.map(([x, y]) => `${x}/${y}`);
+    let bigI = 0; for (let k = 1; k < 4; k++) if (big4[k][0] * big4[bigI][1] > big4[bigI][0] * big4[k][1]) bigI = k;
     return [
-      fracQ(`${a}/${d1} + ${b}/${d2} = ? (기약분수로)`, num, L, { hints: ['통분한 뒤 더하고 약분해요.', `공통분모 ${L}: ${a * (L / d1)}/${L} + ${b * (L / d2)}/${L} = ${num}/${L}`], steps: [`공통분모 ${L}`, `${a * (L / d1)} + ${b * (L / d2)} = ${num}`, `${num}/${L}${num % 1 === 0 ? '' : ''}`] }),
+      fracQ(`${a}/${d1} + ${b}/${d2} = ? (기약분수로)`, numR, Lr, { hints: ['통분한 뒤 더하고, 약분할 수 있으면 약분해요.', `공통분모 ${L}: ${a * (L / d1)}/${L} + ${b * (L / d2)}/${L} = ${num}/${L}`], steps: [`공통분모 ${L}`, `${a * (L / d1)} + ${b * (L / d2)} = ${num} → ${num}/${L}`].concat(Lr < L ? [`최대공약수 ${L / Lr}${josaNum(L / Lr, '으로', '로')} 약분 → ${numR}/${Lr}`] : [`${numR}/${Lr}은 이미 기약분수`]) }),
       fracQ(`${2}/${d3} − 1/${d4} = ?`, num2, L2, { hints: ['통분해서 빼고 약분해요.', `공통분모 ${L2}`], steps: [`공통분모 ${L2}`, `분자: ${2 * (L2 / d3)} − ${L2 / d4} = ${num2}`, `→ ${num2}/${L2}`] }),
       fracQ(`물 1과 1/2 L 중 3/4 L를 마셨어요. 남은 물은 몇 L일까요?`, ansN, ansD, { hints: ['1과 1/2을 가분수로 바꿔요: 3/2', '3/2 − 3/4 = 6/4 − 3/4'], steps: ['1과 1/2 = 3/2 = 6/4', '6/4 − 3/4 = 3/4 L'] }),
-      choiceQ(`${big[0]}/${big[1]}과 ${big[2]}/${big[3]} 중 더 큰 분수는?`, `${big[0]}/${big[1]}` > 0 && (big[0] / big[1] > big[2] / big[3]) ? `${big[0]}/${big[1]}` : `${big[2]}/${big[3]}`, (big[0] / big[1] > big[2] / big[3]) ? [`${big[2]}/${big[3]}`, '같아요', '분모가 커서 알 수 없어요'] : [`${big[0]}/${big[1]}`, '같아요', '분모가 커서 알 수 없어요'], { hints: ['통분해서 비교하면 쉬워요.', '분자와 분모에 상대 분모를 곱해 비교해요.'], steps: [`통분해서 비교하면 더 큰 수가 보여요.`] }),
+      choiceQ('다음 중 가장 큰 분수는?', bigTxt[bigI], pickWrongs(bigTxt[bigI], bigTxt.filter((_, k) => k !== bigI)), { hints: ['분모가 다르면 통분하거나, 분자와 다른 분수의 분모를 곱해 비교해요.', '가장 큰 분수를 찾아요.'], steps: [`가장 큰 분수: ${bigTxt[bigI]}`].concat(big4.map(([x, y], k) => k === bigI ? null : `${big4[bigI][0]}×${y}=${big4[bigI][0] * y} > ${x}×${big4[bigI][1]}=${x * big4[bigI][1]} → ${bigTxt[bigI]} > ${bigTxt[k]}`).filter(Boolean)) }),
       matchQ('크기가 같은 분수를 짝지어 보세요.', pairs, { hints: ['분자와 분모에 같은 수를 곱했는지 봐요.', '1/2 = 4/8'], steps: ['1/2=4/8, 2/3=8/12, 3/5=9/15, 5/6=10/12'] })
     ];
   }
@@ -1844,7 +1899,7 @@ const g5_frac = [
 /* 5-3 다각형의 둘레와 넓이 */
 const g5_shape = [
   () => {
-    const w = ri(4, 9), h = ri(3, 8), s = ri(3, 9);
+    const w = ri(4, 9), s = ri(3, 9); let h = ri(3, 8); while (h === w) h = ri(3, 8);
     return [
       keyQ(`가로 ${w}cm, 세로 ${h}cm인 직사각형의 둘레는 모두 몇 cm일까요?`, 2 * (w + h), { suffix: 'cm', hints: ['직사각형의 둘레 = (가로 + 세로) × 2', `(${w} + ${h}) × 2 = ${2 * (w + h)}`], steps: [`${w} + ${h} = ${w + h}`, `${w + h} × 2 = ${2 * (w + h)}cm`] }),
       keyQ(`가로 ${w}cm, 세로 ${h}cm인 직사각형의 넓이는 모두 몇 cm²일까요?`, w * h, { suffix: 'cm²', hints: ['직사각형의 넓이 = 가로 × 세로', `${w} × ${h} = ${w * h}`], steps: [`${w} × ${h} = ${w * h}cm²`] }),
@@ -1854,7 +1909,7 @@ const g5_shape = [
     ];
   },
   () => {
-    const b = ri(6, 12), h = ri(4, 9), t = ri(6, 12), ht = ri(4, 9);
+    const b = ri(6, 12), h = ri(4, 9), t = ri(6, 12), ht = pick([4, 6, 8]);
     return [
       keyQ(`밑변 ${b}cm, 높이 ${h}cm인 평행사변형의 넓이는 몇 cm²일까요?`, b * h, { suffix: 'cm²', hints: ['평행사변형의 넓이 = 밑변 × 높이', `${b} × ${h} = ${b * h}`], steps: [`${b} × ${h} = ${b * h}cm²`] }),
       keyQ(`밑변 ${t}cm, 높이 ${ht}cm인 삼각형의 넓이는 몇 cm²일까요?`, t * ht / 2, { suffix: 'cm²', hints: ['삼각형의 넓이 = 밑변 × 높이 ÷ 2', `${t} × ${ht} ÷ 2 = ${t * ht / 2}`], steps: [`${t} × ${ht} = ${t * ht}`, `${t * ht} ÷ 2 = ${t * ht / 2}cm²`] }),
@@ -1864,11 +1919,11 @@ const g5_shape = [
     ];
   },
   () => {
-    const top = ri(3, 6), bot = top + ri(2, 5), h = ri(4, 8); const trap = (top + bot) * h / 2;
+    const top = ri(3, 6), bot = top + ri(2, 5), h = pick([4, 6, 8]); const trap = (top + bot) * h / 2;
     const per = ri(20, 34), w = ri(4, 9); const side = per % 2 === 0 ? per / 2 - w : per / 2 - w + 0.5;
     const side2 = w;
     const s = ri(6, 10), cut = ri(2, 4);
-    const area = ri(36, 72), base = pick([6, 8, 9]); const hh = area / base;
+    const base = pick([6, 8, 9]), hh = ri(4, 9), area = base * hh;
     return [
       keyQ(`사다리꼴의 윗변 ${top}cm, 아랫변 ${bot}cm, 높이 ${h}cm일 때 넓이는 몇 cm²일까요?`, trap, { suffix: 'cm²', hints: ['사다리꼴의 넓이 = (윗변 + 아랫변) × 높이 ÷ 2', `(${top} + ${bot}) × ${h} ÷ 2 = ${trap}`], steps: [`${top} + ${bot} = ${top + bot}`, `${top + bot} × ${h} = ${(top + bot) * h}`, `÷ 2 = ${trap}cm²`] }),
       (() => { const hh2 = ri(4, 9); const pp = 2 * (w + hh2); return keyQ(`직사각형의 둘레가 ${pp}cm이고 가로가 ${w}cm예요. 세로는 몇 cm일까요?`, hh2, { suffix: 'cm', hints: ['(가로 + 세로) × 2 = 둘레', `가로 + 세로 = ${pp / 2} → ${pp / 2} − ${w}`], steps: [`${pp} ÷ 2 = ${pp / 2}`, `${pp / 2} − ${w} = ${hh2}cm`] }); })(),
@@ -1890,7 +1945,7 @@ const g5_rule = [
       keyQ('수 배열의 규칙을 찾아 빈칸에 들어갈 수를 쓰세요.', s2 * Math.pow(2, 4), { visual: { kind: 'text', text: `${s2}, ${s2 * 2}, ${s2 * 4}, ${s2 * 8}, □` }, hints: ['곱해지는 규칙이에요.', `${s2 * 8} × 2 = ${s2 * 16}`], steps: [`2배씩 커지는 규칙`, `${s2 * 8} × 2 = ${s2 * 16}`] }),
       choiceQ('다음 수 배열에 들어갈 수는?', String(60), ['50', '40', '90'], { visual: { kind: 'text', text: '100, 90, 80, 70, □' }, hints: ['점점 작아지고 있어요.', '10씩 작아져요.'], steps: ['70 − 10 = 60'] }),
       blankQ('제곱수가 되는 규칙이에요. 빈칸을 채워 보세요.', ['1, 4, 9, 16,', B(25), ', 36'], { hints: ['1×1, 2×2, 3×3, 4×4 …', '5 × 5 = 25'], steps: ['5 × 5 = 25'] }),
-      keyQ('어떤 수보다 7씩 커지는 규칙이에요. 15 다음 수는?', 22, { hints: ['15에 7을 더해요.', '15 + 7 = 22'], steps: ['15 + 7 = 22'] })
+      keyQ('수가 7씩 커지는 규칙이에요. 15 다음 수는?', 22, { hints: ['15에 7을 더해요.', '15 + 7 = 22'], steps: ['15 + 7 = 22'] })
     ];
   },
   () => {
@@ -1916,7 +1971,7 @@ const g5_rule = [
       choiceQ('성냥개비로 사각형을 이어 붙입니다. 1개에 4개, 2개에 7개, 3개에 10개… 10개일 때 필요한 성냥개비는?', '31개', ['30개', '40개', '34개'], { visual: { kind: 'text', text: '1개 → 4, 2개 → 7, 3개 → 10 … 10개 → ?' }, hints: ['1개 늘 때마다 3개씩 늘어요.', '□ × 3 + 1 → 10 × 3 + 1 = 31'], steps: ['규칙: 사각형 수 × 3 + 1', '10 × 3 + 1 = 31개'] }),
       keyQ('○ = □ × 4 − 2일 때, □가 7이면 ○는 얼마일까요?', 7 * 4 - 2, { hints: ['□에 7을 넣어 계산해요.', '7 × 4 = 28, 28 − 2 = 26'], steps: ['7 × 4 = 28', '28 − 2 = 26'] }),
       blankQ('수 배열의 규칙을 찾아 빈칸을 채워 보세요.', ['1, 3, 6, 10, 15,', B(21), ', 28'], { hints: ['더해지는 수가 1씩 커져요: +2, +3, +4, +5…', '15 + 6 = 21'], steps: ['+2, +3, +4, +5, +6', '15 + 6 = 21'] }),
-      keyQ(`택시 기본요금이 4000원이고 1km마다 1000원씩 더 받아요. ${km}km를 탔을 때 요금은 얼마일까요?`, fare, { suffix: '원', hints: ['요금 = 4000 + 1000 × 거리', `4000 + 1000 × ${km} = ${fare}`], steps: [`1000 × ${km} = ${km * 1000}`, `4000 + ${km * 1000} = ${fare}원`] }),
+      keyQ(`택시 요금은 거리와 상관없이 기본요금 4000원이고, 1km 늘 때마다 1000원씩 추가로 받아요. ${km}km를 탔을 때 요금은 얼마일까요?`, fare, { suffix: '원', hints: ['요금 = 4000 + 1000 × 거리', `4000 + 1000 × ${km} = ${fare}`], steps: [`1000 × ${km} = ${km * 1000}`, `4000 + ${km * 1000} = ${fare}원`] }),
       matchQ('대응 관계식과 값을 짝지어 보세요.', pairs, { hints: ['식의 □ 자리에 주어진 수를 넣어요.', '○ = □ + 5, □=3 → 8'], steps: ['각 식에 □ 값을 넣어 계산해요.'] })
     ];
   }
@@ -1933,7 +1988,7 @@ function mirrorGridQ(axis, prompt, o = {}) {
     start = s0.map(([x, y]) => [x + ox, y + oy]);
     target = start.map(([x, y]) => [5 - x, y]);
   } else {
-    const ox = ri(0, 3), oy = ri(0, 1);
+    const ox = ri(0, 3), oy = 0;
     start = s0.map(([x, y]) => [x + ox, y + oy]);
     target = start.map(([x, y]) => [x, 5 - y]);
   }
@@ -1953,9 +2008,9 @@ const g5_sym = [
   () => {
     const pairs = [{ l: '선대칭도형', r: '대칭축을 따라 접으면 겹쳐요' }, { l: '점대칭도형', r: '한 점을 중심으로 180° 돌리면 겹쳐요' }, { l: '합동', r: '포개면 완전히 겹쳐요' }, { l: '대응변', r: '합동인 두 도형에서 서로 대응하는 변' }];
     return [
-      choiceQ('대칭축을 따라 접었을 때 완전히 겹치는 도형은?', '선대칭도형', ['점대칭도형', '합동도형', '평행사변형'], { hints: ['접는 선(대칭축)이 있어요.', '선대칭도형이에요.'], steps: ['대칭축을 따라 접으면 겹침 → 선대칭도형'] }),
+      choiceQ('대칭축을 따라 접었을 때 완전히 겹치는 도형은?', '선대칭도형', ['점대칭도형', '합동도형', '닮은 도형'], { hints: ['접는 선(대칭축)이 있어요.', '선대칭도형이에요.'], steps: ['대칭축을 따라 접으면 겹침 → 선대칭도형'] }),
       keyQ('정사각형의 대칭축은 모두 몇 개일까요?', 4, { suffix: '개', hints: ['가로, 세로, 두 대각선 방향이에요.', '4개예요.'], steps: ['정사각형의 대칭축: 4개'] }),
-      keyQ('직사각형의 대칭축은 모두 몇 개일까요?', 2, { suffix: '개', hints: ['가운데를 가로, 세로로 접어요.', '2개예요.'], steps: ['직사각형의 대칭축: 2개'] }),
+      keyQ('정사각형이 아닌 직사각형의 대칭축은 모두 몇 개일까요?', 2, { suffix: '개', hints: ['가운데를 가로, 세로로 접어요.', '2개예요.'], steps: ['직사각형의 대칭축: 2개'] }),
       choiceQ('한 점을 중심으로 180° 돌렸을 때 처음과 겹치는 도형은?', '점대칭도형', ['선대칭도형', '정삼각형', '이등변삼각형'], { hints: ['가운데 점을 중심으로 반 바퀴 돌려요.', '점대칭도형이에요.'], steps: ['180° 돌려 겹침 → 점대칭도형'] }),
       choiceQ('원의 대칭축은 모두 몇 개일까요?', '무수히 많다', ['1개', '2개', '4개'], { hints: ['원의 중심을 지나는 어떤 직선이든 대칭축이 돼요.', '무수히 많아요.'], steps: ['원의 대칭축은 무수히 많음'] })
     ];
@@ -1966,7 +2021,7 @@ const g5_sym = [
     return [
       keyQ('정삼각형의 대칭축은 모두 몇 개일까요?', 3, { suffix: '개', hints: ['꼭짓점과 마주 보는 변의 가운데를 이어요.', '3개예요.'], steps: ['정삼각형의 대칭축: 3개'] }),
       keyQ('정오각형의 대칭축은 모두 몇 개일까요?', 5, { suffix: '개', hints: ['꼭짓점의 수만큼 대칭축이 있어요.', '5개예요.'], steps: ['정오각형의 대칭축: 5개'] }),
-      choiceQ('선대칭도형이면서 점대칭도형인 것은?', '정사각형', ['정삼각형', '이등변삼각형', '평행사변형'], { hints: ['접어도 겹치고, 180° 돌려도 겹쳐야 해요.', '정사각형이에요.'], steps: ['정사각형: 선대칭 O, 점대칭 O'] }),
+      choiceQ('선대칭도형이면서 점대칭도형인 것은?', '정사각형', ['정삼각형', '이등변삼각형', '직각삼각형'], { hints: ['접어도 겹치고, 180° 돌려도 겹쳐야 해요.', '정사각형이에요.'], steps: ['정사각형: 선대칭 O, 점대칭 O'] }),
       keyQ(`한 변이 ${s}cm인 정사각형과 합동인 정사각형의 둘레는 몇 cm일까요?`, 4 * s, { suffix: 'cm', hints: ['합동이면 한 변의 길이도 같아요.', `${s} × 4 = ${4 * s}`], steps: [`한 변 ${s}cm`, `${s} × 4 = ${4 * s}cm`] }),
       m2
     ];
@@ -2615,7 +2670,7 @@ function barGraphSVG(v) {
   const slot = plotW / n;
   const bw = Math.min(46, slot * 0.56);
   const ticks = [];
-  const step = max <= 6 ? 1 : max <= 12 ? 2 : Math.ceil(max / 6);
+  const step = max <= 6 ? 1 : 2;
   for (let t = 0; t <= max; t += step) ticks.push(t);
   const yOf = (val) => T + plotH - (val / max) * plotH;
   const bars = v.values.map((val, i) => {
@@ -2623,7 +2678,6 @@ function barGraphSVG(v) {
     const y = yOf(val);
     const col = ['#B7A1F5', '#FF93AB', '#5FD3BE', '#FFC94D', '#7CC2FF'][i % 5];
     return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(H - B - y).toFixed(1)}" rx="8" fill="${col}"/>
-      <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 7).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">${val}</text>
       <text x="${(x + bw / 2).toFixed(1)}" y="${H - B + 20}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--sub)">${esc(v.labels[i])}</text>`;
   }).join('');
   const grid = ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${yOf(t).toFixed(1)}" y2="${yOf(t).toFixed(1)}" stroke="var(--line)" stroke-width="1"/>
