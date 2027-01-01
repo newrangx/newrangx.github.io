@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v78 (01-01: 1차 원본 vs 네온 롱블랙 문체 비교(12편) 페이지를 블로그 포스팅 묶음 맨 위에 추가) */
+/* 메인 허브 · hub.js · v79 (01-01: 기존 22편 롱블랙 문체 비교(수정 전 원본 vs v1 반영본) 페이지를 블로그 포스팅 묶음에 추가) */
 (() => {
   'use strict';
 
@@ -240,6 +240,10 @@
     { url: 'https://newrangx.github.io/blog-preview/topics5-20261231/',
       from: '치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건',
       to: '네온 롱블랙 문체 비교 12편 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건' },
+    /* v79 — 기존 22편 롱블랙 비교 페이지 추가 (2027-01-01) */
+    { url: 'https://newrangx.github.io/blog-preview/topics5-20261231/',
+      from: '네온 롱블랙 문체 비교 12편 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건',
+      to: '롱블랙 문체 비교 12편·기존 22편 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건' },
     /* SNS 캐러셀 · 릴스 — 글반장 SNS 인기글 큐레이터를 허브에서 삭제해 설명에서 뺀다 (2027-01-01) */
     { url: 'https://newrangx.github.io/gb-sns-preview/',
       from: 'POP 글씨 기원 캐러셀 8장(3인) · 글반장 SNS 카드뉴스(A·B안·3인) · 글반장 SNS 인기글 큐레이터',
@@ -349,7 +353,7 @@
       id: 'bloggroup',
       name: '블로그 포스팅',
       url: 'https://newrangx.github.io/blog-preview/topics5-20261231/',
-      desc: '네온 롱블랙 문체 비교 12편 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건',
+      desc: '롱블랙 문체 비교 12편·기존 22편 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건',
       locked: false
     },
     {
@@ -1548,6 +1552,7 @@
       { label: '따라 만들기 캐러셀 8장', sub: 'math4/carousel', url: 'https://newrangx.github.io/math4/carousel.html', name: '수학 놀이터 따라 만들기 캐러셀' }
     ],
     bloggroup: [
+      { label: '기존 22편 롱블랙 비교', sub: 'blog-preview/compare-existing22-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/compare-existing22-longblack-20270101.html', name: '기존 22편 롱블랙 문체 비교 — 수정 전 원본 백업 vs 롱블랙 문체 가이드 v1 반영본 문장 단위 색 구분' },
       { label: '네온 롱블랙 문체 비교 (12편)', sub: 'blog-preview/compare-neon-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/compare-neon-longblack-20270101.html', name: '네온 롱블랙 문체 비교 (12편) — 1차 원본·지과장 네온 원문·최종 발행본 문장 단위 색 구분 비교' },
       { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' },
       { label: '국내 마켓 15곳 비교 가이드 (출처 52건)', sub: 'blog-preview/korea-markets-guide-20270101.html', url: 'https://newrangx.github.io/blog-preview/korea-markets-guide-20270101.html', name: '국내 마켓 15곳 비교 가이드 — 스마트스토어·쿠팡·아이디어스 등 수수료·정산·입점 조건 (2027-01-01 확인, 출처 52건)' },
