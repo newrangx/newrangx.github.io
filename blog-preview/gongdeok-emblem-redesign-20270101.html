@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>공덕초 교표 벡터 복원·리디자인 — 177×138px를 SVG로 되살리다 (목업 7종)</title>
+<meta name="description" content="서울공덕초등학교 교표(177×138px 저화질 PNG)를 픽셀 계측으로 순수 SVG 벡터 복원하고, 리디자인 A·B안과 적용 목업 7종을 만든 뉴랑 작업실 포스팅 미리보기. SVG 6종·PNG 2048px·벡터 PDF·ZIP 바로 다운로드." />
+<meta property="og:title" content="공덕초 교표 벡터 복원·리디자인 (SVG·목업 7종)" />
+<meta property="og:description" content="177×138px 저화질 교표를 72° 회전 대칭 순수 SVG로 다시 그렸어요. 리디자인 두 안, 목업 일곱 장, 벡터 파일 묶음." />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://newrangx.github.io/blog-preview/gongdeok-assets/gongdeok-vectors-compare.webp" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C3BB5'/%3E%3Ctext x='32' y='26' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif' font-size='15' font-weight='800' letter-spacing='1'%3ENEW%3C/text%3E%3Ctext x='32' y='47' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif' font-size='17' font-weight='800'%3E%EB%89%B4%EB%9E%91%3C/text%3E%3C/svg%3E" />
+<style>
+:root{
+  --paper:#F6F3EC; --card:#FFFDF8; --ink:#17213A; --muted:#4E5768; --subtle:#6E7687; --line:#E1DACB; --line2:#EFEADF;
+  --brand:#1C3BB5; --brand-soft:#E5E9F8;
+  --green:#14654E; --amber:#E0872F; --navy:#1B3C6E;
+  --ok:#1E6B45; --ok-bg:#E7F3EC;
+  --shadow:0 1px 0 var(--line), 0 10px 30px -18px rgba(23,33,58,.28);
+  --maxw:1080px; --prose:760px;
+}
+html[data-theme="dark"]{
+  --paper:#11151C; --card:#171C26; --ink:#EEF1F6; --muted:#B7C0CE; --subtle:#8A94A6; --line:#2A3240; --line2:#222A36;
+  --brand:#8FA7FF; --brand-soft:#1C2747;
+  --green:#5BB89A; --amber:#F2A45B; --navy:#9DB7E8;
+  --ok:#7FD3A6; --ok-bg:#152A20;
+  --shadow:0 1px 0 var(--line), 0 10px 30px -18px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  font-size:16.5px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--brand)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.prose{max-width:var(--prose)}
+.prose p{margin:0 0 1.05em}
+.small{font-size:13.5px;color:var(--subtle);line-height:1.6}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em;font-size:15px}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:#1C3BB5;display:grid;place-items:center;color:#fff;font-size:9.5px;line-height:1.05;text-align:center;font-weight:800;letter-spacing:.02em}
+.brand small{font-weight:500;color:var(--subtle);font-size:12.5px;margin-left:2px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.tbtn:hover{border-color:var(--brand);color:var(--brand)}
+
+/* hero */
+.hero{padding:44px 0 10px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;letter-spacing:.03em;color:var(--brand);background:var(--brand-soft);padding:4px 12px;border-radius:999px;margin-bottom:16px}
+h1{font-size:clamp(30px,5.4vw,52px);line-height:1.16;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+.deck{font-size:clamp(16.5px,2vw,19px);color:var(--muted);line-height:1.68;margin:0;max-width:760px}
+.deck b{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{font-size:13px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;line-height:1.5}
+.chips li b{color:var(--ink);font-weight:800}
+.hero-art{margin:30px auto 0;max-width:560px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+.hero-art img{width:min(100%,430px);height:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.toc a{text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.toc a:hover{color:var(--brand);border-color:var(--brand)}
+
+/* sections */
+section{margin-top:76px;scroll-margin-top:64px}
+.sec-head{margin:0 0 18px}
+.sec-kicker{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--brand);margin-bottom:6px}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.22;letter-spacing:-.03em;margin:0;font-weight:800}
+h3{font-size:19px;line-height:1.35;letter-spacing:-.02em;margin:34px 0 10px;font-weight:800}
+.lead{font-size:17.5px;color:var(--muted);margin:0 0 14px;max-width:var(--prose)}
+
+/* notes / callouts */
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:16px 18px;margin:20px 0;max-width:var(--prose)}
+.note.warn{border-left-color:var(--amber)}
+.note h4{margin:0 0 8px;font-size:14.5px;letter-spacing:-.01em;font-weight:800}
+.note ul{margin:0;padding-left:18px}
+.note li{margin:4px 0;font-size:15px;color:var(--muted)}
+.note li b{color:var(--ink)}
+
+/* compare slider */
+.cmp{margin:22px 0 8px}
+.cmp-frame{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:14px;box-shadow:var(--shadow)}
+.cmp-stage{position:relative;aspect-ratio:177/138;border-radius:14px;overflow:hidden;background:#fff;user-select:none;touch-action:pan-y;cursor:ew-resize}
+.cmp-inner{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .25s ease}
+.cmp-stage.zoom .cmp-inner{transform:scale(2.1)}
+.cmp-inner .base{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.cmp-orig{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0);background:#fff}
+.cmp-orig img{width:100%;height:100%;object-fit:fill;image-rendering:pixelated}
+.cmp-handle{position:absolute;top:0;bottom:0;left:var(--p,50%);width:0;border-left:2px solid var(--brand);pointer-events:none}
+.cmp-handle::after{content:"";position:absolute;top:50%;left:-17px;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--brand);box-shadow:0 2px 10px rgba(0,0,0,.25);border:3px solid #fff}
+.cmp-handle::before{content:"↔";position:absolute;top:50%;left:-10px;margin-top:-10px;width:18px;height:20px;color:#fff;font-size:13px;line-height:20px;text-align:center;z-index:1}
+.cmp-tag{position:absolute;top:10px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(23,33,58,.72);color:#fff;pointer-events:none;letter-spacing:.01em}
+.cmp-tag.l{left:10px}
+.cmp-tag.r{right:10px}
+.cmp-ctrl{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.cmp-ctrl input[type=range]{flex:1 1 220px;min-width:0;accent-color:var(--brand);height:28px}
+.cmp-ctrl .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;line-height:1.4}
+.cmp-ctrl .btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.cmp-legend{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--subtle);margin-top:8px}
+
+/* figure */
+figure{margin:22px 0}
+figure img{border-radius:16px;border:1px solid var(--line);width:100%;height:auto;background:#fff}
+figcaption{font-size:13px;color:var(--subtle);margin-top:8px;line-height:1.6}
+
+/* symbol cards */
+.sym{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0 6px;max-width:var(--prose)}
+.sym .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.sym .k{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.06em;margin:0 0 4px}
+.sym .v{font-size:16px;font-weight:700;line-height:1.5;margin:0 0 4px;letter-spacing:-.01em}
+.sym .d{font-size:13.5px;color:var(--muted);margin:0;line-height:1.55}
+
+/* swatches */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0 6px;max-width:var(--prose)}
+.sw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);padding:0;text-align:left;color:var(--ink)}
+.sw .chip{height:64px;width:100%;display:block}
+.sw .meta{padding:9px 12px 11px}
+.sw .hex{display:block;font-weight:800;font-size:14.5px;letter-spacing:.02em}
+.sw .nm{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.sw:hover{border-color:var(--brand)}
+.sw.copied{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-bg)}
+
+/* design gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .thumb{background:#fff;aspect-ratio:1/1;display:grid;place-items:center;padding:14px;border-bottom:1px solid var(--line2)}
+html[data-theme="dark"] .card .thumb{background:#F3F1EA}
+.card .thumb img{width:100%;height:100%;object-fit:contain}
+.card .body{padding:12px 14px 14px}
+.card h4{margin:0 0 3px;font-size:15.5px;letter-spacing:-.01em;font-weight:800}
+.card p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.card .links{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.card .links a{font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.card .links a:hover{color:#fff;background:var(--brand);border-color:var(--brand)}
+
+/* mockups */
+.mocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:18px 0 6px}
+.mk{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);padding:0;text-align:left;color:var(--ink);display:block;width:100%}
+.mk img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.mk .cap{display:flex;align-items:baseline;gap:8px;padding:10px 13px 12px}
+.mk .cap b{font-size:14.5px;letter-spacing:-.01em}
+.mk .cap span{font-size:12px;color:var(--subtle)}
+.mk:hover{border-color:var(--brand)}
+.mk .zoomhint{position:absolute;right:10px;top:10px;background:rgba(23,33,58,.7);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px}
+
+/* AI comparison */
+.ai-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:16px 0 6px}
+.ai-box{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ai-box .im{background:#fff;padding:12px}
+.ai-box img{width:100%;height:auto;border-radius:8px}
+.ai-box .tx{padding:10px 14px 14px;font-size:13px;color:var(--muted);line-height:1.6}
+.ai-box .tx b{color:var(--ink)}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);margin-bottom:6px}
+.badge.g{background:var(--ok-bg);color:var(--ok)}
+
+/* download */
+.dl-hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.dl-hero .t b{font-size:17px;letter-spacing:-.01em}
+.dl-hero .t span{display:block;font-size:13px;color:var(--muted)}
+.btn-primary{background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;border-radius:999px;padding:10px 18px;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{filter:brightness(1.08)}
+.dl-group{margin:22px 0 0}
+.dl-group h3{margin:0 0 8px;font-size:16.5px}
+.dl-list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.dl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-top:1px solid var(--line2);font-size:14px}
+.dl-row:first-child{border-top:0}
+.dl-row .fn{font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+.dl-row .ds{color:var(--muted);font-size:13px;flex:1 1 200px;min-width:0}
+.dl-row .sz{color:var(--subtle);font-size:12px;white-space:nowrap}
+.dl-row .acts{display:flex;gap:6px;flex-wrap:wrap}
+.dl-row .acts a{font-size:12px;font-weight:800;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.dl-row .acts a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* process */
+.roles{display:grid;gap:12px;margin:16px 0 6px;max-width:var(--prose)}
+.role{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px}
+.role h4{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}
+.role p{margin:0;font-size:14px;color:var(--muted);line-height:1.62}
+.srcs{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
+.srcs li{padding:7px 0;border-top:1px dashed var(--line)}
+.srcs li:first-child{border-top:0}
+.srcs b{color:var(--ink)}
+.srcs a{word-break:break-all;font-size:12.5px}
+
+/* footer */
+footer{margin:84px 0 0;border-top:1px solid var(--line);padding:26px 0 46px;font-size:13px;color:var(--subtle)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .2s;z-index:80}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(10,14,22,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;z-index:90}
+#lb.on{display:flex}
+#lb img{max-width:min(1100px,94vw);max-height:78vh;width:auto;height:auto;border-radius:14px;object-fit:contain;background:#fff}
+#lb .lcap{color:#DDE3EE;font-size:14px;text-align:center;max-width:760px;line-height:1.5}
+#lb .lclose{position:absolute;top:16px;right:18px;background:rgba(255,255,255,.14);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;line-height:1}
+#lb .lnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:64px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px}
+#lb .lprev{left:12px}
+#lb .lnext{right:12px}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  section{margin-top:60px}
+  .sym{grid-template-columns:1fr}
+  .ai-grid{grid-template-columns:1fr}
+  .mocks{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card .body{padding:10px 11px 12px}
+  .card h4{font-size:14px}
+  .card p{font-size:12px}
+  .hero{padding-top:30px}
+  .hero-art{padding:16px;border-radius:18px}
+  .cmp-frame{padding:9px;border-radius:16px}
+  .cmp-tag{font-size:11px;padding:3px 8px}
+  .dl-row{padding:10px 12px}
+  #lb .lnav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://newrangx.github.io/note/">
+      <span class="mark">NEW<br>뉴랑</span>
+      <span>뉴랑 작업실 <small>· 포스팅 미리보기</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="tbtn" href="#download">⬇ 소스 받기</a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="다크 모드 전환">◐ 다크</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- ───────── HERO ───────── -->
+  <section class="hero" id="top" style="margin-top:0">
+    <span class="eyebrow">뉴랑 작업실 · 미리보기 · 2027-01-02</span>
+    <h1>공덕초 교표를<br>벡터로 되살렸어요</h1>
+    <p class="deck">177×138픽셀짜리 그림 한 장을 픽셀 단위로 재서 <b>순수 SVG</b>로 다시 그렸어요. 리디자인 두 안, 적용 목업 일곱 장, 인쇄소에 넘길 벡터 파일 묶음까지 만들었죠.</p>
+    <ul class="chips">
+      <li>서울공덕초 · 개교 <b>1944. 4. 11.</b>(2차 자료 일치)</li>
+      <li>원본 <b>177×138 px</b></li>
+      <li>꽃잎 <b>5장</b> · 72° 대칭</li>
+      <li>햇살 <b>15줄기</b></li>
+      <li>SVG <b>6종</b> · PNG 2048px · PDF</li>
+      <li>목업 <b>7종</b></li>
+    </ul>
+    <div class="hero-art"><img src="gongdeok-assets/gongdeok-emblem-redesign-a.svg" alt="서울공덕초등학교 교표 리디자인 A안 — 5장 꽃잎과 햇살 링, 가운데 공덕" width="430" height="430" /></div>
+    <nav class="toc" aria-label="이 페이지의 차례">
+      <a href="#compare">① 원본 vs 복원</a>
+      <a href="#symbols">② 상징과 색</a>
+      <a href="#redesign">③ 리디자인</a>
+      <a href="#mockups">④ 목업 7종</a>
+      <a href="#download">⑤ 벡터 파일</a>
+      <a href="#process">⑥ 협업 과정·출처</a>
+    </nav>
+  </section>
+
+  <!-- ───────── 1. COMPARE ───────── -->
+  <section id="compare">
+    <div class="sec-head">
+      <span class="sec-kicker">01 · 원본 vs 복원</span>
+      <h2>나란히 놓고 밀어 보세요</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">서울공덕초등학교 교표는 학교 홈페이지 '학교상징' 도판에 실려 있어요. 그런데 도판에서 교표만 잘라 보면 177×138픽셀짜리 작은 그림이 전부예요. 키워 보면 계단이 보이고 꽃잎 윤곽도 뭉개지죠.</p>
+      <p>이 그림을 인쇄소에 넘길 수 있는 벡터로 다시 만들었어요. 원본을 그대로 되살린 복원본, 현대적으로 다듬은 리디자인 두 안, 그리고 학교 물건에 얹어 본 목업 일곱 장이에요.</p>
+    </div>
+
+    <div class="cmp">
+      <div class="cmp-frame">
+        <div class="cmp-stage" id="cmpStage" aria-label="원본과 복원 벡터 비교 슬라이더">
+          <div class="cmp-inner">
+            <img class="base" src="gongdeok-assets/gongdeok-emblem-restored-frame.svg" alt="복원 벡터 교표" width="708" height="552" />
+            <div class="cmp-orig" id="cmpOrig"><img src="gongdeok-assets/gongdeok-source-177x138.png" alt="원본 교표 177×138픽셀" width="177" height="138" /></div>
+            <div class="cmp-handle" aria-hidden="true"></div>
+          </div>
+          <span class="cmp-tag l">원본 177×138 px</span>
+          <span class="cmp-tag r">복원 벡터</span>
+        </div>
+        <div class="cmp-ctrl">
+          <input type="range" id="cmpRange" min="0" max="100" value="52" step="0.5" aria-label="원본과 복원 비율" />
+          <button class="btn" id="cmpZoom" type="button" aria-pressed="false">2× 확대해서 보기</button>
+        </div>
+        <div class="cmp-legend"><span>← 왼쪽이 원본</span><span>오른쪽이 복원 →</span></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <h4>픽셀을 재 보니 — 기존 메모의 '8장 꽃잎'을 바로잡았어요</h4>
+      <ul>
+        <li><b>꽃잎은 5장</b>, 72°씩 돌아가며 놓여 있어요. 예전 정리 메모에는 8장으로 적혀 있었는데 이미지를 직접 열어 보니 달랐죠.</li>
+        <li>꽃잎마다 <b>흰 햇살 3줄기</b>(가운데 긴 것 하나 + 양옆 짧은 것 둘) = 모두 <b>15줄기</b>.</li>
+        <li>주황 링은 <b>바깥 반지름 35.73px, 안쪽 29.05px</b>. 링 두께는 바깥 반지름의 약 18.7%예요.</li>
+        <li>'공덕' 두 글자는 원본에서 <b>90° 누운 채 세로</b>로(위 공, 아래 덕) 놓여 있어요. 학교 포스터와 홈페이지 로고 모두 같은 방향이죠.</li>
+        <li>복원본을 원본 위에 50% 투명으로 겹쳐 보면 거의 그대로 포개져요. 픽셀 겹침 비율(IoU)은 <b>0.81</b>이었어요.</li>
+      </ul>
+    </div>
+
+    <figure>
+      <img src="gongdeok-assets/gongdeok-overlay-check.webp" alt="원본 4배 확대, 복원 벡터, 50% 겹쳐 보기 3단 비교" width="2196" height="680" loading="lazy" />
+      <figcaption>① 원본을 4배로 키우면 픽셀 경계가 드러나요. ② 복원 벡터는 어디까지 확대해도 선이 살아 있죠. ③ 50%로 겹쳐 보면 꽃잎·링·글자가 거의 그대로 포개져요.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ───────── 2. SYMBOLS ───────── -->
+  <section id="symbols">
+    <div class="sec-head">
+      <span class="sec-kicker">02 · 학교가 적어 둔 뜻과 색</span>
+      <h2>교표·교목·교화·교훈</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">학교 '학교상징' 도판에는 상징마다 짧은 설명이 붙어 있어요. 교표는 "태양과 같이 밝은 희망을 갖고 나라 사랑의 마음으로 행복한 꿈을 키워가는 공덕 어린이"래요.</p>
+      <p>교목 주목은 "굳세고 청순하며 쓸모 있는 어린이", 교화 장미는 "장미처럼 몸과 마음이 곱고 사랑이 가득한 어린이"라고 하죠. 교표의 햇살은 이 '태양 같은 희망'에서 온 말이에요.</p>
+      <p>교훈 "서로 돕고 예절 바르며 튼튼한 어린이"는 위키백과·나무위키 같은 2차 자료 기준이에요. 학교 홈페이지 원문에서는 아직 확인하지 못했어요.</p>
+    </div>
+    <div class="sym">
+      <div class="item"><p class="k">교표</p><p class="v">"태양과 같이 밝은 희망을 갖고 나라 사랑의 마음으로 행복한 꿈을 키워가는 공덕 어린이"</p><p class="d">출처: 학교 홈페이지 '학교상징' 도판</p></div>
+      <div class="item"><p class="k">교목 · 주목</p><p class="v">"굳세고 청순하며 쓸모 있는 어린이"</p><p class="d">출처: 학교 홈페이지 '학교상징' 도판</p></div>
+      <div class="item"><p class="k">교화 · 장미</p><p class="v">"장미처럼 몸과 마음이 곱고 사랑이 가득한 어린이"</p><p class="d">출처: 학교 홈페이지 '학교상징' 도판</p></div>
+      <div class="item"><p class="k">교훈</p><p class="v">"서로 돕고 예절 바르며 튼튼한 어린이"</p><p class="d">출처: 위키백과·나무위키 (2차 자료)</p></div>
+    </div>
+
+    <h3>색은 원본 그대로, 리디자인은 낮춰서</h3>
+    <div class="prose">
+      <p>원본 색은 초록·주황·파랑 세 가지예요. 안티앨리어싱을 걷어내고 실측하면 초록 #5DA682, 주황 #FB9956, 파랑 #1562AE 나와요.</p>
+      <p>리디자인에서는 세 색의 성격은 두고 명도만 낮췄어요. 딥 포레스트 그린 #14654E, 웜 앰버 #F0994A, 딥 네이비 #1B3C6E, 그리고 B안의 아이보리 #FBF4E4예요.</p>
+    </div>
+    <div class="swatches" id="swatches">
+      <button class="sw" type="button" data-hex="#5DA682"><span class="chip" style="background:#5DA682"></span><span class="meta"><span class="hex">#5DA682</span><span class="nm">원본 꽃잎 초록</span></span></button>
+      <button class="sw" type="button" data-hex="#FB9956"><span class="chip" style="background:#FB9956"></span><span class="meta"><span class="hex">#FB9956</span><span class="nm">원본 링 주황</span></span></button>
+      <button class="sw" type="button" data-hex="#1562AE"><span class="chip" style="background:#1562AE"></span><span class="meta"><span class="hex">#1562AE</span><span class="nm">원본 글자 파랑</span></span></button>
+      <button class="sw" type="button" data-hex="#14654E"><span class="chip" style="background:#14654E"></span><span class="meta"><span class="hex">#14654E</span><span class="nm">딥 포레스트 그린 (A·B)</span></span></button>
+      <button class="sw" type="button" data-hex="#F0994A"><span class="chip" style="background:#F0994A"></span><span class="meta"><span class="hex">#F0994A</span><span class="nm">웜 앰버 (A·B)</span></span></button>
+      <button class="sw" type="button" data-hex="#1B3C6E"><span class="chip" style="background:#1B3C6E"></span><span class="meta"><span class="hex">#1B3C6E</span><span class="nm">딥 네이비 (A·B)</span></span></button>
+      <button class="sw" type="button" data-hex="#FBF4E4"><span class="chip" style="background:#FBF4E4"></span><span class="meta"><span class="hex">#FBF4E4</span><span class="nm">아이보리 (B안)</span></span></button>
+    </div>
+    <p class="small">색 칸을 누르면 HEX 값이 복사돼요.</p>
+  </section>
+
+  <!-- ───────── 3. REDESIGN ───────── -->
+  <section id="redesign">
+    <div class="sec-head">
+      <span class="sec-kicker">03 · 리디자인</span>
+      <h2>복원본 하나, 새로 다듬은 두 안</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">복원본만으로는 어딘가 부족했어요. 손으로 그린 티가 살아 있고, 글자는 누워 있고, 색은 옛 교과서 표지처럼 진한 원색이거든요. 그래서 두 방향으로 다듬었어요.</p>
+      <p><b>A안 '클래식 모던 리파인'</b>은 5장 꽃잎과 15줄기 햇살, 주황 링, '공덕' 글자를 그대로 두고 곡률과 색만 정리했어요. 꽃잎은 세 갈래 로브로 매끄럽게 다시 그렸죠. 글자는 바로 세워 가로로 앉혔고요.</p>
+      <p><b>B안 '1944 원형 엠블럼'</b>은 교복 배지, 기념 뱃지, 현판, 에코백에 그대로 올리는 원형 씰이에요. 네이비 원판 위쪽 아치에 'SEOUL GONGDEOK ELEMENTARY SCHOOL', 아래에 '1944'를 넣었어요. 안쪽 아이보리 원에는 A안 심볼을 줄여 넣었죠. 활자는 폰트 없이 패스로만 뽑았어요.</p>
+      <p>복원본에는 단색 검정·흰색·선화 버전도 만들어 뒀어요. 선화는 금속 각인이나 자수 도안용이죠.</p>
+    </div>
+
+    <div class="gallery">
+      <article class="card">
+        <div class="thumb"><img src="gongdeok-assets/gongdeok-emblem-restored.svg" alt="원본 충실 벡터 복원본" loading="lazy" /></div>
+        <div class="body"><h4>원본 복원 · 컬러</h4><p>5장 꽃잎 72° 대칭, 햇살 15줄기, 원본 글자 아웃라인</p><div class="links"><a href="gongdeok-assets/gongdeok-emblem-restored.svg" download>SVG</a><a href="gongdeok-assets/gongdeok-emblem-restored.png" download>PNG 2048</a><a href="gongdeok-assets/gongdeok-emblem-restored.pdf" download>PDF</a></div></div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="gongdeok-assets/gongdeok-emblem-redesign-a.svg" alt="리디자인 A안 클래식 모던 리파인" loading="lazy" /></div>
+        <div class="body"><h4>A안 · 클래식 모던 리파인</h4><p>곡률과 팔레트를 정제하고 글자를 세웠어요</p><div class="links"><a href="gongdeok-assets/gongdeok-emblem-redesign-a.svg" download>SVG</a><a href="gongdeok-assets/gongdeok-emblem-redesign-a.png" download>PNG 2048</a><a href="gongdeok-assets/gongdeok-emblem-redesign-a.pdf" download>PDF</a></div></div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="gongdeok-assets/gongdeok-emblem-redesign-b.svg" alt="리디자인 B안 1944 원형 엠블럼" loading="lazy" /></div>
+        <div class="body"><h4>B안 · 1944 원형 엠블럼</h4><p>배지·와펜·현판용 원형 씰. 아치 활자까지 패스</p><div class="links"><a href="gongdeok-assets/gongdeok-emblem-redesign-b.svg" download>SVG</a><a href="gongdeok-assets/gongdeok-emblem-redesign-b.png" download>PNG 2048</a><a href="gongdeok-assets/gongdeok-emblem-redesign-b.pdf" download>PDF</a></div></div>
+      </article>
+      <article class="card">
+        <div class="thumb" style="background:#fff"><img src="gongdeok-assets/gongdeok-emblem-restored-mono-black.svg" alt="복원본 단색 검정" loading="lazy" /></div>
+        <div class="body"><h4>복원 · 단색 검정</h4><p>스탬프·흑백 인쇄·문서용</p><div class="links"><a href="gongdeok-assets/gongdeok-emblem-restored-mono-black.svg" download>SVG</a><a href="gongdeok-assets/gongdeok-emblem-restored-mono-black.png" download>PNG</a></div></div>
+      </article>
+      <article class="card">
+        <div class="thumb" style="background:#16223c"><img src="gongdeok-assets/gongdeok-emblem-restored-white.svg" alt="복원본 흰색" loading="lazy" /></div>
+        <div class="body"><h4>복원 · 흰색</h4><p>어두운 바탕·네이비 교복 위용</p><div class="links"><a href="gongdeok-assets/gongdeok-emblem-restored-white.svg" download>SVG</a><a href="gongdeok-assets/gongdeok-emblem-restored-white.png" download>PNG</a></div></div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="gongdeok-assets/gongdeok-emblem-restored-line.svg" alt="복원본 선화" loading="lazy" /></div>
+        <div class="body"><h4>복원 · 선화(라인)</h4><p>금속 각인·자수·커팅 도안용</p><div class="links"><a href="gongdeok-assets/gongdeok-emblem-restored-line.svg" download>SVG</a><a href="gongdeok-assets/gongdeok-emblem-restored-line.png" download>PNG</a></div></div>
+      </article>
+    </div>
+
+    <figure>
+      <img src="gongdeok-assets/gongdeok-vectors-compare.webp" alt="원본, 복원, A안, B안 비교" width="2390" height="670" loading="lazy" />
+      <figcaption>왼쪽부터 원본(177×138px), 복원 벡터, 리디자인 A안, 리디자인 B안.</figcaption>
+    </figure>
+
+    <h3>같이 해 본 셋 — 뮤대리의 컨셉 두 안</h3>
+    <div class="prose">
+      <p>뮤대리(뮤즈)는 같은 교표로 컨셉 두 안을 따로 만들어 줬어요. 컨셉 A는 꽃잎을 클로버처럼 단순화하고 햇살을 둥근 선으로 바꿨고, 컨셉 B는 짙은 초록 원형 띠에 '서울공덕초등학교' 아치 글씨와 1944를 넣었죠.</p>
+      <p>차이는 글자 처리였어요. 뮤대리 시안은 글자가 폰트로 들어가 있어 인쇄 전에 아웃라인 변환이 필요해요. 피클이 만든 A·B안은 처음부터 전부 패스로 뽑았어요.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-box"><div class="im"><img src="gongdeok-assets/muse-concept-a.webp" alt="뮤대리 컨셉 A" loading="lazy" /></div><div class="tx"><span class="badge">뮤대리 · 컨셉 A</span><br><b>꽃잎을 둥근 클로버형으로 단순화하고, 햇살을 둥근 선 3줄기로.</b> '공덕'을 바로 세운 세로쓰기로 바꿨고, 초록은 원본보다 밝은 편이에요.</div></div>
+      <div class="ai-box"><div class="im"><img src="gongdeok-assets/muse-concept-b.webp" alt="뮤대리 컨셉 B" loading="lazy" /></div><div class="tx"><span class="badge">뮤대리 · 컨셉 B</span><br><b>짙은 초록 원형 띠에 '서울공덕초등학교' 아치 글씨와 1944, 점선 박음질 장식.</b> 안쪽 크림 원에 컨셉 A 심볼을 줄여 넣었어요.</div></div>
+    </div>
+    <div class="note warn" id="geminiNote">
+      <h4>지과장(제미나이 Pro · 심층 분석 Neon) 결과</h4>
+      <ul id="geminiUL">
+        <li>요청을 보내고 회수까지 기다렸지만, 이 페이지를 만든 시점에는 드라이브에 도착한 파일이 없어서 <b>지과장의 SVG·포스팅 초안은 아직 반영하지 못했어요.</b></li>
+        <li>도착하는 대로 이 자리에 지과장 시안을 추가할 예정이에요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────── 4. MOCKUPS ───────── -->
+  <section id="mockups">
+    <div class="sec-head">
+      <span class="sec-kicker">04 · 적용 목업</span>
+      <h2>학교 물건에 얹어 봤어요 — 일곱 장</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">목업은 두 단계로 만들었어요. 먼저 AI 이미지 생성으로 로고가 없는 빈 사진을 만들고, 그 위에 벡터 교표를 원근·굴곡·조명에 맞춰 합성했죠. 그래서 글자가 깨지지 않아요.</p>
+      <p>활동복 왼쪽 가슴과 화강암 벽면 원판에는 B안을, 노트 표지·에코백·머그컵·현수막에는 A안을 얹었어요. 사진을 누르면 크게 볼 수 있어요.</p>
+    </div>
+    <div class="mocks" id="mocks">
+      <button class="mk" type="button" data-full="gongdeok-assets/gongdeok-mockup-01-uniform.webp" data-cap="학생 활동복 왼쪽 가슴 와펜 — B안(1944 원형 엠블럼)을 패치처럼 합성"><img src="gongdeok-assets/gongdeok-mockup-01-uniform.webp" alt="흰색 폴로 활동복 왼쪽 가슴에 B안 원형 와펜" loading="lazy" /><span class="zoomhint">크게 보기</span><span class="cap"><b>01 활동복 가슴 와펜</b><span>B안</span></span></button>
+      <button class="mk" type="button" data-full="gongdeok-assets/gongdeok-mockup-02-notebook.webp" data-cap="크림색 하드커버 노트 표지 가운데 — A안을 표지 원근에 맞춰 합성"><img src="gongdeok-assets/gongdeok-mockup-02-notebook.webp" alt="크림색 하드커버 노트 표지에 얹은 A안 교표" loading="lazy" /><span class="zoomhint">크게 보기</span><span class="cap"><b>02 노트 표지</b><span>A안</span></span></button>
+      <button class="mk" type="button" data-full="gongdeok-assets/gongdeok-mockup-03-monument.webp" data-cap="화강암 외벽의 스테인리스 원판 — B안을 에나멜 사인처럼 합성"><img src="gongdeok-assets/gongdeok-mockup-03-monument.webp" alt="화강암 벽면 스테인리스 원판에 얹은 B안 교표 현판" loading="lazy" /><span class="zoomhint">크게 보기</span><span class="cap"><b>03 조형물·외벽 현판</b><span>B안</span></span></button>
+      <button class="mk" type="button" data-full="gongdeok-assets/gongdeok-mockup-04-tote.webp" data-cap="천연 캔버스 에코백 — A안을 천 결에 비춰 합성"><img src="gongdeok-assets/gongdeok-mockup-04-tote.webp" alt="캔버스 에코백 앞면에 얹은 A안 교표" loading="lazy" /><span class="zoomhint">크게 보기</span><span class="cap"><b>04 에코백</b><span>A안</span></span></button>
+      <button class="mk" type="button" data-full="gongdeok-assets/gongdeok-mockup-05-badge.webp" data-cap="44mm 흰색 버튼 배지 — B안을 돔 굴곡과 광택에 맞춰 합성"><img src="gongdeok-assets/gongdeok-mockup-05-badge.webp" alt="흰색 원형 핀 배지 위의 B안 교표" loading="lazy" /><span class="zoomhint">크게 보기</span><span class="cap"><b>05 핀 배지</b><span>B안</span></span></button>
+      <button class="mk" type="button" data-full="gongdeok-assets/gongdeok-mockup-06-mug.webp" data-cap="흰 머그컵 정면 — A안을 원통 굴곡에 맞춰 휘어지게 합성"><img src="gongdeok-assets/gongdeok-mockup-06-mug.webp" alt="흰 머그컵 정면에 원통 굴곡으로 얹은 A안 교표" loading="lazy" /><span class="zoomhint">크게 보기</span><span class="cap"><b>06 머그컵</b><span>A안</span></span></button>
+      <button class="mk" type="button" data-full="gongdeok-assets/gongdeok-mockup-07-banner.webp" data-cap="운동회 흰 천 현수막 — A안을 천 주름 명암에 맞춰 합성"><img src="gongdeok-assets/gongdeok-mockup-07-banner.webp" alt="운동회 흰색 현수막 가운데 얹은 A안 교표" loading="lazy" /><span class="zoomhint">크게 보기</span><span class="cap"><b>07 운동회 현수막</b><span>A안</span></span></button>
+    </div>
+
+    <figure>
+      <img src="gongdeok-assets/gongdeok-mockups-grid.webp" alt="목업 7종 한눈에 보기" width="1840" height="852" loading="lazy" />
+      <figcaption>목업 일곱 장을 한 판에 모아 보기. 모두 빈 사진 위에 벡터 교표를 직접 합성했어요.</figcaption>
+    </figure>
+
+    <h3>뮤대리의 적용 아이디어 보드</h3>
+    <div class="prose"><p>뮤대리도 적용 아이디어 보드를 만들어 줬어요. 와펜·노트·현판·배너·에코백·배지·머그컵에 로고가 들어갈 자리를 점선 상자로 표시한 템플릿이에요.</p></div>
+    <figure>
+      <img src="gongdeok-assets/muse-mockups-board.webp" alt="뮤대리 목업 6종 아이디어 보드" width="1800" height="1200" loading="lazy" />
+      <figcaption>뮤대리 목업 아이디어 보드 — 로고 자리를 점선으로 비워 둔 템플릿 6종.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ───────── 5. DOWNLOAD ───────── -->
+  <section id="download">
+    <div class="sec-head">
+      <span class="sec-kicker">05 · 벡터 파일</span>
+      <h2>내려받아서 바로 열어 보세요</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">아래 파일은 전부 이 페이지 폴더에 있어요. 누르면 바로 내려받아요. 모든 SVG는 <b>&lt;path&gt; 아웃라인만</b> 있어 폰트가 없어도 모양이 그대로예요. Illustrator·Figma·Inkscape에서 바로 열려요.</p>
+    </div>
+
+    <div class="dl-hero">
+      <div class="t"><b>전체 소스 ZIP 받기</b><span>SVG 7개 · PNG 2048px 6개 · 벡터 PDF 3개 · README.txt — 935 KB</span></div>
+      <a class="btn-primary" href="gongdeok-assets/gongdeok-emblem-vectors-20270101.zip" download>⬇ gongdeok-emblem-vectors-20270101.zip</a>
+    </div>
+
+    <div class="dl-group">
+      <h3>SVG 원본 (벡터)</h3>
+      <div class="dl-list">
+        <div class="dl-row"><span class="fn">gongdeok-emblem-restored.svg</span><span class="ds">원본 충실 복원 · 컬러 (초록 #5DA682 · 주황 #FB9956 · 파랑 #1562AE)</span><span class="sz">13.1 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-restored.svg" target="_blank" rel="noopener">열기</a><a href="gongdeok-assets/gongdeok-emblem-restored.svg" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-restored-mono-black.svg</span><span class="ds">복원 · 단색 검정 (#111111) — 흑백 인쇄·스탬프</span><span class="sz">13.1 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-restored-mono-black.svg" target="_blank" rel="noopener">열기</a><a href="gongdeok-assets/gongdeok-emblem-restored-mono-black.svg" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-restored-white.svg</span><span class="ds">복원 · 단색 흰색 (#FFFFFF) — 어두운 바탕용</span><span class="sz">13.1 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-restored-white.svg" target="_blank" rel="noopener">열기</a><a href="gongdeok-assets/gongdeok-emblem-restored-white.svg" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-restored-line.svg</span><span class="ds">복원 · 선화(스트로크) — 금속 각인·자수·커팅</span><span class="sz">12.9 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-restored-line.svg" target="_blank" rel="noopener">열기</a><a href="gongdeok-assets/gongdeok-emblem-restored-line.svg" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-restored-frame.svg</span><span class="ds">복원 · 원본 프레임(177×138 비율) 맞춤 — 위 비교 슬라이더용</span><span class="sz">13.2 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-restored-frame.svg" target="_blank" rel="noopener">열기</a><a href="gongdeok-assets/gongdeok-emblem-restored-frame.svg" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-redesign-a.svg</span><span class="ds">리디자인 A안 · 클래식 모던 리파인 (글자 가로)</span><span class="sz">11.3 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-redesign-a.svg" target="_blank" rel="noopener">열기</a><a href="gongdeok-assets/gongdeok-emblem-redesign-a.svg" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-redesign-b.svg</span><span class="ds">리디자인 B안 · 1944 원형 엠블럼 (배지·와펜·현판)</span><span class="sz">20.7 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-redesign-b.svg" target="_blank" rel="noopener">열기</a><a href="gongdeok-assets/gongdeok-emblem-redesign-b.svg" download>받기</a></span></div>
+      </div>
+    </div>
+
+    <div class="dl-group">
+      <h3>고해상도 PNG (2048×2048 px · 투명 배경)</h3>
+      <div class="dl-list">
+        <div class="dl-row"><span class="fn">gongdeok-emblem-restored.png</span><span class="ds">복원 컬러</span><span class="sz">139 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-restored.png" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-restored-mono-black.png</span><span class="ds">복원 단색 검정</span><span class="sz">126 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-restored-mono-black.png" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-restored-white.png</span><span class="ds">복원 단색 흰색</span><span class="sz">107 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-restored-white.png" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-restored-line.png</span><span class="ds">복원 선화</span><span class="sz">195 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-restored-line.png" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-redesign-a.png</span><span class="ds">리디자인 A안</span><span class="sz">134 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-redesign-a.png" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-redesign-b.png</span><span class="ds">리디자인 B안</span><span class="sz">282 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-redesign-b.png" download>받기</a></span></div>
+      </div>
+    </div>
+
+    <div class="dl-group">
+      <h3>벡터 PDF (인쇄소 전달용 · 600×600 pt)</h3>
+      <div class="dl-list">
+        <div class="dl-row"><span class="fn">gongdeok-emblem-restored.pdf</span><span class="ds">복원 벡터 PDF</span><span class="sz">8.3 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-restored.pdf" target="_blank" rel="noopener">열기</a><a href="gongdeok-assets/gongdeok-emblem-restored.pdf" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-redesign-a.pdf</span><span class="ds">리디자인 A안 벡터 PDF</span><span class="sz">6.6 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-redesign-a.pdf" target="_blank" rel="noopener">열기</a><a href="gongdeok-assets/gongdeok-emblem-redesign-a.pdf" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">gongdeok-emblem-redesign-b.pdf</span><span class="ds">리디자인 B안 벡터 PDF</span><span class="sz">11.8 KB</span><span class="acts"><a href="gongdeok-assets/gongdeok-emblem-redesign-b.pdf" target="_blank" rel="noopener">열기</a><a href="gongdeok-assets/gongdeok-emblem-redesign-b.pdf" download>받기</a></span></div>
+        <div class="dl-row"><span class="fn">README.txt</span><span class="ds">색상 HEX·파일 설명·사용 안내</span><span class="sz">2.6 KB</span><span class="acts"><a href="gongdeok-assets/README.txt" target="_blank" rel="noopener">열기</a><a href="gongdeok-assets/README.txt" download>받기</a></span></div>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top:12px">PDF 3종은 pypdf로 확인해 이미지 없이 곡선(path) 연산만 들어 있는 벡터 PDF예요. 화면에서는 600 pt 정사각으로 보이고, 인쇄소에서 원하는 크기로 배율을 조정하면 돼요.</p>
+  </section>
+
+  <!-- ───────── 6. PROCESS ───────── -->
+  <section id="process">
+    <div class="sec-head">
+      <span class="sec-kicker">06 · 3자 협업과 출처</span>
+      <h2>피클·지과장·뮤대리가 나눠서 했어요</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">피클은 픽셀 계측부터 SVG 복원, 리디자인, 목업 합성, 이 페이지까지 맡았어요. 지과장(제미나이 Pro)과 뮤대리(뮤즈)에게는 같은 원본을 주고 시안과 검증을 나눠 맡겼죠.</p>
+    </div>
+    <div class="roles">
+      <div class="role"><h4><span class="badge">피클</span> 계측 · 복원 · 리디자인 · 목업 · 페이지</h4><p>177×138px PNG에서 중심·반지름을 픽셀 아래 단위로 재서 5장 꽃잎 72° 대칭·햇살 15줄기·주황 링·공덕 글자 아웃라인을 <code>&lt;path&gt;</code>로 작성했어요. A·B안 설계, 빈 목업 사진 7장 생성과 합성, 2048px PNG·벡터 PDF·ZIP, 이 HTML을 만들었죠.</p></div>
+      <div class="role"><h4><span class="badge">뮤대리 (뮤즈)</span> 컨셉 2안 · 목업 아이디어 · 공식 사실 교차 검증</h4><p>SVG·PNG 시안 두 안(컨셉 A·B), 목업 아이디어 보드 6종, <b>공식 사실 교차 검증</b>을 드라이브에 올려 줬어요. "교명 변경 연도가 1996과 1997-03-01로 갈리니 1996으로 단정하지 말라"는 지적은 그대로 반영했고, 1944년 개교와 교표·교목·교화 문구가 '공식 원문 미확인'으로 표시돼 있던 건 피클이 학교 '학교상징' 포스터 이미지 원문에서 직접 확인했어요.</p></div>
+      <div class="role"><h4><span class="badge g">지과장 (제미나이 Pro · 심층 분석 Neon + 검색)</span> <span id="geminiRoleState">결과 미도착</span></h4><p id="geminiRoleText">같은 원본과 요청 브리프를 전달했어요(2027-01-02 00:12 KST). SVG 복원·리디자인 코드, 목업 아이디어, 롱블랙 문체 포스팅 초안을 요청했지만 이 페이지를 만든 시점까지 드라이브에 파일이 도착하지 않았어요. 도착하면 이 페이지와 위 견본 자리에 함께 실을게요.</p></div>
+    </div>
+
+    <h3>출처</h3>
+    <ul class="srcs">
+      <li><b>서울공덕초등학교 홈페이지 '학교상징'</b> — 교표·교목·교화 도판(교표 문구 원문 확인) · <a href="https://kongduck.sen.es.kr/63047/subMenu.do" target="_blank" rel="noopener">kongduck.sen.es.kr/63047/subMenu.do</a></li>
+      <li><b>학교상징 도판 이미지(960×720 JPG)</b> — 교표 크롭 원본 · <a href="http://kongduck.sen.es.kr/crosseditor/binary/images/2016/11/15/20161115133504799_QRFPJGC9.jpg" target="_blank" rel="noopener">kongduck.sen.es.kr/…/20161115133504799_QRFPJGC9.jpg</a></li>
+      <li><b>서울특별시서부교육지원청 학교 목록</b> — 주소·공립 확인 · <a href="http://sbedu.sen.go.kr/CMS/openedu/openedu01/openedu0103/1190033_1339.html" target="_blank" rel="noopener">sbedu.sen.go.kr</a></li>
+      <li><b>위키백과 서울공덕초등학교</b> — 개교일 1944-04-11(경성공덕공립학교 설립인가 1940-03-31), 교화 장미·교목 주목(2차 자료) · <a href="https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9A%B8%EA%B3%B5%EB%8D%95%EC%B4%88%EB%93%B1%ED%95%99%EA%B5%90" target="_blank" rel="noopener">ko.wikipedia.org</a></li>
+      <li><b>나무위키 서울공덕초등학교</b> — 교훈·교표 뜻(2차 자료) · <a href="https://namu.wiki/w/%EC%84%9C%EC%9A%B8%EA%B3%B5%EB%8D%95%EC%B4%88%EB%93%B1%ED%95%99%EA%B5%90" target="_blank" rel="noopener">namu.wiki</a></li>
+      <li><b>경기도교육청 보도자료(2023-03-03)</b> — 의왕부곡초 교표 리디자인 사례(학교운영위 의결·공모 133편) · <a href="https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=119514&amp;mi=" target="_blank" rel="noopener">goe.go.kr</a></li>
+    </ul>
+
+    <div class="note warn">
+      <h4>읽어 두세요 — 사실 확인 메모와 주의</h4>
+      <ul>
+        <li><b>개교일</b> 1944-04-11은 위키백과·NEIS 기반 학교 정보에서 일치하지만, 학교 홈페이지 원문에서는 확인하지 못했어요. <b>교명 변경</b>은 1996(정리 메모)과 1997-03-01(위키백과)이 갈려 이 글에서 연도로 단정하지 않았어요.</li>
+        <li>교표·교목·교화 문구는 학교 홈페이지 '학교상징' 도판 이미지에 적힌 원문이에요. 교훈은 2차 자료 기준이에요.</li>
+        <li><b>비공식 디자인 연구·복원 사례이며, 실제 학교 공식 사용 시 학교 측 협의가 필요합니다.</b> 공식 교표가 아니니 학교 이름을 걸고 배포·판매하지 마세요.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>뉴랑 작업실 · 포스팅 미리보기 · 2027-01-02</span>
+    <span>© 2027 뉴랑. 비공식 디자인 연구물.</span>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="목업 크게 보기">
+  <button class="lclose" type="button" aria-label="닫기">✕</button>
+  <button class="lnav lprev" type="button" aria-label="이전">‹</button>
+  <button class="lnav lnext" type="button" aria-label="다음">›</button>
+  <img id="lbImg" src="" alt="" />
+  <div class="lcap" id="lbCap"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var root=document.documentElement;
+
+  /* ── theme ── */
+  var tb=document.getElementById('themeBtn');
+  function setTheme(t){ root.setAttribute('data-theme',t); tb.textContent = t==='dark' ? '☀ 라이트' : '◐ 다크'; try{localStorage.setItem('gd-theme',t);}catch(e){} }
+  var saved=null; try{saved=localStorage.getItem('gd-theme');}catch(e){}
+  if(saved){ setTheme(saved); } else if(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches){ setTheme('dark'); }
+  tb.addEventListener('click',function(){ setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'); });
+
+  /* ── toast ── */
+  var toast=document.getElementById('toast'), tt=null;
+  function showToast(msg){ toast.textContent=msg; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('on');},1600); }
+
+  /* ── swatch copy ── */
+  Array.prototype.forEach.call(document.querySelectorAll('.sw'),function(b){
+    b.addEventListener('click',function(){
+      var hex=b.getAttribute('data-hex');
+      function done(){ b.classList.add('copied'); setTimeout(function(){b.classList.remove('copied');},900); showToast(hex+' 복사됐어요'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(hex).then(done,function(){fallback(hex,done);}); } else fallback(hex,done);
+    });
+  });
+  function fallback(txt,cb){ var t=document.createElement('textarea'); t.value=txt; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(t); cb(); }
+
+  /* ── compare slider ── */
+  var stage=document.getElementById('cmpStage'), rng=document.getElementById('cmpRange'), org=document.getElementById('cmpOrig'), zb=document.getElementById('cmpZoom');
+  function setPos(p){ p=Math.max(0,Math.min(100,p)); stage.style.setProperty('--p', p+'%'); rng.value=p; }
+  setPos(52);
+  rng.addEventListener('input',function(){ setPos(parseFloat(rng.value)); });
+  function posFromEvent(e){ var r=stage.getBoundingClientRect(); var x=(e.touches?e.touches[0].clientX:e.clientX)-r.left; return x/r.width*100; }
+  var dragging=false;
+  stage.addEventListener('pointerdown',function(e){ dragging=true; stage.setPointerCapture && stage.setPointerCapture(e.pointerId); setPos(posFromEvent(e)); e.preventDefault(); });
+  stage.addEventListener('pointermove',function(e){ if(dragging) setPos(posFromEvent(e)); });
+  stage.addEventListener('pointerup',function(){ dragging=false; });
+  stage.addEventListener('pointercancel',function(){ dragging=false; });
+  zb.addEventListener('click',function(){ var on=stage.classList.toggle('zoom'); zb.setAttribute('aria-pressed', on?'true':'false'); zb.textContent = on?'원래 크기로':'2× 확대해서 보기'; });
+
+  /* ── lightbox ── */
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  var mocks=Array.prototype.slice.call(document.querySelectorAll('.mk')), cur=0;
+  function openLb(i){ cur=(i+mocks.length)%mocks.length; var m=mocks[cur]; lbImg.src=m.getAttribute('data-full'); lbImg.alt=m.getAttribute('data-cap'); lbCap.textContent=m.getAttribute('data-cap'); lb.classList.add('on'); document.body.style.overflow='hidden'; }
+  function closeLb(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+  mocks.forEach(function(m,i){ m.addEventListener('click',function(){ openLb(i); }); });
+  lb.querySelector('.lclose').addEventListener('click',closeLb);
+  lb.querySelector('.lprev').addEventListener('click',function(e){ e.stopPropagation(); openLb(cur-1); });
+  lb.querySelector('.lnext').addEventListener('click',function(e){ e.stopPropagation(); openLb(cur+1); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key==='Escape') closeLb();
+    if(e.key==='ArrowLeft') openLb(cur-1);
+    if(e.key==='ArrowRight') openLb(cur+1);
+  });
+})();
+</script>
+</body>
+</html>
