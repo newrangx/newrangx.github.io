@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v73 (01-01: 박스 카드 그리드 → 섹션 가로 아코디언 리스트 개편 · 묶음은 그 자리에서 펼치는 중첩 아코디언 · 블로그 포스팅 6곳(자잘한 정리 체크리스트 15건 추가) · 열림/접힘 상태 저장 newrang-hub-acc-v1) */
+/* 메인 허브 · hub.js · v74 (01-01: AI티 · 문체 검사기(style-checker/) 추가 — PC 3열 비교(원문 | 내 일기 | 롱블랙) · 원클릭 대안 교체·되돌리기 · 운영·콘텐츠 섹션에 등록) */
 (() => {
   'use strict';
 
@@ -344,6 +344,13 @@
       locked: false
     },
     {
+      id: 'stylechecker',
+      name: 'AI티 · 문체 검사기',
+      url: 'https://newrangx.github.io/style-checker/',
+      desc: 'PC 3열 비교(원문 | 내 일기 | 롱블랙) · 원클릭 대안 교체·되돌리기 · AI 상투어·어미 반복·맞춤법 사전 · 점수 게이지',
+      locked: false
+    },
+    {
       id: 'note',
       name: '뉴랑 작업실',
       url: 'https://newrangx.github.io/note/',
@@ -457,7 +464,7 @@
       ids: ['ops', 'morningbrief', 'routine', 'aicollab', 'hanwha'] },
     { id: 'ops', title: '운영 · 콘텐츠', sub: '인사이트 · 홈페이지 · 블로그 · SNS · 광고', open: true,
       icon: '<path d="M12 3.5 4 8l8 4.5L20 8z"/><path d="m4 12.5 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/>',
-      ids: ['marketinsight', 'homes', 'bloggroup', 'note', 'snsgroup', 'linkbio', 'addash'] },
+      ids: ['marketinsight', 'homes', 'bloggroup', 'stylechecker', 'note', 'snsgroup', 'linkbio', 'addash'] },
     { id: 'studio', title: '제작 스튜디오', sub: '배지 · 상장 · 굿즈 · 시안', open: false,
       icon: '<path d="M12 3.5 4.5 8v8l7.5 4.5 7.5-4.5V8z"/><path d="M12 12v8.5"/><path d="m4.5 8 7.5 4 7.5-4"/>',
       ids: ['promptreverse', 'minicert', 'badgeinsight', 'popstudio', 'badgelab', 'koreatourbadges', 'mountaingoods', 'schoolemblems', 'vintagecalendar', 'completioncerts', 'banjangbglab', 'illustratorsgallery', 'badge72review', 'banjangbpreview'] },
@@ -838,6 +845,7 @@
     ,vintagecalendar: '<rect x="3.5" y="5.5" width="17" height="14.5" rx="2.5"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/><path d="M8.5 14h2M13.5 14h2M8.5 17h2"/>'
     ,badge72review: '<rect x="4" y="3.5" width="16" height="17" rx="2.2"/><path d="M8 8.5h8M8 12h8M8 15.5h4.5"/><path d="m14.8 16.6 1.6 1.6 2.7-2.9"/>'
     ,note: '<rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8 4v16"/><path d="M11 8.5h5M11 12h5M11 15.5h3.2"/>'
+    ,stylechecker: '<rect x="3.5" y="4.5" width="5" height="15" rx="1.4"/><rect x="9.5" y="4.5" width="5" height="15" rx="1.4"/><rect x="15.5" y="4.5" width="5" height="15" rx="1.4"/><path d="m5 14.2 1.5 1.5 2.4-2.8"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -849,7 +857,7 @@
     minicert: 'sage', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
     illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber', taxcheck: 'sand', popstudio: 'amber', gbsnspreview: 'lilac', koreatourbadges: 'rose', bloggroup: 'mist', snsgroup: 'rose',
-    schoolemblems: 'sage', illustratorsgallery: 'lilac', vintagecalendar: 'amber', badge72review: 'amber', note: 'sage'
+    schoolemblems: 'sage', illustratorsgallery: 'lilac', vintagecalendar: 'amber', badge72review: 'amber', note: 'sage', stylechecker: 'sky'
   };
   function rowIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -901,12 +909,14 @@
     'https://newrangx.github.io/vintage-calendar-board/': ['newrangx/vintage-calendar-board', ''],
     'https://newrangx.github.io/badge-72-review/': ['newrangx/newrangx.github.io', 'badge-72-review'],
     'https://newrangx.github.io/note/': ['newrangx/note', ''],
+    'https://newrangx.github.io/style-checker/': ['newrangx/newrangx.github.io', 'style-checker'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
   /* 카드에 처음부터 보여 줄 갱신 시각 — 허브를 고칠 때마다 저장소 마지막 커밋 시각으로 맞춰 둔다.
      (GitHub API가 막혀도 빈 칸 대신 이 값이 남고, 받아 오면 더 새 값으로 바뀐다) */
   const UPDATED_BAKED = {
+    'https://newrangx.github.io/style-checker/': '2027-01-01T13:35:00+09:00',
     'https://newrangx.github.io/ops-dashboard/': '2026-12-29T11:56:22+09:00',
     'https://newrangx.github.io/newrang-market-insight/': '2026-12-26T23:21:21+09:00',
     'https://newrangx.github.io/job-agent-dashboard/': '2026-12-27T09:16:38+09:00',

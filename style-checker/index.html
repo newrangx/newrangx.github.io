@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI티 · 문체 검사기 — 원문 | 내 일기 | 롱블랙</title>
+<meta name="description" content="PC 3열 문체 검사기 — 원문을 내 일기 스타일과 롱블랙 스타일로 나란히 비교하고, 클릭 한 번으로 대안을 적용·되돌린다. 옵시디언 일기·롱블랙 통계 지문과 규칙 사전 기반 자체 진단.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1C3BB5">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="icon.svg" alt="" width="32" height="32">
+    <div>
+      <h1>AI티 · 문체 검사기</h1>
+      <p class="sub">원문 | 내 일기 | 롱블랙 — PC 3열 · 클릭 교체 · 되돌리기</p>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <button id="sampleBtn" class="btn ghost" type="button" title="테스트용 짧은 AI투 예시 불러오기">샘플 글</button>
+    <button id="checkBtn" class="btn primary" type="button" title="검사하기 (Ctrl+Enter)">검사하기</button>
+    <button id="clearBtn" class="btn ghost" type="button" title="입력 지우기">지우기</button>
+    <a class="btn ghost link" href="https://nara-speller.co.kr/speller/" target="_blank" rel="noopener noreferrer" title="부산대 맞춤법 검사기(바른한글) 열기">바른한글(nara-speller) 열기 ↗</a>
+  </div>
+
+  <div class="modes" role="group" aria-label="보기 모드">
+    <button type="button" data-mode="three" class="on">3열 비교</button>
+    <button type="button" data-mode="diary">내 일기 집중</button>
+    <button type="button" data-mode="longblack">롱블랙 집중</button>
+  </div>
+
+  <div class="top-stats">
+    <span class="mini-gauge diary" title="원문의 내 일기 문체 유사도 (0~100)">내 일기 <b id="hdrDiaryScore">–</b></span>
+    <span class="mini-gauge longblack" title="원문의 롱블랙 문체 유사도 (0~100)">롱블랙 <b id="hdrLongScore">–</b></span>
+    <span id="aiBadge" class="ai-badge" hidden title="핵심 접속·전환어 과다 · 합쇼체 위주 · 한 문장 문단 없음 · 시간부사 없음 — 네 신호가 동시에 나타남">⚠ AI·보고서체 주의</span>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="라이트 / 다크 전환">다크</button>
+  </div>
+</header>
+
+<div id="aiBanner" class="ai-banner" hidden>
+  <span class="tag">AI·보고서체 신호</span>
+  <span id="aiBannerText" class="sig"></span>
+</div>
+
+<nav class="mobile-tabs" role="tablist" aria-label="모바일 패널 전환">
+  <button type="button" data-mtab="src" class="on" role="tab" aria-selected="true">원문</button>
+  <button type="button" data-mtab="diary" role="tab" aria-selected="false">내 일기 <i id="mtabDiaryN">0</i></button>
+  <button type="button" data-mtab="longblack" role="tab" aria-selected="false">롱블랙 <i id="mtabLongN">0</i></button>
+</nav>
+
+<main class="workspace" id="workspace" data-mode="three" data-mtab="src">
+
+  <!-- ══════════ 원문 ══════════ -->
+  <section class="col col-src is-mtab" data-col="src" aria-label="원문 입력">
+    <div class="col-head">
+      <h2>원문 입력 &amp; 하이라이트 <small id="srcMeta">0자 · 0문장</small></h2>
+      <div class="seg-tail" role="group" aria-label="편집 / 하이라이트">
+        <button id="editToggle" type="button" class="mini on">편집</button>
+        <button id="hlToggle" type="button" class="mini">하이라이트</button>
+      </div>
+    </div>
+    <div class="col-body">
+      <textarea id="input" spellcheck="false" placeholder="블로그 글·초안을 붙여넣고 [검사하기]를 누르세요.&#10;&#10;· AI 상투어·번역투(주황) · 맞춤법/띄어쓰기(빨강) · 어미 반복(보라)을 표시하고&#10;· 가운데 [내 일기]와 오른쪽 [롱블랙]에서 대안을 클릭하면 바로 교체·되돌리기 됩니다.&#10;&#10;원문은 서버로 보내지 않고 이 브라우저 안에서만 처리됩니다."></textarea>
+      <div id="hlView" class="hl-view" hidden></div>
+    </div>
+    <div id="staleNote" class="stale-note" hidden>원문이 바뀌었습니다 — 다시 [검사하기]를 눌러 주세요.</div>
+    <div class="legend">
+      <span><i class="lg-cliche"></i>AI 상투어·번역투</span>
+      <span><i class="lg-spell"></i>맞춤법·띄어쓰기</span>
+      <span><i class="lg-ending"></i>어미 반복(3문장 연속)</span>
+      <span style="margin-left:auto">밑줄을 클릭하면 교정 카드로 이동</span>
+    </div>
+  </section>
+
+  <!-- ══════════ 내 일기 ══════════ -->
+  <section class="col col-diary" data-col="diary" aria-label="내 일기 스타일">
+    <div class="col-head">
+      <h2>내 일기 스타일 <small>~다/~했다 · 한 문장 문단 · 경험 중심</small></h2>
+      <div class="score-wrap"><span class="score" id="diaryScore">–</span><span class="score out-of">/100</span><span class="score-delta" id="diaryDelta"></span></div>
+    </div>
+    <div class="gauge" aria-hidden="true"><div class="gauge-fill" id="diaryGauge"></div></div>
+    <div class="reasons" id="diaryReasons"></div>
+    <div class="metrics" id="diaryMetrics"></div>
+    <div class="col-tools">
+      <button id="diaryApplyAll" type="button" class="btn small" title="클릭 가능한 첫 번째 대안을 모든 항목에 일괄 적용합니다(미리보기, 되돌리기 가능)">전체 자동 제안 적용(미리보기)</button>
+      <button id="diaryUndo" type="button" class="btn small ghost" disabled>되돌리기</button>
+      <span class="issue-count" id="diaryCount"></span>
+    </div>
+    <div class="cards" id="diaryCards">
+      <div class="empty-cards">원문을 붙여넣고 <b>검사하기</b>를 누르면, 이 일기 문체(~다/~했다 · 한 문장 문단 · 경험 중심)에 맞춘 교정 카드가 여기에 나타납니다.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 롱블랙 ══════════ -->
+  <section class="col col-long" data-col="longblack" aria-label="롱블랙 스타일">
+    <div class="col-head">
+      <h2>롱블랙 스타일 <small>~요/~거든요 · 짧은 호흡 · 질문·인용</small></h2>
+      <div class="score-wrap"><span class="score" id="longScore">–</span><span class="score out-of">/100</span><span class="score-delta" id="longDelta"></span></div>
+    </div>
+    <div class="gauge" aria-hidden="true"><div class="gauge-fill" id="longGauge"></div></div>
+    <div class="reasons" id="longReasons"></div>
+    <div class="metrics" id="longMetrics"></div>
+    <div class="col-tools">
+      <button id="longApplyAll" type="button" class="btn small" title="클릭 가능한 첫 번째 대안을 모든 항목에 일괄 적용합니다(미리보기, 되돌리기 가능)">전체 자동 제안 적용(미리보기)</button>
+      <button id="longUndo" type="button" class="btn small ghost" disabled>되돌리기</button>
+      <span class="issue-count" id="longCount"></span>
+    </div>
+    <div class="cards" id="longCards">
+      <div class="empty-cards">검사하면, 롱블랙 문체(~요/~거든요 · 짧은 호흡 · 질문·인용)에 맞춘 교정 카드가 여기에 나타납니다.</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════ 출력 바 ══════════ -->
+<section class="output-bar" id="outputBar" aria-label="수정본 출력">
+  <div class="out-head">
+    <div class="out-tabs" role="tablist" aria-label="수정본 선택">
+      <button type="button" data-out="diary" class="on" role="tab" aria-selected="true">내 일기 수정본</button>
+      <button type="button" data-out="longblack" role="tab" aria-selected="false">롱블랙 수정본</button>
+    </div>
+    <div class="out-actions">
+      <label for="diffToggle"><input type="checkbox" id="diffToggle"> 변경 전/후 diff 보기</label>
+      <button id="copyBtn" type="button" class="btn small">복사하기</button>
+      <button id="dlBtn" type="button" class="btn small">.md 다운로드</button>
+    </div>
+  </div>
+  <div class="out-body" id="outText"></div>
+  <div class="out-note" id="outNote"></div>
+</section>
+
+<footer class="disclaimer">
+  상용 AI 탐지기(카피킬러·GPTZero)의 비공개 확률 % 모델이 아닌, 옵시디언 일기·롱블랙 통계 지문과 규칙 사전 기반 자체 진단입니다. 최종 발행 전 문맥 맞춤법은 바른한글에서 1회 확인하세요.
+</footer>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<script src="assets/profiles.js"></script>
+<script src="assets/dict.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
