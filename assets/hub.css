@@ -1037,3 +1037,33 @@ dialog[open]{display:flex;flex-direction:column}
   .sec-btn,.hd-btn{height:34px;padding:0 8px;font-size:11.5px}
   .layout-bar{padding:10px}
 }
+
+/* ---------- v87: 상위 폴더(섹션) 음영 ↔ 하위 항목 카드 흰색 대비 (#54224) ---------- */
+:root{ --folder-bg:#F5F5F7; --folder-line:#E5E5E7; --item-bg:#FFFFFF; --item-line:#E5E5E7; --item-shadow:0 1px 2px rgba(17,24,39,.04); }
+[data-theme="dark"]{ --folder-bg:#1C1C1E; --folder-line:#2C2C2E; --item-bg:#2C2C2E; --item-line:#3A3A3C; --item-shadow:none; }
+.sec{ background:var(--folder-bg); border-color:var(--folder-line); box-shadow:none; }
+.sec-count{ background:#FFFFFF; }
+[data-theme="dark"] .sec-count{ background:var(--surface-3); }
+.sec-list{ display:flex; flex-direction:column; gap:8px; padding:2px 10px 12px; border-top:1px solid var(--folder-line); }
+.sec-list > .row{ background:var(--item-bg); border:1px solid var(--item-line); border-radius:16px; box-shadow:var(--item-shadow); }
+.sec-list > .row + .row{ border-top:1px solid var(--item-line); }
+.sec-list > .row:hover{ background:var(--item-bg); border-color:var(--line-strong); }
+.sec-list > .row.is-open{ background:var(--item-bg); border-color:var(--line-strong); }
+.sec-list > .row.is-return{ background:var(--accent-soft); }
+.row-sub{ background:transparent; margin-top:-8px; }
+.row-sub .sub-list{ margin-top:8px; padding:4px 8px; background:var(--item-bg); border:1px solid var(--item-line); border-radius:16px; box-shadow:var(--item-shadow); }
+.sub-list li{ margin:0 8px 0 54px; }
+.sub-list li + li{ border-top:1px solid var(--line); }
+.row-quick .q-chip{ background:var(--surface); }
+/* 순서 편집 */
+.is-editing .sec-list{ gap:8px; padding:10px; border-top:1px solid var(--folder-line); }
+.is-editing .sec-list > .row + .row{ border-top:1px dashed var(--line-strong); }
+.row.is-editing{ background:var(--item-bg); border:1px dashed var(--line-strong); }
+.row.is-editing:hover{ background:var(--item-bg); }
+.row.is-dragging{ background:var(--item-bg); }
+@media (max-width:719px){
+  .sec-list{ padding:2px 8px 10px; gap:6px; }
+  .row-sub{ margin-top:-6px; }
+  .row-sub .sub-list{ margin-top:6px; padding:4px; }
+  .sub-list li{ margin:0 6px 0 46px; }
+}
