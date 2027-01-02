@@ -953,7 +953,7 @@
   /* 카드에 처음부터 보여 줄 갱신 시각 — 허브를 고칠 때마다 저장소 마지막 커밋 시각으로 맞춰 둔다.
      (GitHub API가 막혀도 빈 칸 대신 이 값이 남고, 받아 오면 더 새 값으로 바뀐다) */
   const UPDATED_BAKED = {
-    'https://newrangx.github.io/writing-coach/': '2027-01-02T12:30:00+09:00',
+    'https://newrangx.github.io/writing-coach/': '2027-01-02T12:05:00+09:00',
     'https://newrangx.github.io/style-checker/': '2027-01-01T13:35:00+09:00',
     'https://newrangx.github.io/ops-dashboard/': '2026-12-29T11:56:22+09:00',
     'https://newrangx.github.io/newrang-market-insight/': '2026-12-26T23:21:21+09:00',
