@@ -18,9 +18,14 @@
     <circle cx="500" cy="500" r="424" fill="none" stroke="#1B3A63" stroke-width="2.5"/>
   </g>
   <g id="ring-text">
-    <path id="arc05t" d="M 181.65 285.27 A 384 384 0 0 1 818.35 285.27" fill="none"/>
-    <text font-family="Pretendard, sans-serif" font-size="34" font-weight="700" letter-spacing="4" fill="#1B3A63" text-anchor="middle"><textPath xlink:href="#arc05t" startOffset="50%">GONGDEOK ELEMENTARY SCHOOL</textPath></text>
-
+    <path id="arc05t" d="M 181.25 285.00 A 384.48 384.48 0 0 1 818.75 285.00" fill="none"/>
+    <text font-family="Pretendard, sans-serif" font-size="34.0" font-weight="700" letter-spacing="4" fill="#1B3A63" text-anchor="middle"><textPath xlink:href="#arc05t" startOffset="50%">GONGDEOK ELEMENTARY SCHOOL</textPath></text>
+  </g>
+  <g id="ribbon">
+    <path d="M 182 742 L 268 742 L 268 866 L 182 866 L 214 804 Z" fill="#14304F"/>
+    <path d="M 818 742 L 732 742 L 732 866 L 818 866 L 786 804 Z" fill="#14304F"/>
+    <rect x="222" y="726" width="556" height="132" rx="14" fill="#1B3A63"/>
+    <text x="500" y="815" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="62" font-weight="700" letter-spacing="6" fill="#FBF7EE">서울공덕초등학교</text>
   </g>
   <g id="original-emblem-v2-1" transform="translate(500 452) scale(0.66667) translate(-500 -500)">
 <g id="emblem">
@@ -34,13 +39,10 @@
     </g>
     <circle id="ring" cx="500" cy="500" r="229.7" fill="none" stroke="#FB9956" stroke-width="41.8"/>
     <circle id="inner-disc" cx="500" cy="500" r="208.8" fill="#FFFFFF"/>
-    <text id="lettering" transform="rotate(90.0 484.8 510.2)" x="484.8" y="510.2" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="223.6" font-weight="400" letter-spacing="-13.5" fill="#1562AE">공덕</text>
+    <g id="lettering" transform="translate(500 500) scale(1.350 1) translate(-500 -500)" fill="#1562AE" font-family="'Gothic A1', sans-serif" font-weight="900" font-size="166.8" text-anchor="middle">
+      <text id="lettering-gong" x="502.0" y="490.7">공</text>
+      <text id="lettering-deok" x="501.3" y="652.5">덕</text>
+    </g>
   </g>
-  </g>
-  <g id="ribbon">
-    <path d="M 182 742 L 268 742 L 268 866 L 182 866 L 214 804 Z" fill="#14304F"/>
-    <path d="M 818 742 L 732 742 L 732 866 L 818 866 L 786 804 Z" fill="#14304F"/>
-    <rect x="222" y="726" width="556" height="132" rx="14" fill="#1B3A63"/>
-    <text x="500" y="815" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="62" font-weight="700" letter-spacing="6" fill="#FBF7EE">서울공덕초등학교</text>
   </g>
 </svg>

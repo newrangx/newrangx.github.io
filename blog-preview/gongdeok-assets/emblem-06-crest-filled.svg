@@ -20,15 +20,15 @@
     <circle cx="500" cy="500" r="318" fill="#FFFFFF"/>
   </g>
   <g id="ring-text">
-    <path id="arc06t" d="M 175.02 280.80 A 392 392 0 0 1 824.98 280.80" fill="none"/>
-    <text font-family="NanumMyeongjo, 'Nanum Myeongjo', serif" font-size="27.5" font-weight="700" letter-spacing="3" fill="#D9B25F" text-anchor="middle"><textPath xlink:href="#arc06t" startOffset="50%">SEOUL GONGDEOK ELEMENTARY SCHOOL</textPath></text>
-
-    <path id="arc06b" d="M 208.69 762.30 A 392 392 0 0 0 791.31 762.30" fill="none"/>
-    <text font-family="NanumMyeongjo, 'Nanum Myeongjo', serif" font-size="46" font-weight="700" letter-spacing="3" fill="#D9B25F" text-anchor="middle"><textPath xlink:href="#arc06b" startOffset="50%">서울공덕초등학교 · 1944</textPath></text>
-
+    <path id="arc06t" d="M 142.35 383.79 A 376.05 376.05 0 0 1 857.65 383.79" fill="none"/>
+    <text font-family="NanumMyeongjo, 'Nanum Myeongjo', serif" font-size="36.8" font-weight="700" letter-spacing="3" fill="#D9B25F" text-anchor="middle"><textPath xlink:href="#arc06t" startOffset="50%">SEOUL GONGDEOK ELEMENTARY SCHOOL</textPath></text>
+    <path id="arc06b" d="M 198.04 771.89 A 406.33 406.33 0 0 0 801.96 771.89" fill="none"/>
+    <text font-family="NanumMyeongjo, 'Nanum Myeongjo', serif" font-size="46.0" font-weight="700" letter-spacing="3" fill="#D9B25F" text-anchor="middle"><textPath xlink:href="#arc06b" startOffset="50%">서울공덕초등학교 · 1944</textPath></text>
   </g>
-  <polygon points="108.0,484.0 111.9,494.6 123.2,495.1 114.4,502.1 117.4,512.9 108.0,506.7 98.6,512.9 101.6,502.1 92.8,495.1 104.1,494.6" fill="#D9B25F"/>
-  <polygon points="892.0,484.0 895.9,494.6 907.2,495.1 898.4,502.1 901.4,512.9 892.0,506.7 882.6,512.9 885.6,502.1 876.8,495.1 888.1,494.6" fill="#D9B25F"/>
+  <g id="deco">
+  <polygon points="110.0,485.0 113.7,494.9 124.3,495.4 116.0,501.9 118.8,512.1 110.0,506.3 101.2,512.1 104.0,501.9 95.7,495.4 106.3,494.9" fill="#D9B25F"/>
+  <polygon points="890.0,485.0 893.7,494.9 904.3,495.4 896.0,501.9 898.8,512.1 890.0,506.3 881.2,512.1 884.0,501.9 875.7,495.4 886.3,494.9" fill="#D9B25F"/>
+  </g>
   <g id="original-emblem-v2-1" transform="translate(500 500) scale(0.60000) translate(-500 -500)">
 <g id="emblem">
     <circle id="white-field" cx="500" cy="500" r="267" fill="#FFFFFF"/>
@@ -41,7 +41,10 @@
     </g>
     <circle id="ring" cx="500" cy="500" r="229.7" fill="none" stroke="#FB9956" stroke-width="41.8"/>
     <circle id="inner-disc" cx="500" cy="500" r="208.8" fill="#FFFFFF"/>
-    <text id="lettering" transform="rotate(90.0 484.8 510.2)" x="484.8" y="510.2" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="223.6" font-weight="400" letter-spacing="-13.5" fill="#1562AE">공덕</text>
+    <g id="lettering" transform="translate(500 500) scale(1.350 1) translate(-500 -500)" fill="#1562AE" font-family="'Gothic A1', sans-serif" font-weight="900" font-size="166.8" text-anchor="middle">
+      <text id="lettering-gong" x="502.0" y="490.7">공</text>
+      <text id="lettering-deok" x="501.3" y="652.5">덕</text>
+    </g>
   </g>
   </g>
 </svg>

@@ -19,12 +19,10 @@
     <circle cx="500" cy="500" r="400" fill="#FFFFFF"/>
   </g>
   <g id="ring-text">
-    <path id="arc02t" d="M 213.32 158.34 A 446 446 0 0 1 786.68 158.34" fill="none"/>
-    <text font-family="NanumMyeongjo, 'Nanum Myeongjo', serif" font-size="58" font-weight="700" letter-spacing="4" fill="#23543F" text-anchor="middle"><textPath xlink:href="#arc02t" startOffset="50%">서울공덕초등학교</textPath></text>
-
-    <path id="arc02b" d="M 158.34 786.68 A 446 446 0 0 0 841.66 786.68" fill="none"/>
-    <text font-family="NanumMyeongjo, 'Nanum Myeongjo', serif" font-size="36" font-weight="700" letter-spacing="3" fill="#23543F" text-anchor="middle"><textPath xlink:href="#arc02b" startOffset="50%">GONGDEOK ELEMENTARY · 1944</textPath></text>
-
+    <path id="arc02t" d="M 227.52 175.27 A 423.91 423.91 0 0 1 772.48 175.27" fill="none"/>
+    <text font-family="NanumMyeongjo, 'Nanum Myeongjo', serif" font-size="58.0" font-weight="700" letter-spacing="4" fill="#23543F" text-anchor="middle"><textPath xlink:href="#arc02t" startOffset="50%">서울공덕초등학교</textPath></text>
+    <path id="arc02b" d="M 149.11 794.43 A 458.05 458.05 0 0 0 850.89 794.43" fill="none"/>
+    <text font-family="NanumMyeongjo, 'Nanum Myeongjo', serif" font-size="36.0" font-weight="700" letter-spacing="3" fill="#23543F" text-anchor="middle"><textPath xlink:href="#arc02b" startOffset="50%">GONGDEOK ELEMENTARY · 1944</textPath></text>
   </g>
   <g id="laurel">
     <ellipse cx="0" cy="0" rx="40.0" ry="17.0" transform="translate(585.2 841.5) rotate(200.0)" fill="#2F6B4F"/>
@@ -87,7 +85,10 @@
     </g>
     <circle id="ring" cx="500" cy="500" r="229.7" fill="none" stroke="#FB9956" stroke-width="41.8"/>
     <circle id="inner-disc" cx="500" cy="500" r="208.8" fill="#FFFFFF"/>
-    <text id="lettering" transform="rotate(90.0 484.8 510.2)" x="484.8" y="510.2" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="223.6" font-weight="400" letter-spacing="-13.5" fill="#1562AE">공덕</text>
+    <g id="lettering" transform="translate(500 500) scale(1.350 1) translate(-500 -500)" fill="#1562AE" font-family="'Gothic A1', sans-serif" font-weight="900" font-size="166.8" text-anchor="middle">
+      <text id="lettering-gong" x="502.0" y="490.7">공</text>
+      <text id="lettering-deok" x="501.3" y="652.5">덕</text>
+    </g>
   </g>
   </g>
 </svg>
