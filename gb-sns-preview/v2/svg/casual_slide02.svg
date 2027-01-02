@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <title>글반장 SNS 카드뉴스</title>
+  <defs>
+    
+  </defs>
+  <g id="bg">
+    <rect width="1080" height="1350" fill="#E8FBF3"/>
+  </g>
+  <g id="shapes">
+    <circle cx="1010" cy="60" r="210" fill="#FFE45C" opacity=".6"/>
+    <circle cx="10" cy="680" r="120" fill="#FFFFFF" opacity=".7"/>
+    <rect x="66" y="386" width="524" height="44" rx="6" fill="#FFE45C"/>
+    <rect x="77" y="505" width="936" height="104" rx="26" fill="#1B2A33"/>
+    <rect x="72" y="500" width="936" height="104" rx="26" fill="#FFFFFF" stroke="#1B2A33" stroke-width="3.5"/>
+    <rect x="94" y="522" width="60" height="60" rx="18" fill="#FFE45C" stroke="#1B2A33" stroke-width="3"/>
+    <rect x="77" y="633" width="936" height="104" rx="26" fill="#1B2A33"/>
+    <rect x="72" y="628" width="936" height="104" rx="26" fill="#FFFFFF" stroke="#1B2A33" stroke-width="3.5"/>
+    <rect x="94" y="650" width="60" height="60" rx="18" fill="#BFE0FF" stroke="#1B2A33" stroke-width="3"/>
+    <rect x="77" y="761" width="936" height="104" rx="26" fill="#1B2A33"/>
+    <rect x="72" y="756" width="936" height="104" rx="26" fill="#FFFFFF" stroke="#1B2A33" stroke-width="3.5"/>
+    <rect x="94" y="778" width="60" height="60" rx="18" fill="#E3D6FF" stroke="#1B2A33" stroke-width="3"/>
+    <rect x="80" y="914" width="936" height="188" rx="34" fill="#1B2A33"/>
+    <rect x="80" y="922" width="936" height="196" rx="34" fill="none"/>
+    <rect x="104" y="880" width="286" height="46" rx="23" fill="#FFD84D"/>
+  </g>
+  <g id="text-header">
+    <text x="72" y="100" font-family="Pretendard" font-size="36" font-weight="500" fill="#1B2A33" text-anchor="start" letter-spacing="-0.6">글반장</text>
+    <text x="1008" y="98" font-family="Pretendard" font-size="26" font-weight="600" fill="#445767" text-anchor="end" letter-spacing="-0.8">02 / 06</text>
+  </g>
+  <g id="text-body">
+    <text x="72" y="228" font-family="Pretendard" font-size="34" font-weight="700" fill="#445767" text-anchor="start" letter-spacing="-1">혹시 이런 적 있나요</text>
+    <text x="72" y="332" font-family="Pretendard" font-size="74" font-weight="900" fill="#1B2A33" text-anchor="start" letter-spacing="-3">좋은 글은 넘치는데</text>
+    <text x="72" y="424" font-family="Pretendard" font-size="74" font-weight="900" fill="#1B2A33" text-anchor="start" letter-spacing="-3">마음에 드는 문장이 없다.</text>
+    <text x="124" y="563" font-family="Pretendard" font-size="30" font-weight="900" fill="#1B2A33" text-anchor="middle">1</text>
+    <text x="176" y="546" font-family="Pretendard" font-size="35" font-weight="900" fill="#1B2A33" text-anchor="start" letter-spacing="-1.4">검색해도 익숙한 명언뿐</text>
+    <text x="176" y="586" font-family="Pretendard" font-size="27" font-weight="600" fill="#445767" text-anchor="start" letter-spacing="-0.8">인기 많은 문장을 봐도, 마음에 와닿지가 않을 때</text>
+    <text x="124" y="691" font-family="Pretendard" font-size="30" font-weight="900" fill="#1B2A33" text-anchor="middle">2</text>
+    <text x="176" y="674" font-family="Pretendard" font-size="35" font-weight="900" fill="#1B2A33" text-anchor="start" letter-spacing="-1.4">저장만 하고 다시 보는 걸 잊을 때</text>
+    <text x="176" y="714" font-family="Pretendard" font-size="27" font-weight="600" fill="#445767" text-anchor="start" letter-spacing="-0.8">보관함 속 저장은 많아지는데, 찾기가 어려울 때</text>
+    <text x="124" y="819" font-family="Pretendard" font-size="30" font-weight="900" fill="#1B2A33" text-anchor="middle">3</text>
+    <text x="176" y="802" font-family="Pretendard" font-size="35" font-weight="900" fill="#1B2A33" text-anchor="start" letter-spacing="-1.4">운세를 봐도, 기억이 나지 않을 때</text>
+    <text x="176" y="842" font-family="Pretendard" font-size="27" font-weight="600" fill="#445767" text-anchor="start" letter-spacing="-0.8">뻔한 좋은 얘기만 있어 마음에 남는 글이 없을 때</text>
+    <text x="247" y="912" font-family="Pretendard" font-size="27" font-weight="800" fill="#1B2A33" text-anchor="middle" letter-spacing="-0.8">그래서 이렇게 바꿨어요</text>
+    <text x="112" y="996" font-family="Pretendard" font-size="38" font-weight="900" fill="#FFFFFF" text-anchor="start" letter-spacing="-1.6"><tspan x="112" dy="0">오늘의 운세로 방향을 잡고</tspan><tspan x="112" dy="48">나에게 어울리는 문장을 소개합니다.</tspan></text>
+  </g>
+  <g id="text-footer">
+    <text x="72" y="1298" font-family="Pretendard" font-size="25" font-weight="400" fill="#445767" text-anchor="start" letter-spacing="-0.3">2016년부터 모은 2,898개의 문장을 운세와 함께 소개합니다.</text>
+  </g>
+</svg>

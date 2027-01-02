@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <title>글반장 SNS 카드뉴스</title>
+  <defs>
+    
+  </defs>
+  <g id="bg">
+    <rect width="1080" height="1350" fill="#FFFDF4"/>
+  </g>
+  <g id="shapes">
+    <circle cx="1010" cy="70" r="280" fill="#FFE45C" opacity=".55"/>
+    <circle cx="20" cy="1300" r="170" fill="#C9F3E2" opacity=".8"/>
+    <rect x="66" y="374" width="366" height="44" rx="6" fill="#FFE45C"/>
+    <rect x="78" y="658" width="580" height="304" rx="28" fill="#1B2A33"/>
+    <rect x="72" y="652" width="580" height="304" rx="28" fill="#FFFFFF" stroke="#1B2A33" stroke-width="3.5"/>
+    <rect x="682" y="682" width="332" height="352" rx="28" fill="#1B2A33"/>
+    <rect x="676" y="676" width="332" height="352" rx="28" fill="#FFFFFF" stroke="#1B2A33" stroke-width="3.5"/>
+    <rect x="104" y="686" width="172" height="46" rx="23" fill="#FFE45C" stroke="#1B2A33" stroke-width="3"/>
+    <rect x="700" y="704" width="150" height="46" rx="23" fill="#C9F3E2" stroke="#1B2A33" stroke-width="3"/>
+    <rect x="110" y="1014" width="272" height="58" rx="29" fill="#FFD84D" stroke="#1B2A33" stroke-width="3"/>
+    <rect x="116" y="1020" width="272" height="58" rx="29" fill="none" stroke="#1B2A33" stroke-width="3" opacity="0"/>
+  </g>
+  <g id="text-header">
+    <text x="72" y="100" font-family="Pretendard" font-size="36" font-weight="500" fill="#1B2A33" text-anchor="start" letter-spacing="-0.6">글반장</text>
+    <text x="1008" y="98" font-family="Pretendard" font-size="26" font-weight="600" fill="#445767" text-anchor="end" letter-spacing="-0.8">01 / 06</text>
+  </g>
+  <g id="text-body">
+    <text x="72" y="300" font-family="Pretendard" font-size="80" font-weight="900" fill="#1B2A33" text-anchor="start" letter-spacing="-3.5">오늘의 운세,</text>
+    <text x="72" y="412" font-family="Pretendard" font-size="80" font-weight="900" fill="#1B2A33" text-anchor="start" letter-spacing="-3.5">괜히 한 번 보게 되죠?</text>
+    <text x="72" y="520" font-family="Pretendard" font-size="33" font-weight="700" fill="#445767" text-anchor="start" letter-spacing="-1.2"><tspan x="72" dy="0">사주, 띠, 별자리, 타로카드로 운세를 알아보고</tspan><tspan x="72" dy="50">2,898개의 문장 중 연관된 글을 소개합니다.</tspan></text>
+    <text x="124" y="718" font-family="Pretendard" font-size="27" font-weight="800" fill="#1B2A33" text-anchor="start" letter-spacing="-0.8">오늘의 문장</text>
+    <text x="624" y="718" font-family="Pretendard" font-size="26" font-weight="700" fill="#66798A" text-anchor="end">No.2653</text>
+    <text x="106" y="790" font-family="Pretendard" font-size="36" font-weight="800" fill="#1B2A33" text-anchor="start" letter-spacing="-1.2"><tspan x="106" dy="0">당신 미래에 대한 비밀은</tspan><tspan x="106" dy="48">당신의 하루하루 판에 박힌</tspan><tspan x="106" dy="48">일상에 숨어져 있다.</tspan></text>
+    <text x="106" y="928" font-family="Pretendard" font-size="26" font-weight="600" fill="#66798A" text-anchor="start" letter-spacing="-0.6">— 마이크 머독, 작가</text>
+    <text x="722" y="736" font-family="Pretendard" font-size="27" font-weight="800" fill="#1B2A33" text-anchor="start" letter-spacing="-0.8">오늘의 행운</text>
+    <text x="704" y="790" font-family="Pretendard" font-size="25" font-weight="700" fill="#66798A" text-anchor="start" letter-spacing="-0.6">행운의 키워드</text>
+    <text x="704" y="832" font-family="Pretendard" font-size="34" font-weight="900" fill="#1B2A33" text-anchor="start" letter-spacing="-1.2">창문 열기</text>
+    <text x="704" y="878" font-family="Pretendard" font-size="25" font-weight="700" fill="#66798A" text-anchor="start" letter-spacing="-0.6">오늘의 태도</text>
+    <text x="704" y="920" font-family="Pretendard" font-size="32" font-weight="900" fill="#1B2A33" text-anchor="start" letter-spacing="-1.2">조건부터 보는 쪽</text>
+    <text x="704" y="966" font-family="Pretendard" font-size="25" font-weight="700" fill="#66798A" text-anchor="start" letter-spacing="-0.6">행운의 숫자</text>
+    <text x="704" y="1008" font-family="Pretendard" font-size="34" font-weight="900" fill="#1B2A33" text-anchor="start">4</text>
+    <text x="246" y="1054" font-family="Pretendard" font-size="29" font-weight="800" fill="#1B2A33" text-anchor="middle" letter-spacing="-1">무료 · 로그인 없음</text>
+  </g>
+  <g id="text-footer">
+    <text x="72" y="1298" font-family="Pretendard" font-size="25" font-weight="400" fill="#445767" text-anchor="start" letter-spacing="-0.3">2016년부터 모은 2,898개의 문장을 운세와 함께 소개합니다.</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <title>글반장 SNS 카드뉴스</title>
+  <defs>
+    
+  </defs>
+  <g id="bg">
+    <rect width="1080" height="1350" fill="#FFFDF4"/>
+  </g>
+  <g id="shapes">
+    <circle cx="1030" cy="40" r="220" fill="#FFE45C" opacity=".55"/>
+    <circle cx="0" cy="1320" r="150" fill="#BFE0FF" opacity=".65"/>
+    <circle cx="1050" cy="720" r="90" fill="#FFC7E0" opacity=".6"/>
+    <circle cx="940" cy="130" r="12" fill="#FFD84D"/>
+    <circle cx="1010" cy="232" r="8" fill="#4DB6FF"/>
+    <circle cx="64" cy="1120" r="8" fill="#FF8FB8"/>
+    <rect x="77" y="537" width="936" height="84" rx="24" fill="#1B2A33"/>
+    <rect x="72" y="532" width="936" height="84" rx="24" fill="#FFFFFF" stroke="#1B2A33" stroke-width="3.5"/>
+    <circle cx="122" cy="574" r="24" fill="#FFD84D" stroke="#1B2A33" stroke-width="3"/>
+    <rect x="77" y="637" width="936" height="84" rx="24" fill="#1B2A33"/>
+    <rect x="72" y="632" width="936" height="84" rx="24" fill="#FFFFFF" stroke="#1B2A33" stroke-width="3.5"/>
+    <circle cx="122" cy="674" r="24" fill="#C9F3E2" stroke="#1B2A33" stroke-width="3"/>
+    <rect x="77" y="737" width="936" height="84" rx="24" fill="#1B2A33"/>
+    <rect x="72" y="732" width="936" height="84" rx="24" fill="#FFFFFF" stroke="#1B2A33" stroke-width="3.5"/>
+    <circle cx="122" cy="774" r="24" fill="#FFC7E0" stroke="#1B2A33" stroke-width="3"/>
+    <rect x="72" y="852" width="936" height="182" rx="32" fill="#1B2A33"/>
+    <rect x="110" y="882" width="34" height="34" rx="10" fill="#FFD84D"/>
+    <rect x="110" y="928" width="34" height="34" rx="10" fill="#C9F3E2"/>
+    <rect x="110" y="974" width="34" height="34" rx="10" fill="#FFC7E0"/>
+  </g>
+  <g id="text-header">
+    <text x="72" y="100" font-family="Pretendard" font-size="36" font-weight="500" fill="#1B2A33" text-anchor="start" letter-spacing="-0.6">글반장</text>
+    <text x="1008" y="98" font-family="Pretendard" font-size="26" font-weight="600" fill="#445767" text-anchor="end" letter-spacing="-0.8">06 / 06</text>
+  </g>
+  <g id="text-body">
+    <text x="72" y="228" font-family="Pretendard" font-size="94" font-weight="900" fill="#1B2A33" text-anchor="start" letter-spacing="-4">클릭 3번 완성</text>
+    <text x="72" y="314" font-family="Pretendard" font-size="38" font-weight="700" fill="#445767" text-anchor="start" letter-spacing="-1.6"><tspan x="72" dy="0">오늘의 운세와 문장을</tspan><tspan x="72" dy="50">한 번에 확인하세요.</tspan></text>
+    <text x="72" y="446" font-family="Pretendard" font-size="28" font-weight="600" fill="#66798A" text-anchor="start" letter-spacing="-0.8"><tspan x="72" dy="0">사주, 띠, 별자리, 타로 중 하나만 고르면,</tspan><tspan x="72" dy="42">2,898개의 문장을 운세와 함께 소개합니다.</tspan></text>
+    <text x="122" y="585" font-family="Pretendard" font-size="28" font-weight="900" fill="#1B2A33" text-anchor="middle">1</text>
+    <text x="164" y="586" font-family="Pretendard" font-size="31" font-weight="700" fill="#1B2A33" text-anchor="start" letter-spacing="-1">오늘의 운세 타로, 사주, 띠, 별자리 선택</text>
+    <text x="122" y="685" font-family="Pretendard" font-size="28" font-weight="900" fill="#1B2A33" text-anchor="middle">2</text>
+    <text x="164" y="686" font-family="Pretendard" font-size="31" font-weight="700" fill="#1B2A33" text-anchor="start" letter-spacing="-1">2,898개의 문장 중에서 운세에 맞는 글 소개</text>
+    <text x="122" y="785" font-family="Pretendard" font-size="28" font-weight="900" fill="#1B2A33" text-anchor="middle">3</text>
+    <text x="164" y="786" font-family="Pretendard" font-size="31" font-weight="700" fill="#1B2A33" text-anchor="start" letter-spacing="-1">운세와 문장은 이미지로 저장 가능</text>
+    <text x="164" y="910" font-family="Pretendard" font-size="33" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="-1">무료 및 광고 없습니다.</text>
+    <text x="164" y="956" font-family="Pretendard" font-size="33" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="-1">로그인 기능 없습니다.</text>
+    <text x="164" y="1002" font-family="Pretendard" font-size="33" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="-1">개인정보 저장하지 않습니다.</text>
+    <text x="72" y="1104" font-family="Pretendard" font-size="36" font-weight="900" fill="#1B2A33" text-anchor="start" letter-spacing="-1.6">기분 전환이 필요할 때,</text>
+    <text x="72" y="1156" font-family="Pretendard" font-size="42" font-weight="900" fill="#0C644B" text-anchor="start" letter-spacing="-1.8">지금 바로 &#x27;글반장 문장수집&#x27;</text>
+  </g>
+  <g id="text-footer">
+    <text x="72" y="1298" font-family="Pretendard" font-size="25" font-weight="400" fill="#445767" text-anchor="start" letter-spacing="-0.3">2016년부터 모은 2,898개의 문장을 운세와 함께 소개합니다.</text>
+  </g>
+</svg>

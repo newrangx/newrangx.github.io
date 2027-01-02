@@ -20,6 +20,43 @@
     origin: 'newrang_blog_v4_origin_v1'
   };
   var API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+  var API_ROOT = 'https://generativelanguage.googleapis.com/v1beta';
+  /* 2027-01-02 공식 문서 기준 활성 Gemini 3 GA 모델 (무료 티어 사용 가능)
+     · gemini-2.5-flash → gemini-3.5-flash-lite, gemini-2.5-pro → gemini-3.8-flash 자동 라우팅(2026-12-01 폐기)
+     · Gemini 3.5 Flash-Lite 이후 temperature·top_p·top_k 및 prefilled model 턴은 넣지 않는다 */
+  var MODEL_DEFAULT = 'gemini-3.5-flash-lite';
+  var MODEL_PRESETS = [
+    { id: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite (기본 · 빠름 · 무료)' },
+    { id: 'gemini-3.6-flash', label: 'gemini-3.6-flash (균형)' },
+    { id: 'gemini-3.8-flash', label: 'gemini-3.8-flash (고품질 · 느림)' }
+  ];
+  var MODEL_LEGACY = {
+    'gemini-2.5-flash': 'gemini-3.5-flash-lite',
+    'gemini-2.5-pro': 'gemini-3.8-flash',
+    'gemini-2.0-flash': 'gemini-3.6-flash',
+    'gemini-2.0-flash-lite': 'gemini-3.5-flash-lite',
+    'gemini-3.5-flash': 'gemini-3.6-flash',
+    'gemini-3.7-flash': 'gemini-3.8-flash',
+    'gemini-3.1-flash-lite': 'gemini-3.5-flash-lite',
+    'gemini-3-pro-preview': 'gemini-3.8-flash',
+    'gemini-3-flash-preview': 'gemini-3.6-flash'
+  };
+  var fetchedModels = [];
+  function normKey(v) {
+    var s = String(v == null ? '' : v).trim();
+    s = s.replace(/^[\s"'\u2018\u2019\u201c\u201d]+|[\s"'\u2018\u2019\u201c\u201d]+$/g, '');
+    return s.replace(/\s+/g, '');
+  }
+  function migrateModelName(m) {
+    var s = String(m == null ? '' : m).trim();
+    if (!s) return '';
+    if (MODEL_LEGACY[s]) return MODEL_LEGACY[s];
+    var low = s.toLowerCase();
+    if (/^gemini-2\./.test(low)) return /pro/.test(low) ? 'gemini-3.8-flash' : 'gemini-3.5-flash-lite';
+    if (low === 'gemini-3.7-flash') return 'gemini-3.8-flash';
+    if (low === 'gemini-3.5-flash') return 'gemini-3.6-flash';
+    return s;
+  }
   var RAW_BASE = 'https://raw.githubusercontent.com/newrangx/note/main/posts/';
   var GH_API = 'https://api.github.com';
   var GH_REPO = 'newrangx/note';
@@ -45,24 +82,52 @@
   function writeJsonString(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function removeKey(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
-  function geminiKey() { return readJsonString(K.geminiKey).trim(); }
+  function geminiKey() { return normKey(readJsonString(K.geminiKey)); }
   function ghToken() { return readJsonString(K.ghToken).trim(); }
   function hasGeminiKey() { return !!geminiKey(); }
   function hasGhToken() { return !!ghToken(); }
-  function currentModel() {
+  function rawModelPref() {
     var raw = rawGet(K.geminiModel);
-    if (!raw) return 'gemini-2.5-flash';
+    if (!raw) return '';
     try {
       var v = JSON.parse(raw);
       if (v && typeof v === 'object') {
-        if (v.select === '__custom' && v.custom) return String(v.custom).trim() || 'gemini-2.5-flash';
-        if (typeof v.select === 'string' && v.select) return v.select;
+        if (v.select === '__custom' && v.custom) return String(v.custom).trim();
+        if (typeof v.select === 'string' && v.select) return v.select.trim();
       }
     } catch (e) {}
-    return 'gemini-2.5-flash';
+    return '';
+  }
+  /* 저장된 모델이 폐기된 2.5 계열이면 활성 Gemini 3 모델로 자동 이전해 다시 저장한다 */
+  function migrateStoredModel() {
+    var raw = rawModelPref();
+    if (!raw) return '';
+    var mig = migrateModelName(raw);
+    if (mig && mig !== raw) {
+      saveModel(mig);
+      if (rawModelPref() !== mig) return raw;
+    }
+    return raw;
+  }
+  function currentModel() {
+    var raw = migrateStoredModel();
+    return migrateModelName(raw) || MODEL_DEFAULT;
   }
   function saveModel(m) {
-    try { localStorage.setItem(K.geminiModel, JSON.stringify({ select: m || 'gemini-2.5-flash', custom: '' })); } catch (e) {}
+    var v = migrateModelName(m) || MODEL_DEFAULT;
+    try { localStorage.setItem(K.geminiModel, JSON.stringify({ select: v, custom: '' })); } catch (e) {}
+  }
+  function modelOptions() {
+    var list = MODEL_PRESETS.slice();
+    var seen = {};
+    list.forEach(function (x) { seen[x.id] = 1; });
+    fetchedModels.forEach(function (id) {
+      if (!id || seen[id]) return; seen[id] = 1;
+      list.push({ id: id, label: id + ' (불러온 모델)' });
+    });
+    var cur = currentModel();
+    if (cur && !seen[cur]) list.push({ id: cur, label: cur });
+    return list;
   }
 
   function readFeedback() {
@@ -289,21 +354,47 @@
   }
 
   /* ───────────── Gemini API ───────────── */
-  function gemErr(msg) { var e = new Error(msg); return e; }
-
+  function gemErr(msg, info) { var e = new Error(msg); if (info) { e.httpStatus = info.status; e.reasons = info.reasons || []; e.apiMessage = info.apiMessage || ''; } return e; }
+  function apiErrorReasons(data) {
+    var err = (data && data.error) || {};
+    var d = Array.isArray(err.details) ? err.details : [];
+    var out = [];
+    d.forEach(function (x) { if (x && x.reason) out.push(String(x.reason)); });
+    return out;
+  }
+  function apiErrorRaw(data, status) {
+    var err = (data && data.error) || {};
+    var parts = [];
+    parts.push('HTTP ' + (err.code || status || '?'));
+    if (err.status) parts.push(String(err.status));
+    var rs = apiErrorReasons(data);
+    if (rs.length) parts.push(rs.join(', '));
+    if (err.message) parts.push(String(err.message));
+    return parts.join(' · ').slice(0, 500);
+  }
+  function keyFormatErr(status, data, low) {
+    var rs = apiErrorReasons(data).join(' ').toLowerCase();
+    return (status === 400 && (low.indexOf('api_key_invalid') >= 0 || low.indexOf('api key not valid') >= 0 || low.indexOf('api key expired') >= 0 || rs.indexOf('api_key_invalid') >= 0))
+      || (status === 401 && (low.indexOf('access_token_type_unsupported') >= 0 || low.indexOf('access token') >= 0 || rs.indexOf('access_token_type_unsupported') >= 0));
+  }
   function mapHttpError(status, data, model) {
     var err = (data && data.error) || {};
-    var msg = String(err.message || '').toLowerCase();
-    if (status === 400 && (msg.indexOf('api_key_invalid') >= 0 || msg.indexOf('api key not valid') >= 0 || msg.indexOf('api key expired') >= 0)) {
-      return gemErr('API 키가 올바르지 않습니다. 상단 [설정 / API 키]에서 aistudio.google.com/apikey 키를 다시 붙여넣어 주세요.');
+    var msg = String(err.message || '');
+    var low = msg.toLowerCase();
+    var reasons = apiErrorReasons(data);
+    var raw = apiErrorRaw(data, status);
+    var info = { status: status, reasons: reasons, apiMessage: msg, raw: raw };
+    var tail = ' [' + raw + ']';
+    if (keyFormatErr(status, data, low)) {
+      return gemErr('API 키 인증 형식이 맞지 않습니다. 키가 잘렸을 수 있습니다 — Google AI Studio에서 신형 AQ.…(또는 AIza…) 키 전체를 다시 복사해 [설정 / API 키]에 붙여넣어 주세요. (x-goog-api-key 헤더로 전송)' + tail, info);
     }
-    if (status === 400) return gemErr('요청 형식이 올바르지 않아 거절됐습니다. 모델을 gemini-2.5-flash로 바꿔 다시 시도해 주세요.');
-    if (status === 401) return gemErr('API 키 인증에 실패했습니다. [설정 / API 키]에서 키를 다시 확인해 주세요.');
-    if (status === 403) return gemErr('이 키로는 요청할 수 없습니다. 키가 사용 중지됐거나 이 모델 권한이 없습니다.');
-    if (status === 404) return gemErr("선택한 모델을 찾을 수 없습니다. '" + model + "' 이름을 확인하거나 gemini-2.5-flash로 바꿔 주세요.");
-    if (status === 429) return gemErr('무료 사용 한도를 넘었습니다. 잠시 뒤 다시 시도하거나 모델을 gemini-2.5-flash로 바꿔 주세요.');
-    if (status >= 500) return gemErr('Google 서버가 잠시 바쁩니다. 잠시 후 다시 시도해 주세요.');
-    return gemErr('요청을 처리하지 못했습니다 (오류 ' + status + '). 잠시 후 다시 시도해 주세요.');
+    if (status === 400) return gemErr('요청 형식이 올바르지 않아 거절됐습니다. 모델을 ' + MODEL_DEFAULT + '(으)로 바꿔 다시 시도해 주세요.' + tail, info);
+    if (status === 401) return gemErr('API 키 인증에 실패했습니다. [설정 / API 키]에서 키를 다시 확인해 주세요.' + tail, info);
+    if (status === 403) return gemErr('이 키로는 요청할 수 없습니다. 키가 사용 중지됐거나 이 모델 권한이 없습니다.' + tail, info);
+    if (status === 404) return gemErr("선택한 모델을 찾을 수 없습니다. '" + model + "'은(는) Google AI Studio에서 더 이상 제공되지 않거나 이름이 다릅니다. [설정 / API 키]에서 모델을 " + MODEL_DEFAULT + "로 바꾸거나 [연결 테스트 · 모델 목록 불러오기]를 눌러 주세요." + tail, info);
+    if (status === 429) return gemErr('무료 사용 한도를 넘었습니다. 잠시 뒤 다시 시도하거나 모델을 ' + MODEL_DEFAULT + '(으)로 바꿔 주세요.' + tail, info);
+    if (status >= 500) return gemErr('Google 서버가 잠시 바쁩니다. 잠시 후 다시 시도해 주세요.' + tail, info);
+    return gemErr('요청을 처리하지 못했습니다 (HTTP ' + status + '). 잠시 후 다시 시도해 주세요.' + tail, info);
   }
 
   async function callGemini(key, body) {
@@ -315,13 +406,13 @@
     try {
       res = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': normKey(key) },
         body: JSON.stringify(body),
         signal: ctl.signal
       });
     } catch (e) {
       clearTimeout(timer);
-      if (e && e.name === 'AbortError') throw gemErr('응답이 오래 걸려 멈췄습니다. 잠시 후 다시 시도하거나 모델을 gemini-2.5-flash로 바꿔 주세요.');
+      if (e && e.name === 'AbortError') throw gemErr('응답이 오래 걸려 멈췄습니다. 잠시 후 다시 시도하거나 모델을 ' + MODEL_DEFAULT + '(으)로 바꿔 주세요.');
       throw gemErr('Google 서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.');
     }
     clearTimeout(timer);
@@ -329,6 +420,41 @@
     try { data = await res.json(); } catch (e) {}
     if (!res.ok) throw mapHttpError(res.status, data, model);
     return data;
+  }
+
+  /* [연결 테스트 · 모델 목록 불러오기] — GET /v1beta/models (x-goog-api-key) */
+  async function listGeminiModels(key) {
+    var k = normKey(key);
+    if (!k) return { ok: false, status: 0, raw: 'API 미연결 — 저장된 키가 없습니다.', reasons: [], models: [] };
+    var all = [], firstStatus = 0, token = '';
+    for (var guard = 0; guard < 8; guard++) {
+      var url = API_ROOT + '/models?pageSize=1000' + (token ? '&pageToken=' + encodeURIComponent(token) : '');
+      var res;
+      try {
+        res = await fetch(url, { method: 'GET', headers: { 'x-goog-api-key': k } });
+      } catch (e) {
+        return { ok: false, status: 0, raw: 'Google 서버에 연결하지 못했습니다. ' + String((e && e.message) || e), reasons: [], models: [] };
+      }
+      var data = null;
+      try { data = await res.json(); } catch (e) {}
+      if (!res.ok) {
+        var low = String((((data || {}).error || {}).message) || '').toLowerCase();
+        return { ok: false, status: res.status, raw: apiErrorRaw(data, res.status), reasons: apiErrorReasons(data), hint: keyFormatErr(res.status, data, low) ? '키가 잘렸거나 전체가 아닙니다. Google AI Studio에서 신형 AQ.… 키 전체를 다시 복사해 붙여넣어 주세요. (x-goog-api-key 헤더로 전송)' : '', models: [] };
+      }
+      if (!firstStatus) firstStatus = res.status;
+      var arr = (data && data.models) || [];
+      arr.forEach(function (m) {
+        var methods = m.supportedGenerationMethods || m.supportedActions || [];
+        if (methods.indexOf('generateContent') < 0) return;
+        var id = String(m.name || '').replace(/^models\//, '');
+        if (!id) return;
+        if (/tts|image|embedding|embed|live|transcribe|audio|vision|computer-use|native-audio|learnlm|aqa/i.test(id)) return;
+        all.push(id);
+      });
+      token = (data && data.nextPageToken) || '';
+      if (!token || all.length >= 400) break;
+    }
+    return { ok: true, status: firstStatus, raw: '', reasons: [], models: all };
   }
 
   function readCandidateText(data) {
@@ -395,7 +521,7 @@
       systemInstruction: { parts: [{ text: systemPrompt(p.channel) }] },
       contents: [{ role: 'user', parts: [{ text: user }] }],
       generationConfig: {
-        temperature: 0.75,
+        maxOutputTokens: 4096,
         responseMimeType: 'application/json',
         responseSchema: {
           type: 'OBJECT',
@@ -443,7 +569,7 @@
       systemInstruction: { parts: [{ text: systemPrompt(p && p.channel) }] },
       contents: [{ role: 'user', parts: [{ text: user }] }],
       generationConfig: {
-        temperature: 0.8,
+        maxOutputTokens: 8192,
         responseMimeType: 'application/json',
         responseSchema: {
           type: 'OBJECT',
@@ -798,6 +924,18 @@
     if ($('paneGemini')) $('paneGemini').classList.toggle('active', g);
     if ($('paneGithub')) $('paneGithub').classList.toggle('active', !g);
   }
+  function renderModelSelect() {
+    var sel = $('geminiModelSelect');
+    if (!sel) return;
+    var m = currentModel();
+    var opts = modelOptions();
+    sel.innerHTML = '';
+    opts.forEach(function (o) {
+      var el = document.createElement('option');
+      el.value = o.id; el.textContent = o.label; sel.appendChild(el);
+    });
+    sel.value = m;
+  }
   function refreshKeyUi() {
     var gk = geminiKey(), gt = ghToken();
     if ($('apiKeyDot')) $('apiKeyDot').classList.toggle('on', !!gk);
@@ -805,12 +943,32 @@
     if (gs) { gs.textContent = gk ? ('저장됨 · ' + mask(gk) + ' · ' + currentModel()) : '저장된 키 없음'; gs.classList.toggle('on', !!gk); }
     var hs = $('ghTokenState');
     if (hs) { hs.textContent = gt ? ('저장됨 · ' + mask(gt)) : '저장된 토큰 없음'; hs.classList.toggle('on', !!gt); }
-    var sel = $('geminiModelSelect');
-    if (sel) {
-      var m = currentModel();
-      if (m !== 'gemini-2.5-pro') m = 'gemini-2.5-flash';
-      sel.value = m;
+    renderModelSelect();
+  }
+  async function runConnectionTest(key) {
+    var k = normKey(key || geminiKey());
+    var box = $('geminiTestResult');
+    if (!k) {
+      if (box) { box.hidden = false; box.textContent = 'API 미연결 — 저장된 키가 없습니다. 위에 Gemini API 키를 붙여넣고 [저장]을 누른 뒤 다시 시도해 주세요.'; }
+      return { ok: false, status: 0, raw: 'no key', models: [] };
     }
+    if (box) { box.hidden = false; box.textContent = '연결 테스트 중… GET /v1beta/models'; }
+    var r = await listGeminiModels(k);
+    if (r.ok) {
+      fetchedModels = r.models.slice();
+      renderModelSelect();
+      refreshKeyUi();
+      var names = r.models.slice(0, 40).join('\n');
+      if (box) box.textContent = '연결 성공 · HTTP ' + r.status + ' · generateContent 지원 모델 ' + r.models.length + '개\n' + names + (r.models.length > 40 ? '\n… 외 ' + (r.models.length - 40) + '개' : '');
+      toast('연결 테스트 성공 — 모델 ' + r.models.length + '개를 불러왔습니다.');
+    } else {
+      var lines = ['연결 실패 · ' + (r.status ? 'HTTP ' + r.status : '네트워크 오류'), r.raw || '']; 
+      if (r.reasons && r.reasons.length && String(r.raw || '').indexOf(r.reasons[0]) < 0) lines.push('reason: ' + r.reasons.join(', '));
+      if (r.hint) lines.push(r.hint);
+      if (box) box.textContent = lines.filter(Boolean).join('\n');
+      toast('연결 테스트 실패 — 결과 칸을 확인해 주세요.');
+    }
+    return r;
   }
   /* ───────────── 비밀 입력칸 자동완성 차단 ─────────────
      모달이 닫혀 있을 때는 DOM에 '활성 input[type=password]'가 0개가 되도록
@@ -855,6 +1013,7 @@
     var m = $('settingsModal'); if (!m) return;
     setActiveTab(tab || 'gemini');
     unlockSecretInputs();
+    if ($('geminiTestResult')) { $('geminiTestResult').hidden = true; $('geminiTestResult').textContent = ''; }
     refreshKeyUi();
     m.classList.add('open');
     setTimeout(function () { try { (tab === 'github' ? $('ghTokenInput') : $('geminiKeyInput')).focus(); } catch (e) {} }, 30);
@@ -886,13 +1045,20 @@
     if ($('btnGhEye')) $('btnGhEye').addEventListener('click', function () { toggleEye('ghTokenInput', 'btnGhEye'); });
 
     if ($('btnGeminiSave')) $('btnGeminiSave').addEventListener('click', function () {
-      var inp = $('geminiKeyInput'); var v = inp ? inp.value.trim() : '';
+      var inp = $('geminiKeyInput'); var v = normKey(inp ? inp.value : '');
       if (!v) { toast('API 키를 입력해 주세요.'); try { inp.focus(); } catch (e) {} return; }
       writeJsonString(K.geminiKey, v);
+      migrateStoredModel();
       if (inp) { inp.value = ''; inp.type = 'password'; }
       resetEye('btnGeminiEye');
       refreshKeyUi(); rerender();
       toast('Gemini API 키를 이 브라우저에만 저장했습니다 — API 연결 모드');
+    });
+    if ($('btnGeminiTest')) $('btnGeminiTest').addEventListener('click', function () {
+      var inp = $('geminiKeyInput');
+      var typed = normKey(inp ? inp.value : '');
+      if (typed) { writeJsonString(K.geminiKey, typed); if (inp) inp.value = ''; refreshKeyUi(); rerender(); }
+      runConnectionTest(typed || geminiKey());
     });
     if ($('btnGeminiDelete')) $('btnGeminiDelete').addEventListener('click', function () {
       removeKey(K.geminiKey);
@@ -957,7 +1123,8 @@
     isConnected: hasGeminiKey,
     fetchPost: fetchPost,
     rewriteSection: rewriteSection,
-    regenerateVersion: regenerateVersion
+    regenerateVersion: regenerateVersion,
+    testConnection: runConnectionTest
   };
   /* 테스트·점검용 핸들 (앱 내부에서 쓰지 않음) */
   window.BLOG_REVIEW_ADAPTER = {
@@ -969,7 +1136,14 @@
     originOf: originOf,
     getLoadInfo: function () { return loadInfo; },
     hasGeminiKey: hasGeminiKey,
-    hasGhToken: hasGhToken
+    hasGhToken: hasGhToken,
+    currentModel: currentModel,
+    migrateModelName: migrateModelName,
+    migrateStoredModel: migrateStoredModel,
+    listGeminiModels: listGeminiModels,
+    testConnection: runConnectionTest,
+    MODEL_DEFAULT: MODEL_DEFAULT,
+    MODEL_PRESETS: MODEL_PRESETS
   };
 
   function init() {

@@ -744,6 +744,11 @@
 
     // 허브에서 내린 사이트는 저장본에서도 걸러낸다. '삭제한 사이트' 목록(removed)에서도 지운다.
     s.sites = s.sites.filter((x) => !RETIRED.includes(x.url));
+    /* v90 — 뉴랑마켓 인사이트 카드에만 붙어 있던 태그 칩 흔적을 저장본에서도 제거 */
+    s.sites.forEach((x) => {
+      if (x && typeof x === 'object') { delete x.tags; delete x.tag; }
+      if (x && x.url === 'https://newrangx.github.io/newrang-market-insight/') { delete x.quick; delete x.chips; delete x.chip; }
+    });
     s.removed = s.removed.filter((url) => !RETIRED.includes(url));
     RENAMED.forEach((r) => {
       s.sites.forEach((x) => { if (x.url === r.url && x.name === r.from) x.name = r.to; });
@@ -1869,10 +1874,7 @@
       { label: '업로드용 안전 버전', url: 'https://newrangx.github.io/pop-origin/safe.html', name: 'POP 글씨 기원 — 업로드용 안전 버전' },
       { label: '안전 캐러셀 8장', url: 'https://newrangx.github.io/pop-origin/safe.html#carousel', name: 'POP 글씨 기원 — 캐러셀 안전 교체본 8장' }
     ],
-    'https://newrangx.github.io/newrang-market-insight/': [
-      { label: '인사이트', url: 'https://newrangx.github.io/newrang-market-insight/', name: '뉴랑마켓 인사이트' },
-      { label: '12월 세무 체크리스트', url: 'https://newrangx.github.io/tax-checklist-2026/', name: '12월 세무 체크리스트' }
-    ],
+    /* v90 — 뉴랑마켓 인사이트 카드에만 붙어 있던 태그 칩(인사이트 · 12월 세무 체크리스트) 제거 */
     'https://newrangx.github.io/math4/': [
       { label: '최종', url: 'https://newrangx.github.io/math4/', name: '한사랑 수학 놀이터 최종' },
       { label: '체험판', url: 'https://newrangx.github.io/math4/demo.html', name: '수학 놀이터 체험판' },
@@ -2139,6 +2141,7 @@
 
   function dividerHTML(ent) {
     const acts = editing ? `<span class="hd-acts">
+        <span class="lay-grip hd-grip" data-layout-grip="divider" data-id="${esc(ent.id)}" title="끌어서 순서 이동" aria-label="구분선 끌어서 이동">${GRIP_ICON}</span>
         <button class="hd-btn" type="button" data-layout-act="dividerRename" data-id="${esc(ent.id)}">이름</button>
         <button class="hd-btn" type="button" data-layout-act="dividerUp" data-id="${esc(ent.id)}" aria-label="위로">↑</button>
         <button class="hd-btn" type="button" data-layout-act="dividerDown" data-id="${esc(ent.id)}" aria-label="아래로">↓</button>
@@ -2153,7 +2156,7 @@
 
   function layoutBarHTML() {
     return `<div class="layout-bar" role="group" aria-label="구분선·폴더 추가">
-        <span class="lb-text">줄을 길게 끌어 다른 섹션·폴더로 옮기거나, 폴더·구분선을 새로 만듭니다.</span>
+        <span class="lb-text">줄을 길게 끌어 다른 섹션·폴더로 옮기거나, 폴더·구분선은 손잡이를 끌어 순서를 바꿉니다(↑↓ 버튼도 그대로).</span>
         <button class="btn sm" type="button" data-layout-act="addFolder">+ 폴더</button>
         <button class="btn sm" type="button" data-layout-act="addDivider">+ 구분선</button>
       </div>`;
@@ -2173,6 +2176,7 @@
     return `
       <section class="sec${open ? ' open' : ''}${sec.custom ? ' is-custom' : ''}" data-sec="${esc(sec.id)}" aria-labelledby="h-${esc(sec.id)}">
         <h2 class="sec-head" id="h-${esc(sec.id)}">
+          ${editing ? `<span class="lay-grip sec-grip" data-layout-grip="section" data-id="${esc(sec.id)}" title="끌어서 순서 이동" aria-label="폴더 끌어서 이동">${GRIP_ICON}</span>` : ''}
           <button class="sec-toggle" type="button" data-acc-sec="${esc(sec.id)}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="${bodyId}">
             <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${sec.icon}</svg></span>
             <span class="sec-title">${esc(secTitleOf(sec))}</span>
@@ -2751,7 +2755,7 @@
       const etcIdx = L.findIndex((e) => e.type === 'section' && e.id === 'etc');
       if (etcIdx >= 0) L.splice(etcIdx, 0, ent); else L.push(ent);
       save(); render();
-      toast('구분선을 추가했습니다 — 편집 중 ↑↓로 순서를 바꿀 수 있습니다');
+      toast('구분선을 추가했습니다 — 편집 중 손잡이를 끌거나 ↑↓로 순서를 바꿀 수 있습니다');
       return;
     }
     if (act === 'dividerRename') {
@@ -3087,6 +3091,174 @@
     document.addEventListener('pointercancel', onUp);
     document.addEventListener('keydown', onKey);
     document.addEventListener('touchmove', stopTouchScroll, { passive: false });
+  });
+
+  /* ---------- v90: 구분선·폴더 끌어서 순서 이동 (Pointer Events · 데스크톱·터치 공통) ---------- */
+  let ldrag = null;
+  let suppressLayoutClick = false;
+  function layoutEntries() {
+    return [...document.querySelectorAll('#sites > .hub-divider, #sites > .sec')];
+  }
+  function beginLayoutDrag(ev) {
+    if (!ldrag) return;
+    const el = ldrag.el;
+    const r = el.getBoundingClientRect();
+    ldrag.active = true;
+    ldrag.offX = ev.clientX - r.left;
+    ldrag.offY = ev.clientY - r.top;
+    ldrag.lastX = ev.clientX;
+    ldrag.lastY = ev.clientY;
+    const ph = document.createElement('div');
+    ph.className = 'layout-ph';
+    ph.style.height = Math.round(r.height) + 'px';
+    ph.setAttribute('aria-hidden', 'true');
+    el.parentNode.insertBefore(ph, el);
+    ldrag.ph = ph;
+    const ghost = el.cloneNode(true);
+    ghost.classList.add('layout-ghost');
+    ghost.removeAttribute('id');
+    ghost.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+    ghost.style.width = Math.round(r.width) + 'px';
+    ghost.style.left = Math.round(r.left) + 'px';
+    ghost.style.top = Math.round(r.top) + 'px';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.setAttribute('inert', '');
+    document.body.appendChild(ghost);
+    ldrag.ghost = ghost;
+    el.classList.add('is-layout-src');
+    document.body.classList.add('is-layout-dragging');
+    try { if (ldrag.grip) ldrag.grip.setPointerCapture(ldrag.pointerId); } catch (e) {}
+    if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+    autoScrollLayout();
+  }
+  function placeLayoutPh(x, y) {
+    if (!ldrag || !ldrag.ph) return;
+    const ph = ldrag.ph;
+    const entries = layoutEntries().filter((e) => e !== ldrag.el);
+    let placed = false;
+    for (let i = 0; i < entries.length; i++) {
+      const ent = entries[i];
+      const r = ent.getBoundingClientRect();
+      if (y < r.top + r.height / 2) { ent.parentNode.insertBefore(ph, ent); placed = true; break; }
+    }
+    if (!placed) {
+      const sites = $('#sites');
+      if (sites.lastElementChild !== ph) sites.appendChild(ph);
+    }
+  }
+  function autoScrollLayout() {
+    if (!ldrag || !ldrag.active) return;
+    const y = ldrag.lastY;
+    let d = 0;
+    if (y > window.innerHeight - 96) d = 14;
+    else if (y < 104) d = -14;
+    if (d) { window.scrollBy(0, d); placeLayoutPh(ldrag.lastX, ldrag.lastY); }
+    requestAnimationFrame(autoScrollLayout);
+  }
+  function layoutCleanup() {
+    if (!ldrag) return;
+    clearTimeout(ldrag.hold);
+    document.removeEventListener('pointermove', onLayoutMove);
+    document.removeEventListener('pointerup', onLayoutUp);
+    document.removeEventListener('pointercancel', onLayoutUp);
+    document.removeEventListener('keydown', onLayoutKey);
+    ldrag = null;
+  }
+  function cancelLayoutDrag() {
+    if (!ldrag) return;
+    if (ldrag.ghost) ldrag.ghost.remove();
+    if (ldrag.el) ldrag.el.classList.remove('is-layout-src');
+    document.body.classList.remove('is-layout-dragging');
+    layoutCleanup();
+    render();
+  }
+  function commitLayoutOrder() {
+    const ph = ldrag && ldrag.ph;
+    if (!ph) return false;
+    const order = [];
+    [...$('#sites').children].forEach((c) => {
+      if (c === ldrag.el) return;   /* 원래 자리의 원본은 건너뛰고, 끌어 놓은 자리(placeholder)만 반영 */
+      if (c === ph) { order.push({ type: ldrag.type, id: ldrag.id }); return; }
+      if (!c.classList) return;
+      if (c.classList.contains('hub-divider') && c.dataset.divider) { order.push({ type: 'divider', id: c.dataset.divider }); return; }
+      if (c.classList.contains('sec') && c.dataset.sec) { order.push({ type: 'section', id: c.dataset.sec }); return; }
+    });
+    const L = ensureLayout();
+    const before = L.map((e) => e.type + ':' + e.id).join('|');
+    const after = order.map((e) => e.type + ':' + e.id).join('|');
+    if (!order.length || before === after) return false;
+    state.layout = order;
+    save();
+    return true;
+  }
+  function onLayoutMove(ev) {
+    if (!ldrag || ev.pointerId !== ldrag.pointerId) return;
+    const dx = ev.clientX - ldrag.sx, dy = ev.clientY - ldrag.sy;
+    if (!ldrag.active) {
+      if (ldrag.touch) {
+        if (Math.abs(dx) > 10 || Math.abs(dy) > 10) { layoutCleanup(); return; }
+        return;
+      }
+      if (Math.abs(dx) + Math.abs(dy) > 5) beginLayoutDrag(ev);
+      return;
+    }
+    if (ev.cancelable) ev.preventDefault();
+    ldrag.lastX = ev.clientX;
+    ldrag.lastY = ev.clientY;
+    if (ldrag.ghost) {
+      ldrag.ghost.style.left = Math.round(ev.clientX - ldrag.offX) + 'px';
+      ldrag.ghost.style.top = Math.round(ev.clientY - ldrag.offY) + 'px';
+    }
+    placeLayoutPh(ev.clientX, ev.clientY);
+  }
+  function onLayoutUp(ev) {
+    if (!ldrag || (ev.pointerId != null && ev.pointerId !== ldrag.pointerId)) return;
+    if (!ldrag.active) { layoutCleanup(); return; }
+    const moved = commitLayoutOrder();
+    if (ldrag.ghost) ldrag.ghost.remove();
+    if (ldrag.el) ldrag.el.classList.remove('is-layout-src');
+    document.body.classList.remove('is-layout-dragging');
+    suppressLayoutClick = true;
+    setTimeout(() => { suppressLayoutClick = false; }, 80);
+    layoutCleanup();
+    render();
+    if (moved) toast('순서를 저장했습니다');
+  }
+  function onLayoutKey(ev) { if (ev.key === 'Escape' && ldrag && ldrag.active) { ev.preventDefault(); cancelLayoutDrag(); } }
+  $('#sites').addEventListener('click', (ev) => {
+    if (!suppressLayoutClick) return;
+    suppressLayoutClick = false;
+    ev.preventDefault();
+    ev.stopPropagation();
+  }, true);
+  $('#sites').addEventListener('pointerdown', (ev) => {
+    if (!editing || ev.button > 0 || ldrag || drag) return;
+    const grip = ev.target.closest('[data-layout-grip]');
+    let el = null, type = '', id = '';
+    if (grip) {
+      type = grip.getAttribute('data-layout-grip');
+      id = grip.getAttribute('data-id');
+      el = type === 'divider' ? grip.closest('.hub-divider') : grip.closest('.sec');
+    } else if (ev.target.closest('.hub-divider') && !ev.target.closest('button')) {
+      el = ev.target.closest('.hub-divider');
+      type = 'divider'; id = el ? el.dataset.divider : '';
+    } else if (ev.target.closest('.sec-head') && !ev.target.closest('.sec-acts') && !ev.target.closest('button[data-sec-act]')) {
+      const sec = ev.target.closest('.sec');
+      el = sec; type = 'section'; id = sec ? sec.dataset.sec : '';
+    }
+    if (!el || !id) return;
+    ldrag = { el: el, type: type, id: id, grip: grip || null, sx: ev.clientX, sy: ev.clientY, pointerId: ev.pointerId, touch: ev.pointerType !== 'mouse', active: false, ph: null, ghost: null, hold: null };
+    if (ldrag.touch) {
+      ldrag.hold = setTimeout(() => {
+        if (!ldrag || ldrag.active) return;
+        beginLayoutDrag({ clientX: ldrag.sx, clientY: ldrag.sy });
+        placeLayoutPh(ldrag.lastX, ldrag.lastY);
+      }, HOLD_MS);
+    }
+    document.addEventListener('pointermove', onLayoutMove, { passive: false });
+    document.addEventListener('pointerup', onLayoutUp);
+    document.addEventListener('pointercancel', onLayoutUp);
+    document.addEventListener('keydown', onLayoutKey);
   });
 
   /* ---------- misc ---------- */

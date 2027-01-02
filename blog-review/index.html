@@ -815,6 +815,7 @@
     .key-actions { flex-wrap: wrap; }
     .key-state { font-size: 11.5px; color: var(--text-subtle); margin-left: auto; }
     .key-state.on { color: var(--ok-text); font-weight: 600; }
+    .key-test-result { margin-top: 8px; background: var(--bg-subtle); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 9px 11px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.6; color: var(--text-secondary); white-space: pre-wrap; word-break: break-word; max-height: 190px; overflow: auto; }
     .set-note { font-size: 11.5px; line-height: 1.65; color: var(--text-subtle); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; }
     .pub-rows { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 12px; background: var(--bg-subtle); }
     .pub-row { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.55; }
@@ -982,9 +983,11 @@
         <div class="chip-group" id="fbChips"></div>
         <textarea class="memo-input" id="fbMemo" placeholder="추가로 바꾸고 싶은 내용을 짧게 적어 주세요."></textarea>
         <p class="modal-note" id="fbModeNote"></p>
+        <div class="pub-err" id="fbErr" role="alert"></div>
       </div>
-      <div class="modal-foot">
+        <div class="modal-foot">
         <button class="btn" id="fbCancel" type="button">취소</button>
+        <button class="btn" id="fbCopyFallback" type="button" hidden>요청 문구 복사</button>
         <button class="btn btn-primary" id="fbSubmit" type="button">새 버전 생성 / 요청 복사</button>
       </div>
     </div>
@@ -1021,13 +1024,18 @@
             <button class="btn btn-ghost btn-sm" id="btnGeminiDelete" type="button">삭제</button>
             <span class="key-state" id="geminiKeyState">저장된 키 없음</span>
           </div>
-          <label class="set-label" for="geminiModelSelect">모델</label>
+          <label class="set-label" for="geminiModelSelect">모델 (2027-01-02 기준 활성 Gemini 3 · 구 2.5 모델은 자동 대체)</label>
           <div class="key-row">
             <select id="geminiModelSelect" aria-label="Gemini 모델">
-              <option value="gemini-2.5-flash">gemini-2.5-flash (기본 · 빠름)</option>
-              <option value="gemini-2.5-pro">gemini-2.5-pro (고품질 · 느림)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (기본 · 빠름 · 무료)</option>
+              <option value="gemini-3.6-flash">gemini-3.6-flash (균형)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash (고품질 · 느림)</option>
             </select>
           </div>
+          <div class="key-row">
+            <button class="btn btn-sm" id="btnGeminiTest" type="button">연결 테스트 · 모델 목록 불러오기</button>
+          </div>
+          <div class="key-test-result" id="geminiTestResult" hidden role="status" aria-live="polite"></div>
         </div>
 
         <div class="set-pane" id="paneGithub" role="tabpanel" aria-labelledby="tabGithub">
@@ -1100,7 +1108,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="api-adapter.js?v=1"></script>
+  <script src="api-adapter.js?v=2"></script>
   <script>
     /* =========================================================================
        [1순위 백엔드 AI API 연동 슬롯]
@@ -1663,12 +1671,13 @@
           const cmpOn = !!compareMode[p.id] && p.versions.length > 1;
           const rightIdx = vIdx > 0 ? vIdx : p.versions.length - 1;
           const rightVer = p.versions[rightIdx] || p.versions[p.versions.length - 1];
-          const cmpBtn = `<button type="button" class="cmp-toggle ${cmpOn ? "active" : ""} ${p.versions.length < 2 ? "is-disabled" : ""}" data-act="toggleCompare" data-id="${p.id}" aria-pressed="${cmpOn ? "true" : "false"}" title="${p.versions.length < 2 ? "수정본(v2)이 생기면 원본과 나란히 비교할 수 있어요" : (cmpOn ? "단일 보기로 전환" : "v1 원본과 나란히 비교")}">⇄ 나란히 비교${p.versions.length > 1 && !cmpOn ? `<span class="cmp-new">원본과 비교</span>` : ""}</button>`;
+          const cmpBtn = `<button type="button" class="cmp-toggle ${cmpOn ? "active" : ""} ${p.versions.length < 2 ? "is-disabled" : ""}" data-act="toggleCompare" data-id="${p.id}" aria-pressed="${cmpOn ? "true" : "false"}" title="${p.versions.length < 2 ? "수정본(v2)이 생기면 원본과 나란히 비교할 수 있어요 — 누르면 v2 만드는 방법을 안내합니다" : (cmpOn ? "단일 보기로 전환" : "v1 원본과 나란히 비교")}">⇄ 나란히 비교${p.versions.length > 1 && !cmpOn ? `<span class="cmp-new">원본과 비교</span>` : ""}</button>`;
+          const cmpOnNarrow = cmpOn && window.innerWidth <= 768;
           const hintText = cmpOn
-            ? `v1 원본 ↔ ${escapeHtml(rightVer.label)} 수정본 — 문단에 마우스를 올리면 반대편 대응 문단이 함께 강조 · 클릭하면 고정(Esc 해제)`
+            ? `v1 원본 ↔ ${escapeHtml(rightVer.label)} 수정본 — 문단에 마우스를 올리면 반대편 대응 문단이 함께 강조 · 클릭하면 고정(Esc 해제) · 좁은 화면(768px 이하)에서는 위아래로 표시됩니다(좌우 나란히는 769px 이상)`
             : (p.versions.length > 1 ? "문단을 클릭해 문체 수정안 확인 · [나란히 비교]로 v1 원본과 비교" : "문단을 클릭해 문체 수정안을 확인하세요");
           const guideHtml = (compareGuide[p.id] && p.versions.length < 2)
-            ? `<div class="cmp-guide" role="status">수정본(v2)이 생기면 원본과 나란히 비교할 수 있어요 · 문단을 클릭해 수정하거나 [아쉬운 점 · 추가 수정]으로 새 버전을 만드세요.</div>`
+            ? `<div class="cmp-guide" role="status"><b>아직 수정본(v2)이 없어 나란히 비교할 상대가 없습니다.</b> 지금은 v1 원본만 있습니다. <button type="button" class="btn btn-primary btn-sm" data-act="cmpMakeV2" data-id="${p.id}">아쉬운 점 골라 v2 만들기</button> <span style="color:var(--text-subtle)">또는 문단을 클릭해 직접 수정한 뒤에 다시 [⇄ 나란히 비교]를 누르세요.</span></div>`
             : "";
 
           const sel = selectedSec[p.id];
@@ -1679,7 +1688,7 @@
               previewHtml = `
                 <div class="rewrite-preview">
                   <div class="rewrite-preview-head">
-                    <span>${sel.isApi ? "AI 문체 수정안 미리보기" : "정적 폴백 안내 (API 미연결)"}</span>
+                    <span>${sel.isApi ? "AI 문체 수정안 미리보기" : (sel.isError ? ("API 호출 오류" + (sel.httpStatus ? " [HTTP " + sel.httpStatus + "]" : "")) : "정적 폴백 안내 (API 미연결)")}</span>
                     <span>${escapeHtml(sel.note || "")}</span>
                   </div>
                   <p>${escapeHtml(sel.previewText)}</p>
@@ -1875,14 +1884,17 @@
             selectedSec[id] = {
               idx,
               isApi: false,
-              previewText: (err && err.message ? err.message + " " : "API 호출에 실패했습니다. ") + "아래 버튼으로 문단 수정 요청 문구를 복사해 전달할 수 있습니다.",
-              note: "폴백 안내"
+              isError: true,
+              httpStatus: (err && err.httpStatus) || null,
+              previewText: (err && err.message ? err.message : "API 호출에 실패했습니다.") + " 아래 [문단 수정 요청 복사]로 요청 문구를 복사해 전달할 수 있습니다.",
+              note: "API 호출 오류"
             };
           }
         } else {
           selectedSec[id] = {
             idx,
             isApi: false,
+            isError: false,
             previewText: "현재 정적 폴백 모드입니다. 상단 [설정 / API 키]에서 Gemini API 키를 저장하면 이 자리에 AI 문체 수정안이 바로 표시됩니다. 지금은 아래 버튼으로 문단 수정 요청 문구를 복사하세요.",
             note: "미연결 안내"
           };
@@ -1919,6 +1931,8 @@
           delete cmpPinnedSide[id];
           renderPosts();
         }
+      } else if (act === "cmpMakeV2") {
+        openFeedbackModal(id);
       } else if (act === "cmpJump") {
         jumpToCmpCounterpart(id);
       } else if (act === "openFb") {
@@ -2056,6 +2070,8 @@
       document.getElementById("fbModeNote").textContent = isApiConnected()
         ? "API 연결 모드: 확인 시 새 버전(v2, v3...)이 실시간 생성되어 탭으로 전환됩니다."
         : "정적 폴백 모드: 확인 시 선택한 아쉬운 점과 메모를 묶은 수정 요청 문구를 자동 복사합니다.";
+      const fbe = document.getElementById("fbErr"); if (fbe) { fbe.classList.remove("show"); fbe.textContent = ""; }
+      const fbc = document.getElementById("fbCopyFallback"); if (fbc) fbc.hidden = true;
       document.getElementById("fbSubmit").textContent = isApiConnected() ? "새 버전 생성" : "수정 요청 문구 복사";
       renderFbChips();
       document.getElementById("fbModal").classList.add("open");
@@ -2114,12 +2130,24 @@
           patchPost(fbTargetId, { versions: nextVers, status: "수정 요청" });
           showToast(`${nextVer.label} 새 버전이 생성되었습니다 — [나란히 비교]로 v1 원본과 대조해 보세요.`);
         } catch (err) {
-          await copyText(buildRegenPrompt(post, curVer, tags, memo), "수정 요청 문구(폴백)");
-          if (err && err.message) showToast(err.message + " — 대신 수정 요청 문구를 복사했습니다.");
+          const msg = (err && err.message) ? err.message : "API 호출에 실패했습니다.";
+          const fbe = document.getElementById("fbErr");
+          if (fbe) { fbe.textContent = "API 호출 오류" + (err && err.httpStatus ? " [HTTP " + err.httpStatus + "]" : "") + " · " + msg; fbe.classList.add("show"); }
+          const fbc = document.getElementById("fbCopyFallback"); if (fbc) fbc.hidden = false;
+          showToast("새 버전 생성 실패 — " + msg);
+          return;
         }
       } else {
         await copyText(buildRegenPrompt(post, curVer, tags, memo), "수정 요청 문구");
       }
+      closeFbModal();
+    });
+    document.getElementById("fbCopyFallback").addEventListener("click", async () => {
+      if (!fbTargetId) return;
+      const post = getPost(BLOG_ITEMS.find(x => x.id === fbTargetId));
+      const vIdx = activeVersions[fbTargetId] || 0;
+      const curVer = post.versions[vIdx];
+      await copyText(buildRegenPrompt(post, curVer, [...fbDraftTags], document.getElementById("fbMemo").value.trim()), "수정 요청 문구(폴백)");
       closeFbModal();
     });
 

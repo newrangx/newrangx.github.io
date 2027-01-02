@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <title>글반장 SNS 카드뉴스</title>
+  <defs>
+    
+  </defs>
+  <g id="bg">
+    <rect width="1080" height="1350" fill="#F5F3EE"/>
+  </g>
+  <g id="shapes">
+    <rect x="84" y="548" width="912" height="1.5" fill="#DAD4C6"/>
+    <rect x="84" y="694" width="912" height="1.5" fill="#DAD4C6"/>
+    <rect x="84" y="840" width="912" height="1.5" fill="#DAD4C6"/>
+    <rect x="84" y="986" width="912" height="1.5" fill="#DAD4C6"/>
+    <rect x="84" y="1036" width="912" height="186" rx="26" fill="#0C644B"/>
+  </g>
+  <g id="text-header">
+    <text x="84" y="100" font-family="Hahmlet" font-size="38" font-weight="400" fill="#1C2520" text-anchor="start" letter-spacing="-0.3">글반장</text>
+    <text x="996" y="98" font-family="Pretendard" font-size="25" font-weight="500" fill="#6E7A72" text-anchor="end" letter-spacing="-0.8">02 / 06</text>
+  </g>
+  <g id="text-body">
+    <text x="84" y="184" font-family="Pretendard" font-size="33" font-weight="600" fill="#0C644B" text-anchor="start" letter-spacing="-0.5">혹시 이런 적 있나요</text>
+    <text x="84" y="372" font-family="Hahmlet" font-size="72" font-weight="800" fill="#1C2520" text-anchor="start" letter-spacing="-2"><tspan x="84" dy="0">좋은 글은 넘치는데</tspan><tspan x="84" dy="94">마음에 드는 문장이 없다.</tspan></text>
+    <text x="84" y="606" font-family="Hahmlet" font-size="42" font-weight="800" fill="#0C644B" text-anchor="start" letter-spacing="-0.5">01</text>
+    <text x="176" y="606" font-family="Pretendard" font-size="40" font-weight="700" fill="#1C2520" text-anchor="start" letter-spacing="-1">검색해도 익숙한 명언뿐</text>
+    <text x="176" y="658" font-family="Pretendard" font-size="28" font-weight="400" fill="#6E7A72" text-anchor="start" letter-spacing="-0.4">인기 많은 문장을 봐도, 마음에 와닿지가 않을 때</text>
+    <text x="84" y="752" font-family="Hahmlet" font-size="42" font-weight="800" fill="#0C644B" text-anchor="start" letter-spacing="-0.5">02</text>
+    <text x="176" y="752" font-family="Pretendard" font-size="40" font-weight="700" fill="#1C2520" text-anchor="start" letter-spacing="-1">저장만 하고 다시 보는 걸 잊을 때</text>
+    <text x="176" y="804" font-family="Pretendard" font-size="28" font-weight="400" fill="#6E7A72" text-anchor="start" letter-spacing="-0.4">보관함 속 저장은 많아지는데, 찾기가 어려울 때</text>
+    <text x="84" y="898" font-family="Hahmlet" font-size="42" font-weight="800" fill="#0C644B" text-anchor="start" letter-spacing="-0.5">03</text>
+    <text x="176" y="898" font-family="Pretendard" font-size="40" font-weight="700" fill="#1C2520" text-anchor="start" letter-spacing="-1">운세를 봐도, 기억이 나지 않을 때</text>
+    <text x="176" y="950" font-family="Pretendard" font-size="28" font-weight="400" fill="#6E7A72" text-anchor="start" letter-spacing="-0.4">뻔한 좋은 얘기만 있어 마음에 남는 글이 없을 때</text>
+    <text x="128" y="1100" font-family="Hahmlet" font-size="42" font-weight="800" fill="#FBFAF6" text-anchor="start" letter-spacing="-1">그래서 이렇게 바꿨어요</text>
+    <text x="128" y="1158" font-family="Pretendard" font-size="31" font-weight="500" fill="#FBFAF6" text-anchor="start" letter-spacing="-0.5" opacity=".93"><tspan x="128" dy="0">오늘의 운세로 방향을 잡고</tspan><tspan x="128" dy="44">나에게 어울리는 문장을 소개합니다.</tspan></text>
+  </g>
+  <g id="text-footer">
+    <text x="84" y="1298" font-family="Pretendard" font-size="25" font-weight="400" fill="#6E7A72" text-anchor="start" letter-spacing="-0.3">2016년부터 모은 2,898개의 문장을 운세와 함께 소개합니다.</text>
+  </g>
+</svg>

@@ -20,8 +20,12 @@
 ## Google Gemini API (선택)
 - 키는 브라우저 `localStorage`(`wc_gemini_key_v1`)에만 저장됩니다. 소스·Git에 키가 없습니다.
 - 모드 저장 키는 **`wc_mode_v3`** (`{mode, fw}`) — 구버전 `wc_fw_v1`은 읽지 않고 삭제(아래 v3 참고).
-- 모델: `gemini-2.5-flash`(기본) · `gemini-2.5-pro` · 직접 입력.
-- 호출: `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` (`x-goog-api-key` 헤더)
+- 모델(2027-01-02 공식 문서 재확인): **`gemini-3.5-flash-lite`(기본 · 빠름 · 무료)** · `gemini-3.6-flash`(균형) · `gemini-3.8-flash`(고품질) · 직접 입력.
+  - 2026-12-01 폐기된 `gemini-2.5-flash`·`gemini-2.5-pro`가 `wc_gemini_model_v1`에 남아 있으면 각각 `gemini-3.5-flash-lite`·`gemini-3.8-flash`로 자동 마이그레이션한다.
+  - Gemini 3.5 Flash-Lite 이후 폐기된 `temperature`·`top_p`·`top_k`와 prefilled `model` 턴은 요청 본문에 넣지 않는다.
+- 호출: `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` (`x-goog-api-key` 헤더, `Authorization: Bearer` 사용 안 함). 신형 `AQ.…` 키도 그대로 쓰며, 저장 전 키 앞뒤 공백·따옴표·줄바꿈을 정리한다.
+- 설정 모달의 **[연결 테스트 · 모델 목록 불러오기]** 버튼: `GET /v1beta/models`로 HTTP 상태·`error.message`·`details[].reason`을 그대로 보여 주고 `generateContent`를 지원하는 활성 모델을 모델 드롭다운에 자동으로 채운다.
+- 오류 구분: **"API 미연결 — 먼저 API 키를 넣어 주세요"(키 없음)** 와 **"API 호출 오류 [HTTP 코드] 원인"(키 있음 · 호출 실패)** 을 명확히 나눠 표시하며, 404(폐기·없는 모델)·401(`ACCESS_TOKEN_TYPE_UNSUPPORTED`, 잘린 AQ. 키)에는 원인과 해결 문구를 붙인다.
   1. 1차 — 선택한 프레임워크 4단계로 수정본 전문
   2. 2차 — `responseMimeType: application/json` + responseSchema: `rewritten`, `changes[{before, after, step_tag, reason}]`, `missing_info[]`, `why_it_works`, `lesson`, `recurring_habits[]`
 - 안전장치: 2차 rewritten이 1차와 크게 달라지면(글자 2-gram 유사도 0.30 미만) 1차를 최종본으로 유지, 2차 실패·파싱 실패 시 1차 수정본 폴백, 원문에 없던 숫자가 수정본에 생기면 코치 피드백에 경고.

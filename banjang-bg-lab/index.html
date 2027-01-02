@@ -764,6 +764,10 @@ body.ovon .shot .gline{display:block}
 .core-rule>b{display:block; margin-bottom:4px; font-size:12.5px; font-weight:800; color:var(--accent-strong)}
 .core-rule p{margin:0; font-size:12.5px; line-height:1.65; color:var(--ink-2)}
 .core-rule p b{color:var(--ink)}
+.v15-rule ol{margin:6px 0 4px; padding-left:18px; font-size:12.5px; line-height:1.65; color:var(--ink-2)}
+.v15-rule li{margin:3px 0}
+.v15-rule li b{color:var(--ink)}
+.v15-rule .v15foot{margin:6px 0 0; font-size:11.5px; color:var(--ink-3)}
 /* v14: 방향 안 맞음 삭제 아카이브 — 이미지 없이 텍스트 기록 카드 + 사유 통계 + 네거티브 요약 */
 .missum{margin:12px 0 4px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:var(--shadow-card)}
 .missum .ms-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px}
@@ -922,7 +926,7 @@ body.ovon .shot .gline{display:block}
       <p class="note">갤러리·검색·태그 필터·누적 현황·선호 학습은 전부 <code>images.json</code> 하나에서 나옵니다. 원본 폴더: <a href="https://drive.google.com/drive/folders/1_QVHMhiPGFJ7VVF3NEdRnnXcO8Sx5Mis" target="_blank" rel="noopener">20 AI 에이전트 &gt; 글반장_배경이미지</a></p>
     </details>
 
-    <p class="foot-note">글반장 배경 이미지 v14 (2026-12-31) · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (활성 318장 · 방향 안 맞음 114장 이미지 삭제·사유 보존)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
+    <p class="foot-note">글반장 배경 이미지 v15 (2027-01-02 · 밝은 톤·레이어 공간감·계절 풍경·작은 원경 인물·얼굴 비노출 기준 반영) · 글반장 문장 수집 2:3 배경 이미지 누적 아카이브 (활성 318장 · 방향 안 맞음 114장 이미지 삭제·사유 보존)<br>평가(좋아요·숨기기·방향 안 맞음)·수정 요청·확인 완료는 이 기기에 즉시 저장되고 폰·PC가 같은 계정으로 이어집니다.</p>
   </section>
 
   <!-- ══════════ 알고리즘 · 프롬프트 탭 ══════════ -->
@@ -962,7 +966,7 @@ body.ovon .shot .gline{display:block}
       <button type="button" id="exportFb" class="btn">평가 JSON 내보내기</button>
       <button type="button" id="resetFb" class="btn">평가 초기화</button>
     </div>
-    <p class="note">평가는 <code>localStorage</code>에 즉시 저장되고 Supabase <code>dashboard_state</code> (<code>app='banjang_bg'</code>, <code>key='feedback_v1'</code>)로 PC·폰이 합쳐집니다. 확인 완료는 평가와 독립된 토글입니다. 기존 <code>skip</code> 기록은 읽을 때 <code>hide</code>(숨기기)로 자동 통합됩니다. 평가 0건일 때는 원본 10년 아카이브 DNA 가중치와 <b>신규 실사 91장 1:1:1 균형</b>·<b>인물 다양성 필수</b> 기준으로 시작합니다.</p>
+    <p class="note">평가는 <code>localStorage</code>에 즉시 저장되고 Supabase <code>dashboard_state</code> (<code>app='banjang_bg'</code>, <code>key='feedback_v1'</code>)로 PC·폰이 합쳐집니다. 확인 완료는 평가와 독립된 토글입니다. 기존 <code>skip</code> 기록은 읽을 때 <code>hide</code>(숨기기)로 자동 통합됩니다. 평가 0건일 때는 원본 10년 아카이브 DNA 가중치와 <b>v15 기준(밝음 6·중간 3·다크 1 · 레이어 공간감 · 계절 풍경 · 작은 원경 인물 · 얼굴 비노출)</b>·<b>인물 다양성 필수</b> 기준으로 시작합니다.</p>
   </section>
 
   <!-- ══════════ 프롬프트 비교 가이드 탭 ══════════ -->
@@ -1039,6 +1043,18 @@ body.ovon .shot .gline{display:block}
         <div class="gcell gb"><span class="gq">"Cinematic, emotionally evocative vertical [PHOTOGRAPH] capturing [STORY_SUBJECT_AND_EMOTION], anchored in the lower 50% of the frame. … rich authentic tonal depth with natural shadows and subtle atmospheric gradient (NOT flat sterile studio lighting) … Strictly no text, no letters, no numbers, no watermarks, no logos, no posed smiling stock faces facing the camera."</span></div>
         <div class="gcell gc"><span class="gq">"Evocative vertical 2:3 photograph of a solitary hiker seen from behind … Upper 45% opens into a calm atmospheric overcast-to-warm-grey sky … Authentic 35mm film color, lived-in travel mood, no text, no posed camera look."</span></div>
       </div>
+    </div>
+
+    <div class="core-rule v15-rule" id="ruleV15">
+      <b>★ v15 생성 기준 변경 (2027-01-02 한성 님 지시) — 아래 5가지를 모든 프롬프트보다 우선 적용</b>
+      <ol class="v15list">
+        <li><b>밝은 톤 비중 대폭 상향</b> — 10장 중 <b>밝음 6 · 중간 3 · 다크 1</b>. 낮·자연광·환한 여백 중심. 어두운/야간/짙은 음영 장면은 1장 이하로 줄이고 <code>dark low-key · night · underexposed · heavy shadow</code> 금지.</li>
+        <li><b>공간감과 레이어가 있는 장면 우선</b> — 전경(나뭇잎·난간·창틀) → 중경(길·들·사람) → 배경(하늘·산·바다) 3층 깊이. 오브제 1개 정물·단조 배경 지양.</li>
+        <li><b>계절감이 뚜렷한 풍경 선호</b> — 봄 꽃잎·연둣빛 / 여름 짙은 녹음 / 가을 단풍·은행 / 겨울 서리·앙상한 가지·낮은 겨울 햇살 중 한 계절이 선명하게 읽히는 한국 풍경. 무계절 풍경 지양.</li>
+        <li><b>인물이 크게 부각된 구도 지양</b> — 클로즈업·전신 중앙 배치 금지. 인물은 화면의 10~15% 이하 <b>작은 원경 실루엣</b>만.</li>
+        <li><b>얼굴이 많이 보이는 구도 지양 (AI티 방지)</b> — 뒷모습·측면 원경·손·그림자·실루엣만 허용, <b>정면 얼굴 금지</b>.</li>
+      </ol>
+      <p class="v15foot">이 기준은 자동 조립되는 지과장(Gemini) · 뮤대리(Muse) 마스터 프롬프트와 AI 개선 요청서에 <code>V15 RULES</code> 로 고정 삽입되며, 톤 배분 기본값도 밝음 6 · 중간 3 · 다크 1로 바뀝니다. 기존 318장 이미지와 평가 기록은 그대로 보존합니다.</p>
     </div>
 
     <h3 class="gsec-t"><span class="ic">◆</span>6대 핵심 스타일 기둥 — 복사형 영문 프롬프트</h3>
@@ -1177,7 +1193,7 @@ body.ovon .shot .gline{display:block}
     <p class="note">스톡 사이트는 구도·색감·피사체 연출·여백 스타일만 키워드로 참고했고, 원본 다운로드·워터마크·유사 복제 없이 12장 모두 새로 생성한 오리지널입니다. 상단 35% 평균색·복잡도(std)·권장 글자색은 생성 후 실측해 카드와 <code>images.json</code>에 기록했습니다.</p>
   </details>
 
-    <p class="foot-note">출처: 지과장 <code>글반장 10년 원본 아카이브(1. 글반장 jpg) 시각 DNA 분석 및 프롬프트 전면 개정 가이드</code> · <code>글반장 2:3 배경 이미지 전수 분석 및 프롬프트 가이드</code> · 실사판 9장·실사대량 30장 요청 메모 (2026-12-26)</p>
+    <p class="foot-note">기준 문서: <code>work/AI팀_2027-01-02_글반장_배경_생성기준_v15.md</code> · 출처: 지과장 <code>글반장 10년 원본 아카이브(1. 글반장 jpg) 시각 DNA 분석 및 프롬프트 전면 개정 가이드</code> · <code>글반장 2:3 배경 이미지 전수 분석 및 프롬프트 가이드</code> · 실사판 9장·실사대량 30장 요청 메모 (2026-12-26)</p>
   </section>
 </main>
 
@@ -1459,7 +1475,26 @@ var PEOPLE_RULE = {
   ko: '같은 인물(특히 동일한 단일 남성 뒷모습) 반복 금지 — 배치마다 무인물 / 여성(20~60대) / 남성(20대 대학생·청년·30~40대·50~60대+) / 커플·친구·가족 2인으로 분산. 복장·헤어(숏·단발·묶은머리·긴머리·백발)·체형·포즈(걷기·서기·앉기·자전거)를 다르게. 얼굴 정면은 항상 금지.',
   en: 'PEOPLE DIVERSITY (mandatory): never repeat the same person — no repeated lone male back-view. Across the batch distribute: no people / women (20s–60s) / men (20s student·youth, 30s–40s, 50s–60s+) / couples·friends·family (2 people). Vary outfit, hair (short, bob, tied, long, grey/white), age, build and pose (walking, standing, sitting, cycling). No front-facing faces.'
 };
-var GUARD = { likeMin:10, mismatchMin:10, totalMin:30, reasonRateMin:0.5, toneFixed:{ dark_lowkey:4, midtone:3, bright_clean:3 }, humanFixed:4 };
+var GUARD = { likeMin:10, mismatchMin:10, totalMin:30, reasonRateMin:0.5, toneFixed:{ dark_lowkey:1, midtone:3, bright_clean:6 }, humanFixed:4 };
+/* ── v15 (2027-01-02) 배경 생성 기준 — 한성 님 지시 5가지 ── */
+var V15 = {
+  name: 'v15 (2027-01-02)',
+  tone: { dark_lowkey:1, midtone:3, bright_clean:6 },
+  ko: [
+    '밝은 톤 비중 대폭 상향 — 10장 중 밝음 6 · 중간 3 · 다크 1. 낮·자연광·환한 여백 중심(어둡고 음영 과다한 야간·저조도 장면 금지: dark low-key, night, underexposed, heavy shadow).',
+    '공간감과 레이어가 있는 장면 우선 — 전경·중경·배경 3층 깊이(예: 앞쪽 나뭇가지·난간 → 중간 길·들·사람 → 먼 하늘·산·바다). 단순 오브제 1개 정물·단조 배경 지양.',
+    '계절감이 뚜렷한 풍경 선호 — 봄 꽃잎과 연둣빛, 여름 짙은 녹음, 가을 단풍·은행, 겨울 서리·앙상한 가지·낮은 겨울 햇살 중 한 계절이 분명히 읽히는 한국 풍경.',
+    '인물이 크게 부각된 구도 지양 — 클로즈업·전신 중앙 배치 금지. 인물은 화면의 10~15% 이하 작은 원경 실루엣만.',
+    '얼굴이 많이 보이는 구도 지양 — AI티 방지. 뒷모습·측면 원경·손·그림자·실루엣만 허용, 정면 얼굴 금지.'
+  ],
+  en: [
+    'BRIGHT-FIRST (v15): 6 of 10 bright natural daylight with generous airy negative space, lifted exposure, soft sun; only 1 dark low-key slot; no night/underexposed/heavy-shadow frame',
+    'LAYERED DEPTH (v15): clear foreground / midground / background layers with real spatial depth (framing leaves or railing in front, path/field/water in middle, sky or hills behind); no isolated single still-life object on a plain backdrop',
+    'DISTINCT SEASON (v15): every landscape clearly reads as one Korean season — spring blossoms & fresh greens, summer lush foliage & bright sun, autumn maple/ginkgo color, winter frost/bare branches/low winter sun; no seasonless generic scenery',
+    'SMALL DISTANT FIGURES ONLY (v15): people at most 10–15% of frame height, far away (walking away, side/back view, silhouette, hands or cast shadow); never close-up or full-body-centered subject',
+    'NO FRONT FACES (v15): back view, distant side profile, hands, shadow or silhouette only — zero visible faces to avoid the AI look'
+  ]
+};
 function priorOf(axis, val){ var m = PRIOR[axis]; if(!m) return 0; var v = m[val]; return v === undefined ? 0 : v; }
 
 var REASONS = [
@@ -2611,12 +2646,12 @@ function allocateTones(W){
   var vals = ['dark_lowkey','midtone','bright_clean'];
   var fix = [GUARD.toneFixed.dark_lowkey, GUARD.toneFixed.midtone, GUARD.toneFixed.bright_clean];
   var pol = learnPolicy();
-  /* v7 가드레일: 표본 부족(좋아요<10 · 방향 안 맞음<10 · 전체<30)이면 다크 4 · 중간 3 · 밝음 3 (1:1:1) 고정 */
+  /* v7 가드레일 / v15: 표본 부족(좋아요<10 · 방향 안 맞음<10 · 전체<30)이면 다크 1 · 중간 3 · 밝음 6 (v15 밝은 톤 중심) 고정 */
   if(pol.needs) return { dark_lowkey:fix[0], midtone:fix[1], bright_clean:fix[2] };
   var raw = vals.map(function(v){ return Math.max(0.05, 0.5 + W.tone_bucket[v].mean); });
   var sum = raw.reduce(function(a,b){ return a+b; }, 0);
   var exact = raw.map(function(x){ return x / sum * 10; });
-  /* 표본 충분: 학습 비율 반영하되 1:1:1 기준(4·3·3)에서 버킷당 최대 ±1 */
+  /* 표본 충분: 학습 비율 반영하되 v15 기준(1·3·6)에서 버킷당 최대 ±1 */
   var cur = exact.map(function(x,i){ return Math.max(fix[i]-1, Math.min(fix[i]+1, Math.round(x))); });
   var tot = cur.reduce(function(a,b){ return a+b; }, 0);
   var loop = 0;
@@ -2671,7 +2706,8 @@ function buildPrompts(W){
   var avoid = [
     'No text, no letters, no numbers, no logos, no watermarks, no store signs',
     'No posed smiling stock faces facing the camera; no front-facing portrait',
-    'No harsh HDR, no oversaturated neon, no glossy plastic AI skin or sheen'
+    'No harsh HDR, no oversaturated neon, no glossy plastic AI skin or sheen',
+    'v15: no dark night/underexposed/heavy-shadow scenes beyond 1 of 10; no isolated single-object still-life on a plain backdrop; no seasonless generic scenery; no close-up or centered full-body figures; no visible faces'
   ];
   if(!illustrationOK) avoid.push('No illustration, no pen-and-ink, no watercolor, no visible AI look');
   Object.keys(rc).forEach(function(code){ var av = REASON_AVOID[code] || MIS_AVOID[code]; if(av) avoid.push(av + ' ×' + rc[code]); });
@@ -2680,6 +2716,8 @@ function buildPrompts(W){
   var lighting = (W.tone_bucket.dark_lowkey.mean >= W.tone_bucket.midtone.mean)
     ? 'moody low-key / blue-hour / golden backlight with deep natural shadows'
     : 'natural diffused daylight, soft golden hour and overcast mist';
+  /* v15: 밝은 낮·자연광 중심 (다크 1장 몫은 golden hour·winter low sun 정도까지만) */
+  lighting = 'bright natural daylight, soft morning-to-afternoon sun, airy light haze (v15) — ' + lighting + ' only for the single darker slot';
   var rows = [];
   AXES.forEach(function(ax){
     Object.keys(W[ax.key]).forEach(function(v){
@@ -2700,6 +2738,7 @@ function buildPrompts(W){
     'LIGHTING: ' + lighting + '.',
     'PALETTE: ' + palette + '.',
     'COMPOSITION: anchor the story subject in the lower 50–55%. Upper 40–45% carries natural atmosphere (dusk sky, mist, deep shadow, paper grain) calm enough for centered Korean calligraphy — never a flat empty wall.',
+    'V15 RULES (2027-01-02, override older tone habits): ' + V15.en.join('; ') + '.',
     peopleLine,
     'PRIORITY PILLARS: ' + topPillars.join(', ') + '.',
     'GEMINI ROLE: pillar 3 (nature journey), pillar 5 (everyday-object metaphor)' + (illustrationOK ? ', pillar 6 (pen-and-ink / watercolor)' : '') + '.',
@@ -2714,6 +2753,7 @@ function buildPrompts(W){
     'LIGHTING: ' + lighting + '.',
     'PALETTE: ' + palette + '.',
     'COMPOSITION: anchor the story subject in the lower 50–55%. Upper 40–45% flows as natural atmosphere (dusk sky, mist, deep shadow) calm enough for centered Korean calligraphy — never a flat empty wall.',
+    'V15 RULES (2027-01-02, override older tone habits): ' + V15.en.join('; ') + '.',
     peopleLine,
     'PRIORITY PILLARS: ' + topPillars.join(', ') + '.',
     'MUSE ROLE: pillar 1 (dusk silhouette), pillar 2 (dark tunnel / night / low-key interior), pillar 4 (stark black-and-white drama).',
@@ -2721,8 +2761,8 @@ function buildPrompts(W){
     sig
   ].join('\n');
   var neg = avoid.map(function(s){ return '- ' + s; }).join('\n');
-  var allocLine = '다음 10장 톤 배분 — <b>다크 ' + d + ' · 중간 ' + m + ' · 밝음 ' + b + '</b>'
-    + (pol.needs ? ' <b>(표본 부족 · 1:1:1 균형 고정)</b>' : '')
+  var allocLine = 'v15 · 다음 10장 톤 배분 — <b>다크 ' + d + ' · 중간 ' + m + ' · 밝음 ' + b + '</b>'
+    + ' <b>(밝은 낮·자연광 중심' + (pol.needs ? ' · 표본 부족 고정' : '') + ')</b>'
     + ' · 인물 실루엣 <b>' + humanN + '장</b> (무인물 ' + noPeopleN + ' · 여성 ' + womenN + ' · 남성 ' + menN + ' · 2인 ' + duoN + ')'
     + ' · 선호 기둥: <b>' + topPillars.join(', ') + '</b>'
     + (dns.length && !pol.needs ? ' · 감점 속성: <b>' + dns.map(function(r){ return r.label; }).join(', ') + '</b>' : '');
@@ -2783,11 +2823,11 @@ function renderGuardrail(){
   el.hidden = false;
   el.className = 'guardrail ' + (g.needs ? 'warn' : 'ok');
   el.innerHTML = '<span class="gbadge">' + (g.needs ? '표본 부족 · 가드레일' : '표본 충분') + '</span>'
-    + '<span class="gbadge gfix on">1:1:1 균형</span>'
+    + '<span class="gbadge gfix on">v15 밝음 6·중간 3·다크 1</span>'
     + '<span class="gbadge gfix on">' + esc(PEOPLE_RULE.title) + '</span>'
     + '<span>' + (g.needs
-        ? '좋아요 ' + g.like + '/10 · 방향 안 맞음 ' + g.mismatch + '/10 · 전체 ' + g.total + '/30 — 표본이 적어 선호 강화·AVOID 자동 추가를 멈추고 <b>확정 기준(다크·중간·밝음 1:1:1 균형 고정 · 100% 실사 35mm 필름 · 뒷모습·실루엣 조화 · 인물 다양성 필수)</b>을 우선합니다. <b>사유 미선택 방향 안 맞음 건은 속성 감점 금지.</b>'
-        : '좋아요 ' + g.like + ' · 방향 안 맞음 ' + g.mismatch + ' · 전체 ' + g.total + ' — 학습 가중치를 반영하되 <b>톤 1:1:1 균형은 고정</b>하고 <b>인물 다양성 필수</b>를 지킵니다. 사유 미선택 건은 속성 감점에 쓰지 않습니다.')
+        ? '좋아요 ' + g.like + '/10 · 방향 안 맞음 ' + g.mismatch + '/10 · 전체 ' + g.total + '/30 — 표본이 적어 선호 강화·AVOID 자동 추가를 멈추고 <b>v15 확정 기준(밝음 6·중간 3·다크 1 · 100% 실사 35mm 필름 · 레이어 공간감 · 계절 풍경 · 작은 원경 인물 · 얼굴 비노출 · 인물 다양성 필수)</b>을 우선합니다. <b>사유 미선택 방향 안 맞음 건은 속성 감점 금지.</b>'
+        : '좋아요 ' + g.like + ' · 방향 안 맞음 ' + g.mismatch + ' · 전체 ' + g.total + ' — 학습 가중치를 반영하되 <b>v15 톤 기준(밝음 6·중간 3·다크 1)은 고정</b>하고 <b>인물 다양성 필수</b>를 지킵니다. 사유 미선택 건은 속성 감점에 쓰지 않습니다.')
     + (g.mismatch ? ' · 사유 칩 선택률 ' + pol.misWithReason + '/' + pol.misN + ' (' + Math.round(pol.reasonRate * 100) + '%)' + (pol.reasonRateOK ? '' : ' → 50% 미만: 방향 안 맞음 속성 학습 중단, 이미지 단위 제외만') : '')
     + '</span>';
 }
@@ -3031,8 +3071,8 @@ function likeSummary(likes){
 function guardrailLine(){
   var g = guardrailInfo();
   var pol = learnPolicy();
-  if(g.needs) return '표본 부족 — 좋아요 ' + g.like + '/10 · 방향 안 맞음 ' + g.mismatch + '/10 · 전체 ' + g.total + '/30 → 확정 기준(다크·중간·밝음 1:1:1, 실사 35mm 필름, 뒷모습·실루엣 조화, 인물 다양성 필수) 우선 · 사유 미선택 방향 안 맞음 건은 속성 감점 금지' + (pol.misN ? ' · 사유 칩 선택률 ' + Math.round(pol.reasonRate * 100) + '%' : '');
-  return '표본 충분 — 좋아요 ' + g.like + ' · 방향 안 맞음 ' + g.mismatch + ' · 전체 ' + g.total + ' → 학습 가중치 반영, 톤 1:1:1 균형은 고정 · 사유 미선택 건은 속성 감점 금지 · 인물 다양성 필수';
+  if(g.needs) return '표본 부족 — 좋아요 ' + g.like + '/10 · 방향 안 맞음 ' + g.mismatch + '/10 · 전체 ' + g.total + '/30 → v15 확정 기준(밝음 6·중간 3·다크 1, 100% 실사 35mm 필름, 레이어 공간감, 뚜렷한 계절감, 작은 원경 실루엣·얼굴 비노출) 우선 · 사유 미선택 방향 안 맞음 건은 속성 감점 금지' + (pol.misN ? ' · 사유 칩 선택률 ' + Math.round(pol.reasonRate * 100) + '%' : '');
+  return '표본 충분 — 좋아요 ' + g.like + ' · 방향 안 맞음 ' + g.mismatch + ' · 전체 ' + g.total + ' → 학습 가중치 반영, v15 톤 기준 밝음 6·중간 3·다크 1은 고정 · 사유 미선택 건은 속성 감점 금지 · 인물 다양성 필수';
 }
 function buildRequestMd(mode){
   mode = mode || 'all';
@@ -3056,9 +3096,10 @@ function buildRequestMd(mode){
   var noReasonN = 0;
   mism.forEach(function(it){ if(!misChipsOf(it.id).length && !misMemoOf(it.id)) noReasonN++; });
   if(g.needs){
-    L.push('- ⚠ 표본 부족 — 학습 가중치는 참고만 하고 **확정 기준을 우선**한다: 다크·중간·밝음 **1:1:1 균형 고정** (가드레일: 좋아요 <10 선호 속성 강화 금지 · 방향 안 맞음 <10 AVOID 자동 추가 금지 · 전체 <30 톤 1:1:1 고정), 100% 실사 35mm 필름, 상단 35~40% 여백, 인물은 뒷모습·멀리 작은 실루엣(얼굴 비노출), 이미지 안 텍스트·워터마크 없음.');
+    L.push('- ⚠ 표본 부족 — 학습 가중치는 참고만 하고 **v15 확정 기준을 우선**한다: 밝음 6·중간 3·다크 1 (가드레일: 좋아요 <10 선호 속성 강화 금지 · 방향 안 맞음 <10 AVOID 자동 추가 금지), 100% 실사 35mm 필름, 상단 35~40% 여백, 레이어 있는 공간 장면, 계절감 뚜렷한 풍경, 인물은 화면 10~15% 이하 작은 원경 실루엣·얼굴 비노출, 이미지 안 텍스트·워터마크 없음.');
+    L.push('- v15 생성 기준 5가지: ' + V15.ko.map(function(s, i){ return '(' + (i + 1) + ') ' + s; }).join(' '));
   } else {
-    L.push('- 표본 충분 — 학습 가중치를 반영하되 **다크·중간·밝음 1:1:1 균형은 고정**한다.');
+    L.push('- 표본 충분 — 학습 가중치를 반영하되 **v15 톤 기준(밝음 6·중간 3·다크 1)은 고정**한다.');
   }
   L.push('- 사유가 선택되지 않은 방향 안 맞음 건(' + noReasonN + '건)은 특정 속성 감점에 사용하지 않는다.');
   L.push('- 사유 칩 선택률: ' + pol.misWithReason + '/' + pol.misN + ' (' + Math.round(pol.reasonRate * 100) + '%)' + (pol.reasonRateOK ? '' : ' → 50% 미만: 방향 안 맞음 속성 학습 중단, 이미지 단위 제외만 적용'));
@@ -3177,7 +3218,7 @@ function reqJsonObj(){
   return {
     app:'banjang_bg', key:'feedback_v1', kind:'ai_request', mode:SH.reqMode, exportedAt:new Date().toISOString(),
     counts:{ like:c.like, revise:c.revise, mismatch:c.mismatch, hide:c.hide, reviewed:c.reviewed, unrev:c.unrev, total:c.total },
-    guardrail:{ sampleSufficient: !g.needs, like:g.like, mismatch:g.mismatch, total:g.total, line:guardrailLine(), toneBalance:'1:1:1', peopleDiversity:PEOPLE_RULE.title + ' — ' + PEOPLE_RULE.ko, reasonChipRate: learnPolicy().reasonRate },
+    guardrail:{ sampleSufficient: !g.needs, like:g.like, mismatch:g.mismatch, total:g.total, line:guardrailLine(), toneBalance:'v15 밝음 6·중간 3·다크 1', peopleDiversity:PEOPLE_RULE.title + ' — ' + PEOPLE_RULE.ko, reasonChipRate: learnPolicy().reasonRate },
     corePrinciple:{ date:'2026-12-28', ko:'좋아요 누른 이미지를 기존 글반장 구글 드라이브 10년 원본 이미지의 톤앤매너에 맞춰 신규 생성하고, 피클·지과장·뮤대리 3인이 누적 피드백으로 프롬프트를 반복 고도화한다. (지과장 생성 이미지 우하단 ✦ 워터마크는 피클이 인페인팅 제거 유지.)' },
     like: likes.map(function(it){ return { id:it.id, no:it.no, title:it.title, ai:creatorLabel(it.ai), round:it.round, batch:batchLabel(it.batch), tone:it.tone_bucket, colorTemp:it.color_temp, topHex:it.measured_top35_hex, textColor:it.textColor, isPhoto:it.is_photo, hasHuman:it.has_human_silhouette, desc:it.desc }; }),
     revise: revs.map(function(it){ var rv = reviseOf(it.id) || {}; return { id:it.id, no:it.no, title:it.title, ai:creatorLabel(it.ai), round:it.round, batch:batchLabel(it.batch), tone:it.tone_bucket, topHex:it.measured_top35_hex, chips:rv.chips || [], memo:rv.memo || '', at:rv.at || 0, file:it.file, prompt:it.prompt || '' }; }),

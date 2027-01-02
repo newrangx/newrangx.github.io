@@ -15,7 +15,7 @@
     if (_t && JSON.parse(_t) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -154,12 +154,12 @@
       <ol class="api-steps">
         <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> 를 엽니다. (Google AI Studio — 무료)</li>
         <li>Google 계정으로 로그인하고 <b>Create API key(API 키 만들기)</b>를 누릅니다.</li>
-        <li><b>AIza…</b>로 시작하는 키를 복사해 아래 칸에 붙여넣고 <b>저장</b>을 누릅니다.</li>
+        <li><b>AQ.…</b> 또는 <b>AIza…</b>로 시작하는 키를 복사해 아래 칸에 붙여넣고 <b>저장</b>을 누릅니다. (키 앞뒤 공백·따옴표는 자동으로 정리합니다)</li>
       </ol>
 
       <label class="api-label" for="apiKeyInput">내 Gemini API 키</label>
       <div class="key-row">
-        <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+        <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="AQ.… 또는 AIza…">
         <button id="btnKeyEye" class="btn small" type="button" aria-pressed="false">보기</button>
       </div>
       <div class="key-row key-actions">
@@ -168,15 +168,20 @@
         <span id="keyState" class="key-state">저장된 키 없음</span>
       </div>
 
-      <label class="api-label" for="modelSelect">모델</label>
+      <label class="api-label" for="modelSelect">모델 (2027-01-02 기준 활성 Gemini 3 · 구 2.5 모델은 자동 대체)</label>
       <div class="model-row">
         <select id="modelSelect">
-          <option value="gemini-2.5-flash">gemini-2.5-flash (기본 · 빠름)</option>
-          <option value="gemini-2.5-pro">gemini-2.5-pro (고품질 · 느림)</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (기본 · 빠름 · 무료)</option>
+          <option value="gemini-3.6-flash">gemini-3.6-flash (균형)</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash (고품질 · 느림)</option>
           <option value="__custom">직접 입력…</option>
         </select>
-        <input id="modelCustom" type="text" hidden spellcheck="false" placeholder="예: gemini-2.5-flash-lite">
+        <input id="modelCustom" type="text" hidden spellcheck="false" placeholder="예: gemini-3.8-flash">
       </div>
+      <div class="model-row">
+        <button id="btnApiTest" class="btn small" type="button">연결 테스트 · 모델 목록 불러오기</button>
+      </div>
+      <div id="apiTestResult" class="api-test-result" hidden role="status" aria-live="polite"></div>
 
       <div class="api-safe">
         <b>안전 안내</b>
@@ -193,6 +198,6 @@
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
 <script src="frameworks.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
