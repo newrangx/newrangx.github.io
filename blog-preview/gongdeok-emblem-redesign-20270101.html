@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>공덕초 교표 정밀 벡터 v3 — 원본↔v3 비교 · 원형 배지 3종 · 목업 5종</title>
-<meta name="description" content="서울공덕초등학교 교표 177×138px 저화질 캡처를 수학적 기하로 다시 지은 정밀 벡터 v3. SVG 3종·원형 배지 3종·목업 5종.">
-<meta property="og:title" content="공덕초 교표 정밀 벡터 v3">
-<meta property="og:description" content="원본과 1:1 겹쳐 보는 비교 슬라이더 · 피클 v3 / 지과장 / 뮤대리 3자 비교 · 원형 배지 3종 · 목업 5종">
+<title>공덕초 교표 정밀 벡터 v4 — 원본↔7종 겹침 비교 · 좌우 대칭 · 봉투 스테이셔너리 · 목업 5종</title>
+<meta name="description" content="서울공덕초등학교 교표 177×138px 저화질 캡처를 수학적 기하로 다시 지은 정밀 벡터 v4. v3 3종 · 지과장 v2 2종 · 좌/우 기준 대칭 2종을 원본과 1:1 겹쳐 보고, 원형 배지 3종·목업 5종까지.">
+<meta property="og:title" content="공덕초 교표 정밀 벡터 v4">
+<meta property="og:description" content="원본↔7종 반반 슬라이더 · v4 좌/우 기준 대칭 · 원형 배지 3종 · 봉투 스테이셔너리 목업">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://newrangx.github.io/blog-preview/gongdeok-assets/img/v3-2_predicted.png">
+<meta property="og:image" content="https://newrangx.github.io/blog-preview/gongdeok-assets/img/v4-sym-right.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235DA682'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23FB9956'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -61,12 +61,16 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
 .ph{background:#FFFFFF;border-radius:14px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:8px}
 .ph img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%;max-height:100%}
 .zoom{cursor:zoom-in}
+.pcard{cursor:pointer;transition:border-color .14s ease,transform .14s ease,box-shadow .14s ease}
+.pcard:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 8px 22px rgba(17,24,39,.07)}
+.pcard:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .cap{margin:11px 2px 2px;font-size:14.5px;line-height:1.4;font-weight:750;letter-spacing:-.02em;color:var(--ink);text-align:center}
 .cap small{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--ink3)}
+.tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;vertical-align:2px;letter-spacing:0}
 
 /* ---------- 01 compare ---------- */
-.cmp-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
-.cmp-card{padding:12px}
+.cmp-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.cmp-card{padding:14px}
 .cmp{position:relative;width:100%;aspect-ratio:1/1;background:#FFFFFF;border-radius:16px;overflow:hidden;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .cmp-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;max-width:100%;max-height:100%;pointer-events:none}
 .cmp-top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
@@ -78,25 +82,30 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
   display:grid;place-items:center;color:var(--ink);
 }
 .cmp-knob svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.cmp-chip{position:absolute;top:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.1);font-size:12.5px;font-weight:750;color:var(--ink)}
+.cmp-chip{position:absolute;top:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.1);font-size:12.5px;font-weight:750;color:var(--ink);max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmp-chip.l{left:12px}
 .cmp-chip.r{right:12px}
-.cmp-note{margin:10px 2px 2px;font-size:12.5px;font-weight:500;color:var(--ink3);text-align:center}
-.v3-list{display:flex;flex-direction:column;gap:14px}
-.v3-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
-.v3-row .ph{aspect-ratio:1/1;padding:4px}
-.v3-txt{min-width:0}
-.v3-name{margin:0;font-size:17px;font-weight:800;letter-spacing:-.025em}
-.v3-name .tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;vertical-align:2px;letter-spacing:0}
-.v3-desc{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink2);font-weight:500}
+.cmp-note{margin:10px 2px 2px;font-size:12.5px;font-weight:500;color:var(--ink3);text-align:center;line-height:1.5}
+.vbtns{display:flex;flex-wrap:wrap;gap:8px;margin:2px 2px 0}
+.vbtn{height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line2);background:#FFFFFF;font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink2);cursor:pointer;transition:background .12s ease,color .12s ease,border-color .12s ease}
+.vbtn:hover{border-color:var(--ink);color:var(--ink)}
+.vbtn.on{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+.vside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.vside-item{padding:14px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.vside-num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#FFFFFF;border:1px solid var(--line);display:grid;place-items:center;font-size:12.5px;font-weight:800;color:var(--ink2)}
+.vside-txt{min-width:0}
+.vside-txt b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.025em}
+.vside-txt span{display:block;margin-top:3px;font-size:13px;line-height:1.5;color:var(--ink2);font-weight:500}
 
-/* ---------- 02 3-way ---------- */
+/* ---------- 02 7종 비교 ---------- */
 .ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .ai-col{min-width:0}
-.ai-col h3{margin:0 0 10px;font-size:18px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:baseline;gap:8px}
+.ai-col h3{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:baseline;gap:8px}
 .ai-col h3 small{font-size:12.5px;font-weight:600;color:var(--ink3);letter-spacing:0}
+.ai-col .col-note{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:var(--ink3);font-weight:500}
 .ai-col .card + .card{margin-top:12px}
 .ai-col .cap{font-size:13.5px}
+.ai-col .ph{aspect-ratio:1/1;padding:6px}
 
 /* ---------- 03 metrics ---------- */
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -130,13 +139,23 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
 .foot p{margin:0;font-size:13px;color:var(--ink3);font-weight:500}
 
 /* ---------- lightbox ---------- */
-.lb[hidden]{display:none}
+.lb[hidden],.cmpm[hidden]{display:none}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(245,245,247,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px}
 .lb-figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;max-width:100%;max-height:100%}
 .lb img{display:block;width:auto;height:auto;max-width:min(92vw,1180px);max-height:80vh;object-fit:contain;border-radius:18px;background:#FFFFFF;box-shadow:0 18px 60px rgba(0,0,0,.16)}
 .lb-cap{margin:0;font-size:15px;font-weight:750;color:var(--ink);text-align:center}
 .lb-close{position:fixed;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.1)}
 .lb-open{overflow:hidden}
+
+/* ---------- 겹침 비교 모달 ---------- */
+.cmpm{position:fixed;inset:0;z-index:120;background:rgba(245,245,247,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:10px}
+.cmpm-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:center;text-align:center}
+.cmpm-title{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.cmpm-desc{margin:0;font-size:13.5px;font-weight:500;color:var(--ink2)}
+.cmpm-stage{width:min(90vw,calc(88vh - 160px),820px);aspect-ratio:1/1;background:#FFFFFF;border-radius:22px;box-shadow:0 18px 60px rgba(0,0,0,.14);overflow:hidden}
+.cmpm-iou{margin:2px 0 0;font-size:13px;font-weight:600;color:var(--ink3);text-align:center;font-variant-numeric:tabular-nums}
+.cmpm-close{position:fixed;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.cmpm-hint{margin:0;font-size:12.5px;color:var(--ink3);font-weight:500;text-align:center}
 
 /* ---------- mobile ---------- */
 @media (max-width:900px){
@@ -150,15 +169,15 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
   .panel-inner{padding:0 18px}
   .dl{width:100%;justify-content:center}
   .cmp-layout{grid-template-columns:minmax(0,1fr);gap:14px}
-  .v3-list{gap:10px}
-  .v3-row{grid-template-columns:72px minmax(0,1fr);gap:12px}
-  .v3-name{font-size:15.5px}
+  .vbtn{height:38px;padding:0 13px;font-size:13.5px}
   .ai-grid{grid-template-columns:minmax(0,1fr);gap:26px}
   .ai-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .ai-col h3{grid-column:1/-1;margin-bottom:2px}
-  .ai-col .card{padding:6px;border-radius:16px}
+  .ai-col h3{grid-column:1/-1;margin-bottom:0}
+  .ai-col .col-note{grid-column:1/-1;margin-bottom:4px}
+  .ai-col .card{padding:6px;border-radius:16px;margin-top:0 !important}
   .ai-col .cap{font-size:11.5px;margin-top:6px}
   .ai-col .cap small{font-size:10.5px}
+  .ai-col .tag{display:none}
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .m{padding:16px 14px 14px;border-radius:18px}
   .m-v{font-size:24px}
@@ -170,6 +189,7 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
   .card{padding:8px;border-radius:18px}
   .cap{font-size:13px}
   .foot{padding:18px 18px 36px}
+  .cmpm-title{font-size:16.5px}
 }
 </style>
 </head>
@@ -178,11 +198,11 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
 <header class="hero">
   <div class="wrap hero-in">
     <div>
-      <p class="eyebrow">서울공덕초등학교 교표 · 정밀 벡터 v3</p>
-      <h1>공덕초 교표 v3</h1>
-      <p class="lede">177×138px 저화질 원본을 수학적 기하로 다시 지은 정밀 벡터. SVG 3종 · 원형 배지 3종 · 목업 5종.</p>
+      <p class="eyebrow">서울공덕초등학교 교표 · 정밀 벡터 v4</p>
+      <h1>공덕초 교표 v4</h1>
+      <p class="lede">177×138px 저화질 원본을 수학적 기하로 다시 지은 정밀 벡터. v3 3종 · 지과장 v2 2종 · 좌/우 기준 대칭 2종, 7종 모두 눌러서 원본과 겹쳐 보세요.</p>
     </div>
-    <a class="dl" id="dlBtn" href="gongdeok-assets/gongdeok-emblem-vectors-v3-20270102.zip" download>
+    <a class="dl" id="dlBtn" href="gongdeok-assets/gongdeok-emblem-vectors-v4-20270102.zip" download>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 19.5h14"/></svg>
       최종 벡터 ZIP 다운로드
     </a>
@@ -190,69 +210,63 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
 </header>
 
 <main>
-<!-- ① 원본 ↔ v3 비교 -->
+<!-- ① 원본 ↔ 최종 비교 -->
 <section class="sec" id="compare">
   <div class="wrap">
     <div class="sec-head">
-      <h2>원본 ↔ v3</h2>
-      <p class="sub">왼쪽 원본, 오른쪽 v3-2. 가운데 선을 끌어 겹쳐 보세요.</p>
+      <h2>원본 ↔ 최종 벡터</h2>
+      <p class="sub">왼쪽 원본, 오른쪽 선택한 벡터. 가운데 선을 끌어 1:1로 겹쳐 보세요. 아래 버튼으로 바로 바꿉니다.</p>
     </div>
     <div class="cmp-layout">
       <div class="card cmp-card">
-        <div class="cmp" id="cmp" role="group" aria-label="원본과 v3-2 비교 슬라이더">
+        <div class="cmp" id="cmp" role="group" aria-label="원본과 최종 벡터 비교 슬라이더">
           <img class="cmp-img" src="gongdeok-assets/img/orig-aligned.webp" alt="원본 교표 (177×138px, 중심·스케일 정렬)" draggable="false">
-          <div class="cmp-top" id="cmpTop"><img class="cmp-img" src="gongdeok-assets/img/v3-2_predicted.png" alt="v3-2 예측 보완" draggable="false"></div>
+          <div class="cmp-top" id="cmpTop"><img class="cmp-img" id="cmpVarImg" src="gongdeok-assets/img/v3-2_predicted.png" alt="v3-2 예측 보완" draggable="false"></div>
           <span class="cmp-chip l">원본</span>
-          <span class="cmp-chip r">v3-2</span>
+          <span class="cmp-chip r" id="cmpVarChip">v3-2 예측 보완</span>
           <div class="cmp-bar" id="cmpBar" role="slider" tabindex="0" aria-label="비교 위치" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">
             <span class="cmp-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-4 5 4 5"/><path d="m15 7 4 5-4 5"/></svg></span>
           </div>
         </div>
-        <p class="cmp-note">원본 177×138px을 v3와 같은 중심·스케일로 정렬한 이미지</p>
+        <div class="vbtns" id="vbtns" role="tablist" aria-label="겹쳐 볼 벡터 선택"><button class="vbtn" type="button" data-v="v31">v3-1 원형 충실</button><button class="vbtn on" type="button" data-v="v32">v3-2 예측 보완</button><button class="vbtn" type="button" data-v="v33">v3-3 선명화</button><button class="vbtn" type="button" data-v="v4l">v4 좌측 기준 대칭 (L→R)</button><button class="vbtn" type="button" data-v="v4r">v4 우측 기준 대칭 (R→L)</button></div>
+        <p class="cmp-note" id="cmpNote">원본 177×138px을 같은 중심·스케일로 정렬 · 8배 마스크 IoU 0.8157 · 초록 0.8319 · 주황 0.7601 · 파랑 0.7915</p>
       </div>
-      <div class="v3-list">
-        <figure class="card v3-row zoom" data-zoom="gongdeok-assets/img/v3-1_faithful.png" data-cap="v3-1 원형 충실">
-          <div class="ph"><img src="gongdeok-assets/img/v3-1_faithful.png" alt="v3-1 원형 충실" loading="lazy" draggable="false"></div>
-          <figcaption class="v3-txt"><p class="v3-name">v3-1 원형 충실</p><p class="v3-desc">원본 실측 로브 곡률 그대로 · 골 필렛 좁게</p></figcaption>
-        </figure>
-        <figure class="card v3-row zoom" data-zoom="gongdeok-assets/img/v3-2_predicted.png" data-cap="v3-2 예측 보완">
-          <div class="ph"><img src="gongdeok-assets/img/v3-2_predicted.png" alt="v3-2 예측 보완" loading="lazy" draggable="false"></div>
-          <figcaption class="v3-txt"><p class="v3-name">v3-2 예측 보완<span class="tag">대표</span></p><p class="v3-desc">둥근 3로브 골을 부드러운 필렛으로 · 일치도 최고</p></figcaption>
-        </figure>
-        <figure class="card v3-row zoom" data-zoom="gongdeok-assets/img/v3-3_sharp.png" data-cap="v3-3 선명화">
-          <div class="ph"><img src="gongdeok-assets/img/v3-3_sharp.png" alt="v3-3 선명화" loading="lazy" draggable="false"></div>
-          <figcaption class="v3-txt"><p class="v3-name">v3-3 선명화</p><p class="v3-desc">로브 골 또렷 · 색·획·햇살 폭 보강</p></figcaption>
-        </figure>
+      <div class="vside">
+        <div class="vside-item"><span class="vside-num">1</span><div class="vside-txt"><b>정밀 벡터 5종</b><span>v3-1 원형 충실 · v3-2 예측 보완(대표) · v3-3 선명화 · v4 좌측 기준 대칭(L→R) · v4 우측 기준 대칭(R→L)</span></div></div>
+        <div class="vside-item"><span class="vside-num">2</span><div class="vside-txt"><b>v4 좌우 대칭 2종</b><span>원본의 왼쪽 반쪽·오른쪽 반쪽을 각각 따로 측정해 수직 중심축으로 미러 복제. 같은 기준 8배 마스크 IoU — 좌 0.8133 · 우 0.8157</span></div></div>
+        <div class="vside-item"><span class="vside-num">3</span><div class="vside-txt"><b>지과장 v2 2종</b><span>예측(predicted) 0.8004 · 선명(sharp) 0.8032</span></div></div>
+        <div class="vside-item"><span class="vside-num">4</span><div class="vside-txt"><b>글자 공 · 덕</b><span>0° 정방향 세로 쌓기 · 편집 가능한 text 2개 · Gothic A1 Black 163.2 · 장평 1.383</span></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ② 3자 비교 -->
-<section class="sec" id="ai3">
+<!-- ② 7종 비교 -->
+<section class="sec" id="compare7">
   <div class="wrap">
     <div class="sec-head">
-      <h2>피클 v3 · 지과장 · 뮤대리 비교</h2>
-      <p class="sub">같은 원본·같은 기준으로 각 3버전 — 충실 · 예측(보완) · 선명.</p>
+      <h2>7종 비교</h2>
+      <p class="sub">상단 3종은 피클 v3입니다. 카드를 누르면 원본과 반반 슬라이더 비교 창이 열립니다.</p>
     </div>
     <div class="ai-grid">
       <div class="ai-col">
-        <h3>피클 v3</h3>
-        <figure class="card zoom " data-zoom="gongdeok-assets/img/v3-1_faithful.png" data-cap="충실"><div class="ph"><img src="gongdeok-assets/img/v3-1_faithful.png" alt="충실" loading="lazy" draggable="false"></div><figcaption class="cap">충실<small>v3-1 faithful</small></figcaption></figure>
-        <figure class="card zoom " data-zoom="gongdeok-assets/img/v3-2_predicted.png" data-cap="예측"><div class="ph"><img src="gongdeok-assets/img/v3-2_predicted.png" alt="예측" loading="lazy" draggable="false"></div><figcaption class="cap">예측<small>v3-2 predicted</small></figcaption></figure>
-        <figure class="card zoom " data-zoom="gongdeok-assets/img/v3-3_sharp.png" data-cap="선명"><div class="ph"><img src="gongdeok-assets/img/v3-3_sharp.png" alt="선명" loading="lazy" draggable="false"></div><figcaption class="cap">선명<small>v3-3 sharp</small></figcaption></figure>
+        <h3>피클 v3 <small>상단 3종</small></h3>
+        <p class="col-note">원본 실측 → 원호 3로브 + 필렛 → G1 cubic Bezier</p>
+        <figure class="card zoom pcard" data-cmp="v31" data-cap="v3-1 원형 충실" tabindex="0" role="button" aria-label="v3-1 원형 충실 — 원본과 겹쳐 비교"><div class="ph"><img src="gongdeok-assets/img/v3-1_faithful.png" alt="v3-1 원형 충실" loading="lazy" draggable="false"></div><figcaption class="cap">v3-1 원형 충실<small>IoU 0.8154 · 클릭 → 원본과 겹침 비교</small></figcaption></figure>
+        <figure class="card zoom pcard" data-cmp="v32" data-cap="v3-2 예측 보완" tabindex="0" role="button" aria-label="v3-2 예측 보완 — 원본과 겹쳐 비교"><div class="ph"><img src="gongdeok-assets/img/v3-2_predicted.png" alt="v3-2 예측 보완" loading="lazy" draggable="false"></div><figcaption class="cap">v3-2 예측 보완<span class="tag">대표</span><small>IoU 0.8157 · 클릭 → 원본과 겹침 비교</small></figcaption></figure>
+        <figure class="card zoom pcard" data-cmp="v33" data-cap="v3-3 선명화" tabindex="0" role="button" aria-label="v3-3 선명화 — 원본과 겹쳐 비교"><div class="ph"><img src="gongdeok-assets/img/v3-3_sharp.png" alt="v3-3 선명화" loading="lazy" draggable="false"></div><figcaption class="cap">v3-3 선명화<small>IoU 0.8102 · 클릭 → 원본과 겹침 비교</small></figcaption></figure>
       </div>
       <div class="ai-col">
-        <h3>지과장 <small>Gemini v2</small></h3>
-        <figure class="card zoom " data-zoom="gongdeok-assets/img/ai-gemini-1-faithful.webp" data-cap="충실"><div class="ph"><img src="gongdeok-assets/img/ai-gemini-1-faithful.webp" alt="충실" loading="lazy" draggable="false"></div><figcaption class="cap">충실<small>v2-1 faithful</small></figcaption></figure>
-        <figure class="card zoom " data-zoom="gongdeok-assets/img/ai-gemini-2-predicted.webp" data-cap="예측"><div class="ph"><img src="gongdeok-assets/img/ai-gemini-2-predicted.webp" alt="예측" loading="lazy" draggable="false"></div><figcaption class="cap">예측<small>v2-2 predicted</small></figcaption></figure>
-        <figure class="card zoom " data-zoom="gongdeok-assets/img/ai-gemini-3-sharp.webp" data-cap="선명"><div class="ph"><img src="gongdeok-assets/img/ai-gemini-3-sharp.webp" alt="선명" loading="lazy" draggable="false"></div><figcaption class="cap">선명<small>v2-3 sharp</small></figcaption></figure>
+        <h3>지과장 v2 <small>Gemini</small></h3>
+        <p class="col-note">예측 · 선명 2종 (충실 버전은 제외)</p>
+        <figure class="card zoom pcard" data-cmp="gp" data-cap="지과장 v2 예측" tabindex="0" role="button" aria-label="지과장 v2 예측 — 원본과 겹쳐 비교"><div class="ph"><img src="gongdeok-assets/img/ai-gemini-2-predicted.webp" alt="지과장 v2 예측" loading="lazy" draggable="false"></div><figcaption class="cap">지과장 v2 예측<small>IoU 0.8004 · 클릭 → 원본과 겹침 비교</small></figcaption></figure>
+        <figure class="card zoom pcard" data-cmp="gs" data-cap="지과장 v2 선명" tabindex="0" role="button" aria-label="지과장 v2 선명 — 원본과 겹쳐 비교"><div class="ph"><img src="gongdeok-assets/img/ai-gemini-3-sharp.webp" alt="지과장 v2 선명" loading="lazy" draggable="false"></div><figcaption class="cap">지과장 v2 선명<small>IoU 0.8032 · 클릭 → 원본과 겹침 비교</small></figcaption></figure>
       </div>
       <div class="ai-col">
-        <h3>뮤대리 <small>Muse v2r</small></h3>
-        <figure class="card zoom " data-zoom="gongdeok-assets/img/ai-muse-faithful.webp" data-cap="충실"><div class="ph"><img src="gongdeok-assets/img/ai-muse-faithful.webp" alt="충실" loading="lazy" draggable="false"></div><figcaption class="cap">충실<small>v2r faithful</small></figcaption></figure>
-        <figure class="card zoom " data-zoom="gongdeok-assets/img/ai-muse-inferred.webp" data-cap="예측"><div class="ph"><img src="gongdeok-assets/img/ai-muse-inferred.webp" alt="예측" loading="lazy" draggable="false"></div><figcaption class="cap">예측<small>v2r inferred</small></figcaption></figure>
-        <figure class="card zoom " data-zoom="gongdeok-assets/img/ai-muse-crisp.webp" data-cap="선명"><div class="ph"><img src="gongdeok-assets/img/ai-muse-crisp.webp" alt="선명" loading="lazy" draggable="false"></div><figcaption class="cap">선명<small>v2r crisp</small></figcaption></figure>
+        <h3>v4 좌 · 우 대칭 <small>L→R · R→L</small></h3>
+        <p class="col-note">좌 반쪽 IoU 좌 0.8240 · 우 0.8197 / 우 반쪽 IoU 좌 0.8030 · 우 0.8119</p>
+        <figure class="card zoom pcard" data-cmp="v4l" data-cap="v4 좌측 기준 대칭 (L→R)" tabindex="0" role="button" aria-label="v4 좌측 기준 대칭 (L→R) — 원본과 겹쳐 비교"><div class="ph"><img src="gongdeok-assets/img/v4-sym-left.png" alt="v4 좌측 기준 대칭 (L→R)" loading="lazy" draggable="false"></div><figcaption class="cap">v4 좌측 기준 대칭 (L→R)<small>IoU 0.8133 · 클릭 → 원본과 겹침 비교</small></figcaption></figure>
+        <figure class="card zoom pcard" data-cmp="v4r" data-cap="v4 우측 기준 대칭 (R→L)" tabindex="0" role="button" aria-label="v4 우측 기준 대칭 (R→L) — 원본과 겹쳐 비교"><div class="ph"><img src="gongdeok-assets/img/v4-sym-right.png" alt="v4 우측 기준 대칭 (R→L)" loading="lazy" draggable="false"></div><figcaption class="cap">v4 우측 기준 대칭 (R→L)<small>IoU 0.8157 · 클릭 → 원본과 겹침 비교</small></figcaption></figure>
       </div>
     </div>
   </div>
@@ -270,17 +284,17 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
           <div class="m">
             <span class="m-k">① 원본 일치도</span>
             <span class="m-v">0.816</span>
-            <p class="m-p">8배 마스크 IoU 전체 — 9종 중 최고<br>(피클 v2 0.809 · 뮤대리 0.810 · 지과장 0.806)</p>
+            <p class="m-p">8배 마스크 IoU 전체 — 7종 중 최고<br>(v3-2 예측 보완 · v4 우측 기준 대칭)</p>
           </div>
           <div class="m">
-            <span class="m-k">② 곡선·직선 매끄러움</span>
+            <span class="m-k">② 좌 · 우 대칭 2종</span>
+            <span class="m-v">0.813 / 0.816</span>
+            <p class="m-p">좌측 기준(L→R) 0.8133 · 우측 기준(R→L) 0.8157<br>(전체 IoU 차 0.0024)</p>
+          </div>
+          <div class="m">
+            <span class="m-k">③ 곡선 · 직선 매끄러움</span>
             <span class="m-v">G1</span>
             <p class="m-p">모든 원은 완전한 원, 꽃잎은 최소 앵커 1개를 72° 회전으로 복제</p>
-          </div>
-          <div class="m">
-            <span class="m-k">③ 모서리·맺음</span>
-            <span class="m-v">필렛</span>
-            <p class="m-p">로브 골 2곳을 필렛으로 잇고, 햇살 15줄기는 둥근 캡</p>
           </div>
           <div class="m">
             <span class="m-k">④ 색감</span>
@@ -308,7 +322,7 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
   </div>
 </section>
 
-<!-- ④ AI 변형 스타일 샘플 -->
+<!-- ⑤ AI 변형 스타일 샘플 -->
 <section class="panel-wrap" id="ai-variants">
   <div class="wrap">
     <div class="panel">
@@ -317,10 +331,9 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
           <h2>AI 변형 스타일 샘플</h2>
           <p class="sub">참고용 AI 재해석 이미지 (실제 납품·인쇄용은 위 정밀 SVG 사용)</p>
         </div>
-        <div class="grid4">
+        <div class="grid3">
           <figure class="card zoom " data-zoom="gongdeok-assets/img/ai-01-embroidery.webp" data-cap="입체 자수 와펜"><div class="ph"><img src="gongdeok-assets/img/ai-01-embroidery.webp" alt="입체 자수 와펜" loading="lazy" draggable="false"></div><figcaption class="cap">입체 자수 와펜</figcaption></figure>
           <figure class="card zoom " data-zoom="gongdeok-assets/img/ai-02-enamel-pin.webp" data-cap="에나멜 핀 배지"><div class="ph"><img src="gongdeok-assets/img/ai-02-enamel-pin.webp" alt="에나멜 핀 배지" loading="lazy" draggable="false"></div><figcaption class="cap">에나멜 핀 배지</figcaption></figure>
-          <figure class="card zoom " data-zoom="gongdeok-assets/img/ai-03-minimal-modern.webp" data-cap="미니멀 모던 엠블럼"><div class="ph"><img src="gongdeok-assets/img/ai-03-minimal-modern.webp" alt="미니멀 모던 엠블럼" loading="lazy" draggable="false"></div><figcaption class="cap">미니멀 모던 엠블럼</figcaption></figure>
           <figure class="card zoom " data-zoom="gongdeok-assets/img/ai-04-vintage-stamp.webp" data-cap="빈티지 스탬프"><div class="ph"><img src="gongdeok-assets/img/ai-04-vintage-stamp.webp" alt="빈티지 스탬프" loading="lazy" draggable="false"></div><figcaption class="cap">빈티지 스탬프</figcaption></figure>
         </div>
       </div>
@@ -328,7 +341,7 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
   </div>
 </section>
 
-<!-- ⑤ 고정 목업 5종 -->
+<!-- ⑥ 고정 목업 5종 -->
 <section class="sec" id="mockups">
   <div class="wrap">
     <div class="sec-head">
@@ -340,12 +353,12 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
       <figure class="card zoom " data-zoom="gongdeok-assets/img/mockup-02-notebook.webp" data-cap="A4 노트 표지"><div class="ph"><img src="gongdeok-assets/img/mockup-02-notebook.webp" alt="A4 노트 표지" loading="lazy" draggable="false"></div><figcaption class="cap">A4 노트 표지<small>v3-2 정밀 벡터</small></figcaption></figure>
       <figure class="card zoom " data-zoom="gongdeok-assets/img/mockup-03-pinbadge.webp" data-cap="원형 핀버튼 배지"><div class="ph"><img src="gongdeok-assets/img/mockup-03-pinbadge.webp" alt="원형 핀버튼 배지" loading="lazy" draggable="false"></div><figcaption class="cap">원형 핀버튼 배지<small>배지 02 · 미니멀 솔리드 링</small></figcaption></figure>
       <figure class="card zoom wide" data-zoom="gongdeok-assets/img/mockup-04-tote.webp" data-cap="에코백"><div class="ph"><img src="gongdeok-assets/img/mockup-04-tote.webp" alt="에코백" loading="lazy" draggable="false"></div><figcaption class="cap">에코백<small>배지 03 · 개교 1944 인장</small></figcaption></figure>
-      <figure class="card zoom wide" data-zoom="gongdeok-assets/img/mockup-05-envelope.webp" data-cap="서류봉투 · 겉봉투"><div class="ph"><img src="gongdeok-assets/img/mockup-05-envelope.webp" alt="서류봉투 · 겉봉투" loading="lazy" draggable="false"></div><figcaption class="cap">서류봉투 · 겉봉투<small>v3-2 정밀 벡터 + 배지 01 스티커</small></figcaption></figure>
+      <figure class="card zoom wide" data-zoom="gongdeok-assets/img/mockup-05-envelope.webp" data-cap="봉투 세트 (대봉투 · A4 3단 가로 편지봉투)"><div class="ph"><img src="gongdeok-assets/img/mockup-05-envelope.webp" alt="봉투 세트 (대봉투 · A4 3단 가로 편지봉투)" loading="lazy" draggable="false"></div><figcaption class="cap">봉투 세트 (대봉투 · A4 3단 가로 편지봉투)<small>스테이셔너리 — 교표 컬러 띠지 · 꽃잎/햇살 패턴 · v3-2 정밀 벡터</small></figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ⑥ 추천 폰트 3종 -->
+<!-- ⑦ 추천 폰트 3종 -->
 <section class="panel-wrap" id="fonts">
   <div class="wrap">
     <div class="panel">
@@ -402,40 +415,129 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
   </figure>
 </div>
 
+<!-- 원본 ↔ 벡터 반반 슬라이더 비교 모달 -->
+<div class="cmpm" id="cmpm" hidden role="dialog" aria-modal="true" aria-labelledby="cmpmTitle">
+  <button class="cmpm-close" id="cmpmClose" type="button" aria-label="닫기">×</button>
+  <div class="cmpm-head">
+    <h3 class="cmpm-title" id="cmpmTitle">원본 ↔ 벡터</h3>
+    <p class="cmpm-desc" id="cmpmDesc"></p>
+  </div>
+  <div class="cmpm-stage cmp" id="mcmp" role="group" aria-label="원본과 선택한 벡터 비교 슬라이더">
+    <img class="cmp-img" src="gongdeok-assets/img/orig-aligned.webp" alt="원본 교표 (177×138px, 중심·스케일 정렬)" draggable="false">
+    <div class="cmp-top" id="mcmpTop"><img class="cmp-img" id="mcmpImg" src="" alt="" draggable="false"></div>
+    <span class="cmp-chip l">원본</span>
+    <span class="cmp-chip r" id="mcmpChip">벡터</span>
+    <div class="cmp-bar" id="mcmpBar" role="slider" tabindex="0" aria-label="비교 위치" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">
+      <span class="cmp-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-4 5 4 5"/><path d="m15 7 4 5-4 5"/></svg></span>
+    </div>
+  </div>
+  <p class="cmpm-iou" id="cmpmIou"></p>
+  <p class="cmpm-hint">가운데 선을 좌우로 끌거나 ← → 키로 옮겨 원본과 1:1로 겹쳐 보세요 · Esc 닫기</p>
+</div>
+
 <script>
 (function () {
-  var cmp = document.getElementById('cmp');
-  var bar = document.getElementById('cmpBar');
-  var dragging = false;
-  function setPos(clientX) {
-    var r = cmp.getBoundingClientRect();
-    var p = (clientX - r.left) / r.width * 100;
-    p = Math.max(4, Math.min(96, p));
-    cmp.style.setProperty('--pos', p + '%');
-    bar.setAttribute('aria-valuenow', String(Math.round(p)));
+  var VK = {"v31": {"name": "v3-1 원형 충실", "src": "gongdeok-assets/img/v3-1_faithful.png", "iou": "8배 마스크 IoU 0.8154 · 초록 0.8315 · 주황 0.7601 · 파랑 0.7915"}, "v32": {"name": "v3-2 예측 보완", "src": "gongdeok-assets/img/v3-2_predicted.png", "iou": "8배 마스크 IoU 0.8157 · 초록 0.8319 · 주황 0.7601 · 파랑 0.7915"}, "v33": {"name": "v3-3 선명화", "src": "gongdeok-assets/img/v3-3_sharp.png", "iou": "8배 마스크 IoU 0.8102 · 초록 0.8290 · 주황 0.7600 · 파랑 0.7589"}, "v4l": {"name": "v4 좌측 기준 대칭 (L→R)", "src": "gongdeok-assets/img/v4-sym-left.png", "iou": "8배 마스크 IoU 0.8133 · 초록 0.8288 · 주황 0.7601 · 파랑 0.7915"}, "v4r": {"name": "v4 우측 기준 대칭 (R→L)", "src": "gongdeok-assets/img/v4-sym-right.png", "iou": "8배 마스크 IoU 0.8157 · 초록 0.8318 · 주황 0.7601 · 파랑 0.7915"}, "gp": {"name": "지과장 v2 예측", "src": "gongdeok-assets/img/ai-gemini-2-predicted.webp", "iou": "8배 마스크 IoU 0.8004 · 초록 0.8197 · 주황 0.7588 · 파랑 0.7271"}, "gs": {"name": "지과장 v2 선명", "src": "gongdeok-assets/img/ai-gemini-3-sharp.webp", "iou": "8배 마스크 IoU 0.8032 · 초록 0.8240 · 주황 0.7587 · 파랑 0.7286"}};
+
+  function bindSlider(root, bar) {
+    var dragging = false;
+    function setPos(p) {
+      p = Math.max(4, Math.min(96, p));
+      root.style.setProperty('--pos', p + '%');
+      if (bar) bar.setAttribute('aria-valuenow', String(Math.round(p)));
+    }
+    function fromX(clientX) {
+      var r = root.getBoundingClientRect();
+      setPos((clientX - r.left) / r.width * 100);
+    }
+    root.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      try { root.setPointerCapture(e.pointerId); } catch (err) {}
+      fromX(e.clientX);
+    });
+    root.addEventListener('pointermove', function (e) { if (dragging) fromX(e.clientX); });
+    ['pointerup', 'pointercancel'].forEach(function (t) {
+      root.addEventListener(t, function () { dragging = false; });
+    });
+    if (bar) bar.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var cur = parseFloat(getComputedStyle(root).getPropertyValue('--pos')) || 50;
+      setPos(cur + (e.key === 'ArrowRight' ? 4 : -4));
+    });
+    return { setPos: setPos };
   }
-  cmp.addEventListener('pointerdown', function (e) {
-    dragging = true;
-    try { cmp.setPointerCapture(e.pointerId); } catch (err) {}
-    setPos(e.clientX);
+
+  /* ---------- 상단 메인 슬라이더 + 5버튼 ---------- */
+  var cmp = document.getElementById('cmp');
+  var cmpBar = document.getElementById('cmpBar');
+  var mainSlider = bindSlider(cmp, cmpBar);
+  var varImg = document.getElementById('cmpVarImg');
+  var varChip = document.getElementById('cmpVarChip');
+  var note = document.getElementById('cmpNote');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#vbtns .vbtn'));
+  function selectVariant(key) {
+    var v = VK[key];
+    if (!v) return;
+    varImg.src = v.src; varImg.alt = v.name;
+    varChip.textContent = v.name;
+    note.textContent = '원본 177×138px을 같은 중심·스케일로 정렬 · ' + v.iou;
+    btns.forEach(function (b) { var on = b.getAttribute('data-v') === key; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    mainSlider.setPos(50);
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { selectVariant(b.getAttribute('data-v')); }); });
+
+  /* ---------- 겹침 비교 모달 ---------- */
+  var cmpm = document.getElementById('cmpm');
+  var mcmp = document.getElementById('mcmp');
+  var mcmpBar = document.getElementById('mcmpBar');
+  var mSlider = bindSlider(mcmp, mcmpBar);
+  var mImg = document.getElementById('mcmpImg');
+  var mChip = document.getElementById('mcmpChip');
+  var mTitle = document.getElementById('cmpmTitle');
+  var mDesc = document.getElementById('cmpmDesc');
+  var mIou = document.getElementById('cmpmIou');
+  var lastFocus = null;
+  function openCmp(key) {
+    var v = VK[key];
+    if (!v) return;
+    mImg.src = v.src; mImg.alt = v.name;
+    mChip.textContent = v.name;
+    mTitle.textContent = '원본 ↔ ' + v.name;
+    mDesc.textContent = DESCS[key] || '';
+    mIou.textContent = '동일 기준 ' + v.iou;
+    mSlider.setPos(50);
+    cmpm.hidden = false;
+    document.body.classList.add('lb-open');
+    document.getElementById('cmpmClose').focus();
+  }
+  var DESCS = {"v31": "원본 실측 로브 곡률 그대로 · 골 필렛 좁게", "v32": "둥근 3로브 골을 부드러운 필렛으로 · 대표 버전", "v33": "로브 골 또렷 · 색·획·햇살 폭 보강", "v4l": "원본 왼쪽 반쪽 실측값을 수직 중심축으로 오른쪽에 미러 복제", "v4r": "원본 오른쪽 반쪽 실측값을 수직 중심축으로 왼쪽에 미러 복제", "gp": "지과장(Gemini) v2 예측 버전", "gs": "지과장(Gemini) v2 선명 버전"};
+  function closeCmp() {
+    cmpm.hidden = true;
+    mImg.removeAttribute('src');
+    document.body.classList.remove('lb-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.pcard'), function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      lastFocus = el;
+      openCmp(el.getAttribute('data-cmp'));
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
   });
-  cmp.addEventListener('pointermove', function (e) { if (dragging) setPos(e.clientX); });
-  ['pointerup', 'pointercancel'].forEach(function (t) {
-    cmp.addEventListener(t, function () { dragging = false; });
-  });
-  bar.addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    var cur = parseFloat(getComputedStyle(cmp).getPropertyValue('--pos')) || 50;
-    var p = Math.max(4, Math.min(96, cur + (e.key === 'ArrowRight' ? 4 : -4)));
-    cmp.style.setProperty('--pos', p + '%');
-    bar.setAttribute('aria-valuenow', String(Math.round(p)));
+  document.getElementById('cmpmClose').addEventListener('click', closeCmp);
+  cmpm.addEventListener('click', function (e) {
+    if (e.target === cmpm) closeCmp();
   });
 
+  /* ---------- 일반 이미지 라이트박스 ---------- */
   var lb = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
   var lbCap = document.getElementById('lbCap');
-  var lastFocus = null;
+  var lbFocus = null;
   function openLb(src, cap, alt) {
     lbImg.src = src; lbImg.alt = alt || ''; lbCap.textContent = cap || '';
     lb.hidden = false; document.body.classList.add('lb-open');
@@ -443,13 +545,13 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
   }
   function closeLb() {
     lb.hidden = true; lbImg.removeAttribute('src');
-    document.body.classList.remove('lb-open');
-    if (lastFocus) lastFocus.focus();
+    if (cmpm.hidden) document.body.classList.remove('lb-open');
+    if (lbFocus) lbFocus.focus();
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-zoom]'), function (el) {
     el.addEventListener('click', function (e) {
       e.preventDefault();
-      lastFocus = el;
+      lbFocus = el;
       var img = el.querySelector('img');
       openLb(el.getAttribute('data-zoom') || (img ? img.currentSrc || img.src : ''), el.getAttribute('data-cap') || '', img ? img.alt : '');
     });
@@ -459,7 +561,9 @@ h2{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.035e
     if (e.target === lb || e.target.classList.contains('lb-figure')) closeLb();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !lb.hidden) closeLb();
+    if (e.key !== 'Escape') return;
+    if (!cmpm.hidden) { closeCmp(); return; }
+    if (!lb.hidden) closeLb();
   });
 })();
 </script>

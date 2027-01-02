@@ -92,12 +92,13 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
   display:grid;place-items:center;flex:0 0 auto;
 }
 .brand-mark svg{width:20px;height:20px;stroke:var(--solid-ink);stroke-width:2.1}
-.brand-text{min-width:0}
+.brand-text{min-width:0;display:flex;align-items:baseline;gap:9px}
 .brand h1{
   font-size:19px;line-height:1.25;font-weight:800;letter-spacing:-.025em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.brand-sub{font-size:13px;line-height:1.3;color:var(--ink-3);font-weight:600;white-space:nowrap}
+/* v88 — 타이틀 옆 작은 한 줄 (사이트 N곳 · 01.02) */
+.brand-sub{flex:none;font-size:12.5px;line-height:1.3;color:var(--ink-3);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.005em}
 
 .icon-btn{
   width:46px;height:46px;flex:0 0 auto;border-radius:13px;
@@ -341,6 +342,9 @@ html[data-theme="dark"] .tone-amber{--ico-bg:#3A2B16;--ico-fg:#E6BC7E}
 
 .row-main{position:relative;z-index:2;min-width:0;pointer-events:none;display:flex;flex-direction:column;gap:3px}
 .row-head{display:flex;align-items:center;gap:7px;min-width:0}
+/* v88 — 타이틀 옆 작은 갱신 날짜 (#54460) */
+.row-date{flex:none;font-size:11.5px;line-height:1.3;font-weight:600;color:var(--ink-3);letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row-date[hidden]{display:none}
 .row-name{
   min-width:0;font-size:16.5px;font-weight:750;line-height:1.34;letter-spacing:-.022em;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .14s ease;
@@ -361,7 +365,7 @@ html[data-theme="dark"] .tone-amber{--ico-bg:#3A2B16;--ico-fg:#E6BC7E}
 
 .row-subline{display:flex;align-items:baseline;gap:12px;min-width:0}
 .row-desc{
-  flex:1;min-width:0;font-size:13.5px;line-height:1.42;font-weight:500;letter-spacing:-.005em;
+  flex:1;min-width:0;font-size:12px;line-height:1.45;font-weight:400;letter-spacing:0;
   color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .row-when{
@@ -914,7 +918,8 @@ dialog[open]{display:flex;flex-direction:column}
   .row-ico{width:34px;height:34px}
   .row-ico svg{width:17px;height:17px}
   .row-name{font-size:15.5px;letter-spacing:-.02em}
-  .row-desc{font-size:12.5px}
+  .row-desc{font-size:11.5px}
+  .row-date{font-size:11px}
   .row-when{font-size:11px}
   .row-count{height:19px;padding:0 7px;font-size:10.5px}
   .pin{height:19px;padding:0 6px;font-size:10px}
@@ -969,7 +974,7 @@ dialog[open]{display:flex;flex-direction:column}
   .s-name{font-size:14.5px}
   dialog{width:calc(100vw - 20px);max-height:calc(100vh - 40px)}
   .dlg-body{padding:18px}
-  .brand-sub{display:none}
+  .brand-sub{display:inline;font-size:11px}
   .m-row{padding:12px 14px;flex-wrap:wrap;gap:6px}
   .m-main{flex:1 1 100%}
   .m-name{font-size:17px;flex-wrap:wrap}

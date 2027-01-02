@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>흐릿한 교표 한 장을 다시 그렸어요 — 서울공덕초등학교 교표 초안</title>
+<meta name="description" content="177×138픽셀 캡처 한 장이던 서울공덕초등학교 교표를 수학적 기하로 다시 그린 기록.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235DA682'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23FB9956'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{ --bg:#FFFFFF; --panel:#F5F5F7; --ink:#1D1D1F; --ink2:#6E6E73; --ink3:#86868B; --line:#E5E5E7; --line2:#D2D2D7; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  font-size:18px; line-height:1.72; letter-spacing:-.012em; word-break:keep-all;
+}
+img{max-width:100%}
+a{color:inherit}
+button{font:inherit}
+.draftbar{background:var(--panel);border-bottom:1px solid var(--line);text-align:center;padding:10px 16px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.draftbar b{color:var(--ink)}
+.article{max-width:780px;margin:0 auto;padding:48px 24px 80px}
+.eyebrow{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--ink3)}
+h1{margin:0;font-size:44px;line-height:1.22;font-weight:800;letter-spacing:-.04em}
+.lede{margin:16px 0 0;font-size:20px;line-height:1.6;color:var(--ink2);font-weight:500}
+.meta{margin:18px 0 0;padding-bottom:26px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:600;color:var(--ink3)}
+figure{margin:34px 0}
+figure img{display:block;width:100%;height:auto;object-fit:contain;border-radius:18px}
+figcaption{margin-top:10px;font-size:14px;line-height:1.55;color:var(--ink3);font-weight:500;text-align:center}
+.hero-fig{margin:30px 0 8px}
+h2{margin:52px 0 14px;font-size:27px;line-height:1.3;font-weight:800;letter-spacing:-.035em}
+p{margin:0 0 16px;font-size:18px;line-height:1.78;color:var(--ink)}
+p b{font-weight:750}
+.note{margin:0 0 16px;font-size:15.5px;line-height:1.65;color:var(--ink2);font-weight:500}
+/* 비교 슬라이더 */
+.slider-card{margin:22px 0 8px;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.cmp{position:relative;width:100%;aspect-ratio:1/1;background:#FFFFFF;border-radius:16px;overflow:hidden;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.cmp-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.cmp-top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
+.cmp-bar{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;margin-left:-1px;background:var(--ink);opacity:.75;outline:none}
+.cmp-bar:focus-visible{opacity:1;box-shadow:0 0 0 3px rgba(29,29,31,.18)}
+.cmp-knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 12px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.04);display:grid;place-items:center;color:var(--ink)}
+.cmp-knob svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cmp-chip{position:absolute;top:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.1);font-size:13px;font-weight:750;color:var(--ink)}
+.cmp-chip.l{left:12px}
+.cmp-chip.r{right:12px}
+.cmp-hint{margin:10px 2px 2px;font-size:13.5px;font-weight:500;color:var(--ink3);text-align:center}
+.typebtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 2px}
+.tbtn{height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line2);background:#FFFFFF;font-size:14.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.tbtn:hover{border-color:var(--ink);color:var(--ink)}
+.tbtn.on{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+/* 3가지 타입 */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 8px}
+.tcard{margin:0;padding:10px;border:1px solid var(--line);border-radius:20px;background:#FFFFFF}
+.tcard .ph{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:6px;background:#FFFFFF;border-radius:14px}
+.tcard .ph img{width:100%;height:100%;object-fit:contain}
+.tcard figcaption{margin:9px 2px 2px;font-size:14.5px;font-weight:750;color:var(--ink);text-align:center}
+.tcard small{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--ink3)}
+/* 폰트 */
+.fontspec{margin:18px 0;padding:18px 20px;border-radius:18px;background:var(--panel);font-size:16px;line-height:1.75;font-weight:500;color:var(--ink)}
+.fontspec b{font-weight:800}
+.fontlinks{list-style:none;margin:16px 0 6px;padding:0;display:flex;flex-direction:column;gap:8px}
+.fontlinks li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fontlinks .rank{display:inline-block;min-width:58px;text-align:center;padding:3px 9px;border-radius:999px;background:var(--panel);color:var(--ink2);font-size:12.5px;font-weight:750}
+.fontlinks .rank.on{background:var(--ink);color:#fff}
+.fontlinks a{display:inline-flex;align-items:center;gap:6px;font-size:15.5px;font-weight:750;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:1px}
+.fontlinks a:hover{border-bottom-color:var(--ink)}
+.end{margin-top:52px;padding-top:26px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3);font-weight:500}
+@media (max-width:720px){
+  body{font-size:17px}
+  .article{padding:32px 18px 64px}
+  h1{font-size:32px}
+  .lede{font-size:18px}
+  h2{font-size:23px;margin-top:42px}
+  p{font-size:17px}
+  .types{grid-template-columns:minmax(0,1fr);gap:12px}
+  .tcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+  .tcard figcaption{text-align:left;margin:0}
+  .tcard small{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="draftbar"><b>발행 전 초안 미리보기</b> · 확인 후 ‘반영해’ 하면 뉴랑 작업실에 올라갑니다</div>
+
+<article class="article">
+  <p class="eyebrow">교표 다시 그리기 · 서울공덕초등학교</p>
+  <h1>흐릿한 교표 한 장을 다시 그렸어요</h1>
+  <p class="lede">177×138픽셀 캡처가 전부이던 서울공덕초등학교 교표를, 수학적 기하로 다시 세운 기록이에요.</p>
+  <p class="meta">2027년 1월 2일 · 정리 기록</p>
+
+  <figure class="hero-fig">
+    <img src="gongdeok-assets/img/gongdeok-thumb-grid.png" alt="서울공덕초등학교 교표 기하학 그리드 대표 이미지" draggable="false">
+    <figcaption>동심원 보조선과 72° 방사 대칭 축 위에 올려 본 최종 교표</figcaption>
+  </figure>
+
+  <h2>교표는 오래 쓰는 그림인데, 원본은 작은 캡처 한 장이었어요</h2>
+  <p>학교 교표는 문패처럼 오래 쓰는 그림이에요. 그런데 막상 찾아보면 작은 이미지 한 장이 전부인 경우가 많아요. 서울공덕초등학교 교표도 177×138픽셀짜리 캡처가 원본이었어요.</p>
+  <p>이걸 크게 늘리면 꽃잎 경계가 뭉개지고 원이 울퉁불퉁해져요. 인쇄하거나 현수막에 얹기에는 아쉬운 상태였죠.</p>
+
+  <h2>서울공덕초등학교라는 곳</h2>
+  <p>서울공덕초등학교는 서울 마포구 만리재옛길 13에 있어요. 1944년 4월 11일 경성공덕공립학교로 문을 열었어요. 공립 초등학교이고, 교목은 주목, 교화는 장미예요. 이름은 뒤에 지금의 서울공덕초등학교로 바뀌었죠.</p>
+  <p>교표는 다섯 장의 둥근 초록 꽃잎이 주황 원을 감싸고 있어요. 원 안에는 흰 햇살과 파란 ‘공덕’ 두 글자가 세로로 놓여 있죠. 교표에는 ‘태양과 같이 밝은 희망을 갖고 나라 사랑의 마음으로 행복한 꿈을 키워가는 공덕 어린이’라는 뜻이 담겨 있다고 해요.</p>
+
+  <h2>원본과 최종 벡터를 나란히</h2>
+  <p>작업은 픽셀을 따라 그리는 방식이 아니라, 재료를 다시 재는 쪽으로 갔어요. 꽃잎 하나를 원 세 개가 겹친 모양으로 보고, 겹치는 모서리를 둥글게 이었죠. 원은 전부 진짜 원으로 만들고, 꽃잎 한 장을 72도씩 다섯 번 돌려 붙였어요.</p>
+  <p>이렇게 만든 벡터는 세 가지로 나눴어요. <b>원형 충실</b>은 원본에서 잰 곡률을 그대로 따른 판이에요. <b>예측 보완</b>은 뭉개진 골을 부드럽게 정리한 대표 버전이고요. <b>선명화</b>는 작은 배지에서도 또렷하게 보이도록 선과 색을 조금 더 밀어 준 판이에요.</p>
+
+  <div class="slider-card">
+    <div class="cmp" id="cmp" role="group" aria-label="원본과 최종 벡터 비교 슬라이더">
+      <img class="cmp-img" src="gongdeok-assets/img/orig-aligned.webp" alt="원본 교표" draggable="false">
+      <div class="cmp-top" id="cmpTop"><img class="cmp-img" id="cmpVarImg" src="gongdeok-assets/img/v3-2_predicted.png" alt="예측 보완" draggable="false"></div>
+      <span class="cmp-chip l">원본</span>
+      <span class="cmp-chip r" id="cmpChip">예측 보완</span>
+      <div class="cmp-bar" id="cmpBar" role="slider" tabindex="0" aria-label="비교 위치" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">
+        <span class="cmp-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-4 5 4 5"/><path d="m15 7 4 5-4 5"/></svg></span>
+      </div>
+    </div>
+    <div class="typebtns" id="typebtns" role="tablist" aria-label="벡터 타입 선택">
+      <button class="tbtn" type="button" data-v="v31">원형 충실</button>
+      <button class="tbtn on" type="button" data-v="v32">예측 보완</button>
+      <button class="tbtn" type="button" data-v="v33">선명화</button>
+    </div>
+    <p class="cmp-hint">가운데 선을 좌우로 끌면 원본과 벡터가 1:1로 겹쳐 보여요</p>
+  </div>
+
+  <div class="types">
+    <figure class="tcard">
+      <div class="ph"><img src="gongdeok-assets/img/v3-1_faithful.png" alt="원형 충실" loading="lazy" draggable="false"></div>
+      <figcaption>원형 충실<small>원본에서 잰 곡률 그대로</small></figcaption>
+    </figure>
+    <figure class="tcard">
+      <div class="ph"><img src="gongdeok-assets/img/v3-2_predicted.png" alt="예측 보완" loading="lazy" draggable="false"></div>
+      <figcaption>예측 보완<small>뭉개진 골을 부드럽게 · 대표</small></figcaption>
+    </figure>
+    <figure class="tcard">
+      <div class="ph"><img src="gongdeok-assets/img/v3-3_sharp.png" alt="선명화" loading="lazy" draggable="false"></div>
+      <figcaption>선명화<small>작은 크기에서도 또렷하게</small></figcaption>
+    </figure>
+  </div>
+  <p class="note">세 판은 뼈대가 같고 곡률과 굵기만 조금씩 달라요. 작은 핀버튼에는 선명화가, 인쇄용 원본에는 예측 보완이 잘 맞아요.</p>
+
+  <h2>라인은 얼마나 달라졌을까</h2>
+  <p>눈으로만 보면 비슷해 보여요. 그래서 원본 위에 최종 벡터의 선을 그대로 얹어 봤어요. 분홍 선은 꽃잎 다섯 장의 외곽이고, 파란 선은 원 링과 중심축이에요.</p>
+  <figure>
+    <img src="gongdeok-assets/img/gongdeok-overlay-lines.png" alt="원본 위에 최종 벡터 외곽선과 원 링, 중심축을 겹친 비교 도판" loading="lazy" draggable="false">
+    <figcaption>왼쪽은 원본, 오른쪽은 원본 위에 최종 벡터의 선을 겹친 모습</figcaption>
+  </figure>
+  <p>뭉개진 가장자리와 벡터 선이 거의 겹쳐요. 다만 흐릿해서 흐느적거리던 골은 둥근 곡선으로 바뀌었고, 기울어 있던 원은 정원이 됐죠. 색도 원본에서 뽑은 초록 <b>#5DA682</b>, 주황 <b>#FB9956</b>, 파랑 <b>#1562AE</b>를 그대로 썼어요.</p>
+
+  <h2>글씨는 어떤 폰트가 가까울까</h2>
+  <p>글자는 형태를 따라 그리지 않고 폰트로 다시 넣었어요. 그래야 나중에 크기를 바꾸거나 변형할 때 편해요. 원본의 ‘공덕’과 가장 닮은 폰트를 찾으려고 후보 여러 개를 같은 조건으로 겹쳐 봤어요.</p>
+
+  <div class="fontspec">
+    실제 적용 폰트 · <b>Gothic A1 Black</b><br>
+    크기 163.2 · 가로 장평 <b>×1.383</b> · <b>0° 정방향</b> 세로 쌓기(위 ‘공’ / 아래 ‘덕’)
+  </div>
+
+  <figure>
+    <img src="gongdeok-assets/img/gongdeok-font-overlay-3.png" alt="원본 공덕 글자 위에 Gothic A1, 도현체, Noto Sans KR을 겹친 비교 도판" loading="lazy" draggable="false">
+    <figcaption>분홍 글자가 각 폰트 — 원본 파랑 글자와 겹쳐 보면 획 두께와 받침 차이가 드러나요</figcaption>
+  </figure>
+
+  <p>최종 적용은 Gothic A1 Black이에요. 원본 픽셀과 가장 많이 겹쳤고, 상업용으로 써도 되는 OFL 라이선스이기도 해요. 다음 후보로 도현체와 Noto Sans KR Black을 같이 놓고 비교했어요.</p>
+  <p>같은 크기와 장평으로 겹쳐 보면 결이 달라요. Gothic A1은 획 끝이 단단하고 받침이 차분해요. 도현체는 모서리가 둥글고, Noto Sans KR은 획이 조금 더 도톰하죠.</p>
+
+  <ul class="fontlinks">
+    <li><span class="rank on">1순위 · 적용</span><a href="https://noonnu.cc/font_page/891" target="_blank" rel="noopener">Gothic A1 — 눈누에서 보기 →</a></li>
+    <li><span class="rank">2순위</span><a href="https://noonnu.cc/font_page/55" target="_blank" rel="noopener">도현체 — 눈누에서 보기 →</a></li>
+    <li><span class="rank">3순위</span><a href="https://noonnu.cc/font_page/2015" target="_blank" rel="noopener">Noto Sans KR — 눈누에서 보기 →</a></li>
+  </ul>
+
+  <h2>다음 이야기</h2>
+  <p>교표 하나를 제대로 정리하는 데 하루가 걸렸어요. 대신 다음 학교는 같은 틀로 훨씬 빨리 할 수 있어요. 앞으로 다른 학교 교표도 한 곳씩 깔끔하게 벡터로 정리해 이어 갈 예정이에요.</p>
+
+  <p class="end">비공식 디자인 연구·복원 기록 · 원본 177×138px 캡처 기반 · 2027-01-02</p>
+</article>
+
+<script>
+(function () {
+  var TYPES = {
+    v31: { src: 'gongdeok-assets/img/v3-1_faithful.png', name: '원형 충실' },
+    v32: { src: 'gongdeok-assets/img/v3-2_predicted.png', name: '예측 보완' },
+    v33: { src: 'gongdeok-assets/img/v3-3_sharp.png', name: '선명화' }
+  };
+  var cmp = document.getElementById('cmp');
+  var bar = document.getElementById('cmpBar');
+  var img = document.getElementById('cmpVarImg');
+  var chip = document.getElementById('cmpChip');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#typebtns .tbtn'));
+  var dragging = false;
+  function setPos(p) {
+    p = Math.max(4, Math.min(96, p));
+    cmp.style.setProperty('--pos', p + '%');
+    bar.setAttribute('aria-valuenow', String(Math.round(p)));
+  }
+  function fromX(clientX) {
+    var r = cmp.getBoundingClientRect();
+    setPos((clientX - r.left) / r.width * 100);
+  }
+  cmp.addEventListener('pointerdown', function (e) { dragging = true; try { cmp.setPointerCapture(e.pointerId); } catch (err) {} fromX(e.clientX); });
+  cmp.addEventListener('pointermove', function (e) { if (dragging) fromX(e.clientX); });
+  ['pointerup', 'pointercancel'].forEach(function (t) { cmp.addEventListener(t, function () { dragging = false; }); });
+  bar.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    var cur = parseFloat(getComputedStyle(cmp).getPropertyValue('--pos')) || 50;
+    setPos(cur + (e.key === 'ArrowRight' ? 4 : -4));
+  });
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = TYPES[b.getAttribute('data-v')];
+      img.src = t.src; img.alt = t.name; chip.textContent = t.name;
+      btns.forEach(function (o) { o.classList.toggle('on', o === b); });
+      setPos(50);
+    });
+  });
+})();
+</script>
+</body>
+</html>

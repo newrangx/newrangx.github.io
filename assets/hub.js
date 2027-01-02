@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v87 (01-02: 상위 폴더 음영 ↔ 하위 항목 흰색 대비 · 공덕초 교표 v3 링크 갱신) */
+/* 메인 허브 · hub.js · v88 (01-02: 서브 메시지 경량화 · 갱신 날짜 타이틀 옆 · 상단 헤더 단순화 · 공덕초 v4/포스팅 초안 링크) */
 (() => {
   'use strict';
 
@@ -262,7 +262,127 @@
     /* SNS 캐러셀 · 릴스 — 글반장 SNS 인기글 큐레이터를 허브에서 삭제해 설명에서 뺀다 (2027-01-01) */
     { url: 'https://newrangx.github.io/gb-sns-preview/',
       from: 'POP 글씨 기원 캐러셀 8장(3인) · 글반장 SNS 카드뉴스(A·B안·3인) · 글반장 SNS 인기글 큐레이터',
-      to: 'POP 글씨 기원 캐러셀 8장(3인) · 글반장 SNS 카드뉴스(A·B안·3인)' }
+      to: 'POP 글씨 기원 캐러셀 8장(3인) · 글반장 SNS 카드뉴스(A·B안·3인)' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/ops-dashboard/',
+      from: 'v7.4 · 총액·부가세10%·3.3% 분리 · 구글 시트 동기화 · 100일 실행',
+      to: '총액·부가세·3.3% 분리 · 구글 시트 동기화' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/newrang-market-insight/',
+      from: '제미나이·뮤즈 시장 인사이트 · 4일치·리포트 6건 · 12월 말 세무 체크리스트 바로가기',
+      to: '시장 인사이트 리포트 · 세무 체크리스트' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/hanwha-interview.html',
+      from: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 제출 이력서 예상질문 26 · 방산 제안서 실무 가이드',
+      to: '예상 Q&A 40 · 이력서 예상질문 26' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/morning-briefing-dashboard/',
+      from: '매일 아침 브리핑 · 날씨·3개 캘린더·할 일·중요 메일 · 피클·지과장 3안 비교',
+      to: '날씨·캘린더·할 일·메일을 아침에 한눈에' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/bookmark-dashboard/',
+      from: '고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집',
+      to: '인스타·스레드·X 저장 글 207건' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newr.kr/',
+      from: '뉴랑 디자인 · 뉴랑 디자인 홈페이지 · 글반장 소개 홈페이지',
+      to: '뉴랑 디자인 · 글반장 소개' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/banjang/routine/',
+      from: '매일 3블록 체크·3줄 기록·실행률 회고',
+      to: '매일 3블록 체크 · 3줄 기록' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/projects/drive-hub/',
+      from: '드라이브 폴더 11곳의 용량과 백업 상태',
+      to: '드라이브 폴더 11곳 용량·백업 상태' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/gb-sns-preview/',
+      from: 'POP 글씨 기원 캐러셀 8장(3인) · 글반장 SNS 카드뉴스(A·B안·3인)',
+      to: 'POP 글씨 캐러셀 · 글반장 카드뉴스' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/photoshop-lab/',
+      from: '실습 랩 v2(초급·중급·실무 시크릿 팁 · Before/After·블렌딩·마스크·패스파인더·ColorDrop) · 수학 놀이터 체험판 · 전화영어',
+      to: '포토샵·일러스트·프로크리에이트 실습 랩' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/prompt-reverse-studio/',
+      from: '레퍼런스·새 주제 스타일 프롬프트 · 피클·제미나이·챗GPT·뮤즈 · 인라인 컬러칩 · 공유',
+      to: '레퍼런스 스타일 프롬프트 · 컬러칩' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/mini-cert-studio/',
+      from: '54×78mm 미니 상장 시안 · 기본 직인 고정 · 실물 pt 기준 · 고해상도 PNG 저장',
+      to: '54×78mm 상장 시안 · PNG 저장' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/badge-insight-web/',
+      from: '미니 상장·어워드 10건 + 도장 5건 · 출처 원본 페이지 직결 · 54×78mm 규격 요약',
+      to: '상장·어워드 10건 · 도장 5건' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/blog-preview/topics5-20261231/',
+      from: '공덕초 교표 v3(SVG 3종·배지 3종+AI 변형·목업 5종) · 롱블랙 문체 비교 12편·기존 22편 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건',
+      to: '공덕초 교표 v4 · 문체 비교 12편 · 마켓 가이드' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/blog-review/',
+      from: '발행 글 검수·문단 리라이팅 · 네이버/뉴랑 작업실 별도 체크 + API/정적 폴백',
+      to: '발행 글 검수 · 문단 리라이팅' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/style-checker/',
+      from: '원문 | 롱블랙 수정본 2열 · 바로 편집·복사 · 상세 분석 접힘',
+      to: '원문 | 롱블랙 수정본 2열 비교' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/writing-coach/',
+      from: '오토 모드 기본 · 10종 프레임워크 · 무료 규칙 체크 + Gemini 재작성',
+      to: '오토 모드 · 10종 프레임워크 재작성' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/ad-dashboard/',
+      from: '네이버 검색광고 API 실연동 (비즈머니 10,000원 · ELIGIBLE 노출가능 · 키워드·제외어·7/30일 통계 · 매일 08:35 자동 갱신) · 카드 간격 정리',
+      to: '네이버 검색광고 API 연동 · 매일 08:35 갱신' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/circle-badge-lab/',
+      from: '원형 배지 6주제 78종 · 정원(1:1·960px) · 상단 접기(기본 숨김)·시안 갤러리 바로 노출 · PSD/SVG/PNG · 핀터레스트 3보드 스타일 축 · AI 개선 요청서',
+      to: '원형 배지 78종 · PSD·SVG·PNG' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/link-bio/',
+      from: '뉴랑마켓·글반장·뉴랑 디자인·문의 링크 모음 · 3안 비교 · ?edit=1 편집 · 클릭 집계',
+      to: '뉴랑마켓·글반장·뉴랑 디자인 링크 모음' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/pop-studio/',
+      from: 'POP 글씨 메이커 · v4 · 건너뛰기(방향 안 맞음)+사유 16칩 · 좋아요/건너뛰기 필터 탭 · AI 개선 요청서(DO/AVOID) · 제작 프롬프트 DO/AVOID 반영',
+      to: 'POP 글씨 생성 · 좋아요·건너뛰기 학습' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/korea-tour-badges/',
+      from: '40종 정원·투명 배경 · 사유 12개 누적순 · 핀터레스트 3보드 + 그림 작가 스터디 화풍 축 6종(찜하기 4인·관심 없음 16건) · 프롬프트 5종·AI 개선 요청서 5탭/JSON',
+      to: '40종 · 사유 칩 누적순 · 프롬프트' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/badge-72-review/',
+      from: '72편 · 오타 5건 · bgts 79장 교체 · 완료 숨김',
+      to: '72편 · 오타·이미지 교체 보드' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/school-emblems/',
+      from: '서울·경기 75곳 · 흰색 배경 · 핵심 정보·홍보 포인트 강조 · 전교생 2026 배지 · 폐교 위험 19곳 제외',
+      to: '서울·경기 75곳 교표 정리' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/banjang-bg-lab/',
+      from: 'v11 · 332장 (r2~r9 +140 · 뮤대리 r2 4 · 목록 48장 신규) · 제미나이 290·뮤즈 20·피클 22 · ✦ 워터마크 인페인팅 제거 · 사유 20개 누적순 · 제작 AI·날짜 큰 배지',
+      to: 'v11 · 332장 · 사유 20개 누적순' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/illustrators-gallery/',
+      from: '165인 · 441장 (전원 확보) · 4분류·랜덤·기사형 프로필',
+      to: '165인 · 441장 · 4분류' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/mountain-goods/',
+      from: '디자인 3안 2개 나란히 비교 · 형태 3종(44/58/정사각/직사각, 75mm 중단) · 시장 레퍼런스 25종 비교 · 파일럿 10산 · 100대 명산 체크리스트',
+      to: '명산 배지·마그넷 시안 · 체크리스트' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/vintage-calendar-board/',
+      from: '35건 · 추가 이미지 67장 · 쇼핑몰 22건 · 무채색·3분류 개편',
+      to: '35건 · 쇼핑몰 22건 · 무드보드' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/completion-certs/',
+      from: '핀터레스트형 이미지 우선 보드 · 37건 전부 실사 37/37 · 공식/보도/실물 출처 표기 · 상단 접기',
+      to: '이미지 우선 보드 · 37건 실사' },
+    /* v88 — 서브 메시지 경량화(#54452) */
+    { url: 'https://newrangx.github.io/banjang-b-preview/',
+      from: '글반장 오늘의 운세 B안 전·후 비교 · 변경 강조 토글 (라이브 반영 완료)',
+      to: '오늘의 운세 B안 전·후 비교' }
   ];
 
   const DEFAULT_SITES = [
@@ -270,210 +390,210 @@
       id: 'ops',
       name: '매출 현황',
       url: 'https://newrangx.github.io/ops-dashboard/',
-      desc: 'v7.4 · 총액·부가세10%·3.3% 분리 · 구글 시트 동기화 · 100일 실행',
+      desc: '총액·부가세·3.3% 분리 · 구글 시트 동기화',
       locked: true
     },
     {
       id: 'marketinsight',
       name: '뉴랑마켓 인사이트',
       url: 'https://newrangx.github.io/newrang-market-insight/',
-      desc: '제미나이·뮤즈 시장 인사이트 · 4일치·리포트 6건 · 12월 말 세무 체크리스트 바로가기',
+      desc: '시장 인사이트 리포트 · 세무 체크리스트',
       locked: false
     },
     {
       id: 'hanwha',
       name: '한화시스템 면접 대비',
       url: 'https://newrangx.github.io/hanwha-interview.html',
-      desc: '배경 지식 · 강점·약점 전략 · 예상 Q&A 40 · 제출 이력서 예상질문 26 · 방산 제안서 실무 가이드',
+      desc: '예상 Q&A 40 · 이력서 예상질문 26',
       locked: false
     },
     {
       id: 'morningbrief',
       name: '아침 브리핑 대시보드',
       url: 'https://newrangx.github.io/morning-briefing-dashboard/',
-      desc: '매일 아침 브리핑 · 날씨·3개 캘린더·할 일·중요 메일 · 피클·지과장 3안 비교',
+      desc: '날씨·캘린더·할 일·메일을 아침에 한눈에',
       locked: false
     },
     {
       id: 'bookmark',
       name: '북마크',
       url: 'https://newrangx.github.io/bookmark-dashboard/',
-      desc: '고유 207건 · 최근 +9건(스레드 3·텔레그램 4·X 2) · 2026-12-30 수집 · 인스타 @newrangx/@newr318 신규 0 · X @newrangx 미수집',
+      desc: '인스타·스레드·X 저장 글 207건',
       locked: false
     },
     {
       id: 'homes',
       name: '홈페이지',
       url: 'https://newr.kr/',
-      desc: '뉴랑 디자인 · 뉴랑 디자인 홈페이지 · 글반장 소개 홈페이지',
+      desc: '뉴랑 디자인 · 글반장 소개',
       locked: false
     },
     {
       id: 'routine',
       name: '100일 실행 루틴',
       url: 'https://newrangx.github.io/banjang/routine/',
-      desc: '매일 3블록 체크·3줄 기록·실행률 회고',
+      desc: '매일 3블록 체크 · 3줄 기록',
       locked: false
     },
     {
       id: 'drivehub',
       name: '구글 드라이브 대시보드',
       url: 'https://newrangx.github.io/projects/drive-hub/',
-      desc: '드라이브 폴더 11곳의 용량과 백업 상태',
+      desc: '드라이브 폴더 11곳 용량·백업 상태',
       locked: false
     },
     {
       id: 'snsgroup',
       name: 'SNS 캐러셀 · 릴스',
       url: 'https://newrangx.github.io/gb-sns-preview/',
-      desc: 'POP 글씨 기원 캐러셀 8장(3인) · 글반장 SNS 카드뉴스(A·B안·3인)',
+      desc: 'POP 글씨 캐러셀 · 글반장 카드뉴스',
       locked: false
     },
     {
       id: 'study',
       name: 'Study',
       url: 'https://newrangx.github.io/photoshop-lab/',
-      desc: '실습 랩 v2(초급·중급·실무 시크릿 팁 · Before/After·블렌딩·마스크·패스파인더·ColorDrop) · 수학 놀이터 체험판 · 전화영어',
+      desc: '포토샵·일러스트·프로크리에이트 실습 랩',
       locked: false
     },
     {
       id: 'promptreverse',
       name: '프롬프트 분석',
       url: 'https://newrangx.github.io/prompt-reverse-studio/',
-      desc: '레퍼런스·새 주제 스타일 프롬프트 · 피클·제미나이·챗GPT·뮤즈 · 인라인 컬러칩 · 공유',
+      desc: '레퍼런스 스타일 프롬프트 · 컬러칩',
       locked: false
     },
     {
       id: 'minicert',
       name: '미니 상장 시안 생성기',
       url: 'https://newrangx.github.io/mini-cert-studio/',
-      desc: '54×78mm 미니 상장 시안 · 기본 직인 고정 · 실물 pt 기준 · 고해상도 PNG 저장',
+      desc: '54×78mm 상장 시안 · PNG 저장',
       locked: false
     },
     {
       id: 'badgeinsight',
       name: '미니 상장 · 도장 레퍼런스',
       url: 'https://newrangx.github.io/badge-insight-web/',
-      desc: '미니 상장·어워드 10건 + 도장 5건 · 출처 원본 페이지 직결 · 54×78mm 규격 요약',
+      desc: '상장·어워드 10건 · 도장 5건',
       locked: false
     },
     {
       id: 'bloggroup',
       name: '블로그 포스팅',
       url: 'https://newrangx.github.io/blog-preview/topics5-20261231/',
-      desc: '공덕초 교표 v3(SVG 3종·배지 3종+AI 변형·목업 5종) · 롱블랙 문체 비교 12편·기존 22편 · 치매 배지 · 국내 마켓 15곳 · 해외판매 가이드 v2 · 정리 체크리스트 15건',
+      desc: '공덕초 교표 v4 · 문체 비교 12편 · 마켓 가이드',
       locked: false
     },
     {
       id: 'blogreview',
       name: '블로그 통합 검수 수정',
       url: 'https://newrangx.github.io/blog-review/',
-      desc: '발행 글 검수·문단 리라이팅 · 네이버/뉴랑 작업실 별도 체크 + API/정적 폴백',
+      desc: '발행 글 검수 · 문단 리라이팅',
       locked: false
     },
     {
       id: 'stylechecker',
       name: '문장 수정 · 롱블랙 스타일',
       url: 'https://newrangx.github.io/style-checker/',
-      desc: '원문 | 롱블랙 수정본 2열 · 바로 편집·복사 · 상세 분석 접힘',
+      desc: '원문 | 롱블랙 수정본 2열 비교',
       locked: false
     },
     {
       id: 'writingcoach',
       name: '글쓰기 프레임워크 코치',
       url: 'https://newrangx.github.io/writing-coach/',
-      desc: '오토 모드 기본 · 10종 프레임워크 · 무료 규칙 체크 + Gemini 재작성',
+      desc: '오토 모드 · 10종 프레임워크 재작성',
       locked: false
     },
     {
       id: 'addash',
       name: '검색 광고',
       url: 'https://newrangx.github.io/ad-dashboard/',
-      desc: '네이버 검색광고 API 실연동 (비즈머니 10,000원 · ELIGIBLE 노출가능 · 키워드·제외어·7/30일 통계 · 매일 08:35 자동 갱신) · 카드 간격 정리',
+      desc: '네이버 검색광고 API 연동 · 매일 08:35 갱신',
       locked: false
     },
     {
       id: 'badgelab',
       name: '핀 배지 스튜디오',
       url: 'https://newrangx.github.io/circle-badge-lab/',
-      desc: '원형 배지 6주제 78종 · 정원(1:1·960px) · 상단 접기(기본 숨김)·시안 갤러리 바로 노출 · PSD/SVG/PNG · 핀터레스트 3보드 스타일 축 · AI 개선 요청서',
+      desc: '원형 배지 78종 · PSD·SVG·PNG',
       locked: false
     },
     {
       id: 'linkbio',
       name: '링크인바이오',
       url: 'https://newrangx.github.io/link-bio/',
-      desc: '뉴랑마켓·글반장·뉴랑 디자인·문의 링크 모음 · 3안 비교 · ?edit=1 편집 · 클릭 집계',
+      desc: '뉴랑마켓·글반장·뉴랑 디자인 링크 모음',
       locked: false
     },
     {
       id: 'popstudio',
       name: 'POP 글씨 메이커',
       url: 'https://newrangx.github.io/pop-studio/',
-      desc: 'POP 글씨 메이커 · v4 · 건너뛰기(방향 안 맞음)+사유 16칩 · 좋아요/건너뛰기 필터 탭 · AI 개선 요청서(DO/AVOID) · 제작 프롬프트 DO/AVOID 반영',
+      desc: 'POP 글씨 생성 · 좋아요·건너뛰기 학습',
       locked: false
     },
     {
       id: 'koreatourbadges',
       name: '한국관광 원형 배지',
       url: 'https://newrangx.github.io/korea-tour-badges/',
-      desc: '40종 정원·투명 배경 · 사유 12개 누적순 · 핀터레스트 3보드 + 그림 작가 스터디 화풍 축 6종(찜하기 4인·관심 없음 16건) · 프롬프트 5종·AI 개선 요청서 5탭/JSON',
+      desc: '40종 · 사유 칩 누적순 · 프롬프트',
       locked: false
     },
     {
       id: 'badge72review',
       name: '뱃지 72편 검수 보드',
       url: 'https://newrangx.github.io/badge-72-review/',
-      desc: '72편 · 오타 5건 · bgts 79장 교체 · 완료 숨김',
+      desc: '72편 · 오타·이미지 교체 보드',
       locked: false
     },
     {
       id: 'schoolemblems',
       name: '초등학교 교표 리디자인',
       url: 'https://newrangx.github.io/school-emblems/',
-      desc: '서울·경기 75곳 · 흰색 배경 · 핵심 정보·홍보 포인트 강조 · 전교생 2026 배지 · 폐교 위험 19곳 제외',
+      desc: '서울·경기 75곳 교표 정리',
       locked: false
     },
     {
       id: 'banjangbglab',
       name: '글반장 배경 이미지',
       url: 'https://newrangx.github.io/banjang-bg-lab/',
-      desc: 'v11 · 332장 (r2~r9 +140 · 뮤대리 r2 4 · 목록 48장 신규) · 제미나이 290·뮤즈 20·피클 22 · ✦ 워터마크 인페인팅 제거 · 사유 20개 누적순 · 제작 AI·날짜 큰 배지',
+      desc: 'v11 · 332장 · 사유 20개 누적순',
       locked: false
     },
     {
       id: 'illustratorsgallery',
       name: '그림 작가 스터디',
       url: 'https://newrangx.github.io/illustrators-gallery/',
-      desc: '165인 · 441장 (전원 확보) · 4분류·랜덤·기사형 프로필',
+      desc: '165인 · 441장 · 4분류',
       locked: false
     },
     {
       id: 'mountaingoods',
       name: '100대 명산 배지 · 마그넷',
       url: 'https://newrangx.github.io/mountain-goods/',
-      desc: '디자인 3안 2개 나란히 비교 · 형태 3종(44/58/정사각/직사각, 75mm 중단) · 시장 레퍼런스 25종 비교 · 파일럿 10산 · 100대 명산 체크리스트',
+      desc: '명산 배지·마그넷 시안 · 체크리스트',
       locked: false
     },
     {
       id: 'vintagecalendar',
       name: '빈티지 캘린더 무드보드',
       url: 'https://newrangx.github.io/vintage-calendar-board/',
-      desc: '35건 · 추가 이미지 67장 · 쇼핑몰 22건 · 무채색·3분류 개편',
+      desc: '35건 · 쇼핑몰 22건 · 무드보드',
       locked: false
     },
     {
       id: 'completioncerts',
       name: '둘레길 인증상장',
       url: 'https://newrangx.github.io/completion-certs/',
-      desc: '핀터레스트형 이미지 우선 보드 · 37건 전부 실사 37/37 · 공식/보도/실물 출처 표기 · 상단 접기',
+      desc: '이미지 우선 보드 · 37건 실사',
       locked: false
     },
     {
       id: 'banjangbpreview',
       name: '글반장 B안 시각 미리보기',
       url: 'https://newrangx.github.io/banjang-b-preview/',
-      desc: '글반장 오늘의 운세 B안 전·후 비교 · 변경 강조 토글 (라이브 반영 완료)',
+      desc: '오늘의 운세 B안 전·후 비교',
       locked: false
     }
   ];
@@ -1018,6 +1138,8 @@
     'https://newrangx.github.io/style-checker/': ['newrangx/newrangx.github.io', 'style-checker'],
     'https://newrangx.github.io/writing-coach/': ['newrangx/newrangx.github.io', 'writing-coach'],
     'https://newrangx.github.io/blog-review/': ['newrangx/newrangx.github.io', 'blog-review'],
+    'https://newrangx.github.io/blog-preview/gongdeok-emblem-redesign-20270101.html': ['newrangx/newrangx.github.io', 'blog-preview/gongdeok-emblem-redesign-20270101.html'],
+    'https://newrangx.github.io/blog-preview/gongdeok-emblem-post-20270102.html': ['newrangx/newrangx.github.io', 'blog-preview/gongdeok-emblem-post-20270102.html'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -1025,6 +1147,8 @@
      (GitHub API가 막혀도 빈 칸 대신 이 값이 남고, 받아 오면 더 새 값으로 바뀐다) */
   const UPDATED_BAKED = {
     'https://newrangx.github.io/blog-review/': '2027-01-02T13:15:00+09:00',
+    'https://newrangx.github.io/blog-preview/gongdeok-emblem-redesign-20270101.html': '2027-01-02T17:55:00+09:00',
+    'https://newrangx.github.io/blog-preview/gongdeok-emblem-post-20270102.html': '2027-01-02T17:55:00+09:00',
     'https://newrangx.github.io/writing-coach/': '2027-01-02T12:05:00+09:00',
     'https://newrangx.github.io/style-checker/': '2027-01-01T13:35:00+09:00',
     'https://newrangx.github.io/ops-dashboard/': '2026-12-29T11:56:22+09:00',
@@ -1121,6 +1245,28 @@
     if (diff < 7) return diff + '일 전 열어봄';
     return (+p.month) + '.' + (+p.day) + ' 열어봄';
   }
+  /* v88 — 타이틀 옆에 붙는 짧은 갱신 날짜 (같은 해 MM.DD / 다른 해 YYYY.MM.DD) */
+  function shortDate(iso) {
+    const t = new Date(iso);
+    if (isNaN(t.getTime())) return '';
+    const p = kstParts(t), n = kstParts(new Date());
+    if (p.year === n.year) return p.month + '.' + p.day;
+    return p.year + '.' + p.month + '.' + p.day;
+  }
+  /* 카드 하나의 갱신 날짜 — 묶음 카드는 안의 링크 중 가장 최근 커밋 시각 */
+  function statusDateShort(s) {
+    let iso = statusMap.map[s.url];
+    let best = iso ? new Date(iso).getTime() : 0;
+    const g = typeof GROUP_LINKS !== 'undefined' ? GROUP_LINKS[s.id] : null;
+    if (g) {
+      g.forEach((l) => {
+        const v = statusMap.map[l.url];
+        const t = v ? new Date(v).getTime() : 0;
+        if (t > best) { best = t; iso = v; }
+      });
+    }
+    return iso ? shortDate(iso) : '';
+  }
   /* 저장소가 있는 사이트는 마지막 커밋 시각, 없거나 모르면 이 기기에서 마지막으로 연 때 */
   function statusTextOf(url) {
     const iso = statusMap.map[url];
@@ -1135,6 +1281,13 @@
     document.querySelectorAll('[data-status-url]').forEach((el) => {
       el.textContent = statusTextOf(el.getAttribute('data-status-url'));
     });
+    document.querySelectorAll('[data-date-site]').forEach((el) => {
+      const site = state.sites.find((x) => x.id === el.getAttribute('data-date-site'));
+      const d = site ? statusDateShort(site) : '';
+      el.textContent = d;
+      el.hidden = !d;
+    });
+    if (typeof updateHubSub === 'function') updateHubSub();
   }
 
   let statusBusy = false;
@@ -1768,7 +1921,8 @@
       { label: '따라 만들기 캐러셀 8장', sub: 'math4/carousel', url: 'https://newrangx.github.io/math4/carousel.html', name: '수학 놀이터 따라 만들기 캐러셀' }
     ],
     bloggroup: [
-      { label: '공덕초 교표 정밀 벡터 v3 · 배지 3종 + AI 변형 · 목업 5종', sub: 'blog-preview/gongdeok-emblem-redesign-20270101.html', url: 'https://newrangx.github.io/blog-preview/gongdeok-emblem-redesign-20270101.html', name: '공덕초 교표 정밀 벡터 v3 — SVG 3종 · 원형 배지 3종 + AI 변형 샘플 · 목업 5종 · 원본↔v3 비교' },
+      { label: '공덕초 교표 벡터 v4', sub: '피클·지과장·좌우 대칭', url: 'https://newrangx.github.io/blog-preview/gongdeok-emblem-redesign-20270101.html', name: '공덕초 교표 정밀 벡터 v4 — 원본↔7종 겹침 비교 · 좌/우 기준 대칭 · 봉투 스테이셔너리 · 목업 5종' },
+      { label: '공덕초 교표 포스팅 초안', sub: '원본↔벡터·폰트 비교', url: 'https://newrangx.github.io/blog-preview/gongdeok-emblem-post-20270102.html', name: '공덕초 교표 블로그 포스팅 초안 — 원본↔벡터·폰트 비교 (발행 전 미리보기)' },
       { label: '기존 22편 롱블랙 비교', sub: 'blog-preview/compare-existing22-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/compare-existing22-longblack-20270101.html', name: '기존 22편 롱블랙 문체 비교 — 수정 전 원본 백업 vs 롱블랙 문체 가이드 v1 반영본 문장 단위 색 구분' },
       { label: '네온 롱블랙 문체 비교 (12편)', sub: 'blog-preview/compare-neon-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/compare-neon-longblack-20270101.html', name: '네온 롱블랙 문체 비교 (12편) — 1차 원본·지과장 네온 원문·최종 발행본 문장 단위 색 구분 비교' },
       { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' },
@@ -1862,7 +2016,8 @@
     const links = allLinks ? groupLinksFor(s, allLinks) : null;
     const pin = s.locked ? `<span class="pin">${LOCK_ICON}PIN</span>` : '';
     const countBadge = allLinks ? `<span class="row-count">${links.length}곳</span>` : '';
-    const when = allLinks ? '' : `<span class="row-when" data-status-url="${esc(s.url)}">${esc(statusTextOf(s.url))}</span>`;
+    const dshort = statusDateShort(s);
+    const when = `<span class="row-date" data-date-site="${esc(s.id)}"${dshort ? '' : ' hidden'}>${esc(dshort)}</span>`;
     const desc = `<p class="row-desc" title="${esc(s.desc)}">${esc(s.desc)}</p>`;
 
     let hit = '';
@@ -1906,12 +2061,12 @@
           <div class="row-main">
             <div class="row-head">
               <h3 class="row-name" title="${esc(s.name)}">${esc(s.name)}</h3>
+              ${when}
               ${countBadge}
               ${pin}
             </div>
             <div class="row-subline">
               ${desc}
-              ${when}
             </div>
             ${editing ? '' : quickLinksHTML(s)}
           </div>
@@ -2138,7 +2293,7 @@
     $('#sites').classList.toggle('is-editing', editing);
 
     const total = state.sites.filter((s) => !s.hidden && !s.folded).length;
-    $('#hubSub').textContent = `사이트 ${total}곳`;
+    updateHubSub();
     $('#footCount').textContent = `사이트 ${total}곳`;
     document.body.dataset.count = String(total);
     $('#editBar').hidden = !editing;
@@ -2154,6 +2309,19 @@
     if (note) note.title = serverStats ? 'Supabase에 쌓인 PC·모바일 클릭 합산' : 'Supabase 연동 전에는 이 브라우저에서 연 횟수만 셉니다';
     renderArchive();
     updateAccAll();
+  }
+
+  /* v88 — 상단 타이틀 옆 한 줄: 사이트 N곳 · MM.DD (#54468) */
+  function updateHubSub() {
+    const total = state.sites.filter((s) => !s.hidden && !s.folded).length;
+    let latest = 0;
+    Object.keys(statusMap.map).forEach((u) => {
+      const t = new Date(statusMap.map[u]).getTime();
+      if (t > latest) latest = t;
+    });
+    const d = latest ? shortDate(new Date(latest).toISOString()) : '';
+    const el = $('#hubSub');
+    if (el) el.textContent = `사이트 ${total}곳` + (d ? ` · ${d}` : '');
   }
 
   /* 순서가 바뀔 때 줄이 제자리에서 미끄러지듯 이동한다(FLIP). */
