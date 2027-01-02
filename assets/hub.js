@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v80 (01-02: 공덕초 교표 벡터 복원·리디자인(SVG·목업 6종) 페이지를 블로그 포스팅 묶음 맨 위에 추가) */
+/* 메인 허브 · hub.js · v81 (01-02: 모든 항목(상위 사이트·묶음 개별 링크)에 완료·숨김·삭제 직접 버튼 + 하단 보관함 3탭(완료/숨김/삭제)·실행 취소·영구 삭제) */
 (() => {
   'use strict';
 
@@ -496,9 +496,10 @@
 
   /* ---------- state ---------- */
   const clone = (o) => JSON.parse(JSON.stringify(o));
+  const LINK_STATUS = ['done', 'hidden', 'deleted', 'purged'];
 
   function defaultState() {
-    return { v: 2, title: DEFAULT_TITLE, sites: clone(DEFAULT_SITES), removed: [], removedCustom: [] };
+    return { v: 2, title: DEFAULT_TITLE, sites: clone(DEFAULT_SITES), removed: [], removedCustom: [], purged: [], linkStates: {} };
   }
 
   function load() {
@@ -526,6 +527,25 @@
       custom: true,
       deletedAt: x.deletedAt ? String(x.deletedAt) : ''
     })) : [];
+    s.purged = Array.isArray(s.purged) ? s.purged.filter((u) => typeof u === 'string' && !RETIRED.includes(u)) : [];
+    const lstate = {};
+    if (s.linkStates && typeof s.linkStates === 'object' && !Array.isArray(s.linkStates)) {
+      Object.keys(s.linkStates).forEach((url) => {
+        const v = s.linkStates[url];
+        if (!v || typeof v !== 'object') return;
+        const status = String(v.status || '');
+        if (!LINK_STATUS.includes(status)) return;
+        const vu = String(v.url || url);
+        lstate[vu] = {
+          status,
+          groupId: String(v.groupId || ''),
+          label: String(v.label || ''),
+          url: vu,
+          at: v.at ? String(v.at) : ''
+        };
+      });
+    }
+    s.linkStates = lstate;
     s.v = 2;
     s.sites = s.sites.filter((x) => x && x.name && x.url).map((x) => ({
       id: x.id || uid(),
@@ -568,7 +588,7 @@
     // 새 기본 사이트가 생기면 기존 저장본에도 DEFAULT_SITES 순서의 자리에 넣는다. 사용자가 지운 것은 되살리지 않는다.
     const known = new Set(s.sites.map((x) => x.url));
     DEFAULT_SITES.forEach((d, di) => {
-      if (known.has(d.url) || s.removed.includes(d.url)) return;
+      if (known.has(d.url) || s.removed.includes(d.url) || s.purged.includes(d.url)) return;
       let at = -1;
       for (let k = di - 1; k >= 0 && at < 0; k--) {
         const prevIdx = s.sites.findIndex((x) => x.url === DEFAULT_SITES[k].url);
@@ -604,7 +624,7 @@
     try { localStorage.setItem(SYNC_TS, v); } catch (e) {}
   }
   function layoutDoc(s) {
-    return { title: s.title, sites: s.sites, removed: s.removed, removedCustom: s.removedCustom || [] };
+    return { title: s.title, sites: s.sites, removed: s.removed, removedCustom: s.removedCustom || [], purged: s.purged || [], linkStates: s.linkStates || {} };
   }
 
   function pushLayout() {
@@ -621,7 +641,6 @@
     applyTitle();
     render();
     renderArchive();
-    renderTrash();
     if (manageDlg && manageDlg.open) renderManager();
     return true;
   }
@@ -1080,97 +1099,36 @@
     if (changed) paintStatus();
   }
 
-  /* ---------- 숨김 처리 (숨긴 사이트 · 접은 사이트) — 바깥 접기 + 안쪽 사이트 아코디언 ---------- */
-  const ARCHIVE_KEY = 'newrang-hub-archive-open';
-  let archiveOpen = false;
-  try { archiveOpen = localStorage.getItem(ARCHIVE_KEY) === '1'; } catch (e) {}
-
-  function archiveItems() {
-    const out = [];
-    state.sites.filter((s) => s.hidden || (s.folded && !s.hidden)).forEach((s) => {
-      const isHidden = !!s.hidden;
-      out.push({
-        type: 'site', state: isHidden ? 'hidden' : 'folded', id: s.id,
-        title: s.name, sub: s.desc ? String(s.desc) : prettyUrl(s.url), url: s.url
-      });
-    });
-    return out;
-  }
-
-  function renderArchive() {
-    const sec = $('#archive');
-    if (!sec) return;
-    const list = archiveItems();
-    sec.hidden = list.length === 0;
-    const countEl = $('#archiveCount');
-    if (countEl) countEl.textContent = String(list.length);
-    const sub = $('#archiveSub');
-    if (sub) {
-      const nHidden = list.filter((x) => x.state === 'hidden').length;
-      const nFolded = list.filter((x) => x.state === 'folded').length;
-      const parts = [];
-      if (nHidden) parts.push('숨김 ' + nHidden);
-      if (nFolded) parts.push('접힘 ' + nFolded);
-      sub.textContent = parts.join(' · ');
+  /* ---------- 보관함 (완료 · 숨김 · 삭제) — 하단 3탭 + 개별 세부 링크 상태 (v81) ---------- */
+  const ARC_KEY = 'newrang-hub-archive-v2';
+  const STATUS_LABEL = { done: '완료', hidden: '숨김', deleted: '삭제' };
+  let arcState = { open: false, tab: 'done' };
+  try {
+    const raw = JSON.parse(localStorage.getItem(ARC_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      arcState.open = !!raw.open;
+      if (STATUS_LABEL[raw.tab]) arcState.tab = raw.tab;
     }
-    const listEl = $('#archiveList');
-    if (listEl) {
-      listEl.innerHTML = list.map((it) => `
-        <li data-archive-type="site" data-archive-id="${esc(it.id)}">
-          <details class="a-item" data-archive-state="${it.state}">
-            <summary class="a-sum">
-              <span class="a-kind${it.state === 'hidden' ? ' is-hidden' : ''}">${it.state === 'hidden' ? '숨김' : '접힘'}</span>
-              <span class="a-main"><span class="a-title">${esc(it.title)}</span></span>
-              <svg class="a-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="a-detail">
-              ${it.sub ? `<p class="a-note">${esc(it.sub)}</p>` : ''}
-              <p class="a-url">${esc(prettyUrl(it.url))}</p>
-              <div class="a-acts">
-                <a class="a-open" href="${esc(it.url)}" data-track data-track-name="${esc(it.title)}">사이트 열기 <span aria-hidden="true">↗</span></a>
-                <button class="a-restore" type="button" data-archive-restore aria-label="${esc(it.title)} ${it.state === 'hidden' ? '다시 표시' : '되돌리기'}">${it.state === 'hidden' ? '표시' : '되돌리기'}</button>
-              </div>
-            </div>
-          </details>
-        </li>`).join('');
-    }
-    const body = $('#archiveBody');
-    if (body) body.hidden = !archiveOpen;
-    sec.classList.toggle('open', archiveOpen);
-    const btn = $('#archiveToggle');
-    if (btn) btn.setAttribute('aria-expanded', String(archiveOpen));
+  } catch (e) {}
+  function saveArcState() {
+    try { localStorage.setItem(ARC_KEY, JSON.stringify(arcState)); } catch (e) {}
   }
 
-  const archiveToggle = $('#archiveToggle');
-  if (archiveToggle) {
-    archiveToggle.addEventListener('click', () => {
-      archiveOpen = !archiveOpen;
-      try { localStorage.setItem(ARCHIVE_KEY, archiveOpen ? '1' : '0'); } catch (e) {}
-      renderArchive();
-    });
+  function linkState(url) {
+    return (state.linkStates && state.linkStates[url]) || null;
+  }
+  /* 완료·숨김·삭제·영구 삭제로 보관하지 않은(활성) 세부 링크인지 */
+  function isLinkActive(l) {
+    const st = linkState(l.url);
+    return !st || !st.status;
+  }
+  function groupName(groupId) {
+    const s = state.sites.find((x) => x.id === groupId);
+    if (s) return s.name;
+    const d = DEFAULT_SITES.find((x) => x.id === groupId);
+    return d ? d.name : (groupId || '묶음');
   }
 
-  const archiveList = $('#archiveList');
-  if (archiveList) {
-    archiveList.addEventListener('click', (ev) => {
-      const btn = ev.target.closest('button[data-archive-restore]');
-      if (!btn) return;
-      ev.preventDefault();
-      const li = btn.closest('[data-archive-id]');
-      if (!li) return;
-      const id = li.dataset.archiveId;
-      const s = state.sites.find((x) => x.id === id);
-      if (!s) return;
-      const wasHidden = !!s.hidden;
-      s.hidden = false;
-      s.folded = false;
-      s.foldedAt = '';
-      save(); render(); renderArchive(); renderTrash();
-      toast(wasHidden ? '사이트를 다시 표시했습니다' : '기본 목록으로 되돌렸습니다');
-    });
-  }
-
-  /* ---------- 숨긴·삭제 항목 관리 ---------- */
   function deletedSitesList() {
     const out = [];
     const seen = new Set();
@@ -1186,46 +1144,6 @@
       out.push({ url: x.url, name: x.name, sub: prettyUrl(x.url) });
     });
     return out;
-  }
-
-  function trashCounts() {
-    const hiddenSites = state.sites.filter((s) => s.hidden);
-    const deletedSites = deletedSitesList();
-    return { hiddenSites, deletedSites, total: hiddenSites.length + deletedSites.length };
-  }
-
-  function trashRowHTML(title, sub, act, key, btnLabel) {
-    return `
-      <div class="t-row">
-        <div class="t-main">
-          <p class="t-title">${esc(title)}</p>
-          ${sub ? `<p class="t-sub">${esc(sub)}</p>` : ''}
-        </div>
-        <button class="t-btn" type="button" data-trash-act="${act}" data-key="${esc(key)}">${btnLabel}</button>
-      </div>`;
-  }
-  function trashSectionHTML(title, rows) {
-    if (!rows.length) return '';
-    return `<section class="trash-sec">
-      <div class="trash-sec-head"><h3 class="trash-sec-title">${esc(title)}</h3><span class="trash-sec-count">${rows.length}</span></div>
-      ${rows.join('')}
-    </section>`;
-  }
-
-  function renderTrash() {
-    const c = trashCounts();
-    const total = c.total;
-    const countEl = $('#trashCount');
-    if (countEl) countEl.textContent = String(total);
-    const mc = $('#manageTrashCount');
-    if (mc) mc.textContent = total ? String(total) : '';
-    const list = $('#trashList');
-    if (!list) return;
-    const secs = [
-      trashSectionHTML('숨긴 사이트', c.hiddenSites.map((s) => trashRowHTML(s.name, prettyUrl(s.url), 'show-site', s.id, '표시'))),
-      trashSectionHTML('삭제한 사이트', c.deletedSites.map((d) => trashRowHTML(d.name, d.sub, 'restore-site', d.url, '되돌리기')))
-    ];
-    list.innerHTML = secs.filter(Boolean).join('') || '<p class="trash-empty">숨기거나 삭제한 항목이 없습니다.</p>';
   }
 
   function restoreDeletedSite(url) {
@@ -1260,6 +1178,225 @@
     return restored;
   }
 
+  /* 보관함 3탭에 들어갈 항목 목록 — 완료=접은 사이트+링크, 숨김=숨긴 사이트+링크, 삭제=삭제 사이트+링크 */
+  function archiveLists() {
+    const lists = { done: [], hidden: [], deleted: [] };
+    state.sites.forEach((s) => {
+      if (s.hidden) {
+        lists.hidden.push({ kind: 'site', status: 'hidden', key: s.id, url: s.url, title: s.name,
+          sub: s.desc ? String(s.desc) : prettyUrl(s.url), badge: '사이트', at: '' });
+      } else if (s.folded) {
+        lists.done.push({ kind: 'site', status: 'done', key: s.id, url: s.url, title: s.name,
+          sub: s.desc ? String(s.desc) : prettyUrl(s.url), badge: '사이트', at: s.foldedAt || '' });
+      }
+    });
+    deletedSitesList().forEach((d) => {
+      lists.deleted.push({ kind: 'site', status: 'deleted', key: d.url, url: d.url, title: d.name,
+        sub: d.sub, badge: '사이트', at: '' });
+    });
+    Object.keys(state.linkStates || {}).forEach((url) => {
+      const st = state.linkStates[url];
+      if (!st || !STATUS_LABEL[st.status]) return;   /* 영구 삭제(purged) 항목은 어느 탭에도 나오지 않는다 */
+      const base = (GROUP_LINKS[st.groupId] || []).find((l) => l.url === url);
+      lists[st.status].push({
+        kind: 'link', status: st.status, key: url, url,
+        title: st.label || (base && base.label) || prettyUrl(url),
+        sub: prettyUrl(url), badge: groupName(st.groupId), at: st.at || ''
+      });
+    });
+    return lists;
+  }
+
+  function arcRowHTML(it, tab) {
+    const btn = (act, label, to, cls) => `<button class="arc-btn${cls ? ' ' + cls : ''}" type="button" data-arc-act="${act}" data-arc-kind="${it.kind}" data-arc-key="${esc(it.key)}"${to ? ` data-arc-to="${to}"` : ''} aria-label="${esc(it.title)} ${esc(label)}">${label}</button>`;
+    let acts = '';
+    if (tab === 'done') acts = btn('restore', '복원', '', 'arc-primary') + btn('move', '숨김', 'hidden') + btn('move', '삭제', 'deleted');
+    else if (tab === 'hidden') acts = btn('restore', '복원', '', 'arc-primary') + btn('move', '완료', 'done') + btn('move', '삭제', 'deleted');
+    else acts = btn('restore', '복원', '', 'arc-primary') + btn('purge', '영구 삭제', '', 'arc-purge');
+    return `
+      <li class="arc-item" data-arc-status="${esc(it.status)}" data-arc-kind="${esc(it.kind)}" data-arc-key="${esc(it.key)}">
+        <div class="arc-main">
+          <div class="arc-top">
+            <span class="arc-kind${it.kind === 'link' ? ' is-group' : ''}">${esc(it.badge)}</span>
+            <span class="arc-title" title="${esc(it.title)}">${esc(it.title)}</span>
+          </div>
+          <p class="arc-sub">${esc(it.sub)}</p>
+        </div>
+        <div class="arc-acts" role="group" aria-label="${esc(it.title)} 보관함 작업">${acts}</div>
+      </li>`;
+  }
+
+  function renderArchive() {
+    const sec = $('#archive');
+    if (!sec) return;
+    const lists = archiveLists();
+    const counts = { done: lists.done.length, hidden: lists.hidden.length, deleted: lists.deleted.length };
+    const total = counts.done + counts.hidden + counts.deleted;
+    sec.querySelectorAll('button[data-arc-tab]').forEach((b) => {
+      const k = b.dataset.arcTab;
+      const c = b.querySelector('.arc-count');
+      if (c) c.textContent = String(counts[k] || 0);
+      const on = arcState.open && arcState.tab === k;
+      b.classList.toggle('is-open', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const tc = $('#trashCount');
+    if (tc) tc.textContent = String(total);
+    const mc = $('#manageTrashCount');
+    if (mc) mc.textContent = total ? String(total) : '';
+    const body = $('#archiveBody');
+    if (body) body.hidden = !arcState.open;
+    sec.classList.toggle('open', arcState.open);
+    const note = $('#arcNote');
+    if (note) note.textContent = arcState.tab === 'deleted'
+      ? '삭제 항목입니다. 복원하거나 영구 삭제할 수 있습니다. 영구 삭제한 항목은 되돌릴 수 없습니다.'
+      : (arcState.tab === 'done'
+        ? '완료로 옮긴 항목입니다. 복원하면 기본 목록으로 돌아옵니다.'
+        : '숨김으로 옮긴 항목입니다. 복원하면 기본 목록으로 돌아옵니다.');
+    const listEl = $('#archiveList');
+    if (listEl) {
+      const rows = lists[arcState.tab] || [];
+      listEl.innerHTML = rows.length ? rows.map((it) => arcRowHTML(it, arcState.tab)).join('')
+        : `<li class="arc-empty">${STATUS_LABEL[arcState.tab]} 항목이 없습니다</li>`;
+    }
+  }
+
+  /* 푸터·관리 창의 보관함 버튼 → 하단 보관함을 펼쳐 보여 준다 */
+  function revealArchive(tab) {
+    const lists = archiveLists();
+    const c = { done: lists.done.length, hidden: lists.hidden.length, deleted: lists.deleted.length };
+    if (!tab) {
+      if (c[arcState.tab]) tab = arcState.tab;
+      else if (c.deleted) tab = 'deleted';
+      else if (c.hidden) tab = 'hidden';
+      else if (c.done) tab = 'done';
+      else tab = arcState.tab || 'done';
+    }
+    arcState.tab = tab;
+    arcState.open = true;
+    saveArcState();
+    renderArchive();
+    const sec = $('#archive');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function restoreSnap(snap) {
+    state = snap;
+    save();
+    render();
+    if (manageDlg && manageDlg.open) renderManager();
+    toast('되돌렸습니다');
+  }
+  function shortLabel(v) {
+    const s = String(v || '');
+    return s.length > 22 ? s.slice(0, 21) + '…' : s;
+  }
+  function linkStateEntry(groupId, link, status) {
+    state.linkStates = state.linkStates || {};
+    state.linkStates[link.url] = { status, groupId, label: link.label, url: link.url, at: new Date().toISOString() };
+  }
+
+  /* 줄에서 바로 누르는 완료 · 숨김 · 삭제 (상위 사이트) */
+  function directSiteAction(id, status) {
+    if (!STATUS_LABEL[status]) return;
+    const s = state.sites.find((x) => x.id === id);
+    if (!s) return;
+    const snap = clone(state);
+    const name = s.name;
+    if (status === 'done') { s.folded = true; s.hidden = false; s.foldedAt = new Date().toISOString(); }
+    else if (status === 'hidden') { s.hidden = true; s.folded = false; s.foldedAt = ''; }
+    else if (status === 'deleted') {
+      deleteSite(s);
+      toast(`“${shortLabel(name)}” ${STATUS_LABEL[status]}로 옮겼습니다 · 하단 보관함`, { undo: () => restoreSnap(snap) });
+      return;
+    }
+    save();
+    render();
+    toast(`“${shortLabel(name)}” ${STATUS_LABEL[status]}로 옮겼습니다 · 하단 보관함`, { undo: () => restoreSnap(snap) });
+  }
+  /* 줄에서 바로 누르는 완료 · 숨김 · 삭제 (묶음 안 개별 세부 링크) */
+  function directLinkAction(groupId, url, status) {
+    if (!STATUS_LABEL[status]) return;
+    const link = (GROUP_LINKS[groupId] || []).find((l) => l.url === url);
+    if (!link || !isLinkActive(link)) return;
+    const snap = clone(state);
+    linkStateEntry(groupId, link, status);
+    save();
+    render();
+    toast(`“${shortLabel(link.label)}” ${STATUS_LABEL[status]}로 옮겼습니다 · 하단 보관함`, { undo: () => restoreSnap(snap) });
+  }
+
+  /* 보관함 행 작업: 복원 · 다른 상태로 이동 · 영구 삭제 */
+  function handleArchiveAction(act, kind, key, to) {
+    const snap = clone(state);
+    const undo = () => restoreSnap(snap);
+    if (kind === 'site') {
+      if (act === 'restore') {
+        if (/^https?:\/\//.test(key)) {
+          if (!restoreDeletedSite(key)) return;
+          save(); render();
+          toast('삭제에서 되돌렸습니다', { undo });
+          return;
+        }
+        const s = state.sites.find((x) => x.id === key);
+        if (!s) return;
+        const from = s.hidden ? 'hidden' : (s.folded ? 'done' : '');
+        if (!from) return;
+        s.hidden = false; s.folded = false; s.foldedAt = '';
+        save(); render();
+        toast(STATUS_LABEL[from] + '에서 되돌렸습니다', { undo });
+        return;
+      }
+      if (act === 'move') {
+        const s = state.sites.find((x) => x.id === key);
+        if (!s || !STATUS_LABEL[to]) return;
+        if (to === 'done') { s.folded = true; s.hidden = false; s.foldedAt = new Date().toISOString(); }
+        else if (to === 'hidden') { s.hidden = true; s.folded = false; s.foldedAt = ''; }
+        else if (to === 'deleted') { deleteSite(s); toast('삭제로 옮겼습니다', { undo }); return; }
+        save(); render();
+        toast(STATUS_LABEL[to] + '로 옮겼습니다', { undo });
+        return;
+      }
+      if (act === 'purge') {
+        const d = deletedSitesList().find((x) => x.url === key);
+        const name = d ? d.name : prettyUrl(key);
+        if (!window.confirm(`"${name}"을(를) 영구 삭제할까요?\n영구 삭제한 항목은 되돌릴 수 없습니다.`)) return;
+        state.removed = state.removed.filter((u) => u !== key);
+        state.removedCustom = (state.removedCustom || []).filter((x) => x.url !== key);
+        if (DEFAULT_SITES.some((d2) => d2.url === key) && !state.purged.includes(key)) state.purged.push(key);
+        save(); render();
+        toast('영구 삭제했습니다');
+      }
+      return;
+    }
+    const st = state.linkStates && state.linkStates[key];
+    if (act === 'restore') {
+      if (!st) return;
+      delete state.linkStates[key];
+      save(); render();
+      toast('되돌렸습니다', { undo });
+      return;
+    }
+    if (act === 'move') {
+      if (!st || !STATUS_LABEL[to]) return;
+      st.status = to; st.at = new Date().toISOString();
+      save(); render();
+      toast(STATUS_LABEL[to] + '로 옮겼습니다', { undo });
+      return;
+    }
+    if (act === 'purge') {
+      const label = (st && st.label) || nameByUrl(key);
+      if (!window.confirm(`"${label}"을(를) 영구 삭제할까요?\n영구 삭제한 항목은 되돌릴 수 없습니다.`)) return;
+      if (st) st.status = 'purged';
+      else {
+        state.linkStates = state.linkStates || {};
+        state.linkStates[key] = { status: 'purged', groupId: '', label, url: key, at: new Date().toISOString() };
+      }
+      save(); render();
+      toast('영구 삭제했습니다');
+    }
+  }
+
   function deleteSite(s) {
     state.sites = state.sites.filter((x) => x.id !== s.id);
     if (DEFAULT_SITES.some((d) => d.url === s.url)) {
@@ -1270,42 +1407,34 @@
     }
     save();
     render();
-    renderArchive();
-    renderTrash();
   }
 
-  const trashDlg = $('#trashDlg');
-  function openTrash() {
-    renderTrash();
-    if (trashDlg && !trashDlg.open) trashDlg.showModal();
+  const archiveSec = $('#archive');
+  if (archiveSec) {
+    archiveSec.addEventListener('click', (ev) => {
+      const tabBtn = ev.target.closest('button[data-arc-tab]');
+      if (tabBtn) {
+        const k = tabBtn.dataset.arcTab;
+        if (arcState.open && arcState.tab === k) arcState.open = false;
+        else { arcState.open = true; arcState.tab = k; }
+        saveArcState();
+        renderArchive();
+        return;
+      }
+      const actBtn = ev.target.closest('button[data-arc-act]');
+      if (!actBtn) return;
+      ev.preventDefault();
+      handleArchiveAction(actBtn.dataset.arcAct, actBtn.dataset.arcKind, actBtn.dataset.arcKey, actBtn.dataset.arcTo || '');
+    });
   }
+
   const trashBtn = $('#trashBtn');
-  if (trashBtn) trashBtn.addEventListener('click', openTrash);
+  if (trashBtn) trashBtn.addEventListener('click', () => revealArchive());
   const manageTrashBtn = $('#manageTrashBtn');
   if (manageTrashBtn) manageTrashBtn.addEventListener('click', () => {
     if (manageDlg && manageDlg.open) manageDlg.close();
-    openTrash();
+    revealArchive();
   });
-  const trashList = $('#trashList');
-  if (trashList) {
-    trashList.addEventListener('click', (ev) => {
-      const btn = ev.target.closest('button[data-trash-act]');
-      if (!btn) return;
-      const act = btn.dataset.trashAct, key = btn.dataset.key;
-      if (act === 'show-site') {
-        const s = state.sites.find((x) => x.id === key);
-        if (!s) return;
-        s.hidden = false;
-        save(); render(); renderArchive(); renderTrash();
-        toast('사이트를 다시 표시했습니다');
-      } else if (act === 'restore-site') {
-        if (restoreDeletedSite(key)) {
-          save(); render(); renderArchive(); renderTrash();
-          toast('삭제한 사이트를 되돌렸습니다');
-        }
-      }
-    });
-  }
 
   /* ---------- 카드 항목 관리 (완료·접기 · 숨기기 · 삭제) ---------- */
   const itemDlg = $('#itemDlg');
@@ -1326,7 +1455,7 @@
     const kindLabel = '사이트';
     const name = s.name;
     const desc = s.desc || prettyUrl(s.url);
-    const confirmText = `"${s.name}"을(를) 목록에서 삭제할까요? 숨긴·삭제 항목 관리에서 언제든지 되돌릴 수 있습니다.`;
+    const confirmText = `"${s.name}"을(를) 목록에서 삭제할까요? 하단 보관함의 삭제 탭에서 언제든지 되돌릴 수 있습니다.`;
     $('#itemDlgKind').textContent = kindLabel;
     $('#itemDlgName').textContent = name;
     const descEl = $('#itemDlgDesc');
@@ -1344,9 +1473,9 @@
     const s = state.sites.find((x) => x.id === itemTarget.id);
     if (!s) return;
     s.folded = true; s.hidden = false; s.foldedAt = new Date().toISOString();
-    save(); render(); renderArchive(); renderTrash();
+    save(); render();
     if (itemDlg.open) itemDlg.close();
-    toast('완료·보관함으로 옮겼습니다');
+    toast('완료로 옮겼습니다 · 하단 보관함에서 복원할 수 있습니다');
   }
 
   function hideTarget() {
@@ -1354,9 +1483,9 @@
     const s = state.sites.find((x) => x.id === itemTarget.id);
     if (!s) return;
     s.hidden = true; s.folded = false; s.foldedAt = '';
-    save(); render(); renderArchive(); renderTrash();
+    save(); render();
     if (itemDlg.open) itemDlg.close();
-    toast('숨겼습니다. 숨김·삭제 관리에서 다시 표시할 수 있습니다');
+    toast('숨김으로 옮겼습니다 · 하단 보관함에서 복원할 수 있습니다');
   }
 
   const itemActions = $('#itemActions');
@@ -1388,7 +1517,7 @@
       const s = state.sites.find((x) => x.id === itemTarget.id);
       if (s) deleteSite(s);
       if (itemDlg.open) itemDlg.close();
-      toast('삭제했습니다. 숨김·삭제 관리에서 되돌릴 수 있습니다');
+      toast('삭제했습니다 · 하단 보관함에서 되돌릴 수 있습니다');
     });
   }
   if (itemDlg) {
@@ -1443,8 +1572,6 @@
     s.name = name;
     save();
     render();
-    renderArchive();
-    renderTrash();
     if (manageDlg && manageDlg.open) renderManager();
     if (renameDlg && renameDlg.open) renameDlg.close();
     toast(msg);
@@ -1575,7 +1702,8 @@
   /* 묶음 줄(홈페이지 · Study · 블로그 포스팅 · SNS)은 그 줄을 누르면 그 자리 아래로 세부 링크가 펼쳐진다(중첩 아코디언). */
   function groupOf(s) {
     const g = GROUP_LINKS[s.id];
-    return g && g.length ? g : null;
+    if (!g || !g.length) return null;
+    return g.filter(isLinkActive);   /* 완료·숨김·삭제·영구 삭제된 개별 링크는 제외 */
   }
 
   function quickLinksHTML(s) {
@@ -1634,11 +1762,11 @@
   }
 
   function rowHTML(s, i, total) {
-    const group = groupOf(s);
-    const links = group ? groupLinksFor(s, group) : null;
+    const allLinks = groupOf(s);
+    const links = allLinks ? groupLinksFor(s, allLinks) : null;
     const pin = s.locked ? `<span class="pin">${LOCK_ICON}PIN</span>` : '';
-    const countBadge = group ? `<span class="row-count">${links.length}곳</span>` : '';
-    const when = group ? '' : `<span class="row-when" data-status-url="${esc(s.url)}">${esc(statusTextOf(s.url))}</span>`;
+    const countBadge = allLinks ? `<span class="row-count">${links.length}곳</span>` : '';
+    const when = allLinks ? '' : `<span class="row-when" data-status-url="${esc(s.url)}">${esc(statusTextOf(s.url))}</span>`;
     const desc = `<p class="row-desc" title="${esc(s.desc)}">${esc(s.desc)}</p>`;
 
     let hit = '';
@@ -1646,9 +1774,10 @@
     let chev = '';
     if (editing) {
       /* 순서 편집 중에는 줄을 누르면 안 열리고, 줄 자체를 끌어 옮긴다 */
-    } else if (group) {
+    } else if (allLinks) {
       const open = isGrpOpen(s.id);
-      hit = `<button class="row-hit" type="button" data-acc-group="${esc(s.id)}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="grp-${esc(s.id)}" aria-label="${esc(s.name)} 링크 ${links.length}곳 ${open ? '접기' : '펼치기'}" title="${open ? '접기' : '링크 ' + links.length + '곳 펼치기'}"></button>`;
+      const n = links.length;
+      hit = `<button class="row-hit" type="button" data-acc-group="${esc(s.id)}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="grp-${esc(s.id)}" aria-label="${esc(s.name)} 링크 ${n}곳 ${open ? '접기' : '펼치기'}" title="${n ? (open ? '접기' : '링크 ' + n + '곳 펼치기') : '표시할 세부 항목 없음 — 하단 보관함에서 되돌리기'}"></button>`;
       chev = `<span class="row-chev" aria-hidden="true">${LINK_ARROW}</span>`;
     } else {
       hit = `<a class="row-hit" href="${esc(s.url)}" data-track data-track-name="${esc(s.name)}" aria-label="${esc(s.name)} 열기"></a>`;
@@ -1659,15 +1788,22 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>
             </button>`;
     }
+    /* 바로 누르는 완료 · 숨김 · 삭제 (상위 사이트 줄) — 순서 편집 중에는 숨긴다 */
+    const siteActs = editing ? '' : `
+          <div class="row-acts" role="group" aria-label="${esc(s.name)} 빠른 처리">
+            <button class="act-btn" type="button" data-site-act="done" data-id="${esc(s.id)}" aria-label="${esc(s.name)} 완료로 옮기기" title="완료로 옮기기">완료</button>
+            <button class="act-btn" type="button" data-site-act="hidden" data-id="${esc(s.id)}" aria-label="${esc(s.name)} 숨김으로 옮기기" title="숨김으로 옮기기">숨김</button>
+            <button class="act-btn act-del" type="button" data-site-act="deleted" data-id="${esc(s.id)}" aria-label="${esc(s.name)} 삭제로 옮기기" title="삭제로 옮기기">삭제</button>
+          </div>`;
     const editCtl = editing ? `
             <div class="row-edit">
               <span class="grip" aria-hidden="true">${GRIP_ICON}</span>
               <button class="ed-btn" type="button" data-move="-1" aria-label="앞으로 이동" ${i === 0 ? 'disabled' : ''}>${LEFT_ICON}<span>앞</span></button>
               <button class="ed-btn" type="button" data-move="1" aria-label="뒤로 이동" ${i === total - 1 ? 'disabled' : ''}><span>뒤</span>${RIGHT_ICON}</button>
             </div>` : '';
-    const isOpenGrp = !!group && !editing && isGrpOpen(s.id);
+    const isOpenGrp = !!allLinks && !editing && isGrpOpen(s.id);
     const row = `
-        <article class="row${editing ? ' is-editing' : ''}${group ? ' is-group' : ''}${isOpenGrp ? ' is-open' : ''}" data-id="${esc(s.id)}">
+        <article class="row${editing ? ' is-editing' : ''}${allLinks ? ' is-group' : ''}${isOpenGrp ? ' is-open' : ''}" data-id="${esc(s.id)}">
           ${hit}
           ${rowIcon(s)}
           <div class="row-main">
@@ -1682,18 +1818,27 @@
             </div>
             ${editing ? '' : quickLinksHTML(s)}
           </div>
+          ${siteActs}
           <div class="row-act">${editCtl}${more}${chev}</div>
         </article>`;
 
-    if (!group || editing) return row;
-    const sub = links.map((q) => `
-              <li><a class="sub-link" href="${esc(q.url)}" data-track data-track-name="${esc(q.name)}" title="${esc(q.name)}">
-                <span class="sl-main">
-                  <span class="sl-label">${esc(q.label)}</span>
-                  <span class="sl-sub">${esc(q.sub || prettyUrl(q.url))}</span>
-                </span>
-                ${LINK_ARROW}
-              </a></li>`).join('');
+    if (!allLinks || editing) return row;
+    const sub = links.length ? links.map((q) => `
+              <li class="sub-item" data-link-url="${esc(q.url)}">
+                <a class="sub-link" href="${esc(q.url)}" data-track data-track-name="${esc(q.name)}" title="${esc(q.name)}">
+                  <span class="sl-main">
+                    <span class="sl-label">${esc(q.label)}</span>
+                    <span class="sl-sub">${esc(q.sub || prettyUrl(q.url))}</span>
+                  </span>
+                  ${LINK_ARROW}
+                </a>
+                <div class="sub-acts" role="group" aria-label="${esc(q.label)} 빠른 처리">
+                  <button class="act-btn" type="button" data-link-act="done" data-group="${esc(s.id)}" data-url="${esc(q.url)}" aria-label="${esc(q.label)} 완료로 옮기기" title="완료로 옮기기">완료</button>
+                  <button class="act-btn" type="button" data-link-act="hidden" data-group="${esc(s.id)}" data-url="${esc(q.url)}" aria-label="${esc(q.label)} 숨김으로 옮기기" title="숨김으로 옮기기">숨김</button>
+                  <button class="act-btn act-del" type="button" data-link-act="deleted" data-group="${esc(s.id)}" data-url="${esc(q.url)}" aria-label="${esc(q.label)} 삭제로 옮기기" title="삭제로 옮기기">삭제</button>
+                </div>
+              </li>`).join('')
+      : `<li class="sub-empty">표시할 세부 항목이 없어요<span>하단 보관함에서 되돌릴 수 있습니다</span></li>`;
     return row + `
         <div class="acc-panel row-sub${isOpenGrp ? ' is-open' : ''}" id="grp-${esc(s.id)}"${isOpenGrp ? '' : ' inert'}>
           <div class="acc-inner">
@@ -1828,7 +1973,6 @@
     if (note) note.textContent = serverStats ? 'PC·모바일 합산' : '이 기기 기록';
     if (note) note.title = serverStats ? 'Supabase에 쌓인 PC·모바일 클릭 합산' : 'Supabase 연동 전에는 이 브라우저에서 연 횟수만 셉니다';
     renderArchive();
-    renderTrash();
     updateAccAll();
   }
 
@@ -1876,13 +2020,27 @@
     document.title = state.title;
   }
 
-  /* ---------- toast ---------- */
-  let toastTimer;
-  function toast(msg) {
+  /* ---------- toast (실행 취소 버튼 지원) ---------- */
+  let toastTimer, toastUndo = null;
+  function toast(msg, opts) {
     const box = $('#toasts');
-    box.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+    if (!box) return;
+    const undo = opts && typeof opts.undo === 'function' ? opts.undo : null;
+    toastUndo = undo;
+    box.innerHTML = `<div class="toast"><span>${esc(msg)}</span>${undo ? '<button class="toast-undo" type="button">실행 취소</button>' : ''}</div>`;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { box.innerHTML = ''; }, 2200);
+    toastTimer = setTimeout(() => { box.innerHTML = ''; toastUndo = null; }, undo ? 5200 : 2200);
+  }
+  const toastBox = $('#toasts');
+  if (toastBox) {
+    toastBox.addEventListener('click', (ev) => {
+      if (!ev.target.closest('.toast-undo')) return;
+      const fn = toastUndo;
+      toastUndo = null;
+      clearTimeout(toastTimer);
+      toastBox.innerHTML = '';
+      if (fn) fn();
+    });
   }
 
   /* ---------- theme ---------- */
@@ -1981,10 +2139,10 @@
   $('#deleteBtn').addEventListener('click', () => {
     const s = state.sites.find((x) => x.id === editingId);
     if (!s) return;
-    if (!window.confirm(`"${s.name}"을(를) 목록에서 삭제할까요?\n숨긴·삭제 항목 관리에서 언제든지 되돌릴 수 있습니다.`)) return;
+    if (!window.confirm(`"${s.name}"을(를) 목록에서 삭제할까요?\n하단 보관함의 삭제 탭에서 언제든지 되돌릴 수 있습니다.`)) return;
     deleteSite(s);
     editDlg.close();
-    toast('삭제했습니다. 숨긴·삭제 관리에서 되돌릴 수 있습니다');
+    toast('삭제했습니다 · 하단 보관함에서 되돌릴 수 있습니다');
   });
 
   /* ---------- manage dialog ---------- */
@@ -2004,7 +2162,7 @@
       items.forEach((s, k) => html.push(`
       <div class="m-row" data-id="${esc(s.id)}" data-hidden="${!!s.hidden || !!s.folded}">
         <div class="m-main">
-          <div class="m-name">${esc(s.name)}${s.hidden ? '<span class="m-hidden">숨김</span>' : ''}${s.folded ? '<span class="m-hidden">보관함</span>' : ''}</div>
+          <div class="m-name">${esc(s.name)}${s.hidden ? '<span class="m-hidden">숨김</span>' : ''}${s.folded ? '<span class="m-hidden">완료</span>' : ''}</div>
           ${isGitHubHost(s.url) ? '' : `<div class="m-url">${esc(prettyUrl(s.url))}</div>`}
         </div>
         <div class="m-actions">
@@ -2142,6 +2300,20 @@
   if (accAllBtn) accAllBtn.addEventListener('click', toggleAllAcc);
 
   $('#sites').addEventListener('click', (ev) => {
+    const siteAct = ev.target.closest('button[data-site-act]');
+    if (siteAct) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      directSiteAction(siteAct.getAttribute('data-id'), siteAct.getAttribute('data-site-act'));
+      return;
+    }
+    const linkAct = ev.target.closest('button[data-link-act]');
+    if (linkAct) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      directLinkAction(linkAct.getAttribute('data-group'), linkAct.getAttribute('data-url'), linkAct.getAttribute('data-link-act'));
+      return;
+    }
     const secBtn = ev.target.closest('button[data-acc-sec]');
     if (secBtn) {
       ev.preventDefault();
@@ -2446,7 +2618,7 @@
     const rows = [];
     state.sites.forEach((s) => {
       seen.add(s.url);
-      rows.push({ url: s.url, name: s.name, tag: s.hidden ? '숨김' : (s.folded ? '보관' : ''), st: statFor(s), order: rows.length });
+      rows.push({ url: s.url, name: s.name, tag: s.hidden ? '숨김' : (s.folded ? '완료' : ''), st: statFor(s), order: rows.length });
     });
     Object.keys(GROUP_LINKS).forEach((id) => {
       GROUP_LINKS[id].forEach((x) => {
@@ -2729,7 +2901,6 @@
   applyCollabOpen();
   render();
   renderArchive();
-  renderTrash();
   loadCollab();
   loadStats();
   initSync();
