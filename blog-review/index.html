@@ -278,6 +278,14 @@
       outline: none;
     }
     .filter-bar input[type="search"] { flex: 1 1 200px; min-width: 160px; }
+    /* readonly(자동완성 잠금) 상태에서도 회색으로 흐려 보이지 않게 일반 입력칸과 같은 모양 유지 */
+    .filter-bar input[type="search"][readonly] {
+      background: var(--bg);
+      color: var(--text);
+      -webkit-text-fill-color: var(--text);
+      opacity: 1;
+      cursor: text;
+    }
     .filter-bar select:focus,
     .filter-bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
@@ -366,6 +374,70 @@
       color: #fff;
     }
     .reader-hint { font-size: 12px; color: var(--text-subtle); }
+
+    /* Side-by-side Compare (v1 원본 ↔ v2/v3 수정본) */
+    .cmp-toggle {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 4px 11px; border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg); color: var(--text); cursor: pointer; white-space: nowrap;
+    }
+    .cmp-toggle:hover { background: var(--bg-muted); }
+    .cmp-toggle.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .cmp-toggle.active:hover { background: var(--accent-hover); }
+    .cmp-toggle.is-disabled { color: var(--text-subtle); border-style: dashed; cursor: help; }
+    .cmp-toggle .cmp-new {
+      font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid #bcd3e8;
+    }
+    .cmp-guide {
+      font-size: 12px; line-height: 1.6; color: var(--text-secondary);
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 8px 11px;
+    }
+    .cmp-wrap { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .cmp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .cmp-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .cmp-chip {
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--bg); color: var(--text-secondary); white-space: nowrap;
+    }
+    .cmp-chip b { font-family: var(--font-mono); }
+    .cmp-chip.is-changed { background: #F4F5F7; border-color: #dde1e6; color: #5F6672; }
+    .cmp-chip.is-same { background: var(--bg); border-color: var(--border); color: var(--text-subtle); }
+    .cmp-sep { font-size: 11.5px; color: var(--text-subtle); }
+    .cmp-only { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
+    .cmp-only input { accent-color: var(--accent); cursor: pointer; }
+    .cmp-col-head { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .cmp-col-name { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--text-subtle); }
+    .cmp-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .cmp-dot.orig { background: #8D95A0; }
+    .cmp-dot.mod { background: #2F855A; }
+    .cmp-grid { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .cmp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; min-width: 0; }
+    .cmp-cell {
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px 12px; min-width: 0;
+    }
+    .cmp-cell-tag { font-size: 11px; font-weight: 700; color: var(--text-subtle); margin-bottom: 6px; }
+    .cmp-text { margin: 0; font-size: 14px; line-height: 1.72; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+    .cmp-cell.orig.changed { background: #F4F5F7; border-color: #dde1e6; }
+    .cmp-cell.orig.changed .cmp-cell-tag { color: #5F6672; }
+    .cmp-cell.orig.changed .cmp-text { color: #5F6672; }
+    .cmp-del {
+      background: #E9ECEF; color: #8D95A0; text-decoration: line-through;
+      text-decoration-color: #8D95A0; border-radius: 3px; padding: 0 2px;
+    }
+    .cmp-cell.mod.changed { background: #F2FAF4; border-color: #cfe8d7; }
+    .cmp-cell.mod.changed .cmp-cell-tag { color: #1B4332; }
+    .cmp-cell.mod.changed .cmp-text { color: #1B4332; }
+    .cmp-ins { background: #DCF2E2; color: #1E5E35; border-radius: 3px; padding: 0 2px; text-decoration: none; }
+    .cmp-missing { color: var(--text-subtle); font-style: italic; }
+    .cmp-empty {
+      font-size: 12.5px; color: var(--text-secondary); background: var(--bg);
+      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 13px;
+    }
 
     .article-body {
       background: var(--bg);
@@ -698,6 +770,8 @@
     .key-row { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
     .key-row input { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 12.5px; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); background: var(--bg); }
     .key-row input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
+    .key-row input.key-masked { -webkit-text-security: disc; text-security: disc; }
+    .key-row input:disabled { opacity: 1; background: var(--bg); color: var(--text); }
     .key-row select { flex: 1; min-width: 0; font-family: inherit; font-size: 12.5px; padding: 7px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); }
     .key-actions { flex-wrap: wrap; }
     .key-state { font-size: 11.5px; color: var(--text-subtle); margin-left: auto; }
@@ -716,6 +790,9 @@
 
     @media (max-width: 820px) {
       .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .cmp-col-head { display: none; }
+      .cmp-row { grid-template-columns: 1fr; gap: 8px; }
+      .cmp-grid { gap: 18px; }
     }
     @media (max-width: 600px) {
       .publish-bar .pub-btns { margin-left: 0; width: 100%; }
@@ -728,6 +805,8 @@
       .post-right { width: 100%; justify-content: flex-end; }
       .reader-panel { padding: 14px; }
       .article-body { padding: 12px; }
+      .cmp-cell { padding: 9px 10px; }
+      .cmp-text { font-size: 13.5px; }
     }
   </style>
 </head>
@@ -809,7 +888,7 @@
         <option value="수정 요청">수정 요청</option>
         <option value="배포 완료">배포 완료</option>
       </select>
-      <input id="filterSearch" type="search" placeholder="제목 또는 본문 검색..." aria-label="검색" />
+      <input id="filterSearch" type="search" name="br_post_filter_kw" placeholder="제목 또는 본문 검색..." aria-label="검색" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" readonly />
       <button class="btn btn-sm" id="btnResetFilters" type="button">초기화</button>
     </section>
 
@@ -891,7 +970,7 @@
           </ol>
           <label class="set-label" for="geminiKeyInput">내 Gemini API 키</label>
           <div class="key-row">
-            <input id="geminiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" />
+            <input id="geminiKeyInput" type="text" class="key-masked" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="AIza…" readonly disabled />
             <button class="btn btn-sm" id="btnGeminiEye" type="button" aria-pressed="false">보기</button>
           </div>
           <div class="key-row key-actions">
@@ -917,7 +996,7 @@
           </ol>
           <label class="set-label" for="ghTokenInput">내 GitHub 토큰 (Fine-grained PAT)</label>
           <div class="key-row">
-            <input id="ghTokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" />
+            <input id="ghTokenInput" type="text" class="key-masked" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="github_pat_…" readonly disabled />
             <button class="btn btn-sm" id="btnGhEye" type="button" aria-pressed="false">보기</button>
           </div>
           <div class="key-row key-actions">
@@ -1184,6 +1263,10 @@
     let openPostId = null;
     let activeVersions = {};   // postId -> version index (0=v1)
     let selectedSec = {};      // postId -> { idx, previewText, note }
+    let compareMode = {};        // postId -> true 면 나란히 비교 보기
+    let compareOnlyChanged = {}; // postId -> true 면 변경된 문단만 표시
+    let compareGuide = {};       // postId -> true 면 (v1만 있을 때) 안내 1줄 표시
+    let searchUnlocked = false;  // 사용자가 직접 누르기 전에는 readonly 잠금 유지 (자동완성 차단)
     let fbTargetId = null;
     let fbDraftTags = new Set();
 
@@ -1314,7 +1397,9 @@
     function getFiltered() {
       const cat = document.getElementById("filterCategory").value;
       const st = document.getElementById("filterStatus").value;
-      const q = document.getElementById("filterSearch").value.trim().toLowerCase();
+      /* 잠금(readonly) 상태에서는 값이 밀려 들어와도 검색어로 쓰지 않는다 */
+      const qEl = document.getElementById("filterSearch");
+      const q = (searchUnlocked && qEl && !qEl.hasAttribute("readonly")) ? qEl.value.trim().toLowerCase() : "";
       return BLOG_ITEMS.map(getPost).filter(p => {
         if (currentTab !== "ALL" && p.channel !== currentTab) return false;
         if (cat !== "ALL" && p.category !== cat) return false;
@@ -1325,6 +1410,108 @@
         }
         return true;
       });
+    }
+
+    /* ── 나란히 비교: 어절(공백) 단위 LCS diff ── */
+    function normPara(s) {
+      return String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+    }
+    function wordDiffSides(a, b) {
+      const A = normPara(a).split(/(\s+)/).filter(x => x.length);
+      const B = normPara(b).split(/(\s+)/).filter(x => x.length);
+      const n = A.length, m = B.length;
+      const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+      for (let i = n - 1; i >= 0; i--) {
+        for (let j = m - 1; j >= 0; j--) {
+          dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const left = [], right = [];
+      /* 같은 종류(동일/삭제/추가) 토큰은 이어 붙여 "이 문장은…"처럼 한 덩어리로 표시 */
+      const push = (arr, t, k) => {
+        if (arr.length && arr[arr.length - 1].k === k) arr[arr.length - 1].t += t;
+        else arr.push({ t, k });
+      };
+      let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (A[i] === B[j]) {
+          push(left, A[i], 0); push(right, B[j], 0);
+          i++; j++;
+        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+          push(left, A[i], -1); i++;
+        } else {
+          push(right, B[j], 1); j++;
+        }
+      }
+      while (i < n) push(left, A[i++], -1);
+      while (j < m) push(right, B[j++], 1);
+      return { left, right };
+    }
+    function renderDiffSide(segs) {
+      return segs.map(s => s.k === 0
+        ? escapeHtml(s.t)
+        : (s.k < 0
+          ? `<del class="cmp-del">${escapeHtml(s.t)}</del>`
+          : `<ins class="cmp-ins">${escapeHtml(s.t)}</ins>`)
+      ).join("");
+    }
+    function buildCompareHtml(p, rightIdx) {
+      const leftVer = p.versions[0];
+      const rightVer = p.versions[rightIdx] || p.versions[p.versions.length - 1];
+      const leftSecs = leftVer.sections || [];
+      const rightSecs = rightVer.sections || [];
+      const total = Math.max(leftSecs.length, rightSecs.length);
+      const rows = [];
+      let changed = 0, same = 0;
+      for (let i = 0; i < total; i++) {
+        const hasL = i < leftSecs.length, hasR = i < rightSecs.length;
+        const a = hasL ? leftSecs[i] : "";
+        const b = hasR ? rightSecs[i] : "";
+        const isChanged = normPara(a) !== normPara(b);
+        if (isChanged) changed++; else same++;
+        let leftHtml, rightHtml;
+        if (!isChanged) {
+          leftHtml = escapeHtml(normPara(a));
+          rightHtml = escapeHtml(normPara(b));
+        } else {
+          const d = wordDiffSides(a, b);
+          leftHtml = hasL ? renderDiffSide(d.left) : `<span class="cmp-missing">원본에 없는 문단</span>`;
+          rightHtml = hasR ? renderDiffSide(d.right) : `<span class="cmp-missing">이 버전에 없는 문단</span>`;
+        }
+        rows.push({ i, isChanged, html: `
+          <div class="cmp-row ${isChanged ? "is-changed" : "is-same"}" data-cmp-row="${i}">
+            <div class="cmp-cell orig ${isChanged ? "changed" : "same"}" data-side="orig">
+              <div class="cmp-cell-tag">v1 원본${isChanged ? " · 변경" : " · 동일"}</div>
+              <p class="cmp-text">${leftHtml}</p>
+            </div>
+            <div class="cmp-cell mod ${isChanged ? "changed" : "same"}" data-side="mod">
+              <div class="cmp-cell-tag">${escapeHtml(rightVer.label)} 수정본${isChanged ? " · 변경" : " · 동일"}</div>
+              <p class="cmp-text">${rightHtml}</p>
+            </div>
+          </div>` });
+      }
+      const only = !!compareOnlyChanged[p.id];
+      const shown = only ? rows.filter(r => r.isChanged) : rows;
+      const emptyChanged = only && !shown.length;
+      return `
+        <div class="cmp-wrap" data-cmp="1">
+          <div class="cmp-head">
+            <div class="cmp-chips" id="cmpSummary">
+              <span class="cmp-chip">총 <b>${total}</b>문단</span><span class="cmp-sep">·</span>
+              <span class="cmp-chip is-changed">변경 <b>${changed}</b>문단</span><span class="cmp-sep">·</span>
+              <span class="cmp-chip is-same">동일 <b>${same}</b>문단</span>
+            </div>
+            <label class="cmp-only"><input type="checkbox" data-act="cmpOnly" data-id="${p.id}" ${only ? "checked" : ""} /> 변경된 문단만 보기</label>
+          </div>
+          <div class="cmp-col-head" aria-hidden="true">
+            <div class="cmp-col-name"><span class="cmp-dot orig"></span>왼쪽 · v1 원본</div>
+            <div class="cmp-col-name"><span class="cmp-dot mod"></span>오른쪽 · ${escapeHtml(rightVer.label)} 수정본</div>
+          </div>
+          <div class="cmp-grid">
+            ${emptyChanged ? `<div class="cmp-empty">변경된 문단이 없습니다 — v1 원본과 ${escapeHtml(rightVer.label)} 수정본이 모든 문단에서 같습니다.</div>` : shown.map(r => r.html).join("")}
+          </div>
+        </div>
+      `;
     }
 
     function renderPosts() {
@@ -1347,6 +1534,17 @@
           const verBtns = p.versions.map((v, i) =>
             `<button type="button" class="ver-btn ${i === vIdx ? "active" : ""}" data-act="ver" data-id="${p.id}" data-v="${i}">${escapeHtml(v.label)}</button>`
           ).join("");
+
+          const cmpOn = !!compareMode[p.id] && p.versions.length > 1;
+          const rightIdx = vIdx > 0 ? vIdx : p.versions.length - 1;
+          const rightVer = p.versions[rightIdx] || p.versions[p.versions.length - 1];
+          const cmpBtn = `<button type="button" class="cmp-toggle ${cmpOn ? "active" : ""} ${p.versions.length < 2 ? "is-disabled" : ""}" data-act="toggleCompare" data-id="${p.id}" aria-pressed="${cmpOn ? "true" : "false"}" title="${p.versions.length < 2 ? "수정본(v2)이 생기면 원본과 나란히 비교할 수 있어요" : (cmpOn ? "단일 보기로 전환" : "v1 원본과 나란히 비교")}">⇄ 나란히 비교${p.versions.length > 1 && !cmpOn ? `<span class="cmp-new">원본과 비교</span>` : ""}</button>`;
+          const hintText = cmpOn
+            ? `v1 원본 ↔ ${escapeHtml(rightVer.label)} 수정본 — 변경 문단은 왼쪽 회색 · 오른쪽 녹색`
+            : (p.versions.length > 1 ? "문단을 클릭해 문체 수정안 확인 · [나란히 비교]로 v1 원본과 비교" : "문단을 클릭해 문체 수정안을 확인하세요");
+          const guideHtml = (compareGuide[p.id] && p.versions.length < 2)
+            ? `<div class="cmp-guide" role="status">수정본(v2)이 생기면 원본과 나란히 비교할 수 있어요 · 문단을 클릭해 수정하거나 [아쉬운 점 · 추가 수정]으로 새 버전을 만드세요.</div>`
+            : "";
 
           const sel = selectedSec[p.id];
           const secHtml = curVer.sections.map((txt, idx) => {
@@ -1381,16 +1579,22 @@
             `<option value="${s}" ${p.status === s ? "selected" : ""}>${s}</option>`
           ).join("");
 
+          const bodyHtml = cmpOn
+            ? buildCompareHtml(p, rightIdx)
+            : `<div class="article-body">${secHtml}</div>`;
+
           readerHtml = `
             <div class="reader-panel">
               <div class="reader-bar">
                 <div class="version-tabs">
                   ${verBtns}
-                  <span class="reader-hint">문단을 클릭해 문체 수정안을 확인하세요</span>
+                  ${cmpBtn}
+                  <span class="reader-hint">${hintText}</span>
                 </div>
                 <button class="btn btn-primary btn-sm" type="button" data-act="openFb" data-id="${p.id}">아쉬운 점 · 추가 수정</button>
               </div>
-              <div class="article-body">${secHtml}</div>
+              ${guideHtml}
+              ${bodyHtml}
               <div class="reader-footer">
                 <select class="status-select" data-act="status" data-id="${p.id}" aria-label="상태 변경">${stOpts}</select>
                 ${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--accent);text-decoration:none;">원문 열기 ↗</a>` : `<span style="font-size:12px;color:var(--text-subtle);">URL 미등록</span>`}
@@ -1493,9 +1697,27 @@
         e.stopPropagation();
         await openPostAndLoad(id);
       } else if (act === "ver") {
-        activeVersions[id] = Number(btn.dataset.v);
+        const vi = Number(btn.dataset.v);
+        activeVersions[id] = vi;
         delete selectedSec[id];
+        /* 비교 보기 중 v1 탭을 누르면 단일 v1 보기로 복귀 */
+        if (vi === 0) compareMode[id] = false;
         renderPosts();
+      } else if (act === "toggleCompare") {
+        const post = getPost(BLOG_ITEMS.find(x => x.id === id));
+        if (post.versions.length < 2) {
+          compareGuide[id] = true;
+          renderPosts();
+        } else {
+          const on = !compareMode[id];
+          compareMode[id] = on;
+          if (on) {
+            /* 왼쪽은 항상 v1 원본, 오른쪽은 현재(없으면 최신) 수정본 */
+            if ((activeVersions[id] || 0) === 0) activeVersions[id] = post.versions.length - 1;
+            delete selectedSec[id];
+          }
+          renderPosts();
+        }
       } else if (act === "clickSec") {
         if (e.target.closest(".rewrite-preview")) return;
         const idx = Number(btn.dataset.idx);
@@ -1566,6 +1788,7 @@
       const id = t.dataset.id;
       if (act === "check") patchPost(id, { checked: t.checked });
       if (act === "status") patchPost(id, { status: t.value });
+      if (act === "cmpOnly") { compareOnlyChanged[id] = !!t.checked; renderPosts(); }
     });
 
     /* Feedback Modal */
@@ -1635,7 +1858,7 @@
           const nextVers = [...post.versions, nextVer];
           activeVersions[fbTargetId] = nextVers.length - 1;
           patchPost(fbTargetId, { versions: nextVers, status: "수정 요청" });
-          showToast(`${nextVer.label} 새 버전이 생성되었습니다.`);
+          showToast(`${nextVer.label} 새 버전이 생성되었습니다 — [나란히 비교]로 v1 원본과 대조해 보세요.`);
         } catch (err) {
           await copyText(buildRegenPrompt(post, curVer, tags, memo), "수정 요청 문구(폴백)");
           if (err && err.message) showToast(err.message + " — 대신 수정 요청 문구를 복사했습니다.");
@@ -1677,7 +1900,37 @@
       });
     });
     ["filterCategory", "filterStatus"].forEach(id => document.getElementById(id).addEventListener("change", renderPosts));
-    document.getElementById("filterSearch").addEventListener("input", renderPosts);
+    /* 검색창 자동완성 차단: 처음에는 readonly 잠금 → 사용자가 직접 누르거나 포커스/터치한 순간 해제 */
+    const searchEl = document.getElementById("filterSearch");
+    function unlockFilterSearch() {
+      if (!searchEl) return;
+      searchUnlocked = true;
+      if (searchEl.hasAttribute("readonly")) searchEl.removeAttribute("readonly");
+    }
+    function guardFilterSearch() {
+      if (!searchEl || searchUnlocked) return;
+      if (!searchEl.hasAttribute("readonly")) searchEl.setAttribute("readonly", "");
+      if (searchEl.value !== "") searchEl.value = "";
+    }
+    ["pointerdown", "mousedown", "touchstart", "focus", "keydown"].forEach(evt => {
+      searchEl.addEventListener(evt, e => {
+        if (e && e.isTrusted === false) return;
+        unlockFilterSearch();
+      }, evt === "pointerdown" || evt === "mousedown" || evt === "touchstart" ? { passive: true } : undefined);
+    });
+    searchEl.addEventListener("input", e => {
+      /* 잠금 상태이거나 사용자 입력이 아닌 값(비밀번호 관리자·확장·스크립트 밀어넣기)은 비우고 무시 */
+      if (!searchUnlocked || searchEl.hasAttribute("readonly") || !e.isTrusted) {
+        if (searchEl.value !== "") searchEl.value = "";
+        renderPosts();
+        return;
+      }
+      renderPosts();
+    });
+    searchEl.addEventListener("blur", guardFilterSearch);
+    window.addEventListener("load", guardFilterSearch);
+    setTimeout(guardFilterSearch, 400);
+    setTimeout(guardFilterSearch, 1200);
     document.getElementById("btnResetFilters").addEventListener("click", () => {
       currentTab = "ALL";
       document.getElementById("filterCategory").value = "ALL";
@@ -1808,6 +2061,8 @@
     window.addEventListener("scroll", () => { if (tourIdx >= 0) placeTour(); }, { passive: true });
     document.addEventListener("keydown", e => { if (tourIdx >= 0 && e.key === "Escape") closeTour(false); });
 
+    /* 첫 renderPosts() 전에 검색창 잠금·빈 값 보장 (자동완성·확장 프로그램 선입력 차단) */
+    guardFilterSearch();
     renderAll();
     setTimeout(() => {
       let hidden = false;

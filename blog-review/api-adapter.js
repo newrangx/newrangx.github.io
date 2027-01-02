@@ -812,19 +812,56 @@
       sel.value = m;
     }
   }
+  /* ───────────── 비밀 입력칸 자동완성 차단 ─────────────
+     모달이 닫혀 있을 때는 DOM에 '활성 input[type=password]'가 0개가 되도록
+     type=text + CSS 마스킹(-webkit-text-security: disc) + readonly + disabled 로 잠근다.
+     모달이 열렸을 때만 실제 입력 가능한 password 칸으로 바꾼다. */
+  var SECRET_INPUT_IDS = ['geminiKeyInput', 'ghTokenInput'];
+  function hardenSecretInput(el) {
+    if (!el) return;
+    el.setAttribute('autocomplete', 'new-password');
+    el.setAttribute('autocorrect', 'off');
+    el.setAttribute('autocapitalize', 'off');
+    el.setAttribute('spellcheck', 'false');
+    el.setAttribute('data-lpignore', 'true');
+    el.setAttribute('data-1p-ignore', 'true');
+    el.setAttribute('data-form-type', 'other');
+  }
+  function lockSecretInputs() {
+    SECRET_INPUT_IDS.forEach(function (id) {
+      var el = $(id); if (!el) return;
+      hardenSecretInput(el);
+      el.value = '';
+      el.type = 'text';
+      el.classList.add('key-masked');
+      el.setAttribute('readonly', '');
+      el.disabled = true;
+    });
+    resetEye('btnGeminiEye'); resetEye('btnGhEye');
+  }
+  function unlockSecretInputs() {
+    SECRET_INPUT_IDS.forEach(function (id) {
+      var el = $(id); if (!el) return;
+      hardenSecretInput(el);
+      el.removeAttribute('readonly');
+      el.disabled = false;
+      el.classList.remove('key-masked');
+      el.value = '';
+      el.type = 'password';
+    });
+    resetEye('btnGeminiEye'); resetEye('btnGhEye');
+  }
   function openSettings(tab) {
     var m = $('settingsModal'); if (!m) return;
     setActiveTab(tab || 'gemini');
-    ['geminiKeyInput', 'ghTokenInput'].forEach(function (id) { var el = $(id); if (el) { el.value = ''; el.type = 'password'; } });
-    resetEye('btnGeminiEye'); resetEye('btnGhEye');
+    unlockSecretInputs();
     refreshKeyUi();
     m.classList.add('open');
     setTimeout(function () { try { (tab === 'github' ? $('ghTokenInput') : $('geminiKeyInput')).focus(); } catch (e) {} }, 30);
   }
   function closeSettings() {
     var m = $('settingsModal'); if (m) m.classList.remove('open');
-    ['geminiKeyInput', 'ghTokenInput'].forEach(function (id) { var el = $(id); if (el) { el.value = ''; el.type = 'password'; } });
-    resetEye('btnGeminiEye'); resetEye('btnGhEye');
+    lockSecretInputs();
   }
   function rerender() {
     try { if (typeof window.renderAll === 'function') window.renderAll(); } catch (e) {}
@@ -936,6 +973,7 @@
   };
 
   function init() {
+    try { lockSecretInputs(); } catch (e) {}
     try { bindUi(); } catch (e) {}
     try { decorate(); } catch (e) {}
     try { refreshKeyUi(); } catch (e) {}
