@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>롱블랙 문체 비교 (34편) — 기존 22편 · 신규 12편</title>
+<meta name="description" content="롱블랙 문체 비교 34편. 기존 22편과 신규 12편을 탭으로 전환해 한 화면에서 봅니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231D1D1F'/%3E%3Crect x='6' y='6' width='5' height='5' rx='1.4' fill='white'/%3E%3Crect x='13' y='6' width='5' height='5' rx='1.4' fill='white'/%3E%3Crect x='6' y='13' width='5' height='5' rx='1.4' fill='white'/%3E%3Crect x='13' y='13' width='5' height='5' rx='1.4' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#FFFFFF;--surface:#F5F5F7;--ink:#1D1D1F;--ink-2:#6E6E73;--ink-3:#86868B;--line:#E5E5EA;--bar-h:52px;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:var(--surface);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:14px;letter-spacing:-.01em;-webkit-text-size-adjust:100%}
+.bar{flex:0 0 auto;height:var(--bar-h);display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--bg);border-bottom:1px solid var(--line);position:relative;z-index:2}
+.crumb{display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.crumb .n{font-size:12.5px;font-weight:500;color:var(--ink-3)}
+.seg{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:11px;background:var(--surface);border:1px solid var(--line)}
+.seg-btn{appearance:none;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13.5px;font-weight:600;line-height:1;padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:background-color .16s ease,color .16s ease}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn[aria-selected="true"]{background:var(--ink);color:#FFFFFF}
+.seg-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.open{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;padding:7px 2px;border-radius:6px;white-space:nowrap}
+.open:hover{color:var(--ink-2)}
+.open svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.open:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.stage{position:relative;flex:1 1 auto;min-height:0;background:var(--surface)}
+.frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--surface)}
+.frame[hidden]{display:none}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink-3);font-size:13px;pointer-events:none;transition:opacity .18s ease}
+.load.is-off{opacity:0}
+@media (max-width:680px){
+  :root{--bar-h:50px}
+  .bar{gap:8px;padding:0 10px}
+  .crumb{display:none}
+  .seg{margin-right:auto}
+  .seg-btn{padding:8px 12px;font-size:13px}
+  .open{font-size:12.5px;gap:3px}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="crumb">롱블랙 문체 비교 <span class="n">34편</span></div>
+  <div class="seg" role="tablist" aria-label="비교판 선택">
+    <button class="seg-btn" type="button" role="tab" id="tab-old" aria-controls="pane-old" aria-selected="true" data-pane="old">기존 22편</button>
+    <button class="seg-btn" type="button" role="tab" id="tab-new" aria-controls="pane-new" aria-selected="false" tabindex="-1" data-pane="new">신규 12편</button>
+  </div>
+  <a class="open" id="openNew" href="compare-existing22-longblack-20270101.html" target="_blank" rel="noopener" title="선택한 비교판을 새 창에서 열기">새 창 열기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></a>
+</header>
+<main class="stage">
+  <iframe class="frame" id="pane-old" role="tabpanel" aria-labelledby="tab-old" title="기존 22편 롱블랙 문체 비교" src="compare-existing22-longblack-20270101.html"></iframe>
+  <iframe class="frame" id="pane-new" role="tabpanel" aria-labelledby="tab-new" title="네온 롱블랙 문체 비교 12편" data-src="compare-neon-longblack-20270101.html" hidden></iframe>
+  <div class="load" id="load" aria-hidden="true">불러오는 중</div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const PAGES = {
+    old: { src: 'compare-existing22-longblack-20270101.html', hash: '#22' },
+    new: { src: 'compare-neon-longblack-20270101.html', hash: '#12' }
+  };
+  const tabs = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+  const frames = { old: document.getElementById('pane-old'), new: document.getElementById('pane-new') };
+  const openNew = document.getElementById('openNew');
+  const load = document.getElementById('load');
+  const ready = { old: false, new: false };
+  let cur = 'old';
+
+  function keyFromHash() {
+    const h = (location.hash || '').replace('#', '').toLowerCase();
+    if (h === '12' || h === 'new' || h === 'neon') return 'new';
+    return 'old';
+  }
+  function frameReady(f) {
+    try { return !!f.getAttribute('src') && !!f.contentDocument && f.contentDocument.readyState === 'complete' && !!f.contentDocument.body; }
+    catch (e) { return false; }
+  }
+  Object.keys(frames).forEach((k) => {
+    const f = frames[k];
+    if (frameReady(f)) ready[k] = true;
+    f.addEventListener('load', () => {
+      ready[k] = true;
+      if (k === cur) load.classList.add('is-off');
+    });
+  });
+  function show(key, push) {
+    if (!PAGES[key]) key = 'old';
+    cur = key;
+    const pg = PAGES[key];
+    const f = frames[key];
+    if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+    Object.keys(frames).forEach((k) => { frames[k].hidden = (k !== key); });
+    tabs.forEach((t) => {
+      const on = t.getAttribute('data-pane') === key;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    openNew.setAttribute('href', pg.src);
+    if (push && location.hash !== pg.hash) {
+      try { history.replaceState(null, '', pg.hash); } catch (e) { location.hash = pg.hash; }
+    }
+    if (ready[key]) load.classList.add('is-off');
+    else load.classList.remove('is-off');
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.getAttribute('data-pane'), true));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      show(next.getAttribute('data-pane'), true);
+    });
+  });
+  window.addEventListener('hashchange', () => show(keyFromHash(), false));
+  show(keyFromHash(), false);
+  setTimeout(() => load.classList.add('is-off'), 4000);
+})();
+</script>
+</body>
+</html>

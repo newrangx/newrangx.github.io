@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v88 (01-02: 서브 메시지 경량화 · 갱신 날짜 타이틀 옆 · 상단 헤더 단순화 · 공덕초 v4/포스팅 초안 링크) */
+/* 메인 허브 · hub.js · v89 (01-02: 롱블랙 문체 비교 기존 22편·신규 12편 → 34편 1개 통합) */
 (() => {
   'use strict';
 
@@ -382,7 +382,11 @@
     /* v88 — 서브 메시지 경량화(#54452) */
     { url: 'https://newrangx.github.io/banjang-b-preview/',
       from: '글반장 오늘의 운세 B안 전·후 비교 · 변경 강조 토글 (라이브 반영 완료)',
-      to: '오늘의 운세 B안 전·후 비교' }
+      to: '오늘의 운세 B안 전·후 비교' },
+    /* v89 — 롱블랙 문체 비교 2종을 34편 1개로 통합 (2027-01-02) */
+    { url: 'https://newrangx.github.io/blog-preview/topics5-20261231/',
+      from: '공덕초 교표 v4 · 문체 비교 12편 · 마켓 가이드',
+      to: '공덕초 교표 v4 · 문체 비교 34편 · 마켓 가이드' }
   ];
 
   const DEFAULT_SITES = [
@@ -481,7 +485,7 @@
       id: 'bloggroup',
       name: '블로그 포스팅',
       url: 'https://newrangx.github.io/blog-preview/topics5-20261231/',
-      desc: '공덕초 교표 v4 · 문체 비교 12편 · 마켓 가이드',
+      desc: '공덕초 교표 v4 · 문체 비교 34편 · 마켓 가이드',
       locked: false
     },
     {
@@ -1140,6 +1144,7 @@
     'https://newrangx.github.io/blog-review/': ['newrangx/newrangx.github.io', 'blog-review'],
     'https://newrangx.github.io/blog-preview/gongdeok-emblem-redesign-20270101.html': ['newrangx/newrangx.github.io', 'blog-preview/gongdeok-emblem-redesign-20270101.html'],
     'https://newrangx.github.io/blog-preview/gongdeok-emblem-post-20270102.html': ['newrangx/newrangx.github.io', 'blog-preview/gongdeok-emblem-post-20270102.html'],
+    'https://newrangx.github.io/blog-preview/compare-longblack-34-20270102.html': ['newrangx/newrangx.github.io', 'blog-preview/compare-longblack-34-20270102.html'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
@@ -1149,6 +1154,7 @@
     'https://newrangx.github.io/blog-review/': '2027-01-02T13:15:00+09:00',
     'https://newrangx.github.io/blog-preview/gongdeok-emblem-redesign-20270101.html': '2027-01-02T17:55:00+09:00',
     'https://newrangx.github.io/blog-preview/gongdeok-emblem-post-20270102.html': '2027-01-02T17:55:00+09:00',
+    'https://newrangx.github.io/blog-preview/compare-longblack-34-20270102.html': '2027-01-02T18:15:00+09:00',
     'https://newrangx.github.io/writing-coach/': '2027-01-02T12:05:00+09:00',
     'https://newrangx.github.io/style-checker/': '2027-01-01T13:35:00+09:00',
     'https://newrangx.github.io/ops-dashboard/': '2026-12-29T11:56:22+09:00',
@@ -1923,8 +1929,7 @@
     bloggroup: [
       { label: '공덕초 교표 벡터 v4', sub: '피클·지과장·좌우 대칭', url: 'https://newrangx.github.io/blog-preview/gongdeok-emblem-redesign-20270101.html', name: '공덕초 교표 정밀 벡터 v4 — 원본↔7종 겹침 비교 · 좌/우 기준 대칭 · 봉투 스테이셔너리 · 목업 5종' },
       { label: '공덕초 교표 포스팅 초안', sub: '원본↔벡터·폰트 비교', url: 'https://newrangx.github.io/blog-preview/gongdeok-emblem-post-20270102.html', name: '공덕초 교표 블로그 포스팅 초안 — 원본↔벡터·폰트 비교 (발행 전 미리보기)' },
-      { label: '기존 22편 롱블랙 비교', sub: 'blog-preview/compare-existing22-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/compare-existing22-longblack-20270101.html', name: '기존 22편 롱블랙 문체 비교 — 수정 전 원본 백업 vs 롱블랙 문체 가이드 v1 반영본 문장 단위 색 구분' },
-      { label: '네온 롱블랙 문체 비교 (12편)', sub: 'blog-preview/compare-neon-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/compare-neon-longblack-20270101.html', name: '네온 롱블랙 문체 비교 (12편) — 1차 원본·지과장 네온 원문·최종 발행본 문장 단위 색 구분 비교' },
+      { label: '롱블랙 문체 비교 (34편)', sub: '기존 22편 · 신규 12편', url: 'https://newrangx.github.io/blog-preview/compare-longblack-34-20270102.html', name: '롱블랙 문체 비교 (34편) — 기존 22편·신규 12편 탭 전환 통합' },
       { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' },
       { label: '국내 마켓 15곳 비교 가이드 (출처 52건)', sub: 'blog-preview/korea-markets-guide-20270101.html', url: 'https://newrangx.github.io/blog-preview/korea-markets-guide-20270101.html', name: '국내 마켓 15곳 비교 가이드 — 스마트스토어·쿠팡·아이디어스 등 수수료·정산·입점 조건 (2027-01-01 확인, 출처 52건)' },
       { label: '해외판매 준비 가이드 v2 (출처 65건)', sub: 'blog-preview/global-sales-guide-20261231.html', url: 'https://newrangx.github.io/blog-preview/global-sales-guide-20261231.html', name: '해외판매 준비 가이드 v2 — 가입 순서·수수료·통관·세무 (지과장·뮤대리 교차 검증 55건, 출처 65건, 체크리스트 25항목, 영문 CS 6종)' },
