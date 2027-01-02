@@ -396,49 +396,88 @@
       background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
       padding: 8px 11px;
     }
-    .cmp-wrap { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-    .cmp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .cmp-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .cmp-chip {
-      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      border: 1px solid var(--border-strong); background: var(--bg); color: var(--text-secondary); white-space: nowrap;
+    /* v6: 연속 2열 통 문서 비교 — 바탕 #F5F5F7 ↔ 문서 면 #FFFFFF · 본문 #1D1D1F */
+    .cmp-wrap {
+      background: #F5F5F7; border-radius: 14px; padding: 12px 12px 14px;
+      display: flex; flex-direction: column; gap: 10px; min-width: 0;
     }
-    .cmp-chip b { font-family: var(--font-mono); }
-    .cmp-chip.is-changed { background: #F4F5F7; border-color: #dde1e6; color: #5F6672; }
-    .cmp-chip.is-same { background: var(--bg); border-color: var(--border); color: var(--text-subtle); }
-    .cmp-sep { font-size: 11.5px; color: var(--text-subtle); }
-    .cmp-only { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
-    .cmp-only input { accent-color: var(--accent); cursor: pointer; }
-    .cmp-col-head { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .cmp-col-name { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--text-subtle); }
-    .cmp-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .cmp-dot.orig { background: #8D95A0; }
-    .cmp-dot.mod { background: #2F855A; }
-    .cmp-grid { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-    .cmp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; min-width: 0; }
-    .cmp-cell {
-      background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 10px 12px; min-width: 0;
+    .cmp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; padding: 0 4px; }
+    .cmp-summary { font-size: 12.5px; font-weight: 600; color: #6E6E73; letter-spacing: -0.01em; white-space: nowrap; }
+    .cmp-summary b { font-family: var(--font-mono); color: #1D1D1F; font-weight: 700; }
+    .cmp-head-tools { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+    .cmp-only { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #4A4A4F; cursor: pointer; white-space: nowrap; }
+    .cmp-only input { accent-color: #1D1D1F; cursor: pointer; }
+    .cmp-viewswitch { display: inline-flex; padding: 2px; border-radius: 999px; background: #E8E8ED; }
+    .cmp-vbtn { font-family: inherit; font-size: 12px; font-weight: 600; border: 0; background: transparent; color: #6E6E73; padding: 4px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .cmp-vbtn:hover { color: #1D1D1F; }
+    .cmp-vbtn.active { background: #FFFFFF; color: #1D1D1F; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .cmp-jump { font-family: inherit; font-size: 12px; font-weight: 600; color: #1E5E35; background: #E7F5EC; border: 1px solid #C8E6D2; border-radius: 999px; padding: 4px 11px; cursor: pointer; white-space: nowrap; }
+    .cmp-jump:hover { background: #DCF2E3; }
+    .cmp-jump[hidden] { display: none; }
+    .cmp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-width: 0; }
+    .cmp-col { min-width: 0; }
+    .cmp-col-scroll {
+      position: relative; min-width: 0; background: #FFFFFF; border-radius: 12px;
+      max-height: min(72vh, 680px); overflow-y: auto; overflow-x: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      scrollbar-width: thin; overscroll-behavior: contain;
     }
-    .cmp-cell-tag { font-size: 11px; font-weight: 700; color: var(--text-subtle); margin-bottom: 6px; }
-    .cmp-text { margin: 0; font-size: 14px; line-height: 1.72; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
-    .cmp-cell.orig.changed { background: #F4F5F7; border-color: #dde1e6; }
-    .cmp-cell.orig.changed .cmp-cell-tag { color: #5F6672; }
-    .cmp-cell.orig.changed .cmp-text { color: #5F6672; }
+    .cmp-col-label {
+      position: sticky; top: 0; z-index: 4;
+      display: flex; align-items: center; gap: 6px;
+      padding: 10px 18px 9px; border-radius: 12px 12px 0 0;
+      background: rgba(255,255,255,0.94);
+      -webkit-backdrop-filter: saturate(180%) blur(10px); backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid #ECECF0;
+      font-size: 12px; font-weight: 700; color: #6E6E73;
+    }
+    .cmp-col-label .cmp-col-ver { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: #86868B; }
+    .cmp-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+    .cmp-dot.orig { background: #AEAEB2; }
+    .cmp-dot.mod { background: #58B77A; }
+    .cmp-doc { padding: 4px 8px 18px; display: flex; flex-direction: column; min-width: 0; }
+    .cmp-para {
+      position: relative; margin: 0; padding: 10px 12px; border-radius: 8px;
+      font-size: 14.5px; line-height: 1.78; color: #1D1D1F;
+      word-break: keep-all; overflow-wrap: anywhere;
+      cursor: pointer; outline: none; scroll-margin: 56px;
+      transition: background-color .14s ease, box-shadow .14s ease;
+    }
+    .cmp-para:focus-visible { box-shadow: 0 0 0 2px #AEAEB2; }
+    .cmp-para-chip {
+      float: right; margin: 5px 0 2px 10px;
+      font-size: 10.5px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em;
+      padding: 1px 7px; border-radius: 999px; white-space: nowrap; user-select: none;
+    }
+    .cmp-para[data-state="same"] .cmp-para-chip { color: #C2C2C7; background: transparent; }
+    .cmp-para[data-side="orig"][data-state="changed"] .cmp-para-chip { color: #6E6E73; background: #ECEEF2; }
+    .cmp-para[data-side="mod"][data-state="changed"] .cmp-para-chip { color: #1E5E35; background: #E7F5EC; }
+    .cmp-para.is-empty { color: #AEAEB2; font-size: 12.5px; line-height: 1.55; padding: 12px 14px; }
+    .cmp-para.is-empty[data-side="orig"] .cmp-para-chip { color: #6E6E73; background: #ECEEF2; }
+    .cmp-para.is-empty[data-side="mod"] .cmp-para-chip { color: #1E5E35; background: #E7F5EC; }
+    .cmp-para.is-empty .cmp-para-text { color: #AEAEB2; }
+    .cmp-para-text { display: block; overflow-wrap: anywhere; }
     .cmp-del {
-      background: #E9ECEF; color: #8D95A0; text-decoration: line-through;
-      text-decoration-color: #8D95A0; border-radius: 3px; padding: 0 2px;
+      background: #ECEEF2; color: #6E6E73; text-decoration: line-through; text-decoration-color: #8E8E93;
+      border-radius: 4px; padding: 0 3px;
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
     }
-    .cmp-cell.mod.changed { background: #F2FAF4; border-color: #cfe8d7; }
-    .cmp-cell.mod.changed .cmp-cell-tag { color: #1B4332; }
-    .cmp-cell.mod.changed .cmp-text { color: #1B4332; }
-    .cmp-ins { background: #DCF2E2; color: #1E5E35; border-radius: 3px; padding: 0 2px; text-decoration: none; }
-    .cmp-missing { color: var(--text-subtle); font-style: italic; }
+    .cmp-ins {
+      background: #E7F5EC; color: #1E5E35; text-decoration: none;
+      border-radius: 4px; padding: 0 3px;
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    }
+    /* 호버 미리보기 — 왼쪽(이전 글) 무채색 #EAECEF · 오른쪽(수정된 글) 은은한 녹색 #DCF2E3 + 부드러운 윤곽 */
+    .cmp-para.is-hover, .cmp-para.is-hover-peer { background: #EAECEF; }
+    .cmp-para[data-side="mod"].is-hover, .cmp-para[data-side="mod"].is-hover-peer { background: #DCF2E3; box-shadow: 0 0 0 1.5px #BFE3CB; }
+    .cmp-para[data-side="orig"].is-hover { box-shadow: 0 0 0 1.5px #D5D9DE; }
+    /* 클릭 고정 — 호버보다 한 단계 진하게 + 2px 윤곽 (호버 규칙 뒤에 둬 고정이 항상 우선) */
+    .cmp-para[data-side="orig"].is-pinned { background: #E3E6EA; box-shadow: 0 0 0 2px #C4C9D0; }
+    .cmp-para[data-side="mod"].is-pinned { background: #CFEBD9; box-shadow: 0 0 0 2px #8FC7A3; }
     .cmp-empty {
-      font-size: 12.5px; color: var(--text-secondary); background: var(--bg);
-      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 13px;
+      font-size: 12.5px; color: #6E6E73; background: #FFFFFF;
+      border-radius: 12px; padding: 16px 18px;
     }
-
     .article-body {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -790,9 +829,13 @@
 
     @media (max-width: 820px) {
       .summary-grid { grid-template-columns: repeat(2, 1fr); }
-      .cmp-col-head { display: none; }
-      .cmp-row { grid-template-columns: 1fr; gap: 8px; }
-      .cmp-grid { gap: 18px; }
+    }
+    @media (max-width: 768px) {
+      .cmp-cols { grid-template-columns: 1fr; gap: 12px; }
+      .cmp-col-scroll { max-height: none; overflow: visible; }
+      .cmp-col-label { position: static; }
+      .cmp-para { font-size: 14px; padding: 9px 10px; }
+      .cmp-doc { padding: 4px 6px 14px; }
     }
     @media (max-width: 600px) {
       .publish-bar .pub-btns { margin-left: 0; width: 100%; }
@@ -805,8 +848,8 @@
       .post-right { width: 100%; justify-content: flex-end; }
       .reader-panel { padding: 14px; }
       .article-body { padding: 12px; }
-      .cmp-cell { padding: 9px 10px; }
-      .cmp-text { font-size: 13.5px; }
+      .cmp-wrap { padding: 10px 10px 12px; }
+      .cmp-para { font-size: 13.5px; }
     }
   </style>
 </head>
@@ -966,11 +1009,11 @@
           <ol class="set-steps">
             <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> 를 엽니다. (Google AI Studio — 무료)</li>
             <li>Google 계정으로 로그인하고 <b>Create API key(API 키 만들기)</b>를 누릅니다.</li>
-            <li><b>AIza…</b>로 시작하는 키를 복사해 아래 칸에 붙여넣고 <b>저장</b>을 누릅니다.</li>
+            <li><b>AQ.…</b>(또는 예전 방식의 <b>AIza…</b>)로 시작하는 키를 복사해 아래 칸에 붙여넣고 <b>저장</b>을 누릅니다.</li>
           </ol>
           <label class="set-label" for="geminiKeyInput">내 Gemini API 키</label>
           <div class="key-row">
-            <input id="geminiKeyInput" type="text" class="key-masked" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="AIza…" readonly disabled />
+            <input id="geminiKeyInput" type="text" class="key-masked" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="AQ.… (또는 AIza…)" readonly disabled />
             <button class="btn btn-sm" id="btnGeminiEye" type="button" aria-pressed="false">보기</button>
           </div>
           <div class="key-row key-actions">
@@ -1266,6 +1309,8 @@
     let compareMode = {};        // postId -> true 면 나란히 비교 보기
     let compareOnlyChanged = {}; // postId -> true 면 변경된 문단만 표시
     let compareGuide = {};       // postId -> true 면 (v1만 있을 때) 안내 1줄 표시
+    let cmpPinned = {};          // postId -> 고정(클릭 선택)한 문단 인덱스
+    let cmpPinnedSide = {};      // postId -> 고정을 시작한 컬럼 ("orig" | "mod")
     let searchUnlocked = false;  // 사용자가 직접 누르기 전에는 readonly 잠금 유지 (자동완성 차단)
     let fbTargetId = null;
     let fbDraftTags = new Set();
@@ -1412,7 +1457,7 @@
       });
     }
 
-    /* ── 나란히 비교: 어절(공백) 단위 LCS diff ── */
+    /* ── 나란히 비교 v6: 문단 정렬(유사도 DP) + 어절(공백) 단위 LCS diff + 연속 2열 문서 ── */
     function normPara(s) {
       return String(s == null ? "" : s).replace(/\s+/g, " ").trim();
     }
@@ -1455,61 +1500,141 @@
           : `<ins class="cmp-ins">${escapeHtml(s.t)}</ins>`)
       ).join("");
     }
+    /* 어절 LCS 기반 문단 유사도 (0~1) — 1이면 같은 문단 */
+    function paraWordSim(a, b) {
+      if (a === b) return 1;
+      const A = a ? a.split(" ").filter(Boolean) : [];
+      const B = b ? b.split(" ").filter(Boolean) : [];
+      if (!A.length || !B.length) return 0;
+      if (A.length * B.length > 400000) return 0;
+      const n = A.length, m = B.length;
+      const row = new Array(m + 1).fill(0);
+      for (let i = 1; i <= n; i++) {
+        let diag = 0;
+        for (let j = 1; j <= m; j++) {
+          const tmp = row[j];
+          row[j] = A[i - 1] === B[j - 1] ? diag + 1 : Math.max(row[j], row[j - 1]);
+          diag = tmp;
+        }
+      }
+      return (2 * row[m]) / (n + m);
+    }
+    /* 문단 수가 달라도(추가·삭제) 원문↔수정본 대응을 유지하는 전역 정렬:
+       쌍 비용 = 1 - 유사도, 건너뛰기 비용 = 1 → 같은 문단은 0, 고쳐 쓴 문단은 1 미만으로 짝지어지고, 새 문단만 건너뛴다 */
+    function alignCompareParagraphs(leftSecs, rightSecs) {
+      const n = leftSecs.length, m = rightSecs.length;
+      const L = leftSecs.map(normPara), R = rightSecs.map(normPara);
+      const GAP = 1;
+      const sims = Array.from({ length: n }, () => new Array(m).fill(null));
+      const simAt = (i, j) => (sims[i][j] == null ? (sims[i][j] = paraWordSim(L[i], R[j])) : sims[i][j]);
+      const cost = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+      const choice = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(""));
+      for (let i = 1; i <= n; i++) { cost[i][0] = i * GAP; choice[i][0] = "up"; }
+      for (let j = 1; j <= m; j++) { cost[0][j] = j * GAP; choice[0][j] = "left"; }
+      for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= m; j++) {
+          const diag = cost[i - 1][j - 1] + (1 - simAt(i - 1, j - 1));
+          const up = cost[i - 1][j] + GAP;
+          const lf = cost[i][j - 1] + GAP;
+          if (diag <= up && diag <= lf) { cost[i][j] = diag; choice[i][j] = "diag"; }
+          else if (up <= lf) { cost[i][j] = up; choice[i][j] = "up"; }
+          else { cost[i][j] = lf; choice[i][j] = "left"; }
+        }
+      }
+      const slots = [];
+      let i = n, j = m;
+      while (i > 0 || j > 0) {
+        const c = choice[i][j];
+        if (c === "diag") { slots.push({ left: i - 1, right: j - 1 }); i--; j--; }
+        else if (c === "up") { slots.push({ left: i - 1, right: null }); i--; }
+        else { slots.push({ left: null, right: j - 1 }); j--; }
+      }
+      slots.reverse();
+      return slots;
+    }
     function buildCompareHtml(p, rightIdx) {
       const leftVer = p.versions[0];
       const rightVer = p.versions[rightIdx] || p.versions[p.versions.length - 1];
       const leftSecs = leftVer.sections || [];
       const rightSecs = rightVer.sections || [];
-      const total = Math.max(leftSecs.length, rightSecs.length);
-      const rows = [];
-      let changed = 0, same = 0;
-      for (let i = 0; i < total; i++) {
-        const hasL = i < leftSecs.length, hasR = i < rightSecs.length;
-        const a = hasL ? leftSecs[i] : "";
-        const b = hasR ? rightSecs[i] : "";
-        const isChanged = normPara(a) !== normPara(b);
-        if (isChanged) changed++; else same++;
-        let leftHtml, rightHtml;
-        if (!isChanged) {
-          leftHtml = escapeHtml(normPara(a));
-          rightHtml = escapeHtml(normPara(b));
-        } else {
-          const d = wordDiffSides(a, b);
-          leftHtml = hasL ? renderDiffSide(d.left) : `<span class="cmp-missing">원본에 없는 문단</span>`;
-          rightHtml = hasR ? renderDiffSide(d.right) : `<span class="cmp-missing">이 버전에 없는 문단</span>`;
-        }
-        rows.push({ i, isChanged, html: `
-          <div class="cmp-row ${isChanged ? "is-changed" : "is-same"}" data-cmp-row="${i}">
-            <div class="cmp-cell orig ${isChanged ? "changed" : "same"}" data-side="orig">
-              <div class="cmp-cell-tag">v1 원본${isChanged ? " · 변경" : " · 동일"}</div>
-              <p class="cmp-text">${leftHtml}</p>
-            </div>
-            <div class="cmp-cell mod ${isChanged ? "changed" : "same"}" data-side="mod">
-              <div class="cmp-cell-tag">${escapeHtml(rightVer.label)} 수정본${isChanged ? " · 변경" : " · 동일"}</div>
-              <p class="cmp-text">${rightHtml}</p>
-            </div>
-          </div>` });
-      }
+      const slots = alignCompareParagraphs(leftSecs, rightSecs);
       const only = !!compareOnlyChanged[p.id];
-      const shown = only ? rows.filter(r => r.isChanged) : rows;
+      let changed = 0, same = 0;
+      const items = slots.map((s, k) => {
+        const a = s.left != null ? leftSecs[s.left] : null;
+        const b = s.right != null ? rightSecs[s.right] : null;
+        const isSame = a != null && b != null && normPara(a) === normPara(b);
+        if (isSame) same++; else changed++;
+        return { k, a, b, isSame };
+      });
+      const total = items.length;
+      const shown = only ? items.filter(it => !it.isSame) : items;
+      if (cmpPinned[p.id] != null && !shown.some(it => it.k === cmpPinned[p.id])) {
+        delete cmpPinned[p.id];
+        delete cmpPinnedSide[p.id];
+      }
+      const pinnedIdx = cmpPinned[p.id] != null ? cmpPinned[p.id] : null;
+
+      const leftHtml = [], rightHtml = [];
+      shown.forEach(it => {
+        const { k, a, b, isSame } = it;
+        const pinCls = pinnedIdx === k ? " is-pinned" : "";
+        const pressed = pinnedIdx === k ? "true" : "false";
+        let lBody, rBody, lChip = "동일", rChip = "동일";
+        let lState = "same", rState = "same", lCls = "is-same", rCls = "is-same";
+        if (isSame) {
+          lBody = escapeHtml(normPara(a)); rBody = escapeHtml(normPara(b));
+        } else if (a != null && b != null) {
+          const d = wordDiffSides(a, b);
+          lBody = renderDiffSide(d.left); rBody = renderDiffSide(d.right);
+          lChip = rChip = "수정됨"; lState = rState = "changed"; lCls = rCls = "is-changed";
+        } else if (a != null) {
+          /* 수정본에서 삭제된 문단 */
+          lBody = `<del class="cmp-del">${escapeHtml(normPara(a))}</del>`;
+          lChip = "삭제됨"; lState = "changed"; lCls = "is-changed";
+          rChip = "삭제됨"; rState = "empty"; rCls = "is-empty";
+          rBody = "수정된 글에는 없는 문단입니다 (수정본에서 삭제).";
+        } else {
+          /* 수정본에서 추가된 문단 */
+          rBody = `<ins class="cmp-ins">${escapeHtml(normPara(b))}</ins>`;
+          rChip = "추가됨"; rState = "changed"; rCls = "is-changed";
+          lChip = "추가됨"; lState = "empty"; lCls = "is-empty";
+          lBody = "이전 글에는 없는 문단입니다 (수정본에서 추가).";
+        }
+        leftHtml.push(`<div class="cmp-para ${lCls}${pinCls}" data-para-idx="${k}" data-side="orig" data-state="${lState}" tabindex="0" role="button" aria-pressed="${pressed}" aria-label="이전 글 문단 ${k + 1} · ${lChip}"><span class="cmp-para-chip">${lChip}</span><span class="cmp-para-text">${lBody}</span></div>`);
+        rightHtml.push(`<div class="cmp-para ${rCls}${pinCls}" data-para-idx="${k}" data-side="mod" data-state="${rState}" tabindex="0" role="button" aria-pressed="${pressed}" aria-label="수정된 글 문단 ${k + 1} · ${rChip}"><span class="cmp-para-chip">${rChip}</span><span class="cmp-para-text">${rBody}</span></div>`);
+      });
+
       const emptyChanged = only && !shown.length;
       return `
-        <div class="cmp-wrap" data-cmp="1">
+        <div class="cmp-wrap" data-cmp="1" data-id="${p.id}">
           <div class="cmp-head">
-            <div class="cmp-chips" id="cmpSummary">
-              <span class="cmp-chip">총 <b>${total}</b>문단</span><span class="cmp-sep">·</span>
-              <span class="cmp-chip is-changed">변경 <b>${changed}</b>문단</span><span class="cmp-sep">·</span>
-              <span class="cmp-chip is-same">동일 <b>${same}</b>문단</span>
+            <div class="cmp-summary" id="cmpSummary">총 <b>${total}</b>문단 · 변경 <b>${changed}</b> · 동일 <b>${same}</b></div>
+            <div class="cmp-head-tools">
+              <label class="cmp-only"><input type="checkbox" data-act="cmpOnly" data-id="${p.id}" ${only ? "checked" : ""} /> 변경된 문단만 보기</label>
+              <span class="cmp-viewswitch" role="group" aria-label="보기 전환">
+                <button type="button" class="cmp-vbtn" data-act="cmpView" data-id="${p.id}" data-view="single">글 보기</button>
+                <button type="button" class="cmp-vbtn active" data-act="cmpView" data-id="${p.id}" data-view="compare" aria-pressed="true">비교 보기</button>
+              </span>
+              <button type="button" class="cmp-jump" data-act="cmpJump" data-id="${p.id}" ${pinnedIdx == null ? "hidden" : ""}>상대 문단으로 이동</button>
             </div>
-            <label class="cmp-only"><input type="checkbox" data-act="cmpOnly" data-id="${p.id}" ${only ? "checked" : ""} /> 변경된 문단만 보기</label>
           </div>
-          <div class="cmp-col-head" aria-hidden="true">
-            <div class="cmp-col-name"><span class="cmp-dot orig"></span>왼쪽 · v1 원본</div>
-            <div class="cmp-col-name"><span class="cmp-dot mod"></span>오른쪽 · ${escapeHtml(rightVer.label)} 수정본</div>
-          </div>
-          <div class="cmp-grid">
-            ${emptyChanged ? `<div class="cmp-empty">변경된 문단이 없습니다 — v1 원본과 ${escapeHtml(rightVer.label)} 수정본이 모든 문단에서 같습니다.</div>` : shown.map(r => r.html).join("")}
-          </div>
+          ${emptyChanged
+            ? `<div class="cmp-empty">변경된 문단이 없습니다 — v1 원본과 ${escapeHtml(rightVer.label)} 수정본이 모든 문단에서 같습니다.</div>`
+            : `<div class="cmp-cols">
+              <section class="cmp-col" data-side="orig" aria-label="이전 글">
+                <div class="cmp-col-scroll" data-side="orig">
+                  <div class="cmp-col-label"><span class="cmp-dot orig"></span>이전 글 <span class="cmp-col-ver">${escapeHtml(leftVer.label)} 원본</span></div>
+                  <div class="cmp-doc">${leftHtml.join("")}</div>
+                </div>
+              </section>
+              <section class="cmp-col" data-side="mod" aria-label="수정된 글">
+                <div class="cmp-col-scroll" data-side="mod">
+                  <div class="cmp-col-label"><span class="cmp-dot mod"></span>수정된 글 <span class="cmp-col-ver">${escapeHtml(rightVer.label)} 수정본</span></div>
+                  <div class="cmp-doc">${rightHtml.join("")}</div>
+                </div>
+              </section>
+            </div>`}
         </div>
       `;
     }
@@ -1540,7 +1665,7 @@
           const rightVer = p.versions[rightIdx] || p.versions[p.versions.length - 1];
           const cmpBtn = `<button type="button" class="cmp-toggle ${cmpOn ? "active" : ""} ${p.versions.length < 2 ? "is-disabled" : ""}" data-act="toggleCompare" data-id="${p.id}" aria-pressed="${cmpOn ? "true" : "false"}" title="${p.versions.length < 2 ? "수정본(v2)이 생기면 원본과 나란히 비교할 수 있어요" : (cmpOn ? "단일 보기로 전환" : "v1 원본과 나란히 비교")}">⇄ 나란히 비교${p.versions.length > 1 && !cmpOn ? `<span class="cmp-new">원본과 비교</span>` : ""}</button>`;
           const hintText = cmpOn
-            ? `v1 원본 ↔ ${escapeHtml(rightVer.label)} 수정본 — 변경 문단은 왼쪽 회색 · 오른쪽 녹색`
+            ? `v1 원본 ↔ ${escapeHtml(rightVer.label)} 수정본 — 문단에 마우스를 올리면 반대편 대응 문단이 함께 강조 · 클릭하면 고정(Esc 해제)`
             : (p.versions.length > 1 ? "문단을 클릭해 문체 수정안 확인 · [나란히 비교]로 v1 원본과 비교" : "문단을 클릭해 문체 수정안을 확인하세요");
           const guideHtml = (compareGuide[p.id] && p.versions.length < 2)
             ? `<div class="cmp-guide" role="status">수정본(v2)이 생기면 원본과 나란히 비교할 수 있어요 · 문단을 클릭해 수정하거나 [아쉬운 점 · 추가 수정]으로 새 버전을 만드세요.</div>`
@@ -1701,7 +1826,11 @@
         activeVersions[id] = vi;
         delete selectedSec[id];
         /* 비교 보기 중 v1 탭을 누르면 단일 v1 보기로 복귀 */
-        if (vi === 0) compareMode[id] = false;
+        if (vi === 0) {
+          compareMode[id] = false;
+          delete cmpPinned[id];
+          delete cmpPinnedSide[id];
+        }
         renderPosts();
       } else if (act === "toggleCompare") {
         const post = getPost(BLOG_ITEMS.find(x => x.id === id));
@@ -1715,6 +1844,11 @@
             /* 왼쪽은 항상 v1 원본, 오른쪽은 현재(없으면 최신) 수정본 */
             if ((activeVersions[id] || 0) === 0) activeVersions[id] = post.versions.length - 1;
             delete selectedSec[id];
+            delete cmpPinned[id];
+            delete cmpPinnedSide[id];
+          } else {
+            delete cmpPinned[id];
+            delete cmpPinnedSide[id];
           }
           renderPosts();
         }
@@ -1777,6 +1911,16 @@
       } else if (act === "closeSec") {
         delete selectedSec[id];
         renderPosts();
+      } else if (act === "cmpView") {
+        /* 비교 뷰 상단 1줄 바의 [글 보기 | 비교 보기] 전환 */
+        if (btn.dataset.view === "single") {
+          compareMode[id] = false;
+          delete cmpPinned[id];
+          delete cmpPinnedSide[id];
+          renderPosts();
+        }
+      } else if (act === "cmpJump") {
+        jumpToCmpCounterpart(id);
       } else if (act === "openFb") {
         openFeedbackModal(id);
       }
@@ -1790,6 +1934,116 @@
       if (act === "status") patchPost(id, { status: t.value });
       if (act === "cmpOnly") { compareOnlyChanged[id] = !!t.checked; renderPosts(); }
     });
+
+    /* ── 비교 뷰 v6: 양방향 호버 · 클릭 고정 · 상대 문단으로 이동 ── */
+    function cmpWrapOf(el) { return el && el.closest ? el.closest(".cmp-wrap") : null; }
+    function cmpParasOf(wrap, idx) {
+      if (!wrap) return [];
+      return [...wrap.querySelectorAll(`.cmp-para[data-para-idx="${idx}"]`)];
+    }
+    function clearCmpHover(wrap) {
+      if (!wrap) return;
+      wrap.querySelectorAll(".cmp-para.is-hover, .cmp-para.is-hover-peer").forEach(el => el.classList.remove("is-hover", "is-hover-peer"));
+    }
+    function applyCmpHover(para) {
+      const wrap = cmpWrapOf(para); if (!wrap) return;
+      clearCmpHover(wrap);
+      cmpParasOf(wrap, para.dataset.paraIdx).forEach(el => el.classList.add(el === para ? "is-hover" : "is-hover-peer"));
+    }
+    /* 대응 문단이 컬럼(스크롤 상자) 또는 화면 밖이면 부드럽게 가운데로 이동 */
+    function cmpScrollTarget(para) {
+      if (!para) return;
+      const sc = para.closest(".cmp-col-scroll");
+      const isScrollBox = sc && sc.scrollHeight > sc.clientHeight + 2 && getComputedStyle(sc).overflowY !== "visible";
+      if (isScrollBox) {
+        const sr = sc.getBoundingClientRect();
+        const label = sc.querySelector(".cmp-col-label");
+        const labelH = label ? label.getBoundingClientRect().height : 0;
+        const pr = para.getBoundingClientRect();
+        const topIn = pr.top - sr.top, bottomIn = pr.bottom - sr.top;
+        if (topIn >= labelH + 2 && bottomIn <= sr.height - 2) return; /* 이미 보임 */
+        const target = sc.scrollTop + topIn - labelH - Math.max(8, (sr.height - labelH - pr.height) / 2);
+        sc.scrollTo({ top: Math.max(0, target), behavior: "smooth" });
+        return;
+      }
+      const pr = para.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (pr.top >= 0 && pr.bottom <= vh) return;
+      para.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    function setCmpPinnedUi(wrap, idx) {
+      if (!wrap) return;
+      wrap.querySelectorAll(".cmp-para.is-pinned").forEach(el => { el.classList.remove("is-pinned"); el.setAttribute("aria-pressed", "false"); });
+      const jump = wrap.querySelector(".cmp-jump");
+      if (idx == null) { if (jump) jump.hidden = true; return; }
+      cmpParasOf(wrap, idx).forEach(el => { el.classList.add("is-pinned"); el.setAttribute("aria-pressed", "true"); });
+      if (jump) jump.hidden = false;
+    }
+    function toggleCmpPin(para) {
+      const wrap = cmpWrapOf(para); if (!wrap) return;
+      const id = wrap.dataset.id;
+      const idx = Number(para.dataset.paraIdx);
+      clearCmpHover(wrap);
+      if (cmpPinned[id] === idx) {
+        delete cmpPinned[id]; delete cmpPinnedSide[id];
+        setCmpPinnedUi(wrap, null);
+        return;
+      }
+      cmpPinned[id] = idx;
+      cmpPinnedSide[id] = para.dataset.side;
+      setCmpPinnedUi(wrap, idx);
+      const other = cmpParasOf(wrap, idx).find(el => el !== para);
+      if (other) cmpScrollTarget(other);
+    }
+    function jumpToCmpCounterpart(id) {
+      const wrap = document.querySelector(`.cmp-wrap[data-id="${id}"]`);
+      if (!wrap) return;
+      const idx = cmpPinned[id];
+      if (idx == null) return;
+      const wantSide = cmpPinnedSide[id] === "orig" ? "mod" : "orig";
+      const target = wrap.querySelector(`.cmp-para[data-para-idx="${idx}"][data-side="${wantSide}"]`);
+      if (!target) return;
+      cmpPinnedSide[id] = wantSide;
+      cmpScrollTarget(target);
+    }
+    (function bindCmpEvents() {
+      const listEl = document.getElementById("postList");
+      if (!listEl) return;
+      listEl.addEventListener("mouseover", e => {
+        const para = e.target && e.target.closest ? e.target.closest(".cmp-para") : null;
+        if (!para) return;
+        if (e.relatedTarget && para.contains(e.relatedTarget)) return;
+        applyCmpHover(para);
+      });
+      listEl.addEventListener("mouseout", e => {
+        const nextPara = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".cmp-para") : null;
+        if (nextPara) return;
+        const from = e.target && e.target.closest ? e.target.closest(".cmp-wrap") : null;
+        if (from) clearCmpHover(from);
+      });
+      listEl.addEventListener("click", e => {
+        if (e.target && e.target.closest && e.target.closest("[data-act]")) return;
+        const para = e.target && e.target.closest ? e.target.closest(".cmp-para") : null;
+        if (!para) return;
+        toggleCmpPin(para);
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (document.querySelector(".modal-backdrop.open")) return;
+          document.querySelectorAll(".cmp-wrap").forEach(wrap => {
+            const id = wrap.dataset.id;
+            delete cmpPinned[id]; delete cmpPinnedSide[id];
+            setCmpPinnedUi(wrap, null);
+            clearCmpHover(wrap);
+          });
+          return;
+        }
+        if ((e.key === "Enter" || e.key === " ") && e.target && e.target.classList && e.target.classList.contains("cmp-para")) {
+          e.preventDefault();
+          toggleCmpPin(e.target);
+        }
+      });
+    })();
 
     /* Feedback Modal */
     function openFeedbackModal(id) {
