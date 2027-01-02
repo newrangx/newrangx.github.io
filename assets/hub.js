@@ -368,6 +368,13 @@
       locked: false
     },
     {
+      id: 'writingcoach',
+      name: '글쓰기 프레임워크 코치',
+      url: 'https://newrangx.github.io/writing-coach/',
+      desc: '10종 프레임워크 · 무료 편집/규칙 체크 + Google Gemini API 재작성',
+      locked: false
+    },
+    {
       id: 'addash',
       name: '검색 광고',
       url: 'https://newrangx.github.io/ad-dashboard/',
@@ -474,7 +481,7 @@
       ids: ['ops', 'morningbrief', 'routine', 'aicollab', 'hanwha'] },
     { id: 'ops', title: '운영 · 콘텐츠', sub: '인사이트 · 홈페이지 · 블로그 · SNS · 광고', open: true,
       icon: '<path d="M12 3.5 4 8l8 4.5L20 8z"/><path d="m4 12.5 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/>',
-      ids: ['marketinsight', 'homes', 'bloggroup', 'stylechecker', 'snsgroup', 'linkbio', 'addash'] },
+      ids: ['marketinsight', 'homes', 'bloggroup', 'stylechecker', 'writingcoach', 'snsgroup', 'linkbio', 'addash'] },
     { id: 'studio', title: '제작 스튜디오', sub: '배지 · 상장 · 굿즈 · 시안', open: false,
       icon: '<path d="M12 3.5 4.5 8v8l7.5 4.5 7.5-4.5V8z"/><path d="M12 12v8.5"/><path d="m4.5 8 7.5 4 7.5-4"/>',
       ids: ['promptreverse', 'minicert', 'badgeinsight', 'popstudio', 'badgelab', 'koreatourbadges', 'mountaingoods', 'schoolemblems', 'vintagecalendar', 'completioncerts', 'banjangbglab', 'illustratorsgallery', 'badge72review', 'banjangbpreview'] },
@@ -875,6 +882,7 @@
     ,vintagecalendar: '<rect x="3.5" y="5.5" width="17" height="14.5" rx="2.5"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/><path d="M8.5 14h2M13.5 14h2M8.5 17h2"/>'
     ,badge72review: '<rect x="4" y="3.5" width="16" height="17" rx="2.2"/><path d="M8 8.5h8M8 12h8M8 15.5h4.5"/><path d="m14.8 16.6 1.6 1.6 2.7-2.9"/>'
     ,stylechecker: '<rect x="3.5" y="4.5" width="5" height="15" rx="1.4"/><rect x="9.5" y="4.5" width="5" height="15" rx="1.4"/><rect x="15.5" y="4.5" width="5" height="15" rx="1.4"/><path d="m5 14.2 1.5 1.5 2.4-2.8"/>'
+    ,writingcoach: '<path d="M5 7.5h10M5 11.5h7"/><path d="M5 16.5h5"/><path d="m13.5 18 5-5 2.2 2.2-5 5-2.9.7z"/>'
   };
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
@@ -886,7 +894,7 @@
     minicert: 'sage', badgeinsight: 'sky',
     morningbrief: 'sand', blogpreview: 'mist', photoshoplab: 'sky', study: 'sky',
     illustratorlab: 'amber', procreatelab: 'lilac', englishkids: 'rose', englishadult: 'mist', addash: 'amber', badgelab: 'amber', linkbio: 'sky', banjangbglab: 'sage', mountaingoods: 'mist', completioncerts: 'sage', banjangbpreview: 'amber', taxcheck: 'sand', popstudio: 'amber', gbsnspreview: 'lilac', koreatourbadges: 'rose', bloggroup: 'mist', snsgroup: 'rose',
-    schoolemblems: 'sage', illustratorsgallery: 'lilac', vintagecalendar: 'amber', badge72review: 'amber', stylechecker: 'sky'
+    schoolemblems: 'sage', illustratorsgallery: 'lilac', vintagecalendar: 'amber', badge72review: 'amber', stylechecker: 'sky', writingcoach: 'sage'
   };
   function rowIcon(s) {
     const body = ICONS[s.id] || DEFAULT_ICON;
@@ -938,12 +946,14 @@
     'https://newrangx.github.io/vintage-calendar-board/': ['newrangx/vintage-calendar-board', ''],
     'https://newrangx.github.io/badge-72-review/': ['newrangx/newrangx.github.io', 'badge-72-review'],
     'https://newrangx.github.io/style-checker/': ['newrangx/newrangx.github.io', 'style-checker'],
+    'https://newrangx.github.io/writing-coach/': ['newrangx/newrangx.github.io', 'writing-coach'],
   };
   const STATUS_KEY = 'newrang-hub-updated-v1';
   const STATUS_TTL = 6 * 60 * 60 * 1000;
   /* 카드에 처음부터 보여 줄 갱신 시각 — 허브를 고칠 때마다 저장소 마지막 커밋 시각으로 맞춰 둔다.
      (GitHub API가 막혀도 빈 칸 대신 이 값이 남고, 받아 오면 더 새 값으로 바뀐다) */
   const UPDATED_BAKED = {
+    'https://newrangx.github.io/writing-coach/': '2027-01-02T12:30:00+09:00',
     'https://newrangx.github.io/style-checker/': '2027-01-01T13:35:00+09:00',
     'https://newrangx.github.io/ops-dashboard/': '2026-12-29T11:56:22+09:00',
     'https://newrangx.github.io/newrang-market-insight/': '2026-12-26T23:21:21+09:00',
