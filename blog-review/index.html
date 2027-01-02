@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>블로그 통합 검수 수정</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C3BB5'/%3E%3Ctext x='32' y='44' font-family='Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif' font-size='36' font-weight='800' text-anchor='middle' fill='%23ffffff'%3E뉴%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    /* UI 공통 원칙: 버튼·탭·카드·팝업·제목 어디에도 좌측 세로 라인 및 한쪽 음영을 두지 않고 사방 균형 1px 테두리로 통일 */
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f8fa;
+      --bg-muted: #f1f3f5;
+      --text: #191f28;
+      --text-secondary: #4e5968;
+      --text-subtle: #6b7684;
+      --border: #e5e8eb;
+      --border-strong: #cfd5dc;
+      --accent: #1e4e79;
+      --accent-hover: #163d61;
+      --accent-soft: #eef4fa;
+      --newrx: #0c6e46;
+      --newrx-soft: #ecf8f2;
+      --journal: #1e4e79;
+      --journal-soft: #eef4fa;
+      --warn-bg: #fff6e5;
+      --warn-text: #9a5b00;
+      --warn-border: #f3d69b;
+      --ok-bg: #ebfbee;
+      --ok-text: #216e39;
+      --ok-border: #b2f2bb;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --max-w: 1080px;
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.55;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .mode-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .mode-badge.api-on {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .mode-badge.fallback {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s;
+    }
+    .btn:hover { background: var(--bg-muted); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: #c5d9ec;
+      color: var(--accent);
+    }
+    .btn-soft:hover { background: #dfecf8; }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-subtle);
+    }
+    .btn-ghost:hover { background: var(--bg-muted); color: var(--text); }
+    .btn-sm { font-size: 12px; padding: 5px 10px; }
+
+    /* Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 20px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Collapsible Summary Board */
+    .summary-shell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .summary-toggle-bar {
+      width: 100%;
+      background: var(--bg);
+      border: none;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+    .summary-toggle-bar:hover { background: var(--bg-subtle); }
+    .summary-inline { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .summary-inline strong { color: var(--text); }
+    .summary-chevron { font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .summary-body {
+      display: none;
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .summary-body.open { display: block; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-value small { font-size: 13px; font-weight: 500; color: var(--text-subtle); margin-left: 3px; }
+    .stat-sub { font-size: 11.5px; color: var(--text-subtle); }
+    .progress-bar { width: 100%; height: 5px; background: var(--bg-muted); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .progress-fill { height: 100%; background: var(--accent); }
+    .progress-fill.newrx { background: var(--newrx); }
+    .progress-fill.journal { background: var(--journal); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-newrx { background: var(--newrx); }
+    .dot-journal { background: var(--journal); }
+
+    /* Channel Tabs */
+    .channel-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tab-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.12s;
+    }
+    .tab-btn:hover { background: var(--bg-muted); color: var(--text); }
+    .tab-btn.active { background: var(--text); border-color: var(--text); color: #fff; }
+    .tab-btn.active.is-newrx { background: var(--newrx); border-color: var(--newrx); }
+    .tab-btn.active.is-journal { background: var(--journal); border-color: var(--journal); }
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.06);
+      color: inherit;
+    }
+    .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); }
+
+    /* Compact Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+    .filter-bar select,
+    .filter-bar input {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+    .filter-bar input[type="search"] { flex: 1 1 200px; min-width: 160px; }
+    .filter-bar select:focus,
+    .filter-bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+    /* Post List Cards */
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .post-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.12s;
+    }
+    .post-card.is-open { border-color: var(--border-strong); }
+    .post-card-head {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .post-card-head:hover { background: #fafbfc; }
+    .post-left { display: flex; align-items: flex-start; gap: 11px; flex: 1; min-width: 0; }
+    .cb { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; margin-top: 3px; flex-shrink: 0; }
+    .post-info { min-width: 0; }
+    .post-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .ch-newrx { background: var(--newrx-soft); color: var(--newrx); border-color: #bfe4d3; }
+    .ch-journal { background: var(--journal-soft); color: var(--journal); border-color: #c5d9ec; }
+    .cat-tag { background: var(--bg-muted); color: var(--text-secondary); border-color: var(--border); }
+    .st-tag { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border); }
+    .st-tag.done { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .st-tag.req { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .post-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .post-meta { font-size: 12px; color: var(--text-subtle); margin-top: 3px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .post-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* Article Reader + Paragraph Click-to-Rewrite */
+    .reader-panel {
+      border-top: 1px solid var(--border);
+      background: #fafbfc;
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .reader-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .version-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .ver-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .ver-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .reader-hint { font-size: 12px; color: var(--text-subtle); }
+
+    .article-body {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sec-block {
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .sec-block:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+    }
+    .sec-block.is-selected {
+      background: var(--accent-soft);
+      border-color: #9abde0;
+    }
+    .sec-text {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text);
+    }
+    .sec-tip {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-subtle);
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+    .sec-block:hover .sec-tip,
+    .sec-block.is-selected .sec-tip { opacity: 1; }
+
+    .rewrite-preview {
+      margin-top: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      cursor: default;
+    }
+    .rewrite-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-wrap: wrap;
+    }
+    .rewrite-preview p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .rewrite-preview-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .reader-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .status-select {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Compact Strategy Card */
+    .panel-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+    .strategy-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .strategy-table th,
+    .strategy-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    .strategy-table thead th { background: var(--bg-subtle); font-size: 12px; color: var(--text-secondary); }
+    .strategy-table tr:last-child td { border-bottom: none; }
+    .dec-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .dec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .dec-label input { margin: 0; accent-color: var(--accent); }
+
+    /* Feedback Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-head h3 { margin: 0; font-size: 15.5px; }
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fb-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .fb-chip input { margin: 0; accent-color: var(--accent); }
+    .fb-chip.checked {
+      background: var(--accent-soft);
+      border-color: #9abde0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .memo-input {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+    }
+    .memo-input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
+    .modal-note { font-size: 12px; color: var(--text-subtle); margin: 0; }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Interactive First-Visit Guide Tour */
+    .tour-backdrop { position: fixed; inset: 0; z-index: 90; background: transparent; display: none; }
+    .tour-backdrop.open { display: block; }
+    .tour-spotlight {
+      position: fixed;
+      z-index: 91;
+      border-radius: 10px;
+      border: 2px solid #e03131;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.54);
+      pointer-events: none;
+      transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease;
+      display: none;
+    }
+    .tour-spotlight.open { display: block; }
+    .tour-dot {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #e03131;
+      border: 2px solid #fff;
+      animation: tourPulse 1.5s infinite;
+    }
+    @keyframes tourPulse {
+      0% { box-shadow: 0 0 0 0 rgba(224,49,49,0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(224,49,49,0); }
+      100% { box-shadow: 0 0 0 0 rgba(224,49,49,0); }
+    }
+    .tour-popover {
+      position: fixed;
+      z-index: 95;
+      width: min(336px, calc(100vw - 24px));
+      background: #fff;
+      border: 1px solid #cfd5dc;
+      border-radius: 12px;
+      padding: 15px 17px 13px;
+      box-shadow: 0 14px 36px rgba(15,23,42,0.2);
+      display: none;
+      transition: top 0.2s ease, left 0.2s ease;
+    }
+    .tour-popover.open { display: block; }
+    .tour-arrow {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border: 1px solid #cfd5dc;
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+      pointer-events: none;
+    }
+    .tour-arrow.pos-top { transform: rotate(-45deg); }
+    .tour-arrow.pos-bottom { transform: rotate(135deg); }
+    .tour-arrow.pos-left { transform: rotate(-135deg); }
+    .tour-arrow.pos-right { transform: rotate(45deg); }
+    .tour-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .tour-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff5f5;
+      border: 1px solid #ffc9c9;
+      color: #c92a2a;
+    }
+    .tour-step-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #e03131; }
+    .tour-title { margin: 0 0 5px; font-size: 14.5px; font-weight: 700; }
+    .tour-desc { margin: 0 0 13px; font-size: 13px; line-height: 1.55; color: var(--text-secondary); }
+    .tour-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .tour-foot-left { display: flex; align-items: center; gap: 4px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #191f28;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .empty-state { text-align: center; padding: 36px 20px; color: var(--text-subtle); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+    .footer { text-align: center; font-size: 12px; color: var(--text-subtle); padding-top: 6px; }
+
+    /* ── v4 연동 추가: 설정(API 키·GitHub 토큰) · 원클릭 발행 · 내보내기 ── */
+    .mode-badge { cursor: pointer; }
+    .mode-badge:hover { filter: brightness(0.97); }
+    .api-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--border-strong); margin-left: 5px; vertical-align: middle; }
+    .api-dot.on { background: var(--ok-text); }
+    .publish-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .publish-bar .source-note { font-size: 11.5px; color: var(--text-subtle); flex: 1 1 220px; min-width: 0; line-height: 1.45; }
+    .publish-bar .pub-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+    .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+    .modal-wide { max-width: 600px; }
+    .modal-scroll { max-height: min(72vh, 640px); overflow-y: auto; }
+    .modal-tabs { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-subtle); align-self: flex-start; }
+    .modal-tab { font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--text-secondary); cursor: pointer; }
+    .modal-tab.active { background: var(--bg); border-color: var(--border-strong); color: var(--text); }
+    .set-pane { display: none; flex-direction: column; gap: 10px; }
+    .set-pane.active { display: flex; }
+    .set-lead { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--text-secondary); }
+    .set-lead b { color: var(--text); }
+    .set-lead code, .set-note code, .set-steps code { font-family: var(--font-mono); font-size: 11.5px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 4px; padding: 1px 4px; }
+    .set-h { margin: 2px 0 0; font-size: 12.5px; font-weight: 800; color: var(--text); }
+    .set-steps { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.7; color: var(--text-secondary); }
+    .set-steps a { color: var(--accent); font-weight: 600; }
+    .set-label { font-size: 12px; font-weight: 700; color: var(--text); }
+    .key-row { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
+    .key-row input { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 12.5px; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); background: var(--bg); }
+    .key-row input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
+    .key-row select { flex: 1; min-width: 0; font-family: inherit; font-size: 12.5px; padding: 7px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); }
+    .key-actions { flex-wrap: wrap; }
+    .key-state { font-size: 11.5px; color: var(--text-subtle); margin-left: auto; }
+    .key-state.on { color: var(--ok-text); font-weight: 600; }
+    .set-note { font-size: 11.5px; line-height: 1.65; color: var(--text-subtle); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; }
+    .pub-rows { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 12px; background: var(--bg-subtle); }
+    .pub-row { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.55; }
+    .pub-row .k { flex: 0 0 84px; font-weight: 700; color: var(--text-subtle); }
+    .pub-row .v { flex: 1; min-width: 0; color: var(--text); word-break: break-word; overflow-wrap: anywhere; }
+    .pub-row .v code { font-family: var(--font-mono); font-size: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+    .pub-err { font-size: 12.5px; line-height: 1.6; color: var(--warn-text); background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: var(--radius-sm); padding: 8px 10px; display: none; white-space: pre-line; }
+    .pub-err.show { display: block; }
+    .pub-ok { font-size: 12.5px; line-height: 1.6; color: var(--ok-text); background: var(--ok-bg); border: 1px solid var(--ok-border); border-radius: var(--radius-sm); padding: 8px 10px; display: none; white-space: pre-line; }
+    .pub-ok.show { display: block; }
+    .pub-ok a { color: var(--ok-text); font-weight: 700; }
+
+    @media (max-width: 820px) {
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .publish-bar .pub-btns { margin-left: 0; width: 100%; }
+      .pub-row .k { flex-basis: 70px; }
+    }
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 12px 14px; }
+      .container { padding: 14px 12px 56px; gap: 13px; }
+      .post-card-head { flex-direction: column; align-items: flex-start; }
+      .post-right { width: 100%; justify-content: flex-end; }
+      .reader-panel { padding: 14px; }
+      .article-body { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 class="brand-title">블로그 통합 검수 수정</h1>
+        <span class="mode-badge" id="modeBadge">정적 폴백 모드</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary btn-sm" id="btnApiKey" type="button" aria-haspopup="dialog">설정 / API 키<span class="api-dot" id="apiKeyDot" aria-hidden="true"></span></button>
+        <button class="btn btn-soft btn-sm" id="btnStartTour" type="button">가이드 다시 보기</button>
+        <button class="btn btn-sm" id="btnExportJson" type="button">JSON 내보내기</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Collapsible Summary Board (default collapsed) -->
+    <section class="summary-shell" aria-label="현황 요약 보드">
+      <button class="summary-toggle-bar" id="btnToggleSummary" type="button" aria-expanded="false">
+        <span class="summary-inline" id="summaryInline"></span>
+        <span class="summary-chevron" id="summaryChevron">현황 펼치기 ▼</span>
+      </button>
+      <div class="summary-body" id="summaryBody">
+        <div class="summary-grid">
+          <div class="stat-card">
+            <div class="stat-label"><span>전체 원고</span></div>
+            <div class="stat-value" id="statTotal">0<small>건</small></div>
+            <div class="stat-sub" id="statTotalSub">대기 0건</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>확인 완료</span><span id="statRate" style="font-family:var(--font-mono);color:var(--accent);">0%</span></div>
+            <div class="stat-value" id="statChecked">0<small>건</small></div>
+            <div class="progress-bar"><div class="progress-fill" id="progressAll" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>네이버 블로그 (newrx)</span><span class="dot dot-newrx"></span></div>
+            <div class="stat-value" id="statNewrx">0<small>건</small></div>
+            <div class="stat-sub" id="statNewrxSub">완료 0건</div>
+            <div class="progress-bar"><div class="progress-fill newrx" id="progressNewrx" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>뉴랑 작업실</span><span class="dot dot-journal"></span></div>
+            <div class="stat-value" id="statJournal">0<small>건</small></div>
+            <div class="stat-sub" id="statJournalSub">완료 0건</div>
+            <div class="progress-bar"><div class="progress-fill journal" id="progressJournal" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Channel Tabs -->
+    <section aria-label="채널 분리 탭">
+      <div class="channel-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="ALL" role="tab" aria-selected="true">전체 <span class="tab-count" id="tabCountAll">0</span></button>
+        <button class="tab-btn is-newrx" data-tab="네이버 블로그(newrx)" role="tab" aria-selected="false"><span class="dot dot-newrx"></span>네이버 블로그(newrx) <span class="tab-count" id="tabCountNewrx">0</span></button>
+        <button class="tab-btn is-journal" data-tab="뉴랑 작업실" role="tab" aria-selected="false"><span class="dot dot-journal"></span>뉴랑 작업실 <span class="tab-count" id="tabCountJournal">0</span></button>
+      </div>
+    </section>
+
+    <!-- Compact Filter Bar -->
+    <section class="filter-bar" aria-label="필터">
+      <select id="filterCategory" aria-label="목적 필터">
+        <option value="ALL">목적 전체</option>
+        <option value="제작 기록">제작 기록</option>
+        <option value="마케팅 실험">마케팅 실험</option>
+        <option value="글반장 문장">글반장 문장</option>
+        <option value="AI 실험">AI 실험</option>
+        <option value="정보·리서치">정보·리서치</option>
+      </select>
+      <select id="filterStatus" aria-label="상태 필터">
+        <option value="ALL">상태 전체</option>
+        <option value="초안">초안</option>
+        <option value="제목 컨펌 필요">제목 컨펌 필요</option>
+        <option value="수정 요청">수정 요청</option>
+        <option value="배포 완료">배포 완료</option>
+      </select>
+      <input id="filterSearch" type="search" placeholder="제목 또는 본문 검색..." aria-label="검색" />
+      <button class="btn btn-sm" id="btnResetFilters" type="button">초기화</button>
+    </section>
+
+    <!-- Post List -->
+    <section class="post-list" id="postList" aria-label="글 목록"></section>
+
+    <!-- Collapsible Integration vs Separate Checklist (default collapsed) -->
+    <section class="summary-shell" aria-label="통합 vs 개별 운영 검토 체크리스트">
+      <button class="summary-toggle-bar" id="btnToggleStrategy" type="button" aria-expanded="false">
+        <span class="summary-inline">
+          <strong>통합 vs 개별 운영 검토</strong>
+          <span id="strategySummaryText" style="color:var(--text-subtle);">개별 유지 3 · 일부 연동 2 · 통합 검토 0</span>
+        </span>
+        <span class="summary-chevron" id="strategyChevron">펼치기 ▼</span>
+      </button>
+      <div class="summary-body" id="strategyBody">
+        <div class="table-wrap">
+          <table class="strategy-table">
+            <thead>
+              <tr>
+                <th style="width:120px;">기준</th>
+                <th>네이버 블로그 (newrx)</th>
+                <th>뉴랑 작업실</th>
+                <th style="width:240px;">결정</th>
+              </tr>
+            </thead>
+            <tbody id="strategyTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      기존 포스팅 개선·리라이팅 전용 · 1순위 API 연결 모드 / 2순위 정적 폴백 모드
+    </div>
+
+  </main>
+
+  <!-- Feedback Popup Modal ("아쉬운 점 · 추가 수정") -->
+  <div class="modal-backdrop" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="fbModalTitle">아쉬운 점 · 추가 수정</h3>
+        <button class="btn btn-sm" id="fbClose" type="button">닫기</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:13px;font-weight:600;color:var(--text);" id="fbPostTitle"></div>
+        <div class="chip-group" id="fbChips"></div>
+        <textarea class="memo-input" id="fbMemo" placeholder="추가로 바꾸고 싶은 내용을 짧게 적어 주세요."></textarea>
+        <p class="modal-note" id="fbModeNote"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="fbCancel" type="button">취소</button>
+        <button class="btn btn-primary" id="fbSubmit" type="button">새 버전 생성 / 요청 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Gemini API Key + GitHub Token) -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h3 id="settingsTitle">설정 · API 키</h3>
+        <button class="btn btn-sm" id="settingsClose" type="button">닫기</button>
+      </div>
+      <div class="modal-body modal-scroll">
+        <div class="modal-tabs" role="tablist" aria-label="설정 종류">
+          <button class="modal-tab active" id="tabGemini" type="button" role="tab" aria-selected="true" aria-controls="paneGemini">Gemini API 키</button>
+          <button class="modal-tab" id="tabGithub" type="button" role="tab" aria-selected="false" aria-controls="paneGithub">GitHub 발행 토큰</button>
+        </div>
+
+        <div class="set-pane active" id="paneGemini" role="tabpanel" aria-labelledby="tabGemini">
+          <p class="set-lead">키를 저장하면 <b>API 연결 모드</b>로 바뀌어 문단 클릭 시 AI 문체 수정안 미리보기, [아쉬운 점 · 추가 수정]에서 v2·v3 새 버전 실시간 생성이 켜집니다. 키가 없으면 <b>정적 폴백 모드</b>로 수정 요청 문구를 복사합니다.</p>
+          <h4 class="set-h">무료 발급 3단계</h4>
+          <ol class="set-steps">
+            <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> 를 엽니다. (Google AI Studio — 무료)</li>
+            <li>Google 계정으로 로그인하고 <b>Create API key(API 키 만들기)</b>를 누릅니다.</li>
+            <li><b>AIza…</b>로 시작하는 키를 복사해 아래 칸에 붙여넣고 <b>저장</b>을 누릅니다.</li>
+          </ol>
+          <label class="set-label" for="geminiKeyInput">내 Gemini API 키</label>
+          <div class="key-row">
+            <input id="geminiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" />
+            <button class="btn btn-sm" id="btnGeminiEye" type="button" aria-pressed="false">보기</button>
+          </div>
+          <div class="key-row key-actions">
+            <button class="btn btn-primary btn-sm" id="btnGeminiSave" type="button">저장</button>
+            <button class="btn btn-ghost btn-sm" id="btnGeminiDelete" type="button">삭제</button>
+            <span class="key-state" id="geminiKeyState">저장된 키 없음</span>
+          </div>
+          <label class="set-label" for="geminiModelSelect">모델</label>
+          <div class="key-row">
+            <select id="geminiModelSelect" aria-label="Gemini 모델">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (기본 · 빠름)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (고품질 · 느림)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="set-pane" id="paneGithub" role="tabpanel" aria-labelledby="tabGithub">
+          <p class="set-lead">[뉴랑 작업실에 발행] 버튼이 이 토큰으로 <code>newrangx/note</code> 저장소의 <code>posts/{slug}.md</code> 본문만 바꿔 커밋합니다. 커밋 후 약 1분 뒤 자동 빌드·발행됩니다.</p>
+          <h4 class="set-h">Fine-grained 토큰 발급 2줄</h4>
+          <ol class="set-steps">
+            <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a> → Repository access에서 <b>Only select repositories</b> → <b>newrangx/note</b> 1개만 선택</li>
+            <li>Permissions → Repository permissions → <b>Contents: Read and write</b> 로 설정하고 Generate token → <code>github_pat_…</code> 복사</li>
+          </ol>
+          <label class="set-label" for="ghTokenInput">내 GitHub 토큰 (Fine-grained PAT)</label>
+          <div class="key-row">
+            <input id="ghTokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" />
+            <button class="btn btn-sm" id="btnGhEye" type="button" aria-pressed="false">보기</button>
+          </div>
+          <div class="key-row key-actions">
+            <button class="btn btn-primary btn-sm" id="btnGhSave" type="button">저장</button>
+            <button class="btn btn-ghost btn-sm" id="btnGhDelete" type="button">삭제</button>
+            <span class="key-state" id="ghTokenState">저장된 토큰 없음</span>
+          </div>
+        </div>
+
+        <div class="set-note">두 값 모두 이 브라우저의 <b>localStorage</b>에만 저장되며 사이트 소스·Git에는 들어가지 않습니다. 공용 컴퓨터에서는 쓰고 난 뒤 <b>삭제</b>를 눌러 주세요. 글쓰기 프레임워크 코치와 Gemini 키를 함께 씁니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Publish Confirm Modal -->
+  <div class="modal-backdrop" id="pubModal" role="dialog" aria-modal="true" aria-labelledby="pubTitle">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h3 id="pubTitle">뉴랑 작업실에 발행</h3>
+        <button class="btn btn-sm" id="pubClose" type="button">닫기</button>
+      </div>
+      <div class="modal-body modal-scroll">
+        <p class="set-lead" id="pubLead"></p>
+        <div class="pub-rows" id="pubRows"></div>
+        <div class="pub-err" id="pubErr"></div>
+        <div class="pub-ok" id="pubOk"></div>
+      </div>
+      <div class="modal-foot" id="pubFoot">
+        <button class="btn btn-sm" id="pubCancel" type="button">취소</button>
+        <button class="btn btn-soft btn-sm" id="pubDownload" type="button">.md 파일 다운로드</button>
+        <button class="btn btn-sm" id="pubOpenSettings" type="button">설정 열기</button>
+        <button class="btn btn-primary btn-sm" id="pubConfirm" type="button">GitHub에 발행</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Visit Guide Tour -->
+  <div class="tour-backdrop" id="tourBackdrop"></div>
+  <div class="tour-spotlight" id="tourSpotlight"><span class="tour-dot"></span></div>
+  <div class="tour-popover" id="tourPopover" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <span class="tour-arrow" id="tourArrow"></span>
+    <div class="tour-head">
+      <span class="tour-step-pill" id="tourProgress">1 / 4</span>
+      <button class="btn btn-ghost btn-sm" id="tourSkip" type="button">건너뛰기</button>
+    </div>
+    <h3 class="tour-title" id="tourTitle"></h3>
+    <p class="tour-desc" id="tourDesc"></p>
+    <div class="tour-foot">
+      <div class="tour-foot-left">
+        <button class="btn btn-ghost btn-sm" id="tourNever" type="button">다시 보지 않기</button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sm" id="tourPrev" type="button">이전</button>
+        <button class="btn btn-primary btn-sm" id="tourNext" type="button">다음</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="api-adapter.js?v=1"></script>
+  <script>
+    /* =========================================================================
+       [1순위 백엔드 AI API 연동 슬롯]
+       기본값은 null(2순위 정적 폴백 모드).
+       피클이 아래 3개 메서드를 연결하면 자동으로 'API 연결 모드'로 전환됩니다.
+
+       window.BLOG_REWRITE_API = {
+         fetchPost: async ({ id, channel, url }) => ({
+           title: "실제 글 제목",
+           sections: ["문단 1", "문단 2", "문단 3"]
+         }),
+         rewriteSection: async ({ id, channel, category, sectionIndex, text }) => ({
+           revisedText: "채널 톤·성격에 맞춰 AI가 다듬은 문단",
+           note: "변경 요지 1줄"
+         }),
+         regenerateVersion: async ({ id, channel, category, currentVersion, sections, tags, memo }) => ({
+           versionLabel: "v2",
+           title: "재생성된 제목",
+           sections: ["새 문단 1", "새 문단 2", "새 문단 3"]
+         })
+       };
+       ========================================================================= */
+    /* api-adapter.js가 먼저 로드되어 window.BLOG_REWRITE_API를 채워 두면 그 객체를 그대로 쓴다. */
+    if (!window.BLOG_REWRITE_API) window.BLOG_REWRITE_API = null;
+
+    const FEEDBACK_TAGS = [
+      "너무 딱딱함",
+      "영업 멘트 느낌",
+      "결론이 늦음",
+      "문단이 김",
+      "톤 불일치",
+      "AI 상투어 있음",
+      "출처·팩트 보완",
+      "실무 경험 추가"
+    ];
+
+    /* [피클 데이터 교체 영역] actual 블로그 아카이브 JSON으로 교체 */
+    const BLOG_ITEMS = [
+      {
+        id: "jr-001",
+        channel: "뉴랑 작업실",
+        category: "정보·리서치",
+        status: "배포 완료",
+        title: "달력의 역사 — 기원·고대 역법·한국 달력 변천 (롱블랙 버전)",
+        date: "2026-12-31",
+        url: "https://newrangx.github.io/note/article/calendar-history/",
+        checked: true,
+        sections: [
+          "매일 벽이나 스마트폰에서 날짜를 확인하지만, 이 표가 지금 모양이 되기까지 수천 년의 오차 보정이 있었다.",
+          "가장 오래된 후보 중 하나인 이샹고 뼈(1950년 콩고 에드워드호 연안 발굴, 벨기에 왕립자연과학연구소 소장)부터 로마 율리우스력, 1582년 그레고리력까지 천문 오차를 줄이는 과정이 이어졌다.",
+          "조선 세종대에는 한양의 위도와 경도에 맞춘 독자 역법 계산 체계인 칠정산이 편찬되었고, 천문 관측과 달력 편찬은 서운관(1466년 관상감 개칭)이 맡았다."
+        ]
+      },
+      {
+        id: "jr-002",
+        channel: "뉴랑 작업실",
+        category: "글반장 문장",
+        status: "배포 완료",
+        title: "타로·사주·띠·별자리로 오늘의 문장 고르기 — 글반장 새 기능",
+        date: "2026-12-29",
+        url: "https://newrangx.github.io/note/article/fortune-sentence/",
+        checked: true,
+        sections: [
+          "글반장 문장 수집에 '오늘의 운세 × 문장' 기능이 붙었다.",
+          "사주·띠·별자리·타로 78장 가운데 하나로 오늘의 결을 정하면 2,898문장에서 그 결에 맞는 문장과 반대편 문장을 골라 준다."
+        ]
+      },
+      {
+        id: "jr-005",
+        channel: "뉴랑 작업실",
+        category: "제작 기록",
+        status: "배포 완료",
+        title: "김밥집 둥근 글씨, 원래 미국 슈퍼마켓에서 시작됐다",
+        date: "2026-12-29",
+        url: "https://newrangx.github.io/note/article/pop-lettering-origin/",
+        checked: true,
+        sections: [
+          "분식집 메뉴판도, 휴대폰 매장 '공짜'도 모두 POP 글씨다.",
+          "1930년 미국 슈퍼마켓에서 시작해 한국 동네 가게까지 왔다. 사진 스물한 장으로 짧게 따라간다."
+        ]
+      },
+      {
+        id: "jr-007",
+        channel: "뉴랑 작업실",
+        category: "정보·리서치",
+        status: "수정 요청",
+        title: "[신규 1] 핀버튼 뱃지의 기원 (1896 특허~펑크~44·58mm 굿즈)",
+        date: "2026-12-31",
+        url: "https://newrangx.github.io/note/article/pin-button-origin/",
+        checked: false,
+        sections: [
+          "현대적 핀버튼 뱃지는 1896년 7월 21일 미국 화이트헤드 앤 호그사가 셀룰로이드 필름과 금속 핀 구조를 결합한 특허를 등록하며 완성됐다.",
+          "1896년 미국 대선에서 수백 종의 선거 버튼이 쏟아지며 수집 열풍을 일으켰고, 1976년 런던 라운드하우스 라몬즈 공연을 기점으로 펑크 록의 필수 굿즈로 자리 잡았다.",
+          "현대 한국에서는 44mm·58mm 원형 규격을 중심으로 학교·지자체 홍보물과 소량 다품종 굿즈 시장에서 널리 쓰인다."
+        ]
+      },
+      {
+        id: "jr-008",
+        channel: "뉴랑 작업실",
+        category: "제작 기록",
+        status: "제목 컨펌 필요",
+        title: "[신규 2] 초등학교 상장·칭찬 스티커의 변천사",
+        date: "2026-12-31",
+        url: "https://newrangx.github.io/note/article/award-sticker-history/",
+        checked: false,
+        sections: [
+          "한국의 학교 상장은 세로쓰기·한자 혼용 공문서 서식에서 출발해 해방 이후 가로쓰기와 한글 전용으로 변화했다.",
+          "'참 잘했어요' 고무 도장은 선생님 1인이 수십 명의 공책을 빠르게 검사하고 즉각 격려하기 위해 보급된 아날로그 피드백 도구였다.",
+          "최근에는 서랍에 잠드는 종이 상장을 보완한 미니 자석상장처럼 매일 볼 수 있는 생활형 굿즈로 확장되고 있다."
+        ]
+      },
+      {
+        id: "jr-009",
+        channel: "뉴랑 작업실",
+        category: "글반장 문장",
+        status: "초안",
+        title: "[신규 3] 포춘쿠키의 기원과 예언 문장",
+        date: "2026-12-31",
+        url: "https://newrangx.github.io/note/article/fortune-cookie-origin/",
+        checked: false,
+        sections: [
+          "포춘쿠키는 중국 본토 전통 과자가 아니라 19세기 일본 교토 신사 인근에서 팔던 '츠지우라 센베이'에서 기원했다.",
+          "제2차 세계대전 당시 중국계 미국인 제과업체들이 생산을 인수하면서 미국 중식당의 상징적인 후식이 됐다."
+        ]
+      },
+      {
+        id: "jr-012",
+        channel: "뉴랑 작업실",
+        category: "마케팅 실험",
+        status: "수정 요청",
+        title: "[신규 6] AI글 판별 정책·사람 문체 전략·탐지 도구 비교",
+        date: "2026-12-31",
+        url: "",
+        checked: false,
+        sections: [
+          "네이버와 구글 검색 엔진 모두 AI를 활용했다는 사실 자체만으로 문서를 저품질 처리하지 않는다.",
+          "핵심 제재 대상은 출처 없는 대량 생성, 동일 템플릿 반복, 직접 검증된 1차 경험의 부재다.",
+          "따라서 조사와 집필을 물리적으로 분리하고 직접 만든 도식·실무 경험을 넣는 것이 중요합니다."
+        ]
+      },
+      {
+        id: "nr-001",
+        channel: "네이버 블로그(newrx)",
+        category: "정보·리서치",
+        status: "배포 완료",
+        title: "상장은 원래 청동판이었다: 종이 상장 2,000년 역사",
+        date: "2026-11-03",
+        url: "",
+        checked: true,
+        sections: [
+          "졸업장을 뜻하는 영어 디플로마는 로마 시대 군인에게 주던 청동판 두 장의 증서에서 비롯됐다.",
+          "조선의 홍패와 백패를 거쳐 오늘날 종이 상장과 미니 자석상장까지 재료만 바뀌었을 뿐 신뢰를 남기는 본질은 같다."
+        ]
+      },
+      {
+        id: "nr-002",
+        channel: "네이버 블로그(newrx)",
+        category: "제작 기록",
+        status: "수정 요청",
+        title: "초등학교 교표 벡터 복원 (하원초·돌마초 사례)",
+        date: "2026-07-15",
+        url: "",
+        checked: false,
+        sections: [
+          "오래된 학교일수록 원본 데이터가 사라지고 픽셀이 깨진 저화질 이미지만 대물림된다.",
+          "현수막을 출력하면 가장자리에 계단 현상이 생기는데, 월계관 색상 표준화와 자간·명도 보정을 거쳐 인쇄용 벡터로 복원한다."
+        ]
+      },
+      {
+        id: "nr-005",
+        channel: "네이버 블로그(newrx)",
+        category: "정보·리서치",
+        status: "제목 컨펌 필요",
+        title: "2026→2027 옛날달력 출력용 PDF 파일 공유 (댓글 15개)",
+        date: "2026-04-26",
+        url: "",
+        checked: false,
+        sections: [
+          "은행달력 스타일의 A4 분할 인쇄용 2027년 옛날달력 PDF 배포 안내다.",
+          "댓글 15개에서 반복된 용지 규격·출력 비율·액자 사이즈 질문을 FAQ로 정리해 반영할 예정이다."
+        ]
+      }
+    ];
+
+    const STRATEGY_ITEMS = [
+      { key: "tone", label: "톤 & 성격", newrx: "검색 유입 · 정보 정리 · 신뢰도 중심", journal: "비영업적 실무 기록 · 아카이브", def: "개별 유지" },
+      { key: "target", label: "핵심 타깃", newrx: "검색 사용자, 교표·PDF 수요자", journal: "제작 과정·AI 실험 독자", def: "개별 유지" },
+      { key: "dup", label: "중복 리스크", newrx: "유사문서 판정 민감 (복제 금지)", journal: "정본 아카이브 기준 관리", def: "일부 연동" },
+      { key: "assets", label: "이미지 재활용", newrx: "완성 실사 · 미리보기 이미지", journal: "과정 캡처 · 출처 병기 도판", def: "일부 연동" },
+      { key: "effort", label: "발행 공수", newrx: "양보다 질 · 직접 수정 중심", journal: "목적·편수·최종 제목·업로드 고정", def: "개별 유지" }
+    ];
+
+    const STATE_KEY = "newrang_blog_v4_state";
+    const STRAT_KEY = "newrang_blog_v4_strategy";
+    const TOUR_KEY = "newrang_blog_v4_tour_hidden";
+
+    const loadJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } };
+    const saveJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+    let state = loadJson(STATE_KEY, {});
+    let strategyState = loadJson(STRAT_KEY, {});
+    let currentTab = "ALL";
+    let openPostId = null;
+    let activeVersions = {};   // postId -> version index (0=v1)
+    let selectedSec = {};      // postId -> { idx, previewText, note }
+    let fbTargetId = null;
+    let fbDraftTags = new Set();
+
+    function isApiConnected() {
+      const api = window.BLOG_REWRITE_API;
+      if (!api || typeof api !== "object") return false;
+      /* 어댑터가 있으면 키 저장 여부(isConnected)까지 확인한다 — 키가 없으면 정직하게 '정적 폴백 모드' */
+      if (typeof api.isConnected === "function") return !!api.isConnected();
+      return true;
+    }
+
+    function updateModeBadge() {
+      const el = document.getElementById("modeBadge");
+      if (isApiConnected()) {
+        el.textContent = "API 연결 모드";
+        el.className = "mode-badge api-on";
+      } else {
+        el.textContent = "정적 폴백 모드";
+        el.className = "mode-badge fallback";
+      }
+    }
+
+    function getPost(base) {
+      const ov = state[base.id] || {};
+      const versions = Array.isArray(ov.versions) && ov.versions.length
+        ? ov.versions
+        : [{ label: "v1", title: base.title, sections: base.sections }];
+      return {
+        ...base,
+        checked: typeof ov.checked === "boolean" ? ov.checked : !!base.checked,
+        status: ov.status || base.status,
+        versions
+      };
+    }
+
+    function patchPost(id, patch) {
+      state[id] = { ...(state[id] || {}), ...patch };
+      saveJson(STATE_KEY, state);
+      renderAll();
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`${label} 복사 완료`);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(`${label} 복사 완료`);
+      }
+    }
+
+    function buildSectionPrompt(post, idx, text) {
+      return [
+        `[문단 문체 수정 요청]`,
+        `- 채널: ${post.channel} (${post.channel === "뉴랑 작업실" ? "비영업적 실무 기록" : "검색·정보·신뢰도 중심"})`,
+        `- 제목: ${post.title}`,
+        `- 대상 문단(${idx + 1}번): ${text}`,
+        `- 요청: 글 성격에 맞는 프레임워크는 AI가 알아서 선택하고, 상투어를 빼서 자연스럽게 다듬은 수정안 1개와 변경 이유 1줄을 주세요.`
+      ].join("\n");
+    }
+
+    function buildRegenPrompt(post, curVer, tags, memo) {
+      return [
+        `[블로그 전체 재작성 요청 — ${curVer.label} → 다음 버전]`,
+        `- 채널: ${post.channel}`,
+        `- 목적: ${post.category}`,
+        `- 현재 제목: ${curVer.title}`,
+        `- 아쉬운 점: ${tags.length ? tags.join(", ") : "없음"}`,
+        `- 추가 메모: ${memo || "(없음)"}`,
+        `- 기준: 글쓰기 구조(프레임워크)는 AI가 채널·목적에 맞춰 자동 선택해 새 버전 본문과 제목 후보 3개를 작성해 주세요.`,
+        ``,
+        `### 현재 본문 (${curVer.label})`,
+        curVer.sections.join("\n\n")
+      ].join("\n");
+    }
+
+    /* Renderers */
+    function renderSummary() {
+      const items = BLOG_ITEMS.map(getPost);
+      const total = items.length;
+      const done = items.filter(i => i.checked).length;
+      const rate = total ? Math.round((done / total) * 100) : 0;
+      const nr = items.filter(i => i.channel === "네이버 블로그(newrx)");
+      const nrDone = nr.filter(i => i.checked).length;
+      const jr = items.filter(i => i.channel === "뉴랑 작업실");
+      const jrDone = jr.filter(i => i.checked).length;
+
+      document.getElementById("summaryInline").innerHTML =
+        `<span>전체 <strong>${total}건</strong></span>` +
+        `<span>완료 <strong>${done}건</strong> (${rate}%)</span>` +
+        `<span>newrx <strong>${nrDone}/${nr.length}</strong></span>` +
+        `<span>뉴랑 작업실 <strong>${jrDone}/${jr.length}</strong></span>`;
+
+      document.getElementById("statTotal").innerHTML = `${total}<small>건</small>`;
+      document.getElementById("statTotalSub").textContent = `대기 ${total - done}건`;
+      document.getElementById("statChecked").innerHTML = `${done}<small>건</small>`;
+      document.getElementById("statRate").textContent = `${rate}%`;
+      document.getElementById("progressAll").style.width = `${rate}%`;
+      document.getElementById("statNewrx").innerHTML = `${nr.length}<small>건</small>`;
+      document.getElementById("statNewrxSub").textContent = `완료 ${nrDone}건`;
+      document.getElementById("progressNewrx").style.width = `${nr.length ? Math.round(nrDone/nr.length*100) : 0}%`;
+      document.getElementById("statJournal").innerHTML = `${jr.length}<small>건</small>`;
+      document.getElementById("statJournalSub").textContent = `완료 ${jrDone}건`;
+      document.getElementById("progressJournal").style.width = `${jr.length ? Math.round(jrDone/jr.length*100) : 0}%`;
+
+      document.getElementById("tabCountAll").textContent = total;
+      document.getElementById("tabCountNewrx").textContent = nr.length;
+      document.getElementById("tabCountJournal").textContent = jr.length;
+    }
+
+    function getFiltered() {
+      const cat = document.getElementById("filterCategory").value;
+      const st = document.getElementById("filterStatus").value;
+      const q = document.getElementById("filterSearch").value.trim().toLowerCase();
+      return BLOG_ITEMS.map(getPost).filter(p => {
+        if (currentTab !== "ALL" && p.channel !== currentTab) return false;
+        if (cat !== "ALL" && p.category !== cat) return false;
+        if (st !== "ALL" && p.status !== st) return false;
+        if (q) {
+          const hay = [p.title, p.category, ...p.versions[p.versions.length - 1].sections].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderPosts() {
+      const list = getFiltered();
+      const wrap = document.getElementById("postList");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-state">조건에 맞는 글이 없습니다.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(p => {
+        const isOpen = openPostId === p.id;
+        const isNewrx = p.channel === "네이버 블로그(newrx)";
+        const vIdx = Math.min(activeVersions[p.id] || 0, p.versions.length - 1);
+        const curVer = p.versions[vIdx];
+        const stCls = p.status === "배포 완료" ? "done" : (p.status === "수정 요청" ? "req" : "");
+
+        let readerHtml = "";
+        if (isOpen) {
+          const verBtns = p.versions.map((v, i) =>
+            `<button type="button" class="ver-btn ${i === vIdx ? "active" : ""}" data-act="ver" data-id="${p.id}" data-v="${i}">${escapeHtml(v.label)}</button>`
+          ).join("");
+
+          const sel = selectedSec[p.id];
+          const secHtml = curVer.sections.map((txt, idx) => {
+            const isSel = sel && sel.idx === idx;
+            let previewHtml = "";
+            if (isSel) {
+              previewHtml = `
+                <div class="rewrite-preview">
+                  <div class="rewrite-preview-head">
+                    <span>${sel.isApi ? "AI 문체 수정안 미리보기" : "정적 폴백 안내 (API 미연결)"}</span>
+                    <span>${escapeHtml(sel.note || "")}</span>
+                  </div>
+                  <p>${escapeHtml(sel.previewText)}</p>
+                  <div class="rewrite-preview-actions">
+                    ${sel.isApi ? `<button class="btn btn-primary btn-sm" type="button" data-act="applySec" data-id="${p.id}" data-idx="${idx}">이 문단 적용</button>` : ""}
+                    <button class="btn btn-soft btn-sm" type="button" data-act="copySecPrompt" data-id="${p.id}" data-idx="${idx}">문단 수정 요청 복사</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-act="closeSec" data-id="${p.id}">닫기</button>
+                  </div>
+                </div>
+              `;
+            }
+            return `
+              <div class="sec-block ${isSel ? "is-selected" : ""}" data-act="clickSec" data-id="${p.id}" data-idx="${idx}">
+                <p class="sec-text">${escapeHtml(txt)}</p>
+                <div class="sec-tip">클릭하면 이 문단의 문체 수정안을 미리 보거나 수정 요청을 복사할 수 있습니다.</div>
+                ${previewHtml}
+              </div>
+            `;
+          }).join("");
+
+          const stOpts = ["초안", "제목 컨펌 필요", "수정 요청", "배포 완료"].map(s =>
+            `<option value="${s}" ${p.status === s ? "selected" : ""}>${s}</option>`
+          ).join("");
+
+          readerHtml = `
+            <div class="reader-panel">
+              <div class="reader-bar">
+                <div class="version-tabs">
+                  ${verBtns}
+                  <span class="reader-hint">문단을 클릭해 문체 수정안을 확인하세요</span>
+                </div>
+                <button class="btn btn-primary btn-sm" type="button" data-act="openFb" data-id="${p.id}">아쉬운 점 · 추가 수정</button>
+              </div>
+              <div class="article-body">${secHtml}</div>
+              <div class="reader-footer">
+                <select class="status-select" data-act="status" data-id="${p.id}" aria-label="상태 변경">${stOpts}</select>
+                ${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--accent);text-decoration:none;">원문 열기 ↗</a>` : `<span style="font-size:12px;color:var(--text-subtle);">URL 미등록</span>`}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="post-card ${isOpen ? "is-open" : ""}" data-card="${p.id}">
+            <div class="post-card-head" data-act="togglePost" data-id="${p.id}">
+              <div class="post-left">
+                <input type="checkbox" class="cb" data-act="check" data-id="${p.id}" ${p.checked ? "checked" : ""} onclick="event.stopPropagation()" aria-label="확인 완료" />
+                <div class="post-info">
+                  <div class="post-badges">
+                    <span class="badge ${isNewrx ? "ch-newrx" : "ch-journal"}">${isNewrx ? "네이버(newrx)" : "뉴랑 작업실"}</span>
+                    <span class="badge cat-tag">${escapeHtml(p.category)}</span>
+                    <span class="badge st-tag ${stCls}">${escapeHtml(p.status)}</span>
+                    ${p.versions.length > 1 ? `<span class="badge cat-tag">${p.versions.length}개 버전</span>` : ""}
+                  </div>
+                  <div class="post-title">${escapeHtml(curVer.title)}</div>
+                  <div class="post-meta"><span>${escapeHtml(p.date)}</span><span>문단 ${curVer.sections.length}개</span></div>
+                </div>
+              </div>
+              <div class="post-right">
+                <button class="btn btn-sm" type="button" data-act="togglePost" data-id="${p.id}">${isOpen ? "접기" : "본문 보기"}</button>
+              </div>
+            </div>
+            ${readerHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderStrategy() {
+      const counts = { "개별 유지": 0, "일부 연동": 0, "통합 검토": 0 };
+      document.getElementById("strategyTbody").innerHTML = STRATEGY_ITEMS.map(c => {
+        const dec = strategyState[c.key] || c.def;
+        counts[dec] = (counts[dec] || 0) + 1;
+        const radios = ["개별 유지", "일부 연동", "통합 검토"].map(opt => `
+          <label class="dec-label">
+            <input type="radio" name="st-${c.key}" value="${opt}" data-strat="${c.key}" ${dec === opt ? "checked" : ""} />${opt}
+          </label>
+        `).join("");
+        return `
+          <tr>
+            <td><strong>${escapeHtml(c.label)}</strong></td>
+            <td style="color:var(--text-secondary);">${escapeHtml(c.newrx)}</td>
+            <td style="color:var(--text-secondary);">${escapeHtml(c.journal)}</td>
+            <td><div class="dec-group">${radios}</div></td>
+          </tr>
+        `;
+      }).join("");
+      document.getElementById("strategySummaryText").textContent =
+        `개별 유지 ${counts["개별 유지"]} · 일부 연동 ${counts["일부 연동"]} · 통합 검토 ${counts["통합 검토"]}`;
+    }
+
+    function renderAll() {
+      updateModeBadge();
+      renderSummary();
+      renderPosts();
+      renderStrategy();
+    }
+
+    /* Post Actions */
+    async function openPostAndLoad(id) {
+      if (openPostId === id) {
+        openPostId = null;
+        renderPosts();
+        return;
+      }
+      openPostId = id;
+      const base = BLOG_ITEMS.find(x => x.id === id);
+      /* fetchPost는 Gemini 키 없이도 동작한다(뉴랑 작업실 실제 본문 로드). 이미 저장된 버전(편집·v2)은 덮어쓰지 않는다. */
+      if (window.BLOG_REWRITE_API && typeof window.BLOG_REWRITE_API.fetchPost === "function") {
+        try {
+          const data = await window.BLOG_REWRITE_API.fetchPost({ id: base.id, channel: base.channel, url: base.url });
+          const stored = state[id] && Array.isArray(state[id].versions) && state[id].versions.length;
+          if (!stored && data && Array.isArray(data.sections) && data.sections.length) {
+            const p = getPost(base);
+            const nextVers = [...p.versions];
+            nextVers[0] = { label: "v1", title: data.title || base.title, sections: data.sections };
+            patchPost(id, { versions: nextVers });
+            return;
+          }
+        } catch (err) {
+          showToast("본문 API 로드 실패 — 내장 본문을 표시합니다.");
+        }
+      }
+      renderPosts();
+    }
+
+    document.getElementById("postList").addEventListener("click", async e => {
+      const btn = e.target.closest("[data-act]");
+      if (!btn) return;
+      const act = btn.dataset.act;
+      const id = btn.dataset.id;
+
+      if (act === "togglePost") {
+        e.stopPropagation();
+        await openPostAndLoad(id);
+      } else if (act === "ver") {
+        activeVersions[id] = Number(btn.dataset.v);
+        delete selectedSec[id];
+        renderPosts();
+      } else if (act === "clickSec") {
+        if (e.target.closest(".rewrite-preview")) return;
+        const idx = Number(btn.dataset.idx);
+        const post = getPost(BLOG_ITEMS.find(x => x.id === id));
+        const curVer = post.versions[activeVersions[id] || 0];
+        const text = curVer.sections[idx];
+
+        if (isApiConnected() && typeof window.BLOG_REWRITE_API.rewriteSection === "function") {
+          try {
+            showToast("문단 수정안을 생성하는 중…");
+            const res = await window.BLOG_REWRITE_API.rewriteSection({
+              id: post.id, channel: post.channel, category: post.category, sectionIndex: idx, text
+            });
+            selectedSec[id] = {
+              idx,
+              isApi: true,
+              previewText: (res && res.revisedText) || text,
+              note: (res && res.note) || "AI 자동 수정안"
+            };
+          } catch (err) {
+            selectedSec[id] = {
+              idx,
+              isApi: false,
+              previewText: (err && err.message ? err.message + " " : "API 호출에 실패했습니다. ") + "아래 버튼으로 문단 수정 요청 문구를 복사해 전달할 수 있습니다.",
+              note: "폴백 안내"
+            };
+          }
+        } else {
+          selectedSec[id] = {
+            idx,
+            isApi: false,
+            previewText: "현재 정적 폴백 모드입니다. 상단 [설정 / API 키]에서 Gemini API 키를 저장하면 이 자리에 AI 문체 수정안이 바로 표시됩니다. 지금은 아래 버튼으로 문단 수정 요청 문구를 복사하세요.",
+            note: "미연결 안내"
+          };
+        }
+        renderPosts();
+      } else if (act === "applySec") {
+        const idx = Number(btn.dataset.idx);
+        const post = getPost(BLOG_ITEMS.find(x => x.id === id));
+        const vIdx = activeVersions[id] || 0;
+        const sel = selectedSec[id];
+        if (!sel) return;
+        const nextVers = post.versions.map((v, i) => {
+          if (i !== vIdx) return v;
+          const secs = [...v.sections];
+          secs[idx] = sel.previewText;
+          return { ...v, sections: secs };
+        });
+        delete selectedSec[id];
+        patchPost(id, { versions: nextVers });
+        showToast("수정안을 현재 버전에 적용했습니다.");
+      } else if (act === "copySecPrompt") {
+        const idx = Number(btn.dataset.idx);
+        const post = getPost(BLOG_ITEMS.find(x => x.id === id));
+        const curVer = post.versions[activeVersions[id] || 0];
+        await copyText(buildSectionPrompt(post, idx, curVer.sections[idx]), "문단 수정 요청");
+      } else if (act === "closeSec") {
+        delete selectedSec[id];
+        renderPosts();
+      } else if (act === "openFb") {
+        openFeedbackModal(id);
+      }
+    });
+
+    document.getElementById("postList").addEventListener("change", e => {
+      const t = e.target;
+      const act = t.dataset.act;
+      const id = t.dataset.id;
+      if (act === "check") patchPost(id, { checked: t.checked });
+      if (act === "status") patchPost(id, { status: t.value });
+    });
+
+    /* Feedback Modal */
+    function openFeedbackModal(id) {
+      fbTargetId = id;
+      fbDraftTags = new Set();
+      const post = getPost(BLOG_ITEMS.find(x => x.id === id));
+      const curVer = post.versions[activeVersions[id] || 0];
+      document.getElementById("fbPostTitle").textContent = `${post.channel} · ${curVer.title}`;
+      document.getElementById("fbMemo").value = "";
+      document.getElementById("fbModeNote").textContent = isApiConnected()
+        ? "API 연결 모드: 확인 시 새 버전(v2, v3...)이 실시간 생성되어 탭으로 전환됩니다."
+        : "정적 폴백 모드: 확인 시 선택한 아쉬운 점과 메모를 묶은 수정 요청 문구를 자동 복사합니다.";
+      document.getElementById("fbSubmit").textContent = isApiConnected() ? "새 버전 생성" : "수정 요청 문구 복사";
+      renderFbChips();
+      document.getElementById("fbModal").classList.add("open");
+    }
+
+    function renderFbChips() {
+      document.getElementById("fbChips").innerHTML = FEEDBACK_TAGS.map(tag => {
+        const on = fbDraftTags.has(tag);
+        return `<label class="fb-chip ${on ? "checked" : ""}">
+          <input type="checkbox" value="${escapeHtml(tag)}" ${on ? "checked" : ""} />${escapeHtml(tag)}
+        </label>`;
+      }).join("");
+    }
+
+    document.getElementById("fbChips").addEventListener("change", e => {
+      if (e.target.checked) fbDraftTags.add(e.target.value);
+      else fbDraftTags.delete(e.target.value);
+      renderFbChips();
+    });
+
+    function closeFbModal() {
+      document.getElementById("fbModal").classList.remove("open");
+      fbTargetId = null;
+    }
+    document.getElementById("fbClose").addEventListener("click", closeFbModal);
+    document.getElementById("fbCancel").addEventListener("click", closeFbModal);
+
+    document.getElementById("fbSubmit").addEventListener("click", async () => {
+      if (!fbTargetId) return;
+      const post = getPost(BLOG_ITEMS.find(x => x.id === fbTargetId));
+      const vIdx = activeVersions[fbTargetId] || 0;
+      const curVer = post.versions[vIdx];
+      const tags = [...fbDraftTags];
+      const memo = document.getElementById("fbMemo").value.trim();
+
+      if (isApiConnected() && typeof window.BLOG_REWRITE_API.regenerateVersion === "function") {
+        try {
+          showToast("새 버전을 생성하는 중…");
+          const res = await window.BLOG_REWRITE_API.regenerateVersion({
+            id: post.id,
+            channel: post.channel,
+            category: post.category,
+            currentVersion: curVer.label,
+            sections: curVer.sections,
+            tags,
+            memo
+          });
+          const nextNum = post.versions.length + 1;
+          const nextVer = {
+            label: (res && res.versionLabel) || `v${nextNum}`,
+            title: (res && res.title) || curVer.title,
+            sections: (res && Array.isArray(res.sections)) ? res.sections : curVer.sections
+          };
+          const nextVers = [...post.versions, nextVer];
+          activeVersions[fbTargetId] = nextVers.length - 1;
+          patchPost(fbTargetId, { versions: nextVers, status: "수정 요청" });
+          showToast(`${nextVer.label} 새 버전이 생성되었습니다.`);
+        } catch (err) {
+          await copyText(buildRegenPrompt(post, curVer, tags, memo), "수정 요청 문구(폴백)");
+          if (err && err.message) showToast(err.message + " — 대신 수정 요청 문구를 복사했습니다.");
+        }
+      } else {
+        await copyText(buildRegenPrompt(post, curVer, tags, memo), "수정 요청 문구");
+      }
+      closeFbModal();
+    });
+
+    /* Summary Toggle */
+    document.getElementById("btnToggleSummary").addEventListener("click", () => {
+      const body = document.getElementById("summaryBody");
+      const btn = document.getElementById("btnToggleSummary");
+      const open = body.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.getElementById("summaryChevron").textContent = open ? "현황 접기 ▲" : "현황 펼치기 ▼";
+    });
+
+    /* Strategy Accordion Toggle */
+    document.getElementById("btnToggleStrategy").addEventListener("click", () => {
+      const body = document.getElementById("strategyBody");
+      const btn = document.getElementById("btnToggleStrategy");
+      const open = body.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.getElementById("strategyChevron").textContent = open ? "접기 ▲" : "펼치기 ▼";
+    });
+
+    /* Tabs & Filters */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        renderPosts();
+      });
+    });
+    ["filterCategory", "filterStatus"].forEach(id => document.getElementById(id).addEventListener("change", renderPosts));
+    document.getElementById("filterSearch").addEventListener("input", renderPosts);
+    document.getElementById("btnResetFilters").addEventListener("click", () => {
+      currentTab = "ALL";
+      document.getElementById("filterCategory").value = "ALL";
+      document.getElementById("filterStatus").value = "ALL";
+      document.getElementById("filterSearch").value = "";
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "ALL"));
+      renderPosts();
+    });
+
+    /* Strategy */
+    document.getElementById("strategyTbody").addEventListener("change", e => {
+      if (e.target.dataset.strat) {
+        strategyState[e.target.dataset.strat] = e.target.value;
+        saveJson(STRAT_KEY, strategyState);
+        renderStrategy();
+      }
+    });
+
+    /* Export */
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        items: BLOG_ITEMS.map(getPost),
+        strategy: STRATEGY_ITEMS.map(c => ({ key: c.key, label: c.label, decision: strategyState[c.key] || c.def }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `블로그통합검수수정_v4_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    /* First-Visit Interactive Tour (Spotlight + Red Dot + Arrow + "다시 보지 않기") */
+    const TOUR_STEPS = [
+      {
+        selector: "#btnToggleSummary",
+        title: "1. 현황 보드 (접기/펼치기)",
+        desc: "기본은 한 줄로 접혀 있습니다. 필요할 때 눌러 전체·완료·채널별 카운트를 펼치세요."
+      },
+      {
+        selector: ".channel-tabs",
+        title: "2. 채널 분리 탭",
+        desc: "네이버 블로그(newrx)와 뉴랑 작업실을 먼저 따로 체크한 뒤, 하단에서 통합 여부를 검토합니다."
+      },
+      {
+        selector: "#postList",
+        title: "3. 글 클릭 → 본문 & 문단 수정안",
+        desc: "글을 클릭하면 본문이 바로 열립니다. 문단을 누르면 문체 수정안 미리보기(API 연결 시 실시간) 또는 수정 요청 복사가 뜹니다."
+      },
+      {
+        selector: "#modeBadge",
+        title: "4. API 연결 / 정적 폴백 상태",
+        desc: "API 연결 시 '아쉬운 점 · 추가 수정' 팝업에서 v2·v3 새 버전을 바로 생성하며, 미연결 시 요청 문구를 자동 복사합니다."
+      }
+    ];
+    let tourIdx = -1;
+    const tourBackdrop = document.getElementById("tourBackdrop");
+    const tourSpot = document.getElementById("tourSpotlight");
+    const tourPop = document.getElementById("tourPopover");
+    const tourArrow = document.getElementById("tourArrow");
+
+    function placeTour() {
+      if (tourIdx < 0) return;
+      const target = document.querySelector(TOUR_STEPS[tourIdx].selector);
+      if (!target) return;
+      const r = target.getBoundingClientRect();
+      const pad = 6;
+      tourSpot.style.top = `${Math.max(4, r.top - pad)}px`;
+      tourSpot.style.left = `${Math.max(4, r.left - pad)}px`;
+      tourSpot.style.width = `${Math.min(window.innerWidth - 8, r.width + pad * 2)}px`;
+      tourSpot.style.height = `${Math.min(window.innerHeight - 8, r.height + pad * 2)}px`;
+
+      const pr = tourPop.getBoundingClientRect();
+      const pw = pr.width || 320;
+      const ph = pr.height || 165;
+      const gap = 14;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      let placement = (r.bottom + gap + ph <= vh - 8) ? "bottom" : (r.top - gap - ph >= 8 ? "top" : "bottom");
+      let top = placement === "bottom" ? Math.min(vh - ph - 12, r.bottom + gap) : Math.max(12, r.top - ph - gap);
+      let left = Math.max(12, Math.min(vw - pw - 12, r.left + r.width / 2 - pw / 2));
+      let arrowLeft = Math.max(18, Math.min(pw - 30, r.left + r.width / 2 - left - 6));
+
+      tourPop.style.top = `${top}px`;
+      tourPop.style.left = `${left}px`;
+      tourArrow.style.left = `${arrowLeft}px`;
+      tourArrow.style.top = placement === "bottom" ? "-7px" : `${ph - 7}px`;
+      tourArrow.className = `tour-arrow ${placement === "bottom" ? "pos-top" : "pos-bottom"}`;
+    }
+
+    function showTour(i) {
+      tourIdx = i;
+      const s = TOUR_STEPS[i];
+      document.getElementById("tourProgress").textContent = `${i + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById("tourTitle").textContent = s.title;
+      document.getElementById("tourDesc").textContent = s.desc;
+      document.getElementById("tourPrev").style.visibility = i === 0 ? "hidden" : "visible";
+      document.getElementById("tourNext").textContent = i === TOUR_STEPS.length - 1 ? "완료" : "다음";
+      tourBackdrop.classList.add("open");
+      tourSpot.classList.add("open");
+      tourPop.classList.add("open");
+      const t = document.querySelector(s.selector);
+      if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(placeTour, 240); }
+      else placeTour();
+    }
+
+    function closeTour(persistHide) {
+      tourIdx = -1;
+      tourBackdrop.classList.remove("open");
+      tourSpot.classList.remove("open");
+      tourPop.classList.remove("open");
+      if (persistHide) { try { localStorage.setItem(TOUR_KEY, "1"); } catch {} }
+    }
+
+    document.getElementById("btnStartTour").addEventListener("click", () => showTour(0));
+    document.getElementById("tourSkip").addEventListener("click", () => closeTour(false));
+    document.getElementById("tourNever").addEventListener("click", () => closeTour(true));
+    document.getElementById("tourBackdrop").addEventListener("click", () => closeTour(false));
+    document.getElementById("tourPrev").addEventListener("click", () => { if (tourIdx > 0) showTour(tourIdx - 1); });
+    document.getElementById("tourNext").addEventListener("click", () => {
+      if (tourIdx < TOUR_STEPS.length - 1) showTour(tourIdx + 1);
+      else closeTour(true);
+    });
+    window.addEventListener("resize", () => { if (tourIdx >= 0) placeTour(); });
+    window.addEventListener("scroll", () => { if (tourIdx >= 0) placeTour(); }, { passive: true });
+    document.addEventListener("keydown", e => { if (tourIdx >= 0 && e.key === "Escape") closeTour(false); });
+
+    renderAll();
+    setTimeout(() => {
+      let hidden = false;
+      try { hidden = !!localStorage.getItem(TOUR_KEY); } catch {}
+      if (!hidden) showTour(0);
+    }, 350);
+  </script>
+</body>
+</html>
