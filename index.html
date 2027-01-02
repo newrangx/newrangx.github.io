@@ -7,8 +7,8 @@
 <meta name="description" content="뉴랑이 운영하는 사이트들을 한 화면에서 열고, 뒤로 가기 한 번으로 돌아오는 메인 허브.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="naver-site-verification" content="31e3d37f201a30d010c900544dd8c8a178cd27ea">
-<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/hub.css?v=84">
+<link rel="stylesheet" href="assets/hub.css?v=85">
 </head>
 <body>
 
@@ -53,12 +53,12 @@
   <p class="updated">
     <span class="u-dot" aria-hidden="true"></span>
     <span>최종 업데이트</span>
-    <time id="updatedAt" datetime="2027-01-02T11:18+09:00">2027.01.02 11:18</time>
+    <time id="updatedAt" datetime="2027-01-02T13:00+09:00">2027.01.02 13:00</time>
   </p>
 
   <section class="intro" id="intro">
     <span class="intro-dot" aria-hidden="true"></span>
-    <p>섹션을 누르면 <b>접고 펼칩니다</b>. 묶음(홈페이지·Study·블로그 포스팅·SNS)은 누르면 <b>그 자리에서 세부 링크</b>가 펼쳐지고, 줄을 누르면 <b>이 창에서</b> 열립니다. <b>뒤로 가기</b> 한 번이면 돌아옵니다. 줄마다 있는 <b>완료 · 숨김 · 삭제</b>를 누르면 하단 <b>보관함</b>의 해당 탭으로 옮겨지고 <b>실행 취소</b>할 수 있습니다. 묶음 안 <b>개별 링크</b>도 같은 버튼으로 바로 처리합니다. 줄 오른쪽 <b>⋯</b>로 <b>이름 변경</b>·<b>항목 관리</b>, <b>순서 편집</b>에서 줄을 <b>길게 눌러 끌면</b> 같은 섹션 안에서 순서가 바뀝니다.</p>
+    <p>섹션을 누르면 <b>접고 펼칩니다</b>. 줄을 누르면 <b>이 창에서</b> 열리고 <b>뒤로 가기</b>로 돌아옵니다. 줄마다 있는 <b>완료 · 숨김 · 삭제 · 이동</b> 버튼으로 처리하며, 묶음 안 <b>개별 링크</b>도 <b>이동</b>으로 다른 섹션·폴더에 옮길 수 있습니다. <b>순서 편집</b>에서는 줄을 <b>길게 끌어</b> 순서를 바꾸거나 다른 섹션·폴더로 옮기고, <b>+ 폴더</b>·<b>+ 구분선</b>으로 칸을 새로 만듭니다.</p>
     <button class="intro-close" id="introClose" type="button" aria-label="안내 닫기">
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -143,29 +143,6 @@
     </a>
   </section>
 
-  <!-- AI 협업 현황 (메인 허브 하단 노출 · ai-collab-dashboard/data/collabs.json) -->
-  <section class="collab collapsed" id="collab" aria-label="AI 협업 현황">
-    <div class="collab-head">
-      <button class="collab-toggle" id="collabToggle" type="button" aria-expanded="false" aria-controls="collabBody collabDone" title="AI 협업 현황 접기 · 펼치기">
-        <svg class="collab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/></svg>
-        <h2 class="collab-title">AI 협업 현황</h2>
-        <span class="collab-count num" id="collabCount">0</span>
-        <span class="collab-sub" id="collabSub"></span>
-        <svg class="chev collab-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <a class="collab-open" href="https://newrangx.github.io/ai-collab-dashboard/" data-track data-track-name="AI 협업 현황">전체 현황 열기 <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="collab-body" id="collabBody">
-      <p class="collab-note">불러오는 중…</p>
-    </div>
-    <div class="collab-done" id="collabDone" hidden>
-      <button class="collab-done-toggle" id="collabDoneToggle" type="button" aria-expanded="false">
-        <span id="collabDoneLabel">완료 항목</span><span class="cd-chev" aria-hidden="true">▾</span>
-      </button>
-      <div class="collab-done-list" id="collabDoneList" hidden></div>
-    </div>
-  </section>
-
   <footer class="foot">
     <span id="footCount">사이트 27곳</span>
     <span class="foot-dot">·</span>
@@ -185,7 +162,7 @@
 </main>
 
 <div class="edit-bar" id="editBar" hidden>
-  <span class="eb-text">줄을 <b>길게 눌러 끌면</b> 같은 섹션 안에서 자리를 옮깁니다. 앞·뒤 버튼도 됩니다.</span>
+  <span class="eb-text">줄을 <b>길게 눌러 끌면</b> 순서를 바꾸거나 다른 섹션·폴더로 옮깁니다. <b>+ 폴더</b>·<b>+ 구분선</b>으로 칸을 새로 만들고, 섹션의 <b>이름 · ↑ ↓ · 폴더 삭제</b>를 쓸 수 있습니다.</span>
   <button class="btn primary sm" id="editDone" type="button">완료</button>
 </div>
 
@@ -292,6 +269,10 @@
         <span class="ia-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0 0-3L17.5 5.5a2.1 2.1 0 0 0-3 0L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg></span>
         <span class="ia-main"><span class="ia-title">이름 변경</span><span class="ia-sub">이 카드의 제목을 직접 바꿉니다 · 폰·PC에 함께 저장</span></span>
       </button>
+      <button class="item-act" type="button" data-item-act="move">
+        <span class="ia-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h8a2 2 0 0 1 2 2v8"/><path d="m10 13 4 4 4-4"/><path d="M4 17h4"/></svg></span>
+        <span class="ia-main"><span class="ia-title">다른 섹션·폴더로 이동</span><span class="ia-sub">이 항목을 다른 섹션이나 내가 만든 폴더로 옮깁니다 · 폰·PC에 함께 저장</span></span>
+      </button>
       <button class="item-act" type="button" data-item-act="fold">
         <span class="ia-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1.5"/><path d="M6 9v9.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/></svg></span>
         <span class="ia-main"><span class="ia-title">완료·접기</span><span class="ia-sub">기본 화면에서 빼고 하단 보관함 완료로 모읍니다</span></span>
@@ -347,6 +328,24 @@
 </dialog>
 
 
+<!-- 항목 이동 (섹션·폴더 선택 시트) -->
+<dialog id="moveDlg" class="sheet-dlg" aria-labelledby="moveTitle">
+  <div class="dlg-head">
+    <h2 id="moveTitle">어디로 옮길까요?</h2>
+    <button class="icon-btn sm" type="button" data-close aria-label="닫기">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body">
+    <p class="move-target" id="moveTarget"></p>
+    <div class="move-list" id="moveList" role="group" aria-label="옮길 섹션 선택"></div>
+  </div>
+  <div class="dlg-foot">
+    <div class="spacer"></div>
+    <button class="btn ghost" type="button" data-close>닫기</button>
+  </div>
+</dialog>
+
 <!-- 클릭 통계 -->
 <dialog id="statsDlg" aria-labelledby="statsTitle">
   <div class="dlg-head">
@@ -371,6 +370,6 @@
 </dialog>
 
 <script src="dsync.js?v=1"></script>
-<script src="assets/hub.js?v=84"></script>
+<script src="assets/hub.js?v=85"></script>
 </body>
 </html>

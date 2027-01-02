@@ -35,11 +35,13 @@
   };
 
   var S = {
-    fw: 'pixar',
-    purpose: null,
+    fw: 'ogilvy',
+    pickMode: 'auto',      // 'auto' | 'blog' | 'sns' | 'manual'
+    autoReason: '',
+    apiPick: null,         // { num, name, reason } — Gemini API 오토 선택 결과
     mode: 'edit',
     tab: 'diff',
-    open: true,
+    open: false,
     apiKey: '',
     modelSel: 'gemini-2.5-flash',
     modelCustomVal: '',
@@ -58,8 +60,8 @@
   var el = {};
   function collectDom() {
     ['input', 'output', 'markView', 'tipBar', 'srcMeta', 'outMeta', 'outCount', 'outOrigin', 'ruleSum', 'ruleTabN',
-      'stepsDone', 'histN', 'fwTabs', 'fwName', 'fwFit', 'fwCore', 'fwSteps', 'purposeChips', 'purposeNote',
-      'btnSample', 'btnCheck', 'btnApiKey', 'apiDot', 'themeBtn', 'modeEdit', 'modeMarks', 'btnStages',
+      'stepsDone', 'histN', 'modeSeg', 'btnDirect', 'fwPanel', 'fwList', 'autoBadge',
+      'btnSample', 'btnCheck', 'btnApiKey', 'apiDot', 'themeBtn', 'modeEdit', 'modeMarks',
       'btnRewrite', 'btnSave', 'btnCopy', 'outEmpty', 'outEmptyDesc', 'btnEmptyKey', 'btnEmptyType', 'aiStatus',
       'bottomPanel', 'bottomBody', 'btnCollapse', 'paneDiff', 'paneCoach', 'paneSteps', 'paneRules', 'paneHistory',
       'threeWay', 'twBody', 'twSub', 'apiModal', 'apiClose', 'apiKeyInput', 'btnKeyEye', 'btnKeySave', 'btnKeyDelete',
@@ -319,6 +321,12 @@
   function runCheck(opts) {
     opts = opts || {};
     var text = el.input.value;
+    if (S.pickMode !== 'manual' && !S.apiPick) {
+      var pick = detectFramework(text, S.pickMode);
+      S.autoReason = pick.reason;
+      if (pick.id !== S.fw && FW[pick.id]) { S.fw = pick.id; renderBrief(); renderStepsPane(); }
+      updateFwUi();
+    }
     var all = analyze(text).filter(function (f) { return S.ignored.indexOf(f.ruleId) < 0; });
     S.findings = resolveFindings(all);
     S.notes = fwNotes(text, FW[S.fw]).filter(function (n) { return S.ignored.indexOf(n.ruleId) < 0; });
@@ -450,6 +458,7 @@
     var chk = checksOf(f.id);
     el.paneSteps.innerHTML =
       '<div class="pane-note"><b>' + esc(f.no + ' ' + f.name) + '</b><span>' + esc(f.fit) + '</span><span>' + esc(f.core) + '</span></div>' +
+      stepsHtmlOf(f) +
       '<div class="steps-grid">' +
       '<div><h4 class="pane-h">단계 체크리스트 <small id="stepsProg">' + chk.filter(Boolean).length + '/4</small></h4>' +
       '<ul class="checks">' + f.steps.map(function (s, i) {
@@ -475,67 +484,148 @@
     }
   }
 
-  /* ---------- 프레임워크 탭·추천 ---------- */
-  function renderPurposes() {
-    el.purposeChips.innerHTML = PURPOSES.map(function (p) {
-      return '<button type="button" class="chip" data-purpose="' + p.id + '">' + esc(p.label) + '</button>';
-    }).join('');
+  /* ---------- 프레임워크 선택 (오토 기본 + 블로그 포스팅 · SNS + 직접 선택 10종) ---------- */
+  var BLOG_PREF = ['pyramid', 'ogilvy', 'stripe', 'googletech', 'pas', 'scqa', 'aida', 'pg'];
+  var SNS_PREF = ['pixar', 'sugarman', 'pg', 'aida', 'pas'];
+  var PRIORITY = {
+    auto: ['ogilvy', 'pyramid', 'aida', 'pas', 'googletech', 'stripe', 'pg', 'scqa', 'pixar', 'sugarman'],
+    blog: ['pyramid', 'ogilvy', 'stripe', 'googletech', 'aida', 'pas', 'scqa', 'pg', 'pixar', 'sugarman'],
+    sns: ['sugarman', 'pixar', 'pg', 'aida', 'pas', 'ogilvy', 'scqa', 'pyramid', 'googletech', 'stripe']
+  };
+
+  function textSignals(t) {
+    function cnt(re) { return (t.match(re) || []).length; }
+    var all = splitSentences(t);
+    var firstSent = all[0];
+    return {
+      len: t.replace(/\s/g, '').length, paras: paragraphsOf(t).length, sents: all.length,
+      q: cnt(/\?/g), excl: cnt(/!/g),
+      story: cnt(/어느\s*날|그때|그날|그러다|결국|처음에|옛날|이야기|스토리|매일/g),
+      review: cnt(/후기|리뷰|사용해\s*보니|써\s*보니|다녀왔|먹어\s*봤|느꼈|솔직히/g),
+      sell: cnt(/제안|문의|신청|구매|주문|할인|무료|체험|혜택|가격|출시|오픈|상담|클릭|링크|지금/g),
+      problem: cnt(/문제|힘들|걱정|실패|밀리고|않나요|어렵|고민|불편/g),
+      compare: cnt(/비교|차이|장단점|반면|달리|vs\.?|VS/g),
+      guide: cnt(/안내|방법|사용법|설치|절차|단계|다음과\s*같이|확인하세요|참고|매뉴얼/g),
+      steps: cnt(/(?:^|\n)\s*(?:\d+[.)]|[①-⑩]|[-*•])\s+/g) + cnt(/먼저|그\s*다음|다음으로|마지막으로/g),
+      report: cnt(/결론|요약|보고|결과|정리하면|시사점|답변|근거/g),
+      memo: cnt(/안녕하세요|부탁드립니다|회신|첨부|제목\s*:|확인\s*부탁|드립니다/g),
+      essay: cnt(/생각|에세이|의견|관점|왜|이유/g),
+      news: cnt(/업데이트|공지|릴리스|배포|변경|문서|API/g),
+      shortFirst: firstSent ? firstSent.text.length <= 30 : false
+    };
   }
-  function renderTabs() {
-    el.fwTabs.innerHTML = FWS.map(function (f) {
-      return '<button type="button" role="tab" class="fw-tab" data-fw="' + f.id + '" title="' + esc(f.no + ' ' + f.name + ' — ' + f.fit) + '">' +
-        '<span class="n">' + esc(f.num) + '</span>' + esc(f.short || f.name) + '<span class="rec-dot"></span></button>';
-    }).join('') +
-      '<span class="fw-tab" aria-hidden="true" style="border-style:dashed;color:var(--ink-3);cursor:default;background:transparent" title="' + esc(WC.PENDING_NOTE) + '">+ 추가 전달 시 확장</span>';
-  }
-  function renderBrief() {
-    var f = FW[S.fw];
-    el.fwName.textContent = f.no + ' ' + f.name;
-    el.fwFit.textContent = f.fit;
-    el.fwCore.textContent = f.core;
-    el.fwSteps.innerHTML = f.steps.map(function (s, i) {
-      return '<li><b>' + CIRCLE[i] + '</b><span>' + esc(s) + '</span></li>';
-    }).join('');
-  }
-  function updateRecs() {
-    var recIds = [];
-    if (S.purpose) {
-      var p = PURPOSES.filter(function (x) { return x.id === S.purpose; })[0];
-      if (p) recIds = p.recs.map(function (r) { return r.id; });
+
+  function scoreFramework(id, sig, pickMode) {
+    var short = sig.len <= 320, mid = sig.len > 320 && sig.len < 700, long = sig.len >= 700;
+    var s = 0;
+    switch (id) {
+      case 'ogilvy': s = sig.memo * 3 + (short ? 2 : 0); break;
+      case 'stripe': s = sig.news * 3 + sig.steps + (mid ? 1 : 0) + (sig.paras >= 2 ? 1 : 0); break;
+      case 'pyramid': s = sig.report * 3 + (long ? 2 : 0) + (mid ? 1 : 0); break;
+      case 'pg': s = sig.essay * 2 + (mid ? 1 : 0) + (long ? 1 : 0) + (sig.review ? 1 : 0); break;
+      case 'aida': s = sig.sell * 2 + (sig.problem ? 1 : 0) + (mid ? 1 : 0); break;
+      case 'sugarman': s = (short ? 3 : 0) + sig.q * 1.5 + sig.excl + (sig.shortFirst ? 1 : 0); break;
+      case 'pas': s = sig.problem * 3 + sig.sell + (short ? 1 : 0); break;
+      case 'scqa': s = sig.compare + sig.q * 2 + (sig.report ? 1 : 0) + (mid ? 1 : 0) + (sig.essay ? 1 : 0); break;
+      case 'googletech': s = sig.guide * 3 + sig.steps * 2 + (mid ? 1 : 0); break;
+      case 'pixar': s = sig.story * 3 + sig.review + (mid ? 1 : 0); break;
     }
-    $$('.fw-tab[data-fw]', el.fwTabs).forEach(function (b) {
-      var on = b.getAttribute('data-fw') === S.fw;
-      var rec = recIds.indexOf(b.getAttribute('data-fw')) >= 0;
-      b.classList.toggle('on', on);
-      b.classList.toggle('rec', rec);
-      b.classList.toggle('rec1', rec && recIds[0] === b.getAttribute('data-fw'));
-      var why = '';
-      if (rec && S.purpose) {
-        var pp0 = PURPOSES.filter(function (x) { return x.id === S.purpose; })[0];
-        var rr = pp0 ? pp0.recs.filter(function (r) { return r.id === b.getAttribute('data-fw'); })[0] : null;
-        why = rr ? (rr.id === recIds[0] ? '1순위 추천 — ' : '대안 추천 — ') + rr.why : '';
-      }
-      if (why) b.title = FW[b.getAttribute('data-fw')].no + ' ' + FW[b.getAttribute('data-fw')].name + ' — ' + why;
-      else b.title = FW[b.getAttribute('data-fw')].no + ' ' + FW[b.getAttribute('data-fw')].name + ' — ' + FW[b.getAttribute('data-fw')].fit;
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    if (pickMode === 'blog') s += BLOG_PREF.indexOf(id) >= 0 ? 2 : -2;
+    else if (pickMode === 'sns') s += SNS_PREF.indexOf(id) >= 0 ? 2 : -2;
+    else { if (long && BLOG_PREF.indexOf(id) >= 0) s += 1; if (short && SNS_PREF.indexOf(id) >= 0) s += 1; }
+    return s;
+  }
+
+  function detectFramework(text, pickMode) {
+    var mode = (pickMode === 'blog' || pickMode === 'sns') ? pickMode : 'auto';
+    var sig = textSignals(text || '');
+    var best = null, bestS = -1e9;
+    (PRIORITY[mode] || PRIORITY.auto).forEach(function (id) {
+      var sc = scoreFramework(id, sig, mode);
+      if (sc > bestS) { bestS = sc; best = id; }
     });
-    $$('.chip', el.purposeChips).forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-purpose') === S.purpose); });
-    if (S.purpose) {
-      var pp = PURPOSES.filter(function (x) { return x.id === S.purpose; })[0];
-      if (pp) {
-        el.purposeNote.hidden = false;
-        el.purposeNote.textContent = '추천 1순위: ' + FW[pp.recs[0].id].num + ' ' + FW[pp.recs[0].id].name + ' · 대안: ' + pp.recs.slice(1).map(function (r) { return FW[r.id].num + ' ' + FW[r.id].name; }).join(', ') + ' — 탭을 누르면 선택됩니다';
-        el.purposeNote.title = pp.recs.map(function (r) { return FW[r.id].no + ' ' + FW[r.id].name + ' — ' + r.why; }).join('\n');
-      }
-    } else {
-      el.purposeNote.hidden = true;
-      el.purposeNote.textContent = '';
-    }
+    if (!text || !text.trim()) return { id: best || 'ogilvy', reason: '원문을 넣으면 문맥에 맞는 프레임워크를 고릅니다' };
+    return { id: best, score: bestS, reason: reasonFor(best, sig, mode) };
   }
+
+  function reasonFor(id, sig, pickMode) {
+    var r = '';
+    if (id === 'ogilvy') r = sig.memo ? '메모·요청 표현이 있어 — 원하는 행동을 분명하게' : '짧고 담백하게 — 핵심만 분명하게';
+    else if (id === 'stripe') r = '업데이트·문서 신호 — 곁가지는 각주로, 문단은 짧게';
+    else if (id === 'pyramid') r = '결론·요약 표현과 긴 분량 — 답을 먼저, 근거를 뒤에';
+    else if (id === 'pg') r = '생각·의견 중심 — 친구에게 말하듯 자연스럽게';
+    else if (id === 'aida') r = '판매·신청 표현 — 주목→흥미→욕구→행동';
+    else if (id === 'sugarman') r = '짧은 글·질문·느낌표 — 첫 문장 훅으로 끝까지 읽게';
+    else if (id === 'pas') r = '문제·불편 표현 — 문제 제기→해결책 제시';
+    else if (id === 'scqa') r = '질문·비교 신호 — 상황→변화→질문→답';
+    else if (id === 'googletech') r = '방법·절차 신호 — 핵심부터, 단계는 번호 목록으로';
+    else if (id === 'pixar') r = '이야기·경험 흐름 — 뼈대로 사건을 이야기로';
+    if (pickMode === 'blog') r = '블로그 포스팅 · ' + r;
+    else if (pickMode === 'sns') r = 'SNS · ' + r;
+    return r;
+  }
+
+  function coreShort(f) {
+    var c = String(f.core || '').split(/[.。]/)[0].trim();
+    return c.length > 26 ? c.slice(0, 26) + '…' : c;
+  }
+
+  function renderFwList() {
+    el.fwList.innerHTML = FWS.map(function (f) {
+      return '<button type="button" class="fw-item' + (S.pickMode === 'manual' && S.fw === f.id ? ' on' : '') + '" data-fw="' + f.id + '">' +
+        '<span class="n">' + esc(f.num) + '</span><span>' + esc(f.name) + '</span><span class="use">' + esc(f.type.split('·')[0].trim()) + '</span></button>';
+    }).join('');
+  }
+
+  function applyPickMode(recompute) {
+    if (S.pickMode !== 'manual' && recompute) {
+      var pick = detectFramework(el.input ? el.input.value : '', S.pickMode);
+      S.fw = pick.id;
+      S.autoReason = pick.reason;
+      S.apiPick = null;
+    }
+    store.set(K.fw, { mode: S.pickMode, fw: S.fw });
+    updateFwUi();
+    renderBrief();
+    renderStepsPane();
+    runCheck();
+  }
+
+  function updateFwUi() {
+    $$('.seg-btn', el.modeSeg).forEach(function (b) {
+      var on = b.getAttribute('data-mode') === S.pickMode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var f = FW[S.fw];
+    $$('.fw-item', el.fwList).forEach(function (b) {
+      b.classList.toggle('on', S.pickMode === 'manual' && b.getAttribute('data-fw') === S.fw);
+    });
+    el.btnDirect.classList.toggle('on', S.pickMode === 'manual');
+    var html = '';
+    if (S.pickMode === 'manual') {
+      html = '<b>수동 고정: ' + esc(f.num + ' ' + f.name) + '</b><span>' + esc(f.core) + '</span>';
+    } else if (S.apiPick) {
+      html = '<b>AI 선택: ' + esc(S.apiPick.num + ' ' + S.apiPick.name) + '</b><span>' + esc(S.apiPick.reason || '') + '</span>';
+    } else {
+      var prefix = S.pickMode === 'auto' ? '자동 적용' : (S.pickMode === 'blog' ? '자동 적용 · 블로그 포스팅' : '자동 적용 · SNS');
+      html = '<b>' + esc(prefix + ': ' + f.num + ' ' + (f.short || f.name) + ' · ' + coreShort(f)) + '</b><span>' + esc(S.autoReason || '') + '</span>';
+    }
+    el.autoBadge.innerHTML = html;
+  }
+
+  function stepsHtmlOf(f) {
+    return '<ol class="fw-steps">' + f.steps.map(function (s, i) {
+      return '<li><b>' + CIRCLE[i] + '</b><span>' + esc(s) + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function renderBrief() { /* 상단 바는 간결하게 — 단계 상세는 하단 단계 체크리스트 패널에 표시 */ }
+
   function selectFw(id, opts) {
     if (!FW[id]) return;
-    S.fw = id; store.set(K.fw, id);
-    updateRecs();
+    S.fw = id;
+    store.set(K.fw, { mode: S.pickMode, fw: S.fw });
+    updateFwUi();
     renderBrief();
     renderStepsPane();
     runCheck();
@@ -626,7 +716,7 @@
     el.input.value = h.original || '';
     el.output.value = h.revised || '';
     if (el.output.value.trim()) { el.outEmpty.hidden = true; S.outDismissed = true; }
-    if (FW[h.fwId]) selectFw(h.fwId);
+    if (FW[h.fwId]) { S.pickMode = 'manual'; S.apiPick = null; selectFw(h.fwId); }
     S.lastRun = {
       at: h.at, fwId: h.fwId, fwName: h.fwName, model: '기록에서 불러옴',
       original: h.original || '', rewritten: h.revised || '',
@@ -862,6 +952,9 @@
     type: 'OBJECT',
     properties: {
       rewritten: { type: 'STRING' },
+      selected_framework: { type: 'STRING' },
+      framework_name: { type: 'STRING' },
+      reason: { type: 'STRING' },
       changes: {
         type: 'ARRAY',
         items: {
@@ -875,48 +968,71 @@
       lesson: { type: 'STRING' },
       recurring_habits: { type: 'ARRAY', items: { type: 'STRING' } }
     },
-    required: ['rewritten', 'changes', 'missing_info', 'why_it_works', 'lesson', 'recurring_habits'],
-    propertyOrdering: ['rewritten', 'changes', 'missing_info', 'why_it_works', 'lesson', 'recurring_habits']
+    required: ['rewritten', 'selected_framework', 'framework_name', 'reason', 'changes', 'missing_info', 'why_it_works', 'lesson', 'recurring_habits'],
+    propertyOrdering: ['rewritten', 'selected_framework', 'framework_name', 'reason', 'changes', 'missing_info', 'why_it_works', 'lesson', 'recurring_habits']
   };
 
   function numberedSteps(fw) { return fw.steps.map(function (s, i) { return CIRCLE[i] + ' ' + s; }).join(' '); }
-  function buildSystemPrompt(fw) {
-    return [
-      '당신은 한국어 글쓰기 코치다. 아래 10종 글쓰기 프레임워크 중 사용자가 고른 하나의 단계를 충실히 따라, 원문을 한국어로 통째로 다시 쓴다.',
-      '',
-      '[선택한 프레임워크]',
-      fw.no + ' ' + fw.name + ' — 적합: ' + fw.fit,
-      '- 한 줄 핵심: ' + fw.core,
-      '- 단계: ' + numberedSteps(fw),
-      '- 참고 Before: ' + fw.before.replace(/\n/g, ' / '),
-      '- 참고 After: ' + fw.after.replace(/\n/g, ' / '),
-      '',
-      '[공통 원칙]',
-      '1. 선택한 프레임워크의 4단계를 글 전체에 반영해 다시 쓴다.',
-      '2. 원문 작성자의 고유한 어투와 핵심 의도를 유지한다. 원문의 주장과 정보 범위를 넘지 않는다. 종결 어투(해요체·하십시오체·평어)를 임의로 바꾸지 않는다.',
-      '3. 원문에 없는 사실·수치·기간·이름·사례·혜택·성과를 절대 지어내지 않는다. 원문에 없는 숫자를 새로 넣지 않는다. 원문에 없는 정보가 필요해 보이면 본문에 지어내지 말고 2단계의 missing_info에만 적는다.',
-      '4. 약한 문장, 불필요한 복잡성, 기계적인 표현(상투어·이중 피동·군더더기)을 없앤다.',
-      '5. 과장·미사여구 없이 담백한 실무자 톤으로 쓴다.',
-      '6. 설명·인사말·머리표·코드 블록 없이 수정본 본문만 출력한다.',
-      '7. 원문 분량의 1.3배를 넘겨 임의로 늘리지 않는다.'
-    ].join('\n');
+  function buildSystemPrompt(cands, pickMode) {
+    var single = cands.length === 1;
+    var L = [];
+    if (single) {
+      var fw = cands[0];
+      L.push('당신은 한국어 글쓰기 코치다. 아래 글쓰기 프레임워크의 단계를 충실히 따라, 원문을 한국어로 통째로 다시 쓴다.');
+      L.push('');
+      L.push('[선택한 프레임워크]');
+      L.push(fw.no + ' ' + fw.name + ' — 적합: ' + fw.fit);
+      L.push('- 한 줄 핵심: ' + fw.core);
+      L.push('- 단계: ' + numberedSteps(fw));
+      L.push('- 참고 Before: ' + fw.before.replace(/\n/g, ' / '));
+      L.push('- 참고 After: ' + fw.after.replace(/\n/g, ' / '));
+    } else {
+      L.push('당신은 한국어 글쓰기 코치다. 아래 글쓰기 프레임워크 후보 중 이 글의 목적·문맥에 가장 잘 맞는 것 1개를 스스로 고르고, 그 프레임워크의 단계를 충실히 따라 원문을 한국어로 통째로 다시 쓴다.' + (pickMode === 'blog' ? ' (블로그 포스팅용 후보)' : pickMode === 'sns' ? ' (SNS용 후보)' : ''));
+      L.push('');
+      L.push('[프레임워크 후보 ' + cands.length + '개]');
+      cands.forEach(function (f) {
+        L.push('- ' + f.no + ' ' + f.name + ' — 적합: ' + f.fit + ' · 핵심: ' + f.core + ' · 단계: ' + numberedSteps(f));
+      });
+    }
+    L.push('');
+    L.push('[공통 원칙]');
+    L.push('1. ' + (single ? '선택한' : '고른') + ' 프레임워크의 4단계를 글 전체에 반영해 다시 쓴다.');
+    L.push('2. 원문 작성자의 고유한 어투와 핵심 의도를 유지한다. 원문의 주장과 정보 범위를 넘지 않는다. 종결 어투(해요체·하십시오체·평어)를 임의로 바꾸지 않는다.');
+    L.push('3. 원문에 없는 사실·수치·기간·이름·사례·혜택·성과를 절대 지어내지 않는다. 원문에 없는 숫자를 새로 넣지 않는다. 원문에 없는 정보가 필요해 보이면 본문에 지어내지 말고 2단계의 missing_info에만 적는다.');
+    L.push('4. 약한 문장, 불필요한 복잡성, 기계적인 표현(상투어·이중 피동·군더더기)을 없앤다.');
+    L.push('5. 과장·미사여구 없이 담백한 실무자 톤으로 쓴다.');
+    L.push('6. 설명·인사말·머리표·코드 블록 없이 수정본 본문만 출력한다.');
+    L.push('7. 원문 분량의 1.3배를 넘겨 임의로 늘리지 않는다.');
+    if (single) {
+      L.push('8. 2단계 JSON의 selected_framework에는 "' + cands[0].num + '", framework_name에는 "' + cands[0].name + '", reason에는 "수동 고정"을 적는다.');
+    } else {
+      L.push('8. 2단계 JSON의 selected_framework에는 실제로 적용한 프레임워크 번호 2자리(예: "01"), framework_name에는 그 이름, reason에는 그 프레임워크를 고른 이유 한 줄을 적는다.');
+    }
+    return L.join('\n');
   }
-  function stage1Body(fw, original, model) {
+  function stage1Body(cands, original, model, pickMode) {
     var g = { temperature: 0.7, maxOutputTokens: 8192 };
     if (/flash/i.test(model)) g.thinkingConfig = { thinkingBudget: 0 };
+    var ask = cands.length === 1
+      ? "위 원문을 '" + cands[0].no + ' ' + cands[0].name + "' 프레임워크에 맞게 전체를 다시 써 주세요. 수정본 본문만 출력하세요."
+      : '위 원문에 가장 잘 맞는 프레임워크를 후보 중에서 하나 골라, 그 프레임워크에 맞게 전체를 다시 써 주세요. 수정본 본문만 출력하세요.';
     return {
-      systemInstruction: { parts: [{ text: buildSystemPrompt(fw) }] },
-      contents: [{ role: 'user', parts: [{ text: '[원문]\n' + original + '\n\n위 원문을 \'' + fw.no + ' ' + fw.name + '\' 프레임워크에 맞게 전체를 다시 써 주세요. 수정본 본문만 출력하세요.' }] }],
+      systemInstruction: { parts: [{ text: buildSystemPrompt(cands, pickMode) }] },
+      contents: [{ role: 'user', parts: [{ text: '[원문]\n' + original + '\n\n' + ask }] }],
       generationConfig: g
     };
   }
-  function stage2Body(fw, original, draft, model) {
+  function stage2Body(cands, original, draft, model, pickMode) {
     var habits = habitCounts().slice(0, 8).map(function (h) { return '- ' + h[0] + ' (' + h[1] + '회)'; });
     var memo = (S.memo || '').trim();
-    var sys = buildSystemPrompt(fw) + '\n\n' + [
+    var single = cands.length === 1;
+    var sys = buildSystemPrompt(cands, pickMode) + '\n\n' + [
       '[2단계 — 코칭 JSON]',
       '지금은 2단계다. 원문과 1차 수정본을 비교해 아래 키를 가진 JSON 객체 하나만 출력한다(마크다운 코드 블록·설명 금지).',
       '- rewritten: string — 최종 수정본 전문. 1차 수정본을 그대로 쓰거나 표현만 다듬는다. 내용·구조를 새로 바꾸지 않는다.',
+      '- selected_framework: string — ' + (single ? '프레임워크 번호 "' + cands[0].num + '" 고정.' : '1단계에서 실제로 적용한 프레임워크 번호 2자리(후보 중 하나, 예: "02").'),
+      '- framework_name: string — ' + (single ? '"' + cands[0].name + '" 고정.' : '그 프레임워크 이름(예: "오길비의 사내 메모").'),
+      '- reason: string — ' + (single ? '"수동 고정" 고정.' : '오토 모드에서 그 프레임워크를 고른 이유 한 줄.'),
       '- changes: array(최대 6개). 각 항목은 {before, after, step_tag, reason}. before는 원문에 실제로 있던 표현, after는 최종 수정본에 실제로 있는 표현, step_tag는 적용한 단계(예: "① 뼈대", "③ 덜어내고 합치기"), reason은 바꾼 이유 한 문장. reason이 비는 항목은 넣지 않는다.',
       '- missing_info: array of string — 원문에 없어서 지어내면 안 되는 정보(수치·날짜·마감·사례 등). 본문에 지어내지 말고 여기에만 적는다. 없으면 빈 배열.',
       '- why_it_works: string — 선택한 프레임워크 관점에서 왜 효과가 있는지 2~3문장.',
@@ -951,6 +1067,9 @@
     var missing = Array.isArray(o.missing_info) ? o.missing_info.map(normStr).filter(Boolean).slice(0, 5) : [];
     return {
       rewritten: rewritten,
+      selected_framework: normStr(o.selected_framework),
+      framework_name: normStr(o.framework_name),
+      reason: normStr(o.reason),
       changes: changes,
       missing_info: missing,
       why_it_works: normStr(o.why_it_works),
@@ -998,6 +1117,21 @@
     return out.slice(0, 6);
   }
 
+  function candidatesForPick() {
+    if (S.pickMode === 'manual') return FW[S.fw] ? [FW[S.fw]] : [];
+    if (S.pickMode === 'blog') return BLOG_PREF.map(function (id) { return FW[id]; }).filter(Boolean);
+    if (S.pickMode === 'sns') return SNS_PREF.map(function (id) { return FW[id]; }).filter(Boolean);
+    return FWS.slice();
+  }
+  function matchFramework(num, name) {
+    var n = String(num == null ? '' : num).trim();
+    var nm = String(name == null ? '' : name).trim();
+    var hit = null;
+    if (n) hit = FWS.filter(function (f) { return f.num === n || f.no === n || f.id === n || f.no.indexOf(n) === 0; })[0];
+    if (!hit && nm) hit = FWS.filter(function (f) { return nm.indexOf(f.name) >= 0 || nm.indexOf(f.short) >= 0 || f.name.indexOf(nm) >= 0; })[0];
+    return hit || null;
+  }
+
   function rewrite() {
     if (S.busy) return;
     var original = el.input.value.trim();
@@ -1010,18 +1144,20 @@
     }
     var model = currentModel();
     if (!model) { toast('모델 이름을 입력해 주세요.'); openApiModal(); return; }
+    var cands = candidatesForPick();
     var fw = FW[S.fw];
+    var single = cands.length === 1;
     S.busy = true;
     el.btnRewrite.disabled = true;
     el.btnRewrite.textContent = '재작성 중…';
-    setStatus('busy', '1/2 · ' + fw.no + ' ' + fw.name + ' 프레임워크로 다시 쓰는 중…', 'Google Gemini에 보내고 있습니다.');
+    setStatus('busy', '1/2 · ' + (single ? fw.no + ' ' + fw.name + ' 프레임워크로 다시 쓰는 중…' : '문맥에 맞는 프레임워크를 고르고 다시 쓰는 중…'), 'Google Gemini에 보내고 있습니다.');
     var draft = '';
-    generate(model, key, stage1Body(fw, original, model)).then(function (d1) {
+    generate(model, key, stage1Body(cands, original, model, S.pickMode)).then(function (d1) {
       var r1 = readCandidateText(d1);
       draft = r1.text;
       if (r1.finishReason === 'MAX_TOKENS') toast('응답이 길어 일부가 잘렸습니다. 원문을 나눠 시도해 보세요.');
       setStatus('busy', '2/2 · 바꾼 내용과 배울 점을 정리하는 중…', '');
-      return generate(model, key, stage2Body(fw, original, draft, model)).then(function (d2) {
+      return generate(model, key, stage2Body(cands, original, draft, model, S.pickMode)).then(function (d2) {
         var r2 = readCandidateText(d2);
         return { fb: parseFeedback(r2.text) };
       }, function (e2) {
@@ -1037,6 +1173,18 @@
         if (fb.rewritten && bigramSim(draft, fb.rewritten) >= 0.30) rewritten = fb.rewritten;
         else if (fb.rewritten && fb.rewritten.replace(/\s+/g, '') !== draft.replace(/\s+/g, '')) note = '2차 rewritten이 1차 수정본과 크게 달라 1차 수정본을 최종본으로 유지했습니다.';
         fb.rewritten = rewritten;
+        if (!single) {
+          var picked = matchFramework(fb.selected_framework, fb.framework_name);
+          if (picked) {
+            S.fw = picked.id;
+            S.apiPick = { num: picked.num, name: picked.short || picked.name, reason: fb.reason || '' };
+          } else {
+            S.apiPick = { num: (fb.selected_framework || fw.num), name: (fb.framework_name || fw.short), reason: fb.reason || '' };
+          }
+          renderBrief(); renderStepsPane(); updateFwUi();
+        } else {
+          S.apiPick = null;
+        }
       } else {
         fallbackNote = res2.stage2Error
           ? ('2차 코칭 정리는 실패했습니다(' + (res2.stage2Error.title || '오류') + '). 1차 수정본은 그대로 표시합니다 — 코치 피드백을 보려면 다시 시도해 주세요.')
@@ -1045,7 +1193,8 @@
       el.output.value = rewritten;
       el.outEmpty.hidden = true;
       S.outDismissed = true;
-      S.lastRun = { at: Date.now(), fwId: fw.id, fwName: fw.no + ' ' + fw.name, model: model, original: original, rewritten: rewritten, feedback: fb || null, newNums: newNumbers(original, rewritten), note: note };
+      var finalFw = FW[S.fw] || fw;
+      S.lastRun = { at: Date.now(), fwId: finalFw.id, fwName: finalFw.no + ' ' + finalFw.name, model: model, original: original, rewritten: rewritten, feedback: fb || null, newNums: newNumbers(original, rewritten), note: note };
       el.outOrigin.textContent = 'AI 재작성 · ' + model + ' · ' + fmtTime(S.lastRun.at);
       clearStatus();
       updateCounts();
@@ -1060,7 +1209,8 @@
         el.output.value = draft;
         el.outEmpty.hidden = true;
         S.outDismissed = true;
-        S.lastRun = { at: Date.now(), fwId: fw.id, fwName: fw.no + ' ' + fw.name, model: model, original: original, rewritten: draft, feedback: null, newNums: newNumbers(original, draft), note: '' };
+        var finalFwC = FW[S.fw] || fw;
+        S.lastRun = { at: Date.now(), fwId: finalFwC.id, fwName: finalFwC.no + ' ' + finalFwC.name, model: model, original: original, rewritten: draft, feedback: null, newNums: newNumbers(original, draft), note: '' };
         el.outOrigin.textContent = 'AI 재작성(1차) · ' + model;
         updateCounts(); renderDiff();
       }
@@ -1087,6 +1237,7 @@
 
   function loadSample() {
     el.input.value = SAMPLE;
+    S.apiPick = null;
     setMode('edit');
     runCheck();
     updateCounts();
@@ -1100,6 +1251,7 @@
   function bind() {
     el.input.addEventListener('input', function () {
       updateCounts();
+      S.apiPick = null;
       clearTimeout(tIn);
       tIn = setTimeout(function () { runCheck(); }, 300);
       renderDiffSoon();
@@ -1132,10 +1284,6 @@
       if (e.key !== 'Enter' && e.key !== ' ') return;
       var m = e.target.closest ? e.target.closest('.mk') : null;
       if (m) { e.preventDefault(); showTip(Number(m.getAttribute('data-mi'))); }
-    });
-    el.btnStages.addEventListener('click', function () {
-      setTab('steps'); setOpen(true);
-      try { el.bottomPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
     });
     el.btnRewrite.addEventListener('click', rewrite);
     el.btnSave.addEventListener('click', saveHistory);
@@ -1188,16 +1336,34 @@
       applyTheme(cur === 'dark' ? 'light' : 'dark');
     });
 
-    el.purposeChips.addEventListener('click', function (e) {
-      var c = e.target.closest ? e.target.closest('.chip') : null;
-      if (!c) return;
-      var id = c.getAttribute('data-purpose');
-      S.purpose = (S.purpose === id) ? null : id;
-      updateRecs();
+    el.modeSeg.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.seg-btn') : null;
+      if (!b) return;
+      var m = b.getAttribute('data-mode');
+      if (m === S.pickMode) return;
+      S.pickMode = m; S.apiPick = null;
+      el.fwPanel.hidden = true; el.btnDirect.setAttribute('aria-expanded', 'false');
+      applyPickMode(true);
+      toast(m === 'auto' ? '오토 모드 — 글 문맥에 맞는 프레임워크를 자동으로 고릅니다.' : (m === 'blog' ? '블로그 포스팅 모드 — 포스팅에 맞는 프레임워크를 자동으로 고릅니다.' : 'SNS 모드 — SNS에 맞는 프레임워크를 자동으로 고릅니다.'));
     });
-    el.fwTabs.addEventListener('click', function (e) {
-      var t = e.target.closest ? e.target.closest('.fw-tab[data-fw]') : null;
-      if (t) selectFw(t.getAttribute('data-fw'));
+    el.btnDirect.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var opening = el.fwPanel.hidden;
+      el.fwPanel.hidden = !opening;
+      el.btnDirect.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      if (opening) renderFwList();
+    });
+    el.fwList.addEventListener('click', function (e) {
+      var it = e.target.closest ? e.target.closest('.fw-item[data-fw]') : null;
+      if (!it) return;
+      S.pickMode = 'manual'; S.apiPick = null;
+      el.fwPanel.hidden = true; el.btnDirect.setAttribute('aria-expanded', 'false');
+      selectFw(it.getAttribute('data-fw'), { toast: true });
+    });
+    document.addEventListener('click', function (e) {
+      if (!el.fwPanel.hidden && !el.fwPanel.contains(e.target) && e.target !== el.btnDirect) {
+        el.fwPanel.hidden = true; el.btnDirect.setAttribute('aria-expanded', 'false');
+      }
     });
     $$('.bottom-tabs button[role="tab"]').forEach(function (b) {
       b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
@@ -1292,19 +1458,22 @@
     S.checks = (ck && typeof ck === 'object') ? ck : {};
     var ig = store.get(K.ignored, []);
     S.ignored = Array.isArray(ig) ? ig.filter(function (x) { return typeof x === 'string'; }) : [];
-    var fw = store.get(K.fw, 'pixar');
-    if (FW[fw]) S.fw = fw;
+    var saved = store.get(K.fw, null);
+    if (typeof saved === 'string' && FW[saved]) { S.pickMode = 'manual'; S.fw = saved; }
+    else if (saved && typeof saved === 'object') {
+      if (['auto', 'blog', 'sns', 'manual'].indexOf(saved.mode) >= 0) S.pickMode = saved.mode;
+      if (FW[saved.fw]) S.fw = saved.fw;
+    }
 
-    renderPurposes();
-    renderTabs();
+    renderFwList();
     renderThreeParty();
-    selectFw(S.fw);
+    applyPickMode(S.pickMode !== 'manual');
     renderHistory();
     renderCoach(null);
     renderDiff();
     renderRulesPane();
     setTab('diff');
-    setOpen(true);
+    setOpen(false);
     syncModelUi();
     updateApiUi();
     updateCounts();

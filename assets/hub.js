@@ -1,4 +1,4 @@
-/* 메인 허브 · hub.js · v81 (01-02: 모든 항목(상위 사이트·묶음 개별 링크)에 완료·숨김·삭제 직접 버튼 + 하단 보관함 3탭(완료/숨김/삭제)·실행 취소·영구 삭제) */
+/* 메인 허브 · hub.js · v85 (01-02: AI 협업 현황 제거 · 문장 수정 카드 이름 · 사용자 구분선/폴더 만들기 · 항목 자유 이동(끌기+이동 메뉴) · Apple 컬러 공식 #FFFFFF↔#F5F5F7·#1D1D1F) */
 (() => {
   'use strict';
 
@@ -26,7 +26,9 @@
     /* 글반장 SNS 인기글 큐레이터 — 허브 목록에서 삭제. 사이트·URL·원본 파일은 그대로 유지 (2027-01-01) */
     'https://newrangx.github.io/quote-curation-board/',
     /* 뉴랑 작업실 — 본문 목록에서 빼고 하단 바로가기 버튼(문장 수집 옆)으로 옮김. 사이트·URL·원본 파일은 그대로 (2027-01-01) */
-    'https://newrangx.github.io/note/'
+    'https://newrangx.github.io/note/',
+    /* AI 협업 현황 — 메인 허브 목록·하단 섹션·전체 현황 버튼 모두 제거. 원본 사이트/디렉터리는 그대로 (2027-01-02) */
+    'https://newrangx.github.io/ai-collab-dashboard/'
   ];
   /* 이름이 바뀐 사이트 — 저장본의 옛 이름만 새 이름으로 바꾼다(사용자가 직접 고친 이름은 둔다). */
   const RENAMED = [
@@ -45,7 +47,10 @@
     { url: 'https://newrangx.github.io/mountain-goods/', from: '정상석·등산 굿즈 조사', to: '100대 명산 배지 · 마그넷' },
     { url: 'https://newrangx.github.io/school-emblems/', from: '초등 교표 복원 갤러리', to: '초등학교 교표 리디자인' },
     { url: 'https://newrangx.github.io/illustrators-gallery/', from: '일러스트레이터 화풍 갤러리', to: '그림 작가 스터디' },
-    { url: 'https://newrangx.github.io/illustrators-gallery/', from: '일러스트레이터 스터디', to: '그림 작가 스터디' }
+    { url: 'https://newrangx.github.io/illustrators-gallery/', from: '일러스트레이터 스터디', to: '그림 작가 스터디' },
+    { url: 'https://newrangx.github.io/style-checker/', from: 'AI티 · 문체 검사기', to: '문장 수정 · 롱블랙 스타일' },
+    { url: 'https://newrangx.github.io/style-checker/', from: '문장검사_롱블랙 스타일', to: '문장 수정 · 롱블랙 스타일' },
+    { url: 'https://newrangx.github.io/writing-coach/', from: '글쓰기 프레임워크 코치', to: '글쓰기 프레임워크 코치' }
   ];
   /* 하나로 묶은 카드 — 저장본에 옛 기본 카드가 남아 있으면 묶음 카드 하나로 바꾼다. */
   const MERGED_INTO = [
@@ -61,6 +66,12 @@
   ];
   /* 설명이 바뀐 사이트 — 저장본의 옛 기본 설명만 새 설명으로 바꾼다(사용자가 직접 쓴 설명은 둔다). */
   const DESC_UPDATES = [
+    { url: 'https://newrangx.github.io/style-checker/',
+      from: 'PC 3열 비교(원문 | 내 일기 | 롱블랙) · 원클릭 대안 교체·되돌리기 · AI 상투어·어미 반복·맞춤법 사전 · 점수 게이지',
+      to: '원문 | 롱블랙 수정본 2열 · 바로 편집·복사 · 상세 분석 접힘' },
+    { url: 'https://newrangx.github.io/writing-coach/',
+      from: '10종 프레임워크 · 무료 편집/규칙 체크 + Google Gemini API 재작성',
+      to: '오토 모드 기본 · 10종 프레임워크 · 무료 규칙 체크 + Gemini 재작성' },
     { url: 'https://newrangx.github.io/ai-collab-dashboard/',
       from: '피클·제미나이·뮤즈 3안 비교 · 협업 진행·PM·전파',
       to: '협업 진행·PM·전파·이어하기 · 가로 진행바' },
@@ -277,13 +288,6 @@
       locked: false
     },
     {
-      id: 'aicollab',
-      name: 'AI 협업 현황',
-      url: 'https://newrangx.github.io/ai-collab-dashboard/',
-      desc: '협업 진행·PM·전파·이어하기 · 자동화 설계 22건(P1 8·P2 7·P3 7) 통합 탭',
-      locked: false
-    },
-    {
       id: 'morningbrief',
       name: '아침 브리핑 대시보드',
       url: 'https://newrangx.github.io/morning-briefing-dashboard/',
@@ -362,16 +366,16 @@
     },
     {
       id: 'stylechecker',
-      name: 'AI티 · 문체 검사기',
+      name: '문장 수정 · 롱블랙 스타일',
       url: 'https://newrangx.github.io/style-checker/',
-      desc: 'PC 3열 비교(원문 | 내 일기 | 롱블랙) · 원클릭 대안 교체·되돌리기 · AI 상투어·어미 반복·맞춤법 사전 · 점수 게이지',
+      desc: '원문 | 롱블랙 수정본 2열 · 바로 편집·복사 · 상세 분석 접힘',
       locked: false
     },
     {
       id: 'writingcoach',
       name: '글쓰기 프레임워크 코치',
       url: 'https://newrangx.github.io/writing-coach/',
-      desc: '10종 프레임워크 · 무료 편집/규칙 체크 + Google Gemini API 재작성',
+      desc: '오토 모드 기본 · 10종 프레임워크 · 무료 규칙 체크 + Gemini 재작성',
       locked: false
     },
     {
@@ -478,7 +482,7 @@
   const SECTIONS = [
     { id: 'core', title: '핵심', sub: '매일 여는 대시보드', open: true,
       icon: '<path d="M12 3.5 14.6 9l6 .9-4.3 4.2 1 5.9L12 17.2 6.7 20l1-5.9L3.4 9.9l6-.9z"/>',
-      ids: ['ops', 'morningbrief', 'routine', 'aicollab', 'hanwha'] },
+      ids: ['ops', 'morningbrief', 'routine', 'hanwha'] },
     { id: 'ops', title: '운영 · 콘텐츠', sub: '인사이트 · 홈페이지 · 블로그 · SNS · 광고', open: true,
       icon: '<path d="M12 3.5 4 8l8 4.5L20 8z"/><path d="m4 12.5 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/>',
       ids: ['marketinsight', 'homes', 'bloggroup', 'stylechecker', 'writingcoach', 'snsgroup', 'linkbio', 'addash'] },
@@ -498,7 +502,43 @@
     return m;
   })();
   function sectionOf(s) {
+    const ov = state && state.siteSection ? state.siteSection[s.id] : null;
+    if (ov && sectionById(ov)) return ov;
     return SECTION_OF[s.id] || 'etc';
+  }
+  /* ---------- v85: 사용자 정의 폴더(섹션) · 구분선 · 항목 이동 ---------- */
+  function allSections() {
+    return SECTIONS.concat((state && state.customSections ? state.customSections : []).map((cs) => ({
+      id: cs.id, title: cs.title, sub: cs.sub || '내가 만든 폴더', open: false, custom: true,
+      icon: '<path d="M3.5 8a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'
+    })));
+  }
+  function sectionById(id) {
+    if (!id) return null;
+    return allSections().find((s) => s.id === id) || null;
+  }
+  function secTitleOf(sec) {
+    const ov = state.sectionTitles && state.sectionTitles[sec.id];
+    return (typeof ov === 'string' && ov.trim()) ? ov : sec.title;
+  }
+  function ensureLayout() {
+    const secs = allSections();
+    const valid = new Set(secs.map((s) => s.id));
+    let L = Array.isArray(state.layout) ? state.layout.filter((e) => e && ((e.type === 'section' && valid.has(e.id)) || e.type === 'divider')) : [];
+    L = L.map((e) => (e.type === 'divider' ? { type: 'divider', id: String(e.id || uid()), title: String(e.title || '') } : { type: 'section', id: e.id }));
+    /* 같은 섹션이 두 번 들어가면 한 번만 남긴다 (구분선은 여러 개 허용) */
+    const seenSec = new Set();
+    L = L.filter((e) => { if (e.type !== 'section') return true; if (seenSec.has(e.id)) return false; seenSec.add(e.id); return true; });
+    const have = new Set(seenSec);
+    secs.forEach((sec) => {
+      if (have.has(sec.id)) return;
+      const etcIdx = L.findIndex((e) => e.type === 'section' && e.id === 'etc');
+      if (sec.id !== 'etc' && etcIdx >= 0) L.splice(etcIdx, 0, { type: 'section', id: sec.id });
+      else L.push({ type: 'section', id: sec.id });
+      have.add(sec.id);
+    });
+    state.layout = L;
+    return L;
   }
 
   /* ---------- state ---------- */
@@ -506,7 +546,11 @@
   const LINK_STATUS = ['done', 'hidden', 'deleted', 'purged'];
 
   function defaultState() {
-    return { v: 2, title: DEFAULT_TITLE, sites: clone(DEFAULT_SITES), removed: [], removedCustom: [], purged: [], linkStates: {} };
+    return {
+      v: 2, title: DEFAULT_TITLE, sites: clone(DEFAULT_SITES), removed: [], removedCustom: [], purged: [], linkStates: {},
+      /* v85 — 사용자 정의 섹션(폴더)·구분선·항목 자유 이동 (localStorage + dsync layout 동기화) */
+      customSections: [], sectionTitles: {}, layout: [], siteSection: {}, linkMoves: {}
+    };
   }
 
   function load() {
@@ -604,6 +648,23 @@
       if (at < 0) s.sites.push(clone(d)); else s.sites.splice(at, 0, clone(d));
       known.add(d.url);
     });
+    /* v85 — 구분선·폴더·항목 이동 저장본 정규화 (구 버전 저장본은 빈 값으로 안전하게 시작) */
+    s.sectionTitles = (s.sectionTitles && typeof s.sectionTitles === 'object' && !Array.isArray(s.sectionTitles)) ? s.sectionTitles : {};
+    s.customSections = Array.isArray(s.customSections) ? s.customSections.filter((c) => c && c.id && c.title).map((c) => ({
+      id: String(c.id), title: String(c.title).slice(0, 40), sub: String(c.sub || '')
+    })).filter((c) => !SECTIONS.some((b) => b.id === c.id)) : [];
+    s.layout = Array.isArray(s.layout) ? s.layout.filter((e) => e && (e.type === 'divider' || (e.type === 'section' && e.id))).map((e) => (
+      e.type === 'divider' ? { type: 'divider', id: String(e.id || ('d' + Math.random().toString(36).slice(2, 8))), title: String(e.title || '') } : { type: 'section', id: String(e.id) }
+    )) : [];
+    s.siteSection = (s.siteSection && typeof s.siteSection === 'object' && !Array.isArray(s.siteSection)) ? s.siteSection : {};
+    s.linkMoves = (s.linkMoves && typeof s.linkMoves === 'object' && !Array.isArray(s.linkMoves)) ? s.linkMoves : {};
+    // 옮긴 링크 모양 정리 (실제 묶음 링크인지는 GROUP_LINKS 정의 뒤 sanitizeLinkMoves()에서 확인)
+    Object.keys(s.linkMoves).forEach((url) => {
+      const mv = s.linkMoves[url];
+      if (mv && typeof mv === 'object' && mv.groupId && mv.sectionId) {
+        s.linkMoves[url] = { groupId: String(mv.groupId), sectionId: String(mv.sectionId || 'etc'), label: String(mv.label || ''), sub: String(mv.sub || ''), name: String(mv.name || mv.label || ''), url: String(url) };
+      } else delete s.linkMoves[url];
+    });
     return s;
   }
 
@@ -631,7 +692,10 @@
     try { localStorage.setItem(SYNC_TS, v); } catch (e) {}
   }
   function layoutDoc(s) {
-    return { title: s.title, sites: s.sites, removed: s.removed, removedCustom: s.removedCustom || [], purged: s.purged || [], linkStates: s.linkStates || {} };
+    return {
+      title: s.title, sites: s.sites, removed: s.removed, removedCustom: s.removedCustom || [], purged: s.purged || [], linkStates: s.linkStates || {},
+      customSections: s.customSections || [], sectionTitles: s.sectionTitles || {}, layout: s.layout || [], siteSection: s.siteSection || {}, linkMoves: s.linkMoves || {}
+    };
   }
 
   function pushLayout() {
@@ -853,7 +917,6 @@
     newrredesign: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M9.5 9.5v10"/>'
     ,math4: '<path d="M12 3.6 14.5 9l5.9.8-4.3 4.1 1 5.9L12 17l-5.1 2.8 1-5.9L3.6 9.8 9.5 9z"/>'
     ,promptreverse: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 2-.7 2-1.7 0-.7-.4-1.2-.4-1.9 0-.8.7-1.4 1.6-1.4h1.7a3.8 3.8 0 0 0 3.8-3.8c0-4.3-3.9-8.2-8.7-8.2Z"/><circle cx="8.3" cy="12.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10.8" cy="8.8" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="9.3" r=".9" fill="currentColor" stroke="none"/>'
-    ,aicollab: '<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/>'
     ,minicert: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 11.5h6M9 15h3"/><circle cx="15.4" cy="16.2" r="1.6"/>'
     ,badgeinsight: '<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.6v2.4M12 18v2.4M3.6 12H6M18 12h2.4"/>'
     ,morningbrief: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/>'
@@ -887,7 +950,7 @@
   const DEFAULT_ICON = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
   /* 파스텔 원형 배지 색 — 저채도 7가지(라이트·다크 각각 hub.css에 정의) */
   const ICON_TONE = {
-    ops: 'sand', marketinsight: 'sage', jobagent: 'mist', hanwha: 'sage', aicollab: 'lilac',
+    ops: 'sand', marketinsight: 'sage', jobagent: 'mist', hanwha: 'sage',
     bookmark: 'rose', gbhome: 'sage', homes: 'sand', routine: 'mist',
     newr: 'sand', drivehub: 'sky',
     newrredesign: 'sand', math4: 'rose', promptreverse: 'lilac',
@@ -910,7 +973,6 @@
     'https://newrangx.github.io/newrang-market-insight/': ['newrangx/newrang-market-insight', ''],
     'https://newrangx.github.io/job-agent-dashboard/': ['newrangx/job-agent-dashboard', ''],
     'https://newrangx.github.io/hanwha-interview.html': ['newrangx/newrangx.github.io', 'hanwha-interview.html'],
-    'https://newrangx.github.io/ai-collab-dashboard/': ['newrangx/ai-collab-dashboard', ''],
     'https://newrangx.github.io/morning-briefing-dashboard/': ['newrangx/morning-briefing-dashboard', ''],
     'https://newrangx.github.io/bookmark-dashboard/': ['newrangx/bookmark-dashboard', ''],
     'https://newrangx.github.io/geulbanjang-home/': ['newrangx/geulbanjang-home', ''],
@@ -959,7 +1021,6 @@
     'https://newrangx.github.io/newrang-market-insight/': '2026-12-26T23:21:21+09:00',
     'https://newrangx.github.io/job-agent-dashboard/': '2026-12-27T09:16:38+09:00',
     'https://newrangx.github.io/hanwha-interview.html': '2026-12-21T11:27:23+09:00',
-    'https://newrangx.github.io/ai-collab-dashboard/': '2026-12-26T23:54:33+09:00',
     'https://newrangx.github.io/morning-briefing-dashboard/': '2026-12-18T22:34:14+09:00',
     'https://newrangx.github.io/bookmark-dashboard/': '2026-12-30T00:48:15+09:00',
     'https://newrangx.github.io/geulbanjang-home/': '2026-12-12T22:50:44+09:00',
@@ -1508,6 +1569,10 @@
         if (itemTarget.type === 'site') openRename(itemTarget.id);
         return;
       }
+      if (act === 'move') {
+        if (itemTarget.type === 'site') openMoveDlg('site', itemTarget.id);
+        return;
+      }
       if (act === 'delete') {
         $('#itemActions').hidden = true;
         $('#itemConfirm').hidden = false;
@@ -1709,11 +1774,22 @@
   };
   const LINK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 
+  /* 저장본의 옮긴 링크(linkMoves) 중 실제 묶음 링크가 아닌 항목은 정리한다 (GROUP_LINKS 정의 뒤에 실행) */
+  (function sanitizeLinkMoves() {
+    if (!state.linkMoves) { state.linkMoves = {}; return; }
+    Object.keys(state.linkMoves).forEach((url) => {
+      const mv = state.linkMoves[url];
+      const arr = mv ? GROUP_LINKS[mv.groupId] : null;
+      if (!arr || !arr.some((l) => l.url === url)) delete state.linkMoves[url];
+    });
+  })();
+
   /* 묶음 줄(홈페이지 · Study · 블로그 포스팅 · SNS)은 그 줄을 누르면 그 자리 아래로 세부 링크가 펼쳐진다(중첩 아코디언). */
   function groupOf(s) {
     const g = GROUP_LINKS[s.id];
     if (!g || !g.length) return null;
-    return g.filter(isLinkActive);   /* 완료·숨김·삭제·영구 삭제된 개별 링크는 제외 */
+    /* 완료·숨김·삭제·영구 삭제된 개별 링크와, 다른 섹션·폴더로 옮긴 링크는 이 묶음에서 뺀다 */
+    return g.filter((l) => isLinkActive(l) && !(state.linkMoves && state.linkMoves[l.url]));
   }
 
   function quickLinksHTML(s) {
@@ -1804,6 +1880,7 @@
             <button class="act-btn" type="button" data-site-act="done" data-id="${esc(s.id)}" aria-label="${esc(s.name)} 완료로 옮기기" title="완료로 옮기기">완료</button>
             <button class="act-btn" type="button" data-site-act="hidden" data-id="${esc(s.id)}" aria-label="${esc(s.name)} 숨김으로 옮기기" title="숨김으로 옮기기">숨김</button>
             <button class="act-btn act-del" type="button" data-site-act="deleted" data-id="${esc(s.id)}" aria-label="${esc(s.name)} 삭제로 옮기기" title="삭제로 옮기기">삭제</button>
+            <button class="act-btn act-move" type="button" data-site-move="${esc(s.id)}" aria-label="${esc(s.name)} 다른 섹션·폴더로 이동" title="다른 섹션·폴더로 이동">이동</button>
           </div>`;
     const editCtl = editing ? `
             <div class="row-edit">
@@ -1846,6 +1923,7 @@
                   <button class="act-btn" type="button" data-link-act="done" data-group="${esc(s.id)}" data-url="${esc(q.url)}" aria-label="${esc(q.label)} 완료로 옮기기" title="완료로 옮기기">완료</button>
                   <button class="act-btn" type="button" data-link-act="hidden" data-group="${esc(s.id)}" data-url="${esc(q.url)}" aria-label="${esc(q.label)} 숨김으로 옮기기" title="숨김으로 옮기기">숨김</button>
                   <button class="act-btn act-del" type="button" data-link-act="deleted" data-group="${esc(s.id)}" data-url="${esc(q.url)}" aria-label="${esc(q.label)} 삭제로 옮기기" title="삭제로 옮기기">삭제</button>
+                  <button class="act-btn act-move" type="button" data-link-move="${esc(q.url)}" data-group="${esc(s.id)}" aria-label="${esc(q.label)} 다른 섹션·폴더로 이동" title="다른 섹션·폴더로 이동">이동</button>
                 </div>
               </li>`).join('')
       : `<li class="sub-empty">표시할 세부 항목이 없어요<span>하단 보관함에서 되돌릴 수 있습니다</span></li>`;
@@ -1858,20 +1936,81 @@
         </div>`;
   }
 
-  function secHTML(sec, items) {
+  const LINK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
+
+  /* 다른 섹션·폴더로 옮긴 개별 링크 한 줄 (v85) */
+  function looseRowHTML(lr) {
+    const link = lr.link, url = lr.url, gid = lr.groupId;
+    const acts = editing ? '' : `
+          <div class="row-acts" role="group" aria-label="${esc(link.label)} 빠른 처리">
+            <button class="act-btn" type="button" data-link-act="done" data-group="${esc(gid)}" data-url="${esc(url)}" aria-label="${esc(link.label)} 완료로 옮기기" title="완료로 옮기기">완료</button>
+            <button class="act-btn" type="button" data-link-act="hidden" data-group="${esc(gid)}" data-url="${esc(url)}" aria-label="${esc(link.label)} 숨김으로 옮기기" title="숨김으로 옮기기">숨김</button>
+            <button class="act-btn act-del" type="button" data-link-act="deleted" data-group="${esc(gid)}" data-url="${esc(url)}" aria-label="${esc(link.label)} 삭제로 옮기기" title="삭제로 옮기기">삭제</button>
+            <button class="act-btn act-move" type="button" data-link-move="${esc(url)}" data-group="${esc(gid)}" aria-label="${esc(link.label)} 다른 섹션·폴더로 이동" title="다른 섹션·폴더로 이동">이동</button>
+          </div>`;
+    const editCtl = editing ? `<div class="row-edit"><span class="grip" aria-hidden="true">${GRIP_ICON}</span></div>` : '';
+    return `
+        <article class="row is-linkrow${editing ? ' is-editing' : ''}" data-linkrow="${esc(url)}" data-group="${esc(gid)}">
+          <a class="row-hit" href="${esc(url)}" data-track data-track-name="${esc(link.name || link.label)}" aria-label="${esc(link.label)} 열기"></a>
+          <span class="row-ico tone-sky">${LINK_ICON}</span>
+          <div class="row-main">
+            <div class="row-head">
+              <h3 class="row-name" title="${esc(link.label)}">${esc(link.label)}</h3>
+              <span class="row-count">옮긴 링크</span>
+            </div>
+            <div class="row-subline">
+              <p class="row-desc" title="${esc(link.sub || prettyUrl(url))}">${esc(link.sub || prettyUrl(url))}</p>
+            </div>
+          </div>
+          ${acts}
+          <div class="row-act">${editCtl}<span class="row-chev" aria-hidden="true">${LINK_ARROW}</span></div>
+        </article>`;
+  }
+
+  function dividerHTML(ent) {
+    const acts = editing ? `<span class="hd-acts">
+        <button class="hd-btn" type="button" data-layout-act="dividerRename" data-id="${esc(ent.id)}">이름</button>
+        <button class="hd-btn" type="button" data-layout-act="dividerUp" data-id="${esc(ent.id)}" aria-label="위로">↑</button>
+        <button class="hd-btn" type="button" data-layout-act="dividerDown" data-id="${esc(ent.id)}" aria-label="아래로">↓</button>
+        <button class="hd-btn" type="button" data-layout-act="dividerDelete" data-id="${esc(ent.id)}" aria-label="구분선 삭제">삭제</button>
+      </span>` : '';
+    return `<div class="hub-divider" data-divider="${esc(ent.id)}">
+        <span class="hd-line" aria-hidden="true"></span>
+        ${ent.title ? `<span class="hd-title">${esc(ent.title)}</span>` : ''}
+        ${acts}
+      </div>`;
+  }
+
+  function layoutBarHTML() {
+    return `<div class="layout-bar" role="group" aria-label="구분선·폴더 추가">
+        <span class="lb-text">줄을 길게 끌어 다른 섹션·폴더로 옮기거나, 폴더·구분선을 새로 만듭니다.</span>
+        <button class="btn sm" type="button" data-layout-act="addFolder">+ 폴더</button>
+        <button class="btn sm" type="button" data-layout-act="addDivider">+ 구분선</button>
+      </div>`;
+  }
+
+  function secHTML(sec, items, looseLinks) {
     const open = isSecOpen(sec.id);
     const bodyId = 'sec-' + sec.id;
-    const rows = items.map((s, i) => rowHTML(s, i, items.length)).join('');
+    const rows = items.map((s, i) => rowHTML(s, i, items.length)).join('') + (looseLinks || []).map(looseRowHTML).join('');
+    const total = items.length + (looseLinks ? looseLinks.length : 0);
+    const secActs = editing ? `<span class="sec-acts">
+            <button class="sec-btn" type="button" data-sec-act="rename" data-sec-id="${esc(sec.id)}">이름</button>
+            <button class="sec-btn" type="button" data-sec-act="up" data-sec-id="${esc(sec.id)}" aria-label="섹션 위로">↑</button>
+            <button class="sec-btn" type="button" data-sec-act="down" data-sec-id="${esc(sec.id)}" aria-label="섹션 아래로">↓</button>
+            ${sec.custom ? `<button class="sec-btn" type="button" data-sec-act="delete" data-sec-id="${esc(sec.id)}">폴더 삭제</button>` : ''}
+          </span>` : '';
     return `
-      <section class="sec${open ? ' open' : ''}" data-sec="${esc(sec.id)}" aria-labelledby="h-${esc(sec.id)}">
+      <section class="sec${open ? ' open' : ''}${sec.custom ? ' is-custom' : ''}" data-sec="${esc(sec.id)}" aria-labelledby="h-${esc(sec.id)}">
         <h2 class="sec-head" id="h-${esc(sec.id)}">
           <button class="sec-toggle" type="button" data-acc-sec="${esc(sec.id)}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="${bodyId}">
             <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${sec.icon}</svg></span>
-            <span class="sec-title">${esc(sec.title)}</span>
-            <span class="sec-count num">${items.length}</span>
-            <span class="sec-sub">${esc(sec.sub || '')}</span>
+            <span class="sec-title">${esc(secTitleOf(sec))}</span>
+            <span class="sec-count num">${total}</span>
+            <span class="sec-sub">${esc(sec.custom ? '내가 만든 폴더' : (sec.sub || ''))}</span>
             <svg class="sec-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
+          ${secActs}
         </h2>
         <div class="acc-panel${open ? ' is-open' : ''}" id="${bodyId}"${open ? '' : ' inert'}>
           <div class="acc-inner">
@@ -1940,13 +2079,13 @@
     if (searching()) {
       if (open) { searchClosed.sec.clear(); searchClosed.grp.clear(); }
       else {
-        SECTIONS.forEach((sec) => searchClosed.sec.add(sec.id));
+        allSections().forEach((sec) => searchClosed.sec.add(sec.id));
         Object.keys(GROUP_LINKS).forEach((id) => searchClosed.grp.add(id));
       }
       render();
       return;
     }
-    SECTIONS.forEach((sec) => { accState.sec[sec.id] = open; });
+    allSections().forEach((sec) => { accState.sec[sec.id] = open; });
     Object.keys(GROUP_LINKS).forEach((id) => { accState.grp[id] = open; });
     saveAcc();
     render();
@@ -1955,16 +2094,37 @@
 
   function render() {
     const list = visibleSites();
-    const buckets = new Map(SECTIONS.map((sec) => [sec.id, []]));
+    const secs = allSections();
+    const buckets = new Map(secs.map((sec) => [sec.id, []]));
+    const looseBuckets = new Map(secs.map((sec) => [sec.id, []]));
     list.forEach((s) => {
       const sid = sectionOf(s);
       (buckets.get(sid) || buckets.get('etc')).push(s);
     });
-    $('#sites').innerHTML = SECTIONS.map((sec) => {
+    /* 다른 섹션·폴더로 옮긴 개별 링크 (v85) */
+    const q = filter.q.trim().toLowerCase();
+    Object.keys(state.linkMoves || {}).forEach((url) => {
+      const mv = state.linkMoves[url];
+      if (!mv) return;
+      const base = (GROUP_LINKS[mv.groupId] || []).find((l) => l.url === url);
+      if (!base || !isLinkActive(base)) return;
+      const link = { label: mv.label || base.label, sub: mv.sub || base.sub || '', name: mv.name || base.name || base.label, url };
+      if (q && !((link.label + ' ' + link.sub + ' ' + link.name + ' ' + url).toLowerCase().includes(q))) return;
+      const sid = sectionById(mv.sectionId) ? mv.sectionId : 'etc';
+      (looseBuckets.get(sid) || looseBuckets.get('etc')).push({ url, groupId: mv.groupId, link });
+    });
+    const layout = ensureLayout();
+    $('#sites').innerHTML = (editing ? layoutBarHTML() : '') + layout.map((ent) => {
+      if (ent.type === 'divider') return dividerHTML(ent);
+      const sec = sectionById(ent.id);
+      if (!sec) return '';
       const items = buckets.get(sec.id) || [];
-      return items.length ? secHTML(sec, items) : '';
+      const lns = looseBuckets.get(sec.id) || [];
+      if (!items.length && !lns.length && !sec.custom && !editing) return '';
+      return secHTML(sec, items, lns);
     }).join('');
-    $('#empty').hidden = list.length > 0;
+    const shownTotal = [...buckets.values()].reduce((a, b) => a + b.length, 0) + [...looseBuckets.values()].reduce((a, b) => a + b.length, 0);
+    $('#empty').hidden = shownTotal > 0 || editing;
     $('#sites').classList.toggle('is-editing', editing);
 
     const total = state.sites.filter((s) => !s.hidden && !s.folded).length;
@@ -2165,10 +2325,10 @@
     $('#fHubTitle').value = state.title;
 
     const html = [];
-    SECTIONS.forEach((sec) => {
+    allSections().forEach((sec) => {
       const items = state.sites.filter((s) => sectionOf(s) === sec.id);
-      if (!items.length) return;
-      html.push(`<div class="m-sec"><span>${esc(sec.title)}</span><em>${items.length}</em></div>`);
+      if (!items.length && !sec.custom) return;
+      html.push(`<div class="m-sec"><span>${esc(secTitleOf(sec))}</span><em>${items.length}</em></div>`);
       items.forEach((s, k) => html.push(`
       <div class="m-row" data-id="${esc(s.id)}" data-hidden="${!!s.hidden || !!s.folded}">
         <div class="m-main">
@@ -2183,6 +2343,7 @@
             <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
           </button>
           <button class="m-btn text" type="button" data-act="edit">수정</button>
+          <button class="m-btn text" type="button" data-act="move">이동</button>
           <button class="m-btn text" type="button" data-act="hide">${s.hidden ? '보이기' : '숨기기'}</button>
         </div>
       </div>
@@ -2220,6 +2381,9 @@
       [state.sites[a], state.sites[b]] = [state.sites[b], state.sites[a]];
     } else if (act === 'edit') {
       openEdit(id);
+      return;
+    } else if (act === 'move') {
+      openMoveDlg('site', id);
       return;
     } else if (act === 'hide') {
       if (state.sites[idx].hidden) {
@@ -2281,7 +2445,7 @@
     if (!on) filter.q = $('#search').value = '';
     document.body.classList.toggle('is-editing', on);
     render();
-    if (on) toast('줄을 길게 눌러 끌면 같은 섹션 안에서 자리를 옮깁니다');
+    if (on) toast('줄을 길게 눌러 끌면 다른 섹션·폴더로도 옮길 수 있습니다');
   }
 
   $('#editToggle').addEventListener('click', () => {
@@ -2300,7 +2464,7 @@
       try { localStorage.setItem(SORT_KEY, sortMode); } catch (e) {}
       if (sortMode === 'freq' && editing) setEditing(false);
       /* 많이 연 순서로 보는 동안에는 접혀 있던 섹션도 펼쳐 보여 준다 */
-      if (sortMode === 'freq') { SECTIONS.forEach((sec) => { accState.sec[sec.id] = true; }); saveAcc(); }
+      if (sortMode === 'freq') { allSections().forEach((sec) => { accState.sec[sec.id] = true; }); saveAcc(); }
       render();
       toast(sortMode === 'freq' ? '많이 연 순서로 봅니다' : '직접 정한 순서로 봅니다');
     });
@@ -2310,6 +2474,30 @@
   if (accAllBtn) accAllBtn.addEventListener('click', toggleAllAcc);
 
   $('#sites').addEventListener('click', (ev) => {
+    const linkMove = ev.target.closest('button[data-link-move]');
+    if (linkMove) {
+      ev.preventDefault(); ev.stopPropagation();
+      openMoveDlg('link', linkMove.getAttribute('data-link-move'), linkMove.getAttribute('data-group'));
+      return;
+    }
+    const siteMove = ev.target.closest('button[data-site-move]');
+    if (siteMove) {
+      ev.preventDefault(); ev.stopPropagation();
+      openMoveDlg('site', siteMove.getAttribute('data-site-move'));
+      return;
+    }
+    const layoutAct = ev.target.closest('button[data-layout-act]');
+    if (layoutAct) {
+      ev.preventDefault(); ev.stopPropagation();
+      handleLayoutAct(layoutAct.getAttribute('data-layout-act'), layoutAct.getAttribute('data-id'));
+      return;
+    }
+    const secAct = ev.target.closest('button[data-sec-act]');
+    if (secAct) {
+      ev.preventDefault(); ev.stopPropagation();
+      handleSecAct(secAct.getAttribute('data-sec-act'), secAct.getAttribute('data-sec-id'));
+      return;
+    }
     const siteAct = ev.target.closest('button[data-site-act]');
     if (siteAct) {
       ev.preventDefault();
@@ -2348,6 +2536,147 @@
     const row = btn.closest('.row');
     if (row) moveSiteAnimated(row.dataset.id, Number(btn.dataset.move));
   });
+
+  /* ---------- v85: 폴더·구분선 관리 + 항목 자유 이동 ---------- */
+  function newSectionId() { return 'cs' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  function moveLayoutEntry(type, id, dir) {
+    const L = ensureLayout();
+    const k = L.findIndex((e) => e.type === type && e.id === id);
+    const j = k + dir;
+    if (k < 0 || j < 0 || j >= L.length) return false;
+    [L[k], L[j]] = [L[j], L[k]];
+    save(); render();
+    return true;
+  }
+  function handleLayoutAct(act, id) {
+    if (act === 'addFolder') {
+      const name = (window.prompt('새 폴더 이름을 입력하세요', '새 폴더') || '').trim();
+      if (!name) return;
+      const sec = { id: newSectionId(), title: name.slice(0, 40), sub: '' };
+      state.customSections = state.customSections || [];
+      state.customSections.push(sec);
+      ensureLayout();   /* 새 폴더를 '기타' 앞에 자동으로 넣는다 */
+      accState.sec[sec.id] = true; saveAcc();
+      save(); render();
+      toast(`‘${sec.title}’ 폴더를 만들었습니다 — 항목의 [이동]이나 끌기로 옮겨 보세요`);
+      return;
+    }
+    if (act === 'addDivider') {
+      const title = (window.prompt('구분선 이름 (비워도 됩니다)', '') || '').trim();
+      const L = ensureLayout();
+      const ent = { type: 'divider', id: 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), title: title.slice(0, 40) };
+      const etcIdx = L.findIndex((e) => e.type === 'section' && e.id === 'etc');
+      if (etcIdx >= 0) L.splice(etcIdx, 0, ent); else L.push(ent);
+      save(); render();
+      toast('구분선을 추가했습니다 — 편집 중 ↑↓로 순서를 바꿀 수 있습니다');
+      return;
+    }
+    if (act === 'dividerRename') {
+      const L = ensureLayout(); const ent = L.find((e) => e.type === 'divider' && e.id === id); if (!ent) return;
+      const v = window.prompt('구분선 이름', ent.title || ''); if (v === null) return;
+      ent.title = v.trim().slice(0, 40); save(); render(); return;
+    }
+    if (act === 'dividerDelete') {
+      const L = ensureLayout(); const k = L.findIndex((e) => e.type === 'divider' && e.id === id); if (k < 0) return;
+      const snap = clone(state);
+      L.splice(k, 1); save(); render();
+      toast('구분선을 삭제했습니다', { undo: () => restoreSnap(snap) });
+      return;
+    }
+    if (act === 'dividerUp') moveLayoutEntry('divider', id, -1);
+    else if (act === 'dividerDown') moveLayoutEntry('divider', id, 1);
+  }
+  function handleSecAct(act, id) {
+    const sec = sectionById(id); if (!sec) return;
+    if (act === 'rename') {
+      const v = window.prompt('섹션 이름', secTitleOf(sec)); if (v === null) return;
+      const name = v.trim().slice(0, 40); if (!name) return;
+      state.sectionTitles = state.sectionTitles || {};
+      state.sectionTitles[id] = name;
+      if (sec.custom) { const c = (state.customSections || []).find((x) => x.id === id); if (c) c.title = name; }
+      save(); render();
+      return;
+    }
+    if (act === 'up') moveLayoutEntry('section', id, -1);
+    else if (act === 'down') moveLayoutEntry('section', id, 1);
+    else if (act === 'delete') deleteCustomSection(id);
+  }
+  function deleteCustomSection(id) {
+    const sec = sectionById(id); if (!sec || !sec.custom) return;
+    const snap = clone(state);
+    ensureLayout();
+    state.layout = state.layout.filter((e) => !(e.type === 'section' && e.id === id));
+    state.customSections = (state.customSections || []).filter((c) => c.id !== id);
+    if (state.sectionTitles) delete state.sectionTitles[id];
+    Object.keys(state.siteSection || {}).forEach((k) => { if (state.siteSection[k] === id) delete state.siteSection[k]; });
+    Object.keys(state.linkMoves || {}).forEach((u) => { if (state.linkMoves[u].sectionId === id) delete state.linkMoves[u]; });
+    delete accState.sec[id]; saveAcc();
+    save(); render(); if (manageDlg && manageDlg.open) renderManager();
+    toast('폴더를 삭제했습니다 — 안의 항목은 기본 섹션으로 돌아갔습니다', { undo: () => restoreSnap(snap) });
+  }
+
+  /* 이동 메뉴 (PC·모바일 공통 시트) */
+  const moveDlg = $('#moveDlg');
+  let moveTarget = null;
+  function openMoveDlg(kind, key, groupId) {
+    if (!moveDlg) return;
+    let name = '', cur = '';
+    if (kind === 'site') {
+      const s = state.sites.find((x) => x.id === key); if (!s) return;
+      name = s.name; cur = sectionOf(s);
+      moveTarget = { kind: 'site', key, groupId: '' };
+    } else {
+      const link = (GROUP_LINKS[groupId] || []).find((l) => l.url === key); if (!link) return;
+      name = link.label; const mv = state.linkMoves && state.linkMoves[key];
+      const gs = state.sites.find((x) => x.id === groupId);
+      cur = mv && sectionById(mv.sectionId) ? mv.sectionId : (gs ? sectionOf(gs) : 'etc');
+      moveTarget = { kind: 'link', key, groupId };
+    }
+    $('#moveTarget').textContent = `“${shortLabel(name)}”을(를) 어디로 옮길까요?`;
+    $('#moveList').innerHTML = allSections().map((sec) => {
+      const on = sec.id === cur;
+      return `<button type="button" class="move-item${on ? ' on' : ''}" data-move-to="${esc(sec.id)}"${on ? ' aria-current="true"' : ''}>
+        <span class="mi-title">${esc(secTitleOf(sec))}</span>${on ? '<span class="mi-now">지금 여기</span>' : ''}
+      </button>`;
+    }).join('');
+    if (itemDlg && itemDlg.open) itemDlg.close();
+    if (!moveDlg.open) moveDlg.showModal();
+  }
+  function moveSiteToSection(siteId, targetId) {
+    const s = state.sites.find((x) => x.id === siteId); if (!s || !sectionById(targetId)) return;
+    const snap = clone(state);
+    const cur = sectionOf(s);
+    if (cur === targetId) { if (moveDlg && moveDlg.open) moveDlg.close(); return; }
+    state.siteSection = state.siteSection || {};
+    if ((SECTION_OF[s.id] || 'etc') === targetId) delete state.siteSection[s.id]; else state.siteSection[s.id] = targetId;
+    accState.sec[targetId] = true; saveAcc();
+    save(); render(); if (manageDlg && manageDlg.open) renderManager();
+    if (moveDlg && moveDlg.open) moveDlg.close();
+    toast(`“${shortLabel(s.name)}” → ${secTitleOf(sectionById(targetId))}(으)로 옮겼습니다`, { undo: () => restoreSnap(snap) });
+  }
+  function moveLinkToSection(groupId, url, targetId) {
+    const link = (GROUP_LINKS[groupId] || []).find((l) => l.url === url); if (!link || !sectionById(targetId)) return;
+    const snap = clone(state);
+    const gs = state.sites.find((x) => x.id === groupId);
+    const groupSection = gs ? sectionOf(gs) : 'etc';
+    state.linkMoves = state.linkMoves || {};
+    if (targetId === groupSection) delete state.linkMoves[url];
+    else state.linkMoves[url] = { groupId, sectionId: targetId, label: link.label, sub: link.sub || '', name: link.name || link.label, url };
+    accState.sec[targetId] = true; saveAcc();
+    save(); render();
+    if (moveDlg && moveDlg.open) moveDlg.close();
+    toast(`“${shortLabel(link.label)}” → ${secTitleOf(sectionById(targetId))}(으)로 옮겼습니다`, { undo: () => restoreSnap(snap) });
+  }
+  if (moveDlg) {
+    const ml = $('#moveList');
+    if (ml) ml.addEventListener('click', (ev) => {
+      const b = ev.target.closest('button[data-move-to]'); if (!b || !moveTarget) return;
+      const to = b.getAttribute('data-move-to');
+      if (moveTarget.kind === 'site') moveSiteToSection(moveTarget.key, to);
+      else moveLinkToSection(moveTarget.groupId, moveTarget.key, to);
+    });
+    moveDlg.addEventListener('close', () => { moveTarget = null; });
+  }
 
   /* ---------- 끌어서 순서 바꾸기 (터치·마우스 공통 · Pointer Events) ---------- */
   const HOLD_MS = 190;
@@ -2391,12 +2720,25 @@
   function placePh(x, y) {
     const ph = drag.ph;
     if (!ph) return;
-    const over = rowAt(x, y);
-    if (!over || over === drag.el) return;
-    if (over.parentNode !== drag.list) return;          /* 같은 섹션 안에서만 자리를 바꾼다 */
-    const r = over.getBoundingClientRect();
-    if (y > r.top + r.height / 2) drag.list.insertBefore(ph, over.nextSibling);
-    else drag.list.insertBefore(ph, over);
+    const elAt = document.elementFromPoint(x, y);
+    if (!elAt) return;
+    const over = elAt.closest('#sites .row');
+    if (over && over !== drag.el && over.parentNode && over.parentNode.classList.contains('sec-list')) {
+      const list = over.parentNode;
+      const r = over.getBoundingClientRect();
+      if (y > r.top + r.height / 2) list.insertBefore(ph, over.nextSibling);
+      else list.insertBefore(ph, over);
+      return;
+    }
+    /* 줄이 아닌 섹션 본문 위(빈 폴더 포함)에 놓으면 그 섹션 끝으로 옮긴다 (v85 — 다른 섹션·폴더로 이동) */
+    const secList = elAt.closest('#sites .sec-list');
+    if (secList) {
+      const rows = [...secList.querySelectorAll(':scope > .row')].filter((r) => r !== ph);
+      if (!rows.length) { secList.appendChild(ph); return; }
+      const last = rows[rows.length - 1];
+      const r = last.getBoundingClientRect();
+      if (y > r.top + r.height / 2) secList.insertBefore(ph, last.nextSibling);
+    }
   }
 
   function autoScroll() {
@@ -2445,7 +2787,7 @@
     const next = state.sites.slice();
     let changed = false;
     lists.forEach((list) => {
-      const domIds = [...list.querySelectorAll(':scope > .row')].map((r) => r.dataset.id);
+      const domIds = [...list.querySelectorAll(':scope > .row[data-id]')].map((r) => r.dataset.id);
       if (!domIds.length) return;
       const positions = domIds.map((id) => state.sites.findIndex((s) => s.id === id)).filter((n) => n >= 0).sort((a, b) => a - b);
       domIds.forEach((id, k) => {
@@ -2455,8 +2797,26 @@
         next[positions[k]] = s;
       });
     });
+    /* v85 — 다른 섹션·폴더로 끌어다 놓은 줄은 그 섹션 소속으로 옮긴다 */
+    lists.forEach((list) => {
+      const secEl = list.closest('.sec');
+      const secId = secEl && secEl.dataset.sec;
+      if (!secId) return;
+      [...list.querySelectorAll(':scope > .row[data-id]')].forEach((row) => {
+        const s = byId.get(row.dataset.id);
+        if (!s) return;
+        if (sectionOf(s) !== secId) {
+          state.siteSection = state.siteSection || {};
+          if ((SECTION_OF[s.id] || 'etc') === secId) delete state.siteSection[s.id];
+          else state.siteSection[s.id] = secId;
+          accState.sec[secId] = true;
+          changed = true;
+        }
+      });
+    });
     if (!changed) return false;
     state.sites = next;
+    saveAcc();
     save();
     return true;
   }
@@ -2519,6 +2879,7 @@
     if (!editing || ev.button > 0) return;
     const row = ev.target.closest('.row');
     if (!row || ev.target.closest('button')) return;
+    if (row.hasAttribute('data-linkrow')) return;   /* 옮긴 개별 링크는 끌기 대신 [이동] 메뉴로 */
     if (drag) return;
     drag = {
       el: row,
@@ -2749,157 +3110,6 @@
   // 뒤로 가기로 돌아왔을 때 보던 위치를 그대로 되살린다.
   if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
 
-  /* ---------- AI 협업 현황 (메인 허브 하단 노출) ---------- */
-  /* ai-collab-dashboard 의 data/collabs.json 을 그대로 읽어 진행 중·대기·예정 항목과
-     단계 진행 바를 바로 보여 준다. 완료 건은 접기 요약으로 둔다. 실패하면 폴백 안내. */
-  const COLLAB_FILE = 'https://newrangx.github.io/ai-collab-dashboard/data/collabs.json';
-  const COLLAB_URL = 'https://newrangx.github.io/ai-collab-dashboard/';
-  const COLLAB_STATUS = { '진행 중': 'active', '대기·예정': 'wait', '완료': 'done' };
-  /* AI 협업 현황 접기 — 기본 접힘. 펼침/접힘 상태는 이 기기에 저장한다(2026-12-28 지시). */
-  const COLLAB_OPEN_KEY = 'hub-ai-collab-open';
-  let collabOpen = false;
-  try { collabOpen = localStorage.getItem(COLLAB_OPEN_KEY) === '1'; } catch (e) {}
-  let collabDoneOpen = false;
-
-  function applyCollabOpen() {
-    const sec = $('#collab');
-    if (sec) sec.classList.toggle('collapsed', !collabOpen);
-    const btn = $('#collabToggle');
-    if (btn) btn.setAttribute('aria-expanded', String(collabOpen));
-  }
-  const collabToggle = $('#collabToggle');
-  if (collabToggle) {
-    collabToggle.addEventListener('click', () => {
-      collabOpen = !collabOpen;
-      try { localStorage.setItem(COLLAB_OPEN_KEY, collabOpen ? '1' : '0'); } catch (e) {}
-      applyCollabOpen();
-    });
-  }
-
-  function collabStamp(s) {
-    const str = String(s || '').trim();
-    if (!str) return '';
-    const iso = /^\d{4}-\d{2}-\d{2}$/.test(str) ? str + 'T00:00:00+09:00'
-      : /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(str) ? str.replace(' ', 'T') + ':00+09:00'
-      : str;
-    const d = new Date(iso);
-    return isNaN(d.getTime()) ? '' : d.toISOString();
-  }
-  function collabUpdatedText(s) {
-    const iso = collabStamp(s);
-    return iso ? fmtUpdated(iso) : String(s || '');
-  }
-
-  function collabRelayHTML(steps) {
-    if (!Array.isArray(steps) || !steps.length) return '';
-    return '<ol class="c-relay" aria-label="진행 단계">' + steps.map((s) => {
-      const st = s.state === 'done' ? 'done' : (s.state === 'current' ? 'current' : 'todo');
-      const aria = st === 'done' ? '완료' : (st === 'current' ? '진행 중' : '예정');
-      return `<li class="${st}" title="${esc((s.who || '') + ' — ' + (s.what || '') + ' (' + aria + ')')}">` +
-        `<span class="dot" aria-hidden="true">${st === 'done' ? '✓' : ''}</span>` +
-        `<span class="who">${esc(s.who || '')}</span>` +
-        `<span class="what">${esc(s.what || '')}</span></li>`;
-    }).join('') + '</ol>';
-  }
-
-  function collabResultHTML(it) {
-    if (!it || !it.resultUrl) return '';
-    return `<a class="c-result" href="${esc(it.resultUrl)}" title="${esc(it.resultUrl)}">${esc(it.resultLabel || '결과물 바로가기')} <span aria-hidden="true">↗</span></a>`;
-  }
-
-  function collabItemHTML(it) {
-    const st = COLLAB_STATUS[it.status] || 'active';
-    const meta = [it.pm ? `<span class="c-pm">${esc(it.pm)}</span>` : '', it.date ? `<span class="c-date">${esc(it.date)}</span>` : ''].join('');
-    return `
-      <article class="c-item" data-status="${st}">
-        <div class="c-item-head">
-          <span class="c-badge is-${st}">${esc(it.status || '')}</span>
-          ${it.tag ? `<span class="c-tag">#${esc(it.tag)}</span>` : ''}
-          ${meta}
-        </div>
-        <h3 class="c-title">${esc(it.title || '')}</h3>
-        ${it.stage ? `<p class="c-stage">${esc(it.stage)}</p>` : ''}
-        ${collabRelayHTML(it.steps)}
-        ${collabResultHTML(it)}
-      </article>`;
-  }
-
-  function collabDoneRowHTML(it) {
-    const meta = [it.tag ? '#' + it.tag : '', it.date || ''].filter(Boolean).join(' · ');
-    return `
-      <div class="c-done-row">
-        <span class="c-badge is-done">완료</span>
-        <div class="c-done-main">
-          <span class="c-done-title">${esc(it.title || '')}</span>
-          ${meta ? `<span class="c-done-meta">${esc(meta)}</span>` : ''}
-        </div>
-        ${collabResultHTML(it)}
-      </div>`;
-  }
-
-  function renderCollab(data) {
-    const body = $('#collabBody');
-    if (!body) return;
-    const list = data && Array.isArray(data.collabs) ? data.collabs : [];
-    const order = { '진행 중': 0, '대기·예정': 1 };
-    const active = list.filter((c) => c && c.status !== '완료').sort((a, b) =>
-      ((order[a.status] == null ? 9 : order[a.status]) - (order[b.status] == null ? 9 : order[b.status])) ||
-      String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
-    const done = list.filter((c) => c && c.status === '완료').sort((a, b) =>
-      String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
-
-    const count = $('#collabCount');
-    if (count) count.textContent = String(active.length);
-    const sub = $('#collabSub');
-    if (sub) {
-      const nActive = active.filter((c) => c.status === '진행 중').length;
-      const nWait = active.filter((c) => c.status === '대기·예정').length;
-      const parts = [];
-      if (active.length) parts.push('진행 ' + nActive, '대기 ' + nWait);
-      if (data && data.updatedAt) parts.push(collabUpdatedText(data.updatedAt) + ' 기준');
-      sub.textContent = parts.join(' · ');
-    }
-
-    body.innerHTML = active.length
-      ? active.map(collabItemHTML).join('')
-      : '<p class="collab-note">지금 진행 중이거나 대기 중인 AI 협업이 없습니다.</p>';
-
-    const wrap = $('#collabDone');
-    const doneList = $('#collabDoneList');
-    const toggle = $('#collabDoneToggle');
-    if (wrap && doneList && toggle) {
-      wrap.hidden = done.length === 0;
-      if (done.length) {
-        const label = $('#collabDoneLabel');
-        if (label) label.textContent = '완료 ' + done.length + '건';
-        doneList.innerHTML = done.map(collabDoneRowHTML).join('');
-        doneList.hidden = !collabDoneOpen;
-        toggle.setAttribute('aria-expanded', String(collabDoneOpen));
-      }
-    }
-  }
-
-  function loadCollab() {
-    const body = $('#collabBody');
-    if (!body) return;
-    fetch(COLLAB_FILE, { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
-      .then((data) => renderCollab(data))
-      .catch(() => {
-        body.innerHTML = '<p class="collab-note collab-fail">AI 협업 현황을 불러오지 못했습니다. 잠시 뒤 새로고침하거나 <a href="' + esc(COLLAB_URL) + '">전체 현황</a>에서 확인해 주세요.</p>';
-      });
-  }
-
-  const collabDoneToggle = $('#collabDoneToggle');
-  if (collabDoneToggle) {
-    collabDoneToggle.addEventListener('click', () => {
-      collabDoneOpen = !collabDoneOpen;
-      const list = $('#collabDoneList');
-      if (list) list.hidden = !collabDoneOpen;
-      collabDoneToggle.setAttribute('aria-expanded', String(collabDoneOpen));
-    });
-  }
-
   /* ---------- 모든 <dialog>: ESC·바깥(백드롭) 클릭으로 닫기 (2026-12-28) ---------- */
   document.querySelectorAll('dialog').forEach((dlg) => {
     dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
@@ -2908,10 +3118,8 @@
 
   applyTitle();
   applyTheme(document.documentElement.dataset.theme);
-  applyCollabOpen();
   render();
   renderArchive();
-  loadCollab();
   loadStats();
   initSync();
   refreshStatus();

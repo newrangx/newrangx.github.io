@@ -3,51 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>글쓰기 프레임워크 코치 — 10종 프레임워크 · 무료 규칙 체크 + Gemini 재작성</title>
-<meta name="description" content="한성 님이 전달한 10종 글쓰기 프레임워크로 원문을 다듬는 글쓰기 수정 대시보드. 키 없이 규칙 체크·추천·단계 체크리스트·Before/After·2열 직접 편집, Google Gemini API 키를 넣으면 프레임워크대로 자동 재작성·코칭.">
+<title>글쓰기 프레임워크 코치 — 오토 모드 · 10종 프레임워크 · 무료 규칙 체크 + Gemini 재작성</title>
+<meta name="description" content="오토(기본)가 글 문맥에 맞는 프레임워크를 자동으로 골라 규칙 체크·체크리스트를 적용하고, Gemini API 키를 넣으면 그 프레임워크대로 다시 써 줍니다.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F4F5F7">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=1">
+<script>
+  /* 다크 모드 깜빡임 방지 — 렌더링 전에 저장된 테마 적용 */
+  try {
+    var _t = localStorage.getItem('wc_theme_v1');
+    if (_t && JSON.parse(_t) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
 <header class="topbar">
   <div class="brand">
-    <img src="icon.svg" alt="" width="30" height="30">
+    <img src="icon.svg" alt="" width="28" height="28">
     <div class="brand-text">
       <h1>글쓰기 프레임워크 코치</h1>
-      <p class="sub">10종 프레임워크 · 무료 규칙 체크 + Google Gemini 재작성</p>
+      <p class="sub">오토 모드 기본 · 10종 프레임워크 · 무료 규칙 체크 + Gemini 재작성</p>
     </div>
   </div>
   <div class="top-actions">
-    <button id="btnSample" class="btn ghost" type="button" title="테스트용 샘플 원문 넣기">샘플 원문</button>
+    <button id="btnSample" class="btn" type="button" title="테스트용 샘플 원문 넣기">샘플</button>
     <button id="btnCheck" class="btn" type="button" title="키 없이 규칙 체크 (Ctrl+Enter)">무료 규칙 체크</button>
-    <button id="btnApiKey" class="btn api-key" type="button" aria-haspopup="dialog">API 키 설정 <i id="apiDot" class="dot" aria-hidden="true"></i></button>
+    <button id="btnApiKey" class="btn api-key" type="button" aria-haspopup="dialog">API 키 <i id="apiDot" class="dot" aria-hidden="true"></i></button>
   </div>
   <div class="top-stats">
-    <button id="themeBtn" class="icon-btn" type="button" aria-label="라이트 / 다크 전환">다크</button>
+    <button id="themeBtn" class="btn" type="button" aria-label="라이트 / 다크 전환">다크</button>
   </div>
 </header>
 
 <section class="fw-bar" aria-label="프레임워크 선택">
-  <div class="purpose-row">
-    <span class="row-label">목적·채널</span>
-    <div class="purpose-chips" id="purposeChips" role="group" aria-label="목적·채널 추천"></div>
-    <span class="purpose-note" id="purposeNote" hidden></span>
+  <div class="fw-modes" id="modeSeg" role="group" aria-label="글 목적 선택">
+    <button type="button" class="seg-btn on" data-mode="auto">오토 <small>추천·기본</small></button>
+    <button type="button" class="seg-btn" data-mode="blog">블로그 포스팅</button>
+    <button type="button" class="seg-btn" data-mode="sns">SNS</button>
   </div>
-  <div class="fw-row">
-    <div class="fw-tabs" id="fwTabs" role="tablist" aria-label="10종 글쓰기 프레임워크"></div>
-  </div>
-  <div class="fw-brief" id="fwBrief">
-    <div class="fw-brief-line">
-      <b id="fwName">01/20 픽사의 스토리 규칙</b>
-      <span class="fw-fit" id="fwFit">이야기·스레드 / X</span>
-      <span class="fw-core" id="fwCore"></span>
-      <button class="btn small ghost fw-more" id="btnStages" type="button">단계·Before/After</button>
+  <div class="fw-pick">
+    <button type="button" id="btnDirect" class="btn small" aria-expanded="false" aria-controls="fwPanel">직접 선택 (10종)</button>
+    <div class="fw-panel" id="fwPanel" hidden>
+      <div class="fw-list" id="fwList"></div>
     </div>
-    <ol class="fw-steps" id="fwSteps"></ol>
   </div>
+  <div class="auto-badge" id="autoBadge" role="status" aria-live="polite">자동 적용: –</div>
 </section>
 
 <main class="workspace" id="workspace">
@@ -62,11 +64,7 @@
       </div>
     </div>
     <div class="col-body">
-      <textarea id="input" spellcheck="false" aria-label="원문 입력" placeholder="원문을 붙여넣으세요.
-
-· [무료 규칙 체크]를 누르면 긴 문장(80자+)·상투어·피동·문단 5문장+를 회색으로 표시하고 팁을 줍니다.
-· 위에서 프레임워크를 고르고 [프레임워크로 재작성]을 누르면 Google Gemini가 선택한 프레임워크대로 이 글을 통째로 다시 씁니다.
-· 원문은 이 브라우저 안에만 있고, [재작성]을 누를 때만 Google로 전송됩니다."></textarea>
+      <textarea id="input" spellcheck="false" aria-label="원문 입력" placeholder="원문을 붙여넣으세요.&#10;&#10;· 오토 모드가 글 문맥에 맞는 프레임워크를 골라 규칙을 빼고 체크리스트를 맞춥니다.&#10;· [재작성]을 누르면 Google Gemini가 고른 프레임워크대로 다시 씁니다."></textarea>
       <div id="markView" class="mark-view" hidden aria-label="규칙 체크 표시"></div>
       <div id="tipBar" class="tip-bar" hidden role="status"></div>
     </div>
@@ -86,7 +84,7 @@
     <div class="col-head">
       <h2>수정본 <small id="outMeta">직접 편집 가능</small></h2>
       <div class="out-tools">
-        <button id="btnRewrite" class="btn primary" type="button" title="Google Gemini로 선택한 프레임워크에 맞게 다시 쓰기">프레임워크로 재작성</button>
+        <button id="btnRewrite" class="btn primary" type="button" title="Google Gemini로 프레임워크에 맞게 다시 쓰기">재작성</button>
         <button id="btnSave" class="btn small" type="button" title="지금 결과를 최근 교정 기록에 저장">기록 저장</button>
         <button id="btnCopy" class="btn small" type="button" title="수정본 복사">복사</button>
       </div>
@@ -95,7 +93,7 @@
       <textarea id="output" spellcheck="false" aria-label="수정본 (직접 편집)" placeholder="수정본이 여기에 나옵니다. 직접 고쳐 써도 됩니다."></textarea>
       <div id="outEmpty" class="out-empty">
         <b>수정본이 여기에 나옵니다</b>
-        <p id="outEmptyDesc">키 없이도 왼쪽 원문을 규칙 체크로 다듬고, 이 칸에 직접 고쳐 쓸 수 있습니다. Google Gemini API 키를 넣으면 선택한 프레임워크대로 통째로 다시 써 줍니다.</p>
+        <p id="outEmptyDesc">키 없이도 왼쪽 원문을 규칙 체크로 다듬고, 이 칸에 직접 고쳐 쓸 수 있습니다. Google Gemini API 키를 넣으면 지금 적용된 프레임워크대로 통째로 다시 써 줍니다.</p>
         <div class="out-empty-btns">
           <button id="btnEmptyKey" class="btn small primary" type="button">API 키 넣기</button>
           <button id="btnEmptyType" class="btn small" type="button">직접 쓰기</button>
@@ -112,15 +110,15 @@
 
 </main>
 
-<!-- ══════════ 하단 탭 패널 ══════════ -->
-<section class="bottom" id="bottomPanel" data-open="1" aria-label="비교·피드백·단계·기록">
+<!-- ══════════ 하단 탭 패널 (기본 접힘) ══════════ -->
+<section class="bottom" id="bottomPanel" data-open="0" aria-label="비교·피드백·단계·기록">
   <div class="bottom-tabs" role="tablist" aria-label="하단 패널 탭">
     <button type="button" role="tab" data-tab="diff" class="on" aria-selected="true">변경 비교</button>
     <button type="button" role="tab" data-tab="coach" aria-selected="false">코치 피드백</button>
     <button type="button" role="tab" data-tab="steps" aria-selected="false">단계 체크리스트 <i id="stepsDone" class="tab-n">0/4</i></button>
     <button type="button" role="tab" data-tab="rules" aria-selected="false">규칙 체크 <i id="ruleTabN" class="tab-n" hidden>0</i></button>
     <button type="button" role="tab" data-tab="history" aria-selected="false">기록·습관 <i id="histN" class="tab-n">0</i></button>
-    <button id="btnCollapse" class="collapse" type="button" aria-expanded="true" title="하단 패널 접기/펼치기">접기</button>
+    <button id="btnCollapse" class="collapse" type="button" aria-expanded="false" title="하단 패널 접기/펼치기">펼치기</button>
   </div>
   <div class="bottom-body" id="bottomBody">
     <div class="tab-pane" data-pane="diff" id="paneDiff"></div>
@@ -138,7 +136,7 @@
 </details>
 
 <footer class="foot">
-  <span>10종 프레임워크 원문 그대로 수록(2027-01-02 한성 님 전달) · 04·05·07·09·10·13·14·16·18·20은 추가 전달 시 확장 · 기존 롱블랙 스타일 제외</span>
+  <span>10종 프레임워크 원문 그대로 수록(2027-01-02 한성 님 전달) · 기존 롱블랙 스타일 제외</span>
 </footer>
 
 <!-- ══════════ API 키 설정 모달 ══════════ -->
@@ -149,7 +147,7 @@
       <button id="apiClose" class="icon-btn" type="button">닫기</button>
     </div>
     <div class="modal-body">
-      <p class="api-lead">키를 넣으면 <b>[프레임워크로 재작성]</b>이 선택한 프레임워크대로 글을 통째로 다시 쓰고, <b>바꾼 내용·이유·배울 점</b>을 함께 알려 줍니다. 키가 없어도 무료 기능(규칙 체크·추천·체크리스트·Before/After·직접 편집)은 그대로 쓸 수 있습니다.</p>
+      <p class="api-lead">키를 넣으면 <b>[재작성]</b>이 지금 적용된 프레임워크(오토면 AI가 고른 프레임워크)대로 글을 다시 쓰고, <b>바꾼 내용·이유·배울 점</b>을 함께 알려 줍니다. 키가 없어도 무료 기능(규칙 체크·체크리스트·Before/After·직접 편집)은 그대로 쓸 수 있습니다.</p>
 
       <h3 class="api-h">무료 발급 3단계</h3>
       <ol class="api-steps">
@@ -183,7 +181,7 @@
         <b>안전 안내</b>
         <ul>
           <li>키는 이 브라우저의 <b>localStorage</b>에만 저장됩니다. 이 사이트 소스나 Git에는 들어가지 않습니다.</li>
-          <li>원문은 <b>[프레임워크로 재작성]</b>을 누를 때만 Google Gemini API로 전송됩니다. 그 전까지는 이 브라우저 안에서만 처리됩니다.</li>
+          <li>원문은 <b>[재작성]</b>을 누를 때만 Google Gemini API로 전송됩니다. 그 전까지는 이 브라우저 안에서만 처리됩니다.</li>
           <li>공용 컴퓨터에서는 쓰고 난 뒤 <b>삭제</b>를 눌러 키를 지우세요.</li>
         </ul>
       </div>
@@ -193,7 +191,7 @@
 
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="frameworks.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="frameworks.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
