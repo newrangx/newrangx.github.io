@@ -1,49 +1,45 @@
-============================================================
-서울공덕초등학교 교표 — 벡터 복원 · 리디자인 소스 패키지
-제작: 뉴랑(피클) · 2027-01-02 · 비공식 디자인 연구/복원 사례
-============================================================
+서울공덕초등학교 교표 — 정밀 벡터 v2 (2027-01-02)
+====================================================
+177×138px 저화질 캡처(repo-school-emblems/assets/emblems/kongduck.png)를 픽셀 추적이 아닌
+수학적 기하로 다시 지은 벡터 세트입니다. 학교 공식 배포물이 아닌 디자인 연구·복원 시안입니다.
 
-[들어 있는 파일]
-1) 원본 충실 벡터 복원 (공식 '학교상징' 도판 177×138 px 픽셀 계측 기반)
-   - gongdeok-emblem-restored.svg            컬러 (초록 #5DA682 / 주황 #FB9956 / 파랑 #1562AE)
-   - gongdeok-emblem-restored-mono-black.svg 단색 검정 (#111111) — 흰 바탕 인쇄·스탬프용
-   - gongdeok-emblem-restored-white.svg      단색 흰색 (#FFFFFF) — 어두운 바탕용
-   - gongdeok-emblem-restored-line.svg       선화(스트로크) — 금속 각인·자수·커팅용
-   - gongdeok-emblem-restored-frame.svg      원본 프레임(177×138 비율)에 맞춘 비교용 버전
+■ 들어 있는 것
+- gongdeok-v2-1-faithful.svg/.png/.pdf  원형 충실 복원 (실측 비율 그대로)
+- gongdeok-v2-2-inferred.svg/.png/.pdf  흐릿한 부분 예측 보정 (꽃잎 3로브 스캘럽 정돈, 햇살 끝단 둥근 캡 등)
+- gongdeok-v2-3-crisp.svg/.png/.pdf     선명·또렷 강화 (소형 배지·자수용: 흰 여백·홈·햇살 폭 확대, 색·획 보강)
+- emblem-01-classic-double.svg/.png     원본 로고 무변형 + 클래식 이중 원형 엠블럼
+- emblem-02-laurel.svg/.png             헤리티지 월계수 원형 엠블럼
+- emblem-03-minimal-ring.svg/.png       모던 미니멀 파인라인 원형 엠블럼
+- emblem-04-stamp-gear.svg/.png         스탬프·기어(도트) 엣지 원형 엠블럼
+- emblem-05-ribbon.svg/.png             하단 리본 배너 결합 원형 엠블럼
+- emblem-06-crest-filled.svg/.png       딥 네이비 풀필드 크레스트 배지형 원형 엠블럼
+- ai-team/muse-v2-*.svg/.png            뮤대리(Muse) 회신 3버전 (검수·비교용 원문)
+- ai-team/muse-v2-의견.md               뮤대리 의견 원문
+- 3자_의견교환_반박_합의_v2.md           피클·뮤대리(·지과장 대기) 의견 교환·반박 표
+- school_emblem_vector_prompt_v2.md      다른 학교 교표에 재사용할 정밀 벡터 프롬프트 v2.1
+- fonts/                                 사용 폰트(TTF/OTF + 웹용 woff2) · FONT_INFO.txt 참고
+- FONT_INFO.txt                          폰트명·출처·라이선스·크기·자간·좌표
 
-2) 리디자인
-   - gongdeok-emblem-redesign-a.svg  A안: 클래식 모던 리파인
-   - gongdeok-emblem-redesign-b.svg  B안: 1944 원형 엠블럼(배지·와펜·현판용)
+■ SVG 구조 (v2 3버전 공통)
+- viewBox 0 0 1000 1000, 중심 (500,500), 1원본px = 7.1단위, 꽃잎 최대 반지름 480
+- 모든 원은 <circle>. 링은 동심 <circle fill="none" stroke-width="41.8"> (바깥 250.6·안 208.8)
+- 꽃잎 5장: 마스터 <path id="petal-master"> 1개를 <use transform="rotate(72)"> 로 5회 회전 대칭. 전부 cubic Bezier(C)
+- 흰 햇살 15개: <g id="rays-master"> 3개(가운데 1 + 좌우 1쌍)를 같은 회전으로 15개
+- 글자 공덕: 편집 가능한 <text>(Jua) 1개, transform="rotate(90 …)" 로 원본의 세로 배치 유지
+- 배경 투명. 흰 면은 #white-field·#inner-disc 두 <circle>만.
 
-3) 고해상도 래스터
-   - *.png  2048×2048 px, 투명 배경 (위 SVG와 같은 이름)
+■ 색 (원본 실측)
+- 꽃잎 #5DA682 · 링 #FB9956 · 글자 #1562AE  (v2-3 crisp: #4FA47B · #FF9245 · #0E5CAD)
 
-4) 벡터 PDF (A4 아님, 600×600 pt 정사각 — 인쇄소에서 배율 조정)
-   - gongdeok-emblem-restored.pdf
-   - gongdeok-emblem-redesign-a.pdf
-   - gongdeok-emblem-redesign-b.pdf
+■ 실측 요약 (원본 px)
+- 중심 (78.28, 75.80) — 링 외곽 반값폭 원 피팅, 표준편차 0.99px (±0.3px)
+- 링 바깥 35.30 · 안 29.41 · 두께 5.89 (꽃잎 R 67.6 대비 0.087R) · 흰 여백 2.3px
+- 꽃잎 안쪽 기둥 반지름 37.6 · 홈 반폭 34.4° · 꽃잎 최대 67.6
+- 햇살: 가운데 반각 3.4°·끝 r 46.0 / 좌우 ±15.2°·반각 1.6°·끝 r 41.6
+- 글자: 잉크 45×26px(90° 회전 시 27×45), 중심 (78.0, 77.0)
 
-[색상]
-복원(원본 실측)
-  초록  #5DA682   꽃잎 5장
-  주황  #FB9956   원형 링
-  파랑  #1562AE   공덕 글자
-리디자인 A/B
-  딥 포레스트 그린  #14654E
-  웜 앰버           #F0994A
-  딥 네이비         #1B3C6E
-  아이보리          #FBF4E4
-
-[구조 메모]
-- 꽃잎 5장, 72° 회전 대칭. 꽃잎마다 흰 햇살 3줄기(가운데 길고 양옆 짧음) = 15줄기.
-- 가운데 흰 원 + 주황 링. 링 안 '공덕' 글자는 원본에서 90° 눕어 세로 배치(위 공, 아래 덕).
-  리디자인 A/B는 글자를 바로 세워 가로(공덕)로 배치했다.
-- 모든 SVG는 <path> 아웃라인만 사용(폰트 의존 없음). Illustrator·Figma·Inkscape에서 바로 열림.
-- 화면/인쇄용 최소 크기: A안 20mm, B안 25mm 이상 권장(그 이하는 햇살·아치 글자가 뭉개짐).
-
-[주의]
-- 비공식 디자인 연구·복원 사례이며 학교의 공식 교표가 아닙니다.
-  실제 학교 공식 사용(인쇄·제작·배포) 시 학교 측과 협의가 필요합니다.
-- 원본 이미지 출처: 서울공덕초등학교 홈페이지 '학교상징' 도판
-  https://kongduck.sen.es.kr/63047/subMenu.do
-============================================================
+■ 사용 안내
+- 인쇄·현판·문서: PDF(600×600pt 벡터) 또는 SVG
+- 자수·와펜·핀배지 25~45mm: v2-3 crisp 또는 emblem-04/05
+- 글자를 바꾸려면 fonts/ 폰트 설치 후 <text> 편집 → 아웃라인(윤곽선 만들기)
+- 본 세트는 비공식 디자인 연구·복원 시안입니다. 학교 공식 사용 시 학교 측 협의가 필요합니다.

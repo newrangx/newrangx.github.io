@@ -1683,7 +1683,7 @@
       { label: '따라 만들기 캐러셀 8장', sub: 'math4/carousel', url: 'https://newrangx.github.io/math4/carousel.html', name: '수학 놀이터 따라 만들기 캐러셀' }
     ],
     bloggroup: [
-      { label: '공덕초 교표 벡터 복원·리디자인 (SVG·목업 6종)', sub: 'blog-preview/gongdeok-emblem-redesign-20270101.html', url: 'https://newrangx.github.io/blog-preview/gongdeok-emblem-redesign-20270101.html', name: '공덕초 교표 벡터 복원·리디자인 — 177×138px 저화질 교표를 SVG로 다시 그려 리디자인 A·B안과 적용 목업 7종을 만든 미리보기' },
+      { label: '공덕초 교표 정밀 벡터 3종·원형 엠블럼 6종 v2', sub: 'blog-preview/gongdeok-emblem-redesign-20270101.html', url: 'https://newrangx.github.io/blog-preview/gongdeok-emblem-redesign-20270101.html', name: '공덕초 교표 정밀 벡터 v2 — 원본 실측 기하로 다시 지은 SVG 3버전·원형 엠블럼 6종·적용 목업 8종·3자 의견 교환과 반박 기록 미리보기' },
       { label: '기존 22편 롱블랙 비교', sub: 'blog-preview/compare-existing22-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/compare-existing22-longblack-20270101.html', name: '기존 22편 롱블랙 문체 비교 — 수정 전 원본 백업 vs 롱블랙 문체 가이드 v1 반영본 문장 단위 색 구분' },
       { label: '네온 롱블랙 문체 비교 (12편)', sub: 'blog-preview/compare-neon-longblack-20270101.html', url: 'https://newrangx.github.io/blog-preview/compare-neon-longblack-20270101.html', name: '네온 롱블랙 문체 비교 (12편) — 1차 원본·지과장 네온 원문·최종 발행본 문장 단위 색 구분 비교' },
       { label: '치매 배지 HTML 미리보기', sub: 'blog-preview/dementia-badge-preview-20261230.html', url: 'https://newrangx.github.io/blog-preview/dementia-badge-preview-20261230.html', name: '치매 배지 HTML 미리보기 — 실판매 14건 링크 · 공식 통계 · A/B/C 사양 탭' },

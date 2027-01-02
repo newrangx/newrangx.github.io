@@ -1,0 +1,29 @@
+공덕초 교표 v2 — 사용 폰트 정보 (FONT_INFO.txt)
+=====================================================
+※ SVG 안의 학교 이름(공덕, 서울공덕초등학교, 영문 학교명 등)은 모두 편집 가능한 <text> / <textPath> 입니다.
+   Illustrator에서 글자를 고치려면 아래 폰트를 먼저 설치한 뒤 텍스트를 편집하고, 마지막에 윤곽선 만들기(Shift+Ctrl/Cmd+O)를 하세요.
+   (PDF 3종은 글자를 폰트 아웃라인 path 로 굽어 폰트 없이도 동일하게 보입니다.)
+
+1) Jua (주아)  — 교표 가운데 '공덕' 글자
+   · 파일: fonts/Jua-Regular.ttf (웹용 fonts/Jua-Regular.woff2)
+   · 출처: Google Fonts — https://fonts.google.com/specimen/Jua (제작: 우아한형제들 배달의민족)
+   · 라이선스: SIL Open Font License 1.1 (상업적 사용·로고 사용·재배포 허용)
+   · SVG 표기: font-family="Jua" font-weight="400"
+   · v2-1/v2-2: font-size 223.65 (viewBox 1000 기준) · letter-spacing −13.49 · fill #1562AE
+                 <text transform="rotate(90 498.4 508.5)" x=498.4 y=508.5 text-anchor="middle" dominant-baseline="central">
+   · v2-3 crisp: 같은 값 + stroke #1562AE / stroke-width 0.55
+   · 크기 기준: 원본 177×138px에서 잉크 높이 26px → viewBox 184.6단위
+
+2) NanumMyeongjo Bold (나눔명조) — 엠블럼 01·02·06 의 명조 아치 텍스트
+   · 파일: fonts/NanumMyeongjo-Bold.ttf · fonts/NanumMyeongjo-Bold.woff2
+   · 출처: NAVER 한글한글 아름답게 (https://hangeul.naver.com)
+   · 라이선스: SIL Open Font License 1.1
+   · SVG 표기: font-family="NanumMyeongjo" font-weight="700" <textPath startOffset="50%">
+
+3) Pretendard Bold — 엠블럼 03·04·05 의 고딕 아치 텍스트·리본
+   · 파일: fonts/Pretendard-Bold.otf · fonts/Pretendard-Bold.woff2
+   · 출처: https://github.com/orioncactus/pretendard
+   · 라이선스: SIL Open Font License 1.1
+   · SVG 표기: font-family="Pretendard" font-weight="700" <textPath startOffset="50%">
+
+※ HTML 미리보기는 위 woff2를 @font-face로 불러오며, PNG·PDF는 같은 TTF/OTF로 렌더해 모양이 일치합니다.
